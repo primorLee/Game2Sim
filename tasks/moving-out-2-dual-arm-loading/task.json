@@ -1,0 +1,48 @@
+{
+  "id": "moving-out-2-dual-arm-loading",
+  "game": "Moving Out 2",
+  "part": "Two movers scheduling five loads at a shared bay",
+  "ability": "Time pressure",
+  "robot": {
+    "base": "fixed",
+    "hand": "gripper",
+    "robots": 2
+  },
+  "simulator": "MuJoCo 3.4.0",
+  "trial": "env.trial:run",
+  "seeds": [
+    4101,
+    4102,
+    4103,
+    4104,
+    4105,
+    4106,
+    4107,
+    4108,
+    4109,
+    4110,
+    4111,
+    4112,
+    4113,
+    4114,
+    4115,
+    4116
+  ],
+  "plans": {
+    "win": "win",
+    "lose": "lose",
+    "shortcut": "shortcut"
+  },
+  "tested_rule": "deadline",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "invalid_credit"
+  ],
+  "on_github": {
+    "python": "3.12",
+    "setup": [
+      "python -m pip install -r env/requirements.txt",
+      "python fetch_panda.py"
+    ]
+  }
+}
