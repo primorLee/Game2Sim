@@ -1,0 +1,73 @@
+{"t": 0.0, "event": "reset", "seed": 4111, "disabled": []}
+{"t": 0.0, "event": "command", "item": "bar", "phase": "lower"}
+{"t": 0.64, "event": "command", "item": "bar", "phase": "grasp"}
+{"t": 0.824, "event": "contact", "item": "bar"}
+{"t": 0.96, "event": "command", "item": "bar", "phase": "lift"}
+{"t": 1.62, "event": "command", "item": "bar", "phase": "carry"}
+{"t": 2.368, "event": "entered", "item": "bar"}
+{"t": 3.06, "event": "command", "item": "bar", "phase": "land"}
+{"t": 3.06, "event": "rail_transfer", "support_N": [1.616, 1.622], "deck_ticks": 0, "tilt_deg": 0.048, "min_lift_mm": 134.8}
+{"t": 3.74, "event": "command", "item": "bar", "phase": "release"}
+{"t": 3.9, "event": "clear", "item": "bar"}
+{"t": 3.902, "event": "contact", "item": "bar"}
+{"t": 3.906, "event": "clear", "item": "bar"}
+{"t": 4.06, "event": "command", "item": "bar", "phase": "retreat"}
+{"t": 4.156, "event": "credit", "item": "bar"}
+{"t": 4.6, "event": "command", "item": "L1", "phase": "approach"}
+{"t": 4.6, "event": "rail_settled", "delivered": true, "position_mm": [8.9, 290.2, 13.9]}
+{"t": 6.3, "event": "command", "item": "L1", "phase": "lower"}
+{"t": 6.94, "event": "command", "item": "L1", "phase": "grasp"}
+{"t": 7.114, "event": "contact", "item": "L1"}
+{"t": 7.26, "event": "command", "item": "L1", "phase": "lift"}
+{"t": 7.4, "event": "command", "item": "R1", "phase": "approach"}
+{"t": 7.92, "event": "command", "item": "L1", "phase": "inbound"}
+{"t": 9.02, "event": "command", "item": "R1", "phase": "lower"}
+{"t": 9.08, "event": "command", "item": "L1", "phase": "throat"}
+{"t": 9.338, "event": "gate", "item": "L1", "height_mm": 93.8}
+{"t": 9.66, "event": "command", "item": "R1", "phase": "grasp"}
+{"t": 9.76, "event": "command", "item": "L1", "phase": "outbound"}
+{"t": 9.834, "event": "contact", "item": "R1"}
+{"t": 9.98, "event": "command", "item": "R1", "phase": "lift"}
+{"t": 10.056, "event": "entered", "item": "L1"}
+{"t": 10.64, "event": "command", "item": "R1", "phase": "inbound"}
+{"t": 10.88, "event": "command", "item": "L1", "phase": "land"}
+{"t": 11.56, "event": "command", "item": "L1", "phase": "release"}
+{"t": 11.734, "event": "clear", "item": "L1"}
+{"t": 11.76, "event": "command", "item": "R1", "phase": "throat"}
+{"t": 11.88, "event": "command", "item": "L1", "phase": "retreat"}
+{"t": 12.018, "event": "gate", "item": "R1", "height_mm": 93.8}
+{"t": 12.034, "event": "credit", "item": "L1"}
+{"t": 12.42, "event": "command", "item": "L2", "phase": "approach"}
+{"t": 12.44, "event": "command", "item": "R1", "phase": "outbound"}
+{"t": 12.744, "event": "entered", "item": "R1"}
+{"t": 13.58, "event": "command", "item": "R1", "phase": "land"}
+{"t": 13.64, "event": "command", "item": "L2", "phase": "lower"}
+{"t": 14.26, "event": "command", "item": "R1", "phase": "release"}
+{"t": 14.28, "event": "command", "item": "L2", "phase": "grasp"}
+{"t": 14.434, "event": "clear", "item": "R1"}
+{"t": 14.454, "event": "contact", "item": "L2"}
+{"t": 14.58, "event": "command", "item": "R1", "phase": "retreat"}
+{"t": 14.6, "event": "command", "item": "L2", "phase": "lift"}
+{"t": 14.734, "event": "credit", "item": "R1"}
+{"t": 15.12, "event": "command", "item": "R2", "phase": "approach"}
+{"t": 15.26, "event": "command", "item": "L2", "phase": "inbound"}
+{"t": 16.48, "event": "command", "item": "R2", "phase": "lower"}
+{"t": 16.92, "event": "command", "item": "L2", "phase": "throat"}
+{"t": 17.12, "event": "command", "item": "R2", "phase": "grasp"}
+{"t": 17.178, "event": "gate", "item": "L2", "height_mm": 93.8}
+{"t": 17.294, "event": "contact", "item": "R2"}
+{"t": 17.44, "event": "command", "item": "R2", "phase": "lift"}
+{"t": 17.6, "event": "command", "item": "L2", "phase": "outbound"}
+{"t": 17.766, "event": "entered", "item": "L2"}
+{"t": 18.1, "event": "command", "item": "R2", "phase": "inbound"}
+{"t": 18.22, "event": "command", "item": "L2", "phase": "land"}
+{"t": 18.9, "event": "command", "item": "L2", "phase": "release"}
+{"t": 19.076, "event": "clear", "item": "L2"}
+{"t": 19.22, "event": "command", "item": "L2", "phase": "retreat"}
+{"t": 19.346, "event": "credit", "item": "L2"}
+{"t": 19.8, "event": "command", "item": "R2", "phase": "throat"}
+{"t": 20.058, "event": "gate", "item": "R2", "height_mm": 93.8}
+{"t": 20.48, "event": "command", "item": "R2", "phase": "outbound"}
+{"t": 20.638, "event": "entered", "item": "R2"}
+{"t": 21.08, "event": "command", "item": "R2", "phase": "hold"}
+{"t": 29.0, "event": "deadline", "missing": ["R2"]}
