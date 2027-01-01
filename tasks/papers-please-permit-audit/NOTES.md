@@ -8,7 +8,7 @@ Not shown to a maintainer yet. The proposal is a draft, and it waits for the own
 
 ## Single rounds while building
 
-One round each, on one CPU core. They show that the parts work and nothing more.
+One round each, on one CPU core. They show that the parts work and nothing more. Their recordings are in `results/first_rounds/`. `table.py` in that folder reads them and writes `rounds.csv`, which holds every number below. `computer_time.csv` tells how long the computer took for each round. None of them took more than 64 MB of memory.
 
 | Plan | Rules | Seed 1 | Seed 2 | Seed 3 |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ One round each, on one CPU core. They show that the parts work and nothing more.
 | Both stamps on every passport | all on | lost, 3 citations | lost, 2 citations | lost, 1 citation |
 | All green | all on | lost, 3 citations | lost, 4 citations | lost, 5 citations |
 
-No camera saw any printed part of a permit while its passport lay on it. `tests/test_reset.py` checks this for one traveller. An earlier version of the task had five travellers, and there the same plans ended in the same way on seeds 1 to 3.
+No camera saw any printed part of a permit while its passport lay on it. `rounds.csv` has this for all of these rounds, and `tests/test_reset.py` checks it for one traveller. An earlier version of the task had five travellers, and there the same plans ended in the same way on seeds 1 to 3.
 
 ## Done
 

@@ -13,7 +13,8 @@ Each traveller who is judged right gives the same share of 100 points, and `comp
 5. [interface.py](interface.py) is the way in for a model: pictures and numbers come out, and tools go in. [by_tools.py](by_tools.py) plays a level through it.
 6. `results/trials.csv` will have a row for every trial of the four conditions, 80 seeds each. `results/extra.csv` will have five more conditions on the same seeds, for which the table of the Skill has no row. [extra.py](extra.py) plays them. Both are still to come, see [Results](#results).
 7. `results/rounds/` will hold recordings, and `results/machine.json` the computer that played the tables.
-8. [look/](look) dresses the level as a booth on a winter day, and [film.py](film.py) turns a recording into a video. Only pictures use them, and the trials never do.
+8. `results/first_rounds/` holds the single rounds on seeds 1 to 3 from the building of the task, with the numbers read from them. They are no result.
+9. [look/](look) dresses the level as a booth on a winter day, and [film.py](film.py) turns a recording into a video. Only pictures use them, and the trials never do.
 
 ## Task
 
