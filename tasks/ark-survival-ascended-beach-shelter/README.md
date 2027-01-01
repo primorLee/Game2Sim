@@ -9,7 +9,7 @@ A mobile Franka Emika Panda manipulator must gather **four driftwood timber/that
 ## Task
 
 - Task ID: `ark-survival-ascended-beach-shelter`
-- Proposal: pending (linked upon issue creation)
+- Proposal: [#154](https://github.com/primorLee/Game2Sim/issues/154)
 - Authors, three at most, and what each one did:
   - Junhao Chen — game rule extraction, MuJoCo 4.2.0 tropical beach-shelter scene & pure-physics robot controller, procedural layout generator & invariant scanner, plans, unit tests, trial verification, and video rendering
 - Others who helped: None
@@ -61,7 +61,11 @@ python skills/game2sim/scripts/check_task.py tasks/ark-survival-ascended-beach-s
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `win` | — | — | — | — | — |
+| Winning plan | `win` | 16/16 | 0 | 164.88 | 800 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 12.87 | 0 | 0 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 133 | 800 | 100 |
+| Shortcut | `shortcut` | 0/16 | 16 | 180 | 550 | 68.75 |
+| Winning plan, new seeds | `win` | 16/16 | 0 | 164.52 | 800 | 100 |
 <!-- /results -->
 
 - Videos: [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/ark-survival-ascended-beach-shelter-v1/win.mp4) · [Losing trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/ark-survival-ascended-beach-shelter-v1/lose.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/ark-survival-ascended-beach-shelter-v1/recordings.zip)
