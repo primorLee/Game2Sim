@@ -2,6 +2,10 @@
 
 One simulated mobile gripper loads five parcels into a single bay. The benchmark tests whether route choice under time pressure changes the outcome when the reference controller and the lifting sequence are fixed.
 
+![A lifted carton at the loading dock](results/media/detail.jpg)
+
+[Pickup row](results/media/pickup.jpg) · [Robot camera](results/media/ego.jpg) · [Wide view](results/media/overview.jpg)
+
 ## Task
 
 - Task ID: `moving-out-2-parcels`
@@ -16,7 +20,11 @@ One simulated mobile gripper loads five parcels into a single bay. The benchmark
 
 A force-limited Cartesian gripper rides on an ideal omnidirectional chassis. A position constraint drives the chassis; wheel slip, steering and tipping are simplified. Jaw joints and box contact are simulated. There is no box constraint or box teleport. Reference scripts use seeded pickup coordinates. An external policy gets an egocentric image and the scoreboard and acts through relative `drive`, `grasp`, `place` and `wait` tools. No model has been evaluated.
 
-The task uses PyBullet DIRECT with TinyRenderer. On Linux use Python 3.11 and `python -m pip install -r env/requirements.txt` from this folder. On Windows without MSVC use conda-forge, for example `conda create -n game2sim-parcels -c conda-forge python=3.12 pybullet=3.25 numpy` followed by `conda activate game2sim-parcels`. The reported trials were generated on Windows CPU using the conda-forge package. Linux CI replay is pending.
+The task uses PyBullet DIRECT. The loading apron and stored pallet have physical boundaries. The wheels, mast details, window, pallet straps and shipping labels are visual. Cameras model a rigid mount and the simulated clock pauses between external calls. On Linux use Python 3.11 and `python -m pip install -r env/requirements.txt` from this folder. On Windows without MSVC use conda-forge, for example `conda create -n game2sim-parcels -c conda-forge python=3.12 pybullet=3.25 numpy` followed by `conda activate game2sim-parcels`. The reported trials were generated on Windows CPU using the conda-forge package. Linux CI replay is pending.
+
+### Camera setup
+
+The simulation and replay only need the physics dependencies. For the detailed camera images in the videos, also run `python -m pip install -r view/requirements.txt` in this folder. The offscreen renderer reads the same body transforms as the contact detectors. On headless Linux use Mesa EGL with llvmpipe (`libegl1`, `libgl1-mesa-dri` and `LIBGL_ALWAYS_SOFTWARE=1`). Windows uses the available OpenGL 3.3 driver. The submitted videos used software rendering on Windows. Without the optional rendering packages the policy sees the simpler Bullet geometry via TinyRenderer.
 
 ## Run it
 
@@ -49,7 +57,7 @@ with Session(seed=200) as episode:
     ob = episode.act("place")
 ```
 
-From the task folder, install Pillow and imageio-ffmpeg to render CPU video:
+Render the reference videos from the task folder:
 
 ```bash
 python -m pip install 'Pillow>=10.1' imageio-ffmpeg
