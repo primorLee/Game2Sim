@@ -2,6 +2,14 @@
 
 Meridian Bank is an original layout. The implementation uses no PAYDAY art, maps, recordings, sounds, code or logos. All downloaded files stay in the ignored `downloads/` directory. The repository contains source, state logs and a short preview.
 
+## Public release dataset (`v1`)
+
+The rendered evidence videos (`win.mp4`, `lose.mp4`), four 1280×720 RTX plates (`issue_01..04_*.png`), and one full state recording for every declared seed (`recordings/wait_in_cover_and_haul-{0..15}.json.gz`) are hosted publicly under Apache-2.0 at [`lyang116/payday-2-vault-loot`](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/tree/v1):
+
+```bash
+hf download lyang116/payday-2-vault-loot --repo-type dataset --revision v1 --local-dir tasks/payday-2-vault-loot/downloads
+```
+
 ## Reproduce the assets
 
 From the task directory, in the simulator's Python environment, run `python -m env.get_assets`. The [manifest](env/assets.json) lists 30 entries and 66 downloaded files, including the USD dependencies. For each file it specifies the HTTPS source, local name, byte count, MD5 and optional ZIP member. The unpacked input files total 73,895,979 bytes. Running the command again checks complete files and resumes missing ones. The optional `PD2_REAL` directory replaces the default asset cache for surfaces, models, sky and fonts.
@@ -42,4 +50,4 @@ The robot is **Clearpath Ridgeback + Franka Emika Panda** with a Franka Hand. [T
 
 The USD package contains the root, `Materials/Materials.usd`, `configuration/ridgeback_franka_robot_schema.usd` and eleven files in `Props/` for links 0–7, the hand and two fingers. Each of the fourteen has its own manifest entry. The official robot and bundled shaders retain NVIDIA's terms.
 
-The remaining architecture, van, turntable camera, lever, shutter, emitters and bags are generated locally. The simulator launch, USD stage, geometry, material and sensor helpers adapt Apache-2.0 Game2Sim code from `repo-arctic-station` and the kitchen task. The film encoder and preview builder reuse the kitchen workflow. All imports resolve inside this task or its declared dependencies.
+The remaining architecture, van, turntable camera, lever, shutter, emitters and bags are generated locally. The simulator launch, USD stage, geometry, material and sensor helpers adapt Apache-2.0 Game2Sim code from `repo-arctic-station`. All imports resolve inside this task or its declared dependencies.

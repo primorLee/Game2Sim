@@ -80,7 +80,7 @@ python -m env.highlights
 python audit.py media
 ```
 
-The [wide view](downloads/issue_01_whole_scene.png) opens the near wall for inspection. The [detail plate](downloads/issue_02_objects_closeup.png) combines three close-ups. The [work view](downloads/issue_03_robot_at_work.png) captures the first lift. The [sensor plate](downloads/issue_04_robot_camera.png) puts native head images on the left and wrist images on the right at two instants. All four are 1280 × 720.
+The [wide view](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/resolve/v1/issue_01_whole_scene.png) opens the near wall for inspection. The [detail plate](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/resolve/v1/issue_02_objects_closeup.png) combines three close-ups. The [work view](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/resolve/v1/issue_03_robot_at_work.png) captures the first lift. The [sensor plate](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/resolve/v1/issue_04_robot_camera.png) puts native head images on the left and wrist images on the right at two instants. All four are 1280 × 720.
 
 The media audit uses FFprobe and FFmpeg to decode the films and compare the six scoreboard fields with the state log on every frame. Run it with the same Pillow text layout engine used for rendering. These films used RAQM. If the glyph positions differ across machines, check `python -c "from PIL import features; print(features.check('raqm'))"` and make the FriBidi library visible to Pillow.
 
@@ -110,13 +110,13 @@ Running all 64 trials again at [twice the physics rate](results/timestep.csv) pr
 
 A fresh replay on the same host reproduced all 68 rows, including losses and extra layouts. Every compressed state log matched its [SHA-256 digest](results/recordings.sha256) byte for byte. [Verification commands](NOTES.md#reproducing-the-checks) cover both the two requested wins and the complete table.
 
-- Videos: [Win](downloads/win.mp4) · [Loss](downloads/lose.mp4). The MP4s and four stills are local outputs in `downloads/`. The [win](results/games/win-0.json.gz) and [loss](results/games/lose-0.json.gz) state logs and [animated preview](results/win.webp) travel with the repository.
+- Videos: [Win](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/resolve/v1/win.mp4) · [Loss](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/resolve/v1/lose.mp4). Both MP4s, the four stills, and one full state recording per declared seed (`0–15`) are archived at fixed revision `v1` in [`lyang116/payday-2-vault-loot`](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/tree/v1) (see [ASSETS.md](ASSETS.md) for the download command). The [win](results/games/win-0.json.gz) and [loss](results/games/lose-0.json.gz) state logs and [animated preview](results/win.webp) travel with the repository.
 - Compare the films at 00:07.79 when the cautious robot stops. The guard catches the rushing robot at 00:09.29. In the win, look for the latch at 00:23.92, the first lift at 00:32.79, the first delivery at 00:44.08 and the fifth at 02:32.12.
 - The two films cover the full simulation time with marked fast-forward segments and a two-second terminal hold. Exterior cutaways are for review. The inset is a mounted camera with the bank intact. The simulation clock excludes policy thinking time.
 - The [trial table](results/trials.csv) records starts, revisions and trace paths. [Handling measurements](results/handling.csv) and [replay digests](results/replay.csv) are computed independently from the 20 Hz state logs. Only simulation was tested. The game sources describe the premise. No original-game trials, real-hardware trials or vision-policy success rates are claimed.
 
 ## Work record
 
-The task owner supplied the design, acceptance criteria and compute access. Codex implemented the environment, controls, assets, tests and rendering, ran the experiments and inspected the outputs. The Game2Sim team's review motivated a named commercial robot. Their Arctic Station task and the kitchen benchmark informed the implementation. Human hours were not logged. Independent human verification remains open.
+The task owner supplied the design, acceptance criteria and compute access. Codex implemented the environment, controls, assets, tests and rendering, ran the experiments and inspected the outputs. The Game2Sim team's review motivated a named commercial robot. Their Arctic Station reference task informed the implementation. Human hours were not logged. Independent human verification remains open.
 
 Early tests exposed excessive motion at the bag base during braking and overly fast finger commands. The final controller uses flat rubber pads, slower finger ramps and bounded yaw acceleration. [Measurements and limitations](NOTES.md) include the outlying cases and the difference between drive effort and a contact impulse.
