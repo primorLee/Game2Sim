@@ -625,6 +625,16 @@ class AquarqExtractionEnv:
         if direct:
             path = [start_xy, tuple(target_xy)]
         else:
+            dyn_obs = list(extra_obstacles) if extra_obstacles else []
+            if not self.game.rule_on("glyphid_patrol"):
+                gxy = self.visible_glyphid_state()["xy"]
+                dyn_obs.append((gxy[0] - 0.36, gxy[1] - 0.36, gxy[0] + 0.36, gxy[1] + 0.36))
+            if self.held_aquarq is not None:
+                # Carried Aquarq rides at z~0.40 m, ~0.53 m ahead of base center: pad tall basalt pillars by +0.24 m
+                for pil in self.layout["pillars"]:
+                    px, py = pil["pos"]
+                    hx, hy = pil["half"]
+                    dyn_obs.append((px - hx - 0.24, py - hy - 0.24, px + hx + 0.24, py + hy + 0.24))
             clr = ROBOT_CLEARANCE_LOADED if self.held_aquarq is not None else ROBOT_CLEARANCE_FREE
             path = shortest_path_2d(
                 start_xy,
@@ -632,7 +642,7 @@ class AquarqExtractionEnv:
                 self._obs_static,
                 clearance=clr,
                 step=0.22,
-                extra_obstacles=extra_obstacles,
+                extra_obstacles=dyn_obs or None,
             )
             if path is None:
                 path = shortest_path_2d(start_xy, target_xy, self._obs_static, clearance=0.38, step=0.22)

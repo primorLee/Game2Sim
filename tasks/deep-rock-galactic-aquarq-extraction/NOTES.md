@@ -43,6 +43,9 @@ Work log for `deep-rock-galactic-aquarq-extraction` (*Deep Rock Galactic* — Po
 7. **Early ballistic throw (`hurl_aquarq`) landed short at `y = -1.00 m` and first visual renders washed out green/amber colors to white**:
    - *Cause*: Initial throw standoff (`hcy - 1.38`) fell `0.35 m` short of `hopper_aabb`, and combined diffuse light sum (`> 2.0`) clipped MuJoCo OpenGL fixed-function lighting to white.
    - *Fix*: Calibrated throw line to `hcy - 0.90` with `20`-step Panda arm whip releasing at step `14` (`~1.44 m/s`, cleanly triggering `aquarq_thrown` ON and landing `39/40` throws inside the hopper when OFF). Cut cavern lighting to moody Hoxxes IV exposure, replaced overlapping cone rays with seamless non-overlapping concentric arc bands, and moved the Praetorian glow light aft of its dark chitin carapace.
+8. **`lose_rule_off` snagged its carried Aquarq crystal on `pillar_nw`/`pillar_ne` on 4/16 declared seeds (`102, 106, 108, 111`)**:
+   - *Cause*: In `Q_CARRY`, the held Aquarq rides at `z ~ 0.40 m` and extends `~0.53 m` ahead of the rover base center (`0.47 m` arm reach + `0.06 m` crystal half-width), exceeding the initial `0.46 m` base-only A* clearance when cutting tight corners around tall basalt cover pillars.
+   - *Fix*: Added `+0.24 m` loaded A* padding around the four tall basalt cover pillars (`0.70 m` effective carried clearance while keeping low `0.14 m` mineral pockets at `0.46 m`) plus dormant Glyphid hull avoidance when `glyphid_patrol` is off. `lose_rule_off` jumped immediately to **16/16 (100%)** (`126.2–135.2 s`).
 
 ## Shortcut rule-off verification (`--off aquarq_thrown`)
 
