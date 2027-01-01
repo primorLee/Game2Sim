@@ -4,7 +4,7 @@ A wheeled manipulator moves six books from the back of a workbench to the front.
 
 ## Task
 
-[Proposal #25](https://github.com/primorLee/Game2Sim/issues/25) · `a-little-to-the-left-book-orders` · proposed for Understanding mechanisms. One run has **six reversible placement sub-goals** and **five action types** (drive, grasp, lift, carry, place). The final order determines binary success. The benchmark adds partial credit for current placements. See [rule sources and changes](RULES.md), [assets](ASSETS.md) and [measurements](NOTES.md). Scope and classification await review.
+[Proposal #25](https://github.com/primorLee/Game2Sim/issues/25) · `a-little-to-the-left-book-orders` · Understanding mechanisms. One run has **six reversible placement sub-goals** and **five action types** (drive, grasp, lift, carry, place). The final order determines binary success. The benchmark adds partial credit for current placements. See [rule sources and changes](RULES.md), [assets](ASSETS.md) and [measurements](NOTES.md). The [maintainer confirmed](https://github.com/primorLee/Game2Sim/issues/25#issuecomment-8276535231) this scope, category and count. We use one six-book arrangement.
 
 ## Environment
 
@@ -13,6 +13,10 @@ MuJoCo 3.3.7 simulates four driven wheels, a free chassis, a sliding arm and lif
 The reference scripts use initial object geometry. For a camera policy, replace `decide(tools)` in [vision.py](policies/vision.py). The survey RGB image is 960 × 720. Bench and hand RGB are 480 × 360. The supplied agent uses only two survey exposures with the arm in different positions. It knows the four registration points, slot layout, binding design, available lengths and height rule. It receives no seed or object metadata through `tools.observe()`. The Python interface is a convention, not a security boundary.
 
 Commands block until finished. Use `drive(x,y)`, `lift(z)`, `grip(half_gap)`, `transfer(x,y,dest_x,dest_y)` and `wait(seconds)`. Distances are meters relative to the tabletop center. Positive y points to the rear. Bay centers run from x = −0.30 to 0.30 in steps of 0.12 at y = −0.115. Time pauses during inference. Return to submit.
+
+### Scene sample for review
+
+[Room corner](media/corner.jpg) · [Wrist camera](media/hand.jpg) · [Bench camera](media/bench.jpg). These are MuJoCo renders of the same seed-0 win at 1.40 s, before the first pinch. The room, lighting and more detailed bindings are a proposed visual update in `corner.py`. Only the videos and results below represent the evaluated environment. To regenerate the sample, run `python corner.py` in this task folder after the seed-0 replay. The renderer requires OpenGL. The two robot camera views use the original camera poses with a higher output resolution.
 
 ## Run it
 
@@ -70,8 +74,8 @@ Replays overwrite local recordings by plan, seed and switch. Audit after all pro
 
 The separate thickness plan completed 16/16 trials. [Physical audit](results/physical-audit.csv) · [Perception](results/vision.csv) · [Motion and failures](results/diagnostics.csv) · [Main trials](results/trials.csv) · [Event traces](results/traces).
 
-The [v3 archive](evidence/book-orders-v3.zip) holds one full win for each declared seed with a [checksum manifest](evidence/manifest.csv). Extract from this directory with `unzip -n evidence/book-orders-v3.zip 'recordings/*'`. A public dataset URL is pending. The local replay on the same machine matched all 64 main trials. Independent reproduction is pending.
+The [v3 archive](evidence/book-orders-v3.zip) holds one full win for each declared seed with a [checksum manifest](evidence/manifest.csv). Extract from this directory with `unzip -n evidence/book-orders-v3.zip 'recordings/*'`. The archive travels with the task. Use the link at a fixed commit to obtain an immutable copy. The local replay on the same machine matched all 64 main trials. Independent reproduction is pending.
 
 ## Work record
 
-@luomingshuang selected the problem and approved the workbench design. Codex assisted with research, implementation, evaluation, rendering and writing. Human hours, final authorship and manual verification are pending. No direct core-team assistance. [Notes](NOTES.md) cover early failures, limits and measurements. Direct verification in the original game is pending.
+@luomingshuang selected the problem and approved the workbench design. Codex assisted with research, implementation, evaluation, rendering and writing. Human hours, final authorship and manual verification are pending. The maintainer confirmed scope and requested a visual sample. No implementation assistance from the core team. [Notes](NOTES.md) cover early failures, limits and measurements. Direct verification in the original game is pending.

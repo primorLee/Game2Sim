@@ -2,6 +2,8 @@
 
 ## Rules
 
+The [maintainer confirmed the scope and sub-goal count](https://github.com/primorLee/Game2Sim/issues/25#issuecomment-8276535231). We chose a single arrangement because it lets us compare height, thickness and a distractor on the exact same reset. The two ordering cues come from written accounts of play. The six placements are benchmark progress, with no claim that the original game awards points for partial arrangements.
+
 | Event | Source and original | Here | Why |
 |---|---|---|---|
 | Finish a book arrangement | [Chapter 1 guide](https://gamepretty.com/a-little-to-the-left-all-puzzles-guide-multiple-solutions-only/) describes height and width. [Community discussion](https://steamcommunity.com/app/1629520/discussions/0/598531396876670108/) corroborates the two cues in a daily puzzle. | Strictly monotone by long spine dimension or visible spine width, in either direction. | Two families of valid solutions. Orientation, direction and the specific edition require gameplay verification. |
