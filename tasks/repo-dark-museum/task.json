@@ -1,0 +1,15 @@
+{
+  "id": "repo-dark-museum",
+  "game": "R.E.P.O.",
+  "part": "Fetch exhibits out of a dark museum past laser beams that go on and off, and past a guard that only hears",
+  "ability": "Understanding mechanisms",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "Isaac Sim 5.1.0 with Isaac Lab 2.3.2",
+  "trial": "env.trial:run",
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "plans": {"win": "wait_for_the_gap", "lose": "straight_through", "shortcut": "one_dock"},
+  "tested_rule": "lasers_hurt",
+  "why_no_rule_off": "",
+  "prohibited_events": ["through_a_wall"],
+  "on_github": null
+}

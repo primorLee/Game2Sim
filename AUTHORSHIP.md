@@ -56,7 +56,7 @@ You confirm your name, your affiliation, and what you did, correct what is wrong
 
 The list of authors of round 1 closes one day after the round. For this round, send your details with your pull request, answer within a day, and create a profile on [OpenReview](https://openreview.net/) now, because a new profile can take two weeks to be activated.
 
-If we ever change this page, the change applies only to tasks that are proposed after it. It last changed on 1 January 2027, when the points and the two rounds came in.
+The newest version of this page applies to every task, also to those proposed earlier. It last changed on 1 January 2027, when the points and the two rounds came in.
 
 ## Questions and disputes
 

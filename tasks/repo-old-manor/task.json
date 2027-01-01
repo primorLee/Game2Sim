@@ -1,0 +1,15 @@
+{
+  "id": "repo-old-manor",
+  "game": "R.E.P.O.",
+  "part": "Push a piano, a coffin and a clock on castors through a narrow house, and get all of each inside the edge of a platform",
+  "ability": "Careful handling",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "Isaac Sim 5.1.0 with Isaac Lab 2.3.2",
+  "trial": "env.trial:run",
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "plans": {"win": "all_the_way_in", "lose": "stop_at_the_count", "shortcut": "small_things_only"},
+  "tested_rule": "edge_is_crushed",
+  "why_no_rule_off": "",
+  "prohibited_events": ["through_a_wall"],
+  "on_github": null
+}
