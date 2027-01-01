@@ -12,6 +12,7 @@ import argparse
 import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 import trials
@@ -112,6 +113,11 @@ def look_at_plans(task, problems, remarks):
 
 def look_at_rows(folder, task, rows, problems, remarks):
     wanted = trials.conditions_of(task)
+    # Replay indexes by this key, while the summary counts every row.
+    counts = Counter((r["condition"], *trials.key(r)) for r in rows)
+    for (condition, seed, trial), count in counts.items():
+        if count > 1:
+            problems.append(f"duplicate result for {condition} seed {seed} trial {trial}: {count} rows in trials.csv")
     other = sorted({r["condition"] for r in rows if r["plan"] != wanted[r["condition"]][0]})
     if other:
         problems.append(f"the table holds another plan than task.json for {', '.join(other)}. Play the trials again")

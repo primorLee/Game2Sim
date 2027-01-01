@@ -133,6 +133,17 @@ class Scripts(unittest.TestCase):
         for what in ("names no plan for lose", "names one plan twice", "names no tested_rule", "3 traces are missing", "tests/ holds no file"):
             self.assertIn(what, said)
 
+    def test_repeated_rows_are_not_independent_trials(self):
+        self.assertEqual(self.play("--repeats", "2")[0], 0)
+        code, said = self.check("--write", "--strict")
+        self.assertEqual(code, 0, said)
+        table = self.toy / "results" / "trials.csv"
+        rows = trials.read_rows(table)
+        trials.write_rows(table, rows + [rows[0]])
+        code, said = self.check("--write", "--strict")
+        self.assertNotEqual(code, 0, said)
+        self.assertIn("duplicate result for win seed 0 trial 0", said)
+
     def test_seeds_that_change_nothing_are_found(self):
         self.swap("env/trial.py", "place.World(seed)", "place.World(0)")
         self.play()
