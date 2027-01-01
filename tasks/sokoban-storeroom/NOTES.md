@@ -8,7 +8,6 @@ For the next person or assistant who works on this folder.
 - Winning plan: the places in the storeroom first. Losing plan: the nearest place first. Shortcut: block the doorway and pull the crate out again.
 - Hard part: a push is final, and the tempting place is the wrong one.
 - Left out: undo, restart, and the maps of the game.
-- The proposal is not posted yet.
 
 ## Measurements of the robot
 
@@ -21,22 +20,25 @@ For the next person or assistant who works on this folder.
 
 ## Done
 
-- Scene, robot, detectors, three plans, tests, the finished look, and the results table.
+- Scene, robot, detectors, three plans, tools for a model, tests, the finished look, and the results table.
 
 ## The look
 
 - `env/look.py` only draws. It hides the plain boxes (group 3) and puts shapes without mass and contact in their place. `build(level, plain=True)` gives the boxes, and `tests/test_look.py` compares the physics of both.
 - It is made for Filament, the second renderer of MuJoCo, which knows relief and roughness. The classic renderer shows the same shapes with colors only. `tools/picture.py` and `tools/video.py` draw with Filament. They need Python 3.12, and a graphics card with Vulkan.
+- The racks, cartons, drums, pallets, and the walls of the hall around the room are only drawn. They stand behind the walls of the level, where nothing gets to.
 - The lamps are the only source of light. Filament computes no light thrown back by walls, so a faint even light stands in for it (`BACK`).
 - The fingers and the handles meet boards that lie in the contact faces. The planks between them lie 8 mm deeper.
 
 ## Open
 
-- Proposal, authors, and who verified the work.
-- A camera for policies that see pictures.
+- The link to the proposal, and the dataset with the recordings.
+- Two crates at once, diagonal moves, and dragging past the side were attacked in physics with two or three crates and no door. The detectors are the same since then, and these attacks were not repeated. The attack on a blocked doorway was: on seeds 900-916 random strokes freed the crate in 17 of 17 levels, each time after `pulled` was reported.
 
 ## Failed, and why
 
+- Two or three crates and no door: too short, with 3 or 4 sub-goals and only driving and pushing.
+- A door handle at 0.56 m: the lowered hand ran into it whenever the robot stood before the open door. At 0.97 m it is above the handles of the crates and above the hand.
 - A straight bay instead of a storeroom behind a doorway: a crate on the front place can be pushed one place deeper, so nothing was final. A search over all pushes found it.
 - A doorway without a frame: the robot pushed the crate through and dragged it aside with its fingertips.
 - A ceiling over the doorway, so that no arm reaches the top of a crate: with a gap of 2 cm the fingers still got in and dragged the crate back by 2 to 3 cm per stroke. It was taken out. The detector `pulled` stops the trial instead.
