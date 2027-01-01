@@ -27,14 +27,20 @@ class Board:
         self.man = ahead
         self.game.tick(1.0)
 
+    def play(self, steps):
+        """Plays moves one after the other. Returns False when the level is over before the last one."""
+        for move in steps:
+            self.do(move)
+            if self.game.over:
+                return False
+        return True
 
-def play(order, seed, crates=2, off=()):
-    """Plays an order of places until the level is over or no move helps. Returns the board."""
-    from policies.plans import follow
+    def say(self, event, **facts):
+        self.game.tell(event, **facts)
 
+
+def play(plan, seed, crates=2, off=()):
+    """Plays a plan until it ends. Returns the board."""
     board = Board(seed, crates, off)
-    for move in follow(order, board):
-        board.do(move)
-        if board.game.over:
-            break
+    plan(board)
     return board

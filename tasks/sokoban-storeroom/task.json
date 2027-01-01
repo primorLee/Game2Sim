@@ -10,28 +10,11 @@
   },
   "simulator": "MuJoCo 4.1.0",
   "trial": "env.trial:run",
-  "seeds": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15
-  ],
+  "seeds": [800, 801, 802, 803, 804, 805, 806, 807, 808, 809, 810, 811, 812, 813, 814, 815, 816, 817, 818, 819, 820, 821, 822, 823, 824, 825, 826, 827, 828, 829, 830, 831],
   "plans": {
     "win": "farthest_first",
     "lose": "nearest_first",
-    "shortcut": "TODO"
+    "shortcut": "pull_it_back"
   },
   "tested_rule": "no pulling",
   "why_no_rule_off": "",
@@ -44,7 +27,8 @@
   "on_github": {
     "python": "3.12",
     "setup": [
-      "pip install -r env/requirements.txt"
+      "pip install -r env/requirements.txt",
+      "python env/get_robot.py"
     ]
   }
 }

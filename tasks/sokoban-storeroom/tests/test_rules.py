@@ -5,7 +5,7 @@ import unittest
 from env import level
 from env.flat import play
 from env.rules import BREAKS, RULES, Game
-from policies.plans import farthest_first, nearest_first
+from policies.plans import farthest_first, nearest_first, pull_it_back
 
 SEEDS = range(7000, 7100)
 
@@ -51,6 +51,9 @@ class Rules(unittest.TestCase):
             game.happen(event, crate=0)
             self.assertFalse(game.over, event)
 
+    def test_every_forbidden_move_has_its_rule(self):
+        self.assertEqual(BREAKS, {"pulled": "no pulling", "pushed two at once": "one at a time", "moved diagonally": "no diagonals"})
+
     def test_a_tipped_crate_stops_the_level(self):
         game = Game(off=list(RULES))
         game.happen("tipped over", crate=0)
@@ -93,6 +96,13 @@ class Moves(unittest.TestCase):
         self.assertEqual(self.after(((1, 0),), (0, 0), frame=frame), {})
         self.assertIn(("walk", (1, 0)), self.after((), (1, 0), frame=frame))
 
+    def test_no_pull_through_the_frame(self):
+        frame, free = frozenset(((1, 0), (2, 0))), frozenset((x, 0) for x in range(5))
+        self.assertNotIn(("pull", (-1, 0)), self.after(((2, 0),), (1, 0), pull=level.HANDLES, free=free, frame=frame))
+
+    def test_handles_are_on_two_faces_only(self):
+        self.assertEqual(set(level.HANDLES), {(1, 0), (-1, 0)})
+
     def test_there_are_four_directions(self):
         square = frozenset((x, y) for x in range(3) for y in range(3))
         self.assertEqual({d for _, d in self.after((), (1, 1), free=square)}, {(1, 0), (-1, 0), (0, 1), (0, -1)})
@@ -110,6 +120,20 @@ class Plans(unittest.TestCase):
                     lost = play(nearest_first, seed, crates)
                     self.assertFalse(lost.game.completed or lost.game.over)
                     self.assertTrue(play(nearest_first, seed, crates, off=["no pulling"]).game.completed)
+
+    def test_the_board_reports_pulls_and_empty_places(self):
+        board = play(nearest_first, 7000, off=["no pulling"])
+        told = [event["event"] for event in board.game.events]
+        self.assertIn("pulled", told)
+        self.assertEqual(told.count("left its place") + len(board.level.places), told.count("stored"))
+        self.assertIn("left its place", told)
+        self.assertEqual(told.count("pushed"), board.game.pushes)
+
+    def test_the_shortcut_is_stopped_by_its_rule_and_works_without(self):
+        for seed in SEEDS:
+            stopped = play(pull_it_back, seed)
+            self.assertEqual((stopped.game.completed, stopped.game.events[-1]["reason"]), (False, "no pulling"))
+            self.assertTrue(play(pull_it_back, seed, off=["no pulling"]).game.completed)
 
     def test_a_crate_in_the_doorway_is_final(self):
         """Not only the losing plan is stuck there: no legal moves at all complete the level."""

@@ -1,24 +1,42 @@
-"""The plans. They share the same search and the same skills, and differ in one decision: which storage place they fill first."""
+"""The plans. They share the same search and the same skills, and differ in one decision: which storage place they fill first.
 
-from env.level import search
+A plan is a function of the running trial. It reads `level`, `crates`, and `man` (the cells), which the screen of the game shows too, and
+calls play(). The same functions run on the board of env/flat.py, by the rules alone.
+"""
+
+from env.level import HANDLES, search
 
 
-def follow(order, world):
+def fill(world, places, pull=None):
     """Fills the places in the given order, one more at a time. After each one it searches again with every move there is, and it may
-    move crates that already stand on a place. It ends when no moves help."""
-    places = order(world.level)
+    move crates that already stand on a place. It pulls only where no pushes help, and it ends when no moves help."""
     for count in range(1, len(places) + 1):
-        steps = search(world.level, world.crates, world.man, places[:count], world.pull)
+        steps = search(world.level, world.crates, world.man, places[:count])
         if steps is None:
-            return
-        yield from steps
+            steps = search(world.level, world.crates, world.man, places[:count], world.pull if pull is None else pull)
+        if steps is None:
+            world.say("the plan stops", reason="no move helps")
+            return False
+        if not world.play(steps):
+            return False
+    return True
 
 
-def farthest_first(level):
+def farthest_first(world):
     """The winning decision: the storeroom first, the doorway last."""
-    return level.places[1:] + level.places[:1]
+    fill(world, world.level.places[1:] + world.level.places[:1])
 
 
-def nearest_first(level):
+def nearest_first(world):
     """The losing decision: the place nearest to the hall first, and that is the doorway."""
-    return level.places
+    fill(world, world.level.places)
+
+
+def nothing(world):
+    """Stands still until the level ends."""
+
+
+def pull_it_back(world):
+    """The shortcut: the losing order, and then the robot takes the crate in the doorway by its handle and pulls it out again, although the
+    rules forbid it. It works as soon as nobody enforces that rule."""
+    fill(world, world.level.places, pull=HANDLES)

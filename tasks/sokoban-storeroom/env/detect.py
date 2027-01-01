@@ -1,20 +1,17 @@
 """From motion to events. Needs no simulator, so it can be tested on its own.
 
-Feed these after every step of physics. They say that something happened. What it costs or earns is
-decided in rules.py. All of them follow one object, so make one for each.
+Feed these at a fixed rate. They see positions and nothing else, and they say that something happened. What it costs or earns is
+decided in rules.py.
 """
 
 import math
 
+CELL_M = 0.15  # a crate this close to the middle of a cell stands in it
+LEAST_M = 0.001  # a crate at rest trembles by less. Smaller motions wait here until they add up to this, so that none is lost
+
 
 class Held:
-    """A condition begins to count once it has been true for `start_s`, and stops once it has been false for `end_s`.
-
-    Placed      inside the area, let go of, and slower than 0.05 m/s
-    Picked up   off its support and in contact with the gripper
-    Pressed     the button is in by most of its travel
-    Noticed     seen() below, for as long as the character needs
-    """
+    """A condition begins to count once it has been true for `start_s`, and stops once it has been false for `end_s`."""
 
     def __init__(self, start_s=0.0, end_s=0.0):
         self.start_s, self.end_s = start_s, end_s
@@ -32,94 +29,67 @@ class Held:
         return "began" if self.on else "ended"
 
 
-class Hits:
-    """How hard an object is hit, as the change of its speed within `window_s` while something touches it.
+class Crate:
+    """Follows one crate. It adds up small motions, so that creeping does not hide a forbidden one. Going back and forth on the spot is none.
 
-    A rigid contact lasts a step or two, so its force grows when the time step shrinks. The change of
-    speed stays about the same. What an arm does on purpose takes much longer than the window.
-    What gravity adds is left out. With `turns`, a change of direction counts as well, as when a ball
-    bounces off a wall without losing speed.
+    pushed            it reached the middle of another cell, and the robot was behind it
+    pulled            it came 5 cm closer to the robot, told once until it reaches another cell
+    moved diagonally  it is off the lines of the grid in both directions by more than 12 cm
+    tipped over       it leans by more than 30 degrees, where a crate of this shape falls by itself
     """
 
-    def __init__(self, step_s, least, window_s=0.02, turns=False, gravity=(0.0, 0.0, -9.81)):
-        self.step_s, self.least, self.turns, self.gravity = step_s, least, turns, gravity
-        self.window = max(1, round(window_s / step_s))
-        self._past, self._peak, self._open = [], 0.0, 0
+    PULLED_M, OFF_M, LEAN = 0.05, 0.12, math.cos(math.radians(30))
 
-    def step(self, velocity, touched):
-        """Returns the change of speed in m/s, once for each hit of at least `least`, and otherwise 0."""
-        jolt, contact = 0.0, bool(touched)
-        for steps, (before, touched_before) in enumerate(reversed(self._past), start=1):
-            falling = [v + g * self.step_s * steps for v, g in zip(before, self.gravity)]
-            if contact:  # an object at rest does not fall, so the smaller change of the two is the right one
-                jolt = max(jolt, min(self._change(velocity, before), self._change(velocity, falling)))
-            contact = contact or touched_before
-        self._past = [*self._past, (tuple(velocity), bool(touched))][-self.window:]
-        if jolt >= self.least or self._open:
-            self._peak, self._open = max(self._peak, jolt), self._open + 1
-            if self._open > self.window:
-                peak, self._peak, self._open = self._peak, 0.0, 0
-                return peak
-        return 0.0
+    def __init__(self, x, y):
+        self.at, self.cell = (x, y), (round(x), round(y))
+        self._back, self._away, self._told = 0.0, 0.0, set()
 
-    def forget(self):
-        """Call this after you put the object somewhere else, because that is no hit."""
-        self._past, self._peak, self._open = [], 0.0, 0
+    def step(self, x, y, upright, robot):
+        """`upright` is the height of the unit vector that points up in the crate. Returns the events of this step."""
+        dx, dy = x - self.at[0], y - self.at[1]
+        wx, wy = x - robot[0], y - robot[1]
+        found = []
+        if math.hypot(dx, dy) >= LEAST_M:
+            self.at = (x, y)
+            away = (dx * wx + dy * wy) / max(math.hypot(wx, wy), 1e-9)
+            self._away += away
+            self._back = max(0.0, self._back - away)
+        if self._back > self.PULLED_M:
+            self._tell("pulled", found)
+        if min(abs(x - round(x)), abs(y - round(y))) > self.OFF_M:
+            self._tell("moved diagonally", found)
+        if upright < self.LEAN:
+            self._tell("tipped over", found)
+        cell = (round(x), round(y))
+        if cell != self.cell and math.dist((x, y), cell) < CELL_M:
+            if self._away > 0:
+                found.append("pushed")
+            self.cell, self._back, self._away = cell, 0.0, 0.0
+            self._told -= {"pulled", "moved diagonally"}
+        return found
 
-    def _change(self, now, before):
-        return math.dist(now, before) if self.turns else abs(math.hypot(*now) - math.hypot(*before))
-
-
-class Strikes:
-    """Counts the blows of a tool, as in mining or chopping. The tool has to come off before the next blow counts."""
-
-    def __init__(self, least_speed, apart_s=0.1):
-        self.least_speed, self.apart_s = least_speed, apart_s
-        self._free, self._before = math.inf, 0.0
-
-    def step(self, dt, touching, closing_speed):
-        """`closing_speed` is how fast the tool moves toward the target, in m/s. Returns True once per blow."""
-        # the contact has already slowed the tool in this step, so the step before counts too
-        blow = touching and self._free >= self.apart_s and max(self._before, closing_speed) >= self.least_speed
-        self._free = 0.0 if touching else self._free + dt
-        self._before = closing_speed
-        return bool(blow)
+    def _tell(self, event, found):
+        if event not in self._told:
+            self._told.add(event)
+            found.append(event)
 
 
-class Coverage:
-    """How much of a surface is done, as in washing, painting, or mowing. The surface is split into cells."""
+class Together:
+    """Two crates that move in the same half second. Adds up the way of the slower one, and fires once after 3 cm."""
 
-    def __init__(self, cells, need_s=0.0):
-        self.left, self.done, self.need_s = {cell: need_s for cell in cells}, set(), need_s
+    def __init__(self, places, least_m=0.03, window_s=0.5):
+        self.at, self.least_m, self.window_s = [tuple(p) for p in places], least_m, window_s
+        self.way, self._since, self._told = 0.0, 0.0, False
 
-    def step(self, dt, reached):
-        """`reached` are the cells the tool reaches now with nothing in between. Returns the cells that just got done."""
-        new = []
-        for cell in dict.fromkeys(reached):  # several rays on one cell count once
-            if cell in self.left:
-                self.left[cell] -= dt
-                if self.left[cell] <= 1e-9:
-                    del self.left[cell]
-                    self.done.add(cell)
-                    new.append(cell)
-        return new
-
-    def share(self):
-        return len(self.done) / (len(self.done) + len(self.left))
-
-
-def seen(eye, facing, target, reach, half_angle_deg, blocked=False):
-    """Whether a character sees a point. `blocked` tells whether something stands in between, from a ray test."""
-    line = [t - e for t, e in zip(target, eye)]
-    far = math.hypot(*line)
-    if blocked or far > reach:
+    def step(self, dt, places):
+        self._since += dt
+        if self._since + 1e-9 < self.window_s:
+            return False
+        moved = sorted(math.dist(a, b) for a, b in zip(self.at, places))
+        self.at, self._since = [tuple(p) for p in places], 0.0
+        if len(moved) > 1 and moved[-2] > 1e-4:  # half a second of trembling is less
+            self.way += moved[-2]
+        if self.way > self.least_m and not self._told:
+            self._told = True
+            return True
         return False
-    if far == 0:
-        return True
-    turn = sum(a * b for a, b in zip(line, facing)) / (far * math.hypot(*facing))
-    return turn >= math.cos(math.radians(half_angle_deg))
-
-
-def inside(point, low, high):
-    """Whether a point is inside a box given by two corners."""
-    return all(a <= p <= b for p, a, b in zip(point, low, high))
