@@ -17,6 +17,9 @@ def play(plan, seed, rules_off=()):
     except Finished:
         pass
     finally:
+        # A policy can stop between two 20 Hz snapshots, including a failed attempt.
+        if sim.game.tick != sim.frames[-1][0]:
+            sim.save("stop")
         if sim.renderer is not None:
             sim.renderer.close()
         from env.record import save
