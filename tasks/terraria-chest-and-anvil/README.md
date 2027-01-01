@@ -4,6 +4,15 @@ Stretch 3 smelts three batches of ore, makes a wooden chest and forges an anvil.
 
 ![Stretch 3 carrying ore to the furnace on seed 0](evidence/01-overview.png)
 
+## Watch the two trials
+
+| Seed 0 · MP4 | What to look for in the video | Recipes | Frames |
+|---|---|---:|---|
+| [Win · 202.45 s](https://raw.githubusercontent.com/ZSHYC/Game2Sim/00756c890cddfe10cbff0d6586e4e07ac3683130/recordings/terraria-chest-and-anvil/win.mp4) | At 1:46.75 the robot carries the second lead bar. The iron anvil forms at 3:07.35. | 5 / 5 | [24 stills](https://raw.githubusercontent.com/ZSHYC/Game2Sim/00756c890cddfe10cbff0d6586e4e07ac3683130/recordings/terraria-chest-and-anvil/win-sheet.png) |
+| [Loss · 191.40 s](https://raw.githubusercontent.com/ZSHYC/Game2Sim/00756c890cddfe10cbff0d6586e4e07ac3683130/recordings/terraria-chest-and-anvil/lose.mp4) | At 1:47.25 the robot carries an iron bar for the chest. The workbench rejects the mixed set at 3:08.35. | 4 / 5 | [24 stills](https://raw.githubusercontent.com/ZSHYC/Game2Sim/00756c890cddfe10cbff0d6586e4e07ac3683130/recordings/terraria-chest-and-anvil/lose-sheet.png) |
+
+Both videos show the entire trial at 1600 × 900, with a synchronized head camera. The clock on screen gives simulation time. [Events and video timestamps](results/video.json) · [Files and checksums](https://github.com/ZSHYC/Game2Sim/tree/00756c890cddfe10cbff0d6586e4e07ac3683130/recordings/terraria-chest-and-anvil)
+
 ## Task
 
 [Proposal #95](https://github.com/primorLee/Game2Sim/issues/95) · `terraria-chest-and-anvil` · Long-horizon planning · [Rules and sources](RULES.md) · [What changed](RULES.md#kept-changed-left-out)
@@ -73,6 +82,8 @@ python measure.py
 
 RGB requires the full [asset set](ASSETS.md) and Blender 4.5.3. Set `BLENDER` to its executable or put `blender` on the search path. A live `sensors(rgb=True)` call creates a private Cycles process on first use and renders 960 × 540 RGB from the model's D435i. The optical axes are rotated upright for the side mounting. The renderer reads a copy of the current configuration. It requires no previous trial. It is slow and intended for occasional observations.
 
+Run `python fetch_assets.py` and `python check_camera.py --seed 0` inside the task folder to inspect the live policy view without a recording. The [camera check](check_camera.py) saves `start.png` and `pan.png` under `preview/camera-0/`, before and after a 1.20 s turn toward the crafting mat. It verifies that capturing each image leaves the clock, score and robot telemetry unchanged.
+
 For stills and movies, start in the task folder with the two seed 0 recordings present. The compositor uses the DejaVu Sans, Sans Mono and Serif font families. Set `DEJAVU_DIR` if the system fonts are elsewhere.
 
 ```bash
@@ -104,7 +115,7 @@ The stills go to `preview/completed/`. Each movie uses its own `preview/movie-<p
 - Across 16 paired layouts, each losing run and its rule-off counterpart have identical recorded frames up to the decision, and identical commands at it. The intervention then creates a product where the ordinary recipe rejects the mixture. [All 21 possible chest pairs](tests/test_rules.py) also have a separate logical test.
 - The duplicate-bar attempt makes five placements with four distinct bars. It fails on every paired layout. A deliberately defective arrival counter lets the same script finish on all 16. The idle policy makes no products.
 - Development used the pilot layout and seeds in 35–50. Seeds 0–15 form the paired suite. The fixed controller was also run on 160–175 as a separate, previously unused test. The static scan covers 0–159. No training seeds or learned policy were used.
-- The two full videos are being rendered. The original-game inventories have not been tested in a game client. The robot has not been tested on hardware. These results describe scripted simulation only.
+- The original-game inventories have not been tested in a game client. The robot has not been tested on hardware. These results describe scripted simulation only.
 
 ## Work record
 
