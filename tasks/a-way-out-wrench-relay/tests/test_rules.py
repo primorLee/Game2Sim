@@ -81,7 +81,7 @@ class Rules(unittest.TestCase):
         g = Game()
         feed(g, 119.99, clear=False)
         self.assertFalse(g.over)
-        feed(g, 120)
+        feed(g, 119.9999999999)
         self.assertTrue(g.timed_out)
         self.assertEqual(g.score, 0)
         with self.assertRaises(ValueError):

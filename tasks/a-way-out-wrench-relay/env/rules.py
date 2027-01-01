@@ -57,7 +57,7 @@ class Game:
         if self.over:
             return
         self.seconds = round(seconds, 6)
-        if seconds >= NUMBERS["watchdog_s"]:
+        if self.seconds >= NUMBERS["watchdog_s"]:
             self.timed_out = True
             return self.finish("watchdog")
         if lost:
