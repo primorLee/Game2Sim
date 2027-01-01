@@ -356,7 +356,7 @@ def build_model(layout: dict, timestep: float = STEP_S) -> mujoco.MjModel:
     qual = vis.find("quality")
     if qual is None:
         qual = ET.SubElement(vis, "quality")
-    qual.set("shadowsize", "4096")
+    qual.set("shadowsize", "2048")
 
     # Replace Stretch 3 freejoint with planar (base_x, base_y, base_yaw) joints bounded by position actuators.
     world = root.find("worldbody")

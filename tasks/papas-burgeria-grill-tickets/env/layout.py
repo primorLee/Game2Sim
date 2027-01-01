@@ -13,7 +13,7 @@ TRAY_Z = COUNTER_Z + TRAY_THICK  # 0.586
 ITEM_DIMS: Dict[str, Tuple[float, float, float]] = {
     "bbun": (0.035, 0.035, 0.013),
     "patty": (0.034, 0.034, 0.013),
-    "topping": (0.033, 0.033, 0.010),
+    "topping": (0.034, 0.034, 0.014),
     "tbun": (0.035, 0.035, 0.013),
 }
 ITEM_MASS: Dict[str, float] = {
