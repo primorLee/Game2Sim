@@ -1,4 +1,4 @@
-"""What the cameras see around the doorway: brick, a worn floor, steel, one wooden crate, and four lamps.
+"""What the cameras see: brick walls, a worn floor, painted steel, wooden crates, the base of the robot, and six lamps.
 
 Everything here is drawn and nothing touches: no mass, no contact. dress() hides the plain boxes of env/scene.py and draws finished
 shapes in their place, so the physics is the same with and without it. Lengths in meters. The pictures are in textures/, see ASSETS.md.
@@ -9,7 +9,6 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 TEXTURES = Path(__file__).resolve().parents[1] / "textures"
-SPOT = 2  # cells around the doorway that are finished
 HIDDEN = "3"  # the group of shapes that are only touched. The Panda uses the same one
 MATERIALS = {  # size of one picture in meters, its files, color over the picture, metallic
     "floor": (3.0, ("floor_color", "floor_normal", "floor_orm"), "1 1 1 1", 0),
@@ -19,13 +18,15 @@ MATERIALS = {  # size of one picture in meters, its files, color over the pictur
     "board": (0.5, ("board_color", "board_normal", "board_orm"), "1 .97 .92 1", 0),
     "blue steel": (2.5, (None, "steel_normal", "steel_orm"), ".06 .2 .5 1", 0),
     "gray steel": (2.5, (None, "steel_normal", "steel_orm"), ".13 .14 .15 1", 0),
+    "white steel": (2.5, (None, "steel_normal", "steel_orm"), ".62 .64 .64 1", 0),
+    "rubber": (0.5, (None, "floor_normal", "floor_orm"), ".03 .03 .032 1", 0),
     "zinc": (2.5, (None, "steel_normal", "steel_orm"), ".55 .55 .53 1", 0.9),
     "yellow paint": (0.9, ("yellow_color", "steel_normal", "steel_orm"), "1 1 1 1", 0),
     "green paint": (0.9, ("green_color", "floor_normal", "floor_orm"), "1 1 1 1", 0),
 }
 ROLES = ("rgb", "normal", "orm")
-LAMPS, LAMP_Y, LAMP_Z, MAST = (-2.3, 1.1), 1.2, 3.0, 2.75  # from the middle of the doorway. The masts stand outside the walls, out of reach
-LAMP_CD, BACK, EXPOSURE = "150000", "2500", "2"  # for the renderer Filament: candela of a lamp, the light thrown back, and the exposure in stops
+LAMPS, LAMP_Y, LAMP_Z, MASTS = (-4.2, -1.7, 1.1), (-1.7, 5.7), 3.0, (-6.75, 2.75)  # x from the doorway, y in the room. Nothing hangs over the hall, so its view from above is free
+LAMP_CD, BACK, EXPOSURE = "330000", "3000", "2"  # for the renderer Filament: candela of a lamp, the light thrown back, and the exposure in stops
 
 
 def text(numbers):
@@ -104,20 +105,25 @@ class Shape:
                 self.face([(x + r * math.cos(t), y + r * math.sin(t), z + h) for r, h, t in ring], normals)
 
     def into(self, root, body, name):
-        mesh = ET.SubElement(root.find("asset"), "mesh", name=name, inertia="shell")
-        for key, rows in (("vertex", self.points), ("normal", self.normals), ("texcoord", self.spots), ("face", self.faces)):
-            mesh.set(key, " ".join(text(row) for row in rows))
-        ET.SubElement(body, "geom", name=name, type="mesh", mesh=name, material=self.material, mass="0", contype="0", conaffinity="0", group="2")
+        """Hangs the shape on a body. Bodies that look alike share one mesh."""
+        if root.find(f"asset/mesh[@name='{name}']") is None:
+            mesh = ET.SubElement(root.find("asset"), "mesh", name=name, inertia="shell")
+            for key, rows in (("vertex", self.points), ("normal", self.normals), ("texcoord", self.spots), ("face", self.faces)):
+                mesh.set(key, " ".join(text(row) for row in rows))
+        ET.SubElement(body, "geom", type="mesh", mesh=name, material=self.material, mass="0", contype="0", conaffinity="0", group="2")
 
 
 def dress(root, world, level, sizes):
-    """Draws the spot. `sizes` holds the sizes of env/scene.py that the drawn shapes have to keep."""
+    """Draws the room. `sizes` holds the sizes of env/scene.py that the drawn shapes have to keep."""
     add_materials(root)
     floor, door = world.find("geom[@name='floor']"), level.places[0]
     del floor.attrib["rgba"]
     floor.set("material", "floor")
-    hide = add_walls(root, world, level, door) | add_doorway(root, world, door, sizes) | add_crate(root, world.find("body[@name='crate0']"), sizes)
-    add_mark(root, world, door)
+    hide = add_walls(root, world) | add_doorway(root, world, door, sizes) | add_base(root, world.find("body[@name='base']"))
+    for i in range(len(level.crates)):
+        hide |= add_crate(root, world.find(f"body[@name='crate{i}']"), sizes)
+    for i, place in enumerate(level.places):
+        add_mark(root, world, place, f"look_mark{i}")
     for geom in world.iter("geom"):
         if geom.get("name") in hide:
             geom.set("group", HIDDEN)
@@ -138,7 +144,7 @@ def add_materials(root):
     ET.SubElement(asset, "material", name="glow", rgba="1 .93 .8 1", emission="1")
 
 
-def add_walls(root, world, level, door):
+def add_walls(root, world):
     """Brick up to a coping of concrete slabs, one slab per cell. The bricks run on from cell to cell."""
     bricks, slabs, hide = Shape("brick"), Shape("coping"), set()
     thick = 0.06
@@ -147,8 +153,6 @@ def add_walls(root, world, level, door):
         if not name.startswith("wall_"):
             continue
         x, y = (int(part) for part in name.split("_")[1:])
-        if max(abs(x - door[0]), abs(y - door[1])) > SPOT:
-            continue
         hide.add(name)
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             a, b = (x + 0.5 * (dx - dy), y + 0.5 * (dy + dx)), (x + 0.5 * (dx + dy), y + 0.5 * (dy - dx))
@@ -185,12 +189,12 @@ def add_doorway(root, world, door, sizes):
     return hide
 
 
-def add_mark(root, world, door):
-    """The storage place in the doorway: a painted frame with stripes, in place of the plain green plate."""
-    plate = next(g for g in world.findall("geom") if g.get("name") is None and g.get("pos", "").split()[:2] == [f"{n:.6g}" for n in door])
+def add_mark(root, world, place, name):
+    """A storage place: a painted frame with stripes, in place of the plain green plate."""
+    plate = next(g for g in world.findall("geom") if g.get("name") is None and g.get("pos", "").split()[:2] == [f"{n:.6g}" for n in place])
     plate.set("group", HIDDEN)
     paint, half, wide, z = Shape("green paint"), 0.29, 0.05, 0.0015
-    x, y = door
+    x, y = place
 
     def strip(*corners):
         paint.face([(x + a, y + b, z) for a, b in corners])
@@ -207,7 +211,7 @@ def add_mark(root, world, door):
             ends.append([(low, low + 0.16 * k + s), (high, high + 0.16 * k + s)])
         if ends[0][0][0] < ends[0][1][0] and ends[1][0][0] < ends[1][1][0]:
             strip(ends[0][0], ends[0][1], ends[1][1], ends[1][0])
-    paint.into(root, world, "look_mark")
+    paint.into(root, world, name)
 
 
 def add_crate(root, crate, sizes):
@@ -242,8 +246,8 @@ def add_crate(root, crate, sizes):
     boards.into(root, crate, "look_boards")
     planks.into(root, crate, "look_planks")
     for geom in crate.findall("geom"):
-        name = geom.get("name")
-        if name == "crate0":
+        name = geom.get("name") or ""
+        if name == crate.get("name"):
             hide.add(name)
         elif name[:3] in ("bar", "top", "low"):
             hide.add(name)
@@ -258,6 +262,30 @@ def add_crate(root, crate, sizes):
     return hide
 
 
+def add_base(root, base):
+    """The base: a painted cover, a rubber bumper around it, and wheels below, all inside the box that is touched."""
+    cover, rubber, steel = Shape("white steel"), Shape("rubber"), Shape("gray steel")
+    cover.box((0, 0, 0.2), (0.235, 0.235, 0.097), 0.02)
+    steel.box((0, 0, 0.3), (0.14, 0.14, 0.005), 0.002)
+    rubber.box((0, 0, 0.13), (0.25, 0.25, 0.03), 0.012)
+    steel.box((0, 0, 0.085), (0.2, 0.15, 0.03), 0.004)
+    for x in (0.155, -0.155):
+        for y in (0.2, -0.2):
+            start = len(rubber.points)
+            rubber.turned((0, 0, 0), [(0.055, -0.022), (0.072, -0.016), (0.072, 0.016), (0.055, 0.022)])
+            hub = len(steel.points)
+            steel.turned((0, 0, 0), [(0, -0.018), (0.056, -0.018), (0.056, 0.018), (0, 0.018)])
+            for shape, first in ((rubber, start), (steel, hub)):  # lay the axle along y
+                for k in range(first, len(shape.points)):
+                    a, b, c = shape.points[k]
+                    shape.points[k] = (x + a, y - c, 0.077 + b)
+                    a, b, c = shape.normals[k]
+                    shape.normals[k] = (a, -c, b)
+    for shape, name in ((cover, "look_cover"), (rubber, "look_rubber"), (steel, "look_frame")):
+        shape.into(root, base, name)
+    return {"chassis"}
+
+
 def screw(shape, axis, side, at, across, z, radius=0.0055, sides=10):
     """The flat head of a screw, half a millimeter in front of a board."""
     ring = []
@@ -270,27 +298,28 @@ def screw(shape, axis, side, at, across, z, radius=0.0055, sides=10):
 
 
 def add_lamps(root, world, door):
-    """Two masts behind the storeroom, each with two lamps on its arm. They are the only source of light. MuJoCo does not compute the
+    """Two beams beside the hall, each on two masts and with three lamps. They are the only source of light. MuJoCo does not compute the
     light that floor and walls throw back, so a faint even light stands in for it."""
     for light in world.findall("light"):
         world.remove(light)
     ET.SubElement(root.find("visual"), "headlight", active="0", ambient="0 0 0", diffuse="0 0 0", specular="0 0 0")
     steel, glass = Shape("gray steel"), Shape("glow")
-    for side in (1, -1):
-        x, y, top = door[0], door[1] + side * LAMP_Y, LAMP_Z + 0.3
-        steel.box((x + MAST, y, top / 2), (0.05, 0.05, top / 2), 0.006)
-        steel.box((x + (MAST + LAMPS[0]) / 2, y, top), ((MAST - LAMPS[0]) / 2 + 0.05, 0.03, 0.04), 0.005)
+    x, top = door[0], LAMP_Z + 0.3
+    for y in LAMP_Y:
+        for mast in MASTS:
+            steel.box((x + mast, y, top / 2), (0.05, 0.05, top / 2), 0.006)
+        steel.box((x + sum(MASTS) / 2, y, top), ((MASTS[1] - MASTS[0]) / 2 + 0.05, 0.03, 0.04), 0.005)
         for along in LAMPS:
             at = (x + along, y, LAMP_Z)
             steel.turned(at, [(0.2, 0), (0.17, 0.05), (0.06, 0.12), (0.05, 0.2), (0.012, 0.22), (0.012, 0.28)])
             steel.turned(at, [(0.05, 0.11), (0.165, 0.045), (0.2, 0)])
             glass.turned(at, [(0, -0.07), (0.04, -0.06), (0.07, -0.03), (0.08, 0.01), (0.06, 0.06), (0.05, 0.1)])
-            ET.SubElement(world, "light", name=f"lamp{side}{along}", type="spot", pos=text((x + along, y, LAMP_Z + 0.02)), dir="0 0 -1", cutoff="75", exponent="1",
-                          softness=".6", diffuse=".85 .8 .72", specular=".15 .15 .13", ambient=".1 .1 .097", intensity=LAMP_CD, bulbradius=".1", range="14")
+            ET.SubElement(world, "light", name=f"lamp{y}{along}", type="spot", pos=text((x + along, y, LAMP_Z + 0.02)), dir=f"0 {0.7 if y < 2 else -0.7} -1", cutoff="75", exponent="1",
+                          softness=".6", diffuse=".6 .57 .51", specular=".12 .12 .1", ambient=".07 .07 .068", intensity=LAMP_CD, bulbradius=".1", range="14")
     steel.into(root, world, "look_mast")
     glass.into(root, world, "look_glass")
     for geom in world.findall("geom"):
-        if geom.get("name") in ("look_mast", "look_glass"):
+        if geom.get("mesh") in ("look_mast", "look_glass"):
             geom.set("castshadow", "false")
     ET.SubElement(root.find("asset"), "texture", name="thrown back", type="cube", builtin="gradient", rgb1=".75 .72 .68", rgb2=".5 .48 .46", width="64", height="384")
     ET.SubElement(world, "light", name="thrown back", type="image", texture="thrown back", intensity=BACK, diffuse="0 0 0", specular="0 0 0", castshadow="false")

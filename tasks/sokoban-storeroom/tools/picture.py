@@ -27,32 +27,43 @@ VIEWS = {  # the point it looks at, from the doorway; distance, direction, and h
     "hall": ((-0.35, 0, 0.6), 3.1, 38, -20),
     "above": ((-0.15, 0, 0.5), 3.4, -42, -38),
     "lamps": ((-0.6, 0, 1.4), 7.5, 30, -12),
+    "room": ((-1.7, 0, 0.2), 9.5, 90, -60),
 }
 WIDE, HIGH = 1280, 720
+
+
+class Painter:
+    """Draws the poses of one trial into a picture that is used again and again."""
+
+    def __init__(self, model):
+        self.model, self.data = model, mujoco.MjData(model)
+        self.renderer = Renderer(mjrf.Context(mjrf.ContextConfig(graphics_api=mjrf.GraphicsApi.GRAPHICS_API_VULKAN)))
+        self.room = ModelScene(self.renderer.context, model, self.renderer.scene("room"))
+        self.picture = np.zeros((HIGH, WIDE, 3), np.uint8)
+        self.renderer.target("picture", self.picture)
+        self.scene, self.option, self.camera = mujoco.MjvScene(model, 2000), mujoco.MjvOption(), mujoco.MjvCamera()
+
+    def draw(self, pose, at, distance, azimuth, elevation):
+        self.data.qpos[:] = pose
+        mujoco.mj_forward(self.model, self.data)
+        self.room.update(self.data)
+        self.camera.lookat[:], self.camera.distance, self.camera.azimuth, self.camera.elevation = at, distance, azimuth, elevation
+        mujoco.mjv_updateScene(self.model, self.data, self.option, None, self.camera, mujoco.mjtCatBit.mjCAT_ALL, self.scene)
+        self.renderer.render([View("room", "picture", camera=mujoco.mjv_averageCamera(*self.scene.camera))])
+        if self.picture.std() < 2:
+            sys.exit("the picture is empty")
+        return Image.fromarray(self.picture)
 
 
 def main(plan, seed, seconds, out, plain=""):
     seed, out = int(seed), Path(out)
     rows = np.load(FOLDER / "recordings" / f"{plan}-{seed}.npz")["rows"]
     level = make(seed, crates_of(seed))
-    model = build(level, plain == "plain")
-    data = mujoco.MjData(model)
-    data.qpos[:] = rows[min(np.searchsorted(rows[:, 0], float(seconds)), len(rows) - 1), 1:]
-    mujoco.mj_forward(model, data)
-    renderer = Renderer(mjrf.Context(mjrf.ContextConfig(graphics_api=mjrf.GraphicsApi.GRAPHICS_API_VULKAN)))
-    drawn = ModelScene(renderer.context, model, renderer.scene("room"))  # the room is empty again as soon as this is gone
-    drawn.update(data)
-    picture = np.zeros((HIGH, WIDE, 3), np.uint8)
-    renderer.target("picture", picture)
-    scene, option, camera = mujoco.MjvScene(model, 2000), mujoco.MjvOption(), mujoco.MjvCamera()
+    painter = Painter(build(level, plain == "plain"))
+    pose = rows[min(np.searchsorted(rows[:, 0], float(seconds)), len(rows) - 1), 1:]
     out.mkdir(parents=True, exist_ok=True)
-    for name, (at, camera.distance, camera.azimuth, camera.elevation) in VIEWS.items():
-        camera.lookat[:] = level.places[0][0] + at[0], level.places[0][1] + at[1], at[2]
-        mujoco.mjv_updateScene(model, data, option, None, camera, mujoco.mjtCatBit.mjCAT_ALL, scene)
-        renderer.render([View("room", "picture", camera=mujoco.mjv_averageCamera(*scene.camera))])
-        if picture.std() < 2:
-            sys.exit(f"the picture {name} is empty")
-        Image.fromarray(picture).save(out / f"{name}.png")
+    for name, (at, *view) in VIEWS.items():
+        painter.draw(pose, np.add((*level.places[0], 0), at), *view).save(out / f"{name}.png")
 
 
 if __name__ == "__main__":

@@ -21,19 +21,18 @@ For the next person or assistant who works on this folder.
 
 ## Done
 
-- Scene, robot, detectors, three plans, tests, and the results table.
+- Scene, robot, detectors, three plans, tests, the finished look, and the results table.
 
 ## The look
 
 - `env/look.py` only draws. It hides the plain boxes (group 3) and puts shapes without mass and contact in their place. `build(level, plain=True)` gives the boxes, and `tests/test_look.py` compares the physics of both.
-- It is made for Filament, the second renderer of MuJoCo, which knows relief and roughness. The classic renderer shows the same shapes with colors only. `tools/picture.py` draws with Filament. It needs Python 3.12, and without a screen it has to use Vulkan.
+- It is made for Filament, the second renderer of MuJoCo, which knows relief and roughness. The classic renderer shows the same shapes with colors only. `tools/picture.py` and `tools/video.py` draw with Filament. They need Python 3.12, and a graphics card with Vulkan.
 - The lamps are the only source of light. Filament computes no light thrown back by walls, so a faint even light stands in for it (`BACK`).
 - The fingers and the handles meet boards that lie in the contact faces. The planks between them lie 8 mm deeper.
 
 ## Open
 
 - Proposal, authors, and who verified the work.
-- The look. One spot is finished: the doorway, the walls and the floor around it, and the first crate. The other walls, crates, and places and the base of the robot are plain boxes. All trials have to be played again with `--again` once the look is done.
 - A camera for policies that see pictures.
 
 ## Failed, and why
