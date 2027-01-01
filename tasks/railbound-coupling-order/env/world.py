@@ -1,0 +1,175 @@
+"""The running table: physics, motors, and detectors. The cars run on the track that lies there, and nothing else guides them."""
+
+import math
+
+import mujoco
+import numpy as np
+
+from env import layout as lay
+from env import scene
+from env.detect import Held, off_track, quarter
+from env.robot import CONTROL_S, Robot
+from env.track import COLUMNS, ROWS
+
+LOOK_S = 0.010  # the detectors look this often
+SEATED = 0.0025  # m, how far a piece may lie from the middle of its cell. The strips between the cells leave it 1 mm
+SQUARE = math.radians(4)
+TOUCH = 0.0005  # m, closer than this counts as contact
+STILL, STRANDED_S = 0.01, 1.5  # m/s and s
+
+
+class World:
+    def __init__(self, plan, game):
+        self.plan, self.game = plan, game
+        self.model = scene.build(plan).compile()
+        self.data = mujoco.MjData(self.model)
+        m = self.model
+        self.arm_q = [m.joint(f"robot/joint{i}").qposadr[0] for i in range(1, 8)]
+        self.finger_q = [m.joint(f"robot/finger_joint{i}").qposadr[0] for i in (1, 2)]
+        self.motors = [m.actuator(f"robot/actuator{i}").id for i in range(1, 9)]
+        self.cars = list(range(1, lay.CARS + 1))
+        self.pieces = list(range(len(plan["tray"])))
+        names = [f"car {k}" for k in self.cars] + [f"piece {k}" for k in self.pieces]
+        self.q = {name: m.joint(name).qposadr[0] for name in names}
+        self.v = {name: m.joint(name).dofadr[0] for name in names}
+        self.lever_q = m.joint("lever").qposadr[0]
+        self.car_motors = [m.actuator(f"motor {k}").id for k in self.cars]
+        # for every contact shape: -2 the robot, -1 the rest, 0 the engine, 1 to 3 a car, 100 and more a piece
+        self.owner = np.full(m.ngeom, -1)
+        for g in range(m.ngeom):
+            body = m.body(m.geom_bodyid[g]).name
+            if body.startswith("robot/"):
+                self.owner[g] = -2
+            elif body.startswith("car "):
+                self.owner[g] = int(body[4:])
+            elif body.startswith("piece "):
+                self.owner[g] = 100 + int(body[6:])
+            elif m.geom(g).name == "engine":
+                self.owner[g] = 0
+        self.robot = Robot(self)
+        for at, value in zip(self.arm_q, self.robot.joints):
+            self.data.qpos[at] = value
+        self.data.qpos[self.finger_q] = 0.04
+        self.command(self.robot.joints, self.robot.fingers)
+        self.seated = {k: Held(0.10, 0.10) for k in self.pieces}
+        self.cell_of = {}
+        self.lever = Held(0.02, 0.0)
+        self.meets = {}  # a pair that touches: Held
+        self.still = {k: Held(STRANDED_S, 0.0) for k in self.cars}
+        self.off = {k: Held(0.05, 0.05) for k in self.cars}
+        self.arrival = {}
+        self.rows, self.looks = [], 0
+        mujoco.mj_forward(self.model, self.data)
+
+    # what the skills and the plans read
+
+    def command(self, joints, fingers):
+        self.data.ctrl[self.motors] = [*joints, fingers]
+
+    def pose_of(self, name):
+        """The true place of a piece or a car: x, y, z of its origin, and its heading."""
+        at = self.q[name]
+        x, y, z, w, a, b, c = self.data.qpos[at:at + 7]
+        return float(x), float(y), float(z), math.atan2(2 * (w * c + a * b), 1 - 2 * (b * b + c * c))
+
+    def tilt_of(self, name):
+        a, b = self.data.qpos[self.q[name] + 4:self.q[name] + 6]
+        return math.acos(max(-1.0, min(1.0, 1 - 2 * (a * a + b * b))))
+
+    def speed_of(self, name):
+        return float(np.linalg.norm(self.data.qvel[self.v[name]:self.v[name] + 3]))
+
+    def lever_at(self):
+        return float(self.data.qpos[self.lever_q])
+
+    def start(self):
+        """The start as plain numbers, rounded to 1 mm."""
+        out = {key: self.plan[key] for key in ("exit_row", "starts", "rocks", "stock")}
+        out["tray"] = [[kind, round(x, 3), round(y, 3), round(angle, 2)] for kind, x, y, angle in self.plan["tray"]]
+        return out
+
+    # one control step
+
+    def step(self):
+        self.robot.advance()
+        for _ in range(round(CONTROL_S / LOOK_S)):
+            if not self.game.over:
+                mujoco.mj_step(self.model, self.data, nstep=round(LOOK_S / scene.STEP_S))
+                self.game.tick(LOOK_S)
+                self.detect(LOOK_S)
+            self.looks += 1
+            if self.looks % 5 == 1 or self.game.over:
+                self.rows.append(self.row())
+            if self.game.over:
+                break
+        if self.data.warning.number.sum():
+            raise RuntimeError("MuJoCo warns that the physics became unstable")
+
+    def touching(self):
+        """Who touches whom, as pairs of the numbers in `owner`."""
+        if not self.data.ncon:
+            return set()
+        contact = self.data.contact
+        pairs = np.sort(self.owner[contact.geom[contact.dist < TOUCH]], axis=1)
+        return {(int(a), int(b)) for a, b in pairs if a != b and b >= 0}
+
+    def detect(self, dt):
+        game, pairs = self.game, self.touching()
+        if self.lever.step(dt, self.lever_at() > scene.LEVER_ON) == "began":
+            game.happen("dispatched")
+            self.data.ctrl[self.car_motors] = lay.SPEED
+        held = {b - 100 for a, b in pairs if a == -2 and b >= 100}
+        if self.looks % 2 == 0:
+            self.look_at_pieces(2 * dt, held)
+        if game.over:
+            return
+        for pair in set(self.meets) | pairs:
+            if self.meets.setdefault(pair, Held(0.03, 0.10)).step(dt, pair in pairs) == "began":
+                self.met(*pair)
+        if game.running:
+            for k in self.cars:
+                name = f"car {k}"
+                if k in game.train or game.over:
+                    continue
+                if self.off[k].step(dt, off_track(self.pose_of(name)[2], self.tilt_of(name), lay.TOP + lay.CAR_UP + lay.CAR[2])) == "began":
+                    game.happen("car_derailed", car=k)
+                elif self.still[k].step(dt, self.speed_of(name) < STILL) == "began":
+                    game.happen("car_stranded", car=k)
+
+    def met(self, a, b):
+        """Something touches something else for the first time, or again after a while."""
+        game = self.game
+        if a == -2 and 1 <= b < 100:
+            game.happen("car_touched", car=b)
+        elif a == -2 and b >= 100:
+            game.happen("track_touched_while_running", piece=b - 100)
+        elif 0 <= a < 100 and 1 <= b < 100 and game.running:
+            last = game.train[-1] if game.train else 0
+            if last in (a, b):
+                car = b if a == last else a
+                self.arrival[car] = game.seconds
+                game.happen("coupled", car=car)
+            elif not (a in game.train + [0] and b in game.train):
+                game.happen("cars_collided", cars=[a, b])
+
+    def look_at_pieces(self, dt, held):
+        """A piece counts as laid once it lies in a cell, flat and square, and the robot has let go of it."""
+        for k in self.pieces:
+            x, y, z, angle = self.pose_of(f"piece {k}")
+            row, column = (x - lay.CORNER[0]) / lay.PITCH - 0.5, (lay.CORNER[1] - y) / lay.PITCH - 0.5
+            cell = (round(column), round(row))
+            turn = quarter(angle - lay.heading_of(0), SQUARE)
+            lies = (k not in held and 0 <= cell[0] < COLUMNS and 0 <= cell[1] < ROWS and turn is not None and abs(z - lay.BED) < 0.0012
+                    and max(abs(row - cell[1]), abs(column - cell[0])) * lay.PITCH < SEATED)
+            change = self.seated[k].step(dt, lies)
+            if change == "began":
+                self.cell_of[k] = (cell, turn)
+                self.game.happen("piece_laid", piece=self.plan["tray"][k][0], cell=list(cell), turn=turn)
+            elif change == "ended":
+                cell, _ = self.cell_of.pop(k)
+                self.game.happen("piece_lifted", piece=self.plan["tray"][k][0], cell=list(cell))
+
+    def row(self):
+        """What the recording keeps, 20 times a second."""
+        d = self.data
+        return self.game.seconds, d.qpos.copy(), d.ctrl.copy(), self.robot.doing, len(self.game.train), self.game.running
