@@ -35,7 +35,7 @@ In all these rounds, no ray from a camera met any printed part of a permit while
 
 ## Open
 
-- The pictures. `look/` has been checked only with a rough drawing of our own, without light. The renderer of MuJoCo needs a graphics card or more memory than the computer had
+- The pictures. The renderer has drawn small drafts on the processor, with tiny textures, the contact shapes of the robot, and few props. The full scene has never been drawn, because it needs more memory than we allow on this computer
 - Contact shapes for the props on the desk: lamp, calendar, list, binders, cup, thermos
 - The measurements of the robot, the table of trials, the videos
 

@@ -21,15 +21,15 @@ ROLE, SPACE = mujoco.mjtTextureRole, mujoco.mjtColorSpace
 ROOM = (-1.35, lay.GLASS_X, -1.15, 1.15, -0.76, 1.55)  # the inside: x, y, and from the floor to the ceiling
 WINDOW = (-0.62, 0.62, 0.92)  # its two sides along y, and its upper edge
 GROUND = -0.95
-TINT = {"wall": (0.80, 0.74, 0.58, 1), "dado": (0.26, 0.38, 0.31, 1), "ceiling": (0.86, 0.84, 0.78, 1), "desk": (0.80, 0.66, 0.50, 1), "floor": (0.75, 0.66, 0.56, 1), "ground": (1, 1, 1, 1),
-        "concrete": (0.82, 0.82, 0.80, 1), "metal": (0.55, 0.66, 0.58, 1), "leather": (0.30, 0.38, 0.30, 1), "cover": (0.34, 0.16, 0.13, 1), "snow": (1, 1, 1, 1)}
+TINT = {"wall": (0.80, 0.74, 0.58, 1), "dado": (0.26, 0.38, 0.31, 1), "ceiling": (0.86, 0.84, 0.78, 1), "desk": (1.0, 0.92, 0.80, 1), "floor": (0.75, 0.66, 0.56, 1), "ground": (1, 1, 1, 1),
+        "concrete": (0.82, 0.82, 0.80, 1), "metal": (0.55, 0.66, 0.58, 1), "leather": (0.62, 0.78, 0.62, 1), "cover": (0.60, 0.28, 0.22, 1), "snow": (1, 1, 1, 1)}
 MADE_OF = {"dado": "wall", "ceiling": "wall", "cover": "leather"}  # the same surface in another shade
 # color, metallic, roughness
 PLAIN = {"steel": ((0.56, 0.57, 0.58, 1), 1.0, 0.34), "dark steel": ((0.20, 0.21, 0.22, 1), 1.0, 0.45), "black": ((0.02, 0.02, 0.022, 1), 0.0, 0.5), "paper": ((0.78, 0.74, 0.62, 1), 0.0, 0.9),
          "red": ((0.42, 0.02, 0.02, 1), 0.0, 0.32), "green": ((0.02, 0.20, 0.07, 1), 0.0, 0.32), "signal red": ((0.55, 0.03, 0.02, 1), 0.0, 0.5), "signal white": ((0.80, 0.80, 0.78, 1), 0.0, 0.5),
          "brass": ((0.62, 0.44, 0.17, 1), 1.0, 0.35), "glass": ((0.80, 0.92, 0.90, 0.10), 0.0, 0.05), "lit": ((1.0, 0.97, 0.88, 1), 0.0, 0.6)}
-SUN, SUN_LUX, SKY_LUX, STOPS = (0.30, 0.55, -0.62), 26000.0, 9000.0, 0.9  # the low sun of a hazy day, in lux, the sky, and the exposure. Own choice, by eye
-TUBE, LAMP = 420.0, 900.0  # candela
+SUN, SUN_LUX, SKY_LUX, STOPS = (0.30, 0.55, -0.62), 70000.0, 4500.0, 0.9  # the low sun of a hazy day, the sky, and the exposure
+TUBE, LAMP = 110000.0, 50000.0  # all four strengths are chosen by eye on small pictures, so that room and window fit into one exposure. They are not those of real lamps
 LAMP_AT = (0.47, 0.66)
 
 
@@ -82,7 +82,7 @@ def lights(spec):
     world.add_light(name="sky light", type=kinds.mjLIGHT_IMAGE, texture="sky light", diffuse=[0.90, 0.95, 1.0], intensity=SKY_LUX)
     for i, y in enumerate((-0.28, 0.28)):
         world.add_light(name=f"tube {i}", type=kinds.mjLIGHT_POINT, pos=[-0.10, y, ROOM[5] - 0.09], diffuse=[1.0, 0.95, 0.84], intensity=TUBE, castshadow=True, bulbradius=0.05, range=8)
-    world.add_light(name="lamp", type=kinds.mjLIGHT_SPOT, pos=[LAMP_AT[0], LAMP_AT[1] - 0.18, 0.66], dir=[0.05, -0.62, -0.78], diffuse=[1.0, 0.80, 0.52], intensity=LAMP, cutoff=55, exponent=2, castshadow=True, bulbradius=0.03, range=4)
+    world.add_light(name="lamp", type=kinds.mjLIGHT_SPOT, pos=[LAMP_AT[0], LAMP_AT[1] - 0.18, 0.66], dir=[0.05, -0.62, -0.78], diffuse=[1.0, 0.80, 0.52], intensity=LAMP, cutoff=42, exponent=2, castshadow=True, bulbradius=0.03, range=4)
     spec.add_text(name="filament.cg.tone_mapping", data="aces")
     for name, value in {"filament.ao.enabled": 1, "filament.cg.exposure": STOPS, "filament.vignette.enabled": 0}.items():
         spec.add_numeric(name=name, data=[value], size=1)
@@ -108,7 +108,7 @@ class Dresser:
     def sheet(self, body, name, picture, middle, half, turn=-math.pi / 2, tilt=None, rough=0.75):
         """A flat picture of 2 * half meters, wide and high. It faces up, or along `tilt`, which gives its right and its upper direction."""
         texture(self.spec, name, picture, SPACE.mjCOLORSPACE_SRGB)
-        material = self.spec.add_material(name=name, rgba=(1, 1, 1, 1), roughness=rough, metallic=0.0)
+        material = self.spec.add_material(name=name, rgba=(0.72, 0.72, 0.72, 1), roughness=rough, metallic=0.0)  # paper is not as white as the picture
         material.textures[int(ROLE.mjTEXROLE_RGBA if picture.shape[2] == 4 else ROLE.mjTEXROLE_RGB)] = name
         right, up = tilt or ((math.cos(turn), math.sin(turn), 0), (-math.sin(turn), math.cos(turn), 0))
         right, up, shape = np.array(right, float), np.array(up, float), Shape(1.0)
@@ -351,6 +351,7 @@ def dress(plan, turn=0, surroundings=True, small=None):
     for geom in list(spec.geoms):
         if geom.parent.name.startswith("robot/") and geom.classname and (small or "visual" in geom.classname.name):
             geom.contype = geom.conaffinity = 0
+            geom.group = 2  # the renderer hides the contact shapes of a draft otherwise
         elif geom.name != "robot/wrist camera":
             spec.delete(geom)
     for name in ("drawer", "bar", "red", "green", "passport", "permit"):  # the weight is never used, but a body that moves needs one

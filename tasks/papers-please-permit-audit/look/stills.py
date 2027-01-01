@@ -5,8 +5,8 @@
 1_scene.jpg, 2_close.jpg, 3_work.jpg, and 4_eyes.jpg, where the camera under the ceiling is on the left and the one at the wrist on the
 right. Each one stays below 600 KB. --more also draws the pictures that we did not choose.
 
---search first draws small pictures under 48 mixtures of sun, sky, and lamps, takes the one in which the room and the view through the
-window both have a good brightness, and puts the best six side by side into light.jpg. --light 1,0.3,8 takes a mixture of your own.
+--search first draws small pictures under 27 mixtures of sun, sky, and lamps, takes the one in which the room and the view through the
+window both have a good brightness, and puts the best six side by side into light.jpg. --light 1,0.5,1.6 takes a mixture of your own.
 """
 
 import argparse
@@ -70,19 +70,19 @@ def window_in(eye, at, wide, high):
 
 
 def search(view, film, when, out):
-    """Tries mixtures of light on a small picture of the whole scene. The room should have a mean brightness near 100 of 255, and the window one near 165."""
+    """Tries mixtures of light on a small picture of the whole scene. The room should have a mean brightness near 100 of 255, and the window one near 150."""
     from PIL import Image, ImageDraw
 
     from look.view import from_to
 
     row, (eye, at) = cameras(when)["scene"]
     window, found = window_in(eye, at, 640, 360), []
-    for sun, sky, lamps in itertools.product((0.25, 0.6, 1.2), (0.03, 0.1, 0.3, 1.0), (1.0, 4.0, 12.0, 30.0)):
+    for sun, sky, lamps in itertools.product((0.6, 1.0, 1.6), (0.5, 1.0, 2.0), (0.6, 1.0, 1.6)):
         view.light = {"sun": sun, "sky light": sky, "lamps": lamps}
         picture = view.picture(film["qpos"][row], from_to(eye, at), film["marks"][row], (640, 360))
         gray = picture.mean(axis=2)
         room, outside, lost = gray[~window].mean(), gray[window].mean(), (gray > 250).mean() + (gray < 6).mean()
-        worth = -abs(math.log(max(room, 1) / 100)) - 0.7 * abs(math.log(max(outside, 1) / 165)) - 2.0 * lost - 0.05 * math.log(sky / 0.03)  # the light of the sky passes through walls, so less of it looks better
+        worth = -abs(math.log(max(room, 1) / 100)) - 0.7 * abs(math.log(max(outside, 1) / 150)) - 2.0 * lost - 0.05 * math.log(sky)  # the light of the sky passes through walls, so less of it looks better
         found.append((worth, (sun, sky, lamps), picture))
         print(f"light {sun},{sky},{lamps}: room {room:.0f}, window {outside:.0f}, lost {100 * lost:.1f} %, worth {worth:.2f}", flush=True)
     found.sort(key=lambda one: -one[0])
@@ -101,7 +101,7 @@ def main():
     asked.add_argument("--out", type=Path, default=Path("downloads/stills"))
     asked.add_argument("--more", action="store_true")
     asked.add_argument("--search", action="store_true")
-    asked.add_argument("--light", type=lambda text: tuple(map(float, text.split(","))), default=(0.6, 0.1, 12.0))
+    asked.add_argument("--light", type=lambda text: tuple(map(float, text.split(","))), default=(1.0, 1.0, 1.0))
     asked = asked.parse_args()
     from PIL import Image
 
