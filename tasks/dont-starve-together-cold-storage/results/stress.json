@@ -1,0 +1,238 @@
+[
+  {
+    "case": "carry",
+    "seed": 100,
+    "item": "monster",
+    "end": "stopped",
+    "max_height_mm": 165.948,
+    "terminal_height_mm": 165.039,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "lift",
+      "stopped"
+    ]
+  },
+  {
+    "case": "weak",
+    "seed": 100,
+    "item": "monster",
+    "end": "stopped",
+    "max_height_mm": 34.012,
+    "terminal_height_mm": 34.0,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "stopped"
+    ]
+  },
+  {
+    "case": "slip",
+    "seed": 100,
+    "item": "monster",
+    "end": "stopped",
+    "max_height_mm": 165.948,
+    "terminal_height_mm": 34.0,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "lift",
+      "stopped"
+    ]
+  },
+  {
+    "case": "center",
+    "seed": 100,
+    "item": "monster",
+    "end": "incomplete_storage",
+    "max_height_mm": 34.0,
+    "terminal_height_mm": 34.0,
+    "peak_button_mm": 9.043,
+    "peak_normal_N": 3.422,
+    "events": [
+      "reset",
+      "press",
+      "release",
+      "incomplete_storage"
+    ]
+  },
+  {
+    "case": "offset",
+    "seed": 100,
+    "item": "monster",
+    "end": "stopped",
+    "max_height_mm": 34.0,
+    "terminal_height_mm": 34.0,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "stopped"
+    ]
+  },
+  {
+    "case": "carry",
+    "seed": 101,
+    "item": "berries",
+    "end": "stopped",
+    "max_height_mm": 165.942,
+    "terminal_height_mm": 165.037,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "lift",
+      "stopped"
+    ]
+  },
+  {
+    "case": "weak",
+    "seed": 101,
+    "item": "berries",
+    "end": "stopped",
+    "max_height_mm": 34.006,
+    "terminal_height_mm": 34.0,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "stopped"
+    ]
+  },
+  {
+    "case": "slip",
+    "seed": 101,
+    "item": "berries",
+    "end": "stopped",
+    "max_height_mm": 165.942,
+    "terminal_height_mm": 34.0,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "lift",
+      "stopped"
+    ]
+  },
+  {
+    "case": "center",
+    "seed": 101,
+    "item": "berries",
+    "end": "incomplete_storage",
+    "max_height_mm": 34.0,
+    "terminal_height_mm": 34.0,
+    "peak_button_mm": 9.043,
+    "peak_normal_N": 3.422,
+    "events": [
+      "reset",
+      "press",
+      "release",
+      "incomplete_storage"
+    ]
+  },
+  {
+    "case": "offset",
+    "seed": 101,
+    "item": "berries",
+    "end": "stopped",
+    "max_height_mm": 34.0,
+    "terminal_height_mm": 34.0,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "stopped"
+    ]
+  },
+  {
+    "case": "carry",
+    "seed": 102,
+    "item": "pumpkin",
+    "end": "stopped",
+    "max_height_mm": 165.94,
+    "terminal_height_mm": 165.036,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "lift",
+      "stopped"
+    ]
+  },
+  {
+    "case": "weak",
+    "seed": 102,
+    "item": "pumpkin",
+    "end": "stopped",
+    "max_height_mm": 34.006,
+    "terminal_height_mm": 34.0,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "stopped"
+    ]
+  },
+  {
+    "case": "slip",
+    "seed": 102,
+    "item": "pumpkin",
+    "end": "stopped",
+    "max_height_mm": 165.94,
+    "terminal_height_mm": 34.0,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "lift",
+      "stopped"
+    ]
+  },
+  {
+    "case": "center",
+    "seed": 102,
+    "item": "pumpkin",
+    "end": "incomplete_storage",
+    "max_height_mm": 34.0,
+    "terminal_height_mm": 34.0,
+    "peak_button_mm": 9.043,
+    "peak_normal_N": 3.422,
+    "events": [
+      "reset",
+      "press",
+      "release",
+      "incomplete_storage"
+    ]
+  },
+  {
+    "case": "offset",
+    "seed": 102,
+    "item": "pumpkin",
+    "end": "stopped",
+    "max_height_mm": 34.0,
+    "terminal_height_mm": 34.0,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "stopped"
+    ]
+  },
+  {
+    "case": "timeout",
+    "seed": 100,
+    "item": "monster",
+    "end": "safety_timeout",
+    "max_height_mm": 34.0,
+    "terminal_height_mm": 34.0,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "safety_timeout"
+    ]
+  }
+]
