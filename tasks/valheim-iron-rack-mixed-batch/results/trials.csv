@@ -1,65 +1,81 @@
 task_id,commit,code,simulator_build,condition,plan,seed,trial,start,completed,timed_out,seconds,source_score,benchmark_score,prohibited_action,trace_ref,notes
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,win,win,0,0,53bc22fbdf,1,0,268.05,5,1.0,,results/traces/win-0-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,win,win,1,0,9bb245450f,1,0,267.08,5,1.0,,results/traces/win-1-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,win,win,2,0,4e77e277ba,1,0,266.96,5,1.0,,results/traces/win-2-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,win,win,3,0,e48ec9b719,1,0,267.74,5,1.0,,results/traces/win-3-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,win,win,4,0,0032c6ac7c,1,0,269.16,5,1.0,,results/traces/win-4-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,win,win,5,0,547bd8eadb,1,0,267.51,5,1.0,,results/traces/win-5-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,win,win,6,0,103d27a205,1,0,266.98,5,1.0,,results/traces/win-6-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,win,win,7,0,bc991f8fc5,1,0,268.75,5,1.0,,results/traces/win-7-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,win,win,8,0,91ceffa685,1,0,266.82,5,1.0,,results/traces/win-8-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,win,win,9,0,38d5b7832f,1,0,268.34,5,1.0,,results/traces/win-9-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,win,win,10,0,f1ffbecd30,1,0,268.4,5,1.0,,results/traces/win-10-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,win,win,11,0,ca210976ea,1,0,267.9,5,1.0,,results/traces/win-11-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,win,win,12,0,411485f8f2,1,0,267.48,5,1.0,,results/traces/win-12-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,win,win,13,0,8bd7169d5d,1,0,267.44,5,1.0,,results/traces/win-13-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,win,win,14,0,465cb9c350,1,0,267.46,5,1.0,,results/traces/win-14-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,win,win,15,0,7640e60d75,1,0,269.76,5,1.0,,results/traces/win-15-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose,lose,0,0,53bc22fbdf,0,0,291.02,4,0.8,,results/traces/lose-0-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose,lose,1,0,9bb245450f,0,0,289.68,4,0.8,,results/traces/lose-1-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose,lose,2,0,4e77e277ba,0,0,289.45,4,0.8,,results/traces/lose-2-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose,lose,3,0,e48ec9b719,0,0,290.67,4,0.8,,results/traces/lose-3-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose,lose,4,0,0032c6ac7c,0,0,292.56,4,0.8,,results/traces/lose-4-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose,lose,5,0,547bd8eadb,0,0,290.22,4,0.8,,results/traces/lose-5-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose,lose,6,0,103d27a205,0,0,289.61,4,0.8,,results/traces/lose-6-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose,lose,7,0,bc991f8fc5,0,0,292.1,4,0.8,,results/traces/lose-7-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose,lose,8,0,91ceffa685,0,0,289.3,4,0.8,,results/traces/lose-8-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose,lose,9,0,38d5b7832f,0,0,291.45,4,0.8,,results/traces/lose-9-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose,lose,10,0,f1ffbecd30,0,0,291.45,4,0.8,,results/traces/lose-10-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose,lose,11,0,ca210976ea,0,0,290.81,4,0.8,,results/traces/lose-11-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose,lose,12,0,411485f8f2,0,0,290.29,4,0.8,,results/traces/lose-12-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose,lose,13,0,8bd7169d5d,0,0,290.21,4,0.8,,results/traces/lose-13-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose,lose,14,0,465cb9c350,0,0,290.22,4,0.8,,results/traces/lose-14-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose,lose,15,0,7640e60d75,0,0,293.26,4,0.8,,results/traces/lose-15-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose_rule_off,lose,0,0,53bc22fbdf,1,0,291.02,5,1.0,,results/traces/lose_rule_off-0-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose_rule_off,lose,1,0,9bb245450f,1,0,289.68,5,1.0,,results/traces/lose_rule_off-1-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose_rule_off,lose,2,0,4e77e277ba,1,0,289.45,5,1.0,,results/traces/lose_rule_off-2-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose_rule_off,lose,3,0,e48ec9b719,1,0,290.67,5,1.0,,results/traces/lose_rule_off-3-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose_rule_off,lose,4,0,0032c6ac7c,1,0,292.56,5,1.0,,results/traces/lose_rule_off-4-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose_rule_off,lose,5,0,547bd8eadb,1,0,290.22,5,1.0,,results/traces/lose_rule_off-5-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose_rule_off,lose,6,0,103d27a205,1,0,289.61,5,1.0,,results/traces/lose_rule_off-6-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose_rule_off,lose,7,0,bc991f8fc5,1,0,292.1,5,1.0,,results/traces/lose_rule_off-7-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose_rule_off,lose,8,0,91ceffa685,1,0,289.3,5,1.0,,results/traces/lose_rule_off-8-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose_rule_off,lose,9,0,38d5b7832f,1,0,291.45,5,1.0,,results/traces/lose_rule_off-9-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose_rule_off,lose,10,0,f1ffbecd30,1,0,291.45,5,1.0,,results/traces/lose_rule_off-10-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose_rule_off,lose,11,0,ca210976ea,1,0,290.81,5,1.0,,results/traces/lose_rule_off-11-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose_rule_off,lose,12,0,411485f8f2,1,0,290.29,5,1.0,,results/traces/lose_rule_off-12-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose_rule_off,lose,13,0,8bd7169d5d,1,0,290.21,5,1.0,,results/traces/lose_rule_off-13-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose_rule_off,lose,14,0,465cb9c350,1,0,290.22,5,1.0,,results/traces/lose_rule_off-14-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,lose_rule_off,lose,15,0,7640e60d75,1,0,293.26,5,1.0,,results/traces/lose_rule_off-15-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,shortcut,shortcut,0,0,53bc22fbdf,0,0,196.03,0,0.0,,results/traces/shortcut-0-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,shortcut,shortcut,1,0,9bb245450f,0,0,194.42,0,0.0,,results/traces/shortcut-1-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,shortcut,shortcut,2,0,4e77e277ba,0,0,194.01,0,0.0,,results/traces/shortcut-2-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,shortcut,shortcut,3,0,e48ec9b719,0,0,195.76,0,0.0,,results/traces/shortcut-3-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,shortcut,shortcut,4,0,0032c6ac7c,0,0,198.01,0,0.0,,results/traces/shortcut-4-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,shortcut,shortcut,5,0,547bd8eadb,0,0,195.08,0,0.0,,results/traces/shortcut-5-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,shortcut,shortcut,6,0,103d27a205,0,0,194.2,0,0.0,,results/traces/shortcut-6-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,shortcut,shortcut,7,0,bc991f8fc5,0,0,197.35,0,0.0,,results/traces/shortcut-7-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,shortcut,shortcut,8,0,91ceffa685,0,0,193.79,0,0.0,,results/traces/shortcut-8-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,shortcut,shortcut,9,0,38d5b7832f,0,0,196.44,0,0.0,,results/traces/shortcut-9-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,shortcut,shortcut,10,0,f1ffbecd30,0,0,196.45,0,0.0,,results/traces/shortcut-10-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,shortcut,shortcut,11,0,ca210976ea,0,0,195.62,0,0.0,,results/traces/shortcut-11-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,shortcut,shortcut,12,0,411485f8f2,0,0,195.15,0,0.0,,results/traces/shortcut-12-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,shortcut,shortcut,13,0,8bd7169d5d,0,0,195.05,0,0.0,,results/traces/shortcut-13-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,shortcut,shortcut,14,0,465cb9c350,0,0,194.98,0,0.0,,results/traces/shortcut-14-0.jsonl,
-valheim-iron-rack-mixed-batch,974fc2c,9afb30f250,MuJoCo 3.3.7,shortcut,shortcut,15,0,7640e60d75,0,0,198.72,0,0.0,,results/traces/shortcut-15-0.jsonl,
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,0,0,53bc22fbdf,1,0,268.05,5,100,,results/traces/win-0-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,1,0,9bb245450f,1,0,267.08,5,100,,results/traces/win-1-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,2,0,4e77e277ba,1,0,266.96,5,100,,results/traces/win-2-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,3,0,e48ec9b719,1,0,267.74,5,100,,results/traces/win-3-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,4,0,0032c6ac7c,1,0,269.16,5,100,,results/traces/win-4-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,5,0,547bd8eadb,1,0,267.51,5,100,,results/traces/win-5-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,6,0,103d27a205,1,0,266.98,5,100,,results/traces/win-6-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,7,0,bc991f8fc5,1,0,268.75,5,100,,results/traces/win-7-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,8,0,91ceffa685,1,0,266.82,5,100,,results/traces/win-8-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,9,0,38d5b7832f,1,0,268.34,5,100,,results/traces/win-9-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,10,0,f1ffbecd30,1,0,268.4,5,100,,results/traces/win-10-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,11,0,ca210976ea,1,0,267.9,5,100,,results/traces/win-11-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,12,0,411485f8f2,1,0,267.48,5,100,,results/traces/win-12-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,13,0,8bd7169d5d,1,0,267.44,5,100,,results/traces/win-13-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,14,0,465cb9c350,1,0,267.46,5,100,,results/traces/win-14-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,15,0,7640e60d75,1,0,269.76,5,100,,results/traces/win-15-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,160,0,56a268da0b,1,0,268.56,5,100,,results/traces/win-160-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,161,0,fb4752ac63,1,0,268.11,5,100,,results/traces/win-161-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,162,0,d57d095876,1,0,267.07,5,100,,results/traces/win-162-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,163,0,41233e8b71,1,0,268.14,5,100,,results/traces/win-163-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,164,0,600b9e422f,1,0,268.78,5,100,,results/traces/win-164-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,165,0,e552e3a9b1,1,0,266.86,5,100,,results/traces/win-165-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,166,0,4f6659296f,1,0,267.84,5,100,,results/traces/win-166-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,167,0,cdeb1a67c9,1,0,269.45,5,100,,results/traces/win-167-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,168,0,3ee4a2f20d,1,0,267.91,5,100,,results/traces/win-168-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,169,0,aff3df9d21,1,0,267.9,5,100,,results/traces/win-169-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,170,0,cf403fb2fd,1,0,266.62,5,100,,results/traces/win-170-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,171,0,2cb128361e,1,0,268.26,5,100,,results/traces/win-171-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,172,0,415c23d5c2,1,0,269.01,5,100,,results/traces/win-172-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,173,0,e5cf542cdc,1,0,267.82,5,100,,results/traces/win-173-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,174,0,749be871ba,1,0,268.22,5,100,,results/traces/win-174-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,win,win,175,0,bc01b5d85e,1,0,269.3,5,100,,results/traces/win-175-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose,lose,0,0,53bc22fbdf,0,0,291.02,4,80,,results/traces/lose-0-0.jsonl,coal on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose,lose,1,0,9bb245450f,0,0,289.68,4,80,,results/traces/lose-1-0.jsonl,coal on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose,lose,2,0,4e77e277ba,0,0,289.45,4,80,,results/traces/lose-2-0.jsonl,coal on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose,lose,3,0,e48ec9b719,0,0,290.67,4,80,,results/traces/lose-3-0.jsonl,coal on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose,lose,4,0,0032c6ac7c,0,0,292.56,4,80,,results/traces/lose-4-0.jsonl,coal on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose,lose,5,0,547bd8eadb,0,0,290.22,4,80,,results/traces/lose-5-0.jsonl,coal on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose,lose,6,0,103d27a205,0,0,289.61,4,80,,results/traces/lose-6-0.jsonl,coal on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose,lose,7,0,bc991f8fc5,0,0,292.1,4,80,,results/traces/lose-7-0.jsonl,coal on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose,lose,8,0,91ceffa685,0,0,289.3,4,80,,results/traces/lose-8-0.jsonl,coal on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose,lose,9,0,38d5b7832f,0,0,291.45,4,80,,results/traces/lose-9-0.jsonl,coal on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose,lose,10,0,f1ffbecd30,0,0,291.45,4,80,,results/traces/lose-10-0.jsonl,coal on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose,lose,11,0,ca210976ea,0,0,290.81,4,80,,results/traces/lose-11-0.jsonl,coal on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose,lose,12,0,411485f8f2,0,0,290.29,4,80,,results/traces/lose-12-0.jsonl,coal on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose,lose,13,0,8bd7169d5d,0,0,290.21,4,80,,results/traces/lose-13-0.jsonl,coal on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose,lose,14,0,465cb9c350,0,0,290.22,4,80,,results/traces/lose-14-0.jsonl,coal on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose,lose,15,0,7640e60d75,0,0,293.26,4,80,,results/traces/lose-15-0.jsonl,coal on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose_rule_off,lose,0,0,53bc22fbdf,1,0,291.02,5,100,,results/traces/lose_rule_off-0-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose_rule_off,lose,1,0,9bb245450f,1,0,289.68,5,100,,results/traces/lose_rule_off-1-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose_rule_off,lose,2,0,4e77e277ba,1,0,289.45,5,100,,results/traces/lose_rule_off-2-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose_rule_off,lose,3,0,e48ec9b719,1,0,290.67,5,100,,results/traces/lose_rule_off-3-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose_rule_off,lose,4,0,0032c6ac7c,1,0,292.56,5,100,,results/traces/lose_rule_off-4-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose_rule_off,lose,5,0,547bd8eadb,1,0,290.22,5,100,,results/traces/lose_rule_off-5-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose_rule_off,lose,6,0,103d27a205,1,0,289.61,5,100,,results/traces/lose_rule_off-6-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose_rule_off,lose,7,0,bc991f8fc5,1,0,292.1,5,100,,results/traces/lose_rule_off-7-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose_rule_off,lose,8,0,91ceffa685,1,0,289.3,5,100,,results/traces/lose_rule_off-8-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose_rule_off,lose,9,0,38d5b7832f,1,0,291.45,5,100,,results/traces/lose_rule_off-9-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose_rule_off,lose,10,0,f1ffbecd30,1,0,291.45,5,100,,results/traces/lose_rule_off-10-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose_rule_off,lose,11,0,ca210976ea,1,0,290.81,5,100,,results/traces/lose_rule_off-11-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose_rule_off,lose,12,0,411485f8f2,1,0,290.29,5,100,,results/traces/lose_rule_off-12-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose_rule_off,lose,13,0,8bd7169d5d,1,0,290.21,5,100,,results/traces/lose_rule_off-13-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose_rule_off,lose,14,0,465cb9c350,1,0,290.22,5,100,,results/traces/lose_rule_off-14-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,lose_rule_off,lose,15,0,7640e60d75,1,0,293.26,5,100,,results/traces/lose_rule_off-15-0.jsonl,five servings
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,shortcut,shortcut,0,0,53bc22fbdf,0,0,196.03,0,0,,results/traces/shortcut-0-0.jsonl,raw food on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,shortcut,shortcut,1,0,9bb245450f,0,0,194.42,0,0,,results/traces/shortcut-1-0.jsonl,raw food on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,shortcut,shortcut,2,0,4e77e277ba,0,0,194.01,0,0,,results/traces/shortcut-2-0.jsonl,raw food on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,shortcut,shortcut,3,0,e48ec9b719,0,0,195.76,0,0,,results/traces/shortcut-3-0.jsonl,raw food on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,shortcut,shortcut,4,0,0032c6ac7c,0,0,198.01,0,0,,results/traces/shortcut-4-0.jsonl,raw food on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,shortcut,shortcut,5,0,547bd8eadb,0,0,195.08,0,0,,results/traces/shortcut-5-0.jsonl,raw food on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,shortcut,shortcut,6,0,103d27a205,0,0,194.2,0,0,,results/traces/shortcut-6-0.jsonl,raw food on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,shortcut,shortcut,7,0,bc991f8fc5,0,0,197.35,0,0,,results/traces/shortcut-7-0.jsonl,raw food on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,shortcut,shortcut,8,0,91ceffa685,0,0,193.79,0,0,,results/traces/shortcut-8-0.jsonl,raw food on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,shortcut,shortcut,9,0,38d5b7832f,0,0,196.44,0,0,,results/traces/shortcut-9-0.jsonl,raw food on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,shortcut,shortcut,10,0,f1ffbecd30,0,0,196.45,0,0,,results/traces/shortcut-10-0.jsonl,raw food on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,shortcut,shortcut,11,0,ca210976ea,0,0,195.62,0,0,,results/traces/shortcut-11-0.jsonl,raw food on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,shortcut,shortcut,12,0,411485f8f2,0,0,195.15,0,0,,results/traces/shortcut-12-0.jsonl,raw food on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,shortcut,shortcut,13,0,8bd7169d5d,0,0,195.05,0,0,,results/traces/shortcut-13-0.jsonl,raw food on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,shortcut,shortcut,14,0,465cb9c350,0,0,194.98,0,0,,results/traces/shortcut-14-0.jsonl,raw food on tray
+valheim-iron-rack-mixed-batch,4a800a8,ba168a3815,MuJoCo 3.3.7,shortcut,shortcut,15,0,7640e60d75,0,0,198.72,0,0,,results/traces/shortcut-15-0.jsonl,raw food on tray

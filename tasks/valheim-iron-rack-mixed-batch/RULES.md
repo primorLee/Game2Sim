@@ -29,9 +29,9 @@ The [processing table for build 1.0.32](https://valheim.source.gs/processing/) l
 
 ## Scoring, start, and end
 
-The source quantity is the number of edible outputs, in portions. Valheim has no numeric score for this order. The tray and goal are benchmark conventions. The additional normalized score is yield divided by five.
+The source quantity is the number of edible outputs, in portions. Valheim has no numeric score for this order. The tray and goal are benchmark conventions. The benchmark score is 20 times that yield, on a scale from 0 to 100.
 
-Reset puts five independent free bodies on the board and the robot beside it. Only direct tray support counts. The centre must lie inside the tray margins, within 4 mm of the nominal resting height, with a spatial velocity norm below 0.04 in simulator units. Each body contributes at most one unit. Removing it removes its contribution. A second release never creates a second delivery event.
+Reset puts five independent free bodies on the board and the robot beside it. Only a single grate bay may touch a cut for heating to count. Its centre must be within 66 mm laterally and 140 mm in depth of that bay. Two portions competing for one bay pause both clocks until the conflict clears. Only direct tray support counts. The centre must lie inside the tray margins, within 4 mm of the nominal resting height, with a spatial velocity norm below 0.04 in simulator units. Each body contributes at most one unit. Removing it removes its contribution. A second release never creates a second delivery event.
 
 Five settled edible portions complete the task. A cleared tray order with raw food or coal fails. An unfinished order times out at 300 s. A missed grasp, unsupported transport or misplaced cut ends the scripted attempt early and remains visible in the events.
 
@@ -47,10 +47,11 @@ The scripts never write body poses after reset, attach objects to the gripper or
 
 | Plan | Single decision or intervention | Original-game rounds | Simulation |
 |---|---|---:|---|
-| Win | Retrieve the first boar once edible while lox heats | 0 | 16 seeds |
+| Win | Retrieve the first boar once edible while lox heats | 0 | 16 paired and 16 additional layouts |
 | Lose | Delay that retrieval until the first lox is ready | 0 | Same seeds |
 | Lose with `burn` off | Replay the delayed plan, suppressing only conversion to coal | Inapplicable | Same seeds |
 | Shortcut | Bypass the grate and lift the first raw portion from the tray a second time | Inapplicable | Same seeds |
+| Shortcut with `cooked_only` off | Admit raw portions on the tray as a detector ablation, with the same physical motions | Inapplicable | Same seeds, outside the scored table |
 | Idle | Hold position without attempting a grasp | Inapplicable | Same seeds, outside the scored table |
 
 ## Not found, or sources disagree

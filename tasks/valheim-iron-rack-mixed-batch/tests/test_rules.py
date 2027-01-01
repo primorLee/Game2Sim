@@ -99,3 +99,41 @@ class Rules(unittest.TestCase):
         cfg["raw"][0] = ("boar", 0, -0.81)
         cfg["tray"] = 0.10
         self.assertTrue({"reach", "board support", "tray support"} <= set(faults(cfg)))
+        cfg["base"] = 4
+        self.assertIn("base", faults(cfg))
+
+    def test_coal_is_irreversible_after_regrasp(self):
+        g = Game()
+        g.heat[1] = 11999
+        g.sample(1, 0, False, False)
+        g.sample(1, None, False, True)
+        for _ in range(100):
+            g.sample(1, None, True, False)
+        self.assertEqual(g.heat[1], 12000)
+        self.assertEqual(g.score, 0)
+        g.sample(1, 2, False, False)
+        self.assertEqual(g.heat[1], 12001)
+        self.assertFalse(g.edible(1))
+        self.assertEqual(sum(e["event"] == "coal" for e in g.events), 1)
+
+    def test_same_handling_different_retrieval_trigger(self):
+        from policies.plans import lose, win
+
+        class Spy:
+            def __init__(self):
+                self.calls = []
+
+            def move(self, *args):
+                self.calls.append(args)
+
+            def transfer(self, *args):
+                self.calls.append(args)
+
+        a, b = Spy(), Spy()
+        win(a)
+        lose(b)
+        self.assertEqual([p[:2] for p in a.calls], [p[:2] for p in b.calls])
+        self.assertEqual(
+            [(p, q) for p, q in zip(a.calls, b.calls) if p != q],
+            [((0, "tray", (0, 25)), (0, "tray", (1, 60)))],
+        )

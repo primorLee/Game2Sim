@@ -1,0 +1,53 @@
+{"t": 0.0, "event": "reset", "score": 0, "layout": {"base": 0.55149, "tray": -0.0143, "raw": [["boar", 0.53988, -0.49356], ["lox", 0.72296, -0.49523], ["boar2", 0.89921, -0.49228], ["lox2", 0.59102, -0.6348], ["lox3", 0.76369, -0.63366]]}}
+{"t": 5.68, "event": "carried", "score": 0, "item": "boar", "heated": 0.0}
+{"t": 6.25, "event": "lift", "score": 0, "from_xyz": [0.5399, -0.4936, 0.7449], "item": "boar", "heated": 0.0}
+{"t": 12.95, "event": "rack", "score": 0, "bay": 1, "item": "boar", "heated": 0.0}
+{"t": 14.93, "event": "placed", "score": 0, "destination": "rack", "contacts": ["grate_1_-1", "grate_1_0", "grate_1_1"], "item": "boar", "heated": 1.99}
+{"t": 24.91, "event": "carried", "score": 0, "item": "lox", "heated": 0.0}
+{"t": 25.48, "event": "lift", "score": 0, "from_xyz": [0.723, -0.4952, 0.7449], "item": "lox", "heated": 0.0}
+{"t": 35.76, "event": "rack", "score": 0, "bay": 0, "item": "lox", "heated": 0.0}
+{"t": 37.74, "event": "placed", "score": 0, "destination": "rack", "contacts": ["grate_0_-1", "grate_0_0", "grate_0_1"], "item": "lox", "heated": 1.99}
+{"t": 37.94, "event": "cooked", "score": 0, "item": "boar", "heated": 25.0}
+{"t": 41.87, "event": "off_rack", "score": 0, "item": "boar", "heated": 28.92}
+{"t": 41.88, "event": "rack", "score": 0, "bay": 1, "item": "boar", "heated": 28.92}
+{"t": 42.57, "event": "off_rack", "score": 0, "item": "boar", "heated": 29.61}
+{"t": 43.75, "event": "lift", "score": 0, "from_xyz": [0.1504, -0.5355, 0.799], "item": "boar", "heated": 29.61}
+{"t": 55.02, "event": "delivered", "score": 1, "item": "boar", "heated": 29.61}
+{"t": 56.25, "event": "placed", "score": 1, "destination": "tray", "contacts": ["tray"], "item": "boar", "heated": 29.61}
+{"t": 95.75, "event": "cooked", "score": 1, "item": "lox", "heated": 60.0}
+{"t": 98.02, "event": "off_rack", "score": 1, "item": "lox", "heated": 62.26}
+{"t": 99.2, "event": "lift", "score": 1, "from_xyz": [0.0005, -0.5317, 0.799], "item": "lox", "heated": 62.26}
+{"t": 110.64, "event": "delivered", "score": 2, "item": "lox", "heated": 62.26}
+{"t": 111.91, "event": "placed", "score": 2, "destination": "tray", "contacts": ["tray"], "item": "lox", "heated": 62.26}
+{"t": 133.62, "event": "carried", "score": 2, "item": "boar2", "heated": 0.0}
+{"t": 134.19, "event": "lift", "score": 2, "from_xyz": [0.8992, -0.4923, 0.7449], "item": "boar2", "heated": 0.0}
+{"t": 146.37, "event": "rack", "score": 2, "bay": 0, "item": "boar2", "heated": 0.0}
+{"t": 148.35, "event": "placed", "score": 2, "destination": "rack", "contacts": ["grate_0_-1", "grate_0_0", "grate_0_1"], "item": "boar2", "heated": 1.99}
+{"t": 158.53, "event": "carried", "score": 2, "item": "lox2", "heated": 0.0}
+{"t": 159.1, "event": "lift", "score": 2, "from_xyz": [0.591, -0.6348, 0.7449], "item": "lox2", "heated": 0.0}
+{"t": 164.74, "event": "rack", "score": 2, "bay": 2, "item": "lox2", "heated": 0.0}
+{"t": 166.72, "event": "placed", "score": 2, "destination": "rack", "contacts": ["grate_2_-1", "grate_2_0", "grate_2_1"], "item": "lox2", "heated": 1.99}
+{"t": 171.36, "event": "cooked", "score": 2, "item": "boar2", "heated": 25.0}
+{"t": 175.53, "event": "carried", "score": 2, "item": "lox3", "heated": 0.0}
+{"t": 176.1, "event": "lift", "score": 2, "from_xyz": [0.7637, -0.6337, 0.7449], "item": "lox3", "heated": 0.0}
+{"t": 185.21, "event": "rack", "score": 2, "bay": 1, "item": "lox3", "heated": 0.0}
+{"t": 187.19, "event": "placed", "score": 2, "destination": "rack", "contacts": ["grate_1_-1", "grate_1_0", "grate_1_1"], "item": "lox3", "heated": 1.99}
+{"t": 191.31, "event": "off_rack", "score": 2, "item": "boar2", "heated": 44.94}
+{"t": 191.32, "event": "rack", "score": 2, "bay": 0, "item": "boar2", "heated": 44.94}
+{"t": 192.0, "event": "off_rack", "score": 2, "item": "boar2", "heated": 45.62}
+{"t": 193.19, "event": "lift", "score": 2, "from_xyz": [0.0005, -0.5314, 0.799], "item": "boar2", "heated": 45.62}
+{"t": 206.46, "event": "delivered", "score": 3, "item": "boar2", "heated": 45.62}
+{"t": 207.73, "event": "placed", "score": 3, "destination": "tray", "contacts": ["tray"], "item": "boar2", "heated": 45.62}
+{"t": 224.73, "event": "cooked", "score": 3, "item": "lox2", "heated": 60.0}
+{"t": 227.0, "event": "off_rack", "score": 3, "item": "lox2", "heated": 62.26}
+{"t": 228.18, "event": "lift", "score": 3, "from_xyz": [0.3001, -0.5366, 0.799], "item": "lox2", "heated": 62.26}
+{"t": 241.01, "event": "delivered", "score": 4, "item": "lox2", "heated": 62.26}
+{"t": 242.29, "event": "placed", "score": 4, "destination": "tray", "contacts": ["tray"], "item": "lox2", "heated": 62.26}
+{"t": 245.2, "event": "cooked", "score": 4, "item": "lox3", "heated": 60.0}
+{"t": 252.81, "event": "off_rack", "score": 4, "item": "lox3", "heated": 67.6}
+{"t": 252.82, "event": "rack", "score": 4, "bay": 1, "item": "lox3", "heated": 67.6}
+{"t": 253.51, "event": "off_rack", "score": 4, "item": "lox3", "heated": 68.29}
+{"t": 254.69, "event": "lift", "score": 4, "from_xyz": [0.1502, -0.5365, 0.799], "item": "lox3", "heated": 68.29}
+{"t": 267.74, "event": "delivered", "score": 5, "item": "lox3", "heated": 68.29}
+{"t": 269.01, "event": "placed", "score": 5, "destination": "tray", "contacts": ["tray"], "item": "lox3", "heated": 68.29}
+{"t": 269.01, "event": "end", "score": 5, "reason": "five servings", "heat": [29.61, 62.26, 45.62, 62.26, 68.29], "settled": [true, true, true, true, true]}

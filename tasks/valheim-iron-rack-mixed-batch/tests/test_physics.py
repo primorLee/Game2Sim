@@ -43,6 +43,7 @@ class Physics(unittest.TestCase):
 
     def test_policy_returns_copies_and_respects_limits(self):
         import numpy as np
+
         from env.agent import Player
 
         r = self.make()
@@ -84,6 +85,7 @@ class Physics(unittest.TestCase):
 
     def test_sole_tray_support_cannot_replace_a_carry(self):
         import mujoco as mj
+
         from env.hearth import TRAY
 
         r = self.make(0)
@@ -98,6 +100,7 @@ class Physics(unittest.TestCase):
 
     def test_heat_follows_actual_support_and_is_paused_by_a_conflict(self):
         import mujoco as mj
+
         from env.hearth import GRILL
 
         r = self.make(0)
