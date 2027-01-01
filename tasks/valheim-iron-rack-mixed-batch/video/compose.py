@@ -5,6 +5,7 @@ import gzip
 import json
 import os
 import subprocess
+import tempfile
 from functools import cache, lru_cache
 from pathlib import Path
 
@@ -200,7 +201,13 @@ def main():
     p.add_argument("output", type=Path)
     p.add_argument("--limit", type=int)
     p.add_argument("--still", type=int)
-    p.add_argument("--crf", type=int, default=19)
+    quality = p.add_mutually_exclusive_group()
+    quality.add_argument("--crf", type=int, default=19)
+    quality.add_argument(
+        "--target-mb",
+        type=int,
+        help="Two passes from the original frame pairs. Approximate size in decimal MB.",
+    )
     p.add_argument("--preset", default="slow")
     args = p.parse_args()
     folder = args.folder
@@ -226,6 +233,8 @@ def main():
         picture(args.still).save(args.output)
         return
     count = len(queue) if args.limit is None else min(len(queue), args.limit)
+    if count <= 0:
+        p.error("at least one output frame is required")
     cmd = [
         ffmpeg(),
         "-hide_banner",
@@ -257,25 +266,46 @@ def main():
         args.preset,
         "-threads",
         "8",
-        "-crf",
-        str(args.crf),
-        "-movflags",
-        "+faststart",
-        str(args.output),
     ]
-    with subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc:
-        for n in range(count):
-            image = picture(n)
-            proc.stdin.write(image.tobytes())
-            if n % 100 == 0:
-                print("Encoded", n, "of", count, flush=True)
-        if count == len(queue):
-            end = picture(count - 1, True).tobytes()
-            for _ in range(FPS * 3):
-                proc.stdin.write(end)
-        proc.stdin.close()
-        if proc.wait():
-            raise RuntimeError("video encoding failed")
+
+    def encode(options):
+        with subprocess.Popen(cmd + options, stdin=subprocess.PIPE) as proc:
+            for n in range(count):
+                image = picture(n)
+                proc.stdin.write(image.tobytes())
+                if n % 100 == 0:
+                    print("Encoded", n, "of", count, flush=True)
+            if count == len(queue):
+                end = picture(count - 1, True).tobytes()
+                for _ in range(FPS * 3):
+                    proc.stdin.write(end)
+            proc.stdin.close()
+            if proc.wait():
+                raise RuntimeError("video encoding failed")
+
+    output = ["-movflags", "+faststart", str(args.output)]
+    if args.target_mb is None:
+        encode(["-crf", str(args.crf)] + output)
+        return
+    if args.target_mb < 1:
+        p.error("--target-mb must be a positive integer")
+    # Both passes read identical RGB data. Include the terminal hold in the
+    # duration and leave space for the MP4 index and stream headers.
+    frames = count + (FPS * 3 if count == len(queue) else 0)
+    bitrate = int((args.target_mb * 1_000_000 - 250_000) * 8 * FPS / frames)
+    with tempfile.TemporaryDirectory() as temp:
+        opts = [
+            "-refs",
+            "5",
+            "-b:v",
+            str(bitrate),
+            "-passlogfile",
+            str(Path(temp) / "stats"),
+        ]
+        print("Analysis pass", flush=True)
+        encode(opts + ["-pass", "1", "-f", "null", "-"])
+        print("Delivery pass", flush=True)
+        encode(opts + ["-pass", "2"] + output)
 
 
 if __name__ == "__main__":
