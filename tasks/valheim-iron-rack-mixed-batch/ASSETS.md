@@ -11,3 +11,14 @@ The hearth, ironwork, cooking grate, cuts, tableware, furnishings and lighting a
 | Environment light | Greg Zaal, [Misty Pines](https://polyhaven.com/a/misty_pines) | [CC0](https://polyhaven.com/license) |
 
 Run `python fetch_assets.py` in this folder to retrieve the robot and scans. The renderer uses the 2K diffuse, roughness and normal maps with material tints and a cool 4K sky. The controller uses the upstream articulated robot, joint limits, fingertip contacts and model cameras. The robot's initial joint configuration and world position are set for the prep station.
+
+## Local and published files
+
+| File or folder | Contents | License |
+|---|---|---|
+| `env/` | Procedural hearth and room, rigid-body wrappers, camera export and Cycles scene | Apache-2.0 for original work |
+| `downloads/` | Model from Menagerie and optional Poly Haven scans listed above. These stay local. Supply Blender separately. | Upstream terms above. [Blender](https://www.blender.org/about/license/) runs as a separate application. |
+| `evidence/`, `preview/` | Original offline RGB renders of recorded simulator states and local render cache | Apache-2.0 for the original renders. Upstream model and surface credits above apply. |
+| `recordings/` | [Fixed v1 archive](https://github.com/ZSHYC/Game2Sim/tree/b00fcf573552fda5c76205d3727c43039ffdc3ce/recordings/valheim-iron-rack-mixed-batch) of simulation data with SHA-256 checksums | Apache-2.0 |
+
+For physics alone, `python fetch_assets.py --robot-only` downloads the pinned model and verifies every file against `robot.sha256.json`. The full command also resolves current Poly Haven map URLs, so the appearance of future renders can vary if those maps change. Blender 4.5.3 and downloaded assets are excluded from this pull request.
