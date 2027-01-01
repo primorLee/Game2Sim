@@ -113,3 +113,13 @@ class Rules(unittest.TestCase):
             press(g)
             g.tick(5)
             self.assertTrue(g.completed)
+
+    def test_mixing_end_is_on_the_game_clock(self):
+        for i in range(5900, 6401):
+            game = Game()
+            game.tick(i / 100)
+            game.happen("tray", ids=[0, 4, 1, 5])
+            press(game)
+            game.tick(5)
+            self.assertTrue(game.completed, i)
+            self.assertEqual(game.seconds, (i + 500) / 100)

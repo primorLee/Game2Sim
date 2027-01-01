@@ -27,7 +27,7 @@ def look(world, name, p, at, fovy):
     )
 
 
-@lru_cache(maxsize=16)
+@lru_cache(maxsize=26)
 def texture(name):
     if name in ("kitchen_wood", "concrete_floor_02"):
         src = bench_path() / f"assets/appearance/textures/{name}_diff.jpg"
@@ -35,7 +35,9 @@ def texture(name):
     else:
         image = Image.new("RGB", (256, 256), "#203938" if name != "MIX" else "#dc6419")
         draw = ImageDraw.Draw(image)
-        font = ImageFont.load_default(size=90 if len(name) > 1 else 185)
+        font = ImageFont.load_default(
+            size=74 if len(name) > 3 else 90 if len(name) > 1 else 185
+        )
         draw.text(
             (128, 120), name, anchor="mm", font=font, fill="#fff6d9", stroke_width=2
         )
@@ -62,9 +64,9 @@ def dress(root, assets, L):
         "light",
         pos=(0.55, -0.53, 1.35),
         dir=(-0.16, 0.34, -1),
-        diffuse=(0.74, 0.69, 0.58),
+        diffuse=(0.67, 0.63, 0.55),
         specular=(0.25, 0.23, 0.21),
-        cutoff=59,
+        cutoff=34,
         exponent=2,
         castshadow="true",
     )
@@ -79,7 +81,38 @@ def dress(root, assets, L):
         exponent=0,
         castshadow="false",
     )
-    for txt in ("kitchen_wood", "concrete_floor_02", "1", "2", "3", "4", "MIX", "TEA"):
+    # Warm backsplash task light, under a metal valance.
+    tag(a, "material", name="lamp", emission=0.93)
+    tag(
+        w,
+        "light",
+        pos=(-0.31, -0.04, 0.39),
+        dir=(0.45, 0, -1),
+        diffuse=(0.34, 0.26, 0.17),
+        cutoff=80,
+        exponent=1,
+        castshadow="false",
+    )
+    for txt in (
+        "kitchen_wood",
+        "concrete_floor_02",
+        "1",
+        "2",
+        "3",
+        "4",
+        "MIX",
+        "TEA",
+        "MINT",
+        "CHAI",
+        "LEAF",
+        "ROSE",
+        "EARL",
+        "HERB",
+        "SAGE",
+        "Y",
+        "R",
+        "B",
+    ):
         key = txt + ".png"
         assets[key] = texture(txt)
         tag(a, "texture", name=txt, type="cube", file=key)
@@ -172,6 +205,20 @@ def dress(root, assets, L):
         (0.8, 0.75, 0.69),
         material="kitchen_wood",
     )
+    solid((-0.356, 0.07, 0.421), (0.068, 0.611, 0.009), ink)
+    solid((-0.31, 0.07, 0.405), (0.014, 0.584, 0.008), (1, 0.88, 0.61), material="lamp")
+    solid((-0.29, 0.07, 0.419), (0.004, 0.61, 0.016), brass, material="chrome")
+
+    def label(parent, pos, half, text):
+        solid(
+            pos,
+            (*half, 0.0002),
+            (1, 1, 1),
+            parent,
+            material=text,
+            xyaxes=(0, 1, 0, 0, 0, 1),
+        )
+
     # Staggered storage jars, painted bands and screw lids.
     solid(
         (-0.226, 0.046, 0.006),
@@ -198,13 +245,80 @@ def dress(root, assets, L):
         disk((x, y, 0.024 + h * 0.52), r + 0.0002, 0.024, ivory)
         for dz in (-0.020, 0.020):
             disk((x, y, 0.024 + h * 0.52 + dz), r + 0.0004, 0.0011, jar)
-        solid((x + r + 0.0002, y, 0.024 + h * 0.52), (0.001, 0.012, 0.011), jar)
-        for dz in (-0.006, 0, 0.006):
-            solid(
-                (x + r + 0.0013, y, 0.024 + h * 0.52 + dz),
-                (0.0002, 0.008, 0.0006),
-                ivory,
+        label(
+            w,
+            (x + r + 0.0005, y, 0.024 + h * 0.52),
+            (0.022, 0.015),
+            ("MINT", "CHAI", "LEAF", "ROSE", "EARL", "HERB", "SAGE")[j],
+        )
+    # Worktop brewing unit. Gauge, trim and feed lines are cosmetic.
+    for name in ("lid", "tank", "knob"):
+        w.find(f'geom[@name="urn_{name}"]').set(
+            "material", "chrome" if name == "lid" else "enamel"
+        )
+    for z, r, h, c in [
+        (0.014, 0.0875, 0.002, brass),
+        (0.024, 0.079, 0.006, steel),
+        (0.034, 0.0785, 0.0018, brass),
+        (0.18, 0.0785, 0.002, brass),
+        (0.191, 0.0795, 0.005, steel),
+        (0.208, 0.075, 0.001, ink),
+    ]:
+        disk((0.28, 0.356, z), r, h, c, material="chrome")
+    # Sight glass and fill markers.
+    for z in (0.052, 0.16):
+        disk((0.357, 0.328, z), 0.009, 0.007, brass, material="chrome")
+    disk((0.357, 0.328, 0.106), 0.005, 0.049, ivory)
+    disk((0.357, 0.328, 0.088), 0.0051, 0.031, (0.61, 0.27, 0.075))
+    for k in range(8):
+        solid(
+            (0.363, 0.328, 0.068 + k * 0.011),
+            (0.0005, 0.002 + 0.002 * (k % 2), 0.0008),
+            ink,
+        )
+    # Analog dial on the front of the boiler.
+    for x, r, h, c in [
+        (0.357, 0.025, 0.005, ink),
+        (0.363, 0.023, 0.002, brass),
+        (0.365, 0.020, 0.0005, ivory),
+    ]:
+        disk((x, 0.374, 0.123), r, h, c, euler=(0, np.pi / 2, 0), material="chrome")
+    for theta in np.linspace(-2.13, 2.13, 13):
+        solid(
+            (0.366, 0.374 + 0.016 * np.sin(theta), 0.123 + 0.016 * np.cos(theta)),
+            (0.0005, 0.0006, 0.002),
+            ink,
+            euler=(-theta, 0, 0),
+        )
+    solid(
+        (0.367, 0.377, 0.128),
+        (0.0006, 0.001, 0.009),
+        (0.73, 0.15, 0.06),
+        euler=(-0.54, 0, 0),
+    )
+    # A pair of low supply hoses runs beside the loading rail.
+    for j in range(2):
+        x = 0.37 + 0.021 * j
+        col = brass if j == 0 else ink
+        feed_y = 0.316 + 0.016 * j
+        for start, end in [
+            ((x, 0.212, -0.005), (x, feed_y, -0.005)),
+            ((x, feed_y, -0.005), (x, feed_y, 0.031)),
+            ((x, feed_y, 0.031), (0.34, feed_y, 0.031)),
+        ]:
+            tag(
+                w,
+                "geom",
+                type="capsule",
+                fromto=(*start, *end),
+                size=0.004,
+                rgba=(*col, 1),
+                mass=0,
+                contype=0,
+                conaffinity=0,
             )
+        for y in [0.223, 0.23, 0.291]:
+            solid((x, y, -0.004), (0.005, 0.002, 0.005), steel, material="chrome")
     # Ribbed rubber mat, stamped rails, guide edges and fasteners.
     solid((0.239, 0.04, TABLE - 0.00011), (0.098, 0.204, 0.00038), (0.095, 0.14, 0.148))
     for y in np.linspace(-0.16, 0.24, 56):
@@ -244,6 +358,14 @@ def dress(root, assets, L):
     disk((*SWITCH, 0.0134), 0.027, 0.00045, ink)
     button = w.find('.//body[@name="switch"]')
     mark((0, 0, 0.0042), 0.0165, "MIX", button)
+    for j in (-1, 1):
+        for k in (-1, 1):
+            disk(
+                (SWITCH[0] + j * 0.028, SWITCH[1] + k * 0.028, 0.0101),
+                0.0021,
+                0.0007,
+                steel,
+            )
     # Printed recipe strip sits flush with the bench, clear of portions.
     solid((0.494, 0, TABLE + 0.00014), (0.021, 0.119, 0.00015), green)
     mark((0.494, -0.092, TABLE + 0.00044), 0.018, "TEA")
@@ -258,6 +380,16 @@ def dress(root, assets, L):
         g.set("material", "chrome")
         band = berry[hue]
         solid((0, 0, -0.006), (0.01912, 0.01912, 0.015), band, b, material="enamel")
+        label(b, (0.0194, 0, -0.006), (0.009, 0.01), hue)
+        for side in (-1, 1):
+            for k in range(5):
+                solid(
+                    (0, side * 0.01926, -0.014 + k * 0.004),
+                    (0.014, 0.00016, 0.00042),
+                    tuple(0.71 * v for v in band),
+                    b,
+                    material="enamel",
+                )
         for height, color in [
             (-0.026, ink),
             (-0.021, brass),

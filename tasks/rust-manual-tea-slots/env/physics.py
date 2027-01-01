@@ -227,5 +227,8 @@ class Bench:
 
     def wait_for_end(self):
         self.action = "hold"
-        while not self.game.over:
+        for _ in range(math.ceil(self.game.number["limit_s"] / STEP) + 1):
+            if self.game.over:
+                return
             self.step(self.target)
+        raise RuntimeError("Clock did not terminate within the episode limit")

@@ -99,7 +99,7 @@ class Game:
                 self.over = True
                 self.tell("wrong_order")
             else:
-                self.ready_at = self.seconds + self.number["mix_s"]
+                self.ready_at = round(self.seconds + self.number["mix_s"], 9)
                 self.tell("mix_started")
         else:
             raise ValueError(event)

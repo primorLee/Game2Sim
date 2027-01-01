@@ -68,7 +68,7 @@ def build(L):
     )
     visual = tag(root, "visual")
     tag(visual, "global", offwidth=1280, offheight=720)
-    tag(visual, "quality", shadowsize=2048)
+    tag(visual, "quality", shadowsize=4096)
     tag(visual, "map", znear=0.005, zfar=5)
     # Isolate the fixed base from link1 at their permanently overlapping rotary mount only.
     world.find("geom").set("contype", "2")
@@ -203,6 +203,22 @@ def build(L):
         rgba=(0.91, 0.38, 0.08, 1),
         mass=0.018,
     )
+    # Solid fixed reservoir outside the load area, with a steel foot and top.
+    for name, z, r, h, c in [
+        ("foot", 0.004, 0.087, 0.014, (0.095, 0.136, 0.15)),
+        ("tank", 0.107, 0.078, 0.089, (0.09, 0.31, 0.30)),
+        ("lid", 0.202, 0.082, 0.006, (0.62, 0.70, 0.70)),
+        ("knob", 0.217, 0.021, 0.009, (0.13, 0.15, 0.16)),
+    ]:
+        tag(
+            world,
+            "geom",
+            type="cylinder",
+            name="urn_" + name,
+            pos=(0.28, 0.356, z),
+            size=(r, h),
+            rgba=(*c, 1),
+        )
     from env.appearance import dress
 
     assets = dict(assets)
