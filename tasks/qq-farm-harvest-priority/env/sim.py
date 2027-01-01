@@ -28,6 +28,7 @@ class Sim:
         self.fingers = [m.body(k + "_finger").id for k in ("left", "right")]
         self.fruit = {m.geom(f"fruit{i}").id: i for i in range(5)}
         self.trays = [m.geom(f"tray{i}").id for i in range(5)]
+        self.stems = [m.equality(f"stem{i}").id for i in range(5)]
         self.renderer = None
         self.visual = visual
         self.save("start")
@@ -48,8 +49,22 @@ class Sim:
             )
         )
 
+    def release_stems(self):
+        """Snap each fruit's own stem on an upward pull, irrespective of policy."""
+        d = self.d
+        constraints = d.efc_type == mj.mjtConstraint.mjCNSTR_EQUALITY
+        for i, stem in enumerate(self.stems):
+            if d.eq_active[stem]:
+                # The connect constraint acts on the fruit. A negative vertical
+                # reaction resists an upward pull. Hanging weight acts oppositely.
+                force = d.efc_force[constraints & (d.efc_id == stem)]
+                if len(force) == 3 and force[2] < -1.0:
+                    d.eq_active[stem] = False
+                    self.game.log("detached", plot=i)
+
     def detect(self):
         d, g = self.d, self.game
+        self.release_stems()
         contacts = [set() for _ in range(5)]
         bodies = self.m.geom_bodyid
         for a, b in d.contact.geom:
@@ -65,8 +80,8 @@ class Sim:
             free = not any(f in touching for f in self.fingers)
             slow = valid and np.linalg.norm(d.qvel[10 + i * 6 : 16 + i * 6]) < 0.04
             lift, rest = self.sensors[i].sample(
-                grip,
-                z > Z + 0.066,
+                grip and not d.eq_active[self.stems[i]],
+                z > Z + 0.151,
                 valid,
                 self.trays[i] in contacts[i],
                 free or "release" in g.off,
@@ -95,6 +110,8 @@ class Sim:
                 raise Finished
 
     def image(self):
+        from env.optics import render
+
         if self.renderer is None:
             self.camera_model = self.m if self.visual else scene.build(self.beds, True)
             self.camera_data = mj.MjData(self.camera_model)
@@ -102,7 +119,7 @@ class Sim:
         self.camera_data.qpos[:] = self.d.qpos
         mj.mj_forward(self.camera_model, self.camera_data)
         self.renderer.update_scene(self.camera_data, camera="robot")
-        return self.renderer.render().copy()
+        return render(self.renderer)
 
 
 class Tools:

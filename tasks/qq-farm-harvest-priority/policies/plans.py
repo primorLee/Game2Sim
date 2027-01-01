@@ -25,7 +25,7 @@ def nothing(robot):
 
 
 # Projected crop centres in the fixed 640 x 360 camera at reset, near to far.
-CENTRES = ((217, 113), (135, 71), (86, 44), (49, 24), (22, 10))
+CENTRES = ((213, 119), (134, 86), (87, 66), (53, 51), (30, 42))
 
 
 def camera_order(rgb):

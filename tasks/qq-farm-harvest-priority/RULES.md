@@ -1,5 +1,7 @@
 # QQ Farm · Protect the harvest
 
+> The preview branch tests a new mounting method. Each fruit hangs 114 mm above the soil at reset, measured at the centre. A point constraint at the end of its 35 mm stem resists gravity. A downward constraint reaction exceeding 1 N during an upward pull releases just that fruit. This threshold is an experimental setting. Detachment alone gives no credit. Harvest requires a detached crop held on both sides above 151 mm for six samples. The earlier 66 mm threshold below belongs to the archived trials.
+
 ## Rules
 
 This is an original physical experiment about harvest order. The references describe the older QQ Farm. Exact numerical settings below are benchmark choices, not an assertion about a particular live server.

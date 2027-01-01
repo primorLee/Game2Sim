@@ -77,7 +77,7 @@ def build(beds, visual=False):
         "camera",
         name="robot",
         pos=".12 -.37 .48",
-        xyaxes="0.68 -0.73 0 .43 .40 .81",
+        xyaxes="0.68 -0.73 0 .36 .335 .87",
         fovy="54",
     )
     ET.SubElement(
@@ -92,7 +92,7 @@ def build(beds, visual=False):
         world,
         "light",
         pos="-.6 -1.1 3.5",
-        dir=".3 .4 -1",
+        dir=".5 .08 -1",
         type="directional",
         diffuse=".56 .525 .47",
         specular=".22 .22 .22",
@@ -125,9 +125,19 @@ def build(beds, visual=False):
                 bed, (sign * 0.145, OFFSET, 0.024), (0.005, 0.072, 0.024), ".16 .42 .39"
             )
         crop = ET.SubElement(
-            world, "body", name=f"crop{i}", pos=vec((X + dx, y - OFFSET, Z + 0.029))
+            world, "body", name=f"crop{i}", pos=vec((X + dx, y - OFFSET, Z + 0.114))
         )
         ET.SubElement(crop, "freejoint")
+        ET.SubElement(
+            root.find("equality"),
+            "connect",
+            name=f"stem{i}",
+            body1=f"crop{i}",
+            body2=f"bed{i}",
+            anchor="0 0 .035",
+            solref=".008 1",
+            solimp=".91 .97 .002",
+        )
         box(
             crop,
             (0, 0, 0),

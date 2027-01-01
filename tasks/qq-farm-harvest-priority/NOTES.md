@@ -1,5 +1,7 @@
 # Notes
 
+The [suspended-fruit scene](SCENE.md) is at the picture review stage. The development results below refer to the original version. The new controller positions and stem resistance still require dynamic validation after the scene review.
+
 ## Brief
 
 [Issue #60](https://github.com/primorLee/Game2Sim/issues/60) defines a single-aisle harvest under one simulated friend visit. The contributor chose this scope. One side-by-side tray per bed lets the carriage move empty. This removes the need to model a loaded moving bin.

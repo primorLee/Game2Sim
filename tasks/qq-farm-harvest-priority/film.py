@@ -10,6 +10,8 @@ import mujoco as mj
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from env.layout import Z
+from env.optics import render as sample_light
 from env.scene import build
 
 NAVY = "#11292b"
@@ -102,6 +104,10 @@ def render(plan, seed, preview):
     if not src.is_file():
         raise FileNotFoundError(f"Replay {plan} seed {seed} first")
     data = np.load(src, allow_pickle=False)
+    if data["qpos"][0, 12] < Z + 0.09:
+        raise ValueError(
+            "This recording predates the suspended fruit. Use the original renderer at 6cf29fe."
+        )
     events = json.loads(str(data["events"]))
     model = build(data["beds"], True)
     d = mj.MjData(model)
@@ -140,8 +146,8 @@ def render(plan, seed, preview):
                 row.update_scene(d, camera="row")
                 robot.update_scene(d, camera="robot")
                 frame = panel(
-                    Image.fromarray(row.render()),
-                    Image.fromarray(robot.render()),
+                    Image.fromarray(sample_light(row)),
+                    Image.fromarray(sample_light(robot)),
                     plan,
                     seed,
                     (tick / 100, scores[i], actions[i], units[i], data["beds"][:, 2]),

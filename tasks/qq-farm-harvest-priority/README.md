@@ -1,5 +1,7 @@
 # QQ Farm · Which two plots first?
 
+> **Scene review in progress.** The [new greenhouse](SCENE.md) is awaiting feedback on [issue #60](https://github.com/primorLee/Game2Sim/issues/60). The scores, videos and trajectories below belong to [the earlier scene](https://github.com/ymping666/Game2Sim/tree/6cf29fe4279a6c16eeed9491e77284cc599e3175/tasks/qq-farm-harvest-priority). Do not use them as results for the suspended fruit. Only static views and fixture checks are reported for this revision.
+
 A mobile Panda harvests five ripe plots along a greenhouse aisle. A friend can take one unit from every exposed plot on a single visit. The robot must deliver all five crops and retain at least 32 of 35 value units.
 
 ![Greenhouse overview](media/greenhouse.jpg)
