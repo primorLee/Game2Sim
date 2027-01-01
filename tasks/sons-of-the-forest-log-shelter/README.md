@@ -9,7 +9,7 @@ A mobile Franka Emika Panda forestry rover must build and secure a defensive log
 ## Task
 
 - Task ID: `sons-of-the-forest-log-shelter`
-- Proposal: link added upon issue publication
+- Proposal: [#157](https://github.com/primorLee/Game2Sim/issues/157)
 - Authors, three at most, and what each one did:
   - Junhao Chen — game rule extraction, MuJoCo 4.2.0 pine-forest clearing scene & pure-physics robot controller, procedural layout generator & invariant scanner, plans, unit tests, trial verification, and video rendering
 - Others who helped: None
@@ -59,6 +59,13 @@ python skills/game2sim/scripts/check_task.py tasks/sons-of-the-forest-log-shelte
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 146.64 | 8 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 3.7 | 0 | 0 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 107.5 | 8 | 100 |
+| Shortcut | `shortcut` | 0/16 | 16 | 175 | 7 | 87.5 |
+| Winning plan, new seeds | `win` | 16/16 | 0 | 146.48 | 8 | 100 |
 <!-- /results -->
 
 - Videos: [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/sons-of-the-forest-log-shelter-v1/win.mp4) · [Losing trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/sons-of-the-forest-log-shelter-v1/lose.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/sons-of-the-forest-log-shelter-v1/recordings.zip)
