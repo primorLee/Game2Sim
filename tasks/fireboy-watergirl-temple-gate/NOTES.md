@@ -34,7 +34,7 @@ warp-lang 1.20.1, NumPy 1.26.0, SciPy 1.15.3, Pillow 11.3.0 and Matplotlib
 3.10.3. FFmpeg 6.1.1 encoded the films.
 
 CPU trials ran with cameras disabled and no GPU device nodes. The maximum
-was 12 concurrent workers. Rendering used only GPU 1 on PRO6000, with the
+was 12 concurrent workers. Rendering used a single isolated RTX PRO 6000 GPU, with the
 physical bus ID checked before launch and the one exposed GPU enumerated as
 index 0 inside the isolated process. Multi-GPU was disabled. Kit temporary
 state, data, cache, shaders and logs were redirected to the shared filesystem.

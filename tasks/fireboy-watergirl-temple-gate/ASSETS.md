@@ -5,6 +5,14 @@ asset collection. The room, mechanisms and experiment are original. The game
 supplies a question about cooperation. No level geometry, imagery, characters,
 sound, or code from the game is used.
 
+## Public release dataset (`v1`)
+
+The rendered evidence videos (`win.mp4`, `lose.mp4`), four 1280×720 RTX plates (`issue_01..04_*.png`), and one full state recording for every declared seed (`recordings/cooperate_and_hold-{0..15}.json.gz`) are hosted publicly under Apache-2.0 at [`lyang116/fireboy-watergirl-temple-gate`](https://huggingface.co/datasets/lyang116/fireboy-watergirl-temple-gate/tree/v1):
+
+```bash
+hf download lyang116/fireboy-watergirl-temple-gate --repo-type dataset --revision v1 --local-dir tasks/fireboy-watergirl-temple-gate/downloads
+```
+
 ## Rebuild the cache
 
 With the environment in [Run it](README.md#run-it), run these commands from
@@ -31,7 +39,7 @@ do not need the downloaded dressing or typefaces.
 |---|---|---|---|---|---|
 | `panda_instanceable.usd` | 7-DoF arm and Franka Hand, twice | Franka Emika and NVIDIA | [Isaac Lab 2.3.2 reference](https://github.com/isaac-sim/IsaacLab/blob/v2.3.2/source/isaaclab_assets/isaaclab_assets/robots/franka.py) | [Apache-2.0 asset notice](https://github.com/isaac-sim/IsaacLab/blob/v2.3.2/docs/licenses/assets/franka-license.txt) | Reference the USD, attach the existing root mount to each lift, set actuation and compensation, pad friction, cameras and finishes. Preserve the arm links, joints and hand. |
 | `OmniPBR.mdl`, `OmniPBR_ClearCoat.mdl`, `OmniGlass.mdl` | Standard renderer materials | NVIDIA | [Isaac Sim 5.1.0](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/common/license-isaac-sim-additional.html) | Installed runtime | Resolve in Kit. No material definitions or runtime binaries redistributed. |
-| `env` | Geometry, finishing, Kit, camera, mobile base, recording and fetch helpers | Game2Sim contributors | [Arctic Station](../repo-arctic-station/env/haul/), adapted with the dual-Panda workflow from Kitchen Rush | [Apache-2.0](../../LICENSE) | Local copies adapted for the plant, actuators, controls and two camera pairs. No imports from another task. |
+| `env` | Geometry, finishing, Kit, camera, mobile base, recording and fetch helpers | Game2Sim contributors | [Arctic Station](../repo-arctic-station/env/haul/) | [Apache-2.0](../../LICENSE) | Local copies adapted for the plant, actuators, controls and two camera pairs. No imports from another task. |
 | `env/architecture.py`, `env/channels.py`, `env/metalwork.py`, `env/temple_scene.py` | Vaults, floor, beams, channels, grates, wall plant, lift gates, plates, hinge, ballast, crystals, plinths, airlocks and contact hulls | Temple Gate contributors | [Stage assembly](env/visuals.py) | Apache-2.0 | Procedural solids and faceted meshes, with the materials below. |
 | `downloads` | Untracked local asset cache and render output | Contributors and sources below | [Loader](env/stuff.py) | Source terms below | Generated channel maps and local media. No downloaded meshes, textures or fonts committed. |
 | `downloads/issue_01_whole_scene.png`, `downloads/issue_02_objects_closeup.png`, `downloads/issue_03_robot_at_work.png` | Overview, five detail views and outer button transfer | Temple Gate contributors | [RTX projection](env/render.py) | Apache-2.0 for original work | Seed 0 poses. The second image tiles five views of the same instant. |

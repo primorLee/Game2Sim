@@ -38,8 +38,8 @@ attempts, calibration and the limits of the comparison.
 
 - **Platform.** Isaac Sim 5.1.0, Isaac Lab 2.3.2, Python 3.11 and
   [these pins](env/requirements.txt) on Linux. CPU PhysX at 200 Hz, a
-  100 Hz servo interface and optional RTX RealTimePathTracing on one
-  isolated GPU on PRO6000. Each run gets a new simulation process.
+  100 Hz servo interface and optional RTX RealTimePathTracing on a single
+  isolated RTX PRO 6000 GPU. Each run gets a new simulation process.
 - **Two arms.** Thermal-shielded Fire A (`panda_fire`) wears copper panels
   and can cross the thermal bed. IP68 Water B (`panda_water`) wears
   marine-slate panels and can cross the drain. Both use the published
@@ -193,10 +193,10 @@ python -m analysis.audit_media --pages --write
 python -S -m analysis.figures
 ```
 
-[Whole room](downloads/issue_01_whole_scene.png) ·
-[Object details](downloads/issue_02_objects_closeup.png) ·
-[Gate transfer](downloads/issue_03_robot_at_work.png) ·
-[Policy cameras](downloads/issue_04_robot_camera.png)
+[Whole room](https://huggingface.co/datasets/lyang116/fireboy-watergirl-temple-gate/resolve/v1/issue_01_whole_scene.png) ·
+[Object details](https://huggingface.co/datasets/lyang116/fireboy-watergirl-temple-gate/resolve/v1/issue_02_objects_closeup.png) ·
+[Gate transfer](https://huggingface.co/datasets/lyang116/fireboy-watergirl-temple-gate/resolve/v1/issue_03_robot_at_work.png) ·
+[Policy cameras](https://huggingface.co/datasets/lyang116/fireboy-watergirl-temple-gate/resolve/v1/issue_04_robot_camera.png)
 
 ## Results
 
@@ -210,9 +210,8 @@ python -S -m analysis.figures
 | Winning plan, new seeds | `cooperate_and_hold` | 4/4 | 0 | 81.8 | 6 | 100 |
 <!-- /results -->
 
-- Videos: [cooperate](downloads/win.mp4) and [rush](downloads/lose.mp4).
-  The films, full-size stills and downloaded originals are local, ignored
-  by git and reproducible with the commands above. The two input records
+- Videos: [cooperate](https://huggingface.co/datasets/lyang116/fireboy-watergirl-temple-gate/resolve/v1/win.mp4) and [rush](https://huggingface.co/datasets/lyang116/fireboy-watergirl-temple-gate/resolve/v1/lose.mp4).
+  Both films, the four reference stills, and one full state recording per declared seed (`0–15`) are archived at fixed revision `v1` in [`lyang116/fireboy-watergirl-temple-gate`](https://huggingface.co/datasets/lyang116/fireboy-watergirl-temple-gate/tree/v1) (see [ASSETS.md](ASSETS.md) for the download command) and are also reproducible locally with the commands above. The two input records
   [win](results/games/win-0.json.gz) and [lose](results/games/lose-0.json.gz)
   are part of the repository.
 - [Paired controls](results/counterfactuals.csv) add 16 zero-action timeouts
@@ -230,8 +229,7 @@ python -S -m analysis.figures
 
 Proposal author `xsb2lyang` defined the cooperative comparison. The task
 specification supplied the robot choice, acceptance tests and the core
-team’s visual feedback. Game2Sim's Arctic Station and the dual-Panda Kitchen Rush
-implementation informed the actuation and rendering workflow. Codex wrote
+team’s visual feedback. Game2Sim's Arctic Station reference task informed the actuation and rendering workflow. Codex wrote
 and tested this standalone adaptation, inspected the rendered views and
 assembled the evidence. Human engineering time was not logged. Independent
 review remains separate from these checks. [NOTES.md](NOTES.md) records
