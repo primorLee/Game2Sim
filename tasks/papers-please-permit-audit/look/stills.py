@@ -7,6 +7,8 @@ right. Each one stays below 600 KB. --more also draws the pictures that we did n
 
 --search first draws small pictures under 27 mixtures of sun, sky, and lamps, takes the one in which the room and the view through the
 window both have a good brightness, and puts the best six side by side into light.jpg. --light 1,0.5,1.6 takes a mixture of your own.
+
+Before anything else, it draws two pictures of different size and stops if the second one brought another window, see look/windows.py.
 """
 
 import argparse
@@ -95,12 +97,30 @@ def search(view, film, when, out):
     return found[0][1]
 
 
+def trial(view, film, when, uncounted):
+    """Draws a small and a large picture, and stops if the second one brought another window."""
+    from look import windows
+    from look.view import from_to
+
+    (row, where), counts = cameras(when)["scene"], []
+    for size in ((640, 360), (WIDE, HIGH)):
+        view.picture(film["qpos"][row], from_to(*where), film["marks"][row], size)
+        counts.append(windows.count())
+    print(f"windows after the first picture: {counts[0]}, after the second: {counts[1]}", flush=True)
+    if None in counts:
+        if sys.platform == "darwin" and not uncounted:
+            raise SystemExit("STOPPED: the windows cannot be counted here. Look whether the computer has become slow, and add --uncounted to go on")
+    elif counts[1] > counts[0]:
+        raise SystemExit("STOPPED: the second picture opened another window")
+
+
 def main():
     asked = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     asked.add_argument("recording", type=Path)
     asked.add_argument("--out", type=Path, default=Path("downloads/stills"))
     asked.add_argument("--more", action="store_true")
     asked.add_argument("--search", action="store_true")
+    asked.add_argument("--uncounted", action="store_true", help="go on although the windows cannot be counted")
     asked.add_argument("--light", type=lambda text: tuple(map(float, text.split(","))), default=(1.0, 1.0, 1.0))
     asked = asked.parse_args()
     from PIL import Image
@@ -110,23 +130,19 @@ def main():
     film = load(asked.recording)
     plan = lay.layout_of(film["about"]["seed"])
     when = moments(film, plan)
-    view = View(plan, WIDE, HIGH, when["turn"])
     asked.out.mkdir(parents=True, exist_ok=True)
-    if asked.search:
-        light = search(view, film, when, asked.out)
-        view.light = dict(zip(("sun", "sky light", "lamps"), light))
-    else:  # written into the model before the first picture
-        light = asked.light
-        for i in range(view.model.nlight):
-            view.model.light_intensity[i] *= dict(zip(("sun", "sky light"), light)).get(view.model.light(i).name, light[2])
-    print("light", ",".join(map(str, light)), flush=True)
     drawn = {}
-    for name, (row, camera) in cameras(when).items():
-        if name.startswith("more") and not asked.more:
-            continue
-        begin = time.time()
-        drawn[name] = Image.fromarray(view.picture(film["qpos"][row], camera if isinstance(camera, str) else from_to(*camera), film["marks"][row]))
-        print(f"{name}: second {film['t'][row]:.2f} of the round, drawn in {time.time() - begin:.1f} s, mean brightness {np.asarray(drawn[name]).mean():.0f}", flush=True)
+    with View(plan, WIDE, HIGH, when["turn"]) as view:
+        trial(view, film, when, asked.uncounted)
+        light = search(view, film, when, asked.out) if asked.search else asked.light
+        view.light = dict(zip(("sun", "sky light", "lamps"), light))
+        print("light", ",".join(map(str, light)), flush=True)
+        for name, (row, camera) in cameras(when).items():
+            if name.startswith("more") and not asked.more:
+                continue
+            begin = time.time()
+            drawn[name] = Image.fromarray(view.picture(film["qpos"][row], camera if isinstance(camera, str) else from_to(*camera), film["marks"][row]))
+            print(f"{name}: second {film['t'][row]:.2f} of the round, drawn in {time.time() - begin:.1f} s, mean brightness {np.asarray(drawn[name]).mean():.0f}", flush=True)
     for name, parts in {**FOUR, **{k: (k,) for k in drawn if k.startswith("more")}}.items():
         picture = drawn[parts[0]]
         if len(parts) == 2:

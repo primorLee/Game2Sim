@@ -5,6 +5,7 @@ onto the same bodies. Nothing in the dressed model has contact, and nobody steps
 """
 
 import math
+import os
 from pathlib import Path
 
 import mujoco
@@ -30,6 +31,7 @@ PLAIN = {"steel": ((0.56, 0.57, 0.58, 1), 1.0, 0.34), "dark steel": ((0.20, 0.21
          "brass": ((0.62, 0.44, 0.17, 1), 1.0, 0.35), "glass": ((0.80, 0.92, 0.90, 0.10), 0.0, 0.05), "lit": ((1.0, 0.97, 0.88, 1), 0.0, 0.6)}
 SUN, SUN_LUX, SKY_LUX, STOPS = (0.30, 0.55, -0.62), 70000.0, 4500.0, 0.9  # the low sun of a hazy day, the sky, and the exposure
 TUBE, LAMP = 110000.0, 50000.0  # all four strengths are chosen by eye on small pictures, so that room and window fit into one exposure. They are not those of real lamps
+TONE = "aces"  # how bright light becomes a color on the screen. G2S_TONE takes another one: pbr_neutral, filmic, aces_legacy, or linear
 LAMP_AT = (0.47, 0.66)
 
 
@@ -83,7 +85,7 @@ def lights(spec):
     for i, y in enumerate((-0.28, 0.28)):
         world.add_light(name=f"tube {i}", type=kinds.mjLIGHT_POINT, pos=[-0.10, y, ROOM[5] - 0.09], diffuse=[1.0, 0.95, 0.84], intensity=TUBE, castshadow=True, bulbradius=0.05, range=8)
     world.add_light(name="lamp", type=kinds.mjLIGHT_SPOT, pos=[LAMP_AT[0], LAMP_AT[1] - 0.18, 0.66], dir=[0.05, -0.62, -0.78], diffuse=[1.0, 0.80, 0.52], intensity=LAMP, cutoff=42, exponent=2, castshadow=True, bulbradius=0.03, range=4)
-    spec.add_text(name="filament.cg.tone_mapping", data="aces")
+    spec.add_text(name="filament.cg.tone_mapping", data=os.environ.get("G2S_TONE", TONE))
     for name, value in {"filament.ao.enabled": 1, "filament.cg.exposure": STOPS, "filament.vignette.enabled": 0}.items():
         spec.add_numeric(name=name, data=[value], size=1)
 
