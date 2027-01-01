@@ -18,9 +18,13 @@ class LoadingDock(unittest.TestCase):
 
             def inspect(s, obstacles=obstacles, lifted=lifted):
                 w = s.world
+                rolling = {w.arm.link[n] for n in ("link_left_wheel", "link_right_wheel", "caster_link")}
                 for c in w.b.getContactPoints(w.robot):
+                    # Floor contact is intended for wheels only. All other links are checked.
+                    if c[2] == w.floor and c[3] in rolling:
+                        continue
                     if c[2] not in w.parts.values() and c[9] > 0.05:
-                        obstacles.add(c[2])
+                        obstacles.add((c[3], c[2]))
                 for name, body in w.parts.items():
                     if w.b.getBasePositionAndOrientation(body)[0][2] > 0.115 and w.arm.grip(body):
                         lifted.add(name)

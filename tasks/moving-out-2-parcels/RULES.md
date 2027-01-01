@@ -1,22 +1,25 @@
-# Rules and sources
+# Dispatch 04 rules
 
-The Game2Sim [parcel starter](../../STARTER_IDEAS.md#load-parcels-before-a-deadline) uses the moving and timed loading premise of Moving Out 2. [Team17's game page](https://www.team17.com/games/moving-out-2) describes physics-driven grabbing and moving furniture. We used the starter as the source for the timed-loading abstraction. We did not verify any particular mission, timer, medal threshold, or outcome in the original game.
+[Team17](https://www.team17.com/games/moving-out-2) describes physics-based moving. The [Game2Sim starter](../../STARTER_IDEAS.md#load-parcels-before-a-deadline) supplies the timed loading abstraction. This is an original room, route and calibration. The commercial game supplies no measured threshold here.
 
 ## Rules
 
-| Physical event | Effect | Origin |
-|---|---|---|
-| A parcel's entire horizontal AABB enters the marked bay, floor contact supports it, no robot link touches it, and it stays below 0.035 m/s and 0.22 rad/s for 40 ticks at 120 Hz | Score one delivered parcel | Adapted from the starter's stable-delivery rule. Body and speed thresholds are benchmark choices. |
-| A credited parcel leaves the bay, moves above the thresholds, loses support or contacts the robot again | Remove its point until it qualifies again | Benchmark choice. Parcels must remain settled until completion. |
-| All five parcels have delivery credit simultaneously | Complete; raw score is the number of credited parcels, 0 to 5 | Five scored deliveries follows the starter's contribution scope. The one-box smoke test uses the same rule with target 1. |
-| 60.0 simulated seconds elapse without completion | Time out with current score, event `deadline` | Benchmark choice. Calibration used seeds 0–7; reported seeds are 200–215. Completion on the exact final tick takes precedence. |
-| 150.0 simulated seconds elapse without completion | Stop with `administrative_timeout` | Safety cap for rule-off runs, separate from the benchmark deadline. |
-| A carried box enters the bay without release | No point. With the delivery safeguard switched off, whole-box entry alone counts and the trace emits `unreleased_credit`. | Shortcut test; the relaxed detector is an ablation only. |
+| Event | Basis | Simulation and reason |
+| --- | --- | --- |
+| Pick up a carton | Physical handling | Require simultaneous contacts above 0.002 N on both sides of the gripper and a carton centre above 114 mm. This prevents scoring a push alone. |
+| Enter the receiver | Loading a vehicle or bay | The full horizontal bounding box must be inside x 1.18–1.84 m and y −0.83–0.83 m. Centre-only tests allow overhang. |
+| Release | Stable delivery in the starter | Require floor load, no robot contact, linear speed below 0.035 m/s and angular speed below 0.22 rad/s for 80 ticks at 240 Hz. One third of a second removes transient crossings. |
+| Disturb a delivery | Keep items delivered | Revoke a point immediately if support, release, stability or containment is lost. |
+| Finish | Five delivered objects in the starter | Complete when all five live credits coincide. The one-item pilot is a separate smoke test. |
+| Run out of time | Timed loading premise | End after 185 simulated seconds with partial credit. On the last tick a completed load has priority. The development procedure is in [NOTES.md](NOTES.md). |
+| Bound stalled episodes | Administrative limit | At 335 s end an unfinished trial even with the deadline off. This is a simulator guard. |
 
 ## Kept, changed, left out
 
-The robot drives at a reference speed of 1.05 m/s, moves its lift, and closes its force-limited jaws. Boxes are 0.18 m cubes of mass 0.25 kg. These are task choices, not measurements from the game. The two routes share pickup, carrying height, box order and release; the only intentional difference is the route under load. There are no game bonuses, breakage, player characters, or multiplayer mechanics in this task.
+The reference drives directly with its load. The comparison adds a turn, 0.884 m to the far lane, a turn back, the crossing and a symmetric return to the near lane. Empty returns use the same path. The choices and speeds are controlled by the same [primitives](env/stretch.py). The delivery bay and divider are original. Each 76 × 66 × 80 mm carton weighs 66 g and fits the gripper. The arm cannot manipulate an attached load by teleporting it. There is no breakage, multiplayer handoff, medal scale or other character.
 
 ## Scoring, start, and end
 
-Five seeded parcel positions reset on the floor and the robot starts with open jaws facing the pickup row. The clock starts after initialization settles. The score is the count of boxes with live delivery credit. The episode ends at five simultaneous deliveries or at the applicable time limit.
+Five slightly perturbed starts settle for half a second before the timer. The initial base faces +x. `source_score` counts deliveries, from 0 to 5. Benchmark progress is this count divided by the target, in percent. A submitted partial attempt is incomplete. A deadline or administrative end is a timeout.
+
+`short_route` and `detour_route` both require unloading. Turning off `deadline` keeps the 335 s guard and all contact checks. `carry_without_releasing_last_box` stops in the receiving zone while holding the fifth item. Only the separate `delivery` diagnostic accepts mere entry after a lift and records the prohibited event `unreleased_credit`. `nothing` waits. See [all paired rows](results/trials.csv) for simulated outcomes.
