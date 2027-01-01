@@ -48,9 +48,9 @@ python skills/game2sim/scripts/check_task.py tasks/qq-farm-harvest-priority --st
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `win` | 16/16 | 0 | 40.16 | 22 | 32 |
-| Losing plan | `lose` | 0/16 | 0 | 38.02 | 22 | 30.75 |
-| Losing plan, tested rule off | `lose` | 16/16 | 0 | 38.02 | 25 | 35 |
+| Winning plan | `win` | 16/16 | 0 | 40.22 | 22 | 32 |
+| Losing plan | `lose` | 0/16 | 0 | 38.08 | 22 | 30.75 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 38.08 | 25 | 35 |
 | Shortcut | `shortcut` | 0/16 | 0 | 39.85 | 18 | 28 |
 <!-- /results -->
 
