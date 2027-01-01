@@ -9,7 +9,7 @@ A mobile Franka Emika Panda manipulator must reinforce all five breached timber 
 ## Task
 
 - Task ID: `7-days-to-die-horde-wall`
-- Proposal: Pre-built submission package for `7-days-to-die` (link to be added when proposal issue opens)
+- Proposal: [#141](https://github.com/primorLee/Game2Sim/issues/141)
 - Authors, three at most, and what each one did:
   - Junhao Chen — game rule extraction, MuJoCo 4.2.0 scene & pure-physics robot controller, procedural layout generator & invariant scanner, plans, unit tests, trial verification, and video rendering
 - Others who helped: None
