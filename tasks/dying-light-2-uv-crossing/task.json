@@ -1,0 +1,45 @@
+{
+  "id": "dying-light-2-uv-crossing",
+  "game": "Dying Light 2 Stay Human",
+  "part": "Reach the landing at night while budgeting immunity for a detour into UV light",
+  "ability": "Thinking ahead",
+  "robot": {
+    "base": "humanoid",
+    "model": "Unitree G1 (29 body joints and two 7-joint Dex3-1 hands)",
+    "hand": "dexterous",
+    "robots": 1
+  },
+  "simulator": "Isaac Sim 4.5.0 / PhysX CPU TGS, 2 ms / ONNX Runtime 1.22.0 CPU",
+  "trial": "env.trial:run",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "plans": {
+    "win": "win",
+    "lose": "lose",
+    "shortcut": "shortcut"
+  },
+  "tested_rule": "dark_decay",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "missed_plate",
+    "missed_gate",
+    "body_push"
+  ],
+  "on_github": null
+}
