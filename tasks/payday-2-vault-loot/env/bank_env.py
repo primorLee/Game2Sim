@@ -11,11 +11,13 @@ from env.routes import Tools
 from env.rules import Game
 from env.skills import ZERO, Command
 
-CAMERAS = {"overview": (1280, 720), "robot_head": (640, 360), "robot_wrist": (640, 360)}
+ONBOARD = {"robot_head": (640, 360), "robot_wrist": (640, 360)}
+CAMERAS = {"overview": (1280, 720), **ONBOARD}
 
 
 class BankEnv:
-    def __init__(self, seed, rules_off=(), render=False, dt=0.005):
+    def __init__(self, seed, rules_off=(), render=False, dt=0.005, *, overview=True):
+        """With render=True, set overview=False to create only the two mounted cameras."""
         from env.isaac.app import launch
 
         launch(render)
@@ -23,7 +25,8 @@ class BankEnv:
         from env.isaac.sim import World
 
         self._layout = layout_for(seed)
-        self._world = w = World(self._layout, CAMERAS if render else None, dt=dt)
+        cameras = CAMERAS if overview else ONBOARD
+        self._world = w = World(self._layout, cameras if render else None, dt=dt)
         self._game = Game(rules_off)
         self._detectors = Detectors(self._layout, self._game)
         self._watch_names = WATCH_JOINTS

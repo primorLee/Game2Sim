@@ -76,9 +76,7 @@ def verify(data, kind, seed):
         and f[-1]["hud"]["benchmark"] == r["benchmark_score"],
         "HUD disagreement",
     )
-    expected = {"lose": "alarm_triggered", "shortcut": "laser_alarm", "idle": "timed_out"}.get(
-        kind, "completed"
-    )
+    expected = {"lose": "alarm_triggered", "shortcut": "laser_alarm", "idle": "timed_out"}.get(kind, "completed")
     check(
         e[-1]["event"] == r["notes"] == expected
         and r["completed"] == (expected == "completed")
@@ -224,9 +222,7 @@ def sight(data, kind):
             y0, y1 = min(a[1], b[1]) - radius, max(a[1], b[1]) + radius
             # Largest separating axis gap is a lower bound on Euclidean
             # clearance. Nonpositive means the closed boxes intersect.
-            gap = min(
-                max(x0 - u1, u0 - x1, y0 - v1, v0 - y1, z0 - w1, w0 - z1) for u0, v0, w0, u1, v1, w1 in boxes
-            )
+            gap = min(max(x0 - u1, u0 - x1, y0 - v1, v0 - y1, z0 - w1, w0 - z1) for u0, v0, w0, u1, v1, w1 in boxes)
             check(gap > 0, (kind, data["seed"], i, frame["t"], "stock in sweep"))
             group = int(i > 0)
             margin[group] = min(margin[group], gap)
@@ -278,8 +274,7 @@ def replay():
     previous = {
         Path(path): checksum
         for checksum, path in (
-            line.split(maxsplit=1)
-            for line in (RAW / "pre_replay.sha256").read_text(encoding="ascii").splitlines()
+            line.split(maxsplit=1) for line in (RAW / "pre_replay.sha256").read_text(encoding="ascii").splitlines()
         )
     }
     check(set(previous) == {path_for(*key) for key in rows}, "incomplete replay manifest")
@@ -313,9 +308,7 @@ def extras():
     revision = json.loads(trace[0])["revision"]
     paths = [path_for("build", seed) for seed in range(20, 36)]
     paths.extend(path_for(k, s) for k in ("idle", "express_off") for s in TASK["seeds"])
-    paths.extend(
-        [RAW / "block_guard_patrol-20-no_stealth_detection.json.gz", RAW / "drop_outside_van-20.json.gz"]
-    )
+    paths.extend([RAW / "block_guard_patrol-20-no_stealth_detection.json.gz", RAW / "drop_outside_van-20.json.gz"])
     paths.extend(RAW / "half" / f"{k}-{s}.json.gz" for k, s in rows if s in TASK["seeds"])
     lines = []
     for path in sorted(paths):
@@ -424,8 +417,22 @@ def film(kind, path):
     import numpy as np
     from PIL import Image, ImageChops, ImageDraw
 
-    from env.hud import BOTTOM, COLUMNS, FEED, HEAD, HEIGHT, LEFT, MAIN, MAP, TOP, WIDTH, WRIST
-    from env.hud import banner, scoreboard, telemetry
+    from env.hud import (
+        BOTTOM,
+        COLUMNS,
+        FEED,
+        HEAD,
+        HEIGHT,
+        LEFT,
+        MAIN,
+        MAP,
+        TOP,
+        WIDTH,
+        WRIST,
+        banner,
+        scoreboard,
+        telemetry,
+    )
     from env.minimap import SIZE
     from env.render import Track
     from env.shots import Edit
@@ -636,9 +643,7 @@ def trials():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    actions = {
-        f.__name__: f for f in (build, archive, baseline, replay, trials, commands, timestep, extras, media)
-    }
+    actions = {f.__name__: f for f in (build, archive, baseline, replay, trials, commands, timestep, extras, media)}
     ap.add_argument("checks", nargs="+", choices=actions)
     for key in ap.parse_args().checks:
         actions[key]()

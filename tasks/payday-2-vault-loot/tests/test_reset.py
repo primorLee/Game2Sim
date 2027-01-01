@@ -113,6 +113,7 @@ class Physics(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("PD2_TEST_RGB") == "1", "set PD2_TEST_RGB=1 for live RTX")
     def test_http_with_live_cameras(self):
         result = child("http", "tests.probe", "http", "--render")
+        self.assertEqual(result["optics"], {"robot_head": [640, 360], "robot_wrist": [640, 360]})
         self.assertEqual(result["served"], result["hud"])
         self.assertEqual(result["hud"]["clock"], 0.02)
 

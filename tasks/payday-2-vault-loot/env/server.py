@@ -61,10 +61,7 @@ def png(rgb):
     header = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
     rows = b"".join(b"\0" + data[i : i + stride] for i in range(0, len(data), stride))
     return (
-        b"\x89PNG\r\n\x1a\n"
-        + chunk(b"IHDR", header)
-        + chunk(b"IDAT", zlib.compress(rows, 1))
-        + chunk(b"IEND", b"")
+        b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(rows, 1)) + chunk(b"IEND", b"")
     )
 
 
@@ -169,14 +166,19 @@ def make_server(bank, host="localhost", port=8770):
     return server
 
 
+def episode(seed):
+    """Do not create an external camera or copy its pixels to the host."""
+    from env.bank_env import BankEnv
+
+    return BankEnv(seed, render=True, overview=False)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--port", type=int, default=8770)
     args = parser.parse_args()
-    from env.bank_env import BankEnv
-
-    bank = BankEnv(args.seed, render=True)
+    bank = episode(args.seed)
     with make_server(bank, port=args.port) as server:
         print(f"Bank ready on localhost port {server.server_port}", flush=True)
         try:

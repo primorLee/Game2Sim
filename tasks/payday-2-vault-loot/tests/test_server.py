@@ -3,13 +3,16 @@
 import base64
 import json
 import struct
+import sys
 import threading
 import unittest
 import zlib
 from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPConnection
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
-from env.server import make_server, pack
+from env.server import episode, make_server, pack
 
 FIELDS = {"clock", "deadline", "detection", "opened", "bags", "score", "benchmark", "ended", "reason"}
 EXTRAS = {"seed": 981, "schedule": "private", "bags_xy": [[1, 2]], "grasp": True, "vision": [True, False]}
@@ -94,8 +97,9 @@ def check_observation(obs, size):
         if size == (2, 1):
             assert pixels == b"\0" + Pixels(255 if name == "robot_head" else 72).tobytes()
         else:
-            from PIL import Image
             from io import BytesIO
+
+            from PIL import Image
 
             with Image.open(BytesIO(raw)) as image:
                 assert image.mode == "RGB" and image.size == size
@@ -135,6 +139,12 @@ class Server(unittest.TestCase):
         self.assertEqual(self.bank.last, ([0.0] * 12, [0.0] * 12))
         again = request(self.address, "/start", {})
         self.assertEqual(again["data"]["hud"]["clock"], 0.02)
+
+    def test_episode_requests_only_robot_cameras(self):
+        factory = Mock(return_value=self.bank)
+        with patch.dict(sys.modules, {"env.bank_env": SimpleNamespace(BankEnv=factory)}):
+            self.assertIs(episode(41), self.bank)
+        factory.assert_called_once_with(41, render=True, overview=False)
 
     def test_nested_metadata_cannot_escape(self):
         obs = self.bank.observe(render=True)

@@ -52,9 +52,7 @@ def stock(layout):
     desk(1, "office_notepads", -0.428, (0.223, 0.307, 0.037), 3, "office_notepads_a4_stack")
     desk(1, "stationery_supplies", 0.325, (0.093, 0.093, 0.091), 0, "stationery_supplies_pencilcup")
     desk(1, "stationery_supplies", 0.501, (0.157, 0.024, 0.011), -6, "stationery_supplies_pen_red")
-    desk(
-        1, "stationery_supplies", 0.501, (0.181, 0.023, 0.009), -4, "stationery_supplies_pencil_new_b", y=3.151
-    )
+    desk(1, "stationery_supplies", 0.501, (0.181, 0.023, 0.009), -4, "stationery_supplies_pencil_new_b", y=3.151)
     desk(2, "clipboard", -0.449, (0.254, 0.345, 0.042), -6)
     desk(2, "tea_set_01", 0.326, (0.150, 0.150, 0.014), 0, "tea_set_01_saucer_circular_03")
     desk(2, "tea_set_01", 0.326, (0.105, 0.128, 0.072), -4, "tea_set_01_cup_small_01", 1.031)
@@ -223,8 +221,9 @@ def meshes(prop):
 
 
 def dressing(layout):
-    from env.materials import BRASS, DARK, INK, LED, PAPER, SATIN, YELLOW, Parts
     from math import pi
+
+    from env.materials import BRASS, DARK, INK, LED, PAPER, SATIN, YELLOW, Parts
 
     p = Parts()
     m = layout["mirror"]

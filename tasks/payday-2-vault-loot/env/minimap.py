@@ -1,5 +1,6 @@
 """A review-only orthographic plan at the detector's chassis target height."""
 
+import itertools
 from bisect import bisect_right
 from math import atan2, cos, radians, sin
 
@@ -194,7 +195,7 @@ class BankMap:
         end = bisect_right(self.track.times, frame["t"])
         path = [point(*f["q"][:2]) for f in self.track.frames[max(0, end - 120) : end : 4]]
         path.append(point(*q[:2]))
-        for j, (u, v) in enumerate(zip(path, path[1:])):
+        for j, (u, v) in enumerate(itertools.pairwise(path)):
             d.line([u, v], (*ROBOT, 48 + 190 * j // len(path)), width=2 * AA)
         for i, body in enumerate(frame["bodies"][:5]):
             x, y, _, w, u, v, z = body

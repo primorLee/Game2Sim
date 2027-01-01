@@ -36,6 +36,7 @@ class Sight(unittest.TestCase):
 class Dashboard(unittest.TestCase):
     def test_grid_matches_scalar_sightlines(self):
         import numpy as np
+
         from env.minimap import field
 
         xs = np.linspace(0.03, 15.78, 27)
@@ -108,6 +109,7 @@ class Dashboard(unittest.TestCase):
 
     def test_model_bounds_include_every_vertex_and_no_fallback(self):
         import numpy as np
+
         from env.dressing import meshes, stock
         from env.shapes import Skin, bounds, placed
         from env.stuff import ROOT, photographs

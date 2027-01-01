@@ -140,9 +140,7 @@ class Edit:
         if name == "follow":
             return camera(max(2.13, rx - 2.405), -1.707, 1.464, rx + 0.54, -0.988, 0.742, 62)
         if name == "lane":
-            return camera(
-                7.23 + 0.79 * p, -5.52 + 0.28 * p, 2.491 - 0.28 * p, rx * 0.69 + 2.08, -0.45, 1.085, 52
-            )
+            return camera(7.23 + 0.79 * p, -5.52 + 0.28 * p, 2.491 - 0.28 * p, rx * 0.69 + 2.08, -0.45, 1.085, 52)
         if name == "cross":
             return camera(7.02 + 0.49 * p, -6.815, 2.303 + 0.23 * p, 6.97, -0.80, 1.313, 55)
         if name == "return":

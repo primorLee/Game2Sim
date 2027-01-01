@@ -9,11 +9,18 @@ from pathlib import Path
 def probe(scenario, render, output):
     import numpy as np
 
-    from env.bank_env import CAMERAS, BankEnv
+    from env.bank_env import CAMERAS, ONBOARD, BankEnv
     from env.robot import CONTROL_S, JOINTS
     from env.security import EYE_Z, TARGET_Z
 
-    bank = BankEnv(20, rules_off=["stealth_detection"] if scenario == "block" else [], render=render)
+    if scenario == "http":
+        from env.server import episode
+
+        bank = episode(20)
+        cameras = ONBOARD
+    else:
+        bank = BankEnv(20, rules_off=["stealth_detection"] if scenario == "block" else [], render=render)
+        cameras = CAMERAS
     w = bank._world
     floor = bank._layout
     robot = bank.tools
@@ -36,10 +43,10 @@ def probe(scenario, render, output):
         from PIL import Image
 
         live = bank.observe(render=True)
-        assert set(live["rgb"]) == set(CAMERAS)
+        assert set(live["rgb"]) == set(w.cameras) == set(w.bank.camera_paths) == set(cameras)
         assert live["q"] == obs["q"] and live["hud"] == obs["hud"]
         result["optics"] = {}
-        for name, (width, height) in CAMERAS.items():
+        for name, (width, height) in cameras.items():
             frame = live["rgb"][name]
             assert frame.shape == (height, width, 3) and frame.dtype == np.uint8
             assert frame.std() > 4 and 5 < frame.mean() < 245

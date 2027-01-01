@@ -6,7 +6,7 @@ from itertools import combinations
 from math import hypot
 
 from env.dressing import stock
-from env.fixtures import LENGTH, WIDTH, TABLE_Z
+from env.fixtures import LENGTH, TABLE_Z, WIDTH
 from env.get_assets import LISTS, ROOT, verify
 from env.layout import HALF, inflated, layout_for, overlap, tables
 from env.robot import REACH
@@ -87,9 +87,7 @@ class Dressing(unittest.TestCase):
                     z = TARGET_Z + (2.78 - TARGET_Z) * (13.75 - a) / (13.75 - 6.31)
                     self.assertGreater(c, max(1.70, z))
             self.assertTrue(
-                all(
-                    p.box[3] < 0 or m * p.at[1] + p.size[1] / 2 < -HALF for p in objects if p.support == "apron"
-                )
+                all(p.box[3] < 0 or m * p.at[1] + p.size[1] / 2 < -HALF for p in objects if p.support == "apron")
             )
 
     def test_no_interpenetrating_stock(self):

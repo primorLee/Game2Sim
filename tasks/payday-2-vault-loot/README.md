@@ -34,7 +34,7 @@ Start a fresh Python process per episode in this directory. Pass only the observ
 ```python
 from env.bank_env import BankEnv
 
-bank = BankEnv(seed=0, render=True)
+bank = BankEnv(seed=0, render=True, overview=False)
 pose = bank.observe()["q"]
 while not bank.over:
     obs = bank.observe(render=True)
@@ -49,6 +49,8 @@ To use the shared runner, add a function taking one environment to [policies/pla
 ### HTTP evaluation
 
 After fetching the assets, start one episode from the task directory with `python -m env.server --seed 0 --port 8770`. [The server](env/server.py) listens on loopback. All Kit calls stay on the simulation thread. Restart the process to change the start. The HTTP layer and its [socket tests](tests/test_server.py) use the Python standard library. The live simulator still requires Isaac Lab and an RTX device.
+
+The server and the [live sensor plate](env/eyes.py) use the same two-camera configuration. With `overview=False` the simulator creates only the mast and wrist cameras. This reduces the RGB output per observation from 1,382,400 to 460,800 pixels. The HTTP encoder also limits the returned names and HUD fields explicitly.
 
 | Request | Result |
 |---|---|

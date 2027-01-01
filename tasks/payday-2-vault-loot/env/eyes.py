@@ -7,17 +7,17 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from env.bank_env import BankEnv
 from env.recording import read
 from env.render import Track, camera_times
 from env.robot import CONTROL_S
+from env.server import episode
 from policies.plans import haul
 
 
 def capture(track):
     if track.seed != 0 or track.plan != "wait_in_cover_and_haul":
         raise ValueError("the camera plate uses the seed-zero win")
-    bank = BankEnv(track.seed, render=True)
+    bank = episode(track.seed)
     commands = haul(bank.tools, True)
     pairs = []
     for t in camera_times(track):

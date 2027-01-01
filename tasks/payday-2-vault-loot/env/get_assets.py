@@ -120,9 +120,7 @@ def main() -> int:
         return 0
     assets = [asset for kind in lists for asset in lists[kind]]
     done, failed, pool = 0.0, [], ThreadPoolExecutor(AT_ONCE)
-    print(
-        f"{len(assets)} assets, {sum(asset['megabytes'] for asset in assets):.0f} MB, into {ROOT}", flush=True
-    )
+    print(f"{len(assets)} assets, {sum(asset['megabytes'] for asset in assets):.0f} MB, into {ROOT}", flush=True)
     jobs = {pool.submit(fetch, asset): asset for asset in assets}
     try:
         for k, job in enumerate(as_completed(jobs), 1):
