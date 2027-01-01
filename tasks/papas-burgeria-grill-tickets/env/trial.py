@@ -69,6 +69,7 @@ class Session:
         return {
             "overview_rgb": w.render("overview_cam", width=width, height=height),
             "head_rgb": w.render("d435i_camera_rgb", width=width, height=height),
+            "wrist_rgb": w.render("d405_rgb", width=width, height=height),
             "hud": {
                 "seconds": round(w.game.seconds, 2),
                 "deadline_s": w.game.number["order_deadline"],

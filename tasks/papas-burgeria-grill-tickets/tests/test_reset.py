@@ -43,6 +43,7 @@ class Reset(unittest.TestCase):
             obs = sess.observation(width=160, height=120)
             self.assertEqual(obs["overview_rgb"].shape, (120, 160, 3))
             self.assertEqual(obs["head_rgb"].shape, (120, 160, 3))
+            self.assertEqual(obs["wrist_rgb"].shape, (120, 160, 3))
             self.assertEqual(obs["hud"]["outcome"], "playing")
             obs2 = sess.act("wait", 0.2)
             self.assertGreater(obs2["hud"]["seconds"], 0.15)
