@@ -1,6 +1,7 @@
 """MuJoCo island clearing world for Animal Crossing: New Horizons DIY bench task."""
 
 import math
+from pathlib import Path
 from typing import Dict, Generator, Iterable, List, Optional, Tuple
 
 import mujoco
@@ -122,61 +123,119 @@ def build_xml(layout: dict, timestep: float = STEP_S) -> str:
     whx, why = WOOD_PAD_HALF
     phx, phy = PATIO_HALF
 
+    decor_geoms: List[str] = []
+    # Split-rail cedar fence posts along all 4 sides
+    for k, fx_p in enumerate((-1.80, -1.08, -0.36, 0.36, 1.08, 1.80)):
+        decor_geoms.append(
+            f'<geom name="fpost_n_{k}" type="box" pos="{fx_p:.2f} 1.72 0.40" size="0.045 0.045 0.40" material="mat_fence" contype="0" conaffinity="0"/>'
+            f'<geom name="fpost_s_{k}" type="box" pos="{fx_p:.2f} -1.67 0.21" size="0.045 0.045 0.21" material="mat_fence" contype="0" conaffinity="0"/>'
+        )
+    for k, fy_p in enumerate((-1.40, -0.70, 0.0, 0.70, 1.40)):
+        decor_geoms.append(
+            f'<geom name="fpost_w_{k}" type="box" pos="-2.07 {fy_p:.2f} 0.40" size="0.045 0.045 0.40" material="mat_fence" contype="0" conaffinity="0"/>'
+            f'<geom name="fpost_e_{k}" type="box" pos="2.07 {fy_p:.2f} 0.40" size="0.045 0.045 0.40" material="mat_fence" contype="0" conaffinity="0"/>'
+        )
+    # Wildflowers and flat stepping stones in the open meadow
+    for k, (fx_p, fy_p, col) in enumerate((
+        (-1.05, 1.38, "0.96 0.84 0.22 1"), (-0.98, 1.24, "0.96 0.96 0.94 1"),
+        (1.62, 1.20, "0.94 0.44 0.56 1"), (1.72, 1.02, "0.96 0.84 0.22 1"),
+        (1.70, 0.28, "0.96 0.96 0.94 1"), (1.62, 0.14, "0.94 0.44 0.56 1"),
+        (-1.02, -1.28, "0.96 0.84 0.22 1"), (0.58, -1.28, "0.96 0.96 0.94 1"),
+        (0.76, -1.18, "0.94 0.44 0.56 1"), (-1.45, -1.24, "0.96 0.96 0.94 1"),
+    )):
+        decor_geoms.append(
+            f'<geom name="fl_s_{k}" type="cylinder" pos="{fx_p:.2f} {fy_p:.2f} 0.025" size="0.008 0.025" rgba="0.24 0.56 0.22 1" contype="0" conaffinity="0"/>'
+            f'<geom name="fl_p_{k}" type="sphere" pos="{fx_p:.2f} {fy_p:.2f} 0.055" size="0.026" rgba="{col}" contype="0" conaffinity="0"/>'
+        )
+    for k, (sx_p, sy_p) in enumerate(((-0.55, 0.28), (-0.20, 0.16), (0.18, 0.02), (0.54, -0.22), (0.86, -0.44))):
+        decor_geoms.append(
+            f'<geom name="path_st_{k}" type="cylinder" pos="{sx_p:.2f} {sy_p:.2f} 0.003" size="{0.10 + (k % 2) * 0.015:.3f} 0.003" material="mat_stone" contype="0" conaffinity="0"/>'
+        )
+
     return f"""<mujoco model="animal_crossing_diy_bench">
   <compiler angle="radian" autolimits="true"/>
   <option timestep="{timestep}" gravity="0 0 -9.81" cone="elliptic" impratio="10" integrator="implicitfast"/>
 
   <visual>
     <global offwidth="1280" offheight="720"/>
-    <headlight ambient="0.28 0.30 0.27" diffuse="0.40 0.38 0.34" specular="0.14 0.14 0.14"/>
-    <quality shadowsize="2048"/>
-    <rgba haze="0.74 0.86 0.94 1"/>
+    <headlight ambient="0.20 0.22 0.20" diffuse="0.22 0.22 0.20" specular="0.06 0.06 0.06"/>
+    <quality shadowsize="4096"/>
+    <rgba haze="0.72 0.86 0.94 1"/>
   </visual>
 
   <asset>
-    <texture name="tex_grass" type="2d" builtin="checker" width="512" height="512"
-             rgb1="0.38 0.68 0.32" rgb2="0.33 0.62 0.28"/>
-    <material name="mat_grass" texture="tex_grass" texrepeat="9 7" roughness="0.90" specular="0.05"/>
-    <material name="mat_wood" rgba="0.62 0.42 0.24 1" roughness="0.72"/>
-    <material name="mat_bark" rgba="0.42 0.26 0.16 1" roughness="0.88"/>
-    <material name="mat_leaf" rgba="0.22 0.56 0.22 1" roughness="0.85"/>
-    <material name="mat_stone" rgba="0.66 0.64 0.60 1" roughness="0.80"/>
-    <material name="mat_fence" rgba="0.74 0.56 0.34 1" roughness="0.78"/>
-    <material name="mat_robot" rgba="0.94 0.92 0.88 1" roughness="0.32" specular="0.4"/>
-    <material name="mat_robot_trim" rgba="0.18 0.64 0.58 1" roughness="0.35"/>
+    <texture name="tex_sky" type="skybox" builtin="gradient" rgb1="0.46 0.76 0.96" rgb2="0.88 0.94 0.98" width="512" height="512"/>
+    <texture name="tex_grass" type="2d" file="island_grass.png"/>
+    <material name="mat_grass" texture="tex_grass" texrepeat="6 5" roughness="0.96" specular="0.01"/>
+    <texture name="tex_fence" type="2d" file="cedar_fence.png"/>
+    <material name="mat_fence" texture="tex_fence" texuniform="true" texrepeat="2 2" roughness="0.82" specular="0.05"/>
+    <texture name="tex_bench" type="2d" file="workbench_wood.png"/>
+    <material name="mat_wood" texture="tex_bench" texuniform="true" texrepeat="2 2" roughness="0.70" specular="0.10"/>
+    <texture name="tex_bark" type="2d" file="tree_bark.png"/>
+    <material name="mat_bark" texture="tex_bark" texuniform="true" texrepeat="2 2" roughness="0.90" specular="0.04"/>
+    <texture name="tex_leaf" type="2d" file="leaf_canopy.png"/>
+    <material name="mat_leaf" texture="tex_leaf" texuniform="true" texrepeat="2 2" roughness="0.86" specular="0.04"/>
+    <texture name="tex_stone" type="2d" file="flagstone.png"/>
+    <material name="mat_stone" texture="tex_stone" texuniform="true" texrepeat="2 2" roughness="0.88" specular="0.03"/>
+    <texture name="tex_sand" type="2d" file="sand_beach.png"/>
+    <material name="mat_sand" texture="tex_sand" texrepeat="6 3" roughness="0.96" specular="0.01"/>
+    <material name="mat_robot" rgba="0.94 0.92 0.88 1" roughness="0.30" specular="0.45"/>
+    <material name="mat_robot_trim" rgba="0.18 0.64 0.58 1" roughness="0.32"/>
     <material name="mat_metal" rgba="0.66 0.69 0.72 1" roughness="0.28" specular="0.6"/>
-    <material name="mat_brass" rgba="0.88 0.70 0.20 1" roughness="0.22" specular="0.75"/>
+    <material name="mat_brass" rgba="0.88 0.70 0.20 1" roughness="0.20" specular="0.78"/>
   </asset>
 
   <worldbody>
-    <light name="sun_key" pos="1.9 -1.7 3.8" dir="-0.40 0.35 -0.84" diffuse="0.98 0.94 0.84"
-           specular="0.26 0.26 0.22" castshadow="true"/>
-    <light name="sky_fill" pos="-1.6 1.4 2.9" dir="0.3 -0.2 -0.92" diffuse="0.36 0.42 0.50"
-           specular="0.10 0.10 0.10" castshadow="false"/>
+    <light name="sun_key" pos="2.0 -1.8 3.9" dir="-0.40 0.36 -0.84" diffuse="0.78 0.74 0.64"
+           specular="0.10 0.10 0.08" castshadow="true"/>
+    <light name="sky_fill" pos="-1.7 1.4 2.9" dir="0.30 -0.20 -0.92" diffuse="0.30 0.36 0.44"
+           specular="0.04 0.04 0.04" castshadow="false"/>
 
-    <camera name="overview_cam" pos="0.08 -3.45 3.15" xyaxes="1 0 0 0 0.67 0.74" fovy="48"/>
+    <camera name="overview_cam" pos="0.08 -3.48 3.02" xyaxes="1 0 0 0 0.65 0.76" fovy="49"/>
 
-    <geom name="ground" type="plane" size="4.5 3.5 0.05" material="mat_grass" friction="1.0 0.005 0.001"/>
+    <geom name="ground" type="plane" size="10.0 10.0 0.05" material="mat_grass" friction="1.0 0.005 0.001"/>
 
-    <!-- Perimeter wooden island fence -->
+    <!-- Beach sand strip and turquoise shoreline visible outside south fence (visual-only) -->
+    <geom name="beach_s" type="box" pos="0.0 -2.65 0.006" size="6.0 0.82 0.003" material="mat_sand" contype="0" conaffinity="0"/>
+    <geom name="ocean_s" type="box" pos="0.0 -4.85 0.004" size="8.0 1.42 0.002" rgba="0.22 0.68 0.78 1" contype="0" conaffinity="0"/>
+    <geom name="foam_s" type="box" pos="0.0 -3.44 0.009" size="6.5 0.06 0.002" rgba="0.90 0.96 0.98 0.85" contype="0" conaffinity="0"/>
+
+    <!-- Perimeter wooden island fence with posts & caps (low south rail keeps meadow in view) -->
     <geom name="wall_west" type="box" pos="-2.15 0.025 0.36" size="0.08 1.82 0.36" material="mat_fence"/>
     <geom name="wall_east" type="box" pos="2.15 0.025 0.36" size="0.08 1.82 0.36" material="mat_fence"/>
     <geom name="wall_north" type="box" pos="0.0 1.80 0.36" size="2.23 0.08 0.36" material="mat_fence"/>
-    <geom name="wall_south" type="box" pos="0.0 -1.75 0.36" size="2.23 0.08 0.36" material="mat_fence"/>
+    <geom name="wall_south" type="box" pos="0.0 -1.75 0.18" size="2.23 0.08 0.18" material="mat_fence"/>
+    <geom name="rail_n_cap" type="box" pos="0.0 1.80 0.742" size="2.26 0.10 0.02" rgba="0.62 0.44 0.24 1" contype="0" conaffinity="0"/>
+    <geom name="rail_w_cap" type="box" pos="-2.15 0.025 0.742" size="0.10 1.84 0.02" rgba="0.62 0.44 0.24 1" contype="0" conaffinity="0"/>
+    <geom name="rail_e_cap" type="box" pos="2.15 0.025 0.742" size="0.10 1.84 0.02" rgba="0.62 0.44 0.24 1" contype="0" conaffinity="0"/>
+    <geom name="rail_s_cap" type="box" pos="0.0 -1.75 0.382" size="2.26 0.10 0.02" rgba="0.62 0.44 0.24 1" contype="0" conaffinity="0"/>
+    {"".join(decor_geoms)}
 
-    <!-- DIY Workbench (North) -->
+    <!-- DIY Workbench (North) with pegboard backboard, vise, hanging tools, and framed recipe mats -->
     <geom name="bench_base" type="box" pos="0.22 {BENCH_Y} {BENCH_Z * 0.5 - 0.01:.4f}"
-          size="1.10 0.16 {BENCH_Z * 0.5 - 0.01:.4f}" rgba="0.48 0.32 0.18 1"/>
+          size="1.10 0.16 {BENCH_Z * 0.5 - 0.01:.4f}" material="mat_bark"/>
     <geom name="bench_top" type="box" pos="0.22 {BENCH_Y} {BENCH_Z - 0.01:.4f}"
           size="1.12 0.18 0.01" material="mat_wood" friction="1.1 0.005 0.001"/>
+    <geom name="bench_trim_f" type="box" pos="0.22 {BENCH_Y - 0.182:.4f} {BENCH_Z - 0.024:.4f}" size="1.13 0.008 0.014" rgba="0.44 0.28 0.14 1" contype="0" conaffinity="0"/>
+    <geom name="bench_vise" type="box" pos="-0.60 {BENCH_Y - 0.195:.4f} 0.22" size="0.07 0.025 0.04" rgba="0.30 0.34 0.38 1" contype="0" conaffinity="0"/>
+    <geom name="bench_vise_h" type="cylinder" pos="-0.60 {BENCH_Y - 0.23:.4f} 0.22" euler="0 1.5708 0" size="0.008 0.09" material="mat_metal" contype="0" conaffinity="0"/>
+    <geom name="bench_pegboard" type="box" pos="0.22 {BENCH_Y + 0.21:.4f} 0.62" size="1.08 0.018 0.32" rgba="0.72 0.56 0.38 1" contype="0" conaffinity="0"/>
+    <geom name="peg_frame" type="box" pos="0.22 {BENCH_Y + 0.225:.4f} 0.62" size="1.11 0.010 0.35" rgba="0.46 0.30 0.16 1" contype="0" conaffinity="0"/>
+    <geom name="peg_saw_blade" type="box" pos="-0.48 {BENCH_Y + 0.185:.4f} 0.68" size="0.14 0.006 0.028" material="mat_metal" contype="0" conaffinity="0"/>
+    <geom name="peg_saw_grip" type="box" pos="-0.64 {BENCH_Y + 0.185:.4f} 0.68" size="0.036 0.010 0.042" rgba="0.78 0.34 0.18 1" contype="0" conaffinity="0"/>
+    <geom name="peg_bp" type="box" pos="0.16 {BENCH_Y + 0.185:.4f} 0.70" size="0.18 0.005 0.13" rgba="0.20 0.44 0.68 1" contype="0" conaffinity="0"/>
+    <geom name="peg_bp_l1" type="box" pos="0.16 {BENCH_Y + 0.178:.4f} 0.73" size="0.13 0.002 0.010" rgba="0.92 0.94 0.98 1" contype="0" conaffinity="0"/>
+    <geom name="peg_bp_l2" type="box" pos="0.16 {BENCH_Y + 0.178:.4f} 0.67" size="0.10 0.002 0.010" rgba="0.92 0.94 0.98 1" contype="0" conaffinity="0"/>
+    <geom name="peg_mallet_h" type="cylinder" pos="0.72 {BENCH_Y + 0.185:.4f} 0.64" size="0.012 0.08" rgba="0.62 0.40 0.22 1" contype="0" conaffinity="0"/>
+    <geom name="peg_mallet_hd" type="box" pos="0.72 {BENCH_Y + 0.185:.4f} 0.73" size="0.055 0.022 0.028" rgba="0.48 0.30 0.16 1" contype="0" conaffinity="0"/>
     <geom name="pad_axe_vis" type="box" pos="{apx} {apy} {BENCH_Z + 0.001:.4f}"
-          size="{ahx} {ahy} 0.002" rgba="0.28 0.62 0.42 0.85" contype="0" conaffinity="0"/>
+          size="{ahx} {ahy} 0.002" rgba="0.26 0.58 0.38 0.90" contype="0" conaffinity="0"/>
     <geom name="pad_wood_vis" type="box" pos="{wpx} {wpy} {BENCH_Z + 0.001:.4f}"
-          size="{whx} {why} 0.002" rgba="0.80 0.58 0.28 0.85" contype="0" conaffinity="0"/>
+          size="{whx} {why} 0.002" rgba="0.78 0.56 0.26 0.90" contype="0" conaffinity="0"/>
     <geom name="rack_axe_vis" type="box" pos="-0.74 {BENCH_Y} {BENCH_Z + 0.001:.4f}"
-          size="0.10 0.12 0.002" rgba="0.38 0.46 0.56 0.85" contype="0" conaffinity="0"/>
+          size="0.10 0.12 0.002" rgba="0.34 0.44 0.54 0.90" contype="0" conaffinity="0"/>
     <geom name="rack_chair_vis" type="box" pos="1.12 {BENCH_Y} {BENCH_Z + 0.001:.4f}"
-          size="0.10 0.12 0.002" rgba="0.72 0.42 0.30 0.85" contype="0" conaffinity="0"/>
+          size="0.10 0.12 0.002" rgba="0.72 0.42 0.30 0.90" contype="0" conaffinity="0"/>
 
     <!-- Spring-loaded DIY craft button -->
     <body name="craft_base" pos="{cbx:.4f} {cby:.4f} 0.0">
@@ -188,18 +247,22 @@ def build_xml(layout: dict, timestep: float = STEP_S) -> str:
       </body>
     </body>
 
-    <!-- Hardwood tree with horizontal spring strike pad -->
+    <!-- Hardwood tree with flared roots, layered dappled canopy, and horizontal spring strike pad -->
     <body name="tree_trunk" pos="{tx:.4f} {ty:.4f} 0.0">
       <geom name="trunk_col" type="cylinder" pos="0 0 0.40" size="0.16 0.40" material="mat_bark"/>
-      <geom name="canopy_main" type="sphere" pos="0 0 0.96" size="0.34" material="mat_leaf" contype="0" conaffinity="0"/>
-      <geom name="canopy_l" type="sphere" pos="-0.16 0.20 0.86" size="0.22" material="mat_leaf" contype="0" conaffinity="0"/>
-      <geom name="canopy_r" type="sphere" pos="0.10 -0.20 0.88" size="0.22" rgba="0.26 0.62 0.24 1" contype="0" conaffinity="0"/>
+      <geom name="root_1" type="box" pos="0.10 0.10 0.04" euler="0 0 0.78" size="0.11 0.05 0.04" material="mat_bark" contype="0" conaffinity="0"/>
+      <geom name="root_2" type="box" pos="-0.10 0.10 0.04" euler="0 0 -0.78" size="0.11 0.05 0.04" material="mat_bark" contype="0" conaffinity="0"/>
+      <geom name="root_3" type="box" pos="-0.10 -0.10 0.04" euler="0 0 0.78" size="0.11 0.05 0.04" material="mat_bark" contype="0" conaffinity="0"/>
+      <geom name="canopy_main" type="ellipsoid" pos="0 0 0.98" size="0.38 0.36 0.28" material="mat_leaf" contype="0" conaffinity="0"/>
+      <geom name="canopy_l" type="sphere" pos="-0.18 0.22 0.88" size="0.24" material="mat_leaf" contype="0" conaffinity="0"/>
+      <geom name="canopy_r" type="sphere" pos="0.14 -0.22 0.90" size="0.24" material="mat_leaf" contype="0" conaffinity="0"/>
+      <geom name="canopy_top" type="sphere" pos="-0.02 0.02 1.18" size="0.20" material="mat_leaf" contype="0" conaffinity="0"/>
       <body name="tree_strike_pad" pos="0.20 0.0 0.34">
         <joint name="tree_slide" type="slide" axis="-1 0 0" range="0.0 0.026" stiffness="220" damping="10"/>
         <geom name="strike_plate" type="box" size="0.025 0.075 0.075" mass="0.18" rgba="0.86 0.66 0.34 1"
               friction="0.6 0.005 0.001"/>
         <geom name="strike_bullseye" type="cylinder" pos="0.026 0 0" euler="0 1.5708 0" size="0.042 0.003"
-              rgba="0.84 0.24 0.18 1" contype="0" conaffinity="0"/>
+              mass="0" rgba="0.84 0.24 0.18 1" contype="0" conaffinity="0"/>
       </body>
     </body>
 
@@ -207,17 +270,25 @@ def build_xml(layout: dict, timestep: float = STEP_S) -> str:
     <geom name="stump_base" type="box" pos="{STUMP_X} -0.42 {STUMP_Z * 0.5 - 0.01:.4f}"
           size="0.12 0.32 {STUMP_Z * 0.5 - 0.01:.4f}" material="mat_bark"/>
     <geom name="stump_top" type="box" pos="{STUMP_X} -0.42 {STUMP_Z - 0.01:.4f}"
-          size="0.14 0.34 0.01" rgba="0.76 0.58 0.36 1" friction="1.1 0.005 0.001"/>
+          size="0.14 0.34 0.01" material="mat_wood" friction="1.1 0.005 0.001"/>
+    <geom name="stump_trim" type="box" pos="{STUMP_X} -0.42 {STUMP_Z - 0.025:.4f}" size="0.148 0.348 0.008" rgba="0.38 0.24 0.14 1" contype="0" conaffinity="0"/>
 
-    <!-- Meadow foraging patch (South) -->
+    <!-- Meadow foraging patch (South) with timber border -->
     <geom name="meadow_patch" type="box" pos="-0.26 -1.10 {MEADOW_Z * 0.5:.4f}"
           size="0.48 0.16 {MEADOW_Z * 0.5:.4f}" rgba="0.44 0.62 0.30 1" friction="1.1 0.005 0.001"/>
+    <geom name="meadow_rim_n" type="box" pos="-0.26 -0.935 0.032" size="0.50 0.018 0.032" material="mat_bark" contype="0" conaffinity="0"/>
+    <geom name="meadow_rim_s" type="box" pos="-0.26 -1.265 0.032" size="0.50 0.018 0.032" material="mat_bark" contype="0" conaffinity="0"/>
 
-    <!-- Garden patio mat (South-East) -->
+    <!-- Sandstone flagstone patio mat (South-East) with corner planters & lantern -->
     <geom name="patio_mat" type="box" pos="{px:.4f} {py:.4f} {PATIO_Z * 0.5:.4f}"
           size="{phx} {phy} {PATIO_Z * 0.5:.4f}" material="mat_stone" friction="1.1 0.005 0.001"/>
     <geom name="patio_trim" type="box" pos="{px:.4f} {py:.4f} {PATIO_Z + 0.001:.4f}"
-          size="{phx - 0.04:.4f} {phy - 0.04:.4f} 0.002" rgba="0.82 0.78 0.70 1" contype="0" conaffinity="0"/>
+          size="{phx - 0.035:.4f} {phy - 0.035:.4f} 0.002" rgba="0.86 0.80 0.70 0.45" contype="0" conaffinity="0"/>
+    <geom name="planter_ne" type="cylinder" pos="1.78 -0.32 0.08" size="0.085 0.08" rgba="0.74 0.36 0.22 1" contype="0" conaffinity="0"/>
+    <geom name="planter_ne_l" type="sphere" pos="1.78 -0.32 0.20" size="0.09" material="mat_leaf" contype="0" conaffinity="0"/>
+    <geom name="lantern_post" type="cylinder" pos="1.78 -1.04 0.18" size="0.024 0.18" material="mat_bark" contype="0" conaffinity="0"/>
+    <geom name="lantern_glow" type="box" pos="1.78 -1.04 0.39" size="0.042 0.042 0.048" rgba="1.0 0.88 0.58 1" contype="0" conaffinity="0"/>
+    <geom name="lantern_cap" type="box" pos="1.78 -1.04 0.455" size="0.068 0.068 0.016" rgba="0.30 0.22 0.14 1" contype="0" conaffinity="0"/>
 
     <!-- Wheeled gripper robot ("acbot") -->
     <body name="acbot" pos="0.0 0.0 0.0">
@@ -292,7 +363,9 @@ class IslandWorld:
         self.timestep = timestep
         self.substeps = max(1, round(CTRL_DT / timestep))
         self.dt = self.timestep * self.substeps
-        self.model = mujoco.MjModel.from_xml_string(build_xml(self.layout, timestep=timestep))
+        tex_dir = Path(__file__).resolve().parent / "textures"
+        assets = {p.name: p.read_bytes() for p in sorted(tex_dir.glob("*.png"))}
+        self.model = mujoco.MjModel.from_xml_string(build_xml(self.layout, timestep=timestep), assets=assets)
         self.data = mujoco.MjData(self.model)
         self.recorder = recorder
         self.active_action = "idle"
