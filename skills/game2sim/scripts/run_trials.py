@@ -30,6 +30,7 @@ Needs Python 3.9 or later and nothing else.
 import argparse
 import importlib
 import json
+import math
 import os
 import re
 import sys
@@ -40,6 +41,7 @@ import trials
 
 SAME = ["start", "completed", "timed_out", "seconds", "source_score", "benchmark_score", "prohibited_action"]
 ENDING = ["completed", "timed_out", "prohibited_action"]
+NUMBERS = {"completed", "timed_out", "seconds", "source_score", "benchmark_score"}
 
 
 def numbers(text):
@@ -108,8 +110,13 @@ def hold(path):
 
 def other(names, old, row):
     """The columns that differ between two rows."""
-    number = lambda value: float(value) if re.fullmatch(r"-?\d+(\.\d*)?", value) else value  # a spreadsheet writes 38 for 38.0
-    return [name for name in names if number(old[name]) != number(row[name])]
+    def cell(name, value):
+        if name in NUMBERS and re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?", value):
+            parsed = float(value)
+            return parsed if math.isfinite(parsed) else value
+        return value  # a spreadsheet writes 38 for 38.0 or 0.00001 for 1e-05
+
+    return [name for name in names if cell(name, old[name]) != cell(name, row[name])]
 
 
 def compare(folder, old, row, trace):
