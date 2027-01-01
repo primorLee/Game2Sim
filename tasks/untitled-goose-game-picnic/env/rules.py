@@ -14,7 +14,7 @@ NUMBERS: Dict[str, Tuple[Optional[float], float, str, str]] = {
     "gardener_fov_half_deg": (None, 58.0, "deg", "own choice, half-angle of gardener vision cone"),
     "spot_hold_s": (None, 0.20, "s", "own choice, continuous sightline dwell before gardener shoos robot"),
     "settle_s": (None, 0.20, "s", "own choice, settling dwell on picnic blanket"),
-    "time_limit": (None, 140.0, "s", "measured from dev seeds 16-23 (1.5x slowest win 91.70 s, rounded up)"),
+    "time_limit": (None, 315.0, "s", "measured from dev seeds 16-23 (1.5x slowest win 207.30 s, rounded up)"),
 }
 
 RULES: Dict[str, str] = {

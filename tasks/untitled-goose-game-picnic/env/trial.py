@@ -13,7 +13,7 @@ def describe(seed: int) -> dict:
 
 
 def run(plan, seed: int, rules_off: Iterable[str] = (), recorder=None) -> dict:
-    from env.world import GardenWorld
+    from env.world import GardenWorld, WRIST_BASE_Z
 
     world = GardenWorld(seed=seed, rules_off=rules_off, recorder=recorder)
     try:
@@ -29,7 +29,7 @@ def run(plan, seed: int, rules_off: Iterable[str] = (), recorder=None) -> dict:
             if finished and not world.game.over:
                 world.active_action = "idle"
                 cur = world.ctrl_cmd
-                world.step_ctrl(cur[0], cur[1], cur[2], cur[3] + 0.300, cur[4], cur[5])
+                world.step_ctrl(cur[0], cur[1], cur[2], cur[3] + WRIST_BASE_Z, cur[4], cur[5])
         notes = "safety cap reached" if not world.game.over else ""
         return {
             "completed": world.game.completed,
@@ -67,7 +67,8 @@ class Session:
         outcome = "completed" if w.game.completed else ("timeout" if w.game.timed_out else ("spotted" if w.game.over else "playing"))
         return {
             "overview_rgb": w.render("overview_cam", width=width, height=height),
-            "head_rgb": w.render("head_cam", width=width, height=height),
+            "head_rgb": w.render("d435i_camera_rgb", width=width, height=height),
+            "wrist_rgb": w.render("d405_rgb", width=width, height=height),
             "hud": {
                 "seconds": round(w.game.seconds, 2),
                 "gate_opened": w.game.gate_opened,
@@ -79,8 +80,13 @@ class Session:
                 "outcome": outcome,
             },
             "joints": {
-                k: round(w.joint(k), 4)
-                for k in ("base_x", "base_y", "base_yaw", "lift_z", "reach_x", "left_finger", "gate_hinge")
+                "base_x": round(w.joint("base_x"), 4),
+                "base_y": round(w.joint("base_y"), 4),
+                "base_yaw": round(w.joint("base_yaw"), 4),
+                "joint_lift": round(w.joint("joint_lift"), 4),
+                "arm_ext": round(w.arm_ext(), 4),
+                "joint_gripper_slide": round(w.joint("joint_gripper_slide"), 4),
+                "gate_hinge": round(w.joint("gate_hinge"), 4),
             },
         }
 
