@@ -1,0 +1,74 @@
+"""Cross-check every event trace against the trial table and state recording."""
+
+import csv
+import json
+from collections import Counter
+from pathlib import Path
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent
+
+
+def check(row, path):
+    events = [json.loads(s) for s in (ROOT / row["trace_ref"]).read_text().splitlines()]
+    assert events and events[0]["event"] == "reset"
+    seed = int(row["seed"])
+    success = row["completed"] == "1"
+    assert (events[-1]["event"] == "success") == success
+    assert events[-1]["t"] == float(row["seconds"])
+    assert np.all(np.diff([e["t"] for e in events]) >= 0)
+    with np.load(path, allow_pickle=False) as f:
+        meta = json.loads(str(f["meta"]))
+        assert meta["seed"] == seed and meta["plan"] == row["plan"]
+        assert bool(meta["rules_off"]) == (row["condition"] == "lose_rule_off")
+        assert meta["events"] == events and meta["reason"] == row["notes"]
+        timestamps = f["time"]
+        assert np.all(np.diff(timestamps) > 0) and np.max(np.diff(timestamps)) <= 0.05001
+        assert abs(timestamps[-1] - float(row["seconds"])) < 1e-5
+        for name in ("qpos", "qvel", "ctrl", "view", "score"):
+            assert np.isfinite(f[name]).all() and len(f[name]) == len(timestamps)
+        assert f["contacts"].shape[1] == 7 and f["contacts"].shape[0] > 0
+        assert np.max(f["contacts"][:, 0]) < len(timestamps)
+        assert f["score"][-1] == events[-1]["score"]
+        assert events[-1]["score"] * 10 == int(row["benchmark_score"])
+        assert sum(e["event"] == "dispense" for e in events) == 2
+        assert sum(e["event"] == "soup_made" for e in events) == 1
+        assert sum(e["event"] == "can_staged" for e in events) == 1
+        assert f["view"][-1, 1] == (2 if success else 1)
+        if success:
+            assert "soup" in [e["foods"] for e in events if e["event"] == "heating"][-1]
+        assert row["prohibited_action"] == ("hover_only" if row["condition"] == "shortcut" else "")
+        return (
+            float(abs(f["qvel"][:, :7]).max()),
+            float(f["qpos"][:, -1].max()),
+            float(f["contacts"][:, 6].min()),
+        )
+
+
+def audit(recordings, all_conditions=True):
+    task = json.loads((ROOT / "task.json").read_text())
+    with (ROOT / "results" / "trials.csv").open() as fh:
+        rows = list(csv.DictReader(fh))
+    seen = Counter((int(r["seed"]), r["condition"]) for r in rows)
+    conditions = ("win", "lose", "lose_rule_off", "shortcut")
+    assert seen == Counter((s, c) for s in task["seeds"] for c in conditions)
+    metrics = []
+    for row in rows:
+        if not all_conditions and row["condition"] != "win":
+            continue
+        off = "-" + task["tested_rule"] if row["condition"] == "lose_rule_off" else ""
+        path = recordings / (row["plan"] + off + "-" + row["seed"] + ".npz")
+        metrics.append(check(row, path))
+    print(f"Verified {len(metrics)} recordings and matching traces.")
+    print("Peak joint speed (rad/s)", np.max(metrics, axis=0)[0])
+    print("Least peak switch travel (mm)", np.min(metrics, axis=0)[1] * 1000)
+    print("Deepest sampled contact (mm)", np.min(metrics, axis=0)[2] * 1000)
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive", type=Path, help="Check the 16 published winning records")
+    args = parser.parse_args()
+    audit(args.archive or ROOT / "recordings", args.archive is None)
