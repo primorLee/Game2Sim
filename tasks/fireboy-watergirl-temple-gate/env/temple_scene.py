@@ -6,6 +6,7 @@ import numpy as np
 from pxr import Gf, PhysxSchema, UsdPhysics
 
 from env.fixtures import (
+    BASIN_Z,
     BODIES,
     CRATE_H,
     GATE_H,
@@ -13,20 +14,36 @@ from env.fixtures import (
     GEM_H,
     LEVER_R,
     LEVER_START,
+    LIP,
     PIVOT_Z,
     PLINTH_Z,
+    RIM_H,
     ROLLER_R,
+    SHELF_Z,
     TOP,
     TRAVEL,
     floor_pieces,
     handle_at,
 )
-from env.layout import CRATE, HALF, HEIGHT, LENGTH, PLATE, PLINTH, WALL, wall_segments
-from env.rules import GATES, GEMS, PLATES, value
+from env.layout import (
+    BASIN,
+    CRATE,
+    HALF,
+    HEIGHT,
+    LENGTH,
+    PLATE,
+    PLINTH,
+    WALL,
+    scale_curbs,
+    service_bays,
+    wall_segments,
+)
+from env.rules import BASINS, GATES, GEMS, PLATES, value
 from env.shapes import Box, cylinder, moved, prism
 from env.turns import quat_of, turn_z
 
 PATHS = ["/World/" + name for name in BODIES]
+FLOORS = ["/World/Masonry/" + name for name in BASINS]
 
 
 def _box(rect, low, high):
@@ -44,6 +61,10 @@ def fixed(layout):
     for rect in layout["pools"].values():
         yield _box(rect, -0.045, 0.0)
         yield _box(rect, -0.46, -0.42)
+    for rect in scale_curbs(layout):
+        yield _box(rect, 0, 0.158)
+    for rect in service_bays():
+        yield _box(rect, 0, SHELF_Z)
     for rect in wall_segments(layout):
         yield _box(rect, -0.02, 2.36)
     for sign in (-1, 1):
@@ -147,6 +168,21 @@ def build_physics(draw, layout):
     draw.frame("/World/Joints")
     for i, shape in enumerate(fixed(layout)):
         draw.solid(f"/World/Masonry/block{i}", shape)
+    for name, path in zip(BASINS, FLOORS):
+        # The solid bed and all four lips carry physical contacts. The six bed
+        # paths are separate contact filters, so a rim strike cannot earn credit.
+        x, y = stations[name]
+        draw.solid(path, Box((BASIN, BASIN, BASIN_Z / 2), (x, y, BASIN_Z / 2)))
+        z, edge = BASIN_Z + RIM_H / 2, BASIN - LIP / 2
+        for j, sign in enumerate((-1, 1)):
+            draw.solid(
+                f"{path}_side{j}",
+                Box((LIP / 2, BASIN, RIM_H / 2), (x + sign * edge, y, z)),
+            )
+            draw.solid(
+                f"{path}_end{j}",
+                Box((BASIN - LIP, LIP / 2, RIM_H / 2), (x, y + sign * edge, z)),
+            )
     for gem in GEMS:
         path = "/World/" + gem
         r = value("gem_waist") / 2
@@ -164,7 +200,16 @@ def build_physics(draw, layout):
         at = (*stations[name], 0.0)
         draw.body(path, 1.50, [deck()], gravity=False, surface="runner")
         draw.place(path, at)
-        guide(draw.stage, name, at, -TRAVEL, 0, value("plate_k"), 65, 250)
+        guide(
+            draw.stage,
+            name,
+            at,
+            -TRAVEL,
+            0,
+            value("scale_k" if name == PLATES[2] else "plate_k"),
+            65,
+            250,
+        )
     latch = lever(draw, stations["temple_lever"])
     drives = {}
     for name in GATES:

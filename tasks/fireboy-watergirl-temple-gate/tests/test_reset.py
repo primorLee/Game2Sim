@@ -5,13 +5,14 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from importlib.util import find_spec
 from pathlib import Path
+
+from tests import ISAAC
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@unittest.skipUnless(find_spec("isaaclab"), "needs Isaac Lab 2.3.2")
+@unittest.skipUnless(ISAAC, "needs Isaac Lab 2.3.2")
 class Physics(unittest.TestCase):
     def probe(self, case):
         scratch = ROOT / "recordings"
@@ -56,7 +57,11 @@ class Physics(unittest.TestCase):
         self.assertGreaterEqual(min(result["min_lift_m"]), 0.12)
 
     def test_springs_latch_and_push(self):
-        self.probe("mechanisms")
+        observed = self.probe("mechanisms")
+        self.assertEqual(len(observed["placement_mm"]), 6)
+        self.assertLess(max(observed["carry_slip_mm"].values()), 3)
+        self.assertLess(max(observed["placement_mm"].values()), 3)
+        self.assertGreater(min(observed["carry_m"].values()), 2)
 
     def test_unassisted_max_speed_departure_fails(self):
         self.probe("solo_rush")

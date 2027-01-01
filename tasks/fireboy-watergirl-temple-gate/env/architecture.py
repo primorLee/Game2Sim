@@ -5,9 +5,18 @@ from math import cos, pi, sin, tau
 
 import numpy as np
 
-from env.fixtures import floor_pieces
+from env.fixtures import SHELF_Z, floor_pieces
+from env.galleries import stores, winch
 from env.hardware import pipe
-from env.layout import HALF, HEIGHT, LENGTH, WALL, wall_segments
+from env.layout import (
+    HALF,
+    HEIGHT,
+    LENGTH,
+    SHELF,
+    scale_curbs,
+    service_bays,
+    wall_segments,
+)
 from env.metalwork import (
     BASALT,
     BEAM,
@@ -37,7 +46,7 @@ RUBBLE = real("rock_wall_09", "716f63", wide=2.86, rough=0.81, bump=0.96)
 DEEP = real("rock_wall_09", "494940", wide=2.49, rough=0.68, bump=0.97)
 LICHEN = real("mossy_rock", "5e614a", wide=0.97, rough=0.65, bump=0.71)
 STONEWORK = (TRIM, CUT, STONE, BASALT, STONE, TRIM, LICHEN)
-BAYS = (0.06, 2.52, 5.08, 7.45, 9.65, 11.76, 13.54)
+BAYS = tuple(np.linspace(0.06, LENGTH - 0.06, 11))
 AMBER = paint("ffb770", glow=5.0, rough=0.17)
 LANTERN = paint("ffdda5", glow=8.0, rough=0.14)
 PIPE = real("rusty_metal_04", "64523d", metal=0.71, rough=0.48, wide=0.54, bump=0.38)
@@ -83,7 +92,7 @@ def wall():
         centre, width = (a + b) / 2, b - a
         pier(p, a, -0.026)
         span(p, centre, -0.041, 2.20, width / 2 - 0.206, 0.91, 0.119, 0.194, 15)
-        if i in (0, 2, 4):
+        if i % 2 == 0:
             p.box(DEEP, (centre, 0.001, 1.51), (width / 2 - 0.246, 0.022, 0.919))
             p.box(CAST, (centre, -0.044, 1.94), (0.436, 0.026, 0.435), 0.024)
             p.box(BLACK, (centre, -0.076, 1.94), (0.396, 0.009, 0.396))
@@ -128,8 +137,8 @@ def wall():
             )
     pier(p, BAYS[-1], -0.026)
     for h, r, colour in (
-        (0.435, 0.060, PIPE),
-        (0.609, 0.036, CAST),
+        (1.13, 0.060, PIPE),
+        (1.29, 0.036, CAST),
         (3.386, 0.069, PIPE),
     ):
         p.add(
@@ -141,8 +150,8 @@ def wall():
                 PATINA,
                 moved(ring(r + 0.022, 0.007, sides=24), (x, -0.237, h), lean=pi / 2),
             )
-    for x in (0.92, 3.85, 6.73, 8.55, 10.52, 12.84):
-        p.put(valve(), (x, -0.31, 0.439))
+    for x in np.arange(0.97, LENGTH, 2.46):
+        p.put(valve(), (x, -0.31, 1.13))
     p.box(BEAM, (LENGTH / 2, -0.048, 3.632), (LENGTH / 2, 0.169, 0.124), 0.007)
     return p.done()
 
@@ -178,7 +187,7 @@ def lantern(bulb=AMBER):
 
 def sconces():
     for sign in (-1, 1):
-        for i in (1, 2, 3, 4, 5):
+        for i in range(1, len(BAYS) - 1):
             yield (BAYS[i], sign * (HALF - 0.366), 1.673), (0.0 if sign == 1 else pi)
 
 
@@ -188,35 +197,186 @@ def masonry(layout):
         p.box(
             PAVING, ((a + b) / 2, (c + d) / 2, -0.14), ((b - a) / 2, (d - c) / 2, 0.14)
         )
+    inlays(p, layout)
     hall = wall()
     p.put(hall, (0, HALF, 0))
     p.put(hall, (LENGTH, -HALF, 0), yaw=pi)
     p.box(RUBBLE, (-0.19, 0, HEIGHT / 2), (0.19, HALF, HEIGHT / 2))
     p.box(MASONRY, (LENGTH + 0.175, 0, HEIGHT / 2), (0.175, HALF, HEIGHT / 2))
-    for y in (-2.61, -0.89, 0.89, 2.61):
+    for y in (-4.67, -3.20, -0.91, 0.91, 3.20, 4.67):
         p.box(BEAM, (0.018, y, 1.80), (0.078, 0.087, 1.80), 0.006)
+
     for i, (a, b, c, d) in enumerate(wall_segments(layout)):
-        x, y, w = (a + b) / 2, (c + d) / 2, (d - c) / 2
-        p.box(RUBBLE if i % 2 else MASONRY, (x, y, 1.132), (WALL, w, 1.132))
-        count = max(1, round(2 * w / 0.56))
-        for j in range(count):
-            spot = c + (j + 0.5) * 2 * w / count
+        u, v = (b - a) / 2, (d - c) / 2
+        p.put(
+            partition(max(u, v), min(u, v), i),
+            ((a + b) / 2, (c + d) / 2, 0),
+            yaw=pi / 2 if u > v else 0,
+        )
+    for a, b, c, d in service_bays():
+        y = (c + d) / 2
+        p.box(
+            DEEP,
+            (LENGTH / 2, y, SHELF_Z / 2 - 0.024),
+            (LENGTH / 2, (d - c) / 2, SHELF_Z / 2 - 0.024),
+        )
+        for j in range(32):
+            x = (j + 0.5) * LENGTH / 32
             p.box(
-                TRIM, (x, spot, 2.311), (WALL + 0.033, w / count - 0.004, 0.049), 0.011
+                STONEWORK[j % 6],
+                (x, y, SHELF_Z - 0.024),
+                (LENGTH / 64 - 0.001, (d - c) / 2, 0.024),
+                0.004,
             )
-            p.box(
-                BASALT,
-                (x, spot, 0.112),
-                (WALL + 0.015, w / count - 0.003, 0.113),
-                0.008,
+        edge = np.sign(y) * SHELF
+        p.box(IRON, (LENGTH / 2, edge, 0.224), (LENGTH / 2, 0.015, 0.033))
+        for x in np.arange(0.15, LENGTH, 0.38):
+            p.bolt(
+                BRASS, (x, edge - np.sign(y) * 0.017, 0.224), (0, -np.sign(y), 0), 0.013
             )
-        if w > 0.49:
-            for sign in (-1, 1):
-                p.box(IRON, (x + sign * 0.145, y, 2.007), (0.024, w - 0.02, 0.042))
-                for spot in np.arange(c + 0.13, d - 0.03, 0.263):
-                    p.bolt(BRASS, (x + sign * 0.172, spot, 2.007), (sign, 0, 0), 0.013)
+    for a, b, c, d in scale_curbs(layout):
+        x, y = (a + b) / 2, (c + d) / 2
+        p.box(BASALT, (x, y, 0.063), ((b - a) / 2, (d - c) / 2, 0.063), 0.009)
+        p.box(CAST, (x, y, 0.142), ((b - a) / 2, (d - c) / 2, 0.016), 0.004)
+        p.box(BRASS, (x, y, 0.156), ((b - a) / 2 - 0.01, 0.011, 0.002))
+        for t in np.arange(a + 0.055, b - 0.02, 0.16):
+            p.bolt(STEEL, (t, y + 0.043, 0.16), (0, 0, 1), 0.011)
+    for i, (x, y) in enumerate(layout["robots"]):
+        p.put(roundel(0.394, ROLE[i]), (x, y, 0))
+    for name in ("vault", "entry"):
+        x, y, width = layout["doors"][name]
+        arch = Parts()
+        span(arch, 0, 0, 2.24, width / 2, 0.74, 0.153, 0.22, 17)
+        for sign in (-1, 1):
+            pier(arch, sign * (width / 2 + 0.185), 0)
+        p.put(arch.done(), (x, y, 0), yaw=pi / 2)
+    for name in (*GATES, "entry", "vault"):
+        x, y, width = layout["doors"][name]
+        for sign in (-1, 1):
+            # The far edge of the entrance opens directly onto a moving deck.
+            if name == "entry" and sign > 0:
+                continue
+            p.box(PATINA, (x + sign * 0.176, y, 0.0005), (0.018, width / 2, 0.001))
+            p.box(BRASS, (x + sign * 0.21, y, 0.0005), (0.004, width / 2, 0.001))
+    for x, y, width in layout["wings"]:
+        for edge in (-1, 1):
+            p.box(BRASS, (x, y + edge * 0.491, 0.0008), (width / 2, 0.016, 0.001))
     for pos, yaw in sconces():
         p.put(lantern(), pos, yaw)
+    return p.done()
+
+
+def inlays(p, layout):
+    """Flush stone and brass. Keep the pressure decks, grates and their rims clear."""
+    doors = layout["doors"]
+    a, b, v, c = (doors[k][0] for k in ("gate_a", "gate_b", "vault", "gate_c"))
+    for sign in (-1, 1):
+        y = sign * (SHELF - 0.17)
+        for j in range(42):
+            p.box(
+                BASALT if j % 3 else TRIM,
+                (2.03 + (j + 0.5) * 0.54, y, -0.010),
+                (0.268, 0.148, 0.011),
+            )
+        p.box(BRASS, (13.37, y - sign * 0.13, 0.001), (11.34, 0.012, 0.001))
+    # A family of compass roses on the transit axes. The two metals repeat
+    # the copper and slate of the airlocks. There is no gameplay trigger here.
+    for x, y, r in (
+        (a - 1.56, 2.80 * layout["side"], 0.83),
+        (a + 2.22, 1.42 * layout["side"], 0.96),
+        ((b + v) / 2, 0, 1.15),
+        ((v + c) / 2, 0, 1.06),
+        (c + 1.46, 0, 0.80),
+    ):
+        p.disc(BASALT, (x, y, -0.010), r, 0.0106, 16)
+        p.disc(STONE, (x, y, -0.009), r * 0.74, 0.010, 16)
+        p.disc(CAST, (x, y, -0.008), r * 0.21, 0.010, 8)
+        for radius in (0.17, 0.72, 0.79, 0.965):
+            p.rim(BRASS, (x, y, -0.010), r * radius, 0.013, 16)
+        for j in range(16):
+            angle = tau * j / 16
+            p.add(
+                ROLE[j % 2],
+                moved(
+                    block((r * 0.232, 0.018, 0.002), (r * 0.46, 0, 0.0001)),
+                    (x, y, 0),
+                    yaw=angle,
+                ),
+            )
+            p.add(
+                BRASS,
+                moved(
+                    block((0.033, 0.033, 0.002)),
+                    (x + 0.88 * r * cos(angle), y + 0.88 * r * sin(angle), 0),
+                    yaw=angle + pi / 4,
+                ),
+            )
+
+
+def partition(half, depth, index):
+    """One capped wall run in local Y, shared by longitudinal and cross walls."""
+    p = Parts()
+    p.box(RUBBLE if index % 3 == 1 else MASONRY, (0, 0, 1.132), (depth, half, 1.132))
+    count = max(1, round(half / 0.28))
+    for j in range(count):
+        spot = (2 * j + 1) * half / count - half
+        p.box(
+            STONEWORK[(j + index) % 6],
+            (0, spot, 2.311),
+            (depth + 0.027, half / count - 0.003, 0.049),
+            0.006,
+        )
+        p.box(
+            BASALT,
+            (0, spot, 0.112),
+            (depth + 0.015, half / count - 0.003, 0.113),
+            0.007,
+        )
+    if half > 0.43:
+        for sign in (-1, 1):
+            p.box(
+                IRON, (sign * (depth + 0.006), 0, 2.007), (0.024, half - 0.021, 0.042)
+            )
+            p.box(
+                BRASS, (sign * (depth + 0.031), 0, 2.01), (0.002, half - 0.024, 0.005)
+            )
+            for spot in np.arange(-half + 0.14, half - 0.06, 0.29):
+                p.bolt(
+                    BRASS, (sign * (depth + 0.032), spot, 2.007), (sign, 0, 0), 0.013
+                )
+            for spot in np.arange(-half + 0.15, half - 0.09, 1.22):
+                p.box(
+                    BEAM,
+                    (sign * (depth + 0.01), spot, 1.102),
+                    (0.034, 0.06, 0.985),
+                    0.005,
+                )
+                for z in (0.32, 1.89):
+                    p.box(
+                        CAST,
+                        (sign * (depth + 0.03), spot, z),
+                        (0.023, 0.066, 0.044),
+                        0.004,
+                    )
+                    p.bolt(
+                        STEEL, (sign * (depth + 0.054), spot, z), (sign, 0, 0), 0.019
+                    )
+    return p.done()
+
+
+def roundel(radius, metal):
+    p = Parts()
+    p.disc(PLATFORM, (0, 0, -0.007), radius, 0.008, 64)
+    for r in (0.59, 0.78, 0.95):
+        p.rim(metal, (0, 0, 0.0008), radius * r, 0.005, 64)
+    for n in range(24):
+        p.add(
+            BRASS,
+            moved(
+                block((0.021, 0.005, 0.001), (0.87 * radius, 0, 0.002)),
+                yaw=n * tau / 24,
+            ),
+        )
     return p.done()
 
 
@@ -260,33 +420,38 @@ def roof():
         # A maintenance gantry occupies the north wall. The south edge has
         # short corbels and a stone coping clear of the observation well.
         service = side > 0
-        for i in range(20):
+        for i in range(36):
             p.box(
                 (TRIM, STONE, CUT, BASALT)[i % 4],
-                ((i + 0.5) * LENGTH / 20, side * (HALF + 0.12), 3.824),
-                (LENGTH / 40 - 0.003, 0.411 if service else 0.245, 0.042),
+                ((i + 0.5) * LENGTH / 36, side * (HALF + 0.12), 3.824),
+                (LENGTH / 72 - 0.003, 0.411 if service else 0.245, 0.042),
                 0.011,
             )
         for x in BAYS:
-            p.box(BEAM, (x, side * 3.036, 3.526), (0.11, 0.359, 0.121), 0.009)
+            p.box(BEAM, (x, side * (HALF - 0.364), 3.526), (0.11, 0.359, 0.121), 0.009)
             p.add(
                 BEAM,
                 moved(
                     block((0.083, 0.42, 0.071)),
-                    (x, side * 3.066, 3.093),
+                    (x, side * (HALF - 0.334), 3.093),
                     roll=-side * 0.715,
                 ),
             )
-            p.box(IRON, (x, side * 2.742, 3.522), (0.124, 0.061, 0.131), 0.006)
-            p.bolt(BRASS, (x, side * 2.677, 3.522), (0, -side, 0), 0.022)
+            p.box(IRON, (x, side * (HALF - 0.658), 3.522), (0.124, 0.061, 0.131), 0.006)
+            p.bolt(BRASS, (x, side * (HALF - 0.723), 3.522), (0, -side, 0), 0.022)
         if service:
-            p.box(IRON, (LENGTH / 2, side * 2.755, 3.697), (LENGTH / 2, 0.043, 0.063))
+            p.box(
+                IRON,
+                (LENGTH / 2, side * (HALF - 0.645), 3.697),
+                (LENGTH / 2, 0.043, 0.063),
+            )
             for x in np.arange(0.06, LENGTH, 0.287):
-                p.box(CAST, (x, side * 3.018, 3.74), (0.016, 0.268, 0.014))
+                p.box(CAST, (x, side * (HALF - 0.382), 3.74), (0.016, 0.268, 0.014))
     for x in (0.05, LENGTH - 0.07):
         p.box(BEAM, (x, 0, 3.617), (0.129, HALF, 0.146), 0.014)
-    # The roof light opens onto a lined dry shaft. A grazing view through
-    # it should reveal retaining stone, not the skyline of the light probe.
+    # The well opens onto a lined shaft. Extend the bedrock beyond its parapet
+    # so wide shots see the subterranean cutaway at every aspect ratio.
+    p.box(DEEP, (LENGTH / 2, 0, -1.54), (38, 29, 0.37))
     for sign in (-1, 1):
         x = LENGTH / 2 + sign * (LENGTH / 2 + 1.6)
         p.box(DEEP, (x, 0, 3.42), (0.155, HALF + 1.81, 2.24))
@@ -306,31 +471,14 @@ def roof():
 
 def dressing(layout):
     p = Parts()
-    rng = np.random.default_rng(717)
-    for i, x in enumerate((0.52, 4.42, 5.73, 8.29, 11.09, 13.04)):
-        sign = (-1) ** i
-        y = sign * 2.82
-        p.scan(
-            ("barrel_03", "wine_barrel_01")[i % 2],
-            (x, y, 0),
-            (None, None, 0.708),
-            yaw=i * 1.3,
-        )
-        if i in (1, 3, 4):
-            p.scan("wooden_lantern_01", (x, y, 0.708), (None, None, 0.30), yaw=-0.2)
-        for j in range(5):
-            size = rng.uniform(0.083, 0.267)
-            p.scan(
-                "rock_moss_set_01",
-                (
-                    x + (-1) ** i * rng.uniform(0.27, 0.45),
-                    y + sign * rng.uniform(-0.15, 0.23),
-                    -0.010,
-                ),
-                (size, None, None),
-                yaw=rng.uniform(0, tau),
-                only=f"rock_moss_set_01_rock{(i + j) % 6 + 1:02}",
-            )
+
+    p.extend(stores())
+    for i, name in enumerate(GATES):
+        x, y, width = layout["doors"][name]
+        sign = layout["side"] if not i else (-1 if i == 1 else 1)
+        at = y + sign * (width / 2 + 0.83)
+        p.box(CAST, (x, at, 2.405), (0.32, 0.327, 0.045), 0.012)
+        p.put(winch(), (x, at, 2.45))
     # Instrument piping ends at the gate guides, away from the clear opening.
     for name in GATES:
         x, y, width = layout["doors"][name]
@@ -343,8 +491,8 @@ def dressing(layout):
                     PIPE,
                     pipe(
                         [
-                            (x + 0.11, sign * HALF, z),
-                            (x + 0.208, sign * (HALF - 0.25), z),
+                            (x + 0.11, sign * SHELF, z),
+                            (x + 0.208, sign * (SHELF - 0.25), z),
                             (x + 0.208, start + sign * 0.25, z),
                             (x + 0.12, start, z),
                         ],

@@ -1,4 +1,4 @@
-"""Fetch the temple surfaces, scans and film typefaces. Re-run to resume a download.
+"""Fetch the Panda assembly, temple surfaces, scans and film typefaces. Re-run to resume a download.
 
 Adapted from Game2Sim repo-arctic-station (Apache-2.0). The manifest pins each
 file by length and checksum. Downloads have no part in the physics.
@@ -6,6 +6,7 @@ file by length and checksum. Downloads have no part in the physics.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import io
 import json
@@ -99,13 +100,46 @@ def pack(name: str) -> None:
     image.save(folder / "arm.png")
 
 
+def panda_path():
+    """Require the full matching set when a local USD assembly is used."""
+    external = os.environ.get("FW_PANDA_USD")
+    path = (
+        Path(external) if external else ROOT / "FrankaEmika" / "panda_instanceable.usd"
+    )
+    if not external and not path.exists():
+        return None
+    files = json.loads(LISTS.read_text(encoding="utf-8"))["robots"][0]["downloads"]
+    for _, group in files:
+        for name, size, digest, _ in group:
+            file = path.parent / Path(name).relative_to("FrankaEmika")
+            if file.name == "panda_instanceable.usd":
+                file = path
+            if not file.is_file() or not right(file.read_bytes(), size, digest):
+                raise ValueError(f"Missing or modified Panda asset: {name}")
+    return str(path.resolve())
+
+
 def main() -> int:
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument(
+        "--verify-only", action="store_true", help="Check all original files offline"
+    )
+    args = cli.parse_args()
     lists = json.loads(LISTS.read_text(encoding="utf-8"))
     assets = [
         asset
-        for kind in ("surfaces", "models", "skies", "fonts")
+        for kind in ("surfaces", "models", "skies", "fonts", "robots")
         for asset in lists[kind]
     ]
+    if args.verify_only:
+        files = [
+            row for asset in assets for _, group in asset["downloads"] for row in group
+        ]
+        bad = [name for name, size, digest, _ in files if not here(name, size, digest)]
+        print(f"{len(files) - len(bad)}/{len(files)} files verified by size and MD5.")
+        for name in bad:
+            print("missing or changed", name)
+        return int(bool(bad))
     done, failed, pool = 0.0, [], ThreadPoolExecutor(AT_ONCE)
     print(
         f"{len(assets)} assets, {sum(asset['megabytes'] for asset in assets):.0f} MB, into {ROOT}",

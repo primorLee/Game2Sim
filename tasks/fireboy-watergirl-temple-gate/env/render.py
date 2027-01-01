@@ -10,6 +10,7 @@ from PIL import Image
 
 from env.cameras import looking
 from env.recording import read, sample_hud
+from env.rules import BASINS, GEMS
 from env.temple_env import CAMERAS
 
 
@@ -54,6 +55,8 @@ class Projection:
 
         self.world = World(layout, cameras, samples=samples)
         self.draw = self.world.draw
+        width, height = cameras["overview"]
+        self.aspect = width / height
 
     def show(self, frame, view, settle):
         import torch
@@ -66,7 +69,7 @@ class Projection:
         w.temple.update(frame["t"], frame["hud"], frame["bodies"])
         if view is not None:
             eye, at, fov = view[:3]
-            self.draw.camera("/World/Overview", eye, looking(eye, at), fov, 16 / 9)
+            self.draw.camera("/World/Overview", eye, looking(eye, at), fov, self.aspect)
             distance = np.linalg.norm(np.subtract(eye, at))
             self.draw.focus(
                 "/World/Overview", distance, view[3] if len(view) == 4 else 0.0
@@ -80,9 +83,11 @@ def moment(track, event, n=0):
 
 def objects(layout):
     s = layout["stations"]
-    for name in ("red_gem_1", "blue_gem_1"):
+    for name in GEMS[:2]:
         x, y = s[name]
         yield name, ((x - 0.145, y - 0.218, 0.931), (x, y, 0.851), 32.0)
+    x, y = s[BASINS[0]]
+    yield "reliquary", ((x - 0.52, y - 0.36, 1.19), (x, y, 0.68), 46.0)
     x, y = s["temple_lever"]
     yield "lever", ((x - 0.561, y - 0.493, 1.126), (x - 0.042, y, 0.913), 52.5)
     x, y = s["hold_button_a"]
@@ -93,7 +98,8 @@ def objects(layout):
 
 def work_view(layout):
     sign = layout["side"]
-    return (1.01, -sign * 2.958, 1.15), (3.776, sign * 0.203, 0.68), 45.73
+    x = layout["doors"]["gate_a"][0]
+    return (x - 2.66, -sign * 2.71, 2.16), (x - 1.46, sign * 0.44, 0.49), 47.5
 
 
 def robot_mosaic(views):
@@ -131,7 +137,7 @@ def keyframes(projector, track, output, settle=42, proofs=False):
         rgb = take(1.12, view, settle)["overview"]
         if proofs:
             save("detail_" + name, rgb)
-        w = (426, 426, 428, 640, 640)[i]
+        w = (426, 428, 426)[i % 3]
         part = Image.fromarray(rgb[:, 640 - w : 640 + w]).resize(
             (w, 360), Image.Resampling.LANCZOS
         )
@@ -140,15 +146,11 @@ def keyframes(projector, track, output, settle=42, proofs=False):
         "issue_02_objects_closeup",
         np.vstack((np.hstack(panels[:3]), np.hstack(panels[3:]))),
     )
-    crossing = moment(track, "gate_a_crossed") - 0.54
+    crossing = moment(track, "gate_a_crossed") - 1.46
     save(
         "issue_03_robot_at_work",
         take(crossing, work_view(track.layout), settle)["overview"],
     )
-    # Use a recorded (20 Hz) instant for the native feeds, without interpolation.
-    instant = round((moment(track, "gem_collected") - 1.60) * 20) / 20
-    eyes = take(instant, overview(track.layout), settle)
-    save("issue_04_robot_camera", robot_mosaic(eyes))
 
 
 def main():
@@ -160,7 +162,7 @@ def main():
     parser.add_argument("--proofs", action="store_true")
     args = parser.parse_args()
     track = Track(read(args.record))
-    renderer = Projection(track.layout, CAMERAS, args.samples)
+    renderer = Projection(track.layout, {"overview": CAMERAS["overview"]}, args.samples)
     keyframes(renderer, track, args.out, args.settle, args.proofs)
 
 

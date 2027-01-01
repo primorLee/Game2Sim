@@ -1,15 +1,17 @@
 """Scoring and switchable consequences. No simulator, geometry or policy imports."""
 
 ROBOTS = ("panda_fire", "panda_water")
-GEMS = ("red_gem_1", "blue_gem_1", "red_gem_2", "blue_gem_2")
-PLATES = ("hold_button_a", "hold_button_b", "plate_b")
-GATES = ("gate_a", "lever_gate", "gate_b")
+GEMS = tuple(f"{colour}_gem_{n}" for n in (1, 2, 3) for colour in ("red", "blue"))
+BASINS = tuple(g.replace("gem", "basin") for g in GEMS)
+PLATES = ("hold_button_a", "hold_button_b", "plate_c")
+GATES = ("gate_a", "gate_b", "gate_c")
+MILESTONES = len(GEMS) + 2 + 2 + 3
 EXITS = ("fire_exit", "water_exit")
 PROHIBITED = frozenset(("through_a_wall", "gate_wedged", "wrong_element_gem"))
 
 # (source value if known, task value, unit, origin). See RULES.md for the source comparison.
 NUMBERS = {
-    "gems": (None, 4, "specimens", "Proposal. Two of each colour in this facility."),
+    "gems": (None, len(GEMS), "specimens", "Design. Three per element."),
     "gem_mass": (None, 0.35, "kg", "Design. A cut specimen with a flat foot."),
     "gem_waist": (None, 0.050, "m", "Design. Leaves 15 mm per finger at full opening."),
     "finger_contact": (
@@ -25,6 +27,21 @@ NUMBERS = {
         "Proposal. Clear the plinth vertically.",
     ),
     "gem_hold_s": (None, 0.30, "s", "Proposal. Continuous bilateral contact and lift."),
+    "settle_s": (None, 0.25, "s", "Design. Continuous release, rest and support."),
+    "settle_speed": (None, 0.025, "m/s", "Design. Reject a bouncing crystal."),
+    "settle_spin": (None, 0.30, "rad/s", "Design. Reject rocking on an edge."),
+    "release_gap": (
+        None,
+        0.040,
+        "m",
+        "Design. Lower between the basin walls before opening.",
+    ),
+    "support_N": (
+        None,
+        2.80,
+        "N",
+        "Design. Allow small fluctuations around the 3.43 N weight.",
+    ),
     "button_distance": (
         None,
         2.40,
@@ -78,9 +95,15 @@ NUMBERS = {
     ),
     "crate_contact": (
         None,
-        1.0,
+        65.0,
         "N",
-        "Design. Plate must physically support the crate.",
+        "Design. Require at least 95 percent of the 7 kg static load (rounded down).",
+    ),
+    "scale_k": (
+        None,
+        2450.0,
+        "N/m",
+        "Design. Full ballast load compresses the scale 28 mm.",
     ),
     "crate_hold_s": (
         None,
@@ -96,17 +119,17 @@ NUMBERS = {
     ),
     "time_limit": (
         None,
-        125.0,
+        300.0,
         "s",
-        "Build 20 to 35. Round 1.5 times 82.155 s up to a multiple of 5.",
+        "Build 20 to 35. Round 1.5 times 199.94 s up to a multiple of five.",
     ),
     "gem_points": (None, 1, "point", "Proposal proxy for one matching diamond."),
     "exit_points": (None, 2, "points", "Proposal proxy for finishing together."),
     "milestone_points": (
         None,
-        12.5,
+        100 / MILESTONES,
         "points",
-        "Design. Equal weight on eight sub-goals.",
+        "Design. Equal weight on thirteen sub-goals.",
     ),
 }
 
@@ -115,7 +138,7 @@ RULES = {
     "goo_fatal": "Toxic sump contact ends the trial for either base.",
     "elemental_hazards": "Flooding shorts the fire unit. The water unit overheats in the thermal bed.",
     "lever_latches": "The over-centre hinge stays down after the threshold. Off follows the live hinge.",
-    "crate_holds_plate": "Only a settled crate latches Gate B. Off accepts any sustained load.",
+    "crate_holds_plate": "Only a settled crate holds Gate C. Off accepts any sustained load.",
     "gem_matching_role": "The two arms may lift only their own specimens.",
     "gate_unwedged": "A gate obstructed while closing disqualifies the team.",
     "walls_solid": "Escaping the physical enclosure disqualifies the team.",
@@ -139,6 +162,8 @@ class Game:
         self.seconds = 0.0
         self.events = []
         self.gems = set()
+        self.lifted = set()
+        self.buttons = set()
         self.crossed = set()
         self.pressed = set()
         self.open = dict.fromkeys(GATES, False)
@@ -155,12 +180,13 @@ class Game:
 
     @property
     def milestones(self):
-        # The eighth milestone combines the ballast placement with the simultaneous exit.
         return (
             len(self.gems)
+            + len(self.buttons)
             + len(self.crossed)
-            + int(self.lever)
-            + int(self.ballast and self.completed)
+            + self.lever
+            + self.ballast
+            + self.completed
         )
 
     @property
@@ -170,7 +196,11 @@ class Game:
     def tell(self, event, **facts):
         self.events.append(
             dict(
-                t=round(self.seconds, 5), event=event, **facts, score=self.source_score
+                t=round(self.seconds, 5),
+                event=event,
+                **facts,
+                score=self.source_score,
+                milestones=self.milestones,
             )
         )
 
@@ -194,9 +224,9 @@ class Game:
             pool, robot = f["pool"], f["robot"]
             if pool == "goo_pool" and "goo_fatal" not in self.off:
                 self._lose("goo_contact", **f)
-            elif (robot, pool) in (
-                (ROBOTS[0], "water_pool"),
-                (ROBOTS[1], "lava_pool"),
+            elif (robot, pool.split("_")[0]) in (
+                (ROBOTS[0], "water"),
+                (ROBOTS[1], "lava"),
             ) and ("elemental_hazards" not in self.off):
                 self._lose("short_circuit" if robot == ROBOTS[0] else "overheat", **f)
             else:
@@ -208,14 +238,33 @@ class Game:
                 return
             if owner != f["robot"] and "gem_matching_role" not in self.off:
                 self._lose("wrong_element_gem", **f)
-            elif gem not in self.gems and f["dwell"] >= self.number["gem_hold_s"]:
+            elif gem not in self.lifted and f["dwell"] >= self.number["gem_hold_s"]:
+                self.lifted.add(gem)
+                self.tell("gem_lifted", **f)
+        elif event == "deposit":
+            gem = f["gem"]
+            if (
+                gem in self.lifted
+                and gem not in self.gems
+                and f["basin"] == BASINS[GEMS.index(gem)]
+                and f["dwell"] >= self.number["settle_s"]
+            ):
                 self.gems.add(gem)
-                self.tell("gem_collected", **f)
+                self.tell("gem_deposited", **f)
+        elif event == "displaced":
+            if f["gem"] in self.gems:
+                self.gems.remove(f["gem"])
+                self.tell("gem_removed", **f)
         elif event == "plate":
             name = f["plate"]
             if name not in PLATES:
                 raise ValueError(name)
-            down = f["force"] >= self.number["plate_force"]
+            down = (
+                f["force"]
+                >= self.number["crate_contact" if name == PLATES[2] else "plate_force"]
+            )
+            if down and name in PLATES[:2]:
+                self.buttons.add(name)
             if (name in self.pressed) != down:
                 (self.pressed.add if down else self.pressed.discard)(name)
                 self.tell("button_pressed" if down else "button_released", **f)
@@ -230,6 +279,10 @@ class Game:
                     self.ballast = True
                     self.tell("plate_latched", **f)
                     self._gate(GATES[2], True)
+                elif self.ballast and not (down and qualifies):
+                    self.ballast = False
+                    self.tell("ballast_removed", **f)
+                    self._gate(GATES[2], False)
             else:
                 if "button_requires_hold" in self.off and name == PLATES[0] and down:
                     self.outer_latch = True

@@ -44,16 +44,12 @@ def sample_hud(previous, events, t):
         if not previous["clock"] < e["t"] <= t:
             continue
         hud["score"] = e["score"]
-        if e["event"] == "gem_collected":
+        hud["milestones"] = e["milestones"]
+        if e["event"] == "gem_deposited":
             hud["gems"].append(e["gem"])
             hud["gems"].sort()
-        if e["event"] in (
-            "gem_collected",
-            "gate_a_crossed",
-            "lever_flipped",
-            "completed",
-        ):
-            hud["milestones"] += 1
+        elif e["event"] == "gem_removed":
+            hud["gems"].remove(e["gem"])
         if e["event"] in (
             "completed",
             "timed_out",

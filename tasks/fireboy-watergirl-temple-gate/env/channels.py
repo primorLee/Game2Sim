@@ -21,9 +21,9 @@ CLINKER = [
 ]
 WATER = paint("72b6bd", rough=0.147, clear=0.775, ior=1.333)
 SLUDGE = real(
-    "wet_mossy_concrete_wall", "68612a", rough=0.21, coat=0.83, bump=0.17, wide=0.83
+    "wet_mossy_concrete_wall", "407849", rough=0.21, coat=0.83, bump=0.17, wide=0.83
 )
-BUBBLE = paint("817528", rough=0.18, coat=0.85)
+BUBBLE = paint("9ad045", rough=0.18, coat=0.85)
 PIT = real("mossy_rock", "464737", rough=0.40, coat=0.32, wide=0.92)
 
 
@@ -173,7 +173,7 @@ def channel(name, rect):
                             0.68 * s,
                         ),
                     )
-    {"lava_pool": magma, "water_pool": drainage, "goo_pool": sump}[name](
+    {"lava": magma, "water": drainage, "goo": sump}[name.split("_")[0]](
         p, w - 0.13, d - 0.13, rng
     )
     for y in np.linspace(-d / 2 + 0.116, d / 2 - 0.116, round(d / 0.15)):

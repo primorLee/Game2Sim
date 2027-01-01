@@ -4,8 +4,6 @@ Only the base guide is anchored to the world. The Panda's original pedestal
 joint mounts it to the moving column. Neither is connected to an object.
 """
 
-import os
-
 import numpy as np
 import torch
 from isaaclab.actuators import ImplicitActuatorCfg
@@ -14,6 +12,7 @@ from isaaclab.utils.assets import ISAACLAB_NUCLEUS_DIR
 from pxr import Gf, PhysxSchema, UsdGeom, UsdPhysics
 
 from env.cameras import EYE, HEAD_TURN, WRIST_EYE, WRIST_MOUNT
+from env.get_assets import panda_path
 from env.housing import (
     ARM_PAINTS,
     BASE_SOLIDS,
@@ -111,7 +110,7 @@ def draw_robot(draw, index, pictures=False):
     arm = path + "/arm"
     prim = UsdGeom.Xform.Define(draw.stage, arm).GetPrim()
     prim.GetReferences().AddReference(
-        os.environ.get("FW_PANDA_USD")
+        panda_path()
         or f"{ISAACLAB_NUCLEUS_DIR}/Robots/FrankaEmika/panda_instanceable.usd"
     )
     draw.place(arm, (0, 0, ARM_MOUNT))

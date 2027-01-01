@@ -15,7 +15,7 @@ from env.isaac.robot import FINGER_PATHS, Robot, draw_robot
 from env.isaac.stage import Stage
 from env.robot import CONTROL_S, root
 from env.rules import ROBOTS, value
-from env.temple_scene import PATHS, build_physics
+from env.temple_scene import FLOORS, PATHS, build_physics
 
 PHYSICS_S = 0.005
 
@@ -117,6 +117,7 @@ class World:
             *FINGER_PATHS,
             *(root(name) + "/base" for name in ROBOTS),
             "/World/stone_crate",
+            *FLOORS,
         ]
         self.touches = self.sim.physics_sim_view.create_rigid_contact_view(
             PATHS, filter_patterns=[filters] * len(PATHS)

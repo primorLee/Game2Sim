@@ -16,11 +16,11 @@ class Layouts(unittest.TestCase):
             {(m["side"], m["holder"]) for m in maps},
             {(s, h) for s in [-1, 1] for h in [0, 1]},
         )
-        for i in range(4):
+        for i in range(160):
             self.assertFalse(faults(maps[i]))
 
-    def test_six_wells_cut_out_of_masonry(self):
-        # Plan area of all non-overlapping floor colliders plus six openings.
+    def test_eight_wells_cut_out_of_masonry(self):
+        # Plan area of all non-overlapping floor colliders plus eight openings.
         from env.layout import LENGTH
 
         for seed in range(160):
@@ -37,7 +37,7 @@ class Layouts(unittest.TestCase):
                 self.assertLess(c, d)
                 for x, y in [
                     layout["stations"][k]
-                    for k in ("hold_button_a", "hold_button_b", "plate_b")
+                    for k in ("hold_button_a", "hold_button_b", "plate_c")
                 ]:
                     self.assertFalse(a < x < b and c < y < d)
 
@@ -92,5 +92,5 @@ class Layouts(unittest.TestCase):
 
     def test_unreachable_objective_behind_locked_gate(self):
         m = build(7)
-        m["stations"]["temple_lever"][0] = 9.8
+        m["stations"]["temple_lever"][0] = 13.8
         self.assertIn("unreachable_objective", faults(m))

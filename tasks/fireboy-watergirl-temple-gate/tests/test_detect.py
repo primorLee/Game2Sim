@@ -39,6 +39,33 @@ class Detectors(unittest.TestCase):
         m = build(0)
         walls = list(wall_segments(m))
         self.assertFalse(escaped(*m["doors"]["gate_a"][:2], 0.0, walls))
-        self.assertTrue(escaped(5.08, 2.7, 0.0, walls))
+        self.assertTrue(escaped(m["doors"]["gate_a"][0], 3.1, 0.0, walls))
         self.assertTrue(escaped(4, 1, -0.11, walls))
         self.assertTrue(escaped(-0.1, 1, 0.0, walls))
+
+    def test_basin_requires_contact_free_fingers_load_and_rest(self):
+        from env.detect import seated
+        from env.fixtures import BASIN_Z
+        from env.rules import Game
+
+        state = {
+            "pose": (1, 2, BASIN_Z, 1, 0, 0, 0),
+            "velocity": (0,) * 6,
+            "centre": (1, 2),
+            "pads": (0,) * 4,
+            "support": 3.4335,
+            "numbers": Game().number,
+        }
+        self.assertTrue(seated(**state))
+        for changed in [
+            {"centre": (1.16, 2)},
+            {"support": 0.0},
+            {"support": 2.79},
+            {"pose": (1, 2, BASIN_Z + 0.02, 1, 0, 0, 0)},
+            {"pose": (1, 2, BASIN_Z, 0, 1, 0, 0)},
+            {"velocity": (0, 0, 0.03, 0, 0, 0)},
+            {"velocity": (0, 0, 0, 0, 0.31, 0)},
+            *({"pads": [float(j == i) for j in range(4)]} for i in range(4)),
+        ]:
+            with self.subTest(changed=changed):
+                self.assertFalse(seated(**{**state, **changed}))

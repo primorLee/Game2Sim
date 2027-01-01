@@ -12,9 +12,21 @@ class Recording(unittest.TestCase):
         prev = {"clock": 1.0, "gems": [], "score": 0, "milestones": 0, "ended": False}
         events = [
             {"t": 1.0, "event": "gate_a_crossed", "score": 0},
-            {"t": 1.015, "event": "gem_collected", "gem": "red_gem_1", "score": 1},
-            {"t": 1.025, "event": "gem_collected", "gem": "blue_gem_1", "score": 2},
-            {"t": 1.030, "event": "goo_contact", "score": 2},
+            {
+                "t": 1.015,
+                "event": "gem_deposited",
+                "gem": "red_gem_1",
+                "score": 1,
+                "milestones": 1,
+            },
+            {
+                "t": 1.025,
+                "event": "gem_deposited",
+                "gem": "blue_gem_1",
+                "score": 2,
+                "milestones": 2,
+            },
+            {"t": 1.030, "event": "goo_contact", "score": 2, "milestones": 2},
         ]
         self.assertEqual(sample_hud(prev, events, 1.01)["milestones"], 0)
         self.assertEqual(sample_hud(prev, events, 1.015)["score"], 1)

@@ -1,6 +1,7 @@
 """Audit live sensor shapes, mount poses and imagery against the headless seed-zero trajectory."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -22,13 +23,20 @@ def capture(source, out):
     refs = {f["t"]: f for f in track.frames}
     marks = {
         2.65: "lanes",
-        4.70: "approach",
-        6.35: "lift",
-        18.2: "transfer",
-        37.85: "lever",
-        52.8: "second_pair",
-        67.35: "ballast",
-        81.35: "exit",
+        4.80: "approach",
+        5.15: "grip",
+        5.80: "lift",
+        18.55: "transfer",
+        26.50: "handover",
+        47.30: "release",
+        56.60: "lever",
+        76.10: "second_pair",
+        96.20: "second_deposit",
+        115.90: "ballast",
+        146.25: "last_ruby",
+        180.05: "passage",
+        190.55: "final_trays",
+        199.15: "exit",
     }
     env = TempleEnv(0, render=True)
     metrics = {}
@@ -61,13 +69,18 @@ def capture(source, out):
             "max_joint_delta": float(delta.max()),
             "max_body_translation_delta_m": float(change.max()),
             "hud_matches": reference["hud"] == obs["hud"],
+            "rgb_sha256": {
+                k: hashlib.sha256(images[k].tobytes()).hexdigest()
+                for k in CAMERAS
+                if k != "overview"
+            },
         }
         if max(delta.max(), change.max()) > 0.003 or not metrics[name]["hud_matches"]:
             raise RuntimeError(
                 f"live and recorded state disagree at {t} s: {metrics[name]}"
             )
         Image.fromarray(images["overview"]).save(out / (name + "_overview.png"))
-        path = "issue_04_robot_camera" if name == "approach" else name + "_eyes"
+        path = "issue_04_robot_camera" if name == "release" else name + "_eyes"
         Image.fromarray(robot_mosaic(images)).save(out / (path + ".png"))
         print(name, metrics[name], flush=True)
 

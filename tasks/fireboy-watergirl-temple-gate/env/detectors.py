@@ -2,10 +2,10 @@
 
 from math import dist, hypot
 
-from env.detect import Dwell, angle, beyond_door, escaped, in_exit
-from env.fixtures import BODIES, INDEX, PLINTH_Z
+from env.detect import Dwell, angle, beyond_door, escaped, in_exit, over_bed, seated
+from env.fixtures import BASIN_Z, BODIES, INDEX, PLINTH_Z
 from env.layout import near_rect, wall_segments
-from env.rules import EXITS, GATES, GEMS, PLATES, ROBOTS
+from env.rules import BASINS, EXITS, GATES, GEMS, PLATES, ROBOTS
 
 
 class Detectors:
@@ -16,6 +16,9 @@ class Detectors:
         self.walls = list(wall_segments(layout))
         self.door = layout["doors"]["gate_a"]
         self.gem_times = [[Dwell(), Dwell()] for _ in GEMS]
+        self.carriers = [None] * len(GEMS)
+        self.delivered = set()
+        self.rest = [Dwell() for _ in GEMS]
         self.crate_time, self.exit_time = Dwell(), Dwell()
         self.active = set()
         self.closed_at = {}
@@ -27,18 +30,19 @@ class Detectors:
 
     def _hands(self, w):
         g, dt = self.game, w.dt
-        for i, name in enumerate(GEMS):
-            h = float(w.poses[i, 2]) - PLINTH_Z
+        threshold = g.number["finger_contact"]
+        for i, (name, basin) in enumerate(zip(GEMS, BASINS)):
+            pose, pads = w.poses[i], w.forces[i, :4]
+            h = float(pose[2]) - PLINTH_Z
             for j, robot in enumerate(ROBOTS):
-                a, b = w.forces[i, j * 2 : j * 2 + 2]
-                held = (
-                    h >= g.number["gem_lift"] and min(a, b) > g.number["finger_contact"]
-                )
-                dwell = self.gem_times[i][j].sample(held, dt)
-                if held and (
+                a, b = pads[j * 2 : j * 2 + 2]
+                grip = min(a, b) > threshold
+                high = h >= g.number["gem_lift"] and grip
+                dwell = self.gem_times[i][j].sample(high, dt)
+                if high and (
                     dwell == dt
                     or dwell >= g.number["gem_hold_s"]
-                    and name not in g.gems
+                    and self.carriers[i] != j
                 ):
                     g.happen(
                         "lift",
@@ -48,29 +52,70 @@ class Detectors:
                         dwell=dwell,
                         fingers_N=[round(float(a), 3), round(float(b), 3)],
                     )
+                    if g.over:
+                        return
+                    if dwell >= g.number["gem_hold_s"]:
+                        self.carriers[i] = j
+                if self.carriers[i] == j and not grip:
+                    # A valid lift must continue all the way to this particular
+                    # tray. A throw into it or a drop en route cannot qualify.
+                    self.carriers[i] = None
+                    if over_bed(pose, self.s[basin], g.number["release_gap"]):
+                        self.delivered.add(name)
+                        g.tell(
+                            "gem_released",
+                            gem=name,
+                            robot=robot,
+                            basin=basin,
+                            gap_mm=round(1000 * (float(pose[2]) - BASIN_Z), 3),
+                        )
+            if name not in self.delivered:
+                continue
+            centre = self.s[basin]
+            support = float(w.forces[i, 7 + i])
+            stable = seated(pose, w.vel[i], centre, pads, support, g.number)
+            dwell = self.rest[i].sample(stable, dt)
+            if dwell >= g.number["settle_s"] and name not in g.gems:
+                g.happen(
+                    "deposit",
+                    gem=name,
+                    basin=basin,
+                    dwell=dwell,
+                    error_mm=round(1000 * dist(pose[:2], centre), 3),
+                    bed_N=round(support, 4),
+                    pad_N=round(float(max(pads)), 4),
+                    speed_mm_s=round(1000 * hypot(*w.vel[i, :3]), 4),
+                )
+            if not stable and name in g.gems:
+                g.happen("displaced", gem=name, basin=basin)
+            if not over_bed(pose, centre, g.number["release_gap"]):
+                self.delivered.remove(name)
 
     def _switches(self, w):
         g = self.game
         for name in PLATES:
             i = INDEX[name]
             travel = -float(w.poses[i, 2])
-            load = travel * g.number["plate_k"]
-            down = load >= g.number["plate_force"]
-            if name != "plate_b" and down == (name in g.pressed):
+            scale = name == PLATES[2]
+            load = travel * g.number["scale_k" if scale else "plate_k"]
+            down = load >= g.number["crate_contact" if scale else "plate_force"]
+            if not scale and down == (name in g.pressed):
                 continue
             crate = (
-                name == "plate_b"
+                scale
                 and w.forces[i, 6] > g.number["crate_contact"]
                 and (
-                    dist(w.poses[4, :2], self.s[name]) < g.number["crate_offset"]
-                    and hypot(*w.vel[4, :2]) < g.number["crate_speed"]
+                    dist(w.poses[INDEX["stone_crate"], :2], self.s[name])
+                    < g.number["crate_offset"]
+                    and hypot(*w.vel[INDEX["stone_crate"], :3])
+                    < g.number["crate_speed"]
                 )
             )
             dwell = (
                 self.crate_time.sample(
                     down and (crate or "crate_holds_plate" in g.off), w.dt
                 )
-                if name == "plate_b"
+                if scale
                 else 0.0
             )
             g.happen(
@@ -80,7 +125,7 @@ class Detectors:
                 stroke_mm=round(travel * 1000, 3),
                 dwell=dwell,
                 crate=bool(crate),
-                contact_N=[round(float(x), 2) for x in w.forces[i, 4:]],
+                contact_N=[round(float(x), 2) for x in w.forces[i, 4:7]],
             )
         self.angle = angle(w.poses[INDEX["temple_lever"]], w.poses[INDEX["handle"]])
         g.happen("hinge", angle=round(self.angle, 5))
@@ -115,7 +160,7 @@ class Detectors:
         g.tick(w.dt)
         if g.over:
             return True
-        for i in range(5):
+        for i in range(len(GEMS) + 1):
             if escaped(*w.poses[i, :3], self.walls):
                 g.happen("through_a_wall", body=BODIES[i])
         self._hands(w)

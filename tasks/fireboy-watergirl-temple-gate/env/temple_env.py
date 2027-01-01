@@ -8,7 +8,7 @@ from env.fixtures import BODIES
 from env.layout import build
 from env.recording import revision
 from env.robot import CONTROL_S, JOINTS
-from env.rules import GEMS, ROBOTS, Game
+from env.rules import BASINS, GEMS, ROBOTS, Game
 from env.skills import ZERO, Command, Panda
 
 CAMERAS = {
@@ -89,6 +89,7 @@ class TempleEnv:
                 "q": self._joints.round(6).tolist(),
                 "dq": [r.speeds().round(5).tolist() for r in w.robots],
                 "bodies": w.poses.round(6).tolist(),
+                "velocities": w.vel.astype(float).round(6).tolist(),
                 "contacts": w.forces.astype(float).round(3).tolist(),
                 "bilateral": {
                     robot: [
@@ -179,7 +180,7 @@ class TempleEnv:
             "notes": self.hud()["result"] or "plan returned",
         }
         return {
-            "format": 1,
+            "format": 2,
             "seed": seed,
             "plan": plan,
             "physics_dt": self._world.dt,
@@ -196,6 +197,7 @@ class TempleEnv:
                 "fire_base",
                 "water_base",
                 "stone_crate",
+                *BASINS,
             ),
             "peak_at_s": self._world.peak_at.round(6).tolist(),
             "peak_contact_N": self._world.peak_contact.astype(float).round(4).tolist(),

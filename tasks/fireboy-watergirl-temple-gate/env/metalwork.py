@@ -186,6 +186,7 @@ def pedestal(index):
     for x in (-0.155, 0.155):
         for y in (-0.155, 0.155):
             p.add(STEEL, moved(screw(0.008, 0.004), (x, y, 0.777)))
+    marks(p, index, 0.155, 0.40)
     return p.done()
 
 
@@ -446,4 +447,82 @@ def guides(width):
                 PATINA if k in (0, 7) else IRON,
                 moved(ring(0.094, 0.012), (0, y, 3.71), roll=pi / 2),
             )
+    return p.done()
+
+
+def marks(p, index, radius, z):
+    """One, two or three illuminated bars on both long faces identify each pair."""
+    n = index // 2 + 1
+    for side in (-1, 1):
+        x = side * radius
+        p.box(CAST, (x, 0, z), (0.008, 0.086, 0.053), 0.004)
+        p.box(BRASS, (x + side * 0.008, 0, z), (0.003, 0.078, 0.046), 0.002)
+        p.box(BLACK, (x + side * 0.011, 0, z), (0.002, 0.074, 0.042))
+        for j in range(n):
+            p.box(
+                BULBS[index % 2],
+                (x + side * 0.0135, (j - (n - 1) / 2) * 0.029, z),
+                (0.001, 0.006, 0.028),
+            )
+
+
+def reliquary(index):
+    """An open 368 mm stone bed, four lined brass lips and a numbered enamel plaque."""
+    from env.fixtures import BASIN_Z, LIP, RIM_H
+    from env.layout import BASIN
+
+    p = Parts()
+    h = BASIN_Z
+    trim, lamp = ROLE[index % 2], BULBS[index % 2]
+    p.box(BASALT, (0, 0, 0.046), (BASIN, BASIN, 0.046), 0.012)
+    p.box(CUT, (0, 0, 0.110), (0.204, 0.204, 0.021), 0.008)
+    p.box(BRASS, (0, 0, 0.139), (0.191, 0.191, 0.008), 0.004)
+    p.box(STONE, (0, 0, 0.356), (0.172, 0.172, 0.211), 0.013)
+    for side in (-1, 1):
+        p.box(trim, (0, side * 0.173, 0.35), (0.119, 0.008, 0.172), 0.006)
+        p.box(BLACK, (0, side * 0.181, 0.35), (0.088, 0.005, 0.145), 0.004)
+        for i in range(7):
+            p.box(PATINA, (0, side * 0.19, 0.24 + 0.036 * i), (0.076, 0.008, 0.007))
+        p.box(trim, (side * 0.175, 0, 0.35), (0.009, 0.137, 0.183), 0.007)
+        for j in (-1, 1):
+            p.disc(BRASS, (side * 0.162, j * 0.162, 0.352), 0.024, 0.208, 12)
+            p.box(lamp, (side * 0.185, j * 0.116, 0.359), (0.003, 0.004, 0.138))
+    marks(p, index, 0.19, 0.36)
+    for z, m, w, d in (
+        (0.554, BRASS, 0.183, 0.009),
+        (0.582, CUT, 0.198, 0.019),
+        (0.622, TRIM, BASIN, 0.021),
+        (0.66, trim, 0.207, 0.018),
+        (0.697, BASALT, BASIN, 0.021),
+    ):
+        p.box(m, (0, 0, z), (w, w, d), 0.004)
+    p.box(IRON, (0, 0, h - 0.004), (BASIN, BASIN, 0.004), 0.004)
+    # Flush inlaid target rings sit in the contact bed, away from the landing pad.
+    p.disc(trim, (0, 0, h - 0.0004), 0.162, 0.0005, 64)
+    p.disc(EDGE, (0, 0, h - 0.0002), 0.112, 0.00035, 64)
+    for r, m in (
+        (0.046, BRASS),
+        (0.064, IRON),
+        (0.102, BRASS),
+        (0.133, lamp),
+        (0.145, BRASS),
+    ):
+        p.rim(m, (0, 0, h - 0.001), r, 0.0016, 64)
+    for i in range(24):
+        p.add(
+            BRASS, moved(block((0.008, 0.002, 0.0004), (0.121, 0, h)), yaw=i * tau / 24)
+        )
+    for sign in (-1, 1):
+        for axis in (0, 1):
+            centre = [0, 0, h + RIM_H / 2]
+            centre[axis] = sign * (BASIN - LIP / 2)
+            half = [BASIN if axis == 0 else BASIN - LIP] * 2 + [RIM_H / 2]
+            half[axis] = LIP / 2
+            p.box(BRASS, centre, half, 0.003)
+            centre[2] += RIM_H / 2 - 0.001
+            half[axis] = 0.004
+            half[2] = 0.001
+            p.box(lamp, centre, half)
+        for other in (-1, 1):
+            p.bolt(EDGE, (sign * 0.194, other * 0.194, h + RIM_H), (0, 0, 1), 0.008)
     return p.done()

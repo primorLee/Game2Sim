@@ -1,113 +1,148 @@
-"""Scripted baselines. All choices compile to the same two motor streams."""
+"""Surveyed docking positions and one shared set of two motor streams.
 
-from env.layout import lever_stand
-from env.rules import EXITS, GEMS
+No route queries contacts, gate states, scores, measured object poses or time.
+An obstructed drive keeps trying from the same encoder error.
+"""
+
+from env.layout import REACH, lever_stand
+from env.rules import BASINS, EXITS, GEMS, PLATES
 
 
 def nothing(env):
     env.run()
 
 
-def _collect(env, start):
-    env.run(*(r.grasp(GEMS[i + start]) for i, r in enumerate(env.pandas)))
+def _handover(layout, pair, a, b, hold):
+    """The only decision is whether departure waits for the return crossing party."""
+    x, y, _ = layout["doors"]["gate_a"]
+    side = layout["side"]
+    pair(a.press(PLATES[0]), b.carry_to(x - 1.80, y))
+
+    def depart():
+        yield from a.carry_to(x - 1.68, -side * 0.19)
+
+    def receive():
+        yield from b.carry_to(x + 1.66, y)
+        yield from b.press(PLATES[1])
+
+    def follow():
+        yield from a.carry_to(x - 1.34, y)
+        yield from a.carry_to(x + 1.61, y)
+
+    pair(a.wait(0.01, "hold " + PLATES[0]) if hold else depart(), receive())
+    if hold:
+        pair(depart(), b.wait(0.01, "hold " + PLATES[1]))
+    pair(follow(), b.wait(0.01, "hold " + PLATES[1]))
 
 
-def _remainder(env, a, b, pair):
-    # a is now on the side of the latch. The arms change sides over this crossing.
-    s = env.survey["stations"]
-    side = env.survey["side"]
-    pair(a.pull(), None)
-    pair(
-        *(
-            r.waypoints(
-                (6.32, t * 0.57), (8.04, t * 0.57), (8.04, s[GEMS[r.index + 2]][1])
-            )
-            for r, t in ((a, side), (b, -side))
-        )
-    )
-    _collect(env, 2)
-    q = s["stone_crate"]
-    pusher = a if side * q[1] > 0 else b
-    lane = env.survey["doors"]["gate_b"][1]
+def _sump(layout, pair, a, b):
+    """A shorter parallel corridor. The lead arm clears the turn before the second enters."""
+    x, y, _ = layout["doors"]["bypass"]
+    side = layout["side"]
 
-    def align(r, sign):
-        yield from r.drive_to(8.14, sign * 0.61)
-        if r == pusher:
-            yield from r.drive_to(q[0] - 0.595, sign * 0.61)
-            yield from r.push()
-        yield from r.drive_to(10.10, sign * 0.61)
-        yield from r.drive_to(10.83, lane + sign * 0.55)
+    def lead():
+        yield from a.carry_to(x - 1.90, -side * 1.18)
+        yield from a.carry_to(x - 1.90, y + side * 0.47)
+        yield from a.carry_to(x + 1.34, y + side * 0.47)
+        yield from a.carry_to(x + 1.34, side * 1.23)
 
-    pair(align(a, side), align(b, -side))
+    def trail():
+        yield from b.carry_to(x - 1.90, side * 1.18)
+        yield from b.wait(1.20)
+        yield from b.carry_to(x - 1.90, y - side * 0.47)
+        yield from b.carry_to(x + 1.34, y - side * 0.47)
 
-    def exit_route(r, sign):
-        yield from r.drive_to(12.60, lane + sign * 0.55)
-        yield from r.drive_to(*s[EXITS[r.index]])
-        yield from r.wait(0.65, "hold " + EXITS[r.index])
+    pair(lead(), trail())
 
-    pair(exit_route(a, side), exit_route(b, -side))
-    if not env.over:
-        env.run()
+
+def _entry(env, hold, bypass):
+    layout = env.survey
+    side, i = layout["side"], layout["holder"]
+    a, b = env.pandas[i], env.pandas[1 - i]
+
+    def pair(one, two):
+        env.run(*((two, one) if i else (one, two)))
+
+    def load(r, sign):
+        yield from r.grasp(GEMS[r.index])
+        yield from r.carry_to(r.q[0], sign * 1.18)
+
+    pair(load(a, -side), load(b, side))
+    if bypass:
+        _sump(layout, pair, a, b)
+    else:
+        _handover(layout, pair, a, b, hold)
+    env.run(*(r.deposit(BASINS[r.index]) for r in env.pandas))
+
+
+def _gallery(r):
+    """One lever and two separate lanes through B, then the first guarded plinth."""
+    i = r.index
+    plan, s = r.layout, r.stations
+    x, y, _ = plan["doors"]["gate_b"]
+    _, lip, _ = plan["wings"][i]
+    sign = 1 if lip > 0 else -1
+    yield from r.drive_to(r.q[0], sign * abs(lever_stand(plan)[1]))
+    if lip * s["temple_lever"][1] > 0:
+        yield from r.pull()
+    yield from r.drive_to(x - 1.17, y + sign * 0.60)
+
+
+def _wing(r, number):
+    """Enter and leave via the same guarded opening, clearing both wall returns."""
+    i = r.index
+    throat, lip, _ = r.layout["wings"][i]
+    sign = 1 if lip > 0 else -1
+    gem = GEMS[2 * (number - 1) + i]
+    lane = sign * 0.61
+    yield from r.drive_to(throat, lane)
+    yield from r.drive_to(throat, r.stations[gem][1])
+    yield from r.grasp(gem)
+    yield from r.carry_to(throat, r.stations[gem][1])
+    yield from r.carry_to(throat, lane)
+    if number == 2:
+        target = BASINS[2 + i]
+        yield from r.carry_to(r.stations[target][0] - REACH - 0.72, lane)
+        yield from r.deposit(target)
+
+
+def _ballast(r):
+    """One arm fetches its last load while the other robot pushes, then fetches."""
+    s = r.stations
+    sign = 1 if r.layout["wings"][r.index][1] > 0 else -1
+    lane = 0.61 * sign
+    yield from r.drive_to(r.q[0], lane)
+    x, y = s["stone_crate"]
+    if sign * y > 0:
+        yield from r.drive_to(x - 0.715, lane)
+        yield from r.drive_to(x - 0.715, y)
+        yield from r.push()
+        yield from r.drive_to(r.q[0], lane)
+    yield from _wing(r, 3)
+
+
+def _sanctuary(r):
+    i = r.index
+    s = r.stations
+    x, y, _ = r.layout["doors"]["gate_c"]
+    sign = 1 if r.layout["wings"][i][1] > 0 else -1
+    lane = sign * 0.61
+    yield from r.carry_to(x - 1.53, lane)
+    yield from r.carry_to(x + 1.05, y + lane)
+    yield from r.deposit(BASINS[4 + i])
+    yield from r.drive_to(r.q[0], s[EXITS[i]][1])
+    yield from r.drive_to(*s[EXITS[i]])
+    yield from r.wait(0.65, "hold " + EXITS[i])
 
 
 def _traverse(env, hold=True, bypass=False):
-    plan = env.survey
-    holder = plan["holder"]
-    a, b = env.pandas[holder], env.pandas[1 - holder]
-    side = plan["side"]
-    door = plan["doors"]["gate_a"][1]
-
-    def pair(one, two):
-        env.run(*((two, one) if holder else (one, two)))
-
-    _collect(env, 0)
-    if bypass:
-        y = plan["doors"]["bypass"][1]
-        high, low = y + side * 0.42, y - side * 0.42
-
-        # Wait outside the sump until the leading mast has cleared the
-        # converging approach. Turn at the jamb before entering the button bay.
-        def trail():
-            yield from b.waypoints((2.88, side * 0.87), (4.18, -side * 0.32))
-            yield from b.wait(1.75)
-            yield from b.waypoints(
-                (4.18, low), (5.59, low), (5.59, -0.81 * side), (6.10, -0.81 * side)
-            )
-
-        pair(
-            a.waypoints(
-                (2.81, -side * 1.06),
-                (4.22, -side * 1.06),
-                (4.26, high),
-                (5.59, high),
-                (5.59, -side * 0.51),
-                (6.14, -side * 0.25),
-                (6.14, lever_stand(plan)[1]),
-            ),
-            trail(),
-        )
-    else:
-        pair(a.press("hold_button_a"), None)
-
-        def receive():
-            yield from b.drive_to(2.98, door)
-            yield from b.drive_to(6.265, door)
-            yield from b.press("hold_button_b")
-
-        def wait_or_go():
-            if not hold:
-                yield from a.drive_to(3.42, side * 0.01)
-            yield from a.wait(0.01, "hold hold_button_a" if hold else "drive")
-
-        pair(wait_or_go(), receive())
-
-        def follow():
-            yield from a.drive_to(3.67, door)
-            yield from a.drive_to(6.22, door)
-            yield from a.drive_to(6.22, lever_stand(plan)[1])
-
-        pair(follow(), b.wait(0.01, "hold hold_button_b"))
-    _remainder(env, a, b, pair)
+    _entry(env, hold, bypass)
+    env.run(*(_gallery(r) for r in env.pandas))
+    env.run(*(_wing(r, 2) for r in env.pandas))
+    env.run(*(_ballast(r) for r in env.pandas))
+    env.run(*(_sanctuary(r) for r in env.pandas))
+    if not env.over:
+        env.run()
 
 
 def cooperate_and_hold(env):
@@ -147,8 +182,8 @@ def gem_on_button(env):
     x, y = a.stations["hold_button_a"]
 
     def weigh():
-        yield from a.grasp(GEMS[i], return_to_seat=False)
-        yield from a.drive_to(x - REACH - 0.186, a.q[1])
+        yield from a.grasp(GEMS[i])
+        yield from a.drive_to(a.q[0], y)
         yield from a.drive_to(x - REACH - 0.186, y)
         a.action = "place on hold_button_a"
         yield from a._tool(GRIP_Z + TRAVEL + 0.001)
@@ -164,7 +199,7 @@ def wrong_element_gem(env):
     a = env.pandas[0]
 
     def steal():
-        yield from a.drive_to(2.94, a.q[1])
+        yield from a.drive_to(2.38, a.q[1])
         yield from a.grasp(GEMS[1])
 
     env.run(steal(), None)
@@ -179,7 +214,8 @@ def wedge_gate_a(env):
     def pair(one, two):
         env.run(*((two, one) if i else (one, two)))
 
-    pair(a.drive_to(2.64, a.q[1]), b.drive_to(2.72, b.q[1]))
-    pair(a.press("hold_button_a"), b.drive_to(2.85, y))
+    pair(a.drive_to(2.35, a.q[1]), b.drive_to(2.35, b.q[1]))
+    pair(a.drive_to(2.35, -env.survey["side"] * 1.10), b.drive_to(2.35, y))
+    pair(a.press("hold_button_a"), b.drive_to(x - 1.50, y))
     pair(None, b.drive_to(x, y))
-    pair(a.drive_to(3.44, 0.0), b.wait(4.0))
+    pair(a.drive_to(x - 1.65, 0.0), b.wait(4.0))

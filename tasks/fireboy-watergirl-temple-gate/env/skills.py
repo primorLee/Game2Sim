@@ -7,7 +7,7 @@ pose or a contact. Closed-loop braking uses the base encoders alone.
 from math import ceil, cos, dist, pi, sin, sqrt
 from typing import NamedTuple
 
-from env.fixtures import GRIP_Z, LEVER_R, PIVOT_Z, PLINTH_Z, ROLLER_R
+from env.fixtures import BASIN_Z, GRIP_Z, LEVER_R, PIVOT_Z, PLINTH_Z, ROLLER_R
 from env.layout import CRATE, PIVOT_BACK, RADIUS, REACH, lever_stand
 from env.robot import CARRY_Z, CLOSE, CONTROL_S, JOINTS, OPEN, initial, posture
 
@@ -129,7 +129,7 @@ class Panda:
         yield from self.drive_to(*self.stations[plate])
         yield from self.wait(0.08, "press " + plate)
 
-    def grasp(self, gem, return_to_seat=True):
+    def grasp(self, gem):
         x, y = self.stations[gem]
         yield from self.drive_to(x - REACH, y, finger=OPEN)
         self.action = "grasp " + gem
@@ -138,10 +138,20 @@ class Panda:
         yield from self._fingers(CLOSE)
         yield from self._tool(CARRY_Z)
         yield from self.wait(0.38)
-        if return_to_seat:
-            yield from self._tool(seat + 0.001)
-            yield from self._fingers(OPEN)
-            yield from self._tool(CARRY_Z)
+
+    def carry_to(self, x, y):
+        """A conservative stop-to-stop translation with the fingers still loaded."""
+        yield from self.drive_to(x, y, speed=0.50, acceleration=0.84)
+
+    def deposit(self, basin):
+        """Lower inside the lip, open a few mm above the bed and retract."""
+        x, y = self.stations[basin]
+        yield from self.carry_to(x - REACH, y)
+        self.action = "deposit " + basin
+        yield from self._tool(BASIN_Z + GRIP_Z + 0.003)
+        yield from self._fingers(OPEN)
+        yield from self.wait(0.35)
+        yield from self._tool(CARRY_Z)
 
     def pull(self):
         """Follow the hinged roller towards the chassis and down through the detent."""
@@ -169,7 +179,7 @@ class Panda:
 
     def push(self):
         x, y = self.stations["stone_crate"]
-        goal = self.stations["plate_b"][0] - RADIUS - CRATE + 0.005
+        goal = self.stations["plate_c"][0] - RADIUS - CRATE + 0.005
         # Brake before contact. Take up the final millimetres slowly so
         # the initial impulse cannot substitute for a sustained push.
         bumper = x - RADIUS - CRATE

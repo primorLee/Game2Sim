@@ -28,7 +28,7 @@ CASES = (
 
 def stress(env, result):
     """Measure drift in the moving hand frame. Starts and stops are part of the test."""
-    env.run(*(a.grasp(GEMS[a.index], return_to_seat=False) for a in env.pandas))
+    env.run(*(a.grasp(GEMS[a.index]) for a in env.pandas))
     w = env._world
     reference = [r.grip().points_into(w.poses[i, :3]) for i, r in enumerate(w.robots)]
     slip, speed, braking = [0.0] * 2, [0.0] * 2, [0.0] * 2
@@ -52,8 +52,8 @@ def stress(env, result):
         x, y = a.stations[GEMS[a.index]]
         sign = 1 if y > 0 else -1
         for _ in range(2):
-            yield from a.drive_to(2.22, y, 1.16 * sign, acceleration=1.35)
-            yield from a.drive_to(2.88, y, -0.96 * sign, acceleration=1.35)
+            yield from a.drive_to(1.14, y, 1.16 * sign, acceleration=1.35)
+            yield from a.drive_to(2.31, y, -0.96 * sign, acceleration=1.35)
             yield from a.drive_to(x - REACH, y, 0.0, acceleration=1.35)
 
     env._monitor = monitor
@@ -213,7 +213,31 @@ def measure(case, seed, dt):
             and result["other_base_m"] < 0.001
         )
     elif case == "mechanisms":
+        # Independent 100 Hz audit in the measured, moving Panda hand frames.
+        origins, slip, lengths, last = {}, {}, {}, {}
+
+        def transport(probe):
+            for i, j in enumerate(probe._detectors.carriers):
+                if j is None:
+                    continue
+                gem = GEMS[i]
+                p = w.poses[i, :3]
+                local = w.robots[j].grip().points_into(p)
+                slip[gem] = max(
+                    slip.get(gem, 0), 1000 * dist(local, origins.setdefault(gem, local))
+                )
+                lengths[gem] = lengths.get(gem, 0.0) + dist(p[:2], last.get(gem, p[:2]))
+                last[gem] = p[:2].copy()
+
+        e._monitor = transport
         plans.cooperate_and_hold(e)
+        deposits = [t for t in g.events if t["event"] == "gem_deposited"]
+        result.update(
+            carry_slip_mm=slip,
+            carry_m=lengths,
+            placement_mm={t["gem"]: t["error_mm"] for t in deposits},
+            support_N={t["gem"]: t["bed_N"] for t in deposits},
+        )
         strokes = [
             max(-1000 * f["bodies"][INDEX[name]][2] for f in e._frames)
             for name in PLATES
@@ -230,8 +254,8 @@ def measure(case, seed, dt):
             peak_deg=max(f["lever"] for f in e._frames),
             push_m=dist(initial[crate, :2], w.poses[crate, :2]),
             crate_mass_kg=value("crate_mass"),
-            plate_error_m=dist(w.poses[crate, :2], w.poses[INDEX["plate_b"], :2]),
-            crate_support_N=float(w.forces[INDEX["plate_b"], 6]),
+            plate_error_m=dist(w.poses[crate, :2], w.poses[INDEX["plate_c"], :2]),
+            crate_support_N=float(w.forces[INDEX["plate_c"], 6]),
             push_limit_N=MAX_FORCE,
             completed=g.completed,
         )
@@ -243,7 +267,12 @@ def measure(case, seed, dt):
             and abs(result["start_deg"] + 45) < 1
             and result["peak_deg"] >= 45
             and result["plate_error_m"] < 0.08
-            and result["crate_support_N"] > 35
+            and result["crate_support_N"] >= value("crate_contact")
+            and len(deposits) == len(slip) == len(GEMS)
+            and max(slip.values()) < 3
+            and min(lengths.values()) > 2
+            and max(result["placement_mm"].values()) < 3
+            and min(result["support_N"].values()) >= value("support_N")
         )
     else:
         getattr(plans, case)(e)

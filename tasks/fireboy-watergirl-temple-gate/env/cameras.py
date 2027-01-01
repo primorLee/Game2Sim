@@ -25,7 +25,7 @@ WRIST_TURN = WRIST_MOUNT @ np.diag((-1.0, -1.0, 1.0))
 
 
 def overview(layout):
-    return (6.69, -6.30, 20.45), (6.87, 0.22, 0.08), 21.22
+    return (12.34, -8.8, 36.8), (12.40, 0.06, 0.38), 24.25
 
 
 def rig(name, layout):

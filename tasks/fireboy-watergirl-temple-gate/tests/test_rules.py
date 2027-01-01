@@ -2,7 +2,17 @@
 
 import unittest
 
-from env.rules import GATES, GEMS, NUMBERS, PLATES, ROBOTS, RULES, Game
+from env.rules import (
+    BASINS,
+    GATES,
+    GEMS,
+    MILESTONES,
+    NUMBERS,
+    PLATES,
+    ROBOTS,
+    RULES,
+    Game,
+)
 
 
 def press(g, index, weight=37.5, dwell=0.3, crate=False):
@@ -17,6 +27,10 @@ def lift(g, index, height=0.08, dwell=0.30, wrong=False):
         height=height,
         dwell=dwell,
     )
+
+
+def deposit(g, i, dwell=0.25, basin=None):
+    g.happen("deposit", gem=GEMS[i], basin=basin or BASINS[i], dwell=dwell)
 
 
 class Rules(unittest.TestCase):
@@ -84,7 +98,21 @@ class Rules(unittest.TestCase):
         self.assertEqual(g.source_score, 0)
         lift(g, 0)
         lift(g, 0)
-        self.assertEqual((g.source_score, g.benchmark_score), (1, 12.5))
+        self.assertEqual((g.source_score, g.benchmark_score), (0, 0))
+        self.assertEqual(g.lifted, {GEMS[0]})
+        deposit(g, 1)
+        deposit(g, 0, dwell=0.249)
+        deposit(g, 0, basin=BASINS[1])
+        deposit(g, 0, basin=BASINS[2])
+        self.assertFalse(g.gems)
+        deposit(g, 0)
+        deposit(g, 0)
+        self.assertEqual(
+            (g.source_score, g.benchmark_score), (1, round(100 / MILESTONES, 6))
+        )
+        g.happen("displaced", gem=GEMS[0])
+        self.assertFalse(g.gems)
+        self.assertEqual(g.source_score, 0)
 
     def test_prohibited_wrong_role_is_not_collection(self):
         g = Game()
@@ -93,41 +121,48 @@ class Rules(unittest.TestCase):
         self.assertFalse(g.gems)
         g = Game(["gem_matching_role"])
         lift(g, 1, wrong=True)
-        self.assertEqual(g.gems, {"blue_gem_1"})
+        self.assertEqual(g.lifted, {"blue_gem_1"})
 
     def test_over_centre_or_momentary_lever(self):
         for off in ([], ["lever_latches"]):
             g = Game(off)
             g.happen("hinge", angle=44.999)
-            self.assertFalse(g.open["lever_gate"])
+            self.assertFalse(g.open["gate_b"])
             g.happen("hinge", angle=45)
-            self.assertTrue(g.open["lever_gate"])
+            self.assertTrue(g.open["gate_b"])
             g.happen("hinge", angle=-45)
-            self.assertEqual(g.open["lever_gate"], not off)
+            self.assertEqual(g.open["gate_b"], not off)
 
     def test_crate_plate_rejects_light_unsettled_or_unidentified_load(self):
         g = Game()
         press(g, 2, 0.35 * 9.81)
-        press(g, 2, 38, crate=False)
-        press(g, 2, 38, dwell=0.249, crate=True)
-        self.assertFalse(g.open["gate_b"])
+        press(g, 2, 69, crate=False)
+        press(g, 2, 68.7, dwell=0.249, crate=True)
         press(g, 2, 35, dwell=0.25, crate=True)
+        self.assertFalse(g.open["gate_c"])
+        press(g, 2, 68.67, dwell=0.25, crate=True)
+        self.assertTrue(g.open["gate_c"])
         press(g, 2, 0)
-        self.assertTrue(g.open["gate_b"])
+        self.assertFalse(g.open["gate_c"])
         g = Game(["crate_holds_plate"])
-        press(g, 2)
-        self.assertTrue(g.open["gate_b"])
+        press(g, 2, 70)
+        self.assertTrue(g.open["gate_c"])
 
     def test_both_exits_only_after_matching_collection(self):
         g = Game()
         g.happen("both_inside", dwell=1.0)
         self.assertFalse(g.completed)
-        for i in range(4):
+        for i in range(6):
             lift(g, i)
+            if i < 5:
+                deposit(g, i)
+        g.happen("both_inside", dwell=1.0)
+        self.assertFalse(g.over)
+        deposit(g, 5)
         g.happen("both_inside", dwell=0.499)
         self.assertFalse(g.over)
         g.happen("both_inside", dwell=0.50)
-        self.assertEqual(g.source_score, 6)
+        self.assertEqual(g.source_score, 8)
 
     def test_rules_only_winning_and_losing_decision(self):
         for hold, off, won in [
@@ -149,15 +184,19 @@ class Rules(unittest.TestCase):
                 g.happen("passed_a", robot=ROBOTS[0])
                 g.happen("passed_a", robot=ROBOTS[0])
                 g.happen("hinge", angle=46.0)
-                lift(g, 2)
-                lift(g, 3)
-                press(g, 2, crate=True)
+                for i in range(6):
+                    if i >= 2:
+                        lift(g, i)
+                    deposit(g, i)
+                press(g, 2, 68.67, crate=True)
                 g.happen("both_inside", dwell=0.50)
             g.tick(g.number["time_limit"])
             self.assertEqual(g.completed, won)
             self.assertEqual(g.timed_out, not won)
-            self.assertEqual(g.source_score, 6 if won else 2)
-            self.assertEqual(g.benchmark_score, 100 if won else 25)
+            self.assertEqual(g.source_score, 8 if won else 0)
+            self.assertEqual(
+                g.benchmark_score, 100 if won else round(100 / MILESTONES, 6)
+            )
 
     def test_solid_walls_and_wedges(self):
         for event, rule in [

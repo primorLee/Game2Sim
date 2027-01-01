@@ -24,7 +24,8 @@ class Assets(unittest.TestCase):
         for kind, assets in MANIFEST.items():
             for asset in assets:
                 self.assertEqual(
-                    asset["license"], "Apache-2.0" if kind == "fonts" else "CC0"
+                    asset["license"],
+                    "Apache-2.0" if kind in ("fonts", "robots") else "CC0",
                 )
                 self.assertTrue(asset["page"].startswith("https://"))
                 for url, files in asset["downloads"]:
@@ -36,6 +37,7 @@ class Assets(unittest.TestCase):
                             "dl.polyhaven.org",
                             "ambientcg.com",
                             "raw.githubusercontent.com",
+                            "omniverse-content-production.s3-us-west-2.amazonaws.com",
                         ),
                     )
                     for name, size, md5, _ in files:
@@ -45,6 +47,11 @@ class Assets(unittest.TestCase):
                         paths.add(name)
                         self.assertGreater(size, 0)
                         self.assertRegex(md5, "^[a-f0-9]{32}$")
+
+    def test_populated_service_galleries(self):
+        self.assertTrue(20 <= len(MANIFEST["models"]) <= 30)
+        self.assertTrue(all(m["library"] == "Poly Haven" for m in MANIFEST["models"]))
+        self.assertEqual(len(MANIFEST["robots"][0]["downloads"]), 14)
 
     def test_cache_integrity(self):
         for assets in MANIFEST.values():

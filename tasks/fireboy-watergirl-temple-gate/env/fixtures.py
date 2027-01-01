@@ -6,6 +6,10 @@ from env.layout import HALF, LENGTH, PLATE, yard
 from env.rules import GATES, GEMS, PLATES, value
 
 PLINTH_Z = 0.805
+BASIN_Z = 0.725
+LIP = 0.026
+RIM_H = 0.052
+SHELF_Z = 0.328
 GEM_H = 0.097
 GRIP_Z = 0.058
 CRATE_H = 0.43
@@ -27,7 +31,7 @@ def handle_at(pivot, angle=LEVER_START):
 
 
 def floor_pieces(layout):
-    """A slab with six wells milled through it. Cover only the canals with a load-bearing grate."""
+    """A slab with eight wells milled through it. Cover only the canals with a load-bearing grate."""
     holes = [
         *layout["pools"].values(),
         *(yard(layout["stations"][p], PLATE + 0.002) for p in PLATES),
