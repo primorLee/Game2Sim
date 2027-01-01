@@ -403,7 +403,7 @@ class EggScrambleEnv:
     def _rival_plan_path(self, goal_xy: tuple[float, float], ignore_egg: str | None = None) -> None:
         vxy = self.rival_xy()
         carrying = self._rival_held_egg is not None
-        egg_rad = 0.52 if carrying else 0.44
+        egg_rad = 0.54 if carrying else 0.48
         circles: list[tuple[float, float, float]] = []
         for ename in self.egg_info:
             if ename == self._rival_held_egg or ename in self.game.settled_eggs:
@@ -412,12 +412,15 @@ class EggScrambleEnv:
             if float(ep[2]) > 0.14:
                 continue
             ex, ey = float(ep[0]), float(ep[1])
-            rad = 0.42 if ename == ignore_egg else egg_rad
-            if math.hypot(goal_xy[0] - ex, goal_xy[1] - ey) > rad + 0.04 and math.hypot(vxy[0] - ex, vxy[1] - ey) > rad + 0.04:
+            base_rad = 0.42 if ename == ignore_egg else egg_rad
+            d_goal = math.hypot(goal_xy[0] - ex, goal_xy[1] - ey)
+            d_start = math.hypot(vxy[0] - ex, vxy[1] - ey)
+            rad = min(base_rad, d_goal - 0.04, d_start - 0.04)
+            if rad >= 0.30:
                 circles.append((ex, ey, rad))
         p = shortest_path_2d(vxy, goal_xy, self._obs_static, clearance=0.36, avoid_circles=circles)
         if p is None:
-            slim = [(cx, cy, max(0.32, r - 0.10)) for cx, cy, r in circles]
+            slim = [(cx, cy, max(0.30, r - 0.10)) for cx, cy, r in circles]
             p = shortest_path_2d(vxy, goal_xy, self._obs_static, clearance=0.34, avoid_circles=slim)
         if p is None:
             p = shortest_path_2d(vxy, goal_xy, self._obs_static, clearance=0.34)
@@ -425,7 +428,7 @@ class EggScrambleEnv:
         self._rival_wp_idx = 1
 
     def _rival_choose_pre_pose(self, egg_name: str) -> tuple[tuple[float, float], float]:
-        """Choose a clean approach stand point 0.64 m from `egg_name` closest to Rival and clear of obstacles/eggs."""
+        """Choose a clean approach stand point 0.64 m from `egg_name` clear of obstacles and neighbor eggs."""
         ep = self.egg_pos(egg_name)
         ex, ey = float(ep[0]), float(ep[1])
         vxy = self.rival_xy()
@@ -437,19 +440,28 @@ class EggScrambleEnv:
         base_ang = math.atan2(vxy[1] - ey, vxy[0] - ex)
         best_pt = (max(-2.1, min(2.30, ex + 0.64)), max(-2.6, min(2.6, ey)))
         best_cost = 1e18
-        for k in range(12):
-            ang = base_ang + k * (2.0 * math.pi / 12.0)
-            sx = ex + 0.64 * math.cos(ang)
-            sy = ey + 0.64 * math.sin(ang)
-            if not point_clear((sx, sy), self._obs_static, 0.36):
-                continue
-            if any(math.hypot(sx - ox, sy - oy) < 0.42 for ox, oy in others):
-                continue
-            # Slight preference for approaching from East side (closer to Red Nest)
-            cost = math.hypot(sx - vxy[0], sy - vxy[1]) - 0.15 * sx
-            if cost < best_cost:
-                best_cost = cost
-                best_pt = (sx, sy)
+        for min_clear in (0.62, 0.50, 0.40):
+            for k in range(16):
+                ang = base_ang + k * (2.0 * math.pi / 16.0)
+                sx = ex + 0.64 * math.cos(ang)
+                sy = ey + 0.64 * math.sin(ang)
+                if not point_clear((sx, sy), self._obs_static, 0.36):
+                    continue
+                # Check both pre_xy and the forward dock_xy (0.38 m from egg) stay clear of neighbor eggs
+                dx_pt = ex + 0.38 * math.cos(ang)
+                dy_pt = ey + 0.38 * math.sin(ang)
+                if any(
+                    math.hypot(sx - ox, sy - oy) < min_clear or math.hypot(dx_pt - ox, dy_pt - oy) < max(0.40, min_clear - 0.14)
+                    for ox, oy in others
+                ):
+                    continue
+                # Slight preference for approaching from East side (closer to Red Nest)
+                cost = math.hypot(sx - vxy[0], sy - vxy[1]) - 0.15 * sx
+                if cost < best_cost:
+                    best_cost = cost
+                    best_pt = (sx, sy)
+            if best_cost < 1e17:
+                break
         dock_yaw = math.atan2(ey - best_pt[1], ex - best_pt[0])
         return best_pt, dock_yaw
 
@@ -540,7 +552,8 @@ class EggScrambleEnv:
 
         if st == "idle_scan":
             self._rival_reach_cmd = 0.0
-            self._rival_lift_cmd = 0.0
+            # Keep open hugging arms lifted above egg crowns during scan & transit so bystander eggs are never scooped
+            self._rival_lift_cmd = RIVAL_LIFT_CARRY
             self._rival_claw_cmd = RIVAL_CLAW_OPEN
             self._rival_held_egg = None
             if self._rival_scan_wait > 0.0:
@@ -551,8 +564,14 @@ class EggScrambleEnv:
                 avail = self.available_pit_eggs()
                 if avail:
                     vxy = self.rival_xy()
-                    golds = [e for e in avail if e["kind"] == "gold"]
-                    pool = golds if golds else avail
+                    # Prefer upright eggs that fit cleanly into Rival's vertical hugging cradle
+                    upright = [
+                        e for e in avail
+                        if float(self.data.xmat[self.egg_info[e["name"]]["bid"]].reshape(3, 3)[2, 2]) >= 0.65
+                    ]
+                    cand = upright if upright else avail
+                    golds = [e for e in cand if e["kind"] == "gold"]
+                    pool = golds if golds else cand
                     best = min(pool, key=lambda e: math.hypot(e["xy"][0] - vxy[0], e["xy"][1] - vxy[1]))
                     self._rival_target_egg = best["name"]
                     self._rival_pre_xy, self._rival_dock_yaw = self._rival_choose_pre_pose(self._rival_target_egg)
@@ -565,7 +584,7 @@ class EggScrambleEnv:
 
         elif st == "approach_pre":
             self._rival_reach_cmd = 0.0
-            self._rival_lift_cmd = 0.0
+            self._rival_lift_cmd = RIVAL_LIFT_CARRY
             self._rival_claw_cmd = RIVAL_CLAW_OPEN
             if not egg_still_on_pit(self._rival_target_egg):
                 self._rival_target_egg = None
@@ -583,9 +602,9 @@ class EggScrambleEnv:
 
         elif st == "dock_egg":
             self._rival_reach_cmd = 0.0
-            self._rival_lift_cmd = 0.0
             self._rival_claw_cmd = RIVAL_CLAW_OPEN
             if not egg_still_on_pit(self._rival_target_egg):
+                self._rival_lift_cmd = RIVAL_LIFT_CARRY
                 self._rival_target_egg = None
                 self._rival_scan_wait = 3.60
                 self._rival_state = "idle_scan"
@@ -597,18 +616,28 @@ class EggScrambleEnv:
                 bx, by = self.robot_xy()
                 # If Blue is already parked directly over this egg actively grasping it, Rival re-targets instead of ramming
                 if math.hypot(bx - ex, by - ey) < 0.62 and math.hypot(vxy[0] - ex, vxy[1] - ey) > 0.52:
+                    self._rival_lift_cmd = RIVAL_LIFT_CARRY
                     self._rival_target_egg = None
                     self._rival_scan_wait = 1.40
                     self._rival_state = "idle_scan"
                     self._rival_timer = 0.0
+                elif self._rival_timer < 0.45:
+                    # Smoothly lower open hugging arms to belly height while paused cleanly at pre_xy
+                    a = self._rival_timer / 0.45
+                    self._rival_lift_cmd = RIVAL_LIFT_CARRY * (1.0 - a)
+                    dyaw = math.atan2(ey - vxy[1], ex - vxy[0])
+                    self._rival_dock_yaw = dyaw
+                    yaw_err = _wrap_angle(dyaw - self.rival_yaw())
+                    des_vel = (0.0, 0.0, float(np.clip(2.4 * yaw_err, -RIVAL_YAW_MAX, RIVAL_YAW_MAX)))
                 else:
+                    self._rival_lift_cmd = 0.0
                     # Cradle center is 0.38 m in front of rival_base along rival heading
                     dyaw = self._rival_dock_yaw
                     dock_xy = (ex - 0.38 * math.cos(dyaw), ey - 0.38 * math.sin(dyaw))
                     arrived, des_vel = self._rival_drive_cmd(dock_xy, dyaw, 0.36)
                     cradle_x = vxy[0] + 0.38 * math.cos(self.rival_yaw())
                     cradle_y = vxy[1] + 0.38 * math.sin(self.rival_yaw())
-                    if math.hypot(cradle_x - ex, cradle_y - ey) <= 0.042 or arrived or self._rival_timer > 2.4:
+                    if math.hypot(cradle_x - ex, cradle_y - ey) <= 0.042 or arrived or self._rival_timer > 2.85:
                         self._rival_state = "hug_and_lift"
                         self._rival_timer = 0.0
 
@@ -660,8 +689,11 @@ class EggScrambleEnv:
             else:
                 stand_xy = tuple(self._rival_drop_slot["stand_xy"])
                 arrived, des_vel = self._rival_follow_path(stand_xy, 0.0, RIVAL_SPEED_LOADED)
-                if arrived or self._rival_timer > 22.0:
+                if arrived or (vxy[0] >= 2.28 and abs(vxy[1] - stand_xy[1]) <= 0.14):
                     self._rival_state = "extend_and_drop"
+                    self._rival_timer = 0.0
+                elif self._rival_timer > 12.0:
+                    self._rival_plan_path(stand_xy, ignore_egg=self._rival_held_egg)
                     self._rival_timer = 0.0
 
         elif st == "extend_and_drop":
@@ -1036,6 +1068,7 @@ class EggScrambleEnv:
 
         def dynamic_circles() -> list[tuple[float, float, float]]:
             circles: list[tuple[float, float, float]] = []
+            rx0, ry0 = self.robot_xy()
             # Avoid knocking over loose pit eggs on the arena floor
             for ename in self.egg_info:
                 if ename in self.game.settled_eggs or ename == self.held_egg or ename == self._rival_held_egg or ename == ignore_egg:
@@ -1044,8 +1077,11 @@ class EggScrambleEnv:
                 if float(ep[2]) > 0.14:
                     continue
                 ex, ey = float(ep[0]), float(ep[1])
-                if math.hypot(target_xy[0] - ex, target_xy[1] - ey) > 0.48:
-                    circles.append((ex, ey, 0.46))
+                d_tgt = math.hypot(target_xy[0] - ex, target_xy[1] - ey)
+                d_cur = math.hypot(rx0 - ex, ry0 - ey)
+                rad = min(0.46, d_tgt - 0.04, d_cur - 0.04)
+                if rad >= 0.34:
+                    circles.append((ex, ey, rad))
             if avoid_rival and "rival_raider" not in self.game.off:
                 vx, vy = self.rival_xy()
                 if math.hypot(target_xy[0] - vx, target_xy[1] - vy) > RIVAL_AVOID_RADIUS + 0.10:
@@ -1153,26 +1189,29 @@ class EggScrambleEnv:
             if n != egg_name and n not in self.game.settled_eggs and float(self.egg_pos(n)[2]) < 0.12
         ]
 
-        # Prefer standing on the side facing current robot / Blue Nest and away from Rival
+        # Prefer standing on the side facing current robot / Blue Nest and clear of other loose eggs & Rival
         base_ang = math.atan2(ry - ey, rx - ex)
         best_pt = (max(-2.35, min(2.35, ex - 0.48)), ey)
         best_score = 1e18
-        for k in range(12):
-            ang = base_ang + k * (2.0 * math.pi / 12.0)
-            sx = ex + 0.48 * math.cos(ang)
-            sy = ey + 0.48 * math.sin(ang)
-            if not point_clear((sx, sy), self._obs_static, ROBOT_CLEARANCE - 0.04):
-                continue
-            if any(math.hypot(sx - ox, sy - oy) < 0.34 for ox, oy in other_eggs):
-                continue
-            score = math.hypot(sx - rx, sy - ry)
-            if avoid_rival and "rival_raider" not in self.game.off:
-                dv = math.hypot(sx - vxy[0], sy - vxy[1])
-                if dv < 0.78:
-                    score += 4.0 * (0.78 - dv)
-            if score < best_score:
-                best_score = score
-                best_pt = (sx, sy)
+        for min_egg_clear in (0.48, 0.36):
+            for k in range(12):
+                ang = base_ang + k * (2.0 * math.pi / 12.0)
+                sx = ex + 0.48 * math.cos(ang)
+                sy = ey + 0.48 * math.sin(ang)
+                if not point_clear((sx, sy), self._obs_static, ROBOT_CLEARANCE - 0.04):
+                    continue
+                if any(math.hypot(sx - ox, sy - oy) < min_egg_clear for ox, oy in other_eggs):
+                    continue
+                score = math.hypot(sx - rx, sy - ry)
+                if avoid_rival and "rival_raider" not in self.game.off:
+                    dv = math.hypot(sx - vxy[0], sy - vxy[1])
+                    if dv < 0.78:
+                        score += 4.0 * (0.78 - dv)
+                if score < best_score:
+                    best_score = score
+                    best_pt = (sx, sy)
+            if best_score < 1e17:
+                break
         face_yaw = math.atan2(ey - best_pt[1], ex - best_pt[0])
         return best_pt, face_yaw
 
@@ -1209,7 +1248,12 @@ class EggScrambleEnv:
 
         self.set_action_label(f"grasp:{egg_name}", speed_hint=1)
         grasp_p = self.data.site_xpos[self.egg_info[egg_name]["grasp_sid"]].copy()
-        eyaw = self.egg_yaw(egg_name)
+        R_egg = self.data.xmat[self.egg_info[egg_name]["bid"]].reshape(3, 3)
+        # Pinch across the 36 mm neck X-axis when horizontal, or 72 mm Z-axis if the egg was tipped sideways
+        if abs(float(R_egg[2, 0])) < 0.65:
+            eyaw = math.atan2(float(R_egg[1, 0]), float(R_egg[0, 0]))
+        else:
+            eyaw = math.atan2(float(R_egg[1, 2]), float(R_egg[0, 2]))
         # Pick the 180-deg equivalent pinch yaw closest to current hand orientation (minimizes wrist joint7 twist)
         hand_x = self.data.site_xmat[self.grip_sid].reshape(3, 3)[:, 1]
         cur_open_yaw = math.atan2(float(hand_x[1]), float(hand_x[0]))
