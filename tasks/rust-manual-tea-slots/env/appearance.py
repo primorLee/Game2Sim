@@ -1,0 +1,310 @@
+"""Native visuals for RGB observations and replay. Decorative geometry has no mass."""
+
+import io
+from functools import lru_cache
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+from env.layout import DECK, RECIPE, SLOTS, SWITCH, TABLE
+from env.r5 import bench_path
+
+
+def look(world, name, p, at, fovy):
+    from env.scene import tag
+
+    axis = np.subtract(p, at)
+    axis /= np.linalg.norm(axis)
+    right = np.cross([0, 0, 1], axis)
+    right /= np.linalg.norm(right)
+    tag(
+        world,
+        "camera",
+        name=name,
+        pos=p,
+        xyaxes=(*right, *np.cross(axis, right)),
+        fovy=fovy,
+    )
+
+
+@lru_cache(maxsize=16)
+def texture(name):
+    if name in ("kitchen_wood", "concrete_floor_02"):
+        src = bench_path() / f"assets/appearance/textures/{name}_diff.jpg"
+        image = Image.open(src).convert("RGB")
+    else:
+        image = Image.new("RGB", (256, 256), "#203938" if name != "MIX" else "#dc6419")
+        draw = ImageDraw.Draw(image)
+        font = ImageFont.load_default(size=90 if len(name) > 1 else 185)
+        draw.text(
+            (128, 120), name, anchor="mm", font=font, fill="#fff6d9", stroke_width=2
+        )
+    buf = io.BytesIO()
+    image.save(buf, "PNG", compress_level=1)
+    return buf.getvalue()
+
+
+def dress(root, assets, L):
+    from env.scene import tag
+
+    a = root.find("asset")
+    w = root.find("worldbody")
+    v = root.find("visual")
+    tag(
+        v,
+        "headlight",
+        ambient=(0.33, 0.34, 0.38),
+        diffuse=(0.19, 0.185, 0.17),
+        specular=(0.07, 0.07, 0.07),
+    )
+    tag(
+        w,
+        "light",
+        pos=(0.55, -0.53, 1.35),
+        dir=(-0.16, 0.34, -1),
+        diffuse=(0.74, 0.69, 0.58),
+        specular=(0.25, 0.23, 0.21),
+        cutoff=59,
+        exponent=2,
+        castshadow="true",
+    )
+    tag(
+        w,
+        "light",
+        pos=(-0.13, 0.65, 0.78),
+        dir=(0.31, -0.49, -1),
+        diffuse=(0.35, 0.39, 0.44),
+        specular=(0.35, 0.38, 0.4),
+        cutoff=75,
+        exponent=0,
+        castshadow="false",
+    )
+    for txt in ("kitchen_wood", "concrete_floor_02", "1", "2", "3", "4", "MIX", "TEA"):
+        key = txt + ".png"
+        assets[key] = texture(txt)
+        tag(a, "texture", name=txt, type="cube", file=key)
+        tag(a, "material", name=txt, texture=txt, texrepeat=(1, 1), specular=0.10)
+    tag(a, "material", name="chrome", specular=0.91, shininess=0.48)
+    tag(a, "material", name="enamel", specular=0.36, shininess=0.30)
+    ink = (0.067, 0.091, 0.10)
+    green = (0.085, 0.24, 0.23)
+    steel = (0.51, 0.58, 0.60)
+    ivory = (0.92, 0.84, 0.66)
+    brass = (0.72, 0.47, 0.18)
+    berry = {
+        "Y": (0.97, 0.57, 0.02),
+        "B": (0.06, 0.26, 0.64),
+        "R": (0.78, 0.065, 0.032),
+    }
+
+    def solid(p, sz, c, b=w, t="box", **kw):
+        return tag(
+            b,
+            "geom",
+            type=t,
+            pos=p,
+            size=sz,
+            rgba=(*c, 1),
+            contype=0,
+            conaffinity=0,
+            mass=0,
+            **kw,
+        )
+
+    def disk(p, r, h, c, b=w, **kw):
+        return solid(p, (r, h), c, b, "cylinder", **kw)
+
+    def mark(p, s, txt, b=w):
+        solid(p, (s, s, 0.00012), (1, 1, 1), b, material=txt, euler=(0, 0, np.pi / 2))
+
+    table = w.find('geom[@name="table"]')
+    table.attrib.pop("rgba")
+    table.set("material", "kitchen_wood")
+    for g in w.iter("geom"):
+        if g.get("mesh"):
+            g.set("material", "enamel")
+            if g.get("mesh") in ("link1", "link3", "link5"):
+                g.set("rgba", ".20 .245 .275 1")
+        if g.get("group") == "3":
+            g.set("rgba", "0 0 0 0")
+    # Workshop beyond the robot's accessible region.
+    solid(
+        (-0.451, 0, 0.33),
+        (0.023, 2, 1.1),
+        (0.72, 0.77, 0.75),
+        material="concrete_floor_02",
+    )
+    solid(
+        (0, 1.0, 0.26),
+        (2, 0.022, 1.2),
+        (0.88, 0.89, 0.84),
+        material="concrete_floor_02",
+    )
+    solid(
+        (0, 0, -0.69), (3, 3, 0.012), (0.74, 0.74, 0.74), material="concrete_floor_02"
+    )
+    solid((0.12, 0, -0.36), (0.40, 0.575, 0.29), green)
+    for j in range(-6, 9):
+        for k in range(5):
+            shade = 0.76 + 0.035 * ((j * 11 + k * 3) % 5)
+            solid(
+                (-0.425, j * 0.173 + 0.0865 * (k % 2), k * 0.087),
+                (0.004, 0.0855, 0.0424),
+                (0.90 * shade, 1.03 * shade, 1.01 * shade),
+                material="concrete_floor_02",
+            )
+    for z in (0.399, 0.409):
+        solid((-0.412, 0, z), (0.013, 1.95, 0.004), brass, material="chrome")
+    for j in range(-3, 6):
+        x = 0.205 * j
+        solid((x, 0.943, 0.08), (0.101, 0.025, 0.33), green)
+        solid((x, 0.917, 0.08), (0.084, 0.002, 0.309), (0.064, 0.192, 0.18))
+        for z in (0.232, 0.296):
+            solid(
+                (x + 0.062, 0.902, z), (0.005, 0.015, 0.005), brass, material="chrome"
+            )
+        solid(
+            (x + 0.062, 0.887, 0.264), (0.004, 0.004, 0.037), brass, material="chrome"
+        )
+    solid(
+        (0.29, 0.805, 0.43),
+        (0.85, 0.177, 0.021),
+        (0.8, 0.75, 0.69),
+        material="kitchen_wood",
+    )
+    # Staggered storage jars, painted bands and screw lids.
+    solid(
+        (-0.226, 0.046, 0.006),
+        (0.085, 0.468, 0.016),
+        (0.57, 0.48, 0.38),
+        material="kitchen_wood",
+    )
+    for j in range(7):
+        y = -0.332 + j * 0.125
+        x = -0.227 + 0.014 * (j % 2)
+        h = 0.088 + 0.024 * ((j * 5) % 4)
+        r = 0.043 + 0.005 * (j % 2)
+        jar = [(0.21, 0.083, 0.035), (0.105, 0.245, 0.21), (0.36, 0.17, 0.06)][j % 3]
+        disk((x, y, 0.024), r * 0.93, 0.003, ink)
+        disk((x, y, 0.026 + h / 2), r, h / 2, jar, material="enamel")
+        solid((x, y, 0.026 + h), (r, r, 0.016), jar, w, "ellipsoid", material="enamel")
+        disk((x, y, h + 0.041), r * 0.79, 0.008, jar)
+        disk((x, y, h + 0.052), r * 0.88, 0.007, brass, material="chrome")
+        for dz in (0.046, 0.05, 0.054, 0.058):
+            disk(
+                (x, y, h + dz), r * 0.89, 0.0007, (0.53, 0.36, 0.17), material="chrome"
+            )
+        disk((x, y, h + 0.060), r * 0.76, 0.001, ink)
+        disk((x, y, 0.024 + h * 0.52), r + 0.0002, 0.024, ivory)
+        for dz in (-0.020, 0.020):
+            disk((x, y, 0.024 + h * 0.52 + dz), r + 0.0004, 0.0011, jar)
+        solid((x + r + 0.0002, y, 0.024 + h * 0.52), (0.001, 0.012, 0.011), jar)
+        for dz in (-0.006, 0, 0.006):
+            solid(
+                (x + r + 0.0013, y, 0.024 + h * 0.52 + dz),
+                (0.0002, 0.008, 0.0006),
+                ivory,
+            )
+    # Ribbed rubber mat, stamped rails, guide edges and fasteners.
+    solid((0.239, 0.04, TABLE - 0.00011), (0.098, 0.204, 0.00038), (0.095, 0.14, 0.148))
+    for y in np.linspace(-0.16, 0.24, 56):
+        solid(
+            (0.24, y, TABLE + 0.00031), (0.094, 0.00032, 0.00005), (0.16, 0.208, 0.22)
+        )
+    for x, y in L["sources"]:
+        disk((x, y, TABLE + 0.0004), 0.034, 0.0001, (0.4, 0.54, 0.52))
+        disk((x, y, TABLE + 0.00062), 0.032, 0.0001, (0.115, 0.16, 0.174))
+    for x in (0.342, 0.441):
+        solid((x, 0, DECK - 0.007), (0.002, 0.218, 0.005), steel, material="chrome")
+        for y in [-0.21, 0.21, -0.106, 0, 0.106]:
+            disk((x, y, DECK - 0.0015), 0.0025, 0.00065, ink)
+            solid((x, y, DECK - 0.0007), (0.0017, 0.00032, 0.00015), steel)
+    for i, (x, y) in enumerate(SLOTS):
+        mark((x + 0.039, y, DECK - 0.0057), 0.0087, str(i + 1))
+        for side in (-1, 1):
+            solid(
+                (x + side * 0.028, y, DECK + 0.006),
+                (0.0019, 0.027, 0.00018),
+                steel,
+                material="chrome",
+            )
+            solid(
+                (x, y + side * 0.028, DECK + 0.006),
+                (0.026, 0.0019, 0.00018),
+                steel,
+                material="chrome",
+            )
+        disk((x, y, DECK + 0.00008), 0.018, 0.00006, (0.35, 0.41, 0.43))
+        disk((x, y, DECK + 0.00023), 0.016, 0.00007, (0.47, 0.53, 0.54))
+    for x in (-0.043, 0.043):
+        for y in (-0.042, 0.042):
+            disk((x, y, 0.001), 0.004, 0.002, steel, material="chrome")
+            disk((x, y, 0.003), 0.0018, 0.0002, ink)
+    disk((*SWITCH, 0.011), 0.030, 0.002, brass, material="chrome")
+    disk((*SWITCH, 0.0134), 0.027, 0.00045, ink)
+    button = w.find('.//body[@name="switch"]')
+    mark((0, 0, 0.0042), 0.0165, "MIX", button)
+    # Printed recipe strip sits flush with the bench, clear of portions.
+    solid((0.494, 0, TABLE + 0.00014), (0.021, 0.119, 0.00015), green)
+    mark((0.494, -0.092, TABLE + 0.00044), 0.018, "TEA")
+    for i, hue in enumerate(RECIPE[L["request"]]):
+        y = -0.045 + i * 0.047
+        disk((0.494, y, TABLE + 0.00037), 0.014, 0.00013, ivory)
+        disk((0.494, y, TABLE + 0.00065), 0.012, 0.00012, berry[hue])
+    for i, hue in enumerate(L["colors"]):
+        b = w.find(f'.//body[@name="cup{i}"]')
+        g = b.find(f'geom[@name="portion{i}"]')
+        g.set("rgba", ".68 .68 .61 1")
+        g.set("material", "chrome")
+        band = berry[hue]
+        solid((0, 0, -0.006), (0.01912, 0.01912, 0.015), band, b, material="enamel")
+        for height, color in [
+            (-0.026, ink),
+            (-0.021, brass),
+            (0.010, brass),
+            (0.024, steel),
+        ]:
+            solid(
+                (0, 0, height), (0.01928, 0.01928, 0.00135), color, b, material="chrome"
+            )
+        solid((0, 0, 0.0286), (0.018, 0.018, 0.00014), ink, b)
+        for side in (-1, 1):
+            solid(
+                (0, side * 0.018, 0.0294),
+                (0.019, 0.001, 0.0011),
+                steel,
+                b,
+                material="chrome",
+            )
+            solid(
+                (side * 0.018, 0, 0.0294),
+                (0.001, 0.017, 0.0011),
+                steel,
+                b,
+                material="chrome",
+            )
+        for dx, dy in ((-0.011, 0.009), (0.012, 0.010), (0.002, -0.002)):
+            solid((dx, dy, 0.031), 0.0062, band, b, "sphere", material="enamel")
+            disk((dx, dy, 0.037), 0.0014, 0.00042, (0.19, 0.27, 0.095), b)
+        for g in b.findall('geom[@type="sphere"]'):
+            g.set("material", "enamel")
+    look(w, "main", (1.10, -0.49, 0.72), (0.226, 0.009, 0.159), 44)
+    look(w, "detail", (0.77, -0.162, 0.40), (0.346, -0.012, 0.046), 41)
+    look(w, "bench", (0.754, -0.26, 0.64), (0.32, 0, 0.038), 40)
+    look(w, "work", (0.62, -0.296, 0.33), (0.29, 0.033, 0.094), 42)
+    tag(
+        w,
+        "camera",
+        name="overhead",
+        pos=(0.319, 0, 0.84),
+        xyaxes=(0, 1, 0, -1, 0, 0),
+        fovy=36,
+    )
+    tag(
+        w.find('.//body[@name="link6"]'),
+        "camera",
+        name="wrist",
+        pos=(0.050, 0, 0.106),
+        xyaxes=(0, 1, 0, -0.735, 0, -0.679),
+        fovy=72,
+    )
