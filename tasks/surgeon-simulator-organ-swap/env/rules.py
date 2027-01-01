@@ -70,6 +70,8 @@ class Game:
         return rule in self.rules_off
 
     def lock_retractor(self, extension):
+        if self.over:
+            return False
         if not self.retractor_locked and extension >= RETRACTOR_LOCK_M:
             self.retractor_locked = True
             self.event("retractor_locked", extension_m=round(extension, 4))
@@ -78,7 +80,7 @@ class Game:
 
     def extract(self, organ):
         """A failed organ has been lifted clear of its cavity while held."""
-        if organ not in FAILED or organ in self.extracted or self.dead:
+        if self.over or organ not in FAILED or organ in self.extracted:
             return False
         self.extracted.add(organ)
         self.event("failed_organ_extracted", organ=organ, progress=len(self.extracted) + len(self.disposed))
@@ -87,7 +89,7 @@ class Game:
         return True
 
     def dispose(self, organ):
-        if organ not in FAILED or organ not in self.extracted or organ in self.disposed or self.dead:
+        if self.over or organ not in FAILED or organ not in self.extracted or organ in self.disposed:
             return False
         self.disposed.add(organ)
         self.event("failed_organ_disposed", organ=organ, progress=len(self.extracted) + len(self.disposed))
@@ -96,7 +98,7 @@ class Game:
 
     def seat(self, organ, socket_xy, impact_speed):
         """A living donor has settled in its anatomically matching socket."""
-        if organ not in DONORS or organ in self.seated or self.dead:
+        if self.over or organ not in DONORS or organ in self.seated:
             return False
         anatomy = DONORS[organ]
         import math
@@ -114,7 +116,7 @@ class Game:
         return True
 
     def bleed(self, amount, reason, **details):
-        if self.off("bleeding") or self.dead:
+        if self.over or self.off("bleeding"):
             return
         self.reserve = max(0.0, self.reserve - float(amount))
         self.event("bleeding", reason=reason, amount=float(amount), reserve=round(self.reserve, 2), **details)
@@ -123,7 +125,7 @@ class Game:
             self.event("exsanguination", reserve=0.0)
 
     def finish_if_done(self):
-        if self.dead or self.timed_out:
+        if self.over:
             return
         if len(self.disposed) == len(FAILED) and len(self.seated) == len(DONORS):
             self.completed = True
