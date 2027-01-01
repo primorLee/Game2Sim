@@ -9,7 +9,7 @@ NUMBERS = {
     "stored_crate": (100, 100, "points", "source: the same page"),
     "push_cost": (10, 10, "points", "source: the same page"),
     "pushes_per_cost": (8, 8, "pushes", "source: the same page"),
-    "crates": (None, 2, "crates", "own choice: the fewest with which the order matters"),
+    "crates": (None, 4, "crates", "own choice: one for the doorway and one for each aisle"),
 }
 # rules that can be switched off for the second check, each with one line on what it does
 RULES = {

@@ -1,6 +1,6 @@
 """One running trial: the scene, the robot, the detectors, and the skills that all plans share (walk, push, pull).
 
-A plan gets this object. It offers what env/flat.py offers for the rules alone: level, crates, man, pull, game, play(), and say().
+A plan gets this object. It offers what env/flat.py offers for the rules alone: level, crates, man, pull, game, open_door(), play(), and say().
 """
 
 import math
@@ -10,10 +10,10 @@ import mujoco
 import numpy as np
 
 from env.detect import CELL_M, Crate, Held, Together
-from env.level import HANDLES, make
+from env.level import HANDLES, before_door, make, shut, way
 from env.robot import CARRY, CONTROL_S, LEAN, Robot, wrap
 from env.rules import Game
-from env.scene import BAR, BAR_Z, WIDTH, build, downward
+from env.scene import BAR, BAR_Z, DOOR_AT, DOOR_BAR_Z, DOOR_HALF, DOOR_WAY, WIDTH, build, downward
 
 WATCH_S = 0.05  # how often the detectors look
 STILL_S = 0.5  # how long a crate has to rest on a place
@@ -26,20 +26,27 @@ class Over(Exception):
 
 
 class World:
-    def __init__(self, seed, crates, off=(), longest_s=math.inf, record=True):
-        self.level, self.game, self.longest_s = make(seed, crates), Game(off, crates), longest_s
+    def __init__(self, seed, off=(), longest_s=math.inf, record=True):
+        self.whole, self.game, self.longest_s = make(seed), Game(off), longest_s
+        crates, self.door_open = len(self.whole.crates), False
         self.pull = HANDLES if "no pulling" in self.game.off else ()
-        self.m = build(self.level)
+        self.m = build(self.whole)
         self.ids = [self.m.body(f"crate{i}").id for i in range(crates)]
         self.touched, self.rows, self._ticks = set(), [] if record else None, 0
-        self.robot = Robot(self.m, self.level.man, self._after_tick)
+        self.robot = Robot(self.m, self.whole.man, self._after_tick)
         self.d = self.robot.d
         self._crates = [Crate(*self.place(i)) for i in range(crates)]
         self._together = Together([self.place(i) for i in range(crates)])
         self._stored = {(i, p): Held(start_s=STILL_S, end_s=0.1) for i in range(crates) for p in range(crates)}
+        self._slid, self._opened = self.m.joint("door").qposadr[0], Held(start_s=0.2)
         self._before = [self.place(i) for i in range(crates)]
 
     # what a plan reads
+    @property
+    def level(self):
+        """The map. The doorway belongs to it once the door is open."""
+        return self.whole if self.door_open else shut(self.whole)
+
     def place(self, i):
         """Where a crate stands, in meters."""
         x, y, _ = self.d.xpos[self.ids[i]] if hasattr(self, "d") else self.robot.d.xpos[self.ids[i]]
@@ -57,7 +64,7 @@ class World:
     def start(self):
         """The poses right after the reset, rounded to 1 mm."""
         poses = {f"crate{i}": self.d.xpos[body].round(3).tolist() for i, body in enumerate(self.ids)}
-        return {"robot": self.robot.base().round(3).tolist(), **poses, "places": [list(p) for p in self.level.places]}
+        return {"robot": self.robot.base().round(3).tolist(), **poses, "door": round(float(self.d.qpos[self._slid]), 3), "places": [list(p) for p in self.level.places]}
 
     def say(self, event, **facts):
         """A plan writes into the trace why it does nothing more."""
@@ -87,6 +94,10 @@ class World:
                 body = self.m.geom_bodyid[other]
                 if self.m.geom_bodyid[crate] in self.ids and body and body not in self.ids:
                     self.touched.add(self.m.body(body).name)
+        change = self._opened.step(WATCH_S, self.d.qpos[self._slid] > 0.9 * DOOR_WAY)
+        if change:
+            self.door_open = change == "began"
+            game.happen("door opened" if self.door_open else "door shut")
         for i, crate in enumerate(self._crates):
             for event in crate.step(*places[i], self.d.xmat[self.ids[i]][8], robot):
                 game.happen(event, crate=i)
@@ -122,10 +133,43 @@ class World:
     def walk(self, way):
         """One cell. In the doorway the arm points along the way, because there is no room for it to the side."""
         x, y = self.man
-        if self.level.places[0][0] in (x, x + way[0]) and abs(math.sin(self.robot.goal[2])) > 0.1:
+        if self.whole.places[0][0] in (x, x + way[0]) and abs(math.sin(self.robot.goal[2])) > 0.1:
             if not self.face(0.0 if way[0] >= 0 else math.pi):
                 return "it could not turn at the doorway"
         return None if self.robot.drive(x + way[0], y + way[1], near=0.02) else "its way was blocked"
+
+    def open_door(self):
+        """Walks to the door, shuts the fingers on its handle, and slides it aside. Returns False when something went wrong."""
+        steps = way(self.level, self.crates, self.man, before_door(self.whole))
+        fault = "it could not get to the door" if steps is None else None
+        if not fault:
+            if not self.play(steps):
+                return False
+            fault = self._slide()
+        if fault:
+            self.say("the plan stops", reason=fault)
+        return not fault
+
+    def _slide(self):
+        robot, (x, y) = self.robot, self.whole.places[0]
+        bar, to = x + DOOR_AT - DOOR_HALF[0] - BAR, y + self.whole.slide * DOOR_WAY
+        clear = bar - 0.66  # the base stands here while the hand is in front of the handle
+        if not self.face(0.0):
+            return "it could not turn to the door"
+        if not (robot.drive(clear, robot.base()[1], near=0.02) and robot.drive(clear, y)):
+            return "it could not get to the door"
+        if not (robot.move_hand([robot.local(0.5, 0.8)], downward(0, 40), 1.5) and robot.move_hand([robot.local(0.5, DOOR_BAR_Z)], downward(0, 60), 1.0)
+                and robot.drive(bar - 0.5, y)):
+            return "the handle of the door was out of reach"
+        robot.grip = 0.0
+        robot.wait(0.6)
+        slid = robot.drive(bar - 0.5, to, speed=0.3, near=0.012)
+        robot.grip = 255.0
+        robot.wait(0.5)
+        if not robot.drive(clear, to, near=0.02):
+            return "it could not back off from the door"
+        self._lower()
+        return None if slid and self.door_open and robot.drive(x - 1, to, near=0.02) else "the door did not open"
 
     def _push(self, i, way, count):
         """The open fingers push on the middle of the face behind the crate."""
@@ -174,9 +218,14 @@ class World:
         robot.wait(0.5)
         if not robot.drive(*back_to, near=0.02):
             return "it could not back off from the handle"
-        robot.move_hand([robot.local(0.5, 0.7)], downward(robot.base()[2], 40), 1.0)
-        robot.move_hand([robot.local(*CARRY)], downward(robot.base()[2], LEAN), 1.5)
+        self._lower()
         return None
+
+    def _lower(self):
+        """Brings the hand back to where it pushes from."""
+        robot, yaw = self.robot, self.robot.base()[2]
+        robot.move_hand([robot.local(0.5, 0.7)], downward(yaw, 40), 1.0)
+        robot.move_hand([robot.local(*CARRY)], downward(yaw, LEAN), 1.5)
 
     def _pull(self, i, way, count):
         """Holds the handle and drives backward."""

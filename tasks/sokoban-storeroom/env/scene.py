@@ -1,4 +1,4 @@
-"""The level in MuJoCo: a hall, a doorway, a storeroom, crates, and a Franka Panda on a wheeled base. Cells of 1 m, all lengths in meters.
+"""The level in MuJoCo: a hall, a doorway with a sliding door, a storeroom, crates, and a Franka Panda on a wheeled base. Cells of 1 m, all lengths in meters.
 
 Nothing is welded, and no position is written after the reset. Only files that run() imports may import this one.
 """
@@ -19,6 +19,8 @@ FLOOR_MU, PAD_MU = 0.25, 2.0
 FORCE = 60.0  # N, the most that the base pushes with. One crate needs 39 N, two need 78 N
 MOUNT, BASE_HALF, BASE_KG = 0.305, 0.25, 120.0
 BAR, BAR_Z = 0.07, 0.78  # handle: how far the upright bar stands in front of the face, and the height of its middle
+DOOR_AT, DOOR_HALF, DOOR_BAR_Z = -0.525, (0.02, 0.46, 0.55), 0.97  # door: its middle before that of the doorway, half sizes, height of its handle
+DOOR_WAY, DOOR_KG, DOOR_N = 1.0, 20.0, 8.0  # how far it slides, its mass, and its friction in the rail
 STEP_S = 0.002
 
 
@@ -40,6 +42,7 @@ def build(level, plain=False):
     rub = f"{FLOOR_MU} .005 .0001"
     ET.SubElement(world, "geom", name="floor", type="plane", size="20 20 .1", rgba=".55 .57 .6 1", friction=rub)
     add_rooms(root, world, level, rub)
+    add_door(world, level, rub)
     add_crates(world, level, rub)
     add_robot(root, world, rub)
     if not plain:
@@ -60,6 +63,19 @@ def add_rooms(root, world, level, rub):
         ET.SubElement(world, "geom", name=f"jamb{side}", type="mesh", mesh=f"jamb{side}", rgba=".7 .5 .2 1", friction=rub)
         ET.SubElement(world, "geom", name=f"frame{side}", type="box", pos=text(door[0] + 0.415, door[1] + side * (FRAME / 2 + 0.1), HEIGHT / 2),
                       size=text(0.085, 0.1, HEIGHT / 2), rgba=".3 .3 .35 1", friction=rub)
+
+
+def add_door(world, level, rub):
+    """A steel door that hangs on a rail on the wall of the hall and slides to one side. Its handle is higher than those of the crates, so that
+    they pass each other."""
+    x, y = level.places[0]
+    door = ET.SubElement(world, "body", name="door", pos=text(x + DOOR_AT, y, DOOR_HALF[2] + 0.01))
+    ET.SubElement(door, "joint", name="door", type="slide", axis=f"0 {level.slide} 0", limited="true", range=text(0, DOOR_WAY), frictionloss=text(DOOR_N), damping="5")
+    ET.SubElement(door, "geom", name="door", type="box", size=text(*DOOR_HALF), mass=str(DOOR_KG), rgba=".35 .42 .45 1", friction=rub)
+    z, front = DOOR_BAR_Z - DOOR_HALF[2] - 0.01, -DOOR_HALF[0]
+    for name, pos, size in (("bar", (front - BAR, 0, z), (0.01, 0.02, 0.07)), ("top", (front - BAR / 2, 0, z + 0.06), (BAR / 2, 0.02, 0.01)),
+                            ("low", (front - BAR / 2, 0, z - 0.06), (BAR / 2, 0.02, 0.01))):
+        ET.SubElement(door, "geom", name=f"door_{name}", type="box", pos=text(*pos), size=text(*size), mass=".05", rgba=".8 .7 .1 1", friction=rub)
 
 
 def add_crates(world, level, rub):
@@ -92,6 +108,7 @@ def add_robot(root, world, rub):
     for i in range(1, 6):
         pad = root.find(f".//default[@class='fingertip_pad_collision_{i}']/geom")
         pad.attrib.update(priority="1", solref=".004 1", friction=f"{PAD_MU} .005 .0001")
+    ET.SubElement(base, "camera", name="robot", pos="-.2 0 1.35", xyaxes="0 -1 0 .6 0 .8", fovy="75")  # on the base, behind the arm
     fingers = root.find("actuator/general[@name='actuator8']")  # 2400 N/m in place of 100, so that it holds a bar. Its limit of 100 N stays
     fingers.set("gainprm", f"{0.04 * 2400 / 255} 0 0")
     fingers.set("biasprm", "0 -2400 -10")

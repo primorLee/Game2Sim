@@ -1,8 +1,8 @@
 """The map: a hall, a doorway one cell wide, and a storeroom behind it. Cells only, no simulator.
 
-The doorway is one storage place. The other places are at the ends of the aisle behind it, and their crates already stand in the
-aisle. A crate in the doorway shuts the storeroom, so it has to come last. The frame at the inner end of the doorway lets the robot
-through and no crate.
+The doorway is one storage place. The other three are at the ends of the three aisles behind it, and their crates already stand in the
+aisles. A crate in the doorway shuts the storeroom, so it has to come last. The frame at the inner end of the doorway lets the robot
+through and no crate. A sliding door on the side of the hall is shut at the start.
 """
 
 import heapq
@@ -14,28 +14,56 @@ HALL = (5, 5)  # cells along x and y
 
 HANDLES = ((1, 0), (-1, 0))  # where a crate can be pulled to when it has handles: they are on the two faces along x
 
-Level = namedtuple("Level", "free places crates man frame")  # places[0] is the doorway, crates[0] starts in the hall
+Level = namedtuple("Level", "free places crates man frame slide")  # places[0] is the doorway, crates[0] starts in the hall. slide: the door opens toward +y or -y
 Move = namedtuple("Move", "kind crate direction")  # kind: walk, push, or pull
 
 
-def make(seed, crates=2):
-    """The level of a seed. The seed moves the doorway, the length of the aisle, the crates, and the robot."""
-    if crates not in (2, 3):
-        raise ValueError("the aisle has two ends, so a level has two or three crates")
+def make(seed):
+    """The level of a seed. The seed moves the doorway, the lengths of the aisles, the crates, the robot, and the way the door slides."""
     draw = random.Random(seed)
     wide, deep = HALL
     door = (wide, draw.randrange(1, deep - 1))
-    side = draw.choice((1, -1))
-    free = {(x, y) for x in range(wide) for y in range(deep)} | {door, (wide + 1, door[1])}
+    cross = (wide + 1, door[1])  # where the three aisles meet
+    free = {(x, y) for x in range(wide) for y in range(deep)} | {door, cross}
     places, inside = [door], []
-    for end in (side, -side)[:crates - 1]:
+    for dx, dy in draw.sample(((1, 0), (0, 1), (0, -1)), 3):
         length = draw.choice((2, 3))
-        free |= {(wide + 1, door[1] + end * i) for i in range(1, length + 1)}
-        places.append((wide + 1, door[1] + end * length))
-        inside.append((wide + 1, door[1] + end * draw.randrange(1, length)))
+        aisle = [(cross[0] + dx * i, cross[1] + dy * i) for i in range(1, length + 1)]
+        free |= set(aisle)
+        places.append(aisle[-1])
+        inside.append(draw.choice(aisle[:-1]))
     middle = [(x, y) for x in range(1, wide - 1) for y in range(1, deep - 1)]
     draw.shuffle(middle)
-    return Level(frozenset(free), tuple(places), (middle[0], *inside), middle[1], frozenset((door, (wide + 1, door[1]))))
+    return Level(frozenset(free), tuple(places), (middle[0], *inside), middle[1], frozenset((door, cross)), draw.choice((1, -1)))
+
+
+def shut(level):
+    """The same level while its door is shut: nobody gets into the doorway."""
+    return level._replace(free=level.free - {level.places[0]})
+
+
+def way(level, crates, man, to):
+    """The fewest steps to one of the cells `to`, without touching a crate. None when there is no way."""
+    line, came = [man], {man: None}
+    for cell in line:
+        if cell in to:
+            steps = []
+            while came[cell]:
+                direction, cell = came[cell]
+                steps.append(Move("walk", None, direction))
+            return steps[::-1]
+        for dx, dy in DIRECTIONS:
+            ahead = (cell[0] + dx, cell[1] + dy)
+            if ahead in level.free and ahead not in crates and ahead not in came:
+                came[ahead] = ((dx, dy), cell)
+                line.append(ahead)
+    return None
+
+
+def before_door(level):
+    """The cells from which the robot goes to the handle of the door."""
+    x, y = level.places[0]
+    return {(x - 2, y), (x - 1, y + 1), (x - 1, y - 1)}
 
 
 def moves(level, crates, man, pull=()):

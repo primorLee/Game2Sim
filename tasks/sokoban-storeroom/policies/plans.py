@@ -1,15 +1,17 @@
 """The plans. They share the same search and the same skills, and differ in one decision: which storage place they fill first.
 
 A plan is a function of the running trial. It reads `level`, `crates`, and `man` (the cells), which the screen of the game shows too, and
-calls play(). The same functions run on the board of env/flat.py, by the rules alone.
+calls open_door() and play(). The same functions run on the board of env/flat.py, by the rules alone.
 """
 
 from env.level import HANDLES, search
 
 
 def fill(world, places, pull=None):
-    """Fills the places in the given order, one more at a time. After each one it searches again with every move there is, and it may
+    """Opens the door and fills the places in the given order, one more at a time. After each one it searches again with every move there is, and it may
     move crates that already stand on a place. It pulls only where no pushes help, and it ends when no moves help."""
+    if not world.open_door():
+        return False
     for count in range(1, len(places) + 1):
         steps = search(world.level, world.crates, world.man, places[:count])
         if steps is None:

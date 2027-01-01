@@ -1,15 +1,30 @@
 """The level as a board: every move works at once. The plans run here by the rules alone."""
 
-from env.level import HANDLES, make, moved
+from env.level import HANDLES, before_door, make, moved, shut, way
 from env.rules import Game
 
 
 class Board:
-    def __init__(self, seed, crates=2, off=()):
-        self.level = make(seed, crates)
-        self.crates, self.man = self.level.crates, self.level.man
-        self.game = Game(off, crates)
+    def __init__(self, seed, off=()):
+        self.whole, self.door_open = make(seed), False
+        self.crates, self.man = self.whole.crates, self.whole.man
+        self.game = Game(off)
         self.pull = HANDLES if "no pulling" in self.game.off else ()
+
+    @property
+    def level(self):
+        return self.whole if self.door_open else shut(self.whole)
+
+    def open_door(self):
+        """Walks to the door and slides it open. Afterward the robot stands beside the doorway."""
+        steps = way(self.level, self.crates, self.man, before_door(self.whole))
+        if steps is None or not self.play(steps):
+            return False
+        x, y = self.whole.places[0]
+        self.man, self.door_open = (x - 1, y + self.whole.slide), True
+        self.game.tick(1.0)
+        self.game.happen("door opened")
+        return True
 
     def do(self, move):
         """Plays one move of the search and reports what a detector would report."""
@@ -39,8 +54,8 @@ class Board:
         self.game.tell(event, **facts)
 
 
-def play(plan, seed, crates=2, off=()):
+def play(plan, seed, off=()):
     """Plays a plan until it ends. Returns the board."""
-    board = Board(seed, crates, off)
+    board = Board(seed, off)
     plan(board)
     return board
