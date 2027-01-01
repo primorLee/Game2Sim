@@ -1,7 +1,8 @@
-"""Exercise the public HTTP joint interface on a fresh seed-zero server.
+"""Exercise either interface on a fresh seed-zero server.
 
-This diagnostic resamples the archived motor targets, not a learned policy.
-The only online input is the public HTTP response. No Isaac import is required.
+The default resamples archived motor targets. With --actions the client
+repeats the shorter public tool transcript and checks every HUD response.
+Both are known command sequences. No Isaac import is required.
 """
 
 import argparse
@@ -109,7 +110,19 @@ def inspect(obs, seen, first=False):
     return data["hud"]
 
 
-def replay(port):
+def replay(port, actions=False):
+    digest = hashlib.sha256(REFERENCE.read_bytes()).hexdigest()
+    if actions:
+        demo = json.loads((RESULTS / "actions.json").read_text(encoding="utf-8"))
+        require(
+            demo["mode"] == "act"
+            and demo["reference_sha256"] == digest
+            and demo["calls"],
+            "tool transcript and survey reference differ",
+        )
+        commands = (step["command"] for step in demo["calls"])
+    else:
+        commands = references()
     require(set(request(port, "/instructions")) == {"instructions"}, "instructions")
     require(
         {item["name"] for item in request(port, "/tools")} == {"joints", "act"},
@@ -123,10 +136,16 @@ def replay(port):
     hud = inspect(request(port, "/start", {}), seen, first=True)
     require(hud["clock"] == hud["score"] == hud["milestones"] == 0, "reset")
     changes = []
-    for calls, command in enumerate(references(), 1):
+    for calls, command in enumerate(commands, 1):
         previous = hud
+        require(command["name"] == ("act" if actions else "joints"), "wrong mode")
         hud = inspect(request(port, "/call", command), seen)
-        require(0 < hud["clock"] - previous["clock"] <= 0.100001, "bad step")
+        budget = command["arguments"].get("budget_s", 10) if actions else 0.1
+        require(0 < hud["clock"] - previous["clock"] <= budget + 1e-6, "bad step")
+        if actions:
+            require(
+                hud == demo["calls"][calls - 1]["hud"], f"HUD changed at call {calls}"
+            )
         if previous["milestones"] != hud["milestones"]:
             changes.append({"calls": calls, **hud})
         if (
@@ -155,12 +174,19 @@ def replay(port):
     )
     request(port, "/call", command, expected=409)
     counts = {name: len(v) for name, v in seen.items()}
-    require(min(counts.values()) > 100, "stale camera stream")
+    require(min(counts.values()) > 0.9 * (calls + 1), "stale camera stream")
+    if actions:
+        require(
+            summary == demo["summary"]
+            and calls == len(demo["calls"])
+            and (calls + 1) * 4 == demo["checked_pngs"],
+            "tool replay differs",
+        )
     return {
         "reference": REFERENCE.relative_to(RESULTS).as_posix(),
-        "reference_sha256": hashlib.sha256(REFERENCE.read_bytes()).hexdigest(),
-        "mode": "joints",
-        "period_s": 0.1,
+        "reference_sha256": digest,
+        "mode": "act" if actions else "joints",
+        "period_s": None if actions else 0.1,
         "checked_pngs": (calls + 1) * 4,
         "distinct_images": counts,
         "milestone_changes": changes,
@@ -171,9 +197,17 @@ def replay(port):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8770)
-    parser.add_argument("--write", action="store_true", help="save validation results")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--write", action="store_true", help="save the joint replay report"
+    )
+    mode.add_argument(
+        "--actions",
+        action="store_true",
+        help="verify the public tool transcript instead",
+    )
     options = parser.parse_args()
-    report = replay(options.port)
+    report = replay(options.port, options.actions)
     print(report["summary"], report["checked_pngs"], "PNGs checked")
     if options.write:
         (RESULTS / "http.json").write_text(

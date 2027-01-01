@@ -1,8 +1,8 @@
 """Shared two-Panda policy boundary. No layout, object query, contact or automatic target selection."""
 
-from math import ceil, isfinite
+from math import floor, isfinite
 
-from env.robot import CONTROL_S, JOINTS, OPEN, posture
+from env.robot import CONTROL_S, JOINTS, OPEN
 from env.rules import ROBOTS, value
 from env.skills import ZERO
 
@@ -33,6 +33,12 @@ def tool(robot, request):
     """Compile numeric tool arguments to motor references without querying the scene."""
     if not request:
         return iter(())
+
+    def named(commands):
+        # A rejected partner motion must leave this arm's command state intact.
+        robot.action = kind
+        yield from commands
+
     kind = request["action"]
     params = {k: float(v) for k, v in request.items() if k != "action"}
     if not all(isfinite(v) for v in params.values()):
@@ -42,13 +48,9 @@ def tool(robot, request):
     if kind == "tool" and set(params) == {"z", "reach"}:
         if not 0.05 <= params["z"] <= 1.2 or not 0.28 <= params["reach"] <= 0.76:
             raise ValueError("outside the downward working envelope")
-        # Reject an unreachable endpoint before issuing any partial move.
-        posture(*robot.q[:3], **params)
-        robot.action = "tool"
-        return robot._tool(**params)
+        return named(robot._tool(**params))
     if kind == "grip" and set(params) == {"gap"} and 0 <= params["gap"] <= 2 * OPEN:
-        robot.action = "grip"
-        return robot._fingers(params["gap"] / 2)
+        return named(robot._fingers(params["gap"] / 2))
     if kind == "hold" and set(params) == {"seconds"} and 0 < params["seconds"] <= 30:
         return robot.wait(params["seconds"], "hold")
     raise ValueError(
@@ -67,22 +69,22 @@ class Controller:
     def observe(self):
         return self._env.observe(render=self._render)
 
-    def _select(self, mode, actions):
+    def _validate(self, mode, actions):
         if self._mode and mode != self._mode:
             raise ValueError("select a single interface for the episode")
         if not set(actions) <= set(ROBOTS):
             raise ValueError("unknown robot")
-        self._mode = mode
 
     def step(self, targets):
         """10 Hz absolute joint references. Interpolate from the last command, not a measured contact."""
-        self._select("joint", targets)
+        self._validate("joint", targets)
         starts = {r: c.q for r, c in zip(ROBOTS, self._env._commands)}
         velocities = {}
         for r, end in targets.items():
             if len(end) != len(JOINTS) or not all(isfinite(x) for x in end):
                 raise ValueError("expected 13 joint references")
             velocities[r] = tuple((b - a) / PERIOD for a, b in zip(starts[r], end))
+        self._mode = "joint"
         for k in range(1, round(PERIOD / CONTROL_S) + 1):
             commands = {}
             for r, dq in velocities.items():
@@ -97,14 +99,17 @@ class Controller:
 
     def call(self, actions, budget_s=10.0):
         """Concurrent blocking tools. An obstructed drive stops after the budget, without a success bit."""
-        self._select("tool", actions)
-        if not 0 < budget_s <= 30.0:
-            raise ValueError("choose a budget up to 30 seconds")
+        self._validate("tool", actions)
+        if not CONTROL_S <= budget_s <= 30.0:
+            raise ValueError("choose a budget from one motor tick to 30 seconds")
         robots = self._env.pandas
         streams = [
             tool(panda, actions.get(name)) for panda, name in zip(robots, ROBOTS)
         ]
-        for _ in range(ceil(budget_s / CONTROL_S)):
+        self._mode = "tool"
+        # A budget includes whole servo ticks only. Tolerate binary rounding at
+        # exact tick boundaries, e.g. 0.29 / 0.01 just below 29.
+        for _ in range(floor(budget_s / CONTROL_S + 1e-9)):
             if self._env.over:
                 break
             commands = [next(stream, None) for stream in streams]

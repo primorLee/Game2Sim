@@ -2,8 +2,9 @@
 
 import unittest
 
+from analysis.audit import passage_clearance
 from env.detectors import Detectors
-from env.fixtures import BASIN_Z, PLINTH_Z
+from env.fixtures import BASIN_Z, INDEX, PLINTH_Z
 from env.layout import build
 from env.rules import BASINS, GEMS, Game
 from policies import plans
@@ -120,6 +121,40 @@ class Transport(unittest.TestCase):
         self.forces[4][2:4] = (24, 22)
         self.sample()
         self.assertEqual(self.game.loss_reason, "wrong_element_gem")
+
+
+class Passage(unittest.TestCase):
+    def test_crystal_clears_side_and_top_for_the_whole_crossing(self):
+        layout = build(0)
+        x, y, width = layout["doors"]["gate_a"]
+
+        def at(dx=0, dy=0, height=1.82):
+            # Only the crystal foot and gate bottom enter the conservative bound.
+            return {
+                "bodies": {0: (x + dx, y + dy, 1.03), INDEX["gate_a"]: (x, y, height)}
+            }
+
+        def test_path(*samples):
+            return passage_clearance(layout, 0, samples, "win")
+
+        self.assertGreater(test_path(at(-0.1), at(), at(0.1)), 0.50)
+        for path in [
+            (at(-0.3), at(0.3)),
+            (at(-0.17, width / 2 - 0.05), at()),
+            (at(), at(0.1, height=1.10)),
+        ]:
+            with self.assertRaises(ValueError):
+                test_path(*path)
+
+    def test_guarded_throat_and_sump_have_different_axes(self):
+        layout = build(2)
+        x, y, _ = layout["wings"][0]
+        self.assertGreater(
+            passage_clearance(layout, 2, [{"bodies": {2: (x, y, 1)}}], "win"), 0
+        )
+        x, y, _ = layout["doors"]["bypass"]
+        frames = [{"bodies": {0: (x, y, 1)}}]
+        self.assertGreater(passage_clearance(layout, 0, frames, "bypass"), 0)
 
 
 class Route:

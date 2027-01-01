@@ -12,8 +12,8 @@ from statistics import mean
 from env.calibrate_robot import CASES
 from env.calibrate_time import BUILD, limit
 from env.detect import in_exit, seated
-from env.fixtures import BODIES, INDEX, PLINTH_Z
-from env.layout import build
+from env.fixtures import BODIES, GEM_H, INDEX, PLINTH_Z
+from env.layout import WALL, build
 from env.recording import read, sample_hud
 from env.robot import JOINTS, MAX_FORCE
 from env.rules import BASINS, EXITS, GEMS, PLATES, PROHIBITED, ROBOTS, Game, value
@@ -359,6 +359,43 @@ def verify_game(game, row, events):
     return []
 
 
+def passage_clearance(layout, i, held, key):
+    """Lower bound on clearance for the crystal alone at sampled crossings.
+
+    Enclose the 50 × 50 × 97 mm contact box in a sphere about its foot.
+    This remains conservative under arbitrary tilt. Include the protruding
+    guide rails in the jamb envelope. The open bypass has no such rails.
+    """
+    radius = math.hypot(value("gem_waist") / math.sqrt(2), GEM_H)
+    gate = None
+    if i in (2, 3):
+        along, across, width = layout["wings"][i % 2]
+        depth, intrude = WALL, 0
+        axis = 1
+    else:
+        opening = ("bypass" if key == "bypass" else "gate_a") if i < 2 else "gate_c"
+        across, along, width = layout["doors"][opening]
+        axis = 0
+        depth, intrude = WALL, 0
+        if opening != "bypass":
+            gate = INDEX[opening]
+            depth, intrude = WALL + 0.036, 0.052 - 0.030
+    clearance = math.inf
+    crossed = False
+    for frame in held:
+        pose = frame["bodies"][i]
+        offset = abs(pose[axis] - across)
+        if offset > depth + radius:
+            continue
+        crossed |= offset < 0.025
+        edge = width / 2 - intrude - abs(pose[1 - axis] - along)
+        if gate is not None:
+            edge = min(edge, frame["bodies"][gate][2] - pose[2])
+        clearance = min(clearance, edge - radius)
+    check(crossed and clearance > 0, f"missing or obstructed crossing of {GEMS[i]}")
+    return clearance
+
+
 def verify_carries(game, key, seed):
     """Trace each object between verified lift and release, independently of the score."""
     frames, events = game["frames"], game["report"]["events"]
@@ -385,23 +422,14 @@ def verify_carries(game, key, seed):
         steps = [math.dist(a, b) for a, b in zip(xy, xy[1:])]  # noqa: RUF007
         path = sum(steps)
         check(path > 2 and max(steps) < 0.04, who + " discontinuous carry")
-        if i in (2, 3):
-            x, y, width = layout["wings"][i % 2]
-            check(
-                any(abs(y - v) < 0.025 and abs(x - u) < width / 2 for u, v in xy),
-                who + " missed guarded grate",
-            )
-        else:
-            passage = ("bypass" if key == "bypass" else "gate_a") if i < 2 else "gate_c"
-            x, y, width = layout["doors"][passage]
-            check(
-                any(abs(x - u) < 0.025 and abs(y - v) < width / 2 for u, v in xy),
-                who + " missed passage",
-            )
+        clearance = passage_clearance(layout, i, held, key)
         centre = layout["stations"][basin]
-        landed = [f for f in frames if rest["t"] - 0.23 <= f["t"] <= rest["t"]]
+        landed = [f for f in frames if rest["t"] - 0.23 <= f["t"] < rest["t"]]
+        credited = [f for f in frames if f["t"] >= rest["t"]]
         check(
             len(landed) >= 4
+            and credited
+            and all(gem in f["hud"]["gems"] for f in credited)
             and all(
                 seated(
                     f["bodies"][i],
@@ -411,7 +439,7 @@ def verify_carries(game, key, seed):
                     f["contacts"][i][7 + i],
                     numbers,
                 )
-                for f in [*landed, frames[-1]]
+                for f in [*landed, *credited]
             ),
             who + " unsupported or disturbed deposit",
         )
@@ -425,6 +453,10 @@ def verify_carries(game, key, seed):
             "deposit_s": rest["t"],
             "bilateral_samples": len(held),
             "travel_m": round(path, 4),
+            "clearance_m": round(clearance, 5),
+            "supported_samples": len(credited),
+            "min_bed_N": min(f["contacts"][i][7 + i] for f in credited),
+            "max_pad_N": max(max(f["contacts"][i][:4]) for f in credited),
             "gap_mm": let_go["gap_mm"],
             "error_mm": rest["error_mm"],
             "bed_N": rest["bed_N"],
@@ -790,6 +822,10 @@ def main():
                 for col in ("bed_N", "pad_N", "error_mm", "speed_mm_s")
             )
             and float(d["travel_m"]) > 2
+            and float(d["clearance_m"]) > 0
+            and int(d["supported_samples"]) > 0
+            and float(d["min_bed_N"]) >= value("support_N")
+            and float(d["max_pad_N"]) < value("finger_contact")
             and landed["t"] == float(d["deposit_s"])
             and landed["basin"] == d["basin"],
             "stale transport ledger",

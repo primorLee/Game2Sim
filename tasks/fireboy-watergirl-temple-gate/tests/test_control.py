@@ -4,7 +4,6 @@ import csv
 import math
 import unittest
 from pathlib import Path
-from types import SimpleNamespace
 
 from env.calibrate_time import BUILD, limit
 from env.controls import Controller, instruction, tool
@@ -21,16 +20,23 @@ from env.robot import (
     posture,
 )
 from env.rules import ROBOTS, value
-from env.skills import Panda, ramp
+from env.skills import ZERO, Command, Panda, ramp
 
 
 class Reference:
     def __init__(self):
         self.starts = [initial(xy) for xy in build(20)["robots"]]
-        self._commands = [SimpleNamespace(q=q) for q in self.starts]
+        self._commands = [Command(q, ZERO, "idle") for q in self.starts]
+        self.pandas = [
+            Panda(build(20), i, lambda r=r: self.q[r]) for i, r in enumerate(ROBOTS)
+        ]
         self.q = dict(zip(ROBOTS, self.starts))
         self.ticks = 0
         self.over = False
+
+    def _advance(self, commands):
+        self._commands = commands
+        self.step({r: (c.q, c.dq) for r, c in zip(ROBOTS, commands)})
 
     def step(self, commands):
         self.ticks += 1
@@ -68,6 +74,60 @@ class Commands(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 policy.step(command)
+
+    def test_unreachable_intermediate_pose_rejects_both_motions_before_advancing(self):
+        env = Reference()
+        team = Controller(env, render=False)
+        a, b = ROBOTS
+        team.call({b: {"action": "tool", "z": 0.65, "reach": 0.28}})
+        # The other endpoint is legal. A straight descent would hit the elbow limit.
+        posture(*env.q[b][:3], z=0.35, reach=0.28)
+        with self.assertRaises(ValueError):
+            posture(*env.q[b][:3], z=0.50, reach=0.28)
+
+        def snapshot():
+            return (
+                env.ticks,
+                team.observe(),
+                [(p.q, p.z, p.reach, p.action) for p in env.pandas],
+            )
+
+        before = snapshot()
+        with self.assertRaises(ValueError):
+            team.call(
+                {
+                    a: {"action": "grip", "gap": 0.01},
+                    b: {"action": "tool", "z": 0.35, "reach": 0.28},
+                }
+            )
+        self.assertEqual(snapshot(), before)
+        team.call({b: {"action": "tool", "z": 0.35, "reach": 0.45}})
+        self.assertEqual(env.pandas[1].z, 0.35)
+
+    def test_invalid_first_request_does_not_lock_mode_or_change_action(self):
+        env = Reference()
+        team = Controller(env, render=False)
+        with self.assertRaises(ValueError):
+            team.call(
+                {
+                    ROBOTS[0]: {"action": "grip", "gap": 0.02},
+                    ROBOTS[1]: {"action": "tool", "z": 0.05, "reach": 0.76},
+                }
+            )
+        self.assertEqual([p.action for p in env.pandas], ["idle", "idle"])
+        self.assertEqual(env.ticks, 0)
+        team.step({ROBOTS[1]: env.starts[1]})
+        self.assertEqual(env.ticks, 10)
+
+    def test_tool_budget_consumes_only_whole_motor_ticks(self):
+        env = Reference()
+        team = Controller(env, render=False)
+        with self.assertRaises(ValueError):
+            team.step({ROBOTS[1]: [1.0]})
+        for budget, expected in [(0.07, 7), (0.075, 7), (0.29, 29)]:
+            before = env.ticks
+            team.call({ROBOTS[0]: {"action": "hold", "seconds": 1}}, budget_s=budget)
+            self.assertEqual(env.ticks - before, expected)
 
     def test_tool_uses_numeric_targets(self):
         m = build(4)

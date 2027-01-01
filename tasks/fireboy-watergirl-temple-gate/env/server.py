@@ -9,7 +9,7 @@ import zlib
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 from env.controls import Controller, instruction
-from env.robot import JOINTS
+from env.robot import CONTROL_S, JOINTS
 from env.rules import ROBOTS
 
 EYES = ("fire_head", "fire_wrist", "water_head", "water_wrist")
@@ -19,7 +19,7 @@ RANGES = {
     "drive": {"ahead": (-8, 8), "left": (-8, 8), "turn": (-math.pi, math.pi)},
     "tool": {"z": (0.05, 1.20), "reach": (0.28, 0.76)},
     "grip": {"gap": (0, 0.08)},
-    "hold": {"seconds": (0.01, 30)},
+    "hold": {"seconds": (CONTROL_S, 30)},
 }
 
 
@@ -57,12 +57,13 @@ def tools():
             "name": "act",
             "description": "One simultaneous motion per named robot. Omitted robots hold. Drive in body axes "
             "(ahead, left in metres, turn in radians). Set downward grip centre z above floor "
-            "and reach from column in metres. Grip gap is full width in metres. Hold in seconds. "
-            "Calls stop at budget_s (default 10).",
+            "and reach from column in metres. The full path must fit arm joint limits. "
+            "Grip gap is full width in metres. Hold in seconds. Calls use whole 10 ms ticks "
+            "within budget_s (default 10). An invalid motion cancels both commands.",
             "parameters": {
                 **parameters,
                 "properties": {
-                    "budget_s": number((0.01, 30)),
+                    "budget_s": number((CONTROL_S, 30)),
                     **{r: {"oneOf": actions} for r in ROBOTS},
                 },
             },
@@ -186,7 +187,7 @@ class Session:
         if mode == "act":
             if set(args) - named - {"budget_s"}:
                 raise ValueError
-            budget = bounded(args.get("budget_s", 10), (0.01, 30))
+            budget = bounded(args.get("budget_s", 10), (CONTROL_S, 30))
             actions = {r: self._motion(r, args[r]) for r in ROBOTS if r in named}
             answer = self.policy.call(actions, budget_s=budget)
         else:

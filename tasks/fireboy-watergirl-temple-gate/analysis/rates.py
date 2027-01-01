@@ -33,11 +33,13 @@ def job(key):
 
 
 def collect():
+    revision = rows(OUT / "trials.csv")[0]["commit"]
     for seed in SEEDS:
         for hz in RATES:
             r = json.loads((RECORDS / f"substeps-{seed}-{hz}hz.json").read_text())
             check(
-                r["seed"] == seed
+                r["revision"].startswith(revision)
+                and r["seed"] == seed
                 and r["physics_dt"] == 1 / hz
                 and r["steps"] == round(r["seconds"] * hz)
                 and r["max_hand_frame_disagreement_m"] < 0.000005,

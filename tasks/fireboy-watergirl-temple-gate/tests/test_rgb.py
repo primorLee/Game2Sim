@@ -73,6 +73,34 @@ class LivePolicy(unittest.TestCase):
                         first["pictures"]["fire_head"], second["pictures"]["fire_head"]
                     )
                     self.assertEqual(request(port, "/summary")[1]["calls"], 1)
+
+                    # An intermediate pose violates a joint limit despite two
+                    # reachable endpoints. Neither teammate may move on rejection.
+                    def act(commands):
+                        return request(
+                            port, "/call", {"name": "act", "arguments": commands}
+                        )
+
+                    arm = {"action": "tool", "reach": 0.28, "z": 0.65}
+                    code, before = act({ROBOTS[1]: arm})
+                    self.assertEqual(code, 200)
+                    code, error = act(
+                        {ROBOTS[0]: args[ROBOTS[0]], ROBOTS[1]: dict(arm, z=0.35)}
+                    )
+                    self.assertEqual(code, 400)
+                    self.assertEqual(set(error), {"error"})
+                    self.assertEqual(request(port, "/summary")[1]["calls"], 2)
+                    code, after = act({ROBOTS[1]: {"action": "hold", "seconds": 0.1}})
+                    self.assertEqual(code, 200)
+                    self.assertAlmostEqual(
+                        after["data"]["hud"]["clock"] - before["data"]["hud"]["clock"],
+                        0.1,
+                    )
+                    self.assertAlmostEqual(
+                        before["data"]["robots"][ROBOTS[0]]["q"][0],
+                        after["data"]["robots"][ROBOTS[0]]["q"][0],
+                        delta=0.001,
+                    )
                     self.assertEqual(
                         request(port, "/call", {"name": "reveal", "arguments": {}})[0],
                         400,

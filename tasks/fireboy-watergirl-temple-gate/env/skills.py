@@ -25,6 +25,13 @@ def ease(u):
     return u**3 * (10 + u * (-15 + 6 * u))
 
 
+def blend_samples(seconds):
+    """Quintic blend sampled once per motor command, including the endpoint."""
+    steps = max(1, ceil(seconds / CONTROL_S))
+    for k in range(1, steps + 1):
+        yield ease(k / steps)
+
+
 def ramp(length, speed, acceleration):
     """Trapezoid with bounded acceleration, exact end and zero speed at both ends."""
     if length < 1e-7:
@@ -63,24 +70,30 @@ class Panda:
             yield Command(self.q, ZERO, action or self.action)
 
     def _blend(self, seconds, func):
-        steps = max(1, ceil(seconds / CONTROL_S))
-        for k in range(1, steps + 1):
-            yield self._command(func(ease(k / steps)))
+        for u in blend_samples(seconds):
+            yield self._command(func(u))
 
     def _tool(self, z, reach=REACH, minimum=0.36):
+        """Solve the full path before either robot moves. Even reachable endpoints
+        can straddle a joint limit near the column. Commit only consumed samples.
+        """
         start, r = self.z, self.reach
         delta = dist((start, r), (z, reach))
+        seconds = max(minimum, 1.875 * delta / 0.47, sqrt(5.774 * delta / 2.1))
+        path = []
+        for u in blend_samples(seconds):
+            h, radius = start + (z - start) * u, r + (reach - r) * u
+            q = posture(*self.q[:3], h, self.q[-1], radius)
+            path.append((h, radius, q))
 
-        def at(u):
-            self.z = start + (z - start) * u
-            self.reach = r + (reach - r) * u
-            return posture(*self.q[:3], self.z, self.q[-1], self.reach)
+        def move():
+            for h, radius, q in path:
+                self.z, self.reach = h, radius
+                yield self._command(q)
+            self.z, self.reach = z, reach
+            yield from self.wait(0.10)
 
-        yield from self._blend(
-            max(minimum, 1.875 * delta / 0.47, sqrt(5.774 * delta / 2.1)), at
-        )
-        self.z, self.reach = z, reach
-        yield from self.wait(0.10)
+        return move()
 
     def _fingers(self, gap):
         start = self.q[-1]

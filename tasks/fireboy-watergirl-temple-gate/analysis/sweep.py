@@ -63,6 +63,10 @@ def measure(seed, official, commit, simulate, directory):
         "deposits": len(carries),
         "transport_m": round(sum(d["travel_m"] for d in carries), 4),
         "max_error_mm": max(d["error_mm"] for d in carries),
+        "min_clearance_m": min(d["clearance_m"] for d in carries),
+        "supported_samples": sum(d["supported_samples"] for d in carries),
+        "min_bed_N": min(d["min_bed_N"] for d in carries),
+        "max_pad_N": max(d["max_pad_N"] for d in carries),
         "sha256": sha,
     }
 
@@ -149,12 +153,21 @@ def main():
             and int(r["source_score"]) == 8
             and 0 < float(r["seconds"]) < value("time_limit")
             and float(r["transport_m"]) > 2 * len(GEMS)
-            and 0 <= float(r["max_error_mm"]) < 3,
+            and 0 <= float(r["max_error_mm"]) < 3
+            and float(r["min_clearance_m"]) > 0
+            and int(r["supported_samples"]) > 0
+            and float(r["min_bed_N"]) >= value("support_N")
+            and float(r["max_pad_N"]) < value("finger_contact"),
             f"survey result {i}",
         )
     times = [float(r["seconds"]) for r in data]
     print(
         f"{len(data)} complete, {len(data) * len(GEMS)} deposits. Mean {mean(times):.3f} s, range {min(times):.3f} to {max(times):.3f} s."
+    )
+    print(
+        f"{sum(int(r['supported_samples']) for r in data):,} post-deposit samples. "
+        f"Minimum bed load {min(float(r['min_bed_N']) for r in data):.3f} N. "
+        f"Minimum crystal clearance at openings {min(float(r['min_clearance_m']) for r in data):.3f} m."
     )
 
 
