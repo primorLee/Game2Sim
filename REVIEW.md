@@ -1,6 +1,26 @@
 # Review a task
 
-Record two reviews against the same commit. Aim to give a first answer within three days after the pull request is marked as ready, and a decision within two weeks. A reviewer who writes both reviews of a task earns 2 [points](AUTHORSHIP.md#points). A reviewer should be independent of the submitted implementation. If a maintainer wrote the task, assign an outside reviewer. Read untrusted code before you run it, and use an isolated test environment without credentials.
+Record two reviews against the same commit. Aim to give a first answer within three days after the pull request is marked as ready, and a decision within two weeks. A reviewer who writes both reviews of a task earns 2 [points](AUTHORSHIP.md#points), or 1 for a [first review](#who-can-review). A reviewer should be independent of the submitted implementation. If a maintainer wrote the task, assign an outside reviewer. Read untrusted code before you run it, and use an isolated test environment without credentials.
+
+## Who can review
+
+1. **Authors of an accepted task** can review at once.
+2. **If you are still building your first task,** and we have confirmed your proposal or you have opened a pull request with it, start with a first review. A maintainer checks it against the pull request. If it holds, it earns 1 point. From then on you review on your own, and each review earns 2 points.
+3. **Everybody else** starts with [a proposal](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md).
+
+Say in the [discussions](https://github.com/primorLee/Game2Sim/discussions) which simulators you can run and on which computer. A maintainer then assigns you a task.
+
+**A review counts if you**
+
+- replayed at least one trial that wins and one that loses on your own computer, and wrote down the commit, the machine, and the results,
+- opened the source of every rule,
+- counted the scored sub-goals and the kinds of action,
+- watched both videos, opened one of the recordings, and said whether the scene looks as real as [a task needs](CONTRIBUTING.md#what-a-task-needs),
+- came to a decision of your own, with reasons. An AI assistant may help, if you say what it did.
+
+**Do not review** your own tasks, tasks of your team or lab, or tasks of the same game as yours. Two people do not review each other's tasks.
+
+When you review on your own, we do not repeat your work. A maintainer reads your decision, watches the videos, and merges. A review that was written without this work earns nothing, and its author no longer reviews. If you have not given a first answer three days after you took a task, we pass it on.
 
 ## Review A · Reproduction
 
@@ -21,7 +41,7 @@ If `on_github` in `task.json` is `null`, a reviewer plays the trials:
 - Confirm that the winning and losing plans use the same low-level skills and differ in one decision. Switch the tested rule off and replay the losing plan with the same seeds. When rules cannot be separated, test each part on its own.
 - If the task offers many layouts, scan them again, and play a few seeds that the authors did not report.
 - Count the scored sub-goals and the kinds of action of the winning plan in its traces. [A task needs](CONTRIBUTING.md#what-a-task-needs) at least five sub-goals and three kinds in every trial, and at least 16 seeds.
-- Watch both videos, check that the scene looks as real as [a task needs](CONTRIBUTING.md#what-a-task-needs), and open one of the uploaded recordings. Check that a model can play the task in the way the README describes.
+- Watch both videos, check that the robot exists and that the scene looks as real as [a task needs](CONTRIBUTING.md#what-a-task-needs), and open one of the uploaded recordings. Check that a model can play the task in the way the README describes.
 - For basic manipulation, require the winning plan and the shortcut check. Record why the other checks do not apply. Such a task may be shorter, and it earns half the points.
 
 ## Decision
