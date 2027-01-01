@@ -7,8 +7,8 @@ A contribution is one part of a video game, rebuilt as a robot task that others 
 | [1. Claim](#1-claim-one-part-of-a-game) | Open a proposal, so that others see what you build | Say whether the part fits. We aim to answer within a week |
 | [2. Build](#2-build-the-task) | Build the task folder with the Skill | Answer questions in the issue |
 | [3. Check](#3-check-it) | Run the three checks | The same script runs on GitHub for every pull request |
-| [4. Pull request](#4-open-a-pull-request) | Open a draft early, and mark it ready when the checker finds no problem | GitHub plays your trials again, and a reviewer checks what the task measures. We aim to start within two weeks |
-| [5. Merge](#5-after-the-merge) | Agree to the final version | Merge, credit you by name, and add you to the authors of the paper |
+| [4. Pull request](#4-open-a-pull-request) | Open a draft early, and mark it ready when the checker finds no problem | GitHub plays your trials again, and a reviewer checks what the task measures. We aim to give a first answer within three days and to decide within two weeks |
+| [5. Merge](#5-after-the-merge) | Agree to the final version | Merge, credit you by name, and count your [points](AUTHORSHIP.md#points) for the paper |
 
 ## Before you start
 
@@ -58,6 +58,15 @@ Go on in the same folder with step 3 of the Skill. The folder [`repo-arctic-stat
 | `results/` | `trials.csv` and the trace of every trial |
 
 State the units, and keep the score of the game apart from any score you add. Leave out passwords, private data, and the files of the game, such as its models, pictures, sounds, and code. Numbers of its rules are welcome when `RULES.md` says where they come from.
+
+### What a task needs
+
+- **Length.** In every trial, the winning plan completes at least five scored sub-goals and uses at least three kinds of action. A scored sub-goal is an event that the rules of the game score or that brings the level closer to its end, such as a delivered item, a served dish, or an opened door. Each time it happens counts. Kinds of action are, for example, driving, grasping, placing, pushing, pulling, opening, pressing, pouring, cutting, wiping, climbing, and handing over. The README names both numbers. A task of basic manipulation may be shorter, and it earns half the [points](AUTHORSHIP.md#points).
+- **Seeds.** At least 16, declared in `task.json`.
+- **Scene.** The finished task shows a place that looks as real as possible, with its surroundings, light, and materials. You build only the scene of your part, not the whole game. Plain colored blocks on an empty floor are fine while you build. Finish one corner first and post a picture of it in your issue, so that we can tell you whether it is enough before you do the rest. [The look](skills/game2sim/references/scene.md#the-look) shows how.
+- **Videos.** Both are 720p or larger, and at most five minutes long after you speed them up. The main picture has the view of a player of the game, and a small picture in a corner shows a camera of the robot. The score, the plan, the seed, and the speed factor are on the screen.
+- **Recordings.** Upload the full recording of one trial for every seed to your dataset, whether it was won or lost. It is the file that [step 8 of the Skill](skills/game2sim/references/report.md#record-while-playing-render-later) writes, with the poses, the joints, the contacts, the score, the events, and the actions.
+- **A way in for a model.** A model has to be able to play the task. It gets at least one camera picture and the numbers that the game shows, and it acts through tools. The README says how. You do not have to run a model yourself.
 
 ### Large files
 
@@ -112,7 +121,7 @@ When `check_task.py` reports no problem, mark the pull request as ready for revi
 
 The repository uses the [Apache License 2.0](LICENSE). By opening a pull request, you agree to publish your work under it. You keep your copyright. Assets of other people keep their own license, and `ASSETS.md` names it.
 
-Two reviews follow, and the [review criteria](REVIEW.md) say what they look at:
+Two reviews follow, and the [review criteria](REVIEW.md) say what they look at. We aim to give a first answer within three days and to decide within two weeks.
 
 - **Do the trials repeat?** GitHub sets up your simulator on a new computer, plays every trial again, and compares how each one ends with your table. `on_github` in `task.json` [says how](skills/game2sim/references/testing.md#tests-on-github). If your simulator needs a graphics card, write `null` there, and a reviewer plays the trials.
 - **Does the task measure what it should?** A reviewer checks the rules, their sources, and the shortcut.
@@ -123,7 +132,7 @@ The answer is **accept**, **revise**, **defer**, or **decline**, with reasons.
 
 Your task has its own folder in [`tasks/`](tasks) with your names on it, and people cite it with its authors, title, repository path, and release commit. You stay the contact for it. If something breaks later, we open an issue and ask you first.
 
-With the merge, up to three people per task become co-authors of the paper. Send the name, affiliation, and email address of each of them to [lwz2077950009@outlook.com](mailto:lwz2077950009@outlook.com). Before the next version goes to arXiv, we send the text to these addresses, and every author confirms it. The [authorship policy](AUTHORSHIP.md) has the details.
+With the merge, up to three people per task get its points. A task gives 6, which is enough to be a co-author of the paper, and basic manipulation gives 3. Send the name, affiliation, and email address of each of them to [lwz2077950009@outlook.com](mailto:lwz2077950009@outlook.com). Before the next version goes out, we send the text to these addresses, and every author confirms it. The [authorship policy](AUTHORSHIP.md) has the points, the rounds, and the details.
 
 ## Then grow it
 

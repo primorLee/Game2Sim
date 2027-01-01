@@ -17,6 +17,7 @@ labels: proposed
 - What makes it hard, and what you leave out of the game:
 - When it counts as success, as failure, and as a timeout:
 - How long one round takes, and what changes from seed to seed:
+- Scored sub-goals and kinds of action of the winning plan in one round, see [what a task needs](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md#what-a-task-needs):
 
 ## Rules and robot
 

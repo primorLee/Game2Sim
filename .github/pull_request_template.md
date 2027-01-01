@@ -11,6 +11,8 @@
 - The fastest way to repeat one trial, such as `run_trials.py tasks/<task-id> --replay --only win --seeds 0`, with the time it takes and the hardware it needs:
 - Commands for the winning plan, the losing plan, the losing plan with the tested rule off, and the shortcut, as they apply:
 - Links to two videos, a win and a loss (for basic manipulation, a win and the shortcut):
+- Link to the recordings, one trial for every seed:
+- Scored sub-goals and kinds of action of the winning plan in one trial:
 - What was checked in the original game, and what is not verified yet:
 
 ## Checks

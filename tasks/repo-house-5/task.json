@@ -1,0 +1,15 @@
+{
+  "id": "repo-house-5",
+  "game": "R.E.P.O.",
+  "part": "Bring 70 percent of all goods in a house of 26 rooms to five docks without letting anything fall",
+  "ability": "Careful handling",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "Isaac Sim 5.1.0 with Isaac Lab 2.3.2",
+  "trial": "env.trial:run",
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "plans": {"win": "straight_to_the_cart", "lose": "let_it_fall", "shortcut": "one_dock"},
+  "tested_rule": "knocks_cost",
+  "why_no_rule_off": "",
+  "prohibited_events": ["through_a_wall"],
+  "on_github": null
+}

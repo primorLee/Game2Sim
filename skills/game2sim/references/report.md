@@ -6,6 +6,8 @@ Write the full state to a file during every trial: all poses, all joints, camera
 
 You can then make videos and maps and find most faults from this file. You can choose the camera afterward, render on another machine, and repeat a picture without playing again.
 
+A task for the repository also hands in the recording of one trial for every seed, won or lost. Upload them to the dataset with your large files, and link them in the README.
+
 ## The videos
 
 A submission has two videos.
@@ -15,7 +17,9 @@ A submission has two videos.
 | A win | One whole trial, from the kind of view that a player of the game has |
 | A loss | A trial that ends by the rule you test, with the moment at which it is decided. For basic manipulation, show the shortcut and what it scores |
 
-- Take real trials from the table, and name the plan and the seed in the picture or the file name.
+- Make both 720p or larger, and at most five minutes long after you speed them up.
+- Put a small picture from a camera of the robot into a corner of the main picture.
+- Take real trials from the table, and show the score, the plan, and the seed on the screen.
 - Show at least one accident if the task has any. A video without a mistake does not show that the rules work.
 - Speed up the long drives. Go back to normal speed two seconds before anything that matters, and write the factor on the screen.
 - Try the whole chain on five seconds first: play, render, cut, label. Then start the long render.

@@ -1,0 +1,8 @@
+# Isaac Lab brings Isaac Sim, torch, and warp. Install it first, see the README.
+# These are the versions that played the trials and made the films, with Python 3.11.
+#   isaacsim 5.1.0, Isaac Lab 2.3.2 (its package isaaclab calls itself 0.54.2), torch 2.7.0+cu128, warp-lang 1.20.1
+numpy==1.26.0
+scipy==1.15.3
+pillow==11.3.0
+matplotlib==3.10.3
+# To make films you also need ffmpeg, https://ffmpeg.org/download.html

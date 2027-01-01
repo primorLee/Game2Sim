@@ -27,14 +27,14 @@ New games bring their own goals and rules. New levels bring new difficulties. Ne
 
 **Turn your favorite video game into a robotics benchmark.**
 
-We invite researchers and developers to build tasks for Game2Sim. **If your task is accepted, you are a co-author of the paper.** The [authorship policy](AUTHORSHIP.md) has the details.
+We invite researchers and developers to build tasks for Game2Sim. **If your task is accepted, you are a co-author of the paper.** Credit is counted in points, and reviewing the tasks of others earns points too. Round 1 closes on 14 January 2027 and has lower bars. Round 2 closes on 31 January. The [authorship policy](AUTHORSHIP.md) has the details.
 
 One game is built and two are next. The other 50 are waiting in the [catalog](CATALOG.md).
 
 1. **Claim.** Pick a game, or bring your own. Write down the rules of one part of it and choose the robot, which are the first two steps of the [Skill](skills/game2sim/SKILL.md). Then [propose this part](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md), so that others see what you build. Several teams may build the same part, and the first to finish it gets it.
 2. **Build.** The other steps of the Skill lead you and your AI assistant to a tested task. A laptop is enough for many simulators, and you do not have to train a policy.
-3. **Review.** Open a pull request. GitHub plays your trials again by itself, and a reviewer checks what the task measures. The [review criteria](REVIEW.md) say how.
-4. **Merge.** The task joins the repository with your names on it, and you join the authors of the next version of the paper on arXiv.
+3. **Review.** Open a pull request. GitHub plays your trials again by itself, and a reviewer checks what the task measures. We aim to give a first answer within three days. The [review criteria](REVIEW.md) say how.
+4. **Merge.** The task joins the repository with your names on it, and you join the authors of the next version of the paper.
 
 The [contribution guide](CONTRIBUTING.md) goes through every step. If this is new to you, start with one of the [two starter ideas](STARTER_IDEAS.md).
 
@@ -81,14 +81,14 @@ On Ubuntu and macOS, write `python3`.
 | | |
 |---|---|
 | [`skills/game2sim/`](skills/game2sim) | The Skill, with its reference pages, scripts, and the template of a task folder |
-| [`tasks/`](tasks) | Accepted tasks. The first one is an [arctic station from R.E.P.O.](tasks/repo-arctic-station) |
+| [`tasks/`](tasks) | Accepted tasks. The first ten are levels of R.E.P.O. |
 | [`examples/parcels-toy/`](examples/parcels-toy) | A small worked example without a simulator |
 | [`CATALOG.md`](CATALOG.md) | 53 games, with the ability each one tests, a part to start with, and the robot we suggest |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | From the claim to the pull request |
 | [`AUTHORSHIP.md`](AUTHORSHIP.md) | Credit and authorship |
 | [`REVIEW.md`](REVIEW.md) | What we check before a merge |
 
-So far only scripts have played our ten R.E.P.O. levels. The arctic station is one of them. The other nine will follow as tasks of their own.
+So far only scripts have played our ten R.E.P.O. levels. All of them are in [`tasks/`](tasks).
 
 ## Contact
 
