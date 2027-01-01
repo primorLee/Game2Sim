@@ -27,8 +27,13 @@ class ToolsOnly(unittest.TestCase):
         self.assertEqual(seen["image"].shape, (180, 320, 3))
         self.assertEqual(seen["ticket"], ["bun", "patty", "cheese", "tomato"])
         self.assertFalse([p for p in PLACES if any(n in p for n in L.NAMES)])    # no place names a food: the agent has to look
-        self.assertIn("no patty", tools.call("pick", {"food": "patty"})["said"])
-        self.assertIn("empty", tools.call("place_on_tray", {})["said"])
+        # a pick where no food lies still moves and takes time, and the fingers feel nothing: no free oracle
+        t0 = task.game.seconds
+        blind = tools.call("pick", {"food": "patty"})
+        self.assertFalse(blind["closed_on_something"])
+        self.assertGreater(task.game.seconds - t0, 3.0)
+        self.assertNotIn("holding", blind)
+        self.assertIn("no place of the tray", tools.call("place_on_tray", {})["said"])     # from the robot's own pose
         self.assertIn("no bell", tools.call("press", {"button": "bell"})["said"])
         # switch the stove on, and lay the patty on the griddle
         self.assertTrue(tools.call("go", {"place": "stove"})["done"])
@@ -38,8 +43,7 @@ class ToolsOnly(unittest.TestCase):
         slot = {f["name"]: f["slot"] for f in task.layout["food"]}
         self.assertTrue(tools.call("go", {"place": f"pantry:{slot['patty']}"})["done"])
         self.assertIn("patty", tools.call("look", {"camera": "robot_head"})["seen"])
-        self.assertIn("no bun", tools.call("pick", {"food": "bun"})["said"])
-        self.assertTrue(tools.call("pick", {"food": "patty"})["done"])
+        self.assertTrue(tools.call("pick", {"food": "patty"})["closed_on_something"])
         self.assertEqual(task.hud()["holding"], ["patty"])
         self.assertIn("no griddle", tools.call("place_on_griddle", {})["said"])
         tools.call("go", {"place": "stove"})
@@ -55,7 +59,7 @@ class ToolsOnly(unittest.TestCase):
         for spot, food in enumerate(("bun", "cheese", "tomato"), start=1):
             place = slot[food]
             tools.call("go", {"place": f"pantry:{place}"})
-            self.assertTrue(tools.call("pick", {"food": food})["done"], food)
+            self.assertTrue(tools.call("pick", {"food": food})["closed_on_something"], food)
             tools.call("go", {"place": f"pass:spot{spot}"})
             self.assertTrue(tools.call("place_on_tray", {})["done"], food)
         tools.call("wait", {"seconds": 1})

@@ -13,9 +13,10 @@ person would notice, and never whether a grip holds or where a food lies. The ag
     go(place)                      drives to a place in front of a counter: start, pantry:0 .. pantry:5 (the six
                                    places of the pantry counter, from south to north), stove,
                                    pass:spot0 .. pass:spot3 (the four places of the tray), pass:bell
-    pick(food)                     grips that food, if it lies in front of the hand
-    place_on_griddle()             lays the food in the hand on the griddle, when the robot stands at the stove
-    place_on_tray()                lays the food in the hand on the place of the tray in front of the robot
+    pick(food)                     reaches, grips, and lifts in front of the hand, and says what the fingers feel (their
+                                   gap). It always moves and takes time, whether the food lies there or not
+    place_on_griddle()             lays what the hand holds on the griddle and opens, when the robot stands at the stove
+    place_on_tray()                the same on the place of the tray in front of the robot
     press(button)                  pushes the stove switch or the service bell, when the robot stands at it
     release()                      opens the hand, wherever it is
     wait(seconds)                  stands still, at most 30 s
@@ -42,11 +43,11 @@ TOOLS = [
     {"name": "go", "description": "Drive to a place in front of a counter. pantry:0 to pantry:5 are the six places of the pantry counter, from south to north; "
                                   "stove stands at the griddle and its switch; pass:spot0 to pass:spot3 at the four places of the tray; pass:bell at the bell.",
      "input_schema": {"type": "object", "properties": {"place": {"type": "string", "enum": PLACES}}, "required": ["place"]}},
-    {"name": "pick", "description": "Grip a food that lies on the counter in front of the hand and lift it. Says whether the fingers closed on something.",
+    {"name": "pick", "description": "Reach in front of the hand for that food, grip, and lift. It always moves and takes time. Says what the fingers feel: whether the hand is closed and the gap between the fingers in mm.",
      "input_schema": {"type": "object", "properties": {"food": {"type": "string", "enum": list(L.NAMES)}}, "required": ["food"]}},
-    {"name": "place_on_griddle", "description": "Lay the food in the hand on the griddle. The robot has to stand at the stove.",
+    {"name": "place_on_griddle", "description": "Lay what the hand holds on the griddle and open the hand. The robot has to stand at the stove.",
      "input_schema": {"type": "object", "properties": {}}},
-    {"name": "place_on_tray", "description": "Lay the food in the hand on the place of the tray in front of the robot. The robot has to stand at pass:spot0 to pass:spot3.",
+    {"name": "place_on_tray", "description": "Lay what the hand holds on the place of the tray in front of the robot and open the hand. The robot has to stand at pass:spot0 to pass:spot3.",
      "input_schema": {"type": "object", "properties": {}}},
     {"name": "press", "description": "Push a button: stove switches the griddle on or off (robot at the stove), bell serves the tray (robot at pass:bell).",
      "input_schema": {"type": "object", "properties": {"button": {"type": "string", "enum": ["stove", "bell"]}}, "required": ["button"]}},
@@ -105,8 +106,15 @@ class Tools:
         return None
 
     def _held(self):
+        """For the controller only, to know how high to put the hand down. Never told to the model."""
         held = self.task.hud()["holding"]
         return held[0] if held else None
+
+    def _fingers(self):
+        """What the robot feels itself, as proprioception: whether the last command closed the hand, and how far the fingers stand apart."""
+        from env.sim import GRIP_CLOSED
+
+        return {"hand_closed": self.sim.grip == GRIP_CLOSED, "finger_gap_mm": round(1000 * self.sim.gripper_width(), 1)}
 
     # --- tools ---
     def look(self, camera="robot_head"):
@@ -145,38 +153,45 @@ class Tools:
         return {"done": self._at(place) is not None}
 
     def pick(self, food):
+        """Reaches for the food where the hand works, grips, and lifts. It always moves and takes time, whether the
+        food is there or not, so it cannot be used to find food without looking. Returns what the fingers feel."""
         sim = self.sim
         if food not in sim.food:
             return {"error": f"no food {food}"}
-        if self._held():
-            return {"done": False, "said": "the hand is full"}
         x, y, yaw = sim.base_pose()
         hand = (x + L.REACH * math.cos(yaw), y + L.REACH * math.sin(yaw))     # where the arm works, in front of the base
         c = sim.food_pos(food)
-        if math.hypot(c[0] - hand[0], c[1] - hand[1]) > 0.08 or sim.food_up(food) < 0.9 or c[2] < L.COUNTER_Z:
-            return {"done": False, "said": f"no {food} in reach in front of the hand"}
-        closed = self.sk.pick(food)
+        if math.hypot(c[0] - hand[0], c[1] - hand[1]) <= 0.08 and sim.food_up(food) > 0.9 and c[2] > L.COUNTER_Z:
+            self.sk.pick(food)                  # the hand goes to the food that the camera shows there
+        else:                                   # a grasp at the place in front of the hand, at the height of that food
+            top = L.COUNTER_Z + 2 * L.half_height(food)
+            yaw_hand = yaw + math.pi / 2
+            self.sk.open(0.3)
+            self.sk.move_hand([hand[0], hand[1], top + 0.14], yaw_hand, speed=0.35, settle=0.5)
+            self.sk.move_hand([hand[0], hand[1], top - min(0.016, L.half_height(food))], yaw_hand, speed=0.10)
+            self.sk.close()
+            self.sk.move_hand([hand[0], hand[1], L.COUNTER_Z + 0.16], yaw_hand, speed=0.12, action="lifting")
         self.sk.tuck()
-        return {"done": closed}
+        felt = self._fingers()
+        return {"done": True, "closed_on_something": felt["finger_gap_mm"] > 10, **felt}
+
+    def _place(self, x, y, surface_z):
+        food = self._held() or "bun"           # the height of the hand for what it holds; with nothing, as for a bun
+        self.sk.place(food, x, y, surface_z)
+        return {"done": True, **self._fingers()}
 
     def place_on_griddle(self):
-        food = self._held()
-        if not food:
-            return {"done": False, "said": "the hand is empty"}
+        """Lays what the hand holds on the griddle and opens the hand. It moves the same way if the hand holds nothing."""
         if not self._at("stove"):
             return {"done": False, "said": "no griddle in front of the robot"}
-        self.sk.place(food, L.GRIDDLE[0], L.GRIDDLE[1], L.COUNTER_Z + L.GRIDDLE_T)
-        return {"done": True}
+        return self._place(L.GRIDDLE[0], L.GRIDDLE[1], L.COUNTER_Z + L.GRIDDLE_T)
 
     def place_on_tray(self):
-        food = self._held()
-        if not food:
-            return {"done": False, "said": "the hand is empty"}
+        """Lays what the hand holds on the place of the tray in front of the robot. It moves the same way if the hand holds nothing."""
         spot = self._at(*[f"pass:spot{k}" for k in range(len(L.TRAY_SPOTS))])
         if not spot:
             return {"done": False, "said": "no place of the tray in front of the robot"}
-        self.sk.place(food, L.TRAY[0], L.TRAY_SPOTS[int(spot[-1])], L.COUNTER_Z + L.TRAY[4])
-        return {"done": True}
+        return self._place(L.TRAY[0], L.TRAY_SPOTS[int(spot[-1])], L.COUNTER_Z + L.TRAY[4])
 
     def press(self, button):
         where = {"stove": ("stove", L.STOVE_BUTTON), "bell": ("pass:bell", L.BELL)}
