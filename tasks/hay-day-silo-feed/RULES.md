@@ -2,16 +2,18 @@
 
 ## Kept, changed, left out
 
-Checked on 1 January 2027. This is an isolated order at a receiving station. It is possible to recover from a full silo in the full game. The station has no market, planting, upgrades, cancellation or discard actions.
+Sources checked on 1–2 January 2027. The client version was not independently verified. This is an isolated order at a receiving station. It is possible to recover from a full silo in the full game. The station has no market, planting, upgrades, cancellation or discard actions.
 
 ## Rules
 
 | Mechanic | Evidence | Simulation and rationale |
 |---|---|---|
-| Crop storage differs from finished goods | [Supercell, storage](https://support.supercell.com/hay-day/en/articles/expanding-storage.html) | Only crops occupy the silo. Four usable units including the preload are an experimental choice. |
+| Crop storage differs from finished goods | [Supercell, storage](https://support.supercell.com/hay-day/en/articles/expanding-storage.html) | Only crops occupy the silo. We set four usable units including the preload so that only one of the last two lots fits before the next press. |
 | Ordinary two-unit lot | [Crop example](https://www.imore.com/hay-day-top-six-tips-tricks-and-cheats?pg=2), [harvest and storage guide](https://www.farmgamehub.com/en/guides/hay-day/beginner) | Each sealed packet adds two units of a single crop. No bonus yields. Whole-lot admission is a task convention. The comparison never attempts to receive two units with only one space left. |
-| Chicken feed | [Recipe](https://www.supercheats.com/hay-day/walkthrough/feeding-your-animals) | Each order consumes two wheat and one corn. Four wheat lots and two corn lots supply exactly four orders. |
-| Production queue | [Supercell, products and refunds](https://support.supercell.com/hay-day/en/articles/products.html) | Returning ingredients on cancellation motivates debiting at admission. Four available queue positions and a target of four are choices. The trial ends at order admission, before timed production and collection. |
+| Chicken feed | [SuperCheats](https://www.supercheats.com/hay-day/walkthrough/feeding-your-animals), [WebTech360](https://www.webtech360.com/detail/how-to-use-a-feed-mill-in-hay-day-124150.html) | Each order consumes two wheat and one corn. Four wheat lots and two corn lots supply exactly four orders. |
+| Production queue | [Supercell, products and refunds](https://support.supercell.com/hay-day/en/articles/products.html) | Returning ingredients on cancellation motivates debiting at admission. We give the mill four free queue positions for four batches so that the queue itself cannot block the order. The trial ends at order admission, before timed production and collection. |
+
+Both recipe guides give the same ingredient counts. SuperCheats lists five minutes for production and WebTech360 also describes a four-minute upgraded mill. Neither duration affects the order of intake or the score here.
 
 ## Scoring, start, and end
 

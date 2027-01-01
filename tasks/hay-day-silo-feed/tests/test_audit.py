@@ -59,6 +59,16 @@ class Evidence(unittest.TestCase):
                 with self.assertRaises(AssertionError):
                     audit.archive({**self.data, field: bad}, *self.inputs)
 
+    def test_camera_and_sensor_metadata(self):
+        import audit
+
+        for field in ("camera_parent", "camera_pos", "camera_quat", "sensor_columns"):
+            with self.subTest(field=field):
+                bad = self.data[field].copy()
+                bad[...] = 0
+                with self.assertRaises(AssertionError):
+                    audit.metadata({**self.data, field: bad}, None)
+
     def test_wrong_result_and_false_admission(self):
         import audit
 

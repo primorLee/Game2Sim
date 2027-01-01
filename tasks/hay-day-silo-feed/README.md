@@ -2,17 +2,17 @@
 
 A fixed Franka Emika Panda receives five crop lots for a feed mill. The two plans use the very same lots. With two wheat in stock, a second wheat lot strands the mill without room for corn. Waiting or moving faster cannot fix the stock balance. This tests intake order independently of recipe duration, item selection or a workday deadline.
 
-[Proposal #106](https://github.com/primorLee/Game2Sim/issues/106) · `hay-day-silo-feed` · Thinking ahead requested, classification pending. **Draft.** The scene is pending maintainer review.
+[Proposal #106](https://github.com/primorLee/Game2Sim/issues/106) · `hay-day-silo-feed` · Thinking ahead requested, classification pending. Submitted for maintainer review.
 
 ![Robot at work, lifting the front middle corn sack](media/preview/fabric.jpg)
 
 | Receiving station | Wrist camera |
 | --- | --- |
-| ![Full station](media/preview/front.jpg) | ![Gripper view](media/preview/wrist.jpg) |
+| ![Angled view of all five sacks](media/preview/overview.jpg) | ![Gripper view](media/preview/wrist.jpg) |
 
 All three cameras show seed 22 at 2.75 s (sample 55). Both fingertips touch the yellow corn sack. The front middle pad is empty and four sacks remain on the bench.
 
-[Bench detail](media/preview/detail.jpg) · [Arm at work](media/preview/overview.jpg) · [Wrist at the same instant](media/preview/wrist.jpg) · [Policy station view](media/preview/station.jpg)
+[Bench detail](media/preview/detail.jpg) · [Front view](media/preview/front.jpg) · [Wrist at the same instant](media/preview/wrist.jpg) · [Policy station view](media/preview/station.jpg)
 
 ## Task
 
@@ -61,8 +61,8 @@ After three deliveries the silo contains two wheat and the machine has queued tw
 
 The rule-only test enumerates every distinct crop order with immediate processing. Starting with wheat, 2 of 10 orders succeed. Starting with corn, 2 of 5 succeed. All 15 succeed without the capacity check. These are logical cases, separate from the physical trials.
 
-The [work log](NOTES.md) distinguishes development runs from the comparison. No game client or trained agent was run. Source mechanics are documented from published references. The original robot station is evaluated only in simulation.
+The [work log](NOTES.md) distinguishes development runs from the comparison. No game client or trained agent was run. Source mechanics are documented from published references. The arm handles rigid sacks. Cloth deformation, grain spillage and production after queue admission are outside the simulation.
 
 ## Work record
 
-ymping666 selected the task, directed development and reviewed the preview and results. Estimated human effort was about one hour, separate from simulation and rendering. Codex assisted with research, physics, scripts, tests and documentation. Final human sign-off and maintainer review remain open.
+ymping666 selected the task, directed development and reviewed the preview and results. Estimated human effort was about one hour, separate from simulation and rendering. Codex assisted with research, physics, scripts, tests and documentation. The contributor verified the AI-assisted work and agreed to release it under Apache 2.0. Maintainer review remains open.

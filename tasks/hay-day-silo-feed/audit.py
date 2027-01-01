@@ -117,6 +117,32 @@ def sensors(rows, events):
                 assert window[-1, 4] == 0
 
 
+def metadata(data, model):
+    """Validate the fixed and wrist cameras and the meaning of sensor rows."""
+    assert str(data["sensor_columns"]) == (
+        "tick slot air touch rest down depth_or_height dx dy speed spin"
+    )
+    bodies, parents = data["bodies"], data["camera_parent"]
+    pos, quat = data["camera_pos"], data["camera_quat"]
+    assert parents.ndim == 1 and np.issubdtype(parents.dtype, np.integer)
+    assert np.all((parents >= 0) & (parents < len(bodies)))
+    np.testing.assert_array_equal(bodies[parents], ["world"] * 6 + ["hand"])
+    assert pos.shape == (len(parents), 3) and np.isfinite(pos).all()
+    assert quat.shape == (len(parents), 4) and np.isfinite(quat).all()
+    np.testing.assert_allclose(np.linalg.norm(quat, axis=1), 1)
+    assert len(np.unique(pos, axis=0)) == len(parents)
+    if model is not None:
+        np.testing.assert_array_equal(parents, model.cam_bodyid)
+        np.testing.assert_allclose(pos, model.cam_pos, atol=1e-12, rtol=0)
+        np.testing.assert_allclose(quat, model.cam_quat, atol=1e-12, rtol=0)
+        np.testing.assert_array_equal(
+            bodies, [model.body(i).name for i in range(model.nbody)]
+        )
+        np.testing.assert_array_equal(
+            data["geom_names"], [model.geom(i).name for i in range(model.ngeom)]
+        )
+
+
 def contacts(data, model):
     pairs = data["contact_pairs"]
     offsets = data["contact_offsets"]
@@ -132,9 +158,10 @@ def contacts(data, model):
     fingers = data["bodies"][data["geom_bodies"]]
     bilateral = data["bilateral"]
     assert bilateral.shape == (len(offsets) - 1, 5)
-    assert bilateral.any(axis=0).sum() == len(
-        {e["slot"] for e in json.loads(str(data["events"])) if e["event"] == "lift"}
-    )
+    lifted = {
+        e["slot"] for e in json.loads(str(data["events"])) if e["event"] == "lift"
+    }
+    assert set(np.flatnonzero(bilateral.any(axis=0))) == lifted
     for slot in range(5):
         is_lot = names[pairs] == f"lot{slot}"
         hits = []
@@ -179,6 +206,7 @@ def archive(data, row, events, cfg, times, states, model):
     np.testing.assert_allclose(
         data["qpos"][0, 10:].reshape(5, 7)[:, :2], cfg["positions"], atol=0.0001
     )
+    metadata(data, model)
     sensors(data["sensors"], events)
     contacts(data, model)
 

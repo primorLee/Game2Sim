@@ -11,6 +11,28 @@ HAS_MODEL = (
     find_spec("mujoco") and HAS_MODEL, "needs MuJoCo and fetched Panda"
 )
 class Reset(unittest.TestCase):
+    def test_recorded_metadata_matches_model(self):
+        import numpy as np
+
+        import audit
+        from env.layout import layout
+        from env.scene import build
+
+        model = build(layout(1000))
+        path = Path(__file__).resolve().parents[1] / "dataset/win-1000.npz"
+        with np.load(path, allow_pickle=False) as archive:
+            data = dict(archive)
+        audit.metadata(data, model)
+        for field in ("camera_pos", "geom_names", "bodies"):
+            with self.subTest(field=field):
+                bad = data[field].copy()
+                if field == "camera_pos":
+                    bad[0, 0] += 0.001
+                else:
+                    bad[0] = "incorrect"
+                with self.assertRaises(AssertionError):
+                    audit.metadata({**data, field: bad}, model)
+
     def test_stand_and_reset(self):
         import numpy as np
 
