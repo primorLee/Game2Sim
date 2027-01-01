@@ -1,5 +1,6 @@
-"""Independently audit crop conservation, paired decisions and archived traces."""
+"""Verify event ledgers and either the shipped dataset or a fresh local replay."""
 
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -7,97 +8,239 @@ from pathlib import Path
 import numpy as np
 
 from env.layout import layout
+from env.rules import HZ
+
+CONDITIONS = {
+    "win": ("success", 4),
+    "lose": ("silo_deadlock", 2),
+    "lose_rule_off": ("success", 4),
+    "shortcut": ("stopped", 3),
+}
 
 
-def audit_one(row, folder):
+def ledger(row, events, cfg):
     condition = row["condition"]
-    seed = int(row["seed"])
-    events = [
-        json.loads(line)
-        for line in Path(row["trace_ref"]).read_text(encoding="utf-8").splitlines()
-    ]
-    cfg = events[0]
-    blueprint = layout(seed)
-    assert cfg["preload"] == blueprint["preload"]
-    assert cfg["event"] == "initial" and cfg["wheat"] + cfg["corn"] == 2
-    w, c, n = cfg["wheat"], cfg["corn"], 0
+    end, score = CONDITIONS[condition]
+    w, c = (2, 0) if cfg["preload"] == "W" else (0, 2)
+    assert events[0]["preload"] == cfg["preload"] and events[0]["event"] == "initial"
+    assert events[0]["t"] == 0 and events[-1]["event"] == end
+    assert row["timed_out"] == "0" and not row["prohibited_action"]
+    assert int(row["completed"]) == (end == "success")
+    assert float(row["seconds"]) == round(events[-1]["t"], 3)
+    assert (
+        float(row["source_score"]) == score
+        and float(row["benchmark_score"]) == 25 * score
+    )
+    n = 0
     received = set()
     lifted = set()
+    held = []
     order = []
-    presses = 0
-    capacity = condition != "lose_rule_off"
-    for e in events:
+    times = []
+    states = []
+    for k, e in enumerate(events):
         action = e["event"]
-        if action == "lift":
-            lifted.add(e["slot"])
-        if action == "admit":
-            assert e["slot"] in lifted and e["slot"] not in received
-            assert 0 <= e["slot"] < 5 and e["crop"] == blueprint["crops"][e["slot"]]
-            received.add(e["slot"])
-            order.append(e["crop"])
-            w += 2 * (e["crop"] == "W")
-            c += 2 * (e["crop"] == "C")
-            assert not capacity or w + c <= 4
-        if action == "button":
-            assert e["travel_mm"] >= 6
-            presses += 1
-        if action == "enqueue":
-            assert w >= 2 and c >= 1 and presses == n + 1
+        tick = round(e["t"] * HZ)
+        assert tick / HZ == e["t"] and (not k or tick >= times[-1])
+        times.append(tick)
+        if action in ("admit", "lift", "held_on_scale"):
+            slot = e["slot"]
+            assert type(slot) is int and 0 <= slot < 5
+            if action == "lift":
+                assert slot not in lifted and e["air_ticks"] == 12
+                lifted.add(slot)
+            else:
+                assert slot in lifted - received
+                if action == "held_on_scale":
+                    held.append(slot)
+                else:
+                    received.add(slot)
+                    assert e["crop"] == cfg["crops"][slot]
+                    order.append(e["crop"])
+                    w += 2 * (e["crop"] == "W")
+                    c += 2 * (e["crop"] == "C")
+                    assert condition == "lose_rule_off" or w + c <= 4
+        elif action == "button":
+            assert e["travel_mm"] >= 6 and e["down_ticks"] == 8
+            assert events[k + 1]["event"] == "enqueue" and events[k + 1]["t"] == e["t"]
+        elif action == "enqueue":
+            assert events[k - 1]["event"] == "button" and w >= 2 and c >= 1
             w -= 2
             c -= 1
             n += 1
-        assert action != "unreleased_credit"
+        else:
+            assert (k == 0 and action == "initial") or (
+                k == len(events) - 1 and action == end
+            )
         assert (w, c, n) == (e["wheat"], e["corn"], e["queued"])
-    assert n == int(float(row["source_score"]))
-    assert int(float(row["benchmark_score"])) == n * 25
-    if condition == "lose":
-        assert events[-1]["event"] == "silo_deadlock" and (w, c, n) == (4, 0, 2)
-    elif condition == "shortcut":
-        assert n == 3 and any(e["event"] == "held_on_scale" for e in events)
+        states.append([w, c, n, *[i in received for i in range(5)]])
+    assert n == score
+    if condition == "shortcut":
+        assert len(held) == 1 and set(held) == set(range(5)) - received
+        assert (w, c) == (0, 1)
+    elif condition == "lose":
+        assert (w, c) == (4, 0)
     else:
-        assert n == 4 and len(received) == 5 and events[-1]["event"] == "success"
-    if condition == "win":
-        path = folder / f"win-{seed}.npz"
-        with np.load(path, allow_pickle=False) as data:
-            assert str(data["plan"]) == "win" and int(data["seed"]) == seed
-            assert json.loads(str(data["events"])) == events
-            assert data["bilateral"].any(axis=0).all()
-            rows = data["sensors"]
-            for event in events:
-                if event["event"] not in {"lift", "button", "admit"}:
-                    continue
-                column, count = {"lift": (2, 12), "admit": (4, 32), "button": (5, 8)}[
-                    event["event"]
-                ]
-                tick = round(event["t"] * 400)
-                evidence = rows[
-                    (rows[:, 1] == event.get("slot", -1)) & (rows[:, 0] <= tick)
-                ][-count:]
-                np.testing.assert_array_equal(
-                    evidence[:, 0], np.arange(tick - count + 1, tick + 1)
-                )
-                assert np.all(evidence[:, column] >= np.arange(1, count + 1))
-            assert len(data["tick"]) == len(data["qpos"]) == len(data["ctrl"])
-            assert data["contact_offsets"][-1] == len(data["contact_pairs"])
-            assert data["queued"][-1] == 4 and data["admitted"][-1].all()
-            assert np.isfinite(data["qpos"]).all()
-    return "".join(order)
+        assert (w, c) == (0, 0) and len(received) == 5
+    return "".join(order), np.asarray(times), np.asarray(states)
 
 
-def main():
-    folder = Path("dataset") if Path("dataset").is_dir() else Path("recordings")
+def sensors(rows, events):
+    assert rows.ndim == 2 and rows.shape[1] == 11 and np.isfinite(rows).all()
+    windows = {
+        "lift": (2, 12),
+        "admit": (4, 32),
+        "button": (5, 8),
+        "held_on_scale": (3, 32),
+    }
+    for event in events:
+        action = event["event"]
+        if action not in windows:
+            continue
+        column, count = windows[action]
+        tick = round(event["t"] * HZ)
+        window = rows[(rows[:, 1] == event.get("slot", -1)) & (rows[:, 0] <= tick)][
+            -count:
+        ]
+        np.testing.assert_array_equal(
+            window[:, 0], np.arange(tick - count + 1, tick + 1)
+        )
+        assert np.all(window[:, column] >= np.arange(1, count + 1))
+        if action == "lift":
+            assert np.all(window[:, 6] >= 0.095)
+        elif action == "button":
+            assert np.all(window[:, 6] >= 0.006)
+            assert abs(float(window[-1, 6]) * 1000 - event["travel_mm"]) < 0.0051
+        else:
+            assert np.all(abs(window[:, 7:11]) <= [0.035, 0.032, 0.020, 0.30])
+            if action == "held_on_scale":
+                assert window[-1, 4] == 0
+
+
+def contacts(data, model):
+    pairs = data["contact_pairs"]
+    offsets = data["contact_offsets"]
+    assert (
+        len(offsets) == len(data["tick"]) + 1
+        and offsets[0] == 0
+        and offsets[-1] == len(pairs)
+    )
+    assert np.all(np.diff(offsets) >= 0)
+    names = data["geom_names"]
+    assert np.all((pairs >= 0) & (pairs < len(names)))
+    frames = np.repeat(np.arange(len(offsets) - 1), np.diff(offsets))
+    fingers = data["bodies"][data["geom_bodies"]]
+    bilateral = data["bilateral"]
+    assert bilateral.shape == (len(offsets) - 1, 5)
+    assert bilateral.any(axis=0).sum() == len(
+        {e["slot"] for e in json.loads(str(data["events"])) if e["event"] == "lift"}
+    )
+    for slot in range(5):
+        is_lot = names[pairs] == f"lot{slot}"
+        hits = []
+        for side in ("left_finger", "right_finger"):
+            mask = np.any(is_lot & (fingers[pairs[:, ::-1]] == side), axis=1)
+            hits.append(np.bincount(frames[mask], minlength=len(bilateral)) > 0)
+        np.testing.assert_array_equal(hits[0] & hits[1], bilateral[:, slot])
+    if model is not None:
+        import mujoco as mj
+
+        d = mj.MjData(model)
+        np.testing.assert_array_equal(data["geom_bodies"], model.geom_bodyid)
+        for i, pose in enumerate(data["qpos"]):
+            d.qpos[:] = pose
+            mj.mj_fwdPosition(model, d)
+            recorded = pairs[offsets[i] : offsets[i + 1]]
+            if not np.array_equal(recorded, d.contact.geom):
+                raise ValueError(f"contact mismatch at frame {i}")
+
+
+def archive(data, row, events, cfg, times, states, model):
+    assert str(data["plan"]) == row["plan"] and int(data["seed"]) == int(row["seed"])
+    assert str(data["disabled"]) == (
+        "capacity" if row["condition"] == "lose_rule_off" else ""
+    )
+    assert json.loads(str(data["events"])) == events
+    assert json.loads(str(data["layout"])) == json.loads(json.dumps(cfg))
+    ticks = data["tick"]
+    np.testing.assert_array_equal(
+        ticks, np.r_[np.arange(0, times[-1], HZ // 20), times[-1]]
+    )
+    expected = states[np.searchsorted(times, ticks, side="right") - 1]
+    np.testing.assert_array_equal(
+        np.column_stack([data[k] for k in ("wheat", "corn", "queued", "admitted")]),
+        expected,
+    )
+    for field, width in (("qpos", 45), ("qvel", 40), ("ctrl", 8)):
+        values = data[field]
+        assert values.shape == (len(ticks), width) and np.isfinite(values).all()
+    assert len(data["action"]) == len(ticks)
+    assert data["qpos"].dtype == np.float64
+    np.testing.assert_allclose(
+        data["qpos"][0, 10:].reshape(5, 7)[:, :2], cfg["positions"], atol=0.0001
+    )
+    sensors(data["sensors"], events)
+    contacts(data, model)
+
+
+def main(source="dataset", physics=False):
+    if not __debug__:
+        raise RuntimeError(
+            "Run audit.py without Python optimization so checks are active"
+        )
     with open("results/trials.csv", encoding="utf-8") as table:
         rows = list(csv.DictReader(table))
     seeds = json.loads(Path("task.json").read_text(encoding="utf-8"))["seeds"]
+    count = frames = 0
     for seed in seeds:
         group = [r for r in rows if int(r["seed"]) == seed]
         assert len(group) == 4 and len({r["start"] for r in group}) == 1
-        orders = {r["condition"]: audit_one(r, folder) for r in group}
+        assert {r["condition"] for r in group} == set(CONDITIONS)
+        cfg = layout(seed)
+        model = None
+        if physics:
+            from env.scene import build
+
+            model = build(cfg)
+        orders = {}
+        for row in group:
+            condition = row["condition"]
+            events = [
+                json.loads(line)
+                for line in Path(row["trace_ref"])
+                .read_text(encoding="utf-8")
+                .splitlines()
+            ]
+            orders[condition], times, states = ledger(row, events, cfg)
+            if source == "dataset" and not (
+                condition == "win" or (condition == "lose" and seed == 1000)
+            ):
+                continue
+            tag = "lose-capacity" if condition == "lose_rule_off" else condition
+            path = Path(source) / f"{tag}-{seed}.npz"
+            try:
+                with np.load(path, allow_pickle=False) as data:
+                    archive(data, row, events, cfg, times, states, model)
+                    frames += len(data["tick"])
+            except Exception as exc:
+                raise ValueError(f"Invalid archive {path}") from exc
+            count += 1
         good, bad = orders["win"], orders["lose_rule_off"]
         assert good[:3] == bad[:3] and good[3:] == "CW" and bad[3:] == "WC"
         assert orders["lose"] == bad[:4] and orders["shortcut"] == good[:4]
-    print(f"{len(seeds)} matched sets, traces and winning archives consistent")
+    print(
+        f"{len(seeds)} paired sets, {count} {source} archives, {frames} frames checked"
+    )
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--source", choices=("dataset", "recordings"), default="dataset"
+    )
+    parser.add_argument(
+        "--physics",
+        action="store_true",
+        help="Recompute all contacts with the pinned MuJoCo model",
+    )
+    main(**vars(parser.parse_args()))

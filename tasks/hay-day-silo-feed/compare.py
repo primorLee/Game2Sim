@@ -31,9 +31,7 @@ def main():
     for k, plan in enumerate(("win", "lose")):
         x = 36 + k * 879
         name = f"{plan}-1000.npz"
-        path = Path("recordings") / name
-        if not path.exists():
-            path = Path("dataset") / name
+        path = Path("dataset") / name
         with np.load(path, allow_pickle=False) as f:
             cfg = json.loads(str(f["layout"]))
             idx = np.flatnonzero(f["admitted"].sum(axis=1) == 4)[0]

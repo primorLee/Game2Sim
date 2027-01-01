@@ -4,6 +4,7 @@ import argparse
 import json
 from functools import lru_cache
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import imageio_ffmpeg as ffmpeg
 import mujoco as mj
@@ -74,10 +75,8 @@ def annotate(im, inset, sample, end, plan, seed):
     return im
 
 
-def render(plan, seed, preview):
-    src = Path("recordings") / f"{plan}-{seed}.npz"
-    if not src.exists():
-        src = Path("dataset") / src.name
+def render(plan, seed, preview, source="dataset"):
+    src = Path(source) / f"{plan}-{seed}.npz"
     with np.load(src, allow_pickle=False) as data:
         cfg = json.loads(str(data["layout"]))
         events = json.loads(str(data["events"]))
@@ -87,13 +86,28 @@ def render(plan, seed, preview):
     m = build(cfg)
     d = mj.MjData(m)
     dest = Path("recordings" if preview else "media")
+    Path("recordings").mkdir(exist_ok=True)
     dest.mkdir(exist_ok=True)
-    name = dest / (f"{plan}-sample" if preview else plan)
+    label = plan if seed == 1000 else f"{plan}-{seed}"
+    name = dest / (f"{label}-sample" if preview else label)
+    # Never replace a complete film with a partially encoded stream.
+    final = name.with_suffix(".mp4")
+    with TemporaryDirectory(dir=dest) as tmp:
+        output = Path(tmp) / final.name
+        frame_count = encode(
+            output, m, d, plan, seed, preview, ticks, poses, actions, w, c, n, events
+        )
+        if ffmpeg.count_frames_and_secs(str(output))[0] != frame_count:
+            raise RuntimeError("Incomplete render")
+        output.replace(final)
+
+
+def encode(output, m, d, plan, seed, preview, ticks, poses, actions, w, c, n, events):
     frames = list(range(len(ticks))) if not preview else list(range(40, 140))
     sheet = Image.new("RGB", (1280, 1080))
     picks = list(np.linspace(0, len(frames) - 1, 24, dtype=int))
     out = ffmpeg.write_frames(
-        str(name.with_suffix(".mp4")),
+        str(output),
         (1280, 720),
         fps=20,
         codec="libx264",
@@ -141,6 +155,7 @@ def render(plan, seed, preview):
     finally:
         out.close()
     sheet.save(Path("recordings") / f"{plan}-sheet.jpg", quality=92)
+    return len(frames) + (0 if preview else 30)
 
 
 if __name__ == "__main__":
@@ -148,4 +163,5 @@ if __name__ == "__main__":
     p.add_argument("plan", choices=["win", "lose"])
     p.add_argument("--seed", type=int, default=1000)
     p.add_argument("--preview", action="store_true")
+    p.add_argument("--source", choices=("dataset", "recordings"), default="dataset")
     render(**vars(p.parse_args()))
