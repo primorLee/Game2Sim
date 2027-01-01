@@ -72,7 +72,7 @@ SOUTH = (
     (9.21, 0.67, "wooden_lantern_01", 0.08),
     (10.07, 0.65, "flood_lights", -0.07),
     (11.04, 0.60, "metal_jerrycan_green", -0.6),
-    (11.74, 0.61, "barrel_03", 0.1),
+    (11.86, 0.61, "barrel_03", 0.1),  # Leave the valve wheel clear of the upper hoop.
     (12.52, 0.65, "calathea_orbifolia_01", 0.18),
     (13.33, 0.70, "rock_moss_set_01", -0.12),
     (14.14, 0.61, "wooden_lantern_01", 0.12),

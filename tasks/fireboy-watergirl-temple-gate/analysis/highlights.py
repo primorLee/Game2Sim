@@ -11,23 +11,25 @@ from env.render import Track
 from env.shots import Edit
 
 ROOT = Path(__file__).resolve().parents[1]
-BUDGET = 1_980_000
+BUDGET = 3_780_000
 # Intervals are measured in the simulation clock, then mapped to video frames.
 # Stay on one lens for each excerpt. Hold the terminal HUD for reading.
 CLIPS = [
-    (0.0, 0.90),
-    (1.34, 2.45),
-    (5.40, 6.56),
-    (10.47, 11.45),
-    (17.56, 18.97),
-    (22.04, 23.48),
-    (30.68, 31.88),
-    (37.36, 38.58),
-    (51.86, 52.96),
-    (66.15, 67.42),
-    (76.35, 77.48),
-    (80.34, 81.54),
+    (0.0, 1.28),  # six chambers
+    (4.76, 5.76),  # first grip
+    (17.99, 19.03),  # loaded passage
+    (25.68, 26.69),  # return plate
+    (47.14, 48.14),  # first deposit
+    (56.02, 57.02),  # lever
+    (69.41, 71.40),  # guarded wings
+    (75.52, 76.52),  # sapphire
+    (112.50, 113.50),  # bumper contact
+    (149.42, 151.42),  # last ruby in transit
+    (179.00, 180.00),  # third gate
+    (190.82, 191.87),  # final reliquary
+    (198.26, 199.26),  # simultaneous exit
 ]
+VARIANTS = ((800, 3), (736, 3), (704, 3), (672, 4), (608, 4))
 
 
 def selection(step):
@@ -41,12 +43,18 @@ def selection(step):
         picks.extend(excerpt[::step])
     if picks[-1] != len(timeline) - 1:
         picks.append(len(timeline) - 1)
+    if picks != sorted(set(picks)):
+        raise ValueError("overlapping excerpts")
     return picks
 
 
 def frames(picks, width):
     height = width * 9 // 16
-    select = "+".join(f"eq(n\\,{n})" for n in picks)
+    # Keep the expression tree shallow on FFmpeg builds that cap parser depth.
+    tests = [f"eq(n\\,{n})" for n in picks]
+    select = "+".join(
+        "(" + "+".join(tests[i : i + 8]) + ")" for i in range(0, len(tests), 8)
+    )
     raw = subprocess.check_output(
         [
             "ffmpeg",
@@ -95,15 +103,15 @@ def encode(images, quality, step):
 
 def main():
     out = ROOT / "results/win.webp"
-    for width, step in ((576, 4), (544, 4), (512, 4), (480, 5)):
+    for width, step in VARIANTS:
         picks = selection(step)
         images = frames(picks, width)
-        for quality in (83, 76, 68, 60, 53):
+        for quality in (76, 68, 60, 52):
             data = encode(images, quality, step)
             print(width, len(picks), quality, len(data), flush=True)
             if len(data) <= BUDGET:
                 with Image.open(io.BytesIO(data)) as preview:
-                    if preview.n_frames < 36 or preview.info["loop"] != 0:
+                    if preview.n_frames != len(picks) or preview.info["loop"] != 0:
                         raise RuntimeError("preview lost animation")
                     preview.seek(preview.n_frames - 1)
                     preview.load()

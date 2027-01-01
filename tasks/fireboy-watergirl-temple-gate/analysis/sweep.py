@@ -1,0 +1,162 @@
+"""Exercise every geometric survey seed with all rules on, outside the comparison table."""
+
+import argparse
+import csv
+import hashlib
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from statistics import mean
+
+from analysis.audit import (
+    OUT,
+    TASK,
+    check,
+    digest,
+    file_name,
+    verify_events,
+    verify_game,
+)
+from env.layout import build
+from env.recording import read
+from env.rules import GEMS, MILESTONES, ROBOTS, value
+from env.trial import RECORDS, run
+
+SEEDS = range(160)
+TABLE = OUT / "sweep.csv"
+
+
+def rows(path):
+    with path.open(encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def measure(seed, official, commit, simulate, directory):
+    # Keep all 20 published wins untouched. Only run the other 140 here.
+    if simulate and seed not in official:
+        run(TASK["plans"]["win"], seed)
+    path = directory / file_name("win", seed)
+    sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    if seed in official:
+        check(sha == official[seed], f"formal recording changed at {seed}")
+    game = read(path)
+    report = game["report"]
+    row = dict(
+        report,
+        seed=seed,
+        condition="win",
+        plan=game["plan"],
+        commit=commit,
+        start=digest(report["start"]),
+    )
+    events = report["events"]
+    verify_events(row, events)
+    carries = verify_game(game, row, events)
+    return {
+        "seed": seed,
+        "holder": ROBOTS[build(seed)["holder"]],
+        "start": row["start"],
+        "seconds": report["seconds"],
+        "ending": events[-1]["event"],
+        "milestones": events[-1]["milestones"],
+        "source_score": report["source_score"],
+        "benchmark_score": report["benchmark_score"],
+        "deposits": len(carries),
+        "transport_m": round(sum(d["travel_m"] for d in carries), 4),
+        "max_error_mm": max(d["error_mm"] for d in carries),
+        "sha256": sha,
+    }
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    operation = p.add_mutually_exclusive_group()
+    operation.add_argument(
+        "--run", action="store_true", help="run new trials and write the ledger"
+    )
+    operation.add_argument(
+        "--records",
+        type=Path,
+        nargs="?",
+        const=RECORDS,
+        help="read and audit 160 full recordings in this directory",
+    )
+    p.add_argument("--workers", type=int, choices=range(1, 13), default=1)
+    args = p.parse_args()
+    official = {
+        int(r["seed"]): r["sha256"]
+        for r in rows(OUT / "replay.csv")
+        if r["condition"] == "win"
+    }
+    trials = {
+        int(r["seed"]): r for r in rows(OUT / "trials.csv") if r["condition"] == "win"
+    }
+    check(
+        official.keys() == trials.keys() == set(TASK["seeds"]) | set(range(100, 104)),
+        "missing formal wins",
+    )
+    if args.run or args.records:
+        with ThreadPoolExecutor(args.workers) as pool:
+            jobs = [
+                pool.submit(
+                    measure,
+                    i,
+                    official,
+                    trials[0]["commit"],
+                    args.run,
+                    args.records or RECORDS,
+                )
+                for i in SEEDS
+            ]
+            measured = []
+            for seed, job in zip(SEEDS, jobs):
+                if job.exception():
+                    print(f"{seed} failed: {job.exception()}", flush=True)
+                    continue
+                result = job.result()
+                measured.append(result)
+                print(seed, result["ending"], result["seconds"], flush=True)
+        check(len(measured) == len(SEEDS), "survey contains failed trials")
+        if args.run:
+            with TABLE.open("w", newline="", encoding="utf-8") as f:
+                writer = csv.DictWriter(
+                    f, fieldnames=list(measured[0]), lineterminator="\n"
+                )
+                writer.writeheader()
+                writer.writerows(measured)
+    data = rows(TABLE)
+    if args.run or args.records:
+        check(
+            data == [{k: str(v) for k, v in r.items()} for r in measured],
+            "sweep ledger differs",
+        )
+    check([int(r["seed"]) for r in data] == list(SEEDS), "survey seed coverage")
+    for column in ("start", "sha256"):
+        check(len({r[column] for r in data}) == len(SEEDS), "duplicate " + column)
+    for i, r in enumerate(data):
+        if i in official:
+            check(
+                r["sha256"] == official[i]
+                and r["start"] == trials[i]["start"]
+                and r["seconds"] == trials[i]["seconds"],
+                f"published run {i} differs",
+            )
+        check(
+            r["holder"] == ROBOTS[build(i)["holder"]]
+            and r["ending"] == "completed"
+            and int(r["milestones"]) == MILESTONES
+            and int(r["deposits"]) == len(GEMS)
+            and float(r["benchmark_score"]) == 100
+            and int(r["source_score"]) == 8
+            and 0 < float(r["seconds"]) < value("time_limit")
+            and float(r["transport_m"]) > 2 * len(GEMS)
+            and 0 <= float(r["max_error_mm"]) < 3,
+            f"survey result {i}",
+        )
+    times = [float(r["seconds"]) for r in data]
+    print(
+        f"{len(data)} complete, {len(data) * len(GEMS)} deposits. Mean {mean(times):.3f} s, range {min(times):.3f} to {max(times):.3f} s."
+    )
+
+
+if __name__ == "__main__":
+    main()

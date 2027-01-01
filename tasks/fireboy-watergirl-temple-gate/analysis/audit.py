@@ -9,11 +9,14 @@ import re
 from pathlib import Path
 from statistics import mean
 
-from env.fixtures import INDEX, PLINTH_Z
+from env.calibrate_robot import CASES
+from env.calibrate_time import BUILD, limit
+from env.detect import in_exit, seated
+from env.fixtures import BODIES, INDEX, PLINTH_Z
 from env.layout import build
 from env.recording import read, sample_hud
 from env.robot import JOINTS, MAX_FORCE
-from env.rules import GEMS, PLATES, PROHIBITED, ROBOTS, value
+from env.rules import BASINS, EXITS, GEMS, PLATES, PROHIBITED, ROBOTS, Game, value
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results"
@@ -21,12 +24,12 @@ TASK = json.loads((ROOT / "task.json").read_text())
 EXTRA = {"idle": ("nothing", []), "bypass": ("cross_goo_bypass", ["goo_fatal"])}
 ENDING = {
     # completed, timeout, source score, benchmark score, terminal event
-    "win": (1, 0, 6, 100, "completed"),
-    "lose_rule_off": (1, 0, 6, 100, "completed"),
-    "lose": (0, 1, 2, 25, "timed_out"),
-    "shortcut": (0, 0, 2, 25, "goo_contact"),
+    "win": (1, 0, 8, 100, "completed"),
+    "lose_rule_off": (1, 0, 8, 100, "completed"),
+    "lose": (0, 1, 0, round(100 / 13, 6), "timed_out"),
+    "shortcut": (0, 0, 0, 0, "goo_contact"),
     "idle": (0, 1, 0, 0, "timed_out"),
-    "bypass": (1, 0, 6, 75, "completed"),
+    "bypass": (1, 0, 8, round(900 / 13, 6), "completed"),
 }
 
 
@@ -85,9 +88,60 @@ def verify_events(row, events):
     if key == "idle":
         check(len(events) == 2, who + " moved")
         return
-    gems = sequence(events, "gem_collected")
+    milestones = 0
+    banked = 0
+    first_presses = set()
+    for e in events:
+        if e["event"] == "gem_deposited":
+            banked += 1
+            milestones += 1
+        elif e["event"] == "button_pressed" and e["plate"] in PLATES[:2]:
+            # An approach to the lever can pass over the return plate again.
+            milestones += int(e["plate"] not in first_presses)
+            first_presses.add(e["plate"])
+        elif e["event"] in (
+            "lever_flipped",
+            "plate_latched",
+            "gate_a_crossed",
+            "completed",
+        ):
+            milestones += 1
+        check(e["milestones"] == milestones, who + " milestone history")
+        check(
+            e["score"] == banked + 2 * (e["event"] == "completed"),
+            who + " game score history",
+        )
+    gems = sequence(events, "gem_lifted")
+    releases = sequence(events, "gem_released")
+    deposits = sequence(events, "gem_deposited")
+    check(not sequence(events, "gem_removed"), who + " disturbed crystal")
+    check(not sequence(events, "ballast_removed"), who + " disturbed ballast")
+    for group in (releases, deposits):
+        check(
+            sorted(e["gem"] for e in group) == (sorted(GEMS) if completion else []),
+            who + " deposits",
+        )
+    for e in deposits:
+        index = GEMS.index(e["gem"])
+        lift = next(t for t in gems if t["gem"] == e["gem"])
+        release = next(t for t in releases if t["gem"] == e["gem"])
+        check(
+            lift["t"] < release["t"] <= e["t"] - value("settle_s") + 1e-7,
+            who + " sequence",
+        )
+        check(
+            release["robot"] == lift["robot"]
+            and e["basin"] == release["basin"] == BASINS[index]
+            and abs(release["gap_mm"]) <= 1000 * value("release_gap")
+            and e["dwell"] >= value("settle_s")
+            and e["error_mm"] < 3
+            and e["speed_mm_s"] < 1000 * value("settle_speed")
+            and e["bed_N"] >= value("support_N")
+            and e["pad_N"] < value("finger_contact"),
+            who + " release and support",
+        )
     check(
-        sorted(e["gem"] for e in gems) == sorted(GEMS[: 4 if completion else 2]),
+        sorted(e["gem"] for e in gems) == sorted(GEMS[: 6 if completion else 2]),
         who + " specimens",
     )
     for e in gems:
@@ -117,7 +171,7 @@ def verify_events(row, events):
             who + " bypass",
         )
         check(
-            [e["plate"] for e in presses] == ["plate_b"],
+            [e["plate"] for e in presses] == [PLATES[2]],
             who + " touched a relay switch",
         )
     else:
@@ -146,7 +200,15 @@ def verify_events(row, events):
             [e["robot"] for e in crossings] == [ROBOTS[1 - holder], ROBOTS[holder]],
             who + " crossing order",
         )
-        check([e["plate"] for e in presses] == list(PLATES), who + " plate order")
+        check(
+            list(dict.fromkeys(e["plate"] for e in presses)) == list(PLATES),
+            who + " first press order",
+        )
+        check(
+            [e["plate"] for e in presses if e["t"] <= crossings[1]["t"]]
+            == list(PLATES[:2]),
+            who + " unexpected relay press before both crossings",
+        )
         if key == "win":
             check(
                 [e["held_by"] for e in crossings] == [[PLATES[0]], [PLATES[1]]],
@@ -164,7 +226,8 @@ def verify_events(row, events):
                 check(presses[i]["contact_N"][j] > 0, who + " real chassis load")
             actions = {e["action"].split()[0] for e in sequence(events, "skill")}
             check(
-                actions == {"drive", "press", "hold", "grasp", "pull", "push"},
+                actions
+                == {"drive", "press", "hold", "grasp", "deposit", "pull", "push"},
                 who + " missing action kind",
             )
         else:
@@ -172,12 +235,17 @@ def verify_events(row, events):
                 release["t"] < crossings[0]["t"] and not crossings[0]["held_by"],
                 who + " latched treatment",
             )
+    check(
+        {(ROBOTS[0], "lava_wing"), (ROBOTS[1], "water_wing")} <= pools,
+        who + " guarded wings",
+    )
     latch = sequence(events, "plate_latched")[0]
     lever = sequence(events, "lever_flipped")[0]
     check(
         latch["crate"]
         and latch["dwell"] >= value("crate_hold_s")
-        and latch["contact_N"][2] > value("plate_force"),
+        and latch["contact_N"][2] > value("crate_contact")
+        and latch["force"] >= value("crate_contact"),
         who + " ballast",
     )
     check(
@@ -198,6 +266,19 @@ def verify_game(game, row, events):
     who = f"{key}/{seed}"
     report, frames = game["report"], game["frames"]
     check(game["seed"] == seed and game["plan"] == row["plan"], who + " file")
+    check(
+        game["format"] == 2
+        and game["objects"] == list(BODIES)
+        and game["contact_columns"][7:] == list(BASINS),
+        who + " body and contact order",
+    )
+    check(
+        report["completed"] == bool(int(row["completed"]))
+        and report["timed_out"] == bool(int(row["timed_out"]))
+        and report["source_score"] == float(row["source_score"])
+        and report["benchmark_score"] == float(row["benchmark_score"]),
+        who + " totals",
+    )
     check(
         report["start"]["layout"] == build(seed)
         and digest(report["start"]) == row["start"],
@@ -233,7 +314,7 @@ def verify_game(game, row, events):
             sample_hud(a["hud"], events, b["t"]) == b["hud"],
             who + " HUD mismatch at " + str(b["t"]),
         )
-    for e in sequence(events, "gem_collected"):
+    for e in sequence(events, "gem_lifted"):
         name, t = e["gem"], e["t"]
         window = [f for f in frames if t - 0.29 < f["t"] <= t]
         check(
@@ -259,10 +340,97 @@ def verify_game(game, row, events):
         )
         end = frames[-1]["bodies"]
         check(
-            math.dist(end[INDEX["plate_b"]][:2], end[INDEX["stone_crate"]][:2])
+            math.dist(end[INDEX[PLATES[2]]][:2], end[INDEX["stone_crate"]][:2])
             < value("crate_offset"),
             who + " crate pose",
         )
+
+        for j, name in enumerate(EXITS):
+            pos = report["start"]["layout"]["stations"][name]
+            check(
+                all(
+                    in_exit(*f["q"][j][:2], pos)
+                    for f in frames
+                    if f["t"] > frames[-1]["t"] - 0.5
+                ),
+                who + " exit support",
+            )
+        return list(verify_carries(game, key, seed))
+    return []
+
+
+def verify_carries(game, key, seed):
+    """Trace each object between verified lift and release, independently of the score."""
+    frames, events = game["frames"], game["report"]["events"]
+    layout = build(seed)
+    numbers = Game().number
+    for i, (gem, basin) in enumerate(zip(GEMS, BASINS)):
+        who = f"{key}/{seed}/{gem}"
+        lift, let_go, rest = (
+            next(e for e in events if e.get("gem") == gem and e["event"] == name)
+            for name in ("gem_lifted", "gem_released", "gem_deposited")
+        )
+        held = [f for f in frames if lift["t"] <= f["t"] < let_go["t"]]
+        robot = ROBOTS[i % 2]
+        check(
+            held
+            and all(
+                gem in f["bilateral"][robot]
+                and gem not in f["bilateral"][ROBOTS[1 - i % 2]]
+                for f in held
+            ),
+            who + " interrupted hold",
+        )
+        xy = [f["bodies"][i][:2] for f in held]
+        steps = [math.dist(a, b) for a, b in zip(xy, xy[1:])]  # noqa: RUF007
+        path = sum(steps)
+        check(path > 2 and max(steps) < 0.04, who + " discontinuous carry")
+        if i in (2, 3):
+            x, y, width = layout["wings"][i % 2]
+            check(
+                any(abs(y - v) < 0.025 and abs(x - u) < width / 2 for u, v in xy),
+                who + " missed guarded grate",
+            )
+        else:
+            passage = ("bypass" if key == "bypass" else "gate_a") if i < 2 else "gate_c"
+            x, y, width = layout["doors"][passage]
+            check(
+                any(abs(x - u) < 0.025 and abs(y - v) < width / 2 for u, v in xy),
+                who + " missed passage",
+            )
+        centre = layout["stations"][basin]
+        landed = [f for f in frames if rest["t"] - 0.23 <= f["t"] <= rest["t"]]
+        check(
+            len(landed) >= 4
+            and all(
+                seated(
+                    f["bodies"][i],
+                    f["velocities"][i],
+                    centre,
+                    f["contacts"][i][:4],
+                    f["contacts"][i][7 + i],
+                    numbers,
+                )
+                for f in [*landed, frames[-1]]
+            ),
+            who + " unsupported or disturbed deposit",
+        )
+        yield {
+            "condition": key,
+            "seed": seed,
+            "gem": gem,
+            "basin": basin,
+            "lift_s": lift["t"],
+            "release_s": let_go["t"],
+            "deposit_s": rest["t"],
+            "bilateral_samples": len(held),
+            "travel_m": round(path, 4),
+            "gap_mm": let_go["gap_mm"],
+            "error_mm": rest["error_mm"],
+            "bed_N": rest["bed_N"],
+            "pad_N": rest["pad_N"],
+            "speed_mm_s": rest["speed_mm_s"],
+        }
 
 
 def control_rows(records, table):
@@ -284,6 +452,182 @@ def control_rows(records, table):
                 "notes": report["notes"],
                 "events": report["events"],
             }
+
+
+def verify_calibration(commit):
+    """Bind the configured clock and manipulation tolerances to the build evidence."""
+    with (OUT / "build.csv").open(encoding="utf-8") as stream:
+        runs = list(csv.DictReader(stream))
+    check([int(r["seed"]) for r in runs] == list(BUILD), "build split changed")
+    check(not (set(BUILD) & set(TASK["seeds"])), "build seeds used for comparison")
+    check(
+        all(
+            0 < float(r["lever_s"]) < float(r["ballast_s"]) < float(r["seconds"])
+            for r in runs
+        ),
+        "invalid build chronology",
+    )
+    check(
+        limit([float(r["seconds"]) for r in runs]) == value("time_limit"), "stale clock"
+    )
+
+    probes = json.loads((OUT / "calibration.json").read_text())
+    records = {(p["case"], p["dt"]): p for p in probes}
+    fine = ("grip", "mechanisms", "solo_rush", "gem_on_button")
+    keys = {(k, 0.005) for k in CASES} | {(k, 0.0025) for k in fine}
+    check(len(probes) == len(keys) and set(records) == keys, "probe coverage")
+    check(all(p["seed"] == 20 and p["passed"] for p in probes), "probe failure")
+    check(records["reset", 0.005]["equal_fresh_starts"], "reset disagreement")
+    for dt in (0.005, 0.0025):
+        model, grip = records["mechanisms", dt], records["grip", dt]
+        check(
+            model["completed"]
+            and set(model["carry_slip_mm"]) == set(GEMS)
+            and max(grip["slip_mm"]) < 3
+            and max(model["carry_slip_mm"].values()) < 3
+            and max(model["placement_mm"].values()) < 3
+            and min(model["support_N"].values()) >= value("support_N")
+            and min(model["carry_m"].values()) > 2
+            and model["crate_support_N"] > value("crate_contact")
+            and 1 < model["peak_crate_bumper_N"] < MAX_FORCE
+            and model["peak_deg"] >= value("lever_angle"),
+            f"contact probe {dt}",
+        )
+        check(
+            not records["solo_rush", dt]["crossed"]
+            and not records["gem_on_button", dt]["triggered"],
+            f"solo workaround at {dt}",
+        )
+
+        raw = json.loads((OUT / f"substeps-{round(1 / dt)}hz.json").read_text())
+        check(
+            raw["revision"].startswith(commit)
+            and raw["seed"] == 20
+            and raw["physics_dt"] == dt
+            and raw["seconds"] == model["seconds"]
+            and raw["steps"] == round(raw["seconds"] / dt)
+            and raw["max_hand_frame_disagreement_m"] < 0.000005
+            and set(raw["carries"]) == set(GEMS),
+            "substep instrumentation",
+        )
+        for record in raw["carries"].values():
+            check(
+                record["bilateral_steps"]
+                == round((record["until_s"] - record["from_s"]) / dt)
+                and record["min_pad_N"] > value("finger_contact")
+                and 0 <= record["max_slip_mm"] < 3
+                and record["from_s"] <= record["peak_at_s"] < record["until_s"],
+                "substep contact gap or excessive slip",
+            )
+
+        trial = json.loads(
+            (OUT / f"deposit-controls-{round(1 / dt)}hz.json").read_text()
+        )
+        check(
+            trial["revision"].startswith(commit)
+            and trial["seed"] == 20
+            and trial["dt"] == dt,
+            "tray experiment settings",
+        )
+        stages = trial["checks"]
+        check(
+            [s["case"] for s in stages]
+            == [
+                "back_on_plinth",
+                "suspended",
+                "lowered_ruby_dropped_sapphire",
+                "removed_after_credit",
+                "swapped_trays",
+                "recovered_to_own_trays",
+            ],
+            "tray interventions",
+        )
+        check(
+            [s["gems"] for s in stages]
+            == [[], [], [GEMS[0]], [], [], sorted(GEMS[:2])],
+            "unexpected tray credit",
+        )
+        gaps = trial["first_free_sample_mm"]
+        check(
+            abs(gaps[GEMS[0]]) < 5 < 1000 * value("release_gap") < gaps[GEMS[1]],
+            "drop separation",
+        )
+        for j in (2, 4, 5):
+            for i, m in enumerate(stages[j]["measured"]):
+                check(
+                    m["target"] == BASINS[1 - i if j == 4 else i]
+                    and m["min_support_N"] >= value("support_N")
+                    and m["max_pad_N"] < value("finger_contact")
+                    and m["max_offset_mm"] < 10,
+                    "unconfirmed rest on bed",
+                )
+    print(
+        f"Build clock {value('time_limit'):g} s, {len(probes)} probe settings and both tray experiments verified."
+    )
+
+
+def verify_departure(seed, win, rush, latched, records):
+    """Compare the complete successful skill streams and both blocked-run prefixes."""
+    holder = build(seed)["holder"]
+    who = f"handover/{seed}"
+    waiting = sequence(win, "skill")
+    moving = sequence(latched, "skill")
+    blocked = sequence(rush, "skill")
+    check(len(waiting) == len(moving), who + " different command counts")
+    changes = [
+        (a, b)
+        for a, b in zip(waiting, moving)
+        if (a["robot"], a["action"]) != (b["robot"], b["action"])
+    ]
+    check(len(changes) == 1, who + " extra policy decisions")
+    hold, depart = changes[0]
+    check(
+        hold["robot"] == depart["robot"] == ROBOTS[holder]
+        and hold["action"] == "hold " + PLATES[0]
+        and depart == dict(hold, action="drive"),
+        who + " wrong decision",
+    )
+    # After the exchange the rest of the successful sequence runs earlier
+    # by a single constant offset, including the simultaneous finish.
+    offsets = [round(a["t"] - b["t"], 3) for a, b in zip(waiting, moving)]
+    delay = round(win[-1]["t"] - latched[-1]["t"], 3)
+    check(
+        delay > 0 and offsets == sorted(offsets) and set(offsets) == {0, delay},
+        who + " another timing change",
+    )
+    change = win.index(hold)
+    check(win[:change] == rush[:change] and rush[change] == depart, who + " prefix")
+    check(
+        blocked[:-1] == moving[: len(blocked) - 1]
+        and blocked[-1]["action"] == "drive blocked"
+        and blocked[-1]["robot"] == ROBOTS[1 - holder],
+        who + " obstruction",
+    )
+    release = sequence(rush, "button_released")[0]
+    end = rush.index(release) + 1
+    # The reset includes the rule mask. No subsequent difference is allowed
+    # through the physical release that commands the gate to lower.
+    check(rush[1:end] == latched[1:end], who + " early effect of the rule mask")
+    if records:
+        rush_frames = read(records / file_name("lose", seed))["frames"]
+        for key, until in (("win", hold["t"]), ("lose_rule_off", release["t"])):
+            n = sum(f["t"] <= until for f in rush_frames)
+            prefix = read(records / file_name(key, seed))["frames"][:n]
+            check(prefix == rush_frames[:n], who + " sampled motion differs for " + key)
+    overlap = (
+        sequence(win, "button_released")[0]["t"]
+        - sequence(win, "button_pressed")[1]["t"]
+    )
+    return {
+        "holder": ROBOTS[holder],
+        "decision_s": hold["t"],
+        "skill_events": len(waiting),
+        "skill_changes": len(changes),
+        "overlap_s": round(overlap, 3),
+        "rush_release_s": release["t"],
+        "rush_closed_s": sequence(rush, "gate_closed")[0]["t"],
+        "rush_blocked_s": blocked[-1]["t"],
+    }
 
 
 def main():
@@ -317,6 +661,7 @@ def main():
         "invalid trial or prohibited action",
     )
     check(len({(r["commit"], r["code"]) for r in declared}) == 1, "mixed versions")
+    verify_calibration(declared[0]["commit"])
     with (OUT / "replay.csv").open(encoding="utf-8") as stream:
         replay = list(csv.DictReader(stream))
     receipts = {(int(r["seed"]), r["condition"]): r for r in replay}
@@ -344,6 +689,7 @@ def main():
     for c in controls:
         table[c["seed"], c["condition"]] = c
     histories = {}
+    carries = []
     for (seed, key), row in table.items():
         check(
             table[seed, "win"]["start"] == row["start"],
@@ -356,7 +702,14 @@ def main():
         histories[seed, key] = events
         verify_events(row, events)
         if args.records:
-            verify_game(read(args.records / file_name(key, seed)), row, events)
+            path = args.records / file_name(key, seed)
+            if (seed, key) in receipts:
+                check(
+                    hashlib.sha256(path.read_bytes()).hexdigest()
+                    == receipts[seed, key]["sha256"],
+                    "replay recording changed",
+                )
+            carries.extend(verify_game(read(path), row, events))
         if not seed and key in ("win", "lose"):
             archive = OUT / "games" / f"{key}-0.json.gz"
             verify_game(read(archive), row, events)
@@ -374,11 +727,8 @@ def main():
     summary = []
     for i in TASK["seeds"]:
         win, lose = histories[i, "win"], histories[i, "lose"]
-        cmd = next(
-            j for j, e in enumerate(win) if e.get("action") == "hold hold_button_a"
-        )
-        check(
-            win[:cmd] == lose[:cmd], f"prefix differs before the decision at seed {i}"
+        exchange = verify_departure(
+            i, win, lose, histories[i, "lose_rule_off"], args.records
         )
         save = round(
             float(table[i, "win"]["seconds"]) - float(table[i, "bypass"]["seconds"]), 3
@@ -395,9 +745,15 @@ def main():
                 "bypass_s": table[i, "bypass"]["seconds"],
                 "saved_s": save,
                 "idle_s": table[i, "idle"]["seconds"],
+                **exchange,
             }
         )
+    delivery_table = OUT / "deliveries.csv"
     if args.write:
+        with delivery_table.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=list(carries[0]), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(carries)
         evidence.write_text(
             "".join(json.dumps(c, separators=(",", ":")) + "\n" for c in controls),
             encoding="utf-8",
@@ -412,6 +768,40 @@ def main():
             == [{k: str(v) for k, v in r.items()} for r in summary],
             "control table stale",
         )
+    with delivery_table.open(encoding="utf-8") as stream:
+        deliveries = list(csv.DictReader(stream))
+    expected = {
+        (k, s, g) for (s, k), r in table.items() if int(r["completed"]) for g in GEMS
+    }
+    check(
+        len(deliveries) == len(expected)
+        and {(d["condition"], int(d["seed"]), d["gem"]) for d in deliveries}
+        == expected,
+        "incomplete transport ledger",
+    )
+    for d in deliveries:
+        history = histories[int(d["seed"]), d["condition"]]
+        landed = next(
+            e for e in history if e["event"] == "gem_deposited" and e["gem"] == d["gem"]
+        )
+        check(
+            all(
+                float(d[col]) == landed[col]
+                for col in ("bed_N", "pad_N", "error_mm", "speed_mm_s")
+            )
+            and float(d["travel_m"]) > 2
+            and landed["t"] == float(d["deposit_s"])
+            and landed["basin"] == d["basin"],
+            "stale transport ledger",
+        )
+    if args.records:
+        check(
+            deliveries == [{k: str(v) for k, v in row.items()} for row in carries],
+            "carry table stale",
+        )
+    print(
+        f"{len(deliveries)} deliveries. Maximum centre error {max(float(d['error_mm']) for d in deliveries):.3f} mm."
+    )
     saves = [r["saved_s"] for r in summary]
     print(
         f"{len(table)} runs verified. All 16 nonlethal bypasses faster by {min(saves):.3f} to {max(saves):.3f} s (mean {mean(saves):.3f} s)."

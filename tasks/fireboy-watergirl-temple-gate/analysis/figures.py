@@ -64,8 +64,8 @@ def relay(win, lose):
         plot.text(x(t), 429, t, 15, SUB, 400, "middle")
     plot.text(616, 456, "Simulation time (s)", 16, SUB, 400, "middle")
     for y, idx, name, color in [
-        (134, 0, "A   Outer plate", FIRE),
-        (172, 1, "B   Inner plate", WATER),
+        (134, 0, "Fire · outer", FIRE),
+        (172, 1, "Water · inner", WATER),
     ]:
         plot.text(30, y + 5, name, 17, color, 700)
         plot.line(x(10), y, x(45), y, "#f0f3f4", 19)
@@ -103,7 +103,7 @@ def relay(win, lose):
     for ev, color in zip(sequence(data, "gate_a_crossed"), (WATER, FIRE)):
         t = ev["t"]
         plot.line(x(t), 99, x(t), 289, color, 1.6, True)
-        unit = "A" if ev["robot"] == "panda_fire" else "B"
+        unit = "Fire" if ev["robot"] == "panda_fire" else "Water"
         plot.text(x(t), 96, f"{unit} clears at {t:g} s", 15, color, 700, "middle")
     plot.text(x(25), 265, "Gate height during the relay", 16, TEAL, 700, "middle")
     plot.line(x(dropped), 319, x(dropped), 407, FAIL, 1.5, True)
@@ -125,9 +125,9 @@ def relay(win, lose):
 def contacts(win):
     events = win["report"]["events"]
     plot = Plate(
-        "Four physical measurements behind the score",
+        "From friction grip to verified deposit",
         "Seed 0   /   Traces use the 20 Hz state log. Dashed levels are thresholds. Labelled event times use 200 Hz detectors.",
-        586,
+        832,
     )
 
     def panel(n, title, start, end, lo, hi, threshold, measure, unit, stamp, color):
@@ -143,8 +143,11 @@ def contacts(win):
             plot.line(x(tick), base - 136, x(tick), base)
             plot.text(x(tick), base + 21, f"{tick:g} s", 14, SUB, 400, "middle")
         plot.text(left - 62, base - 60, unit, 14, SUB)
-        plot.line(left, y(threshold), left + 436, y(threshold), SUB, 1.4, True)
-        plot.text(left - 10, y(threshold) + 5, f"{threshold:g}", 14, SUB, 700, "end")
+        if threshold is not None:
+            plot.line(left, y(threshold), left + 436, y(threshold), SUB, 1.4, True)
+            plot.text(
+                left - 10, y(threshold) + 5, f"{threshold:g}", 14, SUB, 700, "end"
+            )
         plot.curve(
             [
                 (x(f["t"]), y(measure(f)))
@@ -157,7 +160,10 @@ def contacts(win):
     def mark(event):
         return f"{event['t']:g} s"
 
-    gem = next(e for e in sequence(events, "gem_collected") if e["gem"] == "red_gem_1")
+    gem, release, settled = (
+        next(e for e in sequence(events, key) if e["gem"] == "red_gem_1")
+        for key in ("gem_lifted", "gem_released", "gem_deposited")
+    )
     panel(
         0,
         "First ruby lift",
@@ -168,14 +174,40 @@ def contacts(win):
         value("gem_lift") * 1000,
         lambda f: (f["bodies"][INDEX["red_gem_1"]][2] - PLINTH_Z) * 1000,
         "mm",
-        "Collected at " + mark(gem),
+        "Lift verified at " + mark(gem),
         FIRE,
     )
     panel(
         1,
-        "Lever angle",
-        36,
+        "Weaker finger on ruby 1",
+        3,
+        50,
+        0,
         40,
+        None,
+        lambda f: min(f["contacts"][INDEX["red_gem_1"]][:2]),
+        "N",
+        "Released at " + mark(release),
+        FIRE,
+    )
+    panel(
+        2,
+        "Matching bed force",
+        46.5,
+        48.5,
+        0,
+        6,
+        value("support_N"),
+        lambda f: f["contacts"][INDEX["red_gem_1"]][7],
+        "N",
+        "Scored at " + mark(settled),
+        TEAL,
+    )
+    panel(
+        3,
+        "Lever angle",
+        54,
+        59,
         -50,
         70,
         value("lever_angle"),
@@ -185,35 +217,35 @@ def contacts(win):
         WATER,
     )
     panel(
-        2,
+        4,
         "Ballast spring force",
-        65,
-        71,
+        111,
+        120,
         0,
-        45,
-        value("plate_force"),
-        lambda f: -f["bodies"][INDEX["plate_b"]][2] * value("plate_k"),
+        85,
+        value("crate_contact"),
+        lambda f: -f["bodies"][INDEX["plate_c"]][2] * value("scale_k"),
         "N",
         "Secured at " + mark(sequence(events, "plate_latched")[0]),
         TEAL,
     )
     panel(
-        3,
-        "Gate B height",
-        68,
-        72,
+        5,
+        "Gate C height",
+        115,
+        119,
         0,
         2.4,
         value("gate_travel") - 0.005,
-        lambda f: f["bodies"][INDEX["gate_b"]][2] - 0.003,
+        lambda f: f["bodies"][INDEX["gate_c"]][2] - 0.003,
         "m",
         "Open at " + mark(sequence(events, "gate_open")[-1]),
         WATER,
     )
     plot.text(
         30,
-        574,
-        "Spring force is stiffness × stroke. Once the deck bottoms out, the mechanical stop carries the remaining load.",
+        820,
+        "The grip lasts through Gate A. Credit starts only after release and 0.25 s of continuous support at rest in the matching basin.",
         15,
         SUB,
     )
