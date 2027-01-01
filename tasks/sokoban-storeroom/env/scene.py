@@ -9,9 +9,12 @@ from pathlib import Path
 
 import mujoco
 
+from env.look import dress
+
 PANDA = Path(__file__).resolve().parents[1] / "downloads" / "franka_emika_panda" / "panda.xml"
 WIDTH, HEIGHT, MASS = 0.6, 1.04, 16.0  # crate
 JAMB_GAP, FRAME = 0.008, 0.56  # room on each side of a crate in the doorway; opening at its inner end, for the robot and no crate
+JAMB = [(-0.5, 0.42), (-0.25, WIDTH / 2 + JAMB_GAP), (0.5, WIDTH / 2 + JAMB_GAP), (0.5, 0.5), (-0.5, 0.5)]  # its outline on the floor
 FLOOR_MU, PAD_MU = 0.25, 2.0
 FORCE = 60.0  # N, the most that the base pushes with. One crate needs 39 N, two need 78 N
 MOUNT, BASE_HALF, BASE_KG = 0.305, 0.25, 120.0
@@ -23,8 +26,8 @@ def text(*numbers):
     return " ".join(f"{n:.6g}" for n in numbers)
 
 
-def build(level):
-    """The model of a level. It is the same whichever rules are switched off."""
+def build(level, plain=False):
+    """The model of a level. It is the same whichever rules are switched off. Plain leaves the finished look out and touches the same."""
     if not PANDA.exists():
         raise FileNotFoundError("the model of the robot is missing. Run: python env/get_robot.py")
     root = ET.parse(PANDA).getroot()
@@ -39,6 +42,8 @@ def build(level):
     add_rooms(root, world, level, rub)
     add_crates(world, level, rub)
     add_robot(root, world, rub)
+    if not plain:
+        dress(root, world, level, {"jamb": JAMB, "frame": FRAME, "width": WIDTH, "height": HEIGHT, "bar_z": BAR_Z})
     return mujoco.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
 
 
@@ -49,10 +54,8 @@ def add_rooms(root, world, level, rub):
         ET.SubElement(world, "geom", name=f"wall_{x}_{y}", type="box", pos=text(x, y, 0.5), size=".5 .5 .5", rgba=".45 .33 .25 1", friction=rub)
     for x, y in level.places:  # a mark on the floor, drawn only
         ET.SubElement(world, "geom", type="box", pos=text(x, y, 0.001), size=".36 .36 .001", rgba=".2 .7 .3 1", contype="0", conaffinity="0")
-    near = WIDTH / 2 + JAMB_GAP
     for side in (1, -1):  # the jambs narrow the doorway and guide a crate in from the hall
-        foot = [(-0.5, 0.42), (-0.25, near), (0.5, near), (0.5, 0.5), (-0.5, 0.5)]
-        corners = " ".join(text(door[0] + a, door[1] + side * b, z) for a, b in foot for z in (0, 1))
+        corners = " ".join(text(door[0] + a, door[1] + side * b, z) for a, b in JAMB for z in (0, 1))
         ET.SubElement(root.find("asset"), "mesh", name=f"jamb{side}", vertex=corners)
         ET.SubElement(world, "geom", name=f"jamb{side}", type="mesh", mesh=f"jamb{side}", rgba=".7 .5 .2 1", friction=rub)
         ET.SubElement(world, "geom", name=f"frame{side}", type="box", pos=text(door[0] + 0.415, door[1] + side * (FRAME / 2 + 0.1), HEIGHT / 2),
