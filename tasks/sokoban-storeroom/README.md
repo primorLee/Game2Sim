@@ -5,7 +5,7 @@ A wheeled robot with one arm opens a storeroom and pushes four crates onto stora
 ## Task
 
 - Task ID: `sokoban-storeroom`
-- Proposal: TODO link to the issue
+- Proposal: [issue 94](https://github.com/primorLee/Game2Sim/issues/94)
 - Authors, three at most, and what each one did: Ruslan Rakhimov ([rakhimovv](https://github.com/rakhimovv)) set the goal and the limits of the task and checked the result
 - Others who helped: none
 - Ability: Thinking ahead
@@ -83,7 +83,7 @@ This starts a trial and reads one call per line, such as `{"tool": "open_door"}`
 
 - The timeouts of the losing plan are dead ends and not a slow robot: the crate in the doorway shuts the storeroom, no push helps any more, and nothing happens until our own limit of 600 s. The game does not declare a loss
 - Videos: [a trial that wins](results/win.mp4) and [a trial that loses](results/lose.mp4). In the second one the robot fills the doorway first, and the three crates behind it can never be stored. The corner shows the camera of the robot
-- Recordings of one trial for every seed: made, not uploaded yet
+- Recordings of one trial for every seed: [32 winning trials, seeds 800-831](https://huggingface.co/datasets/rusrakhimov/game2sim-sokoban-storeroom/tree/v1/recordings)
 - What was checked in the original game, and what only in simulation: the rules come from manuals and the official site. Nobody played this part in an original game, and no recording was found of a player who makes this mistake
 - Checks that do not pass or do not apply, and why: none
 

@@ -42,7 +42,6 @@ The Stanford TidyBot of MuJoCo Menagerie. It is the simplest robot I found that 
 
 ## Open
 
-- The link to the proposal, and the dataset with the recordings.
 - Attacks on the detectors with the TidyBot, with no rule enforced. Blocked doorway, seeds 900-959: random strokes freed the crate in 60 of 60 levels, each time after `pulled` was reported. Two crates at once, seeds 700-779: it happened in 57 of 80 trials and was reported in all of them. Past the side of a crate, seeds 740-779: 40 of 40, all reported before 10 cm. Across the grid by 15 cm, seeds 740-779: 14 of 40. `moved diagonally` reported 12. In the other two the crate stayed within the 12 cm that it allows, and `pulled` was reported.
 
 ## Failed, and why
