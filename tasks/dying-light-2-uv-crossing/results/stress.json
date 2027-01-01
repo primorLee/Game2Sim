@@ -1,0 +1,69 @@
+{
+  "powered": {
+    "snapshots": [
+      {
+        "phase": "stand",
+        "seconds": 3.0,
+        "x": -0.010699,
+        "y": 0.000171,
+        "heading": -4e-06,
+        "height_m": 0.834614,
+        "speed_mps": 0.000515
+      },
+      {
+        "phase": "walk",
+        "seconds": 5.0,
+        "x": 1.018323,
+        "y": 0.001094,
+        "heading": 0.012709,
+        "height_m": 0.827405,
+        "speed_mps": 0.59624
+      },
+      {
+        "phase": "turn",
+        "seconds": 7.0,
+        "x": 1.189149,
+        "y": -0.008703,
+        "heading": 0.092881,
+        "height_m": 0.835256,
+        "speed_mps": 0.023633
+      },
+      {
+        "phase": "return",
+        "seconds": 9.0,
+        "x": 1.19395,
+        "y": 0.002645,
+        "heading": 0.074192,
+        "height_m": 0.834281,
+        "speed_mps": 0.010126
+      },
+      {
+        "phase": "curl",
+        "seconds": 9.5,
+        "x": 1.195916,
+        "y": -0.006513,
+        "heading": 0.071949,
+        "height_m": 0.835994,
+        "speed_mps": 0.036234
+      },
+      {
+        "phase": "brake",
+        "seconds": 12.0,
+        "x": 1.187883,
+        "y": -0.01104,
+        "heading": 0.077313,
+        "height_m": 0.836451,
+        "speed_mps": 0.004406
+      }
+    ],
+    "mean_load_N": [
+      176.5252,
+      160.8871
+    ],
+    "finger_excursion_rad": 1.13791
+  },
+  "unpowered": {
+    "first_fall_s": 0.288,
+    "torso_after_2s_m": 0.079985
+  }
+}
