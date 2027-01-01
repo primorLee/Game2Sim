@@ -190,8 +190,9 @@ def robot_body():
   <geom name="chassis" type="box" pos="0 0 {BASE_Z}" size="{_f((bx, by, bz))}" rgba="0.95 0.75 0.05 1" contype="1" conaffinity="1"/>
   <geom type="box" pos="0 0 {BASE_Z + bz + 0.005}" size="{_f((bx - 0.03, by - 0.03, 0.005))}" rgba="0.12 0.12 0.12 1" contype="0" conaffinity="0" group="1"/>
   <geom name="pedestal" type="box" pos="{_f((mx, my, 0.30 + PEDESTAL / 2))}" size="0.11 0.11 {PEDESTAL / 2}" rgba="0.2 0.2 0.22 1" contype="1" conaffinity="1"/>
-  <geom type="cylinder" pos="{_f((-0.33, 0.0, 0.75))}" size="0.025 0.45" rgba="0.15 0.15 0.15 1" contype="0" conaffinity="0" group="1"/>
-  <camera name="robot_head" pos="{_f((-0.33, 0.0, 1.25))}" xyaxes="0 -1 0 0.6 0 0.8" fovy="70"/>
+  <geom type="cylinder" pos="{_f((-0.33, 0.0, 0.85))}" size="0.025 0.55" rgba="0.15 0.15 0.15 1" contype="0" conaffinity="0" group="1"/>
+  <geom type="box" pos="{_f((-0.31, 0.0, 1.42))}" size="0.03 0.06 0.025" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" group="1"/>
+  <camera name="robot_head" pos="{_f((-0.28, 0.0, 1.42))}" xyaxes="0 -1 0 0.5 0 0.866" fovy="75"/>
   <camera name="chase" pos="{_f((-2.0, 0.0, 2.2))}" xyaxes="0 -1 0 0.5 0 0.87" fovy="75"/>
   <frame pos="{_f((mx, my, mz))}"><attach model="panda" body="link0" prefix="arm/"/></frame>
 </body>'''

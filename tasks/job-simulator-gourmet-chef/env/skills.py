@@ -35,8 +35,8 @@ class Skills:
         if self.game.over:
             raise RoundOver()
 
-    def wait(self, seconds):
-        self.action = "waiting"
+    def wait(self, seconds, action="waiting"):
+        self.action = action
         for _ in range(int(round(seconds / CONTROL_S))):
             self.tick()
 
@@ -78,9 +78,9 @@ class Skills:
         sim.base_goal[:] = (goal[0], goal[1], start[2] + turn)
 
     # --- arm ---
-    def move_hand(self, pos, yaw, speed=0.25, settle=0.3):
+    def move_hand(self, pos, yaw, speed=0.25, settle=0.3, action="reaching"):
         """Moves the finger point along a straight line to `pos`, pointing down, fingers across `yaw`."""
-        self.action = "reaching"
+        self.action = action
         sim = self.sim
         start, _ = sim.tcp()
         pos = np.asarray(pos, dtype=float)
@@ -117,15 +117,13 @@ class Skills:
             self.tick()
 
     def close(self, seconds=0.8):
-        self.action = "gripping"
         self.sim.grip = GRIP_CLOSED
-        self.wait(seconds)
+        self.wait(seconds, "gripping")
         return self.sim.gripper_width() > 0.01       # the fingers stopped on something
 
     def open(self, seconds=0.6):
-        self.action = "letting go"
         self.sim.grip = GRIP_OPEN
-        self.wait(seconds)
+        self.wait(seconds, "letting go")
 
     # --- what the plans build from these ---
     def go(self, pose):
@@ -146,7 +144,7 @@ class Skills:
         self.move_hand(c[:2].tolist() + [top + ABOVE], yaw, speed=0.35, settle=0.5)
         self.move_hand(c[:2].tolist() + [top - down], yaw, speed=0.10)
         closed = self.close()
-        self.move_hand(c[:2].tolist() + [L.COUNTER_Z + LIFT], yaw, speed=0.12)
+        self.move_hand(c[:2].tolist() + [L.COUNTER_Z + LIFT], yaw, speed=0.12, action="lifting")
         self.action = "carrying"
         return closed
 
@@ -156,8 +154,7 @@ class Skills:
         yaw = self.nearest_grip(self.sim.base_pose()[2] + math.pi / 2)
         tcp_z = surface_z + 0.004 + 2 * hz - min(GRASP_DOWN, hz)
         self.move_hand([x, y, tcp_z + 0.10], yaw, speed=0.25)
-        self.move_hand([x, y, tcp_z], yaw, speed=0.06)
-        self.action = "placing"
+        self.move_hand([x, y, tcp_z], yaw, speed=0.06, action="placing")
         self.open(0.6)
         p, _ = self.sim.tcp()
         self.move_hand([p[0], p[1], p[2] + 0.10], yaw, speed=0.2, settle=0.1)
@@ -170,8 +167,7 @@ class Skills:
         self.sim.grip = GRIP_CLOSED
         self.move_hand([x, y, top + 0.10], yaw, speed=0.3, settle=0.3)
         self.move_hand([x, y, top + 0.01], yaw, speed=0.1, settle=0.1)
-        self.action = "pressing"
-        self.move_hand([x, y, top - PRESS_DEPTH], yaw, speed=0.03, settle=0.3)
+        self.move_hand([x, y, top - PRESS_DEPTH], yaw, speed=0.03, settle=0.3, action="pressing")
         self.move_hand([x, y, top + 0.10], yaw, speed=0.1, settle=0.1)
         self.sim.grip = GRIP_OPEN
         self.tuck()
