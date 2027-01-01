@@ -54,15 +54,15 @@ WIN_CELLS: Dict[str, Tuple[int, int, int, int]] = {
 }
 
 # Lose (small first): 1x1s placed awkwardly at (1,0), (3,1), (4,0), blocking the 2x2 bays;
-#   cod at (2,0) and barracuda at (0,1) still fit flat, leaving crab_pot (2x2) forced onto (0,0)
-#   physically stacked on top of tackle_box (1,0) and barracuda (0..1,1).
+#   cod at (2,0) and barracuda at (0,1) still fit flat, leaving crab_pot (2x2) forced onto (2,0)
+#   centered on a 3-point tripod over cod, barracuda, and bait_bucket, clear of both outer coamings.
 LOSE_CELLS: Dict[str, Tuple[int, int, int, int]] = {
     "tackle_box": (1, 0, 1, 1),
     "bait_bucket": (3, 1, 1, 1),
     "specimen_jar": (4, 0, 1, 1),
     "cod": (2, 0, 2, 1),
     "barracuda": (0, 1, 3, 1),
-    "crab_pot": (0, 0, 2, 2),
+    "crab_pot": (2, 0, 2, 2),
 }
 
 

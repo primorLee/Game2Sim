@@ -483,6 +483,18 @@ class HarborWorld:
         gx, gy = self._gripper_xy()
         return math.hypot(px - gx, py - gy) > 0.14 or self.joint("joint_gripper_slide") > 0.014
 
+    def _item_supported(self, name: str) -> bool:
+        bid = self.item_bodies[name]
+        for i in range(self.data.ncon):
+            c = self.data.contact[i]
+            b1 = int(self.model.geom_bodyid[c.geom1])
+            b2 = int(self.model.geom_bodyid[c.geom2])
+            if b1 == bid and b2 not in self.robot_body_set:
+                return True
+            if b2 == bid and b1 not in self.robot_body_set:
+                return True
+        return False
+
     def _hold_status(self) -> Tuple[List[str], List[str]]:
         packed: List[str] = []
         stacked: List[str] = []
@@ -636,17 +648,25 @@ class HarborWorld:
         yield from self.drive_to(sx, sy, yaw)
         self.active_action = f"place:{name}"
         yield from self._move_until(sx, sy, yaw, CARRY_Z, reach, FINGER_CLOSE, tol_xy=0.014, tol_yaw=0.022, tol_finger=0.04, hold_steps=2)
-        # Descend smoothly; if another item physically blocks the cell below, stall_z_steps opens cleanly on top.
-        yield from self._move_until(
-            sx, sy, yaw, drop_z, reach, FINGER_CLOSE,
-            tol_xy=0.014, tol_yaw=0.022, tol_z=0.012, tol_finger=0.04,
-            hold_steps=3, max_steps=180, stall_z_steps=14,
-        )
-        cur_z = self.joint("joint_lift") + WRIST_BASE_Z
-        for _ in range(24):
+        # Descend smoothly; stop as soon as non-robot contact confirms touchdown on deck or stacked cargo.
+        contact_steps = 0
+        for step in range(180):
             if self.game.over:
                 return
-            self.step_ctrl(sx, sy, yaw, cur_z, reach, FINGER_OPEN)
+            self.step_ctrl(sx, sy, yaw, drop_z, reach, FINGER_CLOSE)
+            yield
+            cur_z = self.joint("joint_lift") + WRIST_BASE_Z
+            if step >= 8 and self._item_supported(name):
+                contact_steps += 1
+            else:
+                contact_steps = 0
+            if contact_steps >= 4 or cur_z <= drop_z + 0.006:
+                break
+        cur_z = self.joint("joint_lift") + WRIST_BASE_Z
+        for _ in range(28):
+            if self.game.over:
+                return
+            self.step_ctrl(sx, sy, yaw, cur_z, reach, 0.030)
             yield
         yield from self._move_until(sx, sy, yaw, CARRY_Z, reach, FINGER_OPEN, tol_finger=0.02, hold_steps=2)
         yield from self._move_until(sx, sy, yaw, CARRY_Z, 0.0, FINGER_OPEN, tol_finger=0.02, hold_steps=2)
