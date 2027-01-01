@@ -38,6 +38,7 @@ Constants are centralised in [env/rules.py](env/rules.py); the physical events t
 - **Completed when:** both failed phantoms have been disposed and both matching donor phantoms have been seated upright and are free of the hand. Under normal rules this also requires the retractor to have been locked, because otherwise the reserve reaches zero; with `bleeding` off the trap can be completed without it, as Check 2 requires.
 - **Lost when:** reserve reaches **0**, with an `exsanguination` event. No other loss rule is modelled.
 - **Timeout:** **180.0 s** administered by the benchmark, never by the game. It is distinct from the game-like death and reported as `timed_out=true`. A policy that does nothing ends only here.
+- **Terminal states are absorbing:** once `completed`, `dead`, or `timed_out` is true, later `lock_retractor`, `extract`, `dispose`, `seat`, and `bleed` calls return `False`/do nothing and append no events. This is an explicit wrapper invariant: a corrupted sensor stream or delayed controller message after the episode ends cannot resurrect a dead patient, overwrite a timeout, or add points after completion.
 - **Run clock:** solved at 100 control ticks per simulated second, with five MuJoCo substeps of 0.002 s per tick. `seconds` is simulated time, not wall time.
 
 ## Other characters

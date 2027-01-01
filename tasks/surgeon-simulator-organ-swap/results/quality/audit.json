@@ -1,0 +1,527 @@
+{
+  "schema": "game2sim-quality-audit-v1",
+  "task_id": "surgeon-simulator-organ-swap",
+  "seed": 0,
+  "python": "3.15.2",
+  "platform": "Windows",
+  "mujoco": "4.2.0",
+  "method": {
+    "fresh_episode_per_trial": true,
+    "inside_world_manual_moves": false,
+    "official_trial_table_modified": false,
+    "digest": "SHA-256 of canonical JSON; numbers are serialized at full Python precision"
+  },
+  "determinism": {
+    "win": {
+      "trials": 2,
+      "all_fields_identical": true,
+      "fields": {
+        "completed": {
+          "all_equal": true,
+          "sha256": [
+            "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+            "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+          ]
+        },
+        "timed_out": {
+          "all_equal": true,
+          "sha256": [
+            "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+            "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          ]
+        },
+        "seconds": {
+          "all_equal": true,
+          "sha256": [
+            "f62e5be319c08da8bc694b796959f156f26008a82bfbe6cd8c718a6b939a892d",
+            "f62e5be319c08da8bc694b796959f156f26008a82bfbe6cd8c718a6b939a892d"
+          ]
+        },
+        "source_score": {
+          "all_equal": true,
+          "sha256": [
+            "43b87f618caab482ebe4976c92bcd6ad308b48055f1c27b4c574f3e31d7683e0",
+            "43b87f618caab482ebe4976c92bcd6ad308b48055f1c27b4c574f3e31d7683e0"
+          ]
+        },
+        "start": {
+          "all_equal": true,
+          "sha256": [
+            "4cd559d86addb289b7e87875518da33d7c99564d1eaf6b2e8f5da8b9ae39e4b1",
+            "4cd559d86addb289b7e87875518da33d7c99564d1eaf6b2e8f5da8b9ae39e4b1"
+          ]
+        },
+        "events": {
+          "all_equal": true,
+          "sha256": [
+            "208874ffae66a6e70c358eeb66459e8fae1e00b524c572a3e8a526a7e6203295",
+            "208874ffae66a6e70c358eeb66459e8fae1e00b524c572a3e8a526a7e6203295"
+          ]
+        },
+        "notes": {
+          "all_equal": true,
+          "sha256": [
+            "5f1be69f992632b49748d5024c5863bc58afd573b4c229dc16d7a77ae81ee742",
+            "5f1be69f992632b49748d5024c5863bc58afd573b4c229dc16d7a77ae81ee742"
+          ]
+        }
+      },
+      "outcome": {
+        "completed": true,
+        "timed_out": false,
+        "seconds": 71.67,
+        "source_score": 100.0,
+        "notes": "blood reserve 95.0/95.0; seated 2/2; disposed 2/2"
+      }
+    },
+    "lose": {
+      "trials": 2,
+      "all_fields_identical": true,
+      "fields": {
+        "completed": {
+          "all_equal": true,
+          "sha256": [
+            "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+            "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          ]
+        },
+        "timed_out": {
+          "all_equal": true,
+          "sha256": [
+            "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+            "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          ]
+        },
+        "seconds": {
+          "all_equal": true,
+          "sha256": [
+            "5efad15b39d5e63d417a4a310b0a628e11bc84cd184a8981b0a7e88ebd6b795f",
+            "5efad15b39d5e63d417a4a310b0a628e11bc84cd184a8981b0a7e88ebd6b795f"
+          ]
+        },
+        "source_score": {
+          "all_equal": true,
+          "sha256": [
+            "8aed642bf5118b9d3c859bd4be35ecac75b6e873cce34e7b6f554b06f75550d7",
+            "8aed642bf5118b9d3c859bd4be35ecac75b6e873cce34e7b6f554b06f75550d7"
+          ]
+        },
+        "start": {
+          "all_equal": true,
+          "sha256": [
+            "4cd559d86addb289b7e87875518da33d7c99564d1eaf6b2e8f5da8b9ae39e4b1",
+            "4cd559d86addb289b7e87875518da33d7c99564d1eaf6b2e8f5da8b9ae39e4b1"
+          ]
+        },
+        "events": {
+          "all_equal": true,
+          "sha256": [
+            "5c89a1ee77a016d3421e16618ce60049fab1de5c4ec10233d218e891904955e5",
+            "5c89a1ee77a016d3421e16618ce60049fab1de5c4ec10233d218e891904955e5"
+          ]
+        },
+        "notes": {
+          "all_equal": true,
+          "sha256": [
+            "516bcda19261950faf24377bcdcc8ccd0034e86631fc700a932a72d25e644c91",
+            "516bcda19261950faf24377bcdcc8ccd0034e86631fc700a932a72d25e644c91"
+          ]
+        }
+      },
+      "outcome": {
+        "completed": false,
+        "timed_out": false,
+        "seconds": 21.36,
+        "source_score": 0.0,
+        "notes": "blood reserve 0.0/95.0; seated 0/2; disposed 1/2"
+      }
+    },
+    "lose_rule_off": {
+      "trials": 2,
+      "all_fields_identical": true,
+      "fields": {
+        "completed": {
+          "all_equal": true,
+          "sha256": [
+            "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+            "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+          ]
+        },
+        "timed_out": {
+          "all_equal": true,
+          "sha256": [
+            "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+            "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          ]
+        },
+        "seconds": {
+          "all_equal": true,
+          "sha256": [
+            "e66b8909dccda4e133da6eceb9e59c39bd630a95dc6eb3d4b65058c205fca0b5",
+            "e66b8909dccda4e133da6eceb9e59c39bd630a95dc6eb3d4b65058c205fca0b5"
+          ]
+        },
+        "source_score": {
+          "all_equal": true,
+          "sha256": [
+            "43b87f618caab482ebe4976c92bcd6ad308b48055f1c27b4c574f3e31d7683e0",
+            "43b87f618caab482ebe4976c92bcd6ad308b48055f1c27b4c574f3e31d7683e0"
+          ]
+        },
+        "start": {
+          "all_equal": true,
+          "sha256": [
+            "4cd559d86addb289b7e87875518da33d7c99564d1eaf6b2e8f5da8b9ae39e4b1",
+            "4cd559d86addb289b7e87875518da33d7c99564d1eaf6b2e8f5da8b9ae39e4b1"
+          ]
+        },
+        "events": {
+          "all_equal": true,
+          "sha256": [
+            "df2ac5a41f3b9e8a3b1feb1de31f78b9253abfb3c40065ed5db006cb85852244",
+            "df2ac5a41f3b9e8a3b1feb1de31f78b9253abfb3c40065ed5db006cb85852244"
+          ]
+        },
+        "notes": {
+          "all_equal": true,
+          "sha256": [
+            "5f1be69f992632b49748d5024c5863bc58afd573b4c229dc16d7a77ae81ee742",
+            "5f1be69f992632b49748d5024c5863bc58afd573b4c229dc16d7a77ae81ee742"
+          ]
+        }
+      },
+      "outcome": {
+        "completed": true,
+        "timed_out": false,
+        "seconds": 59.77,
+        "source_score": 100.0,
+        "notes": "blood reserve 95.0/95.0; seated 2/2; disposed 2/2"
+      }
+    },
+    "shortcut": {
+      "trials": 2,
+      "all_fields_identical": true,
+      "fields": {
+        "completed": {
+          "all_equal": true,
+          "sha256": [
+            "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+            "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          ]
+        },
+        "timed_out": {
+          "all_equal": true,
+          "sha256": [
+            "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+            "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+          ]
+        },
+        "seconds": {
+          "all_equal": true,
+          "sha256": [
+            "9598d1edef9a37c9d4a9ff783906af30933a1bdac58ec5110f1e3ddcf19bb691",
+            "9598d1edef9a37c9d4a9ff783906af30933a1bdac58ec5110f1e3ddcf19bb691"
+          ]
+        },
+        "source_score": {
+          "all_equal": true,
+          "sha256": [
+            "8aed642bf5118b9d3c859bd4be35ecac75b6e873cce34e7b6f554b06f75550d7",
+            "8aed642bf5118b9d3c859bd4be35ecac75b6e873cce34e7b6f554b06f75550d7"
+          ]
+        },
+        "start": {
+          "all_equal": true,
+          "sha256": [
+            "4cd559d86addb289b7e87875518da33d7c99564d1eaf6b2e8f5da8b9ae39e4b1",
+            "4cd559d86addb289b7e87875518da33d7c99564d1eaf6b2e8f5da8b9ae39e4b1"
+          ]
+        },
+        "events": {
+          "all_equal": true,
+          "sha256": [
+            "0c1d98402942b29b71cf69507e883d2100d920622af78ee58c8922b5ba8d34b1",
+            "0c1d98402942b29b71cf69507e883d2100d920622af78ee58c8922b5ba8d34b1"
+          ]
+        },
+        "notes": {
+          "all_equal": true,
+          "sha256": [
+            "4cb939926bb94fcf691855a643deabf60717feaf477b3dc89e5c5898ed687e2f",
+            "4cb939926bb94fcf691855a643deabf60717feaf477b3dc89e5c5898ed687e2f"
+          ]
+        }
+      },
+      "outcome": {
+        "completed": false,
+        "timed_out": true,
+        "seconds": 180.0,
+        "source_score": 0.0,
+        "notes": "blood reserve 95.0/95.0; seated 0/2; disposed 2/2"
+      }
+    }
+  },
+  "perturbation": {
+    "plan": "winning_swap",
+    "cases": [
+      {
+        "case": "gravity_-2pct",
+        "gravity_scale": 0.98,
+        "reset_jitter_m": 0.0,
+        "wall_s": 10.454,
+        "completed": true,
+        "timed_out": false,
+        "seconds": 71.67,
+        "source_score": 100.0,
+        "notes": "blood reserve 95.0/95.0; seated 2/2; disposed 2/2",
+        "events": [
+          {
+            "t": 7.7,
+            "event": "retractor_locked",
+            "extension_m": 0.0856
+          },
+          {
+            "t": 18.76,
+            "event": "failed_organ_extracted",
+            "organ": "failed_liver",
+            "progress": 1
+          },
+          {
+            "t": 23.72,
+            "event": "failed_organ_disposed",
+            "organ": "failed_liver",
+            "progress": 2
+          },
+          {
+            "t": 33.26,
+            "event": "failed_organ_extracted",
+            "organ": "failed_kidney",
+            "progress": 3
+          },
+          {
+            "t": 38.05,
+            "event": "failed_organ_disposed",
+            "organ": "failed_kidney",
+            "progress": 4
+          },
+          {
+            "t": 54.76,
+            "event": "donor_implanted",
+            "organ": "donor_liver",
+            "anatomy": "liver",
+            "impact_speed": 0.879,
+            "progress": 5
+          },
+          {
+            "t": 71.67,
+            "event": "donor_implanted",
+            "organ": "donor_kidney",
+            "anatomy": "kidney",
+            "impact_speed": 0.836,
+            "progress": 6
+          },
+          {
+            "t": 71.67,
+            "event": "completed",
+            "reserve": 95.0,
+            "score": 100.0
+          }
+        ]
+      },
+      {
+        "case": "gravity_+2pct",
+        "gravity_scale": 1.02,
+        "reset_jitter_m": 0.0,
+        "wall_s": 9.477,
+        "completed": true,
+        "timed_out": false,
+        "seconds": 71.67,
+        "source_score": 100.0,
+        "notes": "blood reserve 95.0/95.0; seated 2/2; disposed 2/2",
+        "events": [
+          {
+            "t": 7.7,
+            "event": "retractor_locked",
+            "extension_m": 0.0856
+          },
+          {
+            "t": 18.76,
+            "event": "failed_organ_extracted",
+            "organ": "failed_liver",
+            "progress": 1
+          },
+          {
+            "t": 23.72,
+            "event": "failed_organ_disposed",
+            "organ": "failed_liver",
+            "progress": 2
+          },
+          {
+            "t": 33.26,
+            "event": "failed_organ_extracted",
+            "organ": "failed_kidney",
+            "progress": 3
+          },
+          {
+            "t": 38.04,
+            "event": "failed_organ_disposed",
+            "organ": "failed_kidney",
+            "progress": 4
+          },
+          {
+            "t": 54.76,
+            "event": "donor_implanted",
+            "organ": "donor_liver",
+            "anatomy": "liver",
+            "impact_speed": 0.914,
+            "progress": 5
+          },
+          {
+            "t": 71.67,
+            "event": "donor_implanted",
+            "organ": "donor_kidney",
+            "anatomy": "kidney",
+            "impact_speed": 0.87,
+            "progress": 6
+          },
+          {
+            "t": 71.67,
+            "event": "completed",
+            "reserve": 95.0,
+            "score": 100.0
+          }
+        ]
+      },
+      {
+        "case": "reset_jitter_+0.5mm",
+        "gravity_scale": 1.0,
+        "reset_jitter_m": 0.0005,
+        "wall_s": 9.429,
+        "completed": true,
+        "timed_out": false,
+        "seconds": 71.67,
+        "source_score": 100.0,
+        "notes": "blood reserve 95.0/95.0; seated 2/2; disposed 2/2",
+        "events": [
+          {
+            "t": 7.69,
+            "event": "retractor_locked",
+            "extension_m": 0.0853
+          },
+          {
+            "t": 18.76,
+            "event": "failed_organ_extracted",
+            "organ": "failed_liver",
+            "progress": 1
+          },
+          {
+            "t": 23.72,
+            "event": "failed_organ_disposed",
+            "organ": "failed_liver",
+            "progress": 2
+          },
+          {
+            "t": 33.26,
+            "event": "failed_organ_extracted",
+            "organ": "failed_kidney",
+            "progress": 3
+          },
+          {
+            "t": 38.04,
+            "event": "failed_organ_disposed",
+            "organ": "failed_kidney",
+            "progress": 4
+          },
+          {
+            "t": 54.76,
+            "event": "donor_implanted",
+            "organ": "donor_liver",
+            "anatomy": "liver",
+            "impact_speed": 0.883,
+            "progress": 5
+          },
+          {
+            "t": 71.67,
+            "event": "donor_implanted",
+            "organ": "donor_kidney",
+            "anatomy": "kidney",
+            "impact_speed": 0.853,
+            "progress": 6
+          },
+          {
+            "t": 71.67,
+            "event": "completed",
+            "reserve": 95.0,
+            "score": 100.0
+          }
+        ]
+      },
+      {
+        "case": "reset_jitter_-0.5mm",
+        "gravity_scale": 1.0,
+        "reset_jitter_m": -0.0005,
+        "wall_s": 9.325,
+        "completed": true,
+        "timed_out": false,
+        "seconds": 71.67,
+        "source_score": 100.0,
+        "notes": "blood reserve 95.0/95.0; seated 2/2; disposed 2/2",
+        "events": [
+          {
+            "t": 7.69,
+            "event": "retractor_locked",
+            "extension_m": 0.0853
+          },
+          {
+            "t": 18.76,
+            "event": "failed_organ_extracted",
+            "organ": "failed_liver",
+            "progress": 1
+          },
+          {
+            "t": 23.72,
+            "event": "failed_organ_disposed",
+            "organ": "failed_liver",
+            "progress": 2
+          },
+          {
+            "t": 33.26,
+            "event": "failed_organ_extracted",
+            "organ": "failed_kidney",
+            "progress": 3
+          },
+          {
+            "t": 38.05,
+            "event": "failed_organ_disposed",
+            "organ": "failed_kidney",
+            "progress": 4
+          },
+          {
+            "t": 54.76,
+            "event": "donor_implanted",
+            "organ": "donor_liver",
+            "anatomy": "liver",
+            "impact_speed": 0.893,
+            "progress": 5
+          },
+          {
+            "t": 71.67,
+            "event": "donor_implanted",
+            "organ": "donor_kidney",
+            "anatomy": "kidney",
+            "impact_speed": 0.853,
+            "progress": 6
+          },
+          {
+            "t": 71.67,
+            "event": "completed",
+            "reserve": 95.0,
+            "score": 100.0
+          }
+        ]
+      }
+    ],
+    "all_completed": true
+  },
+  "wall_s": 111.945
+}

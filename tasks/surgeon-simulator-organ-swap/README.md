@@ -44,7 +44,10 @@ python skills/game2sim/scripts/run_trials.py tasks/surgeon-simulator-organ-swap 
 # 3. Repeat three winning rows and compare every numeric field and event trace.
 python skills/game2sim/scripts/run_trials.py tasks/surgeon-simulator-organ-swap --replay --only win --seeds 0-2
 
-# 4. All 64 published trials (about 6–8 CPU minutes; no GPU or renderer needed).
+# 4. Independent determinism and sensitivity audit (about 2 CPU minutes).
+python tasks/surgeon-simulator-organ-swap/tools/quality_audit.py
+
+# 5. All 64 declared-condition trials plus the 16 held-out rows (about 8–10 CPU minutes; no GPU or renderer needed).
 python skills/game2sim/scripts/run_trials.py tasks/surgeon-simulator-organ-swap --again
 python skills/game2sim/scripts/check_task.py tasks/surgeon-simulator-organ-swap
 ```
@@ -73,6 +76,7 @@ with Session(seed=0, width=400, height=225) as bench:
 | Losing plan | `clamp_omitted` | 0/16 | 0 | 21.36 | 0 |  |
 | Losing plan, tested rule off | `clamp_omitted` | 16/16 | 0 | 59.77 | 100 |  |
 | Shortcut | `carrier_height_drop` | 0/16 | 16 | 180 | 0 |  |
+| Winning plan, new seeds | `winning_swap` | 16/16 | 0 | 71.67 | 100 |  |
 <!-- /results -->
 
 - **Videos:** [the winning trial, seed 0](results/media/win.mp4) and [the losing trial, seed 0](results/media/lose.mp4). Both are 1280×720, show the player-style wide view with the wrist camera inset, and print plan, seed, simulated clock, score, blood reserve, retractor state, and speed factor. Still frames: [win](results/media/win-still.jpg), [loss](results/media/lose-still.jpg).
@@ -80,6 +84,7 @@ with Session(seed=0, width=400, height=225) as bench:
 - **Render set:** the player-style review films and stills are drawn from [render/scene.xml](render/scene.xml), using the recorded joint/organ trajectories from the physics trials. Physics and policy return values always come from [env/scene.xml](env/scene.xml); a replay of seed 0 before and after adding the presentation set matched every numeric field and trace event.
 - **What was checked in the original game:** only public descriptions of the procedure and controls were consulted ([official Steam page](https://store.steampowered.com/app/233720/Surgeon_Simulator/), [Wikipedia gameplay summary](https://en.wikipedia.org/wiki/Surgeon_Simulator)). Nobody played the original game here, so there is no claim that outcomes match it. Everything else was checked in MuJoCo.
 - **Checks that do not pass or do not apply:** none. All three automated checks pass; the simulations are deterministic on the development machine. Other machines are compared with `--replay --endings`.
+- **Quality hardening:** [QUALITY.md](QUALITY.md) records the post-submission defect found in terminal-state handling, the 24 → 46 test expansion, 3,840 seeded adversarial commands, four fresh-world deterministic replays over all result fields, and four gravity/reset perturbations that still completed. The rule-layer fix is isolated from the unchanged physics; the report also states which 100×-style goals are not established and does not claim acceptance.
 
 ## Work record
 
