@@ -1,0 +1,221 @@
+{
+  "surfaces": {
+    "grey_plaster_02": {
+      "diffuse": "textures/grey_plaster_02/Diffuse.jpg",
+      "normal": "textures/grey_plaster_02/nor_gl.jpg",
+      "colour": "8c806b",
+      "rough": 0.792,
+      "metal": 0.02,
+      "wide": [
+        1.4,
+        1.4
+      ],
+      "arm": "textures/grey_plaster_02/arm.jpg"
+    },
+    "leather_white": {
+      "diffuse": "textures/leather_white/Diffuse.jpg",
+      "normal": "textures/leather_white/nor_gl.jpg",
+      "colour": "969380",
+      "rough": 0.616,
+      "metal": 0.008,
+      "wide": [
+        0.3,
+        0.3
+      ],
+      "arm": "textures/leather_white/arm.jpg"
+    },
+    "Metal009": {
+      "diffuse": "more/Metal009/Color.jpg",
+      "normal": "more/Metal009/NormalGL.jpg",
+      "colour": "929598",
+      "rough": 0.467,
+      "metal": 1.0,
+      "wide": [
+        0.5,
+        0.5
+      ],
+      "arm": "more/Metal009/arm.png",
+      "grain": "u"
+    },
+    "Metal035": {
+      "diffuse": "more/Metal035/Color.jpg",
+      "normal": "more/Metal035/NormalGL.jpg",
+      "colour": "ae713a",
+      "rough": 0.255,
+      "metal": 1.0,
+      "wide": [
+        0.5,
+        0.5
+      ],
+      "arm": "more/Metal035/arm.png"
+    },
+    "Metal063": {
+      "diffuse": "more/Metal063/Color.jpg",
+      "normal": "more/Metal063/NormalGL.jpg",
+      "colour": "6f6e6b",
+      "rough": 0.133,
+      "metal": 0.965,
+      "wide": [
+        0.5,
+        0.5
+      ],
+      "arm": "more/Metal063/arm.png"
+    },
+    "Plastic010": {
+      "diffuse": "more/Plastic010/Color.jpg",
+      "normal": "more/Plastic010/NormalGL.jpg",
+      "colour": "a3a6ab",
+      "rough": 0.361,
+      "metal": 0.0,
+      "wide": [
+        0.5,
+        0.5
+      ],
+      "arm": "more/Plastic010/arm.png"
+    },
+    "potted_plant_02:potted_plant_02_pot": {
+      "diffuse": "models/potted_plant_02/textures/potted_plant_02_pot_diff_1k.jpg",
+      "normal": "models/potted_plant_02/textures/potted_plant_02_pot_nor_gl_1k.jpg",
+      "colour": "a56b48",
+      "rough": 0.549,
+      "metal": 0,
+      "wide": [
+        1.0,
+        1.0
+      ]
+    },
+    "potted_plant_02:potted_plant_02_leaves": {
+      "diffuse": "models/potted_plant_02/textures/potted_plant_02_leaves_diff_1k.jpg",
+      "normal": "models/potted_plant_02/textures/potted_plant_02_leaves_nor_gl_1k.jpg",
+      "colour": "485a34",
+      "rough": 0.392,
+      "metal": 0,
+      "wide": [
+        1.0,
+        1.0
+      ]
+    },
+    "marble_01": {
+      "diffuse": "textures/marble_01/Diffuse.jpg",
+      "colour": "b19d79",
+      "wide": [
+        1.5,
+        1.5
+      ],
+      "normal": "textures/marble_01/nor_gl.jpg",
+      "arm": "textures/marble_01/arm.jpg",
+      "rough": 0.506,
+      "metal": 0.0
+    },
+    "marble_tiles": {
+      "diffuse": "textures/marble_tiles/Diffuse.jpg",
+      "colour": "8c8172",
+      "wide": [
+        2.0,
+        2.0
+      ],
+      "normal": "textures/marble_tiles/nor_gl.jpg",
+      "arm": "textures/marble_tiles/arm.jpg",
+      "rough": 0.631,
+      "metal": 0.004
+    },
+    "rosewood_veneer1": {
+      "diffuse": "textures/rosewood_veneer1/Diffuse.jpg",
+      "colour": "6d320f",
+      "wide": [
+        2.43,
+        2.43
+      ],
+      "normal": "textures/rosewood_veneer1/nor_gl.jpg",
+      "arm": "textures/rosewood_veneer1/arm.jpg",
+      "rough": 0.314,
+      "metal": 0.004
+    },
+    "concrete_floor_02": {
+      "diffuse": "textures/concrete_floor_02/Diffuse.jpg",
+      "colour": "776e5a",
+      "wide": [
+        2.0,
+        2.0
+      ],
+      "normal": "textures/concrete_floor_02/nor_gl.jpg",
+      "arm": "textures/concrete_floor_02/arm.jpg",
+      "rough": 0.518,
+      "metal": 0.004
+    },
+    "rough_linen": {
+      "diffuse": "textures/rough_linen/Diffuse.jpg",
+      "colour": "91abcd",
+      "wide": [
+        0.271,
+        0.271
+      ],
+      "normal": "textures/rough_linen/nor_gl.jpg",
+      "arm": "textures/rough_linen/arm.jpg",
+      "rough": 0.659,
+      "metal": 0.02
+    },
+    "denim_fabric": {
+      "diffuse": "textures/denim_fabric/Diffuse.jpg",
+      "colour": "4e728e",
+      "wide": [
+        0.1,
+        0.1
+      ],
+      "normal": "textures/denim_fabric/nor_gl.jpg",
+      "arm": "textures/denim_fabric/arm.jpg",
+      "rough": 0.812,
+      "metal": 0.008
+    }
+  },
+  "models": {
+    "potted_plant_02": {
+      "file": "models/potted_plant_02/potted_plant_02.gltf",
+      "parts": {
+        "potted_plant_02_pot": [
+          [
+            -0.23707,
+            -0.23707,
+            5e-05
+          ],
+          [
+            0.23707,
+            0.23707,
+            0.33619
+          ]
+        ],
+        "potted_plant_02_leaves": [
+          [
+            -0.39666,
+            -0.22291,
+            0.20866
+          ],
+          [
+            0.3045,
+            0.42031,
+            0.84123
+          ]
+        ],
+        "potted_plant_02_dirt": [
+          [
+            -0.20761,
+            -0.20294,
+            0.29688
+          ],
+          [
+            0.20657,
+            0.20792,
+            0.34076
+          ]
+        ]
+      },
+      "colour": "9b8676"
+    }
+  },
+  "skies": {
+    "modern_evening_street": {
+      "file": "skies/modern_evening_street.exr",
+      "bright": 1.0
+    }
+  }
+}
