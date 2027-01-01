@@ -9,7 +9,7 @@ All sources were read on 2027-01-01. H is the [manual of Soko-Ban by Spectrum Ho
 | Rule | When this happens | This changes | Number in the game | Source | Number here | Why it differs |
 |---|---|---|---|---|---|---|
 | Push | The player walks against a crate with a free cell behind it | The crate moves on by one cell | 1 cell | source: T; "one cell" is not said in words, it is how the grid works | 1 cell of 1 m | The size is our own choice |
-| No pulling | A crate moves toward the player, or past the side of the player | Not possible in the game. Here the trial stops | - | source: O, rule 3; H, p. 14; T | - | |
+| No pulling | A crate moves toward the player, or to the side of the line on which the player pushes | Not possible in the game. Here the trial stops | - | source: O, rule 3; H, p. 14; T | - | |
 | One at a time | A push would move two crates | Not possible in the game. Here the trial stops | 1 crate | source: O, rules 1 and 2; T | 1 crate | |
 | No diagonals | A crate moves across the grid | Not possible in the game. Here the trial stops | 4 directions | source: T, and the reference card of H for the IBM PC | 4 directions | |
 | Blocked | A wall or a crate is behind the crate | Nothing moves | - | source for the second crate: O, rule 2. No source says it of walls in words | - | |
@@ -47,7 +47,7 @@ None.
 
 ## What the player cannot do
 
-Pull a crate, move two at once, move one diagonally, or tip one over. The detectors in `env/detect.py` report `pulled` (5 cm toward the robot or past its side, small motions added up; only a motion within 45 degrees of straight away from the robot is a push), `pushed two at once` (3 cm together), `moved diagonally` (more than 12 cm off the lines of the grid in both directions), and `tipped over`.
+Pull a crate, move two at once, move one diagonally, or tip one over. The detectors in `env/detect.py` report `pulled` (5 cm of motion that is no push, small motions added up and counted anew in each cell; a push leads along the grid, away from a robot that stands in line behind the crate, less than 0.5 m to the side), `pushed two at once` (3 cm together), `moved diagonally` (more than 12 cm off the lines of the grid in both directions), and `tipped over`.
 
 ## Plans
 

@@ -49,6 +49,9 @@ class Watching(unittest.TestCase):
         with self.assertRaises(Over):
             world.robot.tick()
 
+    def test_a_push_from_behind_is_allowed(self):
+        self.assertEqual(self.lead(self.world(robot=(1.0, 2.0)), [0], (2, 2), (2.3, 2), 30), [])
+
     def test_two_crates_that_move_together_are_reported(self):
         self.assertIn("pushed two at once", self.lead(self.world(ALL), [0, 1], (1, 2), (1.1, 2), 40))
 

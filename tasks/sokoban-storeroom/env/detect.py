@@ -33,14 +33,14 @@ class Crate:
     """Follows one crate. It adds up small motions, so that creeping does not hide a forbidden one. Going back and forth on the spot is none.
 
     pushed            it reached the middle of another cell, and on the whole it moved away from the robot
-    pulled            it moved 5 cm toward the robot or past its side, told once until it reaches another cell. Only a push away from the
-                      robot, back against that motion, takes some of it back
+    pulled            it moved 5 cm in a way that is no push, told once until it reaches another cell. A push leads along the grid, away from a
+                      robot that stands in line behind the crate. Only a push against that motion takes some of it back
     moved diagonally  it is off the lines of the grid in both directions by more than 12 cm
     tipped over       it leans by more than 30 degrees, where a crate of this shape falls by itself
     """
 
     PULLED_M, OFF_M, LEAN = 0.05, 0.12, math.cos(math.radians(30))
-    PUSH = math.cos(math.radians(45))  # a motion within 45 degrees of straight away from the robot is a push
+    IN_LINE_M = 0.5  # half a cell: a robot further to the side stands in another row
 
     def __init__(self, x, y):
         self.at, self.cell = (x, y), (round(x), round(y))
@@ -53,14 +53,16 @@ class Crate:
         found = []
         if math.hypot(dx, dy) >= LEAST_M:
             self.at = (x, y)
-            far = max(math.hypot(wx, wy), 1e-9)
-            away = (dx * wx + dy * wy) / far
-            self._away += away
-            if away >= self.PUSH * math.hypot(dx, dy):
-                self._push_back(dx, dy)
-            else:  # the part of it that leads away from the robot is allowed
-                ahead = max(away, 0.0) / far
-                self._dragged = (self._dragged[0] + dx - ahead * wx, self._dragged[1] + dy - ahead * wy)
+            self._away += (dx * wx + dy * wy) / max(math.hypot(wx, wy), 1e-9)
+            moved, away, dragged = (dx, dy), (wx, wy), list(self._dragged)
+            along = 0 if abs(wx) > abs(wy) else 1
+            across = 1 - along
+            dragged[across] += moved[across]
+            if abs(away[across]) >= self.IN_LINE_M or moved[along] * away[along] <= 0:
+                dragged[along] += moved[along]
+            elif dragged[along] * moved[along] < 0:  # a push against an earlier drag takes it back, up to all of it
+                dragged[along] = math.copysign(max(0.0, abs(dragged[along]) - abs(moved[along])), dragged[along])
+            self._dragged = dragged
         if math.hypot(*self._dragged) > self.PULLED_M:
             self._tell("pulled", found)
         if min(abs(x - round(x)), abs(y - round(y))) > self.OFF_M:
@@ -74,13 +76,6 @@ class Crate:
             self.cell, self._dragged, self._away = cell, (0.0, 0.0), 0.0
             self._told -= {"pulled", "moved diagonally"}
         return found
-
-    def _push_back(self, dx, dy):
-        """A push shortens the sum of the forbidden motion as far as it goes against it, and never turns it around."""
-        x, y = self._dragged
-        long = max(math.hypot(x, y), 1e-9)
-        keep = 1 - min(max(-(dx * x + dy * y) / long, 0.0), long) / long
-        self._dragged = (x * keep, y * keep)
 
     def _tell(self, event, found):
         if event not in self._told:

@@ -1,5 +1,6 @@
 """The detectors on their own, fed with motions whose result is known."""
 
+import math
 import unittest
 
 from env.detect import Crate, Held, Together
@@ -54,6 +55,33 @@ class OneCrate(unittest.TestCase):
                 found += crate.step(x, y, 1.0, (x - 0.9 * way, y))
         self.assertEqual(found, ["pulled"])
 
+    def test_slanted_strokes_from_two_sides_are_a_pull(self):
+        """Each stroke leads away from the robot at a slant. Along x they cancel, and along y they add up to a way nobody pushed."""
+        for degrees in (15, 30, 44):
+            crate, found, x, y = Crate(0, 0), [], 0.0, 0.0
+            for stroke in range(8):
+                way = -1 if stroke % 2 else 1
+                for _ in range(20):
+                    x, y = x + way * 0.005 * math.cos(math.radians(degrees)), y + 0.005 * math.sin(math.radians(degrees))
+                    found += crate.step(x, y, 1.0, (x - 0.9 * way, y))
+            self.assertEqual(found, ["pulled"], degrees)
+
+    def test_a_push_takes_nothing_off_the_motion_across_it(self):
+        """Dragged back at a slant and pushed forward twice as far, from one side only. Each round leaves 2 cm across the line."""
+        crate, found, x, y = Crate(0, 0), [], 0.0, 0.0
+        for _ in range(5):
+            for dx, dy in [(-0.002, 0.002)] * 10 + [(0.002, 0)] * 20:
+                x, y = x + dx, y + dy
+                found += crate.step(x, y, 1.0, (x - 0.9, y))
+        self.assertEqual(found, ["pulled"])
+
+    def test_a_push_takes_back_no_more_than_was_dragged(self):
+        self.assertEqual(lead([(0, 0), (-0.004, 0), (0.08, 0), (0.1, 0)], WEST), [])
+
+    def test_only_a_robot_in_line_behind_the_crate_pushes(self):
+        self.assertEqual(lead(line((0, 0), (0.3, 0)), lambda at: (at[0] - 0.9, 0.4)), [])
+        self.assertEqual(lead(line((0, 0), (0.3, 0)), lambda at: (at[0] - 0.9, 0.6)), ["pulled"])
+
     def test_sixty_degrees_from_straight_away_is_a_pull(self):
         self.assertEqual(lead(line((0, 0), (0.05, 0.087)), (-5.0, 0.0)), ["pulled"])
 
@@ -93,7 +121,7 @@ class OneCrate(unittest.TestCase):
         self.assertEqual(lead([(0.0002 * (i % 2), 0) for i in range(5000)], WEST), [])
 
     def test_off_both_lines_is_diagonal_and_off_one_is_not(self):
-        self.assertEqual(lead(line((0, 0), (0.3, 0.3)), (-1, -1)), ["moved diagonally"])
+        self.assertEqual(lead(line((0, 0), (0.3, 0.3)), (-1, 0)), ["pulled", "moved diagonally"])
         self.assertEqual(lead(line((0, 0.1), (0.5, 0.1)), WEST), [])
 
     def test_leaning_is_not_tipping_until_it_falls_by_itself(self):

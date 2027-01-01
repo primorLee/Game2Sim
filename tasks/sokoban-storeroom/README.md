@@ -20,6 +20,7 @@ A wheeled robot with one arm pushes crates onto storage places, as in Sokoban. O
 - What the policy controls: either whole moves with `play()`, or the robot itself: `goal` of the base (m, m, rad), `speed` (m/s), `target` of the seven arm joints (rad), and `grip` (0 shut to 255 open), with one `tick()` for every 10 ms
 - Start and seeds: a seed moves the doorway, the length of the aisle, the crates, and the robot. Even seeds have two crates, odd seeds three. Seeds 800-831 are the table. Seeds below 800 and from 5000 on were used for building. None is set aside for training
 - Your own policy: write a function of the running trial into `policies/plans.py`, as `nothing` and `farthest_first` do. `run_trials.py tasks/sokoban-storeroom --try <its name>` plays it and leaves the table alone. The clock runs only while the policy calls `tick()` or a skill, so time to think is not counted
+- How exact a push has to be: a push more than about 5 cm beside the middle of the face makes the crate drift off its line. After 5 cm of drift the trial stops with `pulled`, because a crate may only move the way it is pushed
 - What is simplified: the base cannot tip and has no rolling wheels. All crates have the same weight and the same friction. The places are only drawn. The robot knows where everything is
 
 ## Run it
