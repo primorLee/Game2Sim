@@ -59,19 +59,19 @@ Recasting the rays from rounded joint poses agreed with both visibility flags an
 
 ### What the cameras and map measure
 
-The 68 fresh state logs come from simulator commit `77ebee5` with runner code hash `a709b28dc4`. For a separate regression check against `a575f90`, we compared each log in memory after substituting only the previous revision string in its first event and recompressing with the original settings. All 68 matched the earlier file digests. This comparison left both sets of files untouched. The official replay uses the unmodified files and the current digests.
+The 68 fresh state logs come from simulator commit `067e345` with runner code hash `bc07eccc95`. For a separate regression check against `a575f90`, we compared each log in memory after substituting only the previous revision string in its first event and recompressing with the original settings. All 68 matched the earlier file digests. This comparison left both sets of files untouched. The official replay uses the unmodified files and the current digests.
 
 The [dressing list](env/dressing.py) gives each of the 60 placements a world-space bounding box. A mesh test fits every vertex to that bound on both mirrors. The [layout test](tests/test_dressing.py) checks the chassis, rotating load, straight approaches, laser plane and sight-line envelopes in all 160 layouts. The tables keep a free strip for the hand. Low loads at the dock sit beyond the floor boundary or deep inside the van. Upper racks leave the mast clear.
 
 The [state audit](audit.py) checks each consecutive pair of chassis and bag poses against every prop box. It also casts the two measured observer-to-chassis segments through the full set of boxes, even when a wall already blocks the observer. The [clearance table](results/clearance.csv) reports the sample counts for each observer and the smallest separating gaps. The sweep extends 0.66 m around the base centre and 0.25 m around each bag centre in both horizontal axes, including turning allowance. Across the 68 episodes the tightest gaps were 28.786 mm for the base and 7.623 mm for a bag. These are lower bounds for the sampled sweeps. The separate 160-layout check covers the approach and turn corridors.
 
-The [map test](tests/test_dashboard.py) compares the vectorised grid against the scalar detector at 143,360 world targets, including rays parallel to solid faces and three shutter positions. The [map](env/minimap.py) represents the portion of each tilted 3D cone where a target at chassis height is visible. Faint rays connect the lens to the visible footprint across the blind area near each observer.
+The [map test](tests/test_dashboard.py) compares the vectorised grid against the scalar detector at 143,360 world targets, including rays parallel to solid faces and three shutter positions. The media audit also intersects each ray with the six faces of every solid and checks whether the intersection falls within that face. It compares this result with the map at 198 targets per observer per frame, including the measured chassis centre. The grid shifts slightly between frames. Both films together cover 1,691,712 targets. The [map](env/minimap.py) represents the portion of each tilted 3D cone where a target at chassis height is visible. Faint rays connect the lens to the visible footprint across the blind area near each observer.
 
 Every movie frame samples the two mounted cameras and the review view at the same simulation time. The recording retains 20 Hz states and substep events. Translation and joint interpolation, short-arc quaternion interpolation and an independent ray test at the interpolated pose fill the intervals between states. Only the external camera pass can hide the service facade. The map shows six seconds of measured travel, the van slots, five bag poses, the shutter and the laser line. The review graphics stay outside the [HTTP observation](env/server.py).
 
-The sensor plate shows live observations at two moments of bilateral contact. The pads registered 20.614 and 31.406 N on the lever at 23.30 s and 27.523 and 27.522 N on the first bag at 40.20 s. [The capture script](env/eyes.py) checks the time, joint positions and velocities, loose bodies, security joints, finger forces and HUD against the recording before taking each pair. The live plate differs from the offline image by a mean absolute 6.650 levels per 8-bit RGB channel. Rendering history and sampling differ. RTX uses DLSS internally and raises its input size for the smaller cameras.
+The sensor plate shows live observations at two moments of bilateral contact. The pads registered 20.614 and 31.406 N on the lever at 23.30 s and 27.523 and 27.522 N on the first bag at 40.20 s. [The capture script](env/eyes.py) checks the time, joint positions and velocities, loose bodies, security joints, finger forces and HUD against the recording before taking each pair. The live plate differs from the offline image by a mean absolute 7.150 levels per 8-bit RGB channel. Rendering history and sampling differ. RTX uses DLSS internally and raises its input size for the smaller cameras.
 
-The [media audit](audit.py) decoded all 4,000 winning frames (166.67 s) and 272 losing frames (11.33 s) at 24 fps. Each film includes a two-second hold on its final state. In the win the guard saw the chassis in seven frames and the camera in eleven. The loss had fourteen guard exposures plus the 48 held alarm frames. These are counts of video frames. Use the state log for exposure durations. Across both films and two FFmpeg builds (6.1.1 and 9.0.2), the largest difference between an encoded HUD field and its reconstructed mask was 2.01% of their combined foreground pixels. The largest frame-wide mean absolute RGB error on the map was 2.19 levels out of 255.
+The [media audit](audit.py) decoded all 4,000 winning frames (166.67 s) and 272 losing frames (11.33 s) at 24 fps. Each film includes a two-second hold on its final state. In the win the guard saw the chassis in seven frames and the camera in eleven. The loss had fourteen guard exposures plus the 48 held alarm frames. These are counts of video frames. Use the state log for exposure durations. Across both films and two FFmpeg builds (6.1.1 and 9.0.2), the largest difference between an encoded HUD field and its reconstructed mask was 2.03% of their combined foreground pixels. The largest frame-wide mean absolute RGB error on the map was 2.152 levels out of 255.
 
 ### Reproducing the checks
 
@@ -82,7 +82,7 @@ python "$scripts/run_trials.py" "$task" --replay
 (cd "$task" && sha256sum -c results/recordings.sha256)
 ```
 
-For a fresh table in a separate checkout, commit any simulator, policy and task changes first. With a previous table, `--again` replays rows whose code changed. With no table the first pass plays all declared trials. The explicit extra-seed command fills any missing winning rows. The seven parts are disjoint and may run serially. Finish all parts before merging.
+For a fresh table in a separate checkout, commit any simulator, policy and task changes first. With a previous table, `--again` replays rows whose code changed. With no table the first pass plays all declared trials. The explicit extra-seed command fills any missing winning rows. The seven trial groups are disjoint and may run serially. Finish all groups before merging. The replay reads the merged table, so it can use a different number of workers.
 
 ```bash
 for part in $(seq 1 7); do
@@ -92,8 +92,8 @@ wait
 python "$scripts/run_trials.py" "$task" --merge
 python "$scripts/run_trials.py" "$task" --only win --seeds 100-103
 (cd "$task" && python -S audit.py archive baseline)
-for part in $(seq 1 7); do
-    python "$scripts/run_trials.py" "$task" --replay --part "$part/7" &
+for part in $(seq 1 5); do
+    python "$scripts/run_trials.py" "$task" --replay --part "$part/5" &
 done
 wait
 (cd "$task" && sha256sum -c recordings/pre_replay.sha256 && python -S audit.py replay)

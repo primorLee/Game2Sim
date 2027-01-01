@@ -136,6 +136,25 @@ class Evidence(unittest.TestCase):
                 sample = OUT / "games" / f"{kind}-0.json.gz"
                 self.assertEqual(hashlib.sha256(sample.read_bytes()).hexdigest(), checksums[name])
 
+    def test_release_manifest_and_animated_preview(self):
+        # Only the preview is checked into Git. Re-rendered RTX frames may
+        # differ with the host and are checked against the trial by audit.py.
+        names = {"downloads/win.mp4", "downloads/lose.mp4", "results/win.webp"}
+        plates = ("whole_scene", "objects_closeup", "robot_at_work", "robot_camera")
+        names.update(f"downloads/issue_{i:02d}_{name}.png" for i, name in enumerate(plates, 1))
+        lines = (OUT / "media.sha256").read_text(encoding="ascii").splitlines()
+        self.assertEqual(len(lines), len(names))
+        manifest = {name: sha for sha, name in (line.split("  ") for line in lines)}
+        self.assertEqual(set(manifest), names)
+        for sha in manifest.values():
+            self.assertRegex(sha, "^[0-9a-f]{64}$")
+        preview = (OUT / "win.webp").read_bytes()
+        self.assertEqual(hashlib.sha256(preview).hexdigest(), manifest["results/win.webp"])
+        self.assertLess(len(preview), 4_000_000)
+        self.assertEqual((preview[:4], preview[8:16]), (b"RIFF", b"WEBPVP8X"))
+        self.assertEqual(int.from_bytes(preview[4:8], "little") + 8, len(preview))
+        self.assertTrue(preview[20] & 2, "WebP animation flag")
+
     def test_finer_step_preserves_scores_and_outcomes(self):
         reruns = records("timestep")
         expected = {key for key in self.rows if key[1] in SEEDS}

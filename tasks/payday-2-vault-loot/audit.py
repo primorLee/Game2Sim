@@ -21,7 +21,7 @@ from env.layout import door_box, slot, walls
 from env.recording import read
 from env.robot import CONTROL_S, FINGER_SPEED
 from env.rules import NUMBERS, PROHIBITED
-from env.security import TARGET_Z, observers, ray_hits, viewpoints
+from env.security import PITCH, TARGET_Z, observers, ray_hits, viewpoints
 
 TASK = json.loads(Path("task.json").read_text(encoding="utf-8"))
 OUT = Path("results")
@@ -412,6 +412,52 @@ def timestep():
     save("timestep.csv", report)
 
 
+def check_cones(track, frame, index):
+    """Cross-check the map using angles and plane intersections on every video frame."""
+    import numpy as np
+
+    from env.minimap import field
+
+    # Stagger a grid across the bank and include the exact chassis target last.
+    xs = np.append(np.linspace(0.08, 15.61, 17) + (index % 17) * 0.005, frame["q"][0])
+    ys = np.append(np.linspace(-3.77, 3.68, 10) + (index % 11) * 0.009, frame["q"][1])
+    x, y = np.meshgrid(xs, ys)
+    targets = np.column_stack([x.ravel(), y.ravel(), np.full(x.size, TARGET_Z)])
+    layout, watch = track.layout, frame["security"]
+    solids = (*track.solids, door_box(layout, layout["mirror"] * watch[3]))
+    eyes = viewpoints(layout, watch[:3], watch[4], watch[-1])
+    for i, (which, yaw) in enumerate((("guard", watch[2]), ("cctv", watch[4]))):
+        eye = eyes[i]
+        pitch = PITCH[which]
+        axis = np.array([math.cos(yaw) * math.cos(pitch), math.sin(yaw) * math.cos(pitch), -math.sin(pitch)])
+        rays = targets - eye
+        distance = np.linalg.norm(rays, axis=1)
+        angle = np.arccos(np.clip((rays * axis).sum(axis=1) / distance, -1, 1))
+        expected = (distance <= NUMBERS[which + "_sight_m"][1]) & (
+            angle <= math.radians(NUMBERS[which + "_half_angle_deg"][1])
+        )
+        # For each pair of opposite faces, intersect the segment with their
+        # planes and check the remaining two coordinates inside the face.
+        # This is independent of both slab implementations.
+        inside = np.flatnonzero(expected)
+        selected = rays[inside]
+        boxes = np.asarray(solids) - np.tile(eye, 2)
+        blocked = np.zeros(len(selected), dtype=bool)
+        for a, b, c in ((0, 1, 2), (1, 2, 0), (2, 0, 1)):
+            for side in (a, a + 3):
+                with np.errstate(divide="ignore", invalid="ignore"):
+                    t = boxes[:, side] / selected[:, a, None]
+                    u = t * selected[:, b, None]
+                    v = t * selected[:, c, None]
+                on_face = (boxes[:, b] <= u) & (u <= boxes[:, b + 3]) & (boxes[:, c] <= v) & (v <= boxes[:, c + 3])
+                blocked |= np.any((t >= 0) & (t <= 1) & on_face, axis=1)
+        expected[inside[blocked]] = False
+        actual = field(which, eye, yaw, xs, ys, solids).ravel()
+        check(np.array_equal(expected, actual), (index, which, "vision cone or cover"))
+        check(expected[-1] == frame["vision"][i], (index, which, "chassis visibility"))
+    return len(eyes) * len(targets)
+
+
 def film(kind, path):
     """Decode the whole movie and rebuild all graphics from the archived trial."""
     import numpy as np
@@ -462,6 +508,7 @@ def film(kind, path):
         panels[name] = (LEFT, y, LEFT + FEED[0], y + FEED[1])
     previous, changes = {}, dict.fromkeys(panels, 0)
     worst_text = worst_map = worst_patch = worst_luma = 0
+    targets = 0
     alerts = [0, 0]
     cmd = [
         "ffmpeg",
@@ -487,6 +534,7 @@ def film(kind, path):
             check(len(buf) == WIDTH * HEIGHT * 3, (kind, i, "truncated frame"))
             image = Image.frombytes("RGB", (WIDTH, HEIGHT), buf)
             frame = track.sample(t)
+            targets += check_cones(track, frame, i)
             hud = frame["hud"]
             events = [e["event"] for e in track.events if e["t"] <= t]
             bags = events.count("bag_secured")
@@ -533,7 +581,7 @@ def film(kind, path):
     check(min(changes.values()) > 24, (kind, "stationary feed", changes))
     check(alerts[0] and (kind == "lose" or alerts[1]), (kind, "missing alarm", alerts))
     print(
-        f"{kind} {len(times)} frames, guard/CCTV exposure {alerts}, moving frames {changes}, "
+        f"{kind} {len(times)} frames, {targets} ray checks, guard/CCTV exposure {alerts}, moving frames {changes}, "
         f"max HUD mask mismatch {worst_text:.4f}, map RGB MAE {worst_map:.3f}, "
         f"worst RGB tile {worst_patch:.3f}, worst luma tile {worst_luma}"
     )
