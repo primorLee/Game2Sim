@@ -78,6 +78,32 @@ class Scripts(unittest.TestCase):
         self.assertIn("| 3/3 |", (self.toy / "README.md").read_text(encoding="utf-8"))
         self.assertEqual(self.check()[0], 0, "the table in the README now agrees with the trials")
 
+    def test_a_trial_cannot_count_twice_but_repeats_can(self):
+        self.assertEqual(self.play("--repeats", "2")[0], 0)
+        code, said = self.check("--write", "--strict")
+        self.assertEqual(code, 0, said)
+        self.assertIn("| 6/6 |", said)
+        table = self.toy / "results" / "trials.csv"
+        rows = trials.read_rows(table)
+        trials.write_rows(table, [dict(rows[0], seconds="0.1"), *rows])
+        before = self.table()
+        for code, said in (self.check("--write", "--strict"), self.play("--replay", "--endings")):
+            self.assertNotEqual(code, 0, said)
+            self.assertIn("win, seed 0, trial 0", said)
+        self.assertEqual(self.table(), before)
+        self.assertIn("| 6/6 |", (self.toy / "README.md").read_text(encoding="utf-8"))
+
+    def test_a_spreadsheet_cannot_turn_one_trial_into_two(self):
+        self.play()
+        table = self.toy / "results" / "trials.csv"
+        rows = trials.read_rows(table)
+        trials.write_rows(table, [*rows, dict(rows[0], seed="00")])
+        with self.assertRaisesRegex(SystemExit, "win, seed 0, trial 0 twice"):
+            trials.read_rows(table)
+        table.write_text(self.table().replace(",00,0,", ",,0,"), encoding="utf-8")
+        with self.assertRaisesRegex(SystemExit, "whole numbers for seed and trial"):
+            trials.read_rows(table)
+
     def test_shares_give_the_same_table_as_one_run(self):
         self.play()
         whole = self.table()
@@ -237,7 +263,7 @@ class Scripts(unittest.TestCase):
         trials.write_rows(table, rows)
         spreadsheet = table.open()
         threading.Timer(0.3, spreadsheet.close).start()
-        trials.write_rows(table, rows * 2)
+        trials.write_rows(table, rows + [dict(rows[0], trial="1")])
         self.assertEqual(len(trials.read_rows(table)), 2)
 
     def test_what_is_the_same_gets_the_same_number(self):
