@@ -81,14 +81,14 @@ On Ubuntu and macOS, write `python3`.
 | | |
 |---|---|
 | [`skills/game2sim/`](skills/game2sim) | The Skill, with its reference pages, scripts, and the template of a task folder |
-| [`tasks/`](tasks) | Accepted tasks. The first one is an [arctic station from R.E.P.O.](tasks/repo-arctic-station) |
+| [`tasks/`](tasks) | Accepted tasks. The first ten are levels of R.E.P.O. |
 | [`examples/parcels-toy/`](examples/parcels-toy) | A small worked example without a simulator |
 | [`CATALOG.md`](CATALOG.md) | 53 games, with the ability each one tests, a part to start with, and the robot we suggest |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | From the claim to the pull request |
 | [`AUTHORSHIP.md`](AUTHORSHIP.md) | Credit and authorship |
 | [`REVIEW.md`](REVIEW.md) | What we check before a merge |
 
-So far only scripts have played our ten R.E.P.O. levels. The arctic station is one of them. The other nine will follow as tasks of their own.
+So far only scripts have played our ten R.E.P.O. levels. All of them are in [`tasks/`](tasks).
 
 ## Contact
 

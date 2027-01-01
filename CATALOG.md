@@ -47,7 +47,7 @@ Items are dented, spilled, or dropped, and the player pays for it.
 | Game | A part to start with | Robot | ID | |
 |---|---|---|---|---|
 | Surgeon Simulator | Replace one organ before the patient loses too much blood | Wheeled, dexterous | `surgeon-simulator` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Surgeon+Simulator%3A+) |
-| R.E.P.O. | Built by the core team, ten levels. One of them is [in the repository](tasks/repo-arctic-station) | Wheeled, gripper | `repo` | [See it](https://primorlee.github.io/Game2Sim/#example) |
+| R.E.P.O. | Built by the core team: [ten levels](tasks) | Wheeled, gripper | `repo` | [See it](https://primorlee.github.io/Game2Sim/#example) |
 | Death Stranding | Carry a tall stack of cargo over rough ground without a fall | Humanoid, gripper | `death-stranding` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Death+Stranding%3A+) |
 | PEAK | Climb one rock face, where every injury leaves less stamina | Humanoid, gripper | `peak` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+PEAK%3A+) |
 

@@ -21,7 +21,7 @@ If `on_github` in `task.json` is `null`, a reviewer plays the trials:
 - Confirm that the winning and losing plans use the same low-level skills and differ in one decision. Switch the tested rule off and replay the losing plan with the same seeds. When rules cannot be separated, test each part on its own.
 - If the task offers many layouts, scan them again, and play a few seeds that the authors did not report.
 - Count the scored sub-goals and the kinds of action of the winning plan in its traces. [A task needs](CONTRIBUTING.md#what-a-task-needs) at least five sub-goals and three kinds in every trial, and at least 16 seeds.
-- Watch both videos, and open one of the uploaded recordings. Check that a model can play the task in the way the README describes.
+- Watch both videos, check that the scene looks as real as [a task needs](CONTRIBUTING.md#what-a-task-needs), and open one of the uploaded recordings. Check that a model can play the task in the way the README describes.
 - For basic manipulation, require the winning plan and the shortcut check. Record why the other checks do not apply. Such a task may be shorter, and it earns half the points.
 
 ## Decision

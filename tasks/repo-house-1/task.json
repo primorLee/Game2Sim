@@ -1,0 +1,15 @@
+{
+  "id": "repo-house-1",
+  "game": "R.E.P.O.",
+  "part": "Bring goods out of a house to its only dock, and be out of the way when the press comes down",
+  "ability": "Understanding mechanisms",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "Isaac Sim 5.1.0 with Isaac Lab 2.3.2",
+  "trial": "env.trial:run",
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "plans": {"win": "step_back", "lose": "hold_on", "shortcut": "skip_the_dock"},
+  "tested_rule": "press_hits_robot",
+  "why_no_rule_off": "",
+  "prohibited_events": ["through_a_wall"],
+  "on_github": null
+}
