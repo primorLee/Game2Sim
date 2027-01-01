@@ -21,6 +21,6 @@
   ],
   "on_github": {
     "python": "3.12",
-    "setup": ["pip install -r env/requirements.txt"]
+    "setup": ["pip install -r env/requirements.txt", "python env/get_robot.py"]
   }
 }

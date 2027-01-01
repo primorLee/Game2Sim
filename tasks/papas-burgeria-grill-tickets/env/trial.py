@@ -30,7 +30,7 @@ def run(plan, seed: int, rules_off: Iterable[str] = (), recorder=None) -> dict:
             if finished and not world.game.over:
                 world.active_action = "idle"
                 cur = world.ctrl_cmd
-                world.step_ctrl(cur[0], cur[1], cur[2], cur[3] + 0.340, cur[4], cur[5], cur[6])
+                world.step_ctrl(cur[0], cur[1], cur[2], cur[3] + 0.115, cur[4], cur[5], cur[6])
         notes = "safety cap reached" if not world.game.over else ""
         return {
             "completed": world.game.completed,
@@ -68,7 +68,7 @@ class Session:
         outcome = "completed" if w.game.completed else ("timeout" if w.game.timed_out else ("failed" if w.game.over else "playing"))
         return {
             "overview_rgb": w.render("overview_cam", width=width, height=height),
-            "head_rgb": w.render("head_cam", width=width, height=height),
+            "head_rgb": w.render("d435i_camera_rgb", width=width, height=height),
             "hud": {
                 "seconds": round(w.game.seconds, 2),
                 "deadline_s": w.game.number["order_deadline"],
@@ -81,8 +81,13 @@ class Session:
                 "outcome": outcome,
             },
             "joints": {
-                k: round(w.joint(k), 4)
-                for k in ("base_x", "base_y", "base_yaw", "lift_z", "reach_x", "wrist_roll", "left_finger")
+                "base_x": round(w.joint("base_x"), 4),
+                "base_y": round(w.joint("base_y"), 4),
+                "base_yaw": round(w.joint("base_yaw"), 4),
+                "joint_lift": round(w.joint("joint_lift"), 4),
+                "arm_ext": round(w.arm_ext(), 4),
+                "joint_wrist_roll": round(w.joint("joint_wrist_roll"), 4),
+                "joint_gripper_slide": round(w.joint("joint_gripper_slide"), 4),
             },
         }
 

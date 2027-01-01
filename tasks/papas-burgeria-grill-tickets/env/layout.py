@@ -4,11 +4,11 @@ import math
 import random
 from typing import Dict, List, Tuple
 
-COUNTER_Z = 0.360
+COUNTER_Z = 0.580
 GRILL_THICK = 0.008
-GRILL_Z = COUNTER_Z + GRILL_THICK  # 0.368
+GRILL_Z = COUNTER_Z + GRILL_THICK  # 0.588
 TRAY_THICK = 0.006
-TRAY_Z = COUNTER_Z + TRAY_THICK  # 0.366
+TRAY_Z = COUNTER_Z + TRAY_THICK  # 0.586
 
 ITEM_DIMS: Dict[str, Tuple[float, float, float]] = {
     "bbun": (0.035, 0.035, 0.013),
@@ -33,7 +33,7 @@ PREP_NAMES = (
 
 # Fixed counter envelopes (half-extents around centers).
 WEST_COUNTER = {"x": -1.55, "y": 0.0, "hx": 0.30, "hy": 1.15}
-NORTH_COUNTER = {"x": 0.0, "y": 1.10, "hx": 0.62, "hy": 0.25}
+NORTH_COUNTER = {"x": 0.0, "y": 1.13, "hx": 0.62, "hy": 0.22}
 EAST_COUNTER = {"x": 1.55, "y": 0.0, "hx": 0.30, "hy": 1.15}
 BELL_OFFSET_X = 1.40
 
@@ -157,7 +157,7 @@ def validate_layout(layout: dict) -> Dict[str, object]:
     rx, ry, _ = layout["robot"]
     est_drive = 0.0
     cx, cy = rx, ry
-    west_x, east_x, north_y = -0.92, 0.92, 0.54
+    west_x, east_x, north_y = -0.78, 0.78, 0.38
     for i in range(1, 4):
         p = items[f"patty_{i}"]
         b = burners[i - 1]

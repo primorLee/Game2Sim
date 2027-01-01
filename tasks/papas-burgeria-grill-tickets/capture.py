@@ -159,13 +159,13 @@ def capture(
     if ffmpeg_proc is not None or sheet_path is not None:
         import mujoco
         r_main = mujoco.Renderer(world.model, 720, 1280)
-        r_head = mujoco.Renderer(world.model, 240, 320)
+        r_head = mujoco.Renderer(world.model, 320, 240)
 
     def render_pair(w: BurgeriaWorld) -> Tuple[np.ndarray, np.ndarray]:
         r_main.update_scene(w.data, camera="overview_cam")
         main_img = r_main.render().copy()
-        r_head.update_scene(w.data, camera="head_cam")
-        head_img = r_head.render().copy()
+        r_head.update_scene(w.data, camera="d435i_camera_rgb")
+        head_img = np.rot90(r_head.render().copy(), k=1)
         return main_img, head_img
 
     def on_record(w: BurgeriaWorld) -> None:
@@ -206,7 +206,7 @@ def capture(
             if finished and not world.game.over:
                 world.active_action = "idle"
                 cur = world.ctrl_cmd
-                world.step_ctrl(cur[0], cur[1], cur[2], cur[3] + 0.340, cur[4], cur[5], cur[6])
+                world.step_ctrl(cur[0], cur[1], cur[2], cur[3] + 0.115, cur[4], cur[5], cur[6])
         # Hold final frame for 1 s in video.
         if r_main is not None:
             main, head = render_pair(world)
