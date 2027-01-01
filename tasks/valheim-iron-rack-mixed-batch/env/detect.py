@@ -10,7 +10,7 @@ import numpy as np
 
 from .hearth import TRAY, Trial
 from .layout import layout
-from .rules import COOK, IDS
+from .rules import COOK, IDS, exclusive_slots
 
 
 class End(Exception):
@@ -49,10 +49,14 @@ class Batch(Trial):
             "joints": self.d.qpos[:-35].copy(),
             "velocity": self.d.qvel[:-30].copy(),
         }
+        data["controls"] = self.d.ctrl.copy()
+        data["fingertips"] = self.tips_center().copy()
         if rgb:
-            from .export import observe
+            if self.camera is None:
+                from .camera import Camera
 
-            data["rgb"] = observe(self.m, self.d, self.states())
+                self.camera = Camera(self.m)
+            data["rgb"] = self.camera.capture(self.m, self.d, self.states())
         return data
 
     def states(self):
@@ -81,17 +85,18 @@ class Batch(Trial):
             if b in self.ids:
                 c[self.ids[b]].add(self.names[a])
         self.contacts = c
+        slots, trays, held = [], [], []
         for i, other in enumerate(c):
             slot = None
             tray = False
             if other:
                 first = next(iter(other))
                 if first.startswith("grate_") or len(other) > 1:
-                    slots = {
+                    touched = {
                         int(s.split("_")[1]) for s in other if s.startswith("grate_")
                     }
-                    if len(slots) == 1:
-                        k = next(iter(slots))
+                    if len(touched) == 1:
+                        k = next(iter(touched))
                         x, y, z = self.bodies[i].xpos
                         if abs(x - 0.15 * k) < 0.066 and abs(y + 0.55) < 0.14:
                             slot = k
@@ -103,9 +108,11 @@ class Batch(Trial):
                         and abs(z - TRAY - 0.031) < 0.004
                         and np.linalg.norm(self.bodies[i].cvel) < 0.04
                     )
-            g.sample(
-                i, slot, tray, other == self.tips_set and self.bodies[i].xpos[2] > 0.84
-            )
+            slots.append(slot)
+            trays.append(tray)
+            held.append(other == self.tips_set and self.bodies[i].xpos[2] > 0.84)
+        for i, slot in enumerate(exclusive_slots(slots)):
+            g.sample(i, slot, trays[i], held[i])
         if self.in_transit is not None and c[self.in_transit] != self.tips_set:
             g.tell("lost_grip", self.in_transit, contacts=sorted(c[self.in_transit]))
             raise End
@@ -124,6 +131,7 @@ class Batch(Trial):
                     "heat": g.heat.copy(),
                     "states": self.states(),
                     "score": g.score,
+                    "benchmark_score": 20 * g.score,
                 }
             )
         if (g.score == 5 and label == "policy") or g.ticks >= 30000:
@@ -132,9 +140,18 @@ class Batch(Trial):
     def result(self, start):
         g = self.game
         done = all(s >= 40 for s in g.settled)
-        timeout = g.ticks >= 30000 and not done
+        timeout = g.ticks >= 30000 and g.score < 5
+        if timeout:
+            reason = "simulator time limit"
+        elif g.score == 5:
+            reason = "five servings"
+        elif not done:
+            reason = g.events[-1]["event"] if g.events else "unfinished"
+        else:
+            reason = "coal on tray" if "coal" in self.states() else "raw food on tray"
         g.tell(
             "timeout" if timeout else "end",
+            reason=reason,
             heat=[x / 100 for x in g.heat],
             settled=[x >= 40 for x in g.settled],
         )
@@ -155,7 +172,8 @@ class Batch(Trial):
             "timed_out": timeout,
             "seconds": g.ticks / 100,
             "source_score": g.score,
-            "benchmark_score": g.score / 5,
+            "benchmark_score": 20 * g.score,
+            "notes": reason,
             "start": start,
             "events": g.events,
         }

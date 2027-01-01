@@ -26,4 +26,4 @@ def shortcut(r):
 
 
 def nothing(r):
-    r.move("idle", 300)
+    r.hold(300)

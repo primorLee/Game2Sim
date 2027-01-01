@@ -120,6 +120,7 @@ def scene(seed=0):
 
 class Trial:
     def __init__(self, seed):
+        self.camera = None
         self.m = scene(seed)
         self.d = mj.MjData(self.m)
         self.hold_x = START[0]
@@ -141,10 +142,26 @@ class Trial:
         self.d.ctrl[:] = [0, 0, 1.03, 0.36, 0, -1.57, 0, 0.023, -1.72, -0.72]
         mj.mj_forward(self.m, self.d)
 
+    def close(self):
+        if self.camera is not None:
+            self.camera.close()
+            self.camera = None
+
     def tips_center(self):
         return self.d.geom_xpos[self.tips].mean(axis=0)
 
-    def move(self, label, seconds, *, x=None, y=None, height=None, grip=None, pan=None):
+    def move(
+        self,
+        label,
+        seconds,
+        *,
+        x=None,
+        y=None,
+        height=None,
+        grip=None,
+        pan=None,
+        tilt=None,
+    ):
         d = self.d
         if x is None:
             x = self.hold_x
@@ -159,6 +176,8 @@ class Trial:
             target[7] = grip
         if pan is not None:
             target[8] = pan
+        if tilt is not None:
+            target[9] = tilt
         steps = round(seconds / (5 * self.m.opt.timestep))
         for i in range(steps):
             t = (i + 1) / steps
@@ -169,5 +188,7 @@ class Trial:
             yaw = d.body("base_link").xmat[3]
             drive = np.clip(130 * err, -5.65, 5.65)
             steer = np.clip(70 * yaw, -0.6, 0.6)
-            d.ctrl[:2] = [drive + steer, drive - steer]
+            d.ctrl[:2] = np.clip(
+                [drive + steer, drive - steer], *self.m.actuator_ctrlrange[:2].T
+            )
             self.step(d.ctrl, label)

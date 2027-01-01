@@ -6,7 +6,7 @@ from pathlib import Path
 
 from policies import plans
 
-from .layout import layout
+from .layout import faults, layout
 from .rules import Game
 
 
@@ -21,7 +21,7 @@ def describe(seed):
     return {
         "objects": len(raw),
         "min_gap": min(gaps),
-        "problems": [] if min(gaps) > 0.13 else ["clearance"],
+        "problems": faults(start),
         "layout": start,
     }
 
@@ -38,8 +38,20 @@ def run(plan, seed, rules_off=()):
         robot.record = path / f"{tag}-{seed}.json.gz"
     start = layout(seed)
     g.tell("reset", layout=start)
+    from .agent import Player
+
+    interface = (
+        robot
+        if plan in ("win", "lose", "shortcut")
+        else Player(
+            robot,
+            "Deliver five cooked portions from the iron rack to the serving tray before they burn.",
+        )
+    )
     try:
-        getattr(plans, plan)(robot)
+        getattr(plans, plan)(interface)
     except End:
         pass
+    finally:
+        robot.close()
     return robot.result(start)

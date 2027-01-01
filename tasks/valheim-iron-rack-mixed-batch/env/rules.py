@@ -1,6 +1,9 @@
 """Independent heat clocks. A tick is one 10 ms control interval."""
 
-RULES = {"burn": "A cooked portion left on the grate becomes coal."}
+RULES = {
+    "burn": "A cooked portion left on the grate becomes coal.",
+    "cooked_only": "Raw items do not count on the serving tray.",
+}
 NUMBERS = {
     "boar": (25, 25, "s", "https://valheimcheats.com/item/rawmeat"),
     "lox": (60, 60, "s", "https://valheimcheats.com/item/loxmeat"),
@@ -13,11 +16,17 @@ COOK = tuple(NUMBERS[n.rstrip("23")][1] * 100 for n in IDS)
 BURN = tuple(NUMBERS[n.rstrip("23") + "_coal"][1] * 100 for n in IDS)
 
 
+def exclusive_slots(slots):
+    """Count no heat for a contested bay until the conflict clears."""
+    return [k if k is not None and slots.count(k) == 1 else None for k in slots]
+
+
 class Game:
     def __init__(self, off=()):
         if set(off) - set(RULES):
             raise ValueError(off)
         self.burn = "burn" not in off
+        self.cooked_only = "cooked_only" not in off
         self.ticks = 0
         self.heat = [0] * 5
         self.settled = [0] * 5
@@ -29,9 +38,13 @@ class Game:
     @property
     def score(self):
         return sum(
-            self.edible(i) and self.settled[i] >= 40 and i in self.carried
+            self.acceptable(i) and self.settled[i] >= 40 and i in self.carried
             for i in range(5)
         )
+
+    def acceptable(self, i):
+        # The raw-food exception is used only by the shortcut diagnostic.
+        return self.edible(i) or (not self.cooked_only and self.heat[i] < COOK[i])
 
     def edible(self, i):
         return self.heat[i] >= COOK[i] and (not self.burn or self.heat[i] < BURN[i])
@@ -62,7 +75,7 @@ class Game:
         self.settled[i] = self.settled[i] + 1 if tray else 0
         if (
             self.settled[i] == 40
-            and self.edible(i)
+            and self.acceptable(i)
             and i in self.carried
             and i not in self.credited
         ):

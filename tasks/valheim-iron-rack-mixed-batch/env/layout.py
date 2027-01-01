@@ -27,3 +27,24 @@ def layout(seed):
             for n, x, y in MEATS
         ],
     }
+
+
+def faults(cfg):
+    """Conservative tests on loaded geometry, separate from a dynamic trial."""
+    problems = []
+    raw = cfg["raw"]
+    if sorted(n for n, _, _ in raw) != sorted(n for n, _, _ in MEATS):
+        problems.append("inventory")
+    if not 0.50 <= cfg["base"] <= 0.62:
+        problems.append("base")
+    if abs(cfg["tray"]) > 0.065:
+        problems.append("tray support")
+    for j, (_, x, y) in enumerate(raw):
+        if not 0 <= -y - 0.121 <= 0.52:
+            problems.append("reach")
+        if abs(x - 0.75) + HALF[0] > 0.276 or abs(y + 0.607) + HALF[1] > 0.1885:
+            problems.append("board support")
+        for _, u, v in raw[j + 1 :]:
+            if abs(x - u) < 0.15 and abs(y - v) < 2 * HALF[1]:
+                problems.append("clearance")
+    return sorted(set(problems))

@@ -138,22 +138,7 @@ def setup_camera(name, camera, head, meta):
         camera.data.dof.aperture_fstop = aperture
 
 
-def main():
-    cli = argparse.ArgumentParser()
-    cli.add_argument("--width", type=int, default=960)
-    cli.add_argument("--samples", type=int, default=6)
-    cli.add_argument("--only", nargs="+")
-    cli.add_argument("--sensor-pose", type=Path)
-    cli.add_argument("--states", nargs=5)
-    cli.add_argument("--out", default="draft")
-    args = cli.parse_args(sys.argv[sys.argv.index("--") + 1 :])
-    settings(args.samples)
-    meta = json.loads(
-        (
-            (args.sensor_pose.parent if args.sensor_pose else CACHE) / "scene.json"
-        ).read_text()
-    )
-    frames = None if args.sensor_pose else np.load(CACHE / "world.npy")
+def build(meta):
     hearth(meta["boxes"])
     light("Key", (1, 1.5, 2.7), 81, (1, 0.784, 0.56), 2.1, (0, -0.5, 0.64))
     light("Rim", (-1.6, -1.76, 2.25), 170, (0.51, 0.706, 1), 1.5, (0, -0.43, 0.8))
@@ -193,6 +178,36 @@ def main():
             variants[i, state] = portion
     cam = obj("Camera", bpy.data.cameras.new("Lens"))
     scene.camera = cam
+    return moving, variants, cam
+
+
+def update(moving, variants, frame, states):
+    for (index, state), part in variants.items():
+        for item in [part, *part.children]:
+            if item.hide_render != (states[index] != state):
+                item.hide_render = states[index] != state
+    portions = [variants[i, state] for i, state in enumerate(states)]
+    for part, transform in zip(moving + portions, frame[:-1], strict=True):
+        part.matrix_world = pose(transform)
+
+
+def main():
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--width", type=int, default=960)
+    cli.add_argument("--samples", type=int, default=6)
+    cli.add_argument("--only", nargs="+")
+    cli.add_argument("--sensor-pose", type=Path)
+    cli.add_argument("--states", nargs=5)
+    cli.add_argument("--out", default="draft")
+    args = cli.parse_args(sys.argv[sys.argv.index("--") + 1 :])
+    settings(args.samples)
+    meta = json.loads(
+        (
+            (args.sensor_pose.parent if args.sensor_pose else CACHE) / "scene.json"
+        ).read_text()
+    )
+    frames = None if args.sensor_pose else np.load(CACHE / "world.npy")
+    moving, variants, cam = build(meta)
     scene.render.resolution_x = args.width
     scene.render.resolution_y = int(args.width * 9 / 16)
     shots = {
@@ -215,12 +230,7 @@ def main():
         states = (
             args.states if args.sensor_pose else meta["states"][meta["labels"][phase]]
         )
-        for (index, state), part in variants.items():
-            for item in [part, *part.children]:
-                item.hide_render = states[index] != state
-        portions = [variants[i, state] for i, state in enumerate(states)]
-        for part, transform in zip(moving + portions, frame[:-1], strict=True):
-            part.matrix_world = pose(transform)
+        update(moving, variants, frame, states)
         setup_camera(key, cam, frame[-1], meta)
         scene.render.filepath = str(folder / (key + ".png"))
         bpy.ops.render.render(write_still=True)

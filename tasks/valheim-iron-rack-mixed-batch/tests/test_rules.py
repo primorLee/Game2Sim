@@ -67,3 +67,35 @@ class Rules(unittest.TestCase):
             self.assertEqual(layout(i), layout(i))
             for _, _, y in layout(i)["raw"]:
                 self.assertLess(-y - 0.121, 0.52)
+
+    def test_two_cuts_cannot_share_a_bay(self):
+        from env.rules import exclusive_slots
+
+        self.assertEqual(
+            exclusive_slots([0, 0, None, -1, 2]), [None, None, None, -1, 2]
+        )
+        self.assertEqual(exclusive_slots([-2, -1, 0, 1, 2]), [-2, -1, 0, 1, 2])
+
+    def test_raw_ablation_preserves_spoilage(self):
+        g = Game(("cooked_only",))
+        for i in range(2):
+            g.sample(i, None, False, True)
+            for _ in range(40):
+                g.sample(i, None, True, False)
+        self.assertEqual(g.score, 2)
+        self.assertFalse(g.edible(0))
+        g.heat[0] = 5000
+        self.assertFalse(g.acceptable(0))
+        self.assertEqual(g.score, 1)
+
+    def test_loaded_geometry(self):
+        from env.layout import faults
+
+        for i in range(160):
+            self.assertEqual(faults(layout(i)), [])
+        cfg = layout(0)
+        cfg["raw"][0] = cfg["raw"][1]
+        self.assertTrue({"clearance", "inventory"} <= set(faults(cfg)))
+        cfg["raw"][0] = ("boar", 0, -0.81)
+        cfg["tray"] = 0.10
+        self.assertTrue({"reach", "board support", "tray support"} <= set(faults(cfg)))

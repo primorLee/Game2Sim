@@ -2,16 +2,12 @@
 
 import gzip
 import json
-import subprocess
 import sys
-import tempfile
-from pathlib import Path
 
 import mujoco as mj
 import numpy as np
-from PIL import Image
 
-from .hearth import OUT, TASK, scene
+from .hearth import OUT, scene
 from .layout import MEATS
 
 CACHE = OUT / "cache"
@@ -44,45 +40,6 @@ def transforms_for(model, data, meta):
     return np.asarray(poses)
 
 
-def observe(model, data, states, width=1280, samples=12):
-    """Return an upright RGB observation from the current D435i. Slow offline path."""
-    meta = json.loads((CACHE / "scene.json").read_text())
-    meta["boxes"] = static_boxes(model)
-    with tempfile.TemporaryDirectory(prefix="hearth-capture-") as folder:
-        frame = Path(folder) / "observation.npy"
-        (Path(folder) / "scene.json").write_text(json.dumps(meta))
-        np.save(frame, transforms_for(model, data, meta))
-        blender = TASK / "downloads" / "blender" / "blender"
-        script = TASK / "env" / "render.py"
-        subprocess.run(
-            [
-                str(blender),
-                "-b",
-                "--python-exit-code",
-                "1",
-                "-P",
-                str(script),
-                "--",
-                "--width",
-                str(width),
-                "--samples",
-                str(samples),
-                "--sensor-pose",
-                str(frame),
-                "--states",
-                *states,
-                "--out",
-                folder,
-                "--only",
-                "04-head",
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-        )
-        with Image.open(Path(folder) / "04-head.png") as source:
-            return np.array(source.convert("RGB"))
-
-
 def static_boxes(m):
     boxes = []
     for i in range(m.ngeom):
@@ -93,13 +50,7 @@ def static_boxes(m):
     return boxes
 
 
-def export(path):
-    CACHE.mkdir(parents=True, exist_ok=True)
-    with gzip.open(path, "rt") as f:
-        trial = json.load(f)
-    m = scene(trial["seed"])
-    d = mj.MjData(m)
-    frames = trial["frames"]
+def geometry(m, folder):
     mesh = {}
     parts = []
     for i in range(m.ngeom):
@@ -127,17 +78,29 @@ def export(path):
                 "texture": texture,
             }
         )
-    np.savez(CACHE / "robot.npz", **mesh)
+    np.savez(folder / "robot.npz", **mesh)
     camera_name = "d435i_camera_rgb"
     meta = {
         "parts": parts,
         "head": camera_name,
         "fovy": float(m.cam(camera_name).fovy[0]),
-        "labels": trial["labels"],
-        "states": [f["states"] for f in frames],
         "meat": [row[0] for row in MEATS],
     }
     meta["boxes"] = static_boxes(m)
+    (folder / "scene.json").write_text(json.dumps(meta))
+    return meta
+
+
+def export(path):
+    CACHE.mkdir(parents=True, exist_ok=True)
+    with gzip.open(path, "rt") as f:
+        trial = json.load(f)
+    m = scene(trial["seed"])
+    d = mj.MjData(m)
+    frames = trial["frames"]
+    meta = geometry(m, CACHE)
+    meta["labels"] = trial["labels"]
+    meta["states"] = [f["states"] for f in frames]
     (CACHE / "scene.json").write_text(json.dumps(meta))
     transforms = []
     for frame in frames:
