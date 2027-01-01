@@ -9,7 +9,7 @@ A mobile Franka Emika Panda manipulator starts with empty hands in a fenced surv
 ## Task
 
 - Task ID: `minecraft-first-night-shelter`
-- Proposal: Pending (will be linked upon opening on `primorLee/Game2Sim`)
+- Proposal: [#149](https://github.com/primorLee/Game2Sim/issues/149)
 - Authors, three at most, and what each one did:
   - Junhao Chen — game rule extraction, MuJoCo 4.2.0 scene & pure-physics mobile Panda controller, procedural layout generator & invariant scanner, plans, unit tests, trial verification, and video rendering
 - Others who helped: None
@@ -58,7 +58,13 @@ python skills/game2sim/scripts/check_task.py tasks/minecraft-first-night-shelter
 ## Results
 
 <!-- results -->
-(Populated automatically by `check_task.py --write` after running all 80 trials.)
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 135.17 | 1000 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 115.11 | 450 | 45 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 178.25 | 1050 | 100 |
+| Shortcut | `shortcut` | 0/16 | 16 | 220 | 400 | 40 |
+| Winning plan, new seeds | `win` | 16/16 | 0 | 135.62 | 1000 | 100 |
 <!-- /results -->
 
 - Videos: [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/minecraft-first-night-shelter-v1/win.mp4) · [Losing trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/minecraft-first-night-shelter-v1/lose.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/minecraft-first-night-shelter-v1/recordings.zip)

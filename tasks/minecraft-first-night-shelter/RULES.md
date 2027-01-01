@@ -80,7 +80,7 @@ Every constant below matches `env/rules.py:NUMBERS`:
   2. `timber_budget_exhausted` (`completed = False`, `timed_out = False`): all 6 finite oak logs placed outside the Crafting Bench while fewer than 2 logs are in the door jig (only when `finite_timber_budget` is ON).
   3. `first_nightfall` (`completed = False`, `timed_out = True`): simulation reaches `220.0 s` (`13000t`) before the shelter is sealed.
 
-## Switchable rules
+## Rules
 
 - `finite_timber_budget` (*tested rule in `task.json`*): enforces the finite 6-log clearing supply. When switched OFF, 2 reserve oak logs replenish onto woodpile slots 0 and 1 once the initial 6 logs are placed without crafting the door, allowing the `lose` plan to complete 100% of trials.
 - `door_craft_enforcement` (*shortcut guard*): prohibits plugging the shelter doorway with a raw uncrafted oak log (`uncrafted_doorway_plug`). When switched OFF, jamming a raw oak log straight into the doorway seals the doorway immediately without crafting, letting `shortcut` finish ~41 s faster than `win`.
