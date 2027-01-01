@@ -4,6 +4,10 @@ A fixed Franka Emika Panda receives five crop lots for a feed mill. The two plan
 
 [Proposal #106](https://github.com/primorLee/Game2Sim/issues/106) · `hay-day-silo-feed` · Thinking ahead requested, classification pending. **Draft.** The scene is pending maintainer review.
 
+![The receiving station](media/preview/front.jpg)
+
+[Packet labels](media/preview/detail.jpg) · [Arm at work](media/preview/overview.jpg) · [Wrist at the same instant](media/preview/wrist.jpg) · [Policy station view](media/preview/station.jpg)
+
 ## Task
 
 - Five distinct crop admissions and four queue admissions give nine progress events. Grasp, place and press are three action types. [Rules, assumptions and references](RULES.md) explain why queued batches and finished goods differ.
@@ -39,7 +43,13 @@ python skills/game2sim/scripts/check_task.py tasks/hay-day-silo-feed
 | Shortcut | `shortcut` | 0/16 | 0 | 43.89 | 3 | 75 |
 <!-- /results -->
 
+- Videos: [Complete win](media/win.mp4) and [complete loss](media/lose.mp4) on seed 1000. Both use the recorded states at 20 Hz, with a 1.5 s hold on the last frame. The two rows on the panel show crop units by colour and orders queued in green. The dial shows total fill up to four.
+- [Per-seed recordings](dataset/) include all 16 winning trajectories and the seed 1000 loss. [Event traces](results/traces/) cover all four conditions. Run `python audit.py` from this folder to cross-check the decision, crop ledger and sensor windows. The 400 Hz sensor rows record qualifying contact intervals with the columns in `sensor_columns`. Slot −1 denotes the switch.
+- To reproduce the media from this directory, install `imageio-ffmpeg==0.8.2` and use `python film.py win`, `python film.py lose` and `python compare.py`. For the development stills, run `python ../../skills/game2sim/scripts/run_trials.py . --try win --seeds 22` followed by `python preview.py 22 4`. The model and videos share the scene and lighting sampler. The overview and enlarged stills use review cameras or higher resolution.
+
 ### Why both full silos behave differently
+
+![Fourth admission in each trial](media/preview/choice.jpg)
 
 After three deliveries the silo contains two wheat and the machine has queued two orders. The next packet fills the remaining two spaces. Two wheat and two corn allow a press. Four wheat leave no way to queue another order. This result depends on the limited set of outlets described in the [rules](RULES.md).
 
@@ -50,4 +60,3 @@ The [work log](NOTES.md) distinguishes development runs from the comparison. No 
 ## Work record
 
 ymping666 selected the task and directed development. Codex assisted with research, physics, scripts, tests and documentation. Human review of the trial evidence and scene is pending.
-
