@@ -33,7 +33,8 @@ def run(plan, seed, rules_off=()):
             world.robot.tick()
     except Over:
         pass
-    world.save("-".join([plan if isinstance(plan, str) else plan.__name__, str(seed), *(rule.replace(" ", "_") + "_off" for rule in rules_off)]))
+    finally:  # a trial that crashes leaves its recording too
+        world.save("-".join([plan if isinstance(plan, str) else plan.__name__, str(seed), *(rule.replace(" ", "_") + "_off" for rule in rules_off)]))
     touched = ", ".join(sorted(world.touched)) or "nothing"
     return {
         "completed": game.completed, "timed_out": game.timed_out, "seconds": round(game.seconds, 2), "source_score": game.score,

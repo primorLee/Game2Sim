@@ -22,7 +22,7 @@ SURFACES = {  # our name: the name at Poly Haven, pixels of the color (0: not us
     "board": ("plywood", 512, 512),
     "steel": ("blue_metal_plate", 0, 512),
 }
-PAINTS = {"yellow": (214, 158, 22), "green": (46, 140, 70)}
+PAINTS = {"yellow": (214, 158, 22)}
 
 
 def fetch(name, kind, size):

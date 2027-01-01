@@ -46,7 +46,7 @@ def build(level, plain=False):
     add_crates(world, level, rub)
     add_robot(root, world, rub)
     if not plain:
-        dress(root, world, level, {"jamb": JAMB, "frame": FRAME, "width": WIDTH, "height": HEIGHT, "bar_z": BAR_Z})
+        dress(root, world, level, {"jamb": JAMB, "frame": FRAME, "width": WIDTH, "height": HEIGHT, "bar_z": BAR_Z, "door": DOOR_HALF, "way": DOOR_WAY, "door_at": DOOR_AT})
     return mujoco.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
 
 

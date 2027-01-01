@@ -18,8 +18,8 @@ class Look(unittest.TestCase):
         from env.level import make
         from env.scene import build
 
-        for seed, crates in ((800, 2), (801, 3)):
-            level = make(seed, crates)
+        for seed in (800, 801):
+            level = make(seed)
             plain, dressed = build(level, plain=True), build(level)
             for field in [n for n in dir(plain.opt) if not n.startswith("_")]:
                 np.testing.assert_array_equal(getattr(plain.opt, field), getattr(dressed.opt, field), field)

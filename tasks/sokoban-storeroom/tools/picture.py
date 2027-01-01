@@ -21,13 +21,12 @@ sys.path.insert(0, str(FOLDER))
 
 from env.level import make  # noqa: E402
 from env.scene import build  # noqa: E402
-from env.trial import crates_of  # noqa: E402
 
 VIEWS = {  # the point it looks at, from the doorway; distance, direction, and height angle in degrees
     "hall": ((-0.35, 0, 0.6), 3.1, 38, -20),
     "above": ((-0.15, 0, 0.5), 3.4, -42, -38),
     "lamps": ((-0.6, 0, 1.4), 7.5, 30, -12),
-    "room": ((-1.7, 0, 0.2), 9.5, 90, -60),
+    "room": ((-0.7, 0, 0.2), 11.5, 90, -58),
 }
 WIDE, HIGH = 1280, 720
 
@@ -43,11 +42,16 @@ class Painter:
         self.renderer.target("picture", self.picture)
         self.scene, self.option, self.camera = mujoco.MjvScene(model, 2000), mujoco.MjvOption(), mujoco.MjvCamera()
 
-    def draw(self, pose, at, distance, azimuth, elevation):
+    def draw(self, pose, at=None, distance=0, azimuth=0, elevation=0):
+        """Without a point to look at it shows what the camera of the robot sees."""
         self.data.qpos[:] = pose
         mujoco.mj_forward(self.model, self.data)
         self.room.update(self.data)
-        self.camera.lookat[:], self.camera.distance, self.camera.azimuth, self.camera.elevation = at, distance, azimuth, elevation
+        if at is None:
+            self.camera.type, self.camera.fixedcamid = mujoco.mjtCamera.mjCAMERA_FIXED, self.model.camera("robot").id
+        else:
+            self.camera.type = mujoco.mjtCamera.mjCAMERA_FREE
+            self.camera.lookat[:], self.camera.distance, self.camera.azimuth, self.camera.elevation = at, distance, azimuth, elevation
         mujoco.mjv_updateScene(self.model, self.data, self.option, None, self.camera, mujoco.mjtCatBit.mjCAT_ALL, self.scene)
         self.renderer.render([View("room", "picture", camera=mujoco.mjv_averageCamera(*self.scene.camera))])
         if self.picture.std() < 2:
@@ -58,12 +62,13 @@ class Painter:
 def main(plan, seed, seconds, out, plain=""):
     seed, out = int(seed), Path(out)
     rows = np.load(FOLDER / "recordings" / f"{plan}-{seed}.npz")["rows"]
-    level = make(seed, crates_of(seed))
+    level = make(seed)
     painter = Painter(build(level, plain == "plain"))
     pose = rows[min(np.searchsorted(rows[:, 0], float(seconds)), len(rows) - 1), 1:]
     out.mkdir(parents=True, exist_ok=True)
     for name, (at, *view) in VIEWS.items():
         painter.draw(pose, np.add((*level.places[0], 0), at), *view).save(out / f"{name}.png")
+    painter.draw(pose).save(out / "robot.png")
 
 
 if __name__ == "__main__":

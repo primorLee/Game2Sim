@@ -14,7 +14,7 @@ class Watching(unittest.TestCase):
     def world(self, off=(), robot=(3.5, 2.0)):
         from env.world import World
 
-        world = World(0, 2, off)
+        world = World(0, off)
         world.d.qpos[world.robot.q0:world.robot.q0 + 2] = robot
         return world
 
@@ -73,6 +73,50 @@ class Watching(unittest.TestCase):
         for _ in range(5):
             world._watch()
         self.assertEqual(world.game.stored, {})
+
+    def test_the_door_opens_the_doorway_only_when_it_has_slid_all_the_way(self):
+        world = self.world()
+        for slid, told, known in ((0.5, [], False), (0.97, ["door opened"], True), (0.4, ["door opened", "door shut"], False)):
+            world.d.qpos[world._slid] = slid
+            for _ in range(5):
+                world._watch()
+            self.assertEqual([event["event"] for event in world.game.events], told)
+            self.assertEqual(world.level.places[0] in world.level.free, known)
+
+    def test_the_robot_opens_the_door_by_its_handle_and_touches_no_crate(self):
+        world = self.world(robot=self.world().whole.man)
+        self.assertTrue(world.open_door())
+        self.assertEqual(([event["event"] for event in world.game.events], world.touched), (["door opened"], set()))
+
+    def test_the_door_passes_every_crate(self):
+        """A crate in the row before the wall, with its handles, clears the door and its handle."""
+        import mujoco
+
+        world = self.world(robot=(1.0, 2.0))
+        x, y = world.whole.places[0]
+        self.put(world, 0, x - 1, y)
+        for slid in (0.0, 0.5, 1.0):
+            world.d.qpos[world._slid] = slid
+            mujoco.mj_forward(world.m, world.d)
+            doors = [g for g in range(world.m.ngeom) if world.m.geom(g).name.startswith("door")]
+            self.assertEqual(len(doors), 4)
+            self.assertFalse([1 for a, b in world.d.contact.geom if a in doors or b in doors])
+
+    def test_a_model_plays_with_the_tools(self):
+        from env.tools import Tools
+
+        world = self.world(robot=self.world().whole.man)
+        tools = Tools(world)
+        self.assertEqual(tools.state()["door"], "shut")
+        self.assertEqual(tools.call("open_door"), "done")
+        state = tools.state()
+        self.assertEqual((state["door"], state["last_event"]["event"]), ("open", "door opened"))
+        before = world.man
+        self.assertEqual(tools.call("walk", direction="west"), "done")
+        self.assertEqual(world.man, (before[0] - 1, before[1]))
+        self.assertIn("not possible", tools.call("push", direction="west") if (before[0] - 2, before[1]) not in world.crates else "not possible")
+        self.assertIn("do not fit", tools.call("walk", direction="up"))
+        self.assertIn("no such tool", tools.call("fly"))
 
     def test_a_plan_may_pull_only_when_the_rule_is_off(self):
         self.assertEqual(self.world().pull, ())

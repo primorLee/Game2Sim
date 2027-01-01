@@ -3,7 +3,7 @@
 import unittest
 
 from env import level
-from env.flat import play
+from env.flat import Board, play
 from env.rules import BREAKS, RULES, Game
 from policies.plans import farthest_first, nearest_first, pull_it_back
 
@@ -28,7 +28,7 @@ class Rules(unittest.TestCase):
 
     def test_all_crates_stored_completes_the_level_whichever_stands_where(self):
         for first, second in ((0, 1), (1, 0)):
-            game = Game()
+            game = Game(crates=2)
             game.happen("stored", crate=0, place=first)
             self.assertFalse(game.over)
             game.happen("stored", crate=1, place=second)
@@ -77,7 +77,7 @@ class Moves(unittest.TestCase):
     ROW = frozenset((x, 0) for x in range(4))
 
     def after(self, crates, man, pull=(), free=ROW, frame=frozenset()):
-        room = level.Level(free, (), crates, man, frame)
+        room = level.Level(free, (), crates, man, frame, 1)
         return {(move.kind, move.direction): (crates, man) for move, crates, man in level.moves(room, crates, man, pull)}
 
     def test_a_push_moves_the_crate_one_cell_and_the_man_behind_it(self):
@@ -113,13 +113,24 @@ class Plans(unittest.TestCase):
         self.assertEqual(level.make(7), level.make(7))
 
     def test_the_plans_end_as_the_rules_say(self):
-        for crates in (2, 3):
-            for seed in SEEDS:
-                with self.subTest(crates=crates, seed=seed):
-                    self.assertTrue(play(farthest_first, seed, crates).game.completed)
-                    lost = play(nearest_first, seed, crates)
-                    self.assertFalse(lost.game.completed or lost.game.over)
-                    self.assertTrue(play(nearest_first, seed, crates, off=["no pulling"]).game.completed)
+        for seed in SEEDS:
+            with self.subTest(seed=seed):
+                self.assertTrue(play(farthest_first, seed).game.completed)
+                lost = play(nearest_first, seed)
+                self.assertFalse(lost.game.completed or lost.game.over)
+                self.assertTrue(play(nearest_first, seed, off=["no pulling"]).game.completed)
+
+    def test_the_winning_plan_opens_the_door_and_stores_four_crates(self):
+        for seed in SEEDS:
+            told = [event["event"] for event in play(farthest_first, seed).game.events]
+            self.assertEqual((told[0], told.count("door opened"), told.count("stored"), told[-1]), ("door opened", 1, 4, "completed"))
+
+    def test_nobody_gets_into_the_doorway_before_the_door_is_open(self):
+        for seed in SEEDS:
+            board = Board(seed)
+            self.assertIsNone(level.way(board.level, board.crates, board.man, {board.level.places[0]}))
+            self.assertTrue(board.open_door())
+            self.assertIsNotNone(level.way(board.level, board.crates, board.man, {board.level.places[0]}))
 
     def test_the_board_reports_pulls_and_empty_places(self):
         board = play(nearest_first, 7000, off=["no pulling"])
@@ -137,12 +148,11 @@ class Plans(unittest.TestCase):
 
     def test_a_crate_in_the_doorway_is_final(self):
         """Not only the losing plan is stuck there: no legal moves at all complete the level."""
-        for crates in (2, 3):
-            for seed in SEEDS:
-                with self.subTest(crates=crates, seed=seed):
-                    board = play(nearest_first, seed, crates)
-                    self.assertIn(board.level.places[0], board.crates)
-                    self.assertIsNone(level.search(board.level, board.crates, board.man, board.level.places))
+        for seed in SEEDS:
+            with self.subTest(seed=seed):
+                board = play(nearest_first, seed)
+                self.assertIn(board.level.places[0], board.crates)
+                self.assertIsNone(level.search(board.level, board.crates, board.man, board.level.places))
 
 
 if __name__ == "__main__":

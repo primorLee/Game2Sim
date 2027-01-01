@@ -1,4 +1,5 @@
-"""What the cameras see: brick walls, a worn floor, painted steel, wooden crates, the base of the robot, and six lamps.
+"""What the cameras see: brick walls, a worn floor, painted steel, a sliding door, wooden crates, goods around
+the room, the base of the robot, and eight lamps.
 
 Everything here is drawn and nothing touches: no mass, no contact. dress() hides the plain boxes of env/scene.py and draws finished
 shapes in their place, so the physics is the same with and without it. Lengths in meters. The pictures are in textures/, see ASSETS.md.
@@ -22,11 +23,13 @@ MATERIALS = {  # size of one picture in meters, its files, color over the pictur
     "rubber": (0.5, (None, "floor_normal", "floor_orm"), ".03 .03 .032 1", 0),
     "zinc": (2.5, (None, "steel_normal", "steel_orm"), ".55 .55 .53 1", 0.9),
     "yellow paint": (0.9, ("yellow_color", "steel_normal", "steel_orm"), "1 1 1 1", 0),
-    "green paint": (0.9, ("green_color", "floor_normal", "floor_orm"), "1 1 1 1", 0),
+    "green paint": (0.9, (None, "floor_normal", "floor_orm"), ".16 .8 .3 1", 0),
+    "drum": (2.5, (None, "steel_normal", "steel_orm"), ".05 .2 .32 1", 0),
+    "carton": (1.0, (None, "board_normal", "board_orm"), ".5 .34 .2 1", 0),
 }
 ROLES = ("rgb", "normal", "orm")
-LAMPS, LAMP_Y, LAMP_Z, MASTS = (-4.2, -1.7, 1.1), (-1.7, 5.7), 3.0, (-6.75, 2.75)  # x from the doorway, y in the room. Nothing hangs over the hall, so its view from above is free
-LAMP_CD, BACK, EXPOSURE = "330000", "3000", "2"  # for the renderer Filament: candela of a lamp, the light thrown back, and the exposure in stops
+LAMPS, LAMP_Y, LAMP_Z, MASTS = (-4.2, -1.7, 1.1, 3.4), (-4.3, 7.6), 3.2, (-6.75, 5.9)  # x from the doorway, y in the room. Nothing hangs over the hall, so its view from above is free
+LAMP_CD, BACK, EXPOSURE = "420000", "5000", "2.5"  # for the renderer Filament: candela of a lamp, the light thrown back, and the exposure in stops
 
 
 def text(numbers):
@@ -120,6 +123,9 @@ def dress(root, world, level, sizes):
     del floor.attrib["rgba"]
     floor.set("material", "floor")
     hide = add_walls(root, world) | add_doorway(root, world, door, sizes) | add_base(root, world.find("body[@name='base']"))
+    hide |= add_door(root, world.find("body[@name='door']"), world, level, sizes)
+    add_goods(root, world)
+    add_building(root, world)
     for i in range(len(level.crates)):
         hide |= add_crate(root, world.find(f"body[@name='crate{i}']"), sizes)
     for i, place in enumerate(level.places):
@@ -187,6 +193,93 @@ def add_doorway(root, world, door, sizes):
     posts.into(root, world, "look_posts")
     bolts.into(root, world, "look_bolts")
     return hide
+
+
+def add_door(root, body, world, level, sizes):
+    """The sliding door: a ribbed sheet in a steel frame, its handle, and the rail above it. All of it that moves lies inside what is touched,
+    except the hangers, which are higher than any crate."""
+    (thin, half, high), hide = sizes["door"], {g.get("name") for g in body.findall("geom")}
+    sheet, frame, handle, rail = Shape("blue steel"), Shape("gray steel"), Shape("yellow paint"), Shape("zinc")
+    sheet.box((0, 0, 0), (thin - 0.008, half - 0.03, high - 0.03), 0.002)
+    for side in (1, -1):
+        frame.box((0, side * (half - 0.03), 0), (thin, 0.03, high), 0.003)
+        frame.box((0, 0, side * (high - 0.03)), (thin, half - 0.061, 0.03), 0.003)
+        rail.box((0, side * (half - 0.15), high + 0.035), (0.004, 0.025, 0.035), 0.001)
+    frame.box((0, 0, 0.0), (thin, half - 0.061, 0.03), 0.003)
+    for k in range(-4, 5):
+        if k:
+            for middle, tall in ((-high / 2, high / 2 - 0.05), (high / 2, high / 2 - 0.05)):
+                sheet.box((0, k * 0.09, middle), (thin - 0.002, 0.014, tall), 0.003)
+    for geom in body.findall("geom"):
+        if geom.get("name") != "door":
+            handle.box([float(n) for n in geom.get("pos").split()], [float(n) for n in geom.get("size").split()], 0.004)
+    handle.box((-thin + 0.001, 0, float(body.find("geom[@name='door_bar']").get("pos").split()[2])), (0.002, 0.045, 0.1), 0.001)
+    for shape, name in ((sheet, "look_sheet"), (frame, "look_door_frame"), (handle, "look_door_handle"), (rail, "look_hangers")):
+        shape.into(root, body, name)
+    x, y = level.places[0]
+    beam, middle = Shape("gray steel"), y + level.slide * sizes["way"] / 2
+    beam.box((x + sizes["door_at"], middle, 2 * high + 0.1), (0.022, half + sizes["way"] / 2 + 0.02, 0.022), 0.003)
+    for end in (-1, 1):  # two brackets on the coping hold the rail
+        at = middle + end * (half + sizes["way"] / 2 - 0.02)
+        beam.box((x + sizes["door_at"] + 0.09, at, 2 * high + 0.1), (0.09, 0.02, 0.012), 0.002)
+        beam.box((x - 0.36, at, 1 + high + 0.05 - 0.5), (0.02, 0.02, high + 0.05 - 0.5), 0.002)
+    beam.into(root, world, "look_rail")
+    return hide
+
+
+def add_goods(root, world):
+    """What stands around the room: racks with cartons, drums, and pallets. All of it is behind the walls, where no robot and no crate gets to."""
+    steel, wood, drums, cartons, rims = Shape("gray steel"), Shape("board"), Shape("drum"), Shape("carton"), Shape("zinc")
+    for k, (x, y, turn) in enumerate(((0.2, 6.55, 0), (2.3, 6.55, 0), (-2.35, 1.0, 1), (-2.35, 3.3, 1))):  # racks
+        def put(shape, a, b, z, wide, deep, tall, round_by=0.003, **more):
+            middle, size = ((x + a, y + b, z), (wide, deep, tall)) if not turn else ((x + b, y + a, z), (deep, wide, tall))
+            shape.box(middle, size, round_by, **more)
+
+        for a in (-0.95, 0.95):
+            for b in (-0.3, 0.3):
+                put(steel, a, b, 0.95, 0.025, 0.025, 0.95)
+        for n, z in enumerate((0.15, 0.8, 1.45)):
+            put(wood, 0, 0, z, 0.93, 0.32, 0.015, along=1 if turn else 0, shift=(0.3 * n + k, 0.7 * k))
+            at = -0.85
+            for j in range(4):
+                wide, deep, tall = (0.15 + 0.013 * ((3 * j + 5 * n + 2 * k) % 6), 0.2 + 0.01 * ((j + n + k) % 5), 0.12 + 0.022 * ((2 * j + n + 3 * k) % 6))
+                if at + 2 * wide > 0.92:
+                    break
+                if (j + 2 * n + k) % 7 != 3:
+                    put(cartons, at + wide, 0.01 * ((j + k) % 3 - 1), z + 0.015 + tall, wide, deep, tall, 0.004, shift=(j, n))
+                at += 2 * wide + 0.05
+    for k, (x, y) in enumerate(((9.2, -0.9), (9.85, -0.9), (9.5, -1.5), (4.2, 6.5), (4.85, 6.6))):
+        drums.turned((x, y, 0), [(0.28, 0), (0.29, 0.02), (0.29, 0.28), (0.3, 0.3), (0.29, 0.32), (0.29, 0.56), (0.3, 0.58), (0.29, 0.6), (0.29, 0.86), (0.28, 0.88)])
+        rims.turned((x, y, 0), [(0.28, 0.88), (0.265, 0.88), (0.265, 0.865), (0.0001, 0.865)])
+        rims.turned((x + 0.15, y, 0.865), [(0.03, 0), (0.03, 0.015), (0.0001, 0.015)], 12)
+    for x, y, many in ((9.4, 5.2, 5), (1.0, -1.7, 3), (3.4, -1.75, 6)):  # pallets
+        for n in range(many):
+            z, off = 0.144 * n, 0.015 * (n % 3 - 1)
+            for b in (-0.35, 0, 0.35):
+                wood.box((x + off, y + b, z + 0.05), (0.6, 0.05, 0.05), 0.003, 0, (0.4 * n, b))
+            for a in range(7):
+                wood.box((x + off - 0.54 + 0.18 * a, y, z + 0.122), (0.06, 0.4, 0.011), 0.003, 1, (0.21 * a, 0.3 * n))
+    for shape, name in ((steel, "look_racks"), (wood, "look_wood"), (drums, "look_drums"), (cartons, "look_cartons"), (rims, "look_rims")):
+        shape.into(root, world, name)
+
+
+def add_building(root, world):
+    """The hall around the room: brick walls on a concrete foot, with steel columns. Higher than the robot and lower than the camera of the videos."""
+    brick, foot, steel, (west, east), (south, north), high = Shape("brick"), Shape("coping"), Shape("gray steel"), (-6.0, 13.0), (-6.5, 10.5), 4.4
+    middle, half = ((west + east) / 2, (south + north) / 2), ((east - west) / 2, (north - south) / 2)
+    for axis, side in ((0, 1), (0, -1), (1, 1), (1, -1)):
+        other, at = 1 - axis, [0, 0, 0]
+        at[axis], at[other] = middle[axis] + side * (half[axis] + 0.1), middle[other]
+        for shape, low, tall, thick in ((foot, 0, 0.3, 0.13), (brick, 0.3, high - 0.3, 0.1)):
+            size = [0, 0, tall / 2]
+            size[axis], size[other] = thick, half[other] + 0.1
+            shape.box((at[0], at[1], low + tall / 2), size, 0.004)
+        for k in range(-2, 3):
+            post = list(at)
+            post[axis], post[other] = middle[axis] + side * (half[axis] - 0.12), middle[other] + k * half[other] / 2.1
+            steel.box((post[0], post[1], high / 2), (0.09, 0.09, high / 2), 0.008)
+    for shape, name in ((brick, "look_far_bricks"), (foot, "look_far_foot"), (steel, "look_columns")):
+        shape.into(root, world, name)
 
 
 def add_mark(root, world, place, name):
