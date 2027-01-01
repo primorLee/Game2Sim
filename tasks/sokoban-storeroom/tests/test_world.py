@@ -224,10 +224,12 @@ class Watching(unittest.TestCase):
         world = self.world(robot=self.world().whole.man)
         tools, nan, far = Tools(world), float("nan"), float("inf")
         for tool, given in (("drive", {"x": nan, "y": 2, "yaw": 0}), ("drive", {"x": 1, "y": 2, "yaw": far}), ("drive", {"x": "nan", "y": 2, "yaw": 0}), ("hand", {"forward": nan, "height": 0.5}),
-                            ("hand", {"forward": 0.5, "height": 0.5, "lean": nan}), ("wait", {"seconds": nan}), ("walk", {"direction": "west", "cells": far}), ("walk", {"direction": ["west"]})):
+                            ("hand", {"forward": 0.5, "height": 0.5, "lean": nan}), ("wait", {"seconds": nan}), ("wait", {"seconds": 10 ** 400}), ("walk", {"direction": "west", "cells": far}), ("walk", {"direction": ["west"]})):
             self.assertIn("do not fit", tools.call(tool, **given), (tool, given))
         self.assertEqual(world.game.seconds, 0)
         self.assertEqual(tools.call("walk", direction="west"), "done")
+        tools.call("drive", x=world.man[0], y=world.man[1], yaw=1e300)
+        self.assertEqual(tools.call("walk", direction="east"), "done")
 
     def test_bad_calls_and_a_crash_leave_the_recording(self):
         import numpy as np

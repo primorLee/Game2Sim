@@ -70,7 +70,7 @@ class Tools:
         try:
             self.world.doing = tool if tool in ("drive", "hand", "grip", "wait") else "nothing"  # the others say it themselves
             return getattr(self, "_" + tool)(**given) or "done"
-        except (TypeError, KeyError, ValueError) as error:
+        except (TypeError, KeyError, ValueError, OverflowError) as error:
             return f"these arguments do not fit: {error}. {tool} takes {HELP[tool]}"
         finally:
             self.world.doing = "nothing"
@@ -106,7 +106,9 @@ class Tools:
         return None if self.world.open_door() else self.world.game.events[-1].get("reason", "it went wrong")
 
     def _drive(self, x, y, yaw):
-        return None if self.world.robot.drive(number(x), number(y), number(yaw)) else "it did not arrive"
+        from env.robot import wrap
+
+        return None if self.world.robot.drive(number(x), number(y), wrap(number(yaw))) else "it did not arrive"
 
     def _hand(self, forward, height, lean=20):
         from env.scene import downward

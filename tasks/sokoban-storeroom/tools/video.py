@@ -25,9 +25,9 @@ def ending(rows, events):
     """When the plan stopped for good, or None when the robot went on, and whether a crate in the doorway shuts the storeroom then.
     A tool of a model that fails writes "the plan stops" too, and the model goes on."""
     told = [e for e in events if e["event"] != "stopped"]
-    if not told or told[-1]["event"] != "the plan stops":
+    stop, placed = max((e["t"] for e in told if e["event"] == "the plan stops"), default=None), {}
+    if stop is None or told[-1]["event"] == "completed" or told[-1]["t"] > stop + TAIL_S:
         return None, False
-    stop, placed = told[-1]["t"], {}
     rest = rows[rows[:, 0] - rows[0, 0] + 0.05 > stop + TAIL_S, 1:]
     if len(rest) and np.ptp(rest, axis=0).max() > 0.05:
         return None, False

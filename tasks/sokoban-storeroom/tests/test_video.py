@@ -29,6 +29,10 @@ class Ending(unittest.TestCase):
         self.assertEqual(self.ending([self.STOP], moves_until=25.0), (None, False))
         self.assertEqual(self.ending([self.STOP, {"t": 20.0, "event": "pushed"}]), (None, False))
 
+    def test_a_crate_that_comes_to_rest_just_after_the_stop_counts(self):
+        self.assertEqual(self.ending([self.STOP, {**self.FIRST, "t": 10.4}, self.TIME]), (10.0, True))
+        self.assertEqual(self.ending([self.STOP, {**self.FIRST, "t": 10.4}, {"t": 10.4, "event": "completed"}]), (None, False))
+
     def test_a_trial_without_a_stop(self):
         self.assertEqual(self.ending([self.FIRST, {"t": 30.0, "event": "completed"}]), (None, False))
 
