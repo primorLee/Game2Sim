@@ -1,115 +1,78 @@
-"""Reproduce development measurements separately from the official seeds.
-
-Run from the task directory. Diagnostic rows do not enter the trial table.
-"""
+"""Development controls. These do not write into trials.csv."""
 
 import argparse
 import csv
 import json
-from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import Pool
 from pathlib import Path
 
-from env.motion import Request
 from env.trial import simulate
 
 
-def jobs():
-    for s in range(3000, 3012):
-        for p in ("win", "lose", "right_first"):
-            yield "calibration", p, s, 0.33, 0.243, ("deadline",)
-    for s in range(3020, 3028):
-        for name, off in (
-            ("shortcut", ()),
-            ("shortcut", ("delivery",)),
-            ("shortcut", ("deadline",)),
-            ("nothing", ()),
-        ):
-            yield "scoring", name, s, 0.33, 0.243, off
-        for off in (0.0, 1.4, 2.8, 4.2):
-            yield "offset", str(off), s, 0.33, 0.243, ()
-        for name in ("win", "open_left", "open_right", "left_only", "right_only"):
-            yield "rail", name, s, 0.33, 0.243, ()
-        for name in ("center", "regrasp", "push"):
-            for side in (0, 1):
-                yield "grasp", f"{side}_{name}", s, 0.33, 0.243, ()
-        for mass in (0.22, 0.66, 1.0):
-            for half in (0.23, 0.27):
-                yield "stress", "win", s, mass, half, ()
-
-
 def measure(job):
-    family, name, seed, mass, half, off = job
-    probe = None
-    plan = name
-    if family == "offset":
-        plan = Request(offset=float(name))
-    if family == "grasp":
-        side, strategy = name.split("_")
-        probe = (int(side), strategy)
-        plan = "win"
-    short = family in ("rail", "grasp", "stress")
-    r = simulate(
-        plan, seed, off, rail_only=short, mass=mass, half=half, solo_probe=probe
-    )
+    seed, plan, off = job
+    r = simulate(plan, seed, (off,) if off else ())
     events = r["events"]
-    bar = next(
-        (e for e in events if e["event"] == "rail_transfer"),
-        {"deck_ticks": "", "min_lift_mm": "", "tilt_deg": "", "support_N": ["", ""]},
-    )
-    end = next(
-        (e for e in events if e["event"] == "rail_settled"), {"delivered": False}
-    )
     stats = json.loads(r["notes"])
-    first = next((e for e in events if e["event"] == "incidental"), {})
+    lift = next((e for e in events if e["event"] == "cabinet_drive"), {})
+    first = stats["first"]
     return {
-        "group": family,
         "seed": seed,
-        "plan": name,
-        "off": " ".join(off),
-        "kg": mass,
-        "length_m": 2 * half,
-        "completed": "" if short else int(r["completed"]),
+        "plan": plan,
+        "disabled": off,
         "seconds": r["seconds"],
-        "last_event": events[-1]["event"],
-        "score": "" if short else r["benchmark_score"],
+        "completed": int(r["completed"]),
+        "score": int(r["benchmark_score"]),
+        "ending": events[-1]["event"],
         "invalid": sum(e["event"] == "invalid_credit" for e in events),
-        "rail_credit_s": next(
-            (e["t"] for e in events if e["event"] == "credit" and e["item"] == "bar"),
+        "cabinet_s": next(
+            (
+                e["t"]
+                for e in events
+                if e["event"] == "credit" and e["item"] == "cabinet"
+            ),
             "",
         ),
-        "rail_in": int(end["delivered"]),
-        "deck_ticks": bar["deck_ticks"],
-        "lift_mm": bar["min_lift_mm"],
-        "tilt_deg": bar["tilt_deg"],
-        "left_N": bar["support_N"][0],
-        "right_N": bar["support_N"][1],
-        "extra_ticks": stats["incidental_ticks"],
-        "first_pair": first.get("pair", ""),
-        "first_s": first.get("t", ""),
+        "both_ticks": lift.get("both", ""),
+        "drive_ticks": lift.get("ticks", ""),
+        "peak_m_s": stats["base_m_s"],
         "depth_mm": stats["depth_mm"],
-        "peak_rad_s": stats["peak_rad_s"],
+        "incidental_ticks": stats["incidental_ticks"],
+        "first_pair": next(iter(first), ""),
+        "first_s": next(iter(first.values()), ""),
     }
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--workers", type=int, default=2)
-    parser.add_argument(
-        "--output", type=Path, default=Path("recordings/diagnostics.csv")
-    )
-    args = parser.parse_args()
-    args.output.parent.mkdir(exist_ok=True, parents=True)
-    with (
-        args.output.open("w", encoding="utf-8", newline="") as f,
-        ProcessPoolExecutor(args.workers) as pool,
-    ):
-        for i, row in enumerate(pool.map(measure, jobs())):
-            if not i:
-                out = csv.DictWriter(f, list(row), lineterminator="\n")
-                out.writeheader()
-            out.writerow(row)
-            f.flush()
-    print(i + 1, "measurements written to", args.output)
+    p = argparse.ArgumentParser()
+    p.add_argument("--jobs", type=int, default=1)
+    p.add_argument("--output", default="results/controls.csv")
+    opt = p.parse_args()
+    jobs = [(s, a, "deadline") for s in range(5400, 5408) for a in ("win", "lose")]
+    jobs += [
+        (s, a, "")
+        for s in range(5400, 5404)
+        for a in (
+            "simultaneous",
+            "short_delay",
+            "parked",
+            "open_left",
+            "open_right",
+            "left_only",
+            "right_only",
+        )
+    ]
+    jobs += [
+        (s, "shortcut", a) for s in range(5400, 5404) for a in ("deadline", "delivery")
+    ]
+    jobs.extend([(5400, "right_first", "deadline"), (5400, "nothing", "")])
+    with Pool(opt.jobs) as pool:
+        rows = pool.map(measure, jobs, chunksize=1)
+    with Path(opt.output).open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    print(f"{len(rows)} development runs in {opt.output}")
 
 
 if __name__ == "__main__":

@@ -1,16 +1,15 @@
-"""World-space footprints, support, robot contact and motion. No timing or scoring."""
+"""Positive contact forces, oriented envelopes and velocity. No policy inputs."""
 
-from .layout import BAY, ITEMS
-
-
-def within(x, y, dx, dy):
-    return (
-        BAY[0] <= x - dx and x + dx <= BAY[1] and BAY[2] <= y - dy and y + dy <= BAY[3]
-    )
+from .layout import DECKS, ITEMS
 
 
-def steady(supported, touched, linear_sq, angular_sq):
-    return supported and not touched and linear_sq < 0.010**2 and angular_sq < 0.10**2
+def within(deck, x, y, dx, dy):
+    a, b, w, h = DECKS[deck]
+    return abs(x - a) + dx <= w * 0.5 and abs(y - b) + dy <= h * 0.5
+
+
+def steady(supported, touched, v2, w2):
+    return supported and not touched and v2 < 0.01**2 and w2 < 0.1**2
 
 
 class Detector:
@@ -18,68 +17,66 @@ class Detector:
         import numpy as np
 
         self.np = np
-        self.m = m
         self.ids = [m.body(i).id for i in ITEMS]
-        self.geoms = [
-            j
-            for j, b in enumerate(m.geom_bodyid)
-            if b in self.ids and m.geom_contype[j]
-        ]
-        self.size = m.geom_size[self.geoms]
-        self.keys = [ITEMS[self.ids.index(m.geom_bodyid[j])] for j in self.geoms]
-        self.deck = m.geom("deck").id
-        self.names = [
-            m.body(int(b)).name if b else m.geom(j).name
-            for j, b in enumerate(m.geom_bodyid)
-        ]
+        self.names = []
         self.kind = []
         for j, b in enumerate(m.geom_bodyid):
-            name = m.body(int(b)).name
-            if b in self.ids:
-                self.kind.append(ITEMS[self.ids.index(b)])
-            elif name.startswith(("L", "R")):
-                self.kind.append(
-                    name[0] + ("pad" if name.endswith("finger") else "arm")
-                )
-            elif j == self.deck:
-                self.kind.append("deck")
+            name = m.body(int(b)).name if b else (m.geom(j).name or f"static_{j}")
+            self.names.append(name)
+            if b in self.ids or (not b and name in DECKS):
+                tag = name
+            elif b and name.startswith(("L", "R")):
+                tag = name[0] + ("pad" if name.endswith("finger") else "arm")
             else:
-                self.kind.append("scene")
+                tag = "scene"
+            self.kind.append(tag)
+        # Conservative local envelope includes both drawer pulls and lifting tabs.
+        self.half = np.array([[0.386, 0.161, 0.14]] + [[0.108, 0.081, 0.131]] * 4)
 
     def sense(self, d, vel):
         np = self.np
-        # Project each oriented collision box, including both raised handles.
-        half = np.einsum(
-            "ijk,ik->ij", abs(d.geom_xmat[self.geoms, :6].reshape(-1, 2, 3)), self.size
+        ext = np.einsum(
+            "ijk,ik->ij", abs(d.xmat[self.ids, :6].reshape(-1, 2, 3)), self.half
         )
-        inside = set(ITEMS)
-        for item, (x, y, _), (dx, dy) in zip(self.keys, d.geom_xpos[self.geoms], half):
-            if not within(x, y, dx, dy):
-                inside.discard(item)
-        deck = set()
+        inside = {}
+        for item, (x, y, _), (dx, dy) in zip(ITEMS, d.xpos[self.ids], ext):
+            if y < 1.40:
+                continue
+            deck = "target" if y > 2.8 else "shelf"
+            if within(deck, x, y, dx, dy):
+                inside[item] = deck
+        supported = set()
         touch = set()
         pairs = set()
-        contacts = d.contact
-        for (g, h), address in zip(contacts.geom, contacts.efc_address):
-            if address < 0 or d.efc_force[address] <= 1e-5:
+        self.fingers = set()
+        self.lift = []
+        con = d.contact
+        for ci, ((g, h), addr) in enumerate(zip(con.geom, con.efc_address)):
+            if addr < 0 or d.efc_force[addr] <= 1e-5:
                 continue
             a, b = self.kind[g], self.kind[h]
+            sign = -1
             if b in ITEMS:
-                a, b = b, a
+                a, b, sign = b, a, 1
             if a in ITEMS:
-                if b == "deck":
-                    deck.add(a)
+                if b in DECKS:
+                    if inside.get(a) == b:
+                        supported.add(a)
                     continue
                 if b.endswith(("arm", "pad")):
                     touch.add(a)
-                    if b.endswith("pad") and (a == "bar" or a[0] == b[0]):
+                    if b.endswith("pad"):
+                        pad = g if sign == 1 else h
+                        self.fingers.add((a, self.names[pad]))
+                        if a == "cabinet":
+                            self.lift.append((ci, int(b[0] == "R"), sign))
                         continue
             pairs.add("/".join(sorted((self.names[g], self.names[h]))))
-        speeds = vel[18:].reshape(-1, 6)
-        sq = (speeds * speeds).reshape(-1, 2, 3).sum(axis=2)
+        v = vel[24:].reshape(-1, 6)
+        sq = (v * v).reshape(-1, 2, 3).sum(axis=2)
         eligible = {
-            name
-            for name, (v, w) in zip(ITEMS, sq)
-            if name in inside and steady(name in deck, name in touch, v, w)
+            a
+            for a, (v2, w2) in zip(ITEMS, sq)
+            if a in supported and steady(True, a in touch, v2, w2)
         }
-        return inside, eligible, deck, touch, pairs
+        return inside, eligible, touch, pairs

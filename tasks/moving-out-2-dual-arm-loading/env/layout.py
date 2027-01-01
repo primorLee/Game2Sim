@@ -1,62 +1,77 @@
-"""Repeatable layout and a coarse geometric check with no simulator dependency."""
+"""Seeded pickup positions and planner targets in metres. No simulation imports."""
 
-from math import dist
+from math import hypot
 from random import Random
 
 DT = 0.002
-BAY = (-0.39, 0.39, 0.060, 0.340)
-GATE = 0.076
-WALL_H = 0.105
-ITEMS = ("bar", "L1", "R1", "L2", "R2")
+H = 0.535
+Z = 0.715
+START = -1.45
+GOAL = 3.17
+X = 0.76
+GRIP = 0.26
+ITEMS = ("cabinet", "L1", "R1", "L2", "R2")
+# centre X,Y and full deck width/length. The shelf only fits a single row.
+DECKS = {
+    "source": (0.0, -1.87, 0.838, 1.43),
+    "target": (0.0, GOAL, 0.836, 0.54),
+    "shelf": (0.0, 2.108, 0.336, 1.222),
+}
 
 
 def layout(seed):
     u = Random(seed).uniform
-    src = [[u(-0.011, 0.011), u(-0.142, -0.130), 0.014]]
-    dst = [[u(-0.009, 0.009), u(0.280, 0.291), 0.014]]
-    for j in range(2):
-        for sign in (-1, 1):
-            src.append(
-                [
-                    sign * ((0.225, 0.401)[j] + u(-0.035, 0.035)),
-                    u(-0.327, -0.258),
-                    0.031,
-                ]
-            )
-            dst.append(
-                [sign * ((0.305, 0.135)[j] + u(-0.012, 0.012)), u(0.135, 0.151), 0.031]
-            )
+    src = [[u(-0.009, 0.009), START + u(-0.075, 0.075), H + 0.09]]
+    dst = [[u(-0.009, 0.009), GOAL + u(-0.06, 0.06), H + 0.09]]
+    for j in range(4):
+        side = (j % 2) * 2 - 1
+        src.append(
+            [
+                side * u(0.147, 0.212),
+                -1.91 - 0.39 * (j // 2) + u(-0.077, 0.077),
+                H + 0.081,
+            ]
+        )
+        dst.append(
+            [side * u(0.006, 0.030), 2.45 - j * 0.27 + u(-0.032, 0.032), H + 0.081]
+        )
     return src, dst
 
 
 def describe(seed):
     src, dst = layout(seed)
-    problems = []
-    reach = 0.0
-    for poses in (src, dst):
-        for i, (x, y, z) in enumerate(poses):
-            hx, hy = (0.243, 0.033) if not i else (0.041, 0.023)
-            if poses is dst and not (
-                BAY[0] <= x - hx
-                and x + hx <= BAY[1]
-                and BAY[2] <= y - hy
-                and y + hy <= BAY[3]
-            ):
-                problems.append(f"{ITEMS[i]} outside bay")
-            if abs(y) - hy <= 0.012 or abs(x) + hx >= 0.875 or abs(y) + hy >= 0.42:
-                problems.append("divider or table edge")
-            reach = max(reach, dist((abs(x) if i else 0.19 - abs(x), y), (0.69, 0)))
-            for j, (a, b, _) in enumerate(poses[:i]):
-                if abs(x - a) < hx + (0.041 if j else 0.243) and abs(y - b) < hy + (
-                    0.023 if j else 0.033
+    errors = []
+    reach = []
+    gap = []
+    for side in (-1, 1):
+        reach.append(X - GRIP + side * src[0][0])
+    for group, pts in enumerate((src, dst)):
+        for j, (x, y, z) in enumerate(pts):
+            w, h = (0.108, 0.081) if j else (0.386, 0.161)
+            deck = ("shelf" if j else "target") if group else "source"
+            _, cy, width, length = DECKS[deck]
+            if abs(x) + w > width / 2 or abs(y - cy) + h > length / 2:
+                errors.append("deck " + ITEMS[j])
+            for i, (xx, yy, _) in enumerate(pts[:j]):
+                if abs(x - xx) < w + (0.108 if i else 0.386) and abs(y - yy) < h + (
+                    0.081 if i else 0.161
                 ):
-                    problems.append(f"{ITEMS[i]} overlaps {ITEMS[j]}")
-    if reach > 0.73 or GATE < 0.06 or WALL_H >= 0.13:
-        problems.append("clearance")
+                    errors.append("overlap")
+            if j and not group:
+                r = X - abs(x)
+                reach.append(r)
+                dest = r + abs(dst[j][0])
+                gap.extend((dest - 0.27 - 0.168, GOAL - 0.27 - dst[j][1] - 0.358))
+    gap.extend((X - 0.27 - 0.419, 1.18 - X - 0.27, 3.79 - dst[0][1] - 0.358))
+    if min(gap) < 0.015 or max(reach) > 0.62:
+        errors.append("approach or aisle")
     return {
         "objects": 5,
-        "reach_m": round(reach, 4),
-        "way_m": round(sum(dist(a, b) for a, b in zip(src, dst)), 4),
-        "problems": problems,
+        "reach_m": max(reach),
+        "clearance_m": min(gap),
+        "drive_out_m": sum(
+            hypot(x - a, y - b) for (x, y, _), (a, b, _) in zip(src, dst)
+        ),
+        "problems": errors,
         "layout": [src, dst],
     }

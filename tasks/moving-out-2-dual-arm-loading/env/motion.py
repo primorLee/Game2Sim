@@ -1,11 +1,11 @@
-"""Time-parameterized motion primitives. Only the 16 servo targets leave this module."""
+"""Time-parameterized motion primitives. Each rover receives 8 servo targets and a planar path."""
 
 from dataclasses import dataclass
 from functools import lru_cache
 
 import numpy as np
 
-from .layout import DT, ITEMS, layout
+from .layout import DT, GRIP, ITEMS, START, X, Z, layout
 from .scene import ik, scene
 
 
@@ -20,13 +20,12 @@ def duration(delta, vmax=0.56):
 @dataclass(frozen=True)
 class Request:
     mode: str = "stagger"
-    offset: float = 2.8
+    offset: float = 2.4
     held: bool = False
     solo: int = -1
     open_grip: int = -1
     reverse: bool = False
-    overhead: bool = False
-    feedback: object = None
+    park: bool = False
 
 
 class Path:
@@ -70,84 +69,131 @@ class Path:
         return np.c_[ref + 0.1 * dq, x[:, -1]]
 
 
-def arm_path(m, arm, src, dst, overhead=False):
-    side = 2 * arm - 1
-    shift = np.array([side * 0.190, 0.0, 0.0])
-    start = np.r_[(src[0] + shift)[:2], 0.29]
-    path = Path(start)
-    parts = []
-    for j in (0, 1 + arm, 3 + arm):
-        offset = shift if not j else np.zeros(3)
-        height = 0.143 if j else 0.155
-        a = np.r_[(src[j] + offset)[:2], height]
-        b = np.r_[(dst[j] + offset)[:2], height + 0.0005]
-        up = np.array([0.0, 0.0, 0.135])
-        begin = len(path.nodes) - 1
+def travel_time(distance):
+    # 1.1 s acceleration and braking ramps with smooth velocity transitions.
+    return max(2.4, np.ceil((abs(distance) / 0.74 + 1.1) * 50) / 50)
+
+
+def travel(y0, y1, n):
+    ramp = ticks(1.1)
+    j = np.arange(n + 1)
+    u = np.minimum(np.minimum(j, n - j) / ramp, 1.0)
+    s = np.where(u < 1, ramp * (u**3 - 0.5 * u**4), np.minimum(j, n - j) - 0.5 * ramp)
+    s = s / (n - ramp)
+    return y0 + (y1 - y0) * np.where(j > n / 2, 1 - s, s)
+
+
+def smooth(u):
+    t = np.clip(u, 0, 1)
+    return t * t * t * (10 + t * (-15 + 6 * t))
+
+
+def route(m, i, src, dst):
+    side = 2 * i - 1
+
+    def hand(x, h):
+        return np.array([x, START, h])
+
+    top = Z + 0.141
+    init = hand(src[0][0] + side * GRIP, top + 0.160)
+    path = Path(init)
+    robot = [(side * X, src[0][1])]
+    parts = {}
+
+    def go(name, pose, width, seconds, dest=None):
+        path.go(name, pose, width, seconds)
+        n = ticks(seconds)
+        x, y = robot[-1]
+        if dest is None:
+            robot.extend([(x, y)] * n)
+            return
+        end_x, end_y = dest
+        yy = travel(y, end_y, n)[1:]
+        # Squeeze into the central shelf lane only after clearing the pickup bench.
+        phase = smooth((yy + 0.68) / 1.68)
+        if end_y < y:
+            phase = 1 - phase
+        robot.extend(zip(x + (end_x - x) * phase, yy))
+
+    for j in (0, 1 + i, 3 + i):
+        x, y, _ = src[j]
+        u, v, _ = dst[j]
+        start = len(robot) - 1
         path.windows = {}
         if j:
-            path.go("approach", a + up, 0.038, vmax=0.65)
-        path.go("lower", a, 0.038, 0.64)
-        path.go("grasp", a, 0.003, 0.32)
-        path.go("lift", a + up, 0.003, 0.66)
-        if j and not overhead:
-            path.go(
-                "inbound", np.array([0.018 * side, -0.076, 0.206]), 0.003, vmax=0.49
-            )
-            path.go("throat", np.array([0.018 * side, 0.076, 0.206]), 0.003, 0.68)
-            path.go("outbound", b + up, 0.003, vmax=0.49)
+            at = hand(x, top - 0.018)
+            high = at + [0, 0, 0.263]
+            rest = hand(side * (X - 0.41), top + 0.206)
+            go("return", rest, 0.038, travel_time(robot[-1][1] - y), (side * X, y))
+            go("align", high, 0.038, 0.92)
         else:
-            path.go("carry", b + up, 0.003)
-        path.go("land", b, 0.003, 0.68)
-        path.go("release", b, 0.038, 0.32)
-        path.go("retreat", b + up, 0.038, 0.54)
-        parts.append((j, begin, len(path.nodes) - 1, path.windows))
-    return path.solve(m, arm), parts
+            at = hand(init[0], top)
+            high = init
+            go("settle", init, 0.038, 0.32)
+        go("lower", at, 0.038, 1.06 if j else 0.78)
+        go("grasp", at, 0.003, 0.36)
+        go("lift", high, 0.003, 1.1 if j else 0.80)
+        go("drive", high, 0.003, travel_time(v - y), (side * X + u - x, v))
+        go("land", at + [0, 0, 0.0006], 0.003, 1.08 if j else 0.82)
+        go("release", at + [0, 0, 0.0006], 0.038, 0.38)
+        go("clear", high, 0.038, 1.04 if j else 0.86)
+        go("tuck", hand(side * (X - 0.41), top + 0.206), 0.038, 0.98)
+        parts[j] = (start, len(robot) - 1, path.windows)
+    a = np.array(robot) - [side * X, START]
+    return np.c_[path.solve(m, i), a, np.gradient(a, DT, axis=0)], parts
 
 
-@lru_cache(maxsize=4)
-def routes(seed, overhead=False):
-    src, dst = map(np.asarray, layout(seed))
-    return [arm_path(scene(), i, src, dst, overhead) for i in range(2)]
+@lru_cache(maxsize=2)
+def routes(seed):
+    src, dst = layout(seed)
+    return [route(scene(), i, src, dst) for i in range(2)]
 
 
 def schedule(seed, request):
-    """Interleave whole transfers without changing a single target in either arm."""
-    ref = routes(seed, request.overhead)
-    rail = ref[0][1][0][2]
-    assert rail == ref[1][1][0][2]
-    starts = [rail, rail]
+    plans = routes(seed)
+    shared = plans[0][1][0][1]
+    assert shared == plans[1][1][0][1]
+    delays = [0, 0]
     first = int(request.reverse)
     if request.mode == "serial":
-        starts[1 - first] = len(ref[first][0]) - 1
+        delays[1 - first] = len(plans[first][0]) - 1 - shared
     elif request.mode == "stagger":
-        starts[1 - first] += ticks(request.offset)
+        delays[1 - first] = ticks(request.offset)
     elif request.mode != "idle":
         raise ValueError(request.mode)
-    spans = {}
-    seq = []
-    for i, (u, parts) in enumerate(ref):
+    actions = []
+    events = {}
+    for i, (ref, parts) in enumerate(plans):
         v = np.vstack(
             [
-                u[:rail],
-                np.repeat(u[rail : rail + 1], starts[i] - rail, axis=0),
-                u[rail:],
+                ref[:shared],
+                np.repeat(ref[shared : shared + 1], delays[i], axis=0),
+                ref[shared:],
             ]
         )
-        if request.mode == "idle" or request.solo == 1 - i:
-            v[:] = u[0]
+        idle = request.mode == "idle" or request.solo == 1 - i
+        for j, (_, _, phases) in parts.items():
+            shift = delays[i] if j else 0
+            if idle or (i == 1 and j == 0 and request.solo != 1):
+                continue
+            for kind, (a, b) in phases.items():
+                if request.held and j == 4 and kind in ("release", "clear", "tuck"):
+                    continue
+                if request.held and j == 4 and kind == "land":
+                    v[a + shift :] = v[a + shift]
+                    kind = "hold"
+                events.setdefault(a + shift, []).append((ITEMS[j], kind))
+        if idle:
+            v[:] = ref[0]
+        if request.park:
+            v[:, 8:] = np.r_[ref[0, 8:10], 0, 0]
         if request.open_grip == i:
             v[:, 7] = 0.038
-        for j, a, b, phases in parts:
-            shift = starts[i] - rail if j else 0
-            spans[ITEMS[j]] = {
-                key: (x + shift, y + shift) for key, (x, y) in phases.items()
-            }
-            if request.held and j == 4:
-                # A shortcut: enter with the box and keep it aloft in the gripper.
-                stop = phases["land"][0] + shift
-                v[stop:] = v[stop]
-        seq.append(v)
-    length = max(map(len, seq))
-    return np.hstack(
-        [np.pad(v, ((0, length - len(v)), (0, 0)), mode="edge") for v in seq]
-    ), spans
+        actions.append(v)
+    n = max(map(len, actions))
+    return (
+        np.hstack([np.pad(v, ((0, n - len(v)), (0, 0)), mode="edge") for v in actions]),
+        events,
+        plans[0][1][0][2]["drive"],
+        delays,
+    )

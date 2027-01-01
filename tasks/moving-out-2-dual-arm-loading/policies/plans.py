@@ -1,4 +1,4 @@
-"""All policies select the same transfer primitives and share the servo loop."""
+"""The same two drivers and paths. Only the right driver's departure rule changes."""
 
 
 def win(robot):
@@ -41,19 +41,15 @@ def open_right(robot):
     return robot(open_grip=1)
 
 
-def high_parallel(robot):
-    return robot(overhead=True, offset=0.0)
+def parked(robot):
+    return robot(park=True)
 
 
-def high_serial(robot):
-    return robot(overhead=True, mode="serial")
+def short_delay(robot):
+    return robot(offset=1.6)
 
 
-def park(robot):
-    """Example closed-loop policy. Feed back measured joint positions at 50 Hz."""
+def camera_idle(robot):
+    from env.tools import stay
 
-    def hold(obs):
-        q = obs["qpos"]
-        return [*q[:7], 0.038, *q[9:16], 0.038]
-
-    return robot(feedback=hold)
+    return stay

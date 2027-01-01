@@ -1,79 +1,70 @@
-"""Paired starts, controller inputs and the shared two-hand transfer."""
+"""Paired inputs, reproducible resets, drive limits and separation of cameras."""
 
-import os
 import unittest
-from importlib.util import find_spec
-from pathlib import Path
-from unittest.mock import patch
-from xml.etree import ElementTree
 
-from env.layout import ITEMS, layout
-from env.trial import describe
-from policies import plans
+from env.layout import describe, layout
 
-from tests import SEED
+from .test_detect import HAS_MJ
 
 
-def simulation_available():
-    if not all(find_spec(module) for module in ("numpy", "mujoco")):
-        return False
-    assets = Path(__file__).resolve().parents[1] / "downloads" / "franka_emika_panda"
-    model = assets / "panda.xml"
-    if not model.is_file():
-        return False
-    meshes = ElementTree.parse(model).findall("./asset/mesh")
-    return all((assets / "assets" / mesh.attrib["file"]).is_file() for mesh in meshes)
+class TestLayout(unittest.TestCase):
+    def test_seeded(self):
+        self.assertEqual(layout(5400), layout(5400))
+        self.assertNotEqual(layout(5400), layout(5401))
+        self.assertFalse(any(describe(i)["problems"] for i in range(5600, 5800)))
 
 
-class Layout(unittest.TestCase):
-    def test_reproducible_but_distinct_starts(self):
-        first = describe(SEED)
-        self.assertFalse(first["problems"])
-        self.assertEqual(first["objects"], len(ITEMS))
-        self.assertNotEqual(layout(SEED)[0], layout(SEED + 1)[0])
-        self.assertEqual(describe(SEED), first)
-
-
-@unittest.skipUnless(
-    simulation_available(), "needs simulator dependencies and Panda assets"
-)
-class PairedMotions(unittest.TestCase):
-    def test_same_targets_different_timing(self):
+@unittest.skipUnless(HAS_MJ, "needs MuJoCo")
+class TestPlant(unittest.TestCase):
+    def test_same_paths(self):
         import numpy as np
+
         from env.motion import Request, schedule
+        from policies import plans
 
-        fast, wf = schedule(SEED, plans.win(Request))
-        slow, ws = schedule(SEED, plans.lose(Request))
-        self.assertEqual(wf["bar"], ws["bar"])
-        rail_end = wf["bar"]["retreat"][1]
-        np.testing.assert_array_equal(fast[: rail_end + 1], slow[: rail_end + 1])
-        self.assertLess(len(fast), len(slow))
-        self.assertLess(wf["R1"]["approach"][0], wf["L2"]["retreat"][1])
-        self.assertEqual(ws["R1"]["approach"][0], ws["L2"]["retreat"][1])
-        for item in ITEMS[1:]:
-            with self.subTest(item=item):
-                cols = slice(0, 8) if item.startswith("L") else slice(8, 16)
-                fa, fb = wf[item]["approach"][0], wf[item]["retreat"][1]
-                sa, sb = ws[item]["approach"][0], ws[item]["retreat"][1]
-                np.testing.assert_array_equal(
-                    fast[fa : fb + 1, cols], slow[sa : sb + 1, cols]
-                )
+        a, wa, _, _ = schedule(5400, plans.win(Request))
+        b, wb, _, _ = schedule(5400, plans.lose(Request))
 
-    @patch.dict(os.environ, {"LOADING_RECORD": ""})
-    def test_two_independent_resets_and_the_entire_common_prefix(self):
+        def change(xs):
+            return next(t for t, seq in xs.items() if ("R1", "return") in seq)
+
+        i, j = change(wa), change(wb)
+        self.assertGreater(j, i)
+        np.testing.assert_array_equal(a[:, :12], b[: len(a), :12])
+        np.testing.assert_array_equal(a[:i, 12:], b[:i, 12:])
+        np.testing.assert_array_equal(a[i:, 12:], b[j : j + len(a) - i, 12:])
+        np.testing.assert_array_equal(b[i:j, 12:], np.tile(a[i, 12:], (j - i, 1)))
+
+    def test_independent_reset_and_limits(self):
+        import mujoco as mj
         import numpy as np
-        from env.trial import simulate
 
-        a, b = (
-            simulate(plan, SEED, record=True, rail_only=True)
-            for plan in ("win", "lose")
-        )
-        self.assertEqual(a["start"], b["start"])
-        np.testing.assert_allclose(a["qpos"], b["qpos"], rtol=0, atol=1e-11)
-        rail = next(row for row in a["events"] if row["event"] == "rail_transfer")
-        self.assertEqual(rail["deck_ticks"], 0)
-        self.assertGreater(min(rail["support_N"]), 0)
-        self.assertEqual(
-            [e["item"] for e in a["events"] if e["event"] == "credit"], ["bar"]
-        )
-        self.assertFalse(a["completed"] or a["timed_out"])
+        from env.control import reset, traction
+        from env.motion import Request, schedule
+        from env.scene import scene
+
+        m = scene()
+        d = mj.MjData(m)
+        a = schedule(5400, Request())[0][0]
+        reset(m, d, layout(5400)[0], a)
+        p = d.qpos.copy()
+        traction(d, 0, 16, 1.0, 2.0, 1.0)
+        self.assertAlmostEqual(np.linalg.norm(d.ctrl[16:18]), 240.0)
+        self.assertEqual(d.ctrl[18], 48.0)
+        mj.mj_step(m, d)
+        mj.mj_resetData(m, d)
+        reset(m, d, layout(5400)[0], a)
+        np.testing.assert_array_equal(d.qpos, p)
+        self.assertFalse(d.qvel.any())
+
+    def test_camera_mounts(self):
+        from env.scene import scene
+
+        m = scene()
+        for side in "LR":
+            for c, b in [("cam", "cart"), ("wrist", "hand")]:
+                self.assertEqual(
+                    int(m.cam_bodyid[m.camera(side + c).id]), m.body(side + b).id
+                )
+        self.assertEqual(m.nu, 22)
+        self.assertEqual(m.nq, 59)
