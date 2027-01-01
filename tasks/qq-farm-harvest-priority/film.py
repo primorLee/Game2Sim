@@ -43,7 +43,9 @@ def panel(image, small, plan, seed, sample, events):
 
     d.rectangle((0, 0, 1280, 57), NAVY)
     label((22, 29), "QQ FARM   /   HARVEST PRIORITY", 20, LIME)
-    label((410, 29), "WIN   Premium first" if plan == "win" else "LOSE   Row order", 21)
+    result = "WIN" if events[-1]["event"] == "success" else "LOSE"
+    strategy = "Premium first" if plan == "win" else "Row order"
+    label((410, 29), f"{result}   {strategy}", 21)
     label((840, 29), f"SEED  {seed}      1x      {seconds:05.2f} s")
     label((1140, 29), f"{score} / 32", 26, LIME)
     d.rectangle((12, 487, 340, 706), NAVY)

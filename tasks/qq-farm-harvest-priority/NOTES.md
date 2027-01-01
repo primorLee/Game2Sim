@@ -20,10 +20,22 @@ Nine paired development layouts (100–108) each yielded five harvests per strat
 
 Seed 100 also tested row order with removal disabled (35), holding the final fruit (28), disabling the release check for that shortcut (32) and remaining still (0 at 60 s). During development the physics-only preview omitted the rendered Panda mesh. The visual path restores all arm meshes for the cameras.
 
+## Visit timing
+
+Neither full-delivery script reacts to the visitor. For each recorded trajectory, count five units per crop lifted strictly before a hypothetical visit and four otherwise. Multiply by the prices and apply the same threshold of 32. These are recalculations on 32 trajectories, with no new physics runs. Run `python audit.py` to reproduce them.
+
+| Visit (s) | 10 | 13 | 14.10 | 17 | 19.29 | 21 | 32 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Premium first, wins of 16 | 0 | 16 | 16 | 16 | 16 | 16 | 16 |
+| Row order, wins of 16 | 0 | 0 | 0 | 0 | 0 | 15 | 16 |
+
+Every visit after 12.93 s and up to and including 19.29 s finds exactly two protected plots in these runs. A lift on the visit tick is too late. At 21 s most row sweeps already protect enough value. The distinction depends on time pressure.
+
 ## Revisions and reproducibility
 
 - In the pilot the shortcut held a fruit about 5 mm above the tray. The permissive detector disabled floor and rest checks along with release. All policies now lower 6 mm further, wait 0.58 rather than 0.28 s and use a supported, low-speed dwell. Only the requirement to lose finger contact is optional. All five deliveries can receive credit early in that diagnostic setting.
 - The first recording implementation missed up to 40 ms when a policy returned between samples. Save a final sample on early return. This did not change a score. All 64 trials were regenerated after the revision.
+- A deposited crop could retain credit if a finger touched it again inside the compartment. The detector now requires continuous eligibility after the initial dwell. All 64 trials were rerun. The reported outcomes and archived trajectories were unchanged.
 - The five crop contacts use boxes. The lobed visual surface and leaves are decorative. The empty trolley uses a single slide along the aisle and visual wheels with no rolling dynamics. Only trays, soil, crop bodies, floor, trolley and robot collision geometry constrain manipulation. The outer plant benches and glass are scenery.
 - No trial used a network, actual friend, learned policy or assets from the original game. Runs on one Windows machine do not establish cross-platform reproducibility.
 

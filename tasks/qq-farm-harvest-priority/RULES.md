@@ -8,7 +8,7 @@ This is an original physical experiment about harvest order. The references desc
 |---|---|---|
 | Harvest a ripe plot | Protect its remaining produce. Two-sided contact and a crop centre above 66 mm for six consecutive 10 ms samples are required. | [Gameplay overview](https://www.maigoo.com/citiao/239103.html) describes timely harvesting and storage. The lift detector is our physical adaptation. |
 | A friend visits | Take one unit once from each exposed plot at 14.10 s, before testing a simultaneous lift. Other plots keep their yield. | [Contemporary report](https://www.chinanews.com/cj/cj-cfgs/news/2009/12-16/2020177.shtml) describes the usual limit per ripening and an exception due to a bug. The overview reports a 40% cap. We choose one of five units (20%) in a single visit. The visitor has no simulated body. |
-| Deposit | Credit the protected yield once in the matching compartment. Credit is revoked on exit. | Storage is from the overview. A compartment replaces the warehouse. Passing through or holding a crop is insufficient. |
+| Deposit | Credit the protected yield once in the matching compartment. Revoke credit immediately on exit, renewed finger contact, loss of support or excess speed. A fresh 150 ms dwell restores credit. | Storage is from the overview. A compartment replaces the warehouse. Passing through or holding a crop is insufficient. |
 | Value | The two red plots yield 2 value units per item. The other three yield 1. | The overview describes market prices. This fixed 2:1 ratio is experimental. |
 
 ## Kept, changed, left out

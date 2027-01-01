@@ -21,6 +21,12 @@ Seeds 0–15 change premium locations, bed spacing and small lateral crop offset
 
 To add a policy, define a function of one argument in [policies/plans.py](policies/plans.py). Use `robot.observe()` for a 640×360 RGB image, elapsed seconds, per-plot prices and units, and stored value. Use `robot.dock(i)` to travel to station 0–4, `robot.pick()` to reach, close and lift, `robot.deposit()` to transfer and open, or `robot.wait(seconds)`. Each tool blocks as simulated time advances. Reference scripts read just the price tuple. Physics steps at 500 Hz, reference commands and detector samples at 100 Hz. The policy returns when it gives up. Run with `--try <function>`.
 
+### Can a robot tell which plots to protect from the image?
+
+![Reset image from the robot on seed 6](media/start.png)
+
+The optional `camera` policy chooses the order from one RGB frame at reset. It examines five small image patches along the diagonal from the nearest fruit to the upper left. On seed 6 the two red crops are third and fourth from the near end. An ambiguous crop or an unexpected red count makes the policy stop. It uses the same indexed docking and arm routines as the other plans. The calibration assumes fixed optics, lighting and geometry.
+
 ## Run it
 
 From the root in a Python 3.12 environment with Git installed, run:
@@ -53,11 +59,25 @@ The reported score is normalized value. See `source_score` in [trials.csv](resul
 - [Robot view](media/robot.png) · [16 winning recordings and one loss](dataset/) · [release-only diagnostic](results/release-off.csv). The held-fruit plan wins 16/16 only with the release check removed. This is a diagnostic, outside the 64 official trials.
 - No layout errors in the [160-seed scan](results/layouts.csv). The full audit checks all row-order recordings against the same seeds with removal disabled. Their stored positions, velocities, controls, action labels and contact pairs are identical.
 
+### How much does layout selection matter?
+
+The 16 official layouts test disagreement between the two orders. A separate [balanced comparison](results/balanced.csv) covers all ten ways to place two premium crops, once each, including the case where the first two are premium. Each strategy delivered all five crops on every layout.
+
+| Premium crops in first two beds | Layouts | Camera wins | Row order wins | Value per run, camera / row |
+|---|---:|---:|---:|---:|
+| 2 | 1 | 1 | 1 | 32 / 32 |
+| 1 | 6 | 6 | 0 | 32 / 31 |
+| 0 | 3 | 3 | 0 | 32 / 30 |
+
+From this directory, run `python balanced.py` with OpenGL for the 20 additional simulations on seeds 9001 and 360–368. The CSV records actual harvest order. This checks coverage of the ten pairs under one camera setup. It does not estimate performance on unfamiliar scenes. For a single camera run from the repository root, use `python skills/game2sim/scripts/run_trials.py tasks/qq-farm-harvest-priority --try camera --seeds 6`.
+
 ### Inspect or regenerate the evidence
 
 From this task directory run `python audit.py` to check the archive and all trial traces. Each NPZ contains 20 Hz samples plus the last state. Divide `tick` by 100 for seconds. Use `qpos` with the headless model to reconstruct poses. The files also include controls, velocities, actions, score, units, bilateral finger contact, camera transforms and JSON events. Slice `contact_pairs` between successive `contact_offsets` and look up the corresponding `geom_names`.
 
-For the full local audit, replay all four conditions first, then run the repository runner with `--try shortcut --off release --seeds 0-15` and run `python audit.py --full` here. To render the films after replay, install `pillow==13.0.0 imageio-ffmpeg==0.8.2` and run `python film.py win` and `python film.py lose`. A five-second check is available with `--preview`. Rendering uses a separate model with the same joints and additional visual geometry. Labels and picture-in-picture are composited after rendering.
+The audit reconstructs yield and value from each lift and delivery. It also prints the [timing sensitivity](NOTES.md#visit-timing). For the full local audit, replay all four conditions first, then run the repository runner with `--try shortcut --off release --seeds 0-15` and run `python audit.py --full` here.
+
+To render the films, install `pillow==13.0.0 imageio-ffmpeg==0.8.2` and run `python film.py win` and `python film.py lose`. A five-second check is available with `--preview`. The renderer prefers a local replay and otherwise reads the bundled seed 6 archives. Other seeds write to `recordings/`. Rendering uses a separate model with the same joints and additional visual geometry. Labels and picture-in-picture are composited after rendering.
 
 ## Work record
 
