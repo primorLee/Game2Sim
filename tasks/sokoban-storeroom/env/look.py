@@ -198,7 +198,7 @@ def add_doorway(root, world, door, sizes):
 def add_door(root, body, world, level, sizes):
     """The sliding door: a ribbed sheet in a steel frame, its handle, and the rail above it. All of it that moves lies inside what is touched,
     except the hangers, which are higher than any crate."""
-    (thin, half, high), hide = sizes["door"], {g.get("name") for g in body.findall("geom")}
+    (thin, half, high), hide = sizes["door"], {"rail"} | {g.get("name") for g in body.findall("geom")}
     sheet, frame, handle, rail = Shape("blue steel"), Shape("gray steel"), Shape("yellow paint"), Shape("zinc")
     sheet.box((0, 0, 0), (thin - 0.008, half - 0.03, high - 0.03), 0.002)
     for side in (1, -1):

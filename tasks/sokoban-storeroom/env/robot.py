@@ -28,7 +28,8 @@ class Robot:
         self.q0, self.v0 = model.joint("joint_x").qposadr[0], model.joint("joint_x").dofadr[0]
         self.arm_q, self.arm_v = slice(self.q0 + 3, self.q0 + 10), slice(self.v0 + 3, self.v0 + 10)
         arm = [model.joint(f"joint_{i}").id for i in range(1, 8)]
-        self.bounds = np.where(model.jnt_limited[arm, None], model.jnt_range[arm] + np.array([0.005, -0.005]), [-math.inf, math.inf])
+        self.endless = model.jnt_limited[arm] == 0
+        self.bounds = np.where(~self.endless[:, None], model.jnt_range[arm] + np.array([0.005, -0.005]), [-math.inf, math.inf])
         self.gain = model.actuator_gainprm[3:10, 0]
         self.d.qpos[self.q0:self.q0 + 3] = (*at, yaw)
         self.target = HOME.copy()
@@ -50,7 +51,13 @@ class Robot:
         return np.array([bx + c * x - s * y, by + s * x + c * y, z])
 
     def reach(self, point, turned, seed):
-        """Joint angles that bring the fingertips to a point, or None when it is out of reach."""
+        """Joint angles that bring the fingertips to a point, or None when it is out of reach. The search starts at the given angles. From some of
+        them it gets stuck, and then it starts again from the home pose, as many turns on as the endless joints have made."""
+        home = HOME + 2 * math.pi * np.round((seed - HOME) / (2 * math.pi)) * self.endless
+        found = self._search(point, turned, seed, home)
+        return self._search(point, turned, home, home) if found is None else found
+
+    def _search(self, point, turned, seed, home):
         m, d = self.m, self.scratch
         d.qpos[:] = self.d.qpos
         d.qpos[self.arm_q] = seed
@@ -68,7 +75,7 @@ class Robot:
             mujoco.mj_jacSite(m, d, jac[:3], jac[3:], self.site)
             J, q = jac[:, self.arm_v], d.qpos[self.arm_q]
             inverse = J.T @ np.linalg.inv(J @ J.T + 0.002 * np.eye(6))
-            rest = 0.3 * (HOME - q) * (1, 0, 1, 0, 1, 0, 0)  # keeps the elbow in the middle plane
+            rest = 0.3 * (home - q) * (1, 0, 1, 0, 1, 0, 0)  # keeps the elbow in the middle plane
             step = inverse @ np.r_[way, now.reshape(3, 3) @ off] + rest - inverse @ (J @ rest)
             d.qpos[self.arm_q] = np.clip(q + np.clip(step, -0.15, 0.15), *self.bounds.T)
         return None

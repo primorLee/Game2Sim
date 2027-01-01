@@ -21,7 +21,7 @@ The Stanford TidyBot of MuJoCo Menagerie. It is the simplest robot I found that 
 | Height | 1.15 m with the camera | 1.18 m under the rail of the door |
 | Reach | the fingertips get to 0.36 m (pushing), 0.78 m (handle of a crate), and 0.97 m (handle of the door), each from 0.36 to 0.7 m in front of the middle of the base | the hand is used at 0.42 to 0.5 m |
 | Speed of the base | 0.6 m/s free, 0.3 m/s pushing, 0.25 m/s pulling | 1 m/s, the top speed that the paper on its successor [TidyBot++](https://arxiv.org/abs/2412.10447) gives. I found no number for the TidyBot itself |
-| Joints of the arm, over 192 trials | at most 50 N m and 0.6 rad/s in joints 1 to 4, 22 N m and 1.0 rad/s in joints 5 to 7 | [user guide of the Gen3](https://csis.pace.edu/robotlab/papers/Gen3Manual.pdf), actuator specifications: 54 N m at the peak, 32 N m all the time, 1.36 rad/s. Small joints 34, 13, and 2.6. The published model allows 105 and 52 N m |
+| Joints of the arm, over 352 trials | at most 50 N m and 0.6 rad/s in joints 1 to 4, 22 N m and 1.0 rad/s in joints 5 to 7 | [user guide of the Gen3](https://csis.pace.edu/robotlab/papers/Gen3Manual.pdf), actuator specifications: 54 N m at the peak, 32 N m all the time, 1.36 rad/s. Small joints 34, 13, and 2.6. The published model allows 105 and 52 N m |
 | Turning force of the base | at most 20 N m, our limit | too little to hold its heading while the arm drags a crate sideways |
 
 - The camera under the wrist sticks out. With the hand pointing nearly straight down it touches the crate before the fingertips do. At a lean of 40 degrees the fingertips lead by 2 cm.
@@ -36,7 +36,7 @@ The Stanford TidyBot of MuJoCo Menagerie. It is the simplest robot I found that 
 
 - `env/look.py` only draws. It hides the plain boxes (group 3) and puts shapes without mass and contact in their place. `build(level, plain=True)` gives the boxes, and `tests/test_look.py` compares the physics of both.
 - It is made for Filament, the second renderer of MuJoCo, which knows relief and roughness. The classic renderer shows the same shapes with colors only. `tools/picture.py` and `tools/video.py` draw with Filament. They need Python 3.12, and a graphics card with Vulkan.
-- The racks, cartons, drums, pallets, and the walls of the hall around the room are only drawn. They stand behind the walls of the level, where nothing gets to.
+- The brackets of the rail, the racks, cartons, drums, pallets, and the walls of the hall around the room are only drawn. They stand behind the walls of the level, where nothing gets to.
 - The lamps are the only source of light. Filament computes no light thrown back by walls, so a faint even light stands in for it (`BACK`).
 - The fingers and the handles meet boards that lie in the contact faces. The planks between them lie 8 mm deeper.
 
@@ -48,7 +48,8 @@ The Stanford TidyBot of MuJoCo Menagerie. It is the simplest robot I found that 
 ## Failed, and why
 
 - A Franka Panda on a box of our own, the first robot: no such robot exists, so it was replaced.
-- A camera mast of 1.35 m: it went through the rail of the door, which is only drawn, so nothing stopped it.
+- A camera mast of 1.35 m: it went through the rail of the door, which was only drawn, so nothing stopped it. Now the mast is lower, and the rail can be touched.
+- A hand that could not come back: from about a quarter of the poses that a policy can send it to, the search for joint angles got stuck on the way to the pushing pose. Now it starts again from the home pose.
 - Two or three crates and no door: too short, with 3 or 4 sub-goals and only driving and pushing.
 - A door handle at 0.56 m: the lowered hand ran into it whenever the robot stood before the open door. At 0.97 m it is above the handles of the crates and above the hand.
 - A straight bay instead of a storeroom behind a doorway: a crate on the front place can be pushed one place deeper, so nothing was final. A search over all pushes found it.

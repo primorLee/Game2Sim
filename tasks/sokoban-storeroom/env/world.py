@@ -185,7 +185,8 @@ class World:
         robot.wait(0.5)
         if not robot.drive(clear, to, near=0.02):
             return "it could not back off from the door"
-        self._lower()
+        if not self._lower():
+            return "it could not lower the arm"
         if not self.door_open:
             return "the door did not open"
         return None if robot.drive(x - 1, to, near=0.02) else "the door is open, but it could not get beside the doorway"
@@ -237,14 +238,12 @@ class World:
         robot.wait(0.5)
         if not robot.drive(*back_to, near=0.02):
             return "it could not back off from the handle"
-        self._lower()
-        return None
+        return None if self._lower() else "it could not lower the arm"
 
     def _lower(self):
-        """Brings the hand back to where it pushes from."""
+        """Brings the hand back to where it pushes from. Returns whether it got there."""
         robot, yaw = self.robot, self.robot.base()[2]
-        robot.move_hand([robot.local(0.5, 0.7)], downward(yaw, 40), 1.0)
-        robot.move_hand([robot.local(*CARRY)], downward(yaw, LEAN), 1.5)
+        return robot.move_hand([robot.local(0.5, 0.7)], downward(yaw, 40), 1.0) and robot.move_hand([robot.local(*CARRY)], downward(yaw, LEAN), 1.5)
 
     def _pull(self, i, way, count):
         """Holds the handle and drives backward."""

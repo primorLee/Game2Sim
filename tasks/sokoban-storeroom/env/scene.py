@@ -21,6 +21,7 @@ TURN, ARM_NM = 20.0, {"large": 54.0, "small": 34.0}  # N m: the most that the ba
 EYE = (-0.2, 0.15, 1.14)  # the camera of the robot, on its base. It sees over the crates and past the arm, and passes under the rail of the door
 BAR, BAR_Z = 0.07, 0.78  # handle: how far the upright bar stands in front of the face, and the height of its middle
 DOOR_AT, DOOR_HALF, DOOR_BAR_Z = -0.525, (0.02, 0.46, 0.55), 0.97  # door: its middle before that of the doorway, half sizes, height of its handle
+RAIL_Z = 2 * DOOR_HALF[2] + 0.1  # height of the rail that the door hangs from
 DOOR_WAY, DOOR_KG, DOOR_N = 1.0, 20.0, 8.0  # how far it slides, its mass, and its friction in the rail
 STEP_S = 0.002
 
@@ -73,6 +74,8 @@ def add_door(world, level, rub):
     door = ET.SubElement(world, "body", name="door", pos=text(x + DOOR_AT, y, DOOR_HALF[2] + 0.01))
     ET.SubElement(door, "joint", name="door", type="slide", axis=f"0 {level.slide} 0", limited="true", range=text(0, DOOR_WAY), frictionloss=text(DOOR_N), damping="5")
     ET.SubElement(door, "geom", name="door", type="box", size=text(*DOOR_HALF), mass=str(DOOR_KG), rgba=".35 .42 .45 1", friction=rub)
+    ET.SubElement(world, "geom", name="rail", type="box", pos=text(x + DOOR_AT, y + level.slide * DOOR_WAY / 2, RAIL_Z), size=text(0.022, DOOR_HALF[1] + DOOR_WAY / 2 + 0.02, 0.022),
+                  rgba=".3 .3 .35 1", friction=rub)
     z, front = DOOR_BAR_Z - DOOR_HALF[2] - 0.01, -DOOR_HALF[0]
     for name, pos, size in (("bar", (front - BAR, 0, z), (0.01, 0.02, 0.07)), ("top", (front - BAR / 2, 0, z + 0.06), (BAR / 2, 0.02, 0.01)),
                             ("low", (front - BAR / 2, 0, z - 0.06), (BAR / 2, 0.02, 0.01))):
