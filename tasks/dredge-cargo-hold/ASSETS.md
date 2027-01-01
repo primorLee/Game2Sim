@@ -1,0 +1,24 @@
+# Assets
+
+| File | Description | Author | Source | License | Changes |
+|---|---|---|---|---|---|
+| `env/get_robot.py` | Downloads and SHA-256-verifies Hello Robot Stretch 3 into `downloads/hello_robot_stretch_3/` (not committed) | Code in this folder | [google-deepmind/mujoco_menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/hello_robot_stretch_3) @ `75baad4273c9baa79bbafd158a96098831a96b3a` | Apache-2.0 | Planar base joints (`base_x`, `base_y`, `base_yaw`), casters/wheel velocity actuators removed, unit-gain PD keeping `±70 N` lift and `±56 N` arm limits |
+| `downloads/hello_robot_stretch_3/` | Hello Robot Stretch 3 MJCF, meshes, textures, and LICENSE (fetched locally by `env/get_robot.py`, gitignored) | Hello Robot / Google DeepMind (`mujoco_menagerie`) | [google-deepmind/mujoco_menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/hello_robot_stretch_3) @ `75baad4273c9baa79bbafd158a96098831a96b3a` | Apache-2.0 | Modified in memory by `env/world.py` |
+| `env/world.py` | Procedural MuJoCo harbor dock & moored trawler cargo hold (water plane, timber pier, stone breakwater, grounded lighthouse, pilings, bollards, rope coils, lantern post, solid crates, 6x2 brass-gridded cargo hold, spring-loaded hatch latch, 6 multi-part catch items) | Code in this folder | Original MJCF XML | Apache-2.0 | Integrated Stretch 3, directional sunlight, `znear=0.0015`, Poly Haven textures |
+| `env/textures/pier_planks.png` | Main timber pier deck & fish tray albedo | Dimitrios Savva, Rico Cilliers | [Poly Haven — `weathered_brown_planks`](https://polyhaven.com/a/weathered_brown_planks) | CC0 | Color-graded (`weathered_wood`), resized 512x512 PNG |
+| `env/textures/quay_stone.png` | Quay edging, breakwater base, and lighthouse plinth albedo | Charlotte Baglioni | [Poly Haven — `cobblestone_pavement`](https://polyhaven.com/a/cobblestone_pavement) | CC0 | Resized 512x512 PNG |
+| `env/textures/deck_timber.png` | Cargo hold deck, crab pot base, and decorative crate albedo | Dimitrios Savva | [Poly Haven — `wood_floor_deck`](https://polyhaven.com/a/wood_floor_deck) | CC0 | Color-graded (`deck_warm`), resized 512x512 PNG |
+| `env/textures/hull_paint.png` | Trawler hull and hold coaming albedo | Rob Tuytel | [Poly Haven — `rusty_metal_02`](https://polyhaven.com/a/rusty_metal_02) | CC0 | Color-graded (`hull_navy`), resized 512x512 PNG |
+| `env/textures/coastal_rock.png` | Breakwater armor rock albedo | Rob Tuytel | [Poly Haven — `rock_06`](https://polyhaven.com/a/rock_06) | CC0 | Resized 512x512 PNG |
+| `env/textures/burlap_rope.png` | Gripper handle rope wrap albedo | colormass, Rico Cilliers | [Poly Haven — `rough_linen`](https://polyhaven.com/a/rough_linen) | CC0 | Color-graded (`warm_rope`), resized 512x512 PNG |
+| `results/media/scene.png` | 1280x720 overview shot of seed 0 mid-chain (`pack_large_first`) | Code in this folder | MuJoCo OSMesa render | Apache-2.0 | None |
+| `results/media/preview/1_whole_scene.png` | 1280x720 overview at seed 0 start | Code in this folder | MuJoCo OSMesa render | Apache-2.0 | None |
+| `results/media/preview/2_handled_items.png` | 1280x720 close-up showing all 6 multi-part catch items and brass 6x2 grid | Code in this folder | MuJoCo OSMesa render | Apache-2.0 | None |
+| `results/media/preview/3_robot_at_work.png` | 1280x720 3/4 view of Stretch 3 packing a catch item into the hold | Code in this folder | MuJoCo OSMesa render | Apache-2.0 | None |
+| `results/media/preview/4_robot_camera.png` | 1280x720 upright head camera (`d435i_camera_rgb`) at the same moment | Code in this folder | MuJoCo OSMesa render | Apache-2.0 | Rotated 90° CCW upright |
+| `results/media/preview/5_wrist_camera.png` | 1280x720 wrist camera (`d405_rgb`) at the same moment | Code in this folder | MuJoCo OSMesa render | Apache-2.0 | None |
+| `results/media/win.mp4` | 1280x720 H.264 video of `pack_large_first` on seed 0 with upright head-camera PiP and HUD | `capture.py` | MuJoCo OSMesa + `ffmpeg` | Apache-2.0 | None |
+| `results/media/lose.mp4` | 1280x720 H.264 video of `pack_small_first` on seed 0 with upright head-camera PiP and HUD | `capture.py` | MuJoCo OSMesa + `ffmpeg` | Apache-2.0 | None |
+| `results/games/` | 19 gzipped 20 Hz simulation state logs (`win-0..15`, `lose-0`, `shortcut-0`, `shortcut-off-0`) | `capture.py` | MuJoCo physics rollout | Apache-2.0 | None |
+
+**How to get them.** Run `python env/get_robot.py` from this folder to fetch and verify Hello Robot Stretch 3 (SHA-256 tree digest `215e3d33742727d17c4a5838bb4555155bcd2b61e37a0e02103836bf9fbdec15`). The 6 Poly Haven textures are already committed in `env/textures/`. Regenerate videos and recordings with `MUJOCO_GL=osmesa python capture.py <plan> <seed> --record <jsonl.gz> --video <mp4>`.
