@@ -8,7 +8,7 @@
     "hand": "gripper",
     "robots": 1
   },
-  "simulator": "PyBullet CPU DIRECT (conda-forge 3.25 on Windows, PyPI 3.2.7 on Linux)",
+  "simulator": "PyBullet DIRECT (conda-forge 3.25 Windows, PyPI 3.2.7 Linux), Hello Robot Stretch RE1V0",
   "trial": "env.trial:run",
   "seeds": [
     200,
@@ -41,7 +41,8 @@
   "on_github": {
     "python": "3.11",
     "setup": [
-      "python -m pip install -r env/requirements.txt"
+      "python -m pip install -r env/requirements.txt",
+      "python -m pip install --no-deps hello-robot-stretch-urdf==0.1.2"
     ]
   }
 }

@@ -1,4 +1,5 @@
 """Physical delivery predicates and stable entry/exit detection."""
+
 import math
 
 from env.rules import BAY, HZ
@@ -13,6 +14,8 @@ def inside(bounds):
 def delivery_state(world, body):
     b = world.b
     entered = inside(b.getAABB(body))
+    if not entered:
+        return False, False
     floor_support = any(contact[9] > 0 for contact in b.getContactPoints(body, world.floor))
     gripper_contact = bool(b.getContactPoints(body, world.robot))
     linear, angular = b.getBaseVelocity(body)

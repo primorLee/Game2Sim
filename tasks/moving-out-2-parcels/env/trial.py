@@ -1,68 +1,93 @@
-"""Run a replayable scene with a scoring clock in simulated time."""
-import math
+"""A round can be played interactively or through the repository's paired runner."""
 
-from env.detect import Delivery, delivery_state
+from env.layout import describe, layout  # noqa: F401
 from env.rules import Game
-from env.world import HZ, World, layout
 from policies import plans
 
 
-def describe(seed):
-    positions = layout(seed)
-    points = list(positions.values())
-    separation = min(math.dist(a, b) for a, b in zip(points, points[1:]))
-    problems = []
-    if any(abs(a[1] - b[1]) <= 0.14 + 0.09 for a, b in zip(points, points[1:])):
-        problems.append("Chassis may push a neighboring carton")
-    if any(abs(y) + 0.09 >= 0.82 for _, y, _ in points):
-        problems.append("Direct route may clip the divider")
-    return {"layout": positions, "min_spacing_m": round(separation, 4), "problems": problems}
+class Session:
+    def __init__(self, seed, rules_off=(), observe=None, count=5):
+        from env.world import World
 
-
-class Episode:
-    def __init__(self, seed, count=5, rules_off=()):
-        self.world = World(seed, count)
-        self.game = Game(count, HZ, rules_off)
-        self.detector = {name: Delivery() for name in self.world.parcels}
-
-    def step(self):
-        world, game = self.world, self.game
-        world.b.stepSimulation()
-        game.tick += 1
-        for name, body in world.parcels.items():
-            entered, resting = delivery_state(world, body)
-            change = self.detector[name].update(entered, resting, "delivery" in game.rules_off)
-            if change:
-                if change == "delivered" and not resting:
-                    game.event("unreleased_credit", parcel=name)
-                game.delivery(change, name)
-        game.finish_step()
-
-    def result(self):
-        game = self.game
-        return {"completed": game.completed, "timed_out": game.timed_out,
-                "seconds": game.seconds, "source_score": len(game.delivered),
-                "start": self.world.start, "events": game.events}
-
-    def close(self):
-        self.world.close()
+        self.scene = layout(seed, count)
+        self.game = Game(self.scene, rules_off)
+        self.world = World(self.scene)
+        self.observe = observe
+        self.action = ("reset",)
+        if observe:
+            try:
+                observe(self)
+            except BaseException:
+                self.world.close()
+                raise
 
     def __enter__(self):
         return self
 
-    def __exit__(self, *error):
-        self.close()
+    def __exit__(self, *args):
+        self.world.close()
+
+    def picture(self, width=384, height=216, view="station"):
+        from view.scene import picture
+
+        return picture(self.world, self.game, width, height, view)
+
+    def observation(self):
+        return {
+            "main": self.picture(1280, 720),
+            "wrist": self.picture(640, 360, view="wrist"),
+            "head": self.picture(640, 360, view="head"),
+            "display": self.game.display(),
+            "outcome": self.game.outcome,
+        }
+
+    def act(self, tool, *args):
+        self.advance(tool, *args)
+        return self.observation()
+
+    def advance(self, tool, *args):
+        g = self.game
+        if g.outcome != "playing":
+            raise RuntimeError("This round is over")
+        self.action = (tool, *args)
+        if tool == "submit":
+            if args:
+                raise ValueError("No arguments for submit")
+            g.end("incomplete")
+            if self.observe:
+                self.observe(self)
+            return
+        step = self.world.action(tool, *args)
+        g.event(tool, command=list(args))
+        for _ in step:
+            self.world.b.stepSimulation()
+            g.tick += 1
+            self.world.evaluate(g)
+            if self.observe:
+                self.observe(self)
+            if g.outcome != "playing":
+                break
+
+    def result(self):
+        g = self.game
+        return {
+            "completed": g.outcome == "complete",
+            "timed_out": g.outcome in ("deadline", "administrative_timeout"),
+            "start": self.scene,
+            "events": g.events,
+            "seconds": g.seconds,
+            "source_score": g.source_score(),
+            "benchmark_score": g.progress(),
+        }
 
 
-def run(plan, seed, rules_off=(), *, count=5, observer=None):
-    with Episode(seed, count, rules_off) as episode:
-        world, game = episode.world, episode.game
-        moves = (plan if callable(plan) else getattr(plans, plan))(world, game)
-        if observer:
-            observer(world, game)
-        while not game.over:
-            next(moves, None)
-            episode.step()
-            if observer:
-                observer(world, game)
-        return episode.result()
+def run(plan, seed, rules_off=(), *, observe=None, count=5):
+    with Session(seed, rules_off, observe, count) as session:
+        policy = plan if callable(plan) else getattr(plans, plan)
+        for action in policy(session.scene):
+            session.advance(*action)
+            if session.game.outcome != "playing":
+                break
+        if session.game.outcome == "playing":
+            session.advance("submit")
+        return session.result()

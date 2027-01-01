@@ -1,47 +1,57 @@
-"""Audit published evidence without installing the simulator."""
+"""Verify the submitted dataset independently of the simulator."""
+
 import csv
 import gzip
 import json
 import unittest
 from pathlib import Path
 
+TASK = Path(__file__).resolve().parents[1]
 
-RESULTS = Path(__file__).resolve().parents[1] / "results"
 
-
-class Recordings(unittest.TestCase):
-    def test_each_delivery_crosses_in_the_gripper(self):
-        with (RESULTS / "trials.csv").open(encoding="utf-8", newline="") as stream:
-            wins = [row for row in csv.DictReader(stream) if row["condition"] == "win"]
-        self.assertEqual(len(wins), 16)
-        for row in wins:
-            with self.subTest(seed=row["seed"]):
-                path = RESULTS / "games" / f"win-{row['seed']}.jsonl.gz"
-                carried = set()
-                with gzip.open(path, "rt", encoding="utf-8") as stream:
-                    for line in stream:
-                        frame = json.loads(line)
-                        if "result" in frame:
+class Motion(unittest.TestCase):
+    def test_all_wins(self):
+        with (TASK / "results/trials.csv").open(encoding="utf8") as f:
+            table = {int(r["seed"]): r for r in csv.DictReader(f) if r["condition"] == "win"}
+        self.assertEqual(len(table), 16)
+        for seed, trial in table.items():
+            with self.subTest(seed=seed):  # noqa: SIM117 - Python 3.9
+                with gzip.open(TASK / f"results/games/win-{seed}.jsonl.gz", "rt", encoding="utf8") as f:
+                    header = json.loads(next(f))
+                    self.assertEqual(header["seed"], seed)
+                    names = set(header["layout"])
+                    lifted = set()
+                    events = []
+                    last = 0
+                    seen = 0
+                    for line in f:
+                        row = json.loads(line)
+                        if "result" in row:
+                            result = row["result"]
                             break
-                        for name, (position, _) in frame["parcels"].items():
-                            x, _, z = position
-                            if abs(x) >= 0.30 or z <= 0.20:
-                                continue
-                            jaws = {c["link"] for c in frame["contacts"][name]
-                                    if c["normal_force_n"] > 0}
-                            if {1, 2} <= jaws and name not in frame["floor_parcels"]:
-                                carried.add(name)
-                result = frame["result"]
-                self.assertEqual(carried, set(result["start"]))
-                self.assertEqual(len(carried), 5)
-                self.assertTrue(result["completed"])
-                self.assertAlmostEqual(result["seconds"], float(row["seconds"]), delta=0.001)
-                trace = RESULTS.parents[0] / row["trace_ref"]
-                self.assertEqual(result["events"], [json.loads(s) for s in trace.read_text().splitlines()])
+                        self.assertTrue(0 <= row["tick"] - last <= 12)
+                        last = row["tick"]
+                        seen += 1
+                        events.extend(row["events"])
+                        for key in row["held"]:
+                            if row["parts"][key][2] > 0.114:
+                                lifted.add(key)
+                        end = row
+                    self.assertGreater(seen, 2000)
+                    self.assertEqual(lifted, names)
+                    self.assertEqual(set(end["credited"]), names)
+                    self.assertEqual(events, result["events"])
+                    self.assertTrue(result["completed"])
+                    self.assertAlmostEqual(result["seconds"], float(trial["seconds"]), delta=0.00051)
+                    self.assertFalse(end["held"])
+                    for key in names:
+                        self.assertTrue(
+                            any({c[0], c[1]} == {key, "floor"} and c[-1] > 0 for c in end["contacts"])
+                        )
 
-    def test_relaxed_delivery_counts_a_held_carton(self):
-        with gzip.open(RESULTS / "games/shortcut-rule-off-200.jsonl.gz", "rt") as stream:
-            result = json.loads(list(stream)[-1])["result"]
-        self.assertTrue(result["completed"])
-        self.assertTrue(any(e["event"] == "unreleased_credit" and e["parcel"] == "box_5"
-                            for e in result["events"]))
+    def test_holdout_and_diagnostic(self):
+        for tag, passes in (("shortcut", False), ("shortcut-rule-off", True)):
+            with gzip.open(TASK / f"results/games/{tag}-200.jsonl.gz", "rt", encoding="utf8") as stream:
+                result = json.loads(next(reversed(list(stream))))["result"]
+            self.assertEqual(result["completed"], passes)
+            self.assertEqual(any(e["event"] == "unreleased_credit" for e in result["events"]), passes)

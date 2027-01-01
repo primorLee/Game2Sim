@@ -1,10 +1,14 @@
 """Dock 04. The pickup row, parcel poses, lift and both fingers follow Bullet."""
 
-import math
 import random
 
+import numpy as np
+
+from env.layout import LANES, SIZE
+
 from .camera import Camera
-from .geometry import DARK, STEEL, Scene, X, Y, Z, body_pose, pose, rot
+from .geometry import DARK, Scene, X, Y, Z, pose, rot
+from .stretch import build, update
 
 SAFETY = "f7ad32"
 TEAL = "09686a"
@@ -37,64 +41,6 @@ def carton(s, i):
     s.box((-0.056, -0.0904, 0.013), (0.041, 0.0004, 0.003), INK)
 
 
-def tug(s):
-    s.group("tug")
-    s.box((0, 0, -0.042), (0.449, 0.245, 0.120), DARK, 0.018, rough=0.39)
-    s.box((0, 0, 0.038), (0.459, 0.267, 0.133), TEAL, 0.022, rough=0.31, metal=0.32)
-    s.box((-0.05, 0, 0.106), (0.328, 0.245, 0.009), "c5d1d0", 0.004, metal=0.5)
-    for x in (-0.153, 0.153):
-        for sign in (-1, 1):
-            y = sign * 0.115
-            s.cyl((x, y, -0.069), 0.070, 0.047, "161c20", Y, 32)
-            for r, off, c in [(0.052, 0.023, "48525b"), (0.041, 0.025, "aeb7ba"), (0.022, 0.027, DARK)]:
-                s.cyl((x, y + sign * off, -0.069), r, 0.004, c, Y, 24, metal=0.6)
-            for j in range(6):
-                a = math.pi * j / 3
-                s.fastener(
-                    (x + 0.031 * math.cos(a), y + sign * 0.029, -0.069 + 0.031 * math.sin(a)),
-                    0.0036,
-                    sign * Y,
-                )
-    for j in range(8):
-        s.box((-0.07 + j * 0.016, -0.1336, 0.049), (0.006, 0.001, 0.039), INK, 0.0003)
-    s.box((-0.226, 0, -0.017), (0.019, 0.261, 0.039), SAFETY, 0.005)
-    for side in (-1, 1):
-        s.box((side * 0.227, 0, 0.047), (0.008, 0.163, 0.027), DARK, 0.003)
-        for y in (-0.063, 0.063):
-            s.box((side * 0.232, y, 0.047), (0.004, 0.031, 0.013), "bdf5ee", 0.002, glow=0.75)
-    s.cyl((-0.133, 0, 0.129), 0.055, 0.04, INK)
-    s.cyl((-0.133, 0, 0.154), 0.049, 0.018, SAFETY, rough=0.24)
-    s.cyl((-0.133, 0, 0.165), 0.044, 0.005, INK)
-    for sign in (-1, 1):
-        y = sign * 0.054
-        s.box((0.118, y, 0.279), (0.04, 0.034, 0.47), INK, 0.004, metal=0.48)
-        s.cyl((0.142, y, 0.296), 0.007, 0.422, STEEL, Z, 12, metal=0.86, rough=0.19)
-        for z in (0.125, 0.460):
-            s.fastener((0.118, y + sign * 0.018, z), 0.005, sign * Y)
-    s.box((0.12, 0, 0.51), (0.065, 0.161, 0.042), TEAL, 0.004)
-    s.cyl((0.125, 0, 0.304), 0.011, 0.40, "a8b3ad", Z, 16, metal=0.8)
-    s.box((0.173, -0.09, 0.543), (0.045, 0.173, 0.046), DARK, 0.007)
-    s.cyl((0.195, -0.155, 0.54), 0.017, 0.018, STEEL, X)
-    s.cyl((0.206, -0.155, 0.54), 0.013, 0.005, "133442", X, rough=0.09)
-    s.tag((-0.05, -0.134, 0.084), 0.165, 0.029, "MOBILE   /   04", TEAL, "f4fff8", u=X, v=Z)
-    s.group("lift")
-    s.box((-0.207, 0, 0), (0.306, 0.062, 0.033), SAFETY, 0.005, metal=0.26)
-    s.box((-0.31, 0, 0), (0.049, 0.165, 0.072), TEAL, 0.008)
-    s.box((-0.115, 0, 0), (0.121, 0.057, 0.045), "d7d9cf", 0.004)
-    s.box((0, 0, 0), (0.279, 0.093, 0.041), TEAL, 0.006, metal=0.25)
-    for y in (-0.038, 0.038):
-        s.cyl((0, y, -0.024), 0.006, 0.251, STEEL, X, 14, metal=0.85)
-    for x in (-0.117, 0.117):
-        s.fastener((x, 0, 0.0215))
-    s.tag((0, 0, 0.0215), 0.104, 0.026, "LIFT  02", INK, "efeedc")
-    for i in (1, 2):
-        s.group(i)
-        s.box((0, 0, 0), (0.026, 0.13, 0.124), "bdc6c7", 0.003, rough=0.31, metal=0.7)
-        s.box((0.012 if i == 1 else -0.012, 0, 0), (0.004, 0.126, 0.105), DARK, 0.001)
-        for z in (-0.034, 0.033):
-            s.fastener((-0.013 if i == 1 else 0.013, 0, z), 0.006, -X if i == 1 else X)
-
-
 def dock(s):
     s.box((0, 0, -0.05), (9, 8, 0.10), (2.24, 2.44, 2.65), tex="hangar_concrete_floor", scale=3.6)
     for k in range(-3, 4):
@@ -117,29 +63,33 @@ def dock(s):
         s.box((1.11, -0.77 + i * 0.097, 0.0018), (0.090, 0.045, 0.001), SAFETY, R=rot(Z, -0.52))
     for y in (-0.86, 0.79):
         s.box((-0.33, y, 0.001), (2.60, 0.027, 0.001), "e6d8ac")
-    for lane in range(5):
-        y = -0.60 + lane * 0.30
+    for y in LANES:
         for side in (-1, 1):
-            s.box((-1.4, y + side * 0.135, 0.001), (0.49, 0.012, 0.001), "efdfb2")
+            s.box((-1.4, y + side * 0.048, 0.001), (0.315, 0.005, 0.001), "efdfb2")
     s.tag((0.35, -1.082, 0.0012), 1.08, 0.148, "OUTBOUND     /     04", "414948", "eadfc8")
+    for x in (-0.55, 0.20, 0.79):
+        for t in (-1, 1):
+            s.box((x, 1.45 + t * 0.05, 0.0011), (0.145, 0.033, 0.001), "d8bc76", R=rot(Z, -t * 0.74))
+    s.tag((-1.40, -0.407, 0.0012), 0.555, 0.093, "PICKUP    /    A", "414948", "eadfc8")
+    s.tag((1.520, -0.648, 0.0012), 0.513, 0.094, "RECEIVING", "34414b", "eadfc8")
     for x in (-0.55, 0.20, 0.79):
         for t in (-1, 1):
             s.box((x, t * 0.055, 0.0011), (0.16, 0.029, 0.001), "d1ceba", R=rot(Z, -t * 0.74))
     # The concrete divider, impact buffer, scuffs and reflective strips.
     s.box(
-        (0, 0.94, 0.22),
-        (1.24, 0.24, 0.44),
+        (0, 0.94, 0.057),
+        (1.24, 0.24, 0.114),
         (1.65, 1.8, 1.96),
         0.012,
         tex="hangar_concrete_floor",
         scale=1.8,
     )
-    s.box((0, 0.94, 0.429), (1.235, 0.239, 0.024), SAFETY, 0.007)
-    s.box((0, 0.817, 0.30), (1.2, 0.008, 0.122), INK, 0.002)
+    s.box((0, 0.94, 0.107), (1.235, 0.239, 0.015), SAFETY, 0.007)
+    s.box((0, 0.817, 0.052), (1.2, 0.008, 0.068), INK, 0.002)
     for i in range(10):
-        s.box((-0.54 + i * 0.12, 0.812, 0.30), (0.059, 0.003, 0.13), SAFETY, R=rot(Y, 0.47))
+        s.box((-0.54 + i * 0.12, 0.812, 0.052), (0.059, 0.003, 0.065), SAFETY, R=rot(Y, 0.47))
     for x in (-0.48, 0.48):
-        s.fastener((x, 0.924, 0.442), 0.019)
+        s.fastener((x, 0.924, 0.116), 0.019)
     # Painted masonry, footing, beams and side loading shutter.
     s.box((0, 2.24, 1.15), (8, 0.12, 2.3), (1.08, 1.17, 1.19), tex="painted_plaster_wall", scale=2.5)
     s.box((0, 2.175, 0.30), (8, 0.012, 0.60), "33575b")
@@ -171,7 +121,7 @@ def dock(s):
         s.cyl((2.116, y, 0.036), 0.087, 0.062, DARK)
         s.cyl((2.116, y, 0.115), 0.054, 0.138, SAFETY)
     # A stacked pallet and shrink-band straps outside the travel envelope.
-    s.group("pallet", pose((0, 0.09, 0)))
+    s.group("pallet", pose((-0.48, 0.08, 0)))
     for i in range(3):
         x = -2.29 + i * 0.412
         s.box((x, 1.803, 0.057), (0.074, 0.48, 0.114), "987449")
@@ -199,31 +149,32 @@ def dock(s):
 def make(world):
     s = Scene()
     dock(s)
-    tug(s)
-    for i, name in enumerate(world.parcels):
+    build(s, world)
+    for i, name in enumerate(world.parts):
         s.group(name)
         carton(s, i)
+        for data in s.parts[name]:
+            factor = np.array(SIZE) / 0.18
+            data[:, :3] *= factor
+            data[:, 3:6] /= factor
+            data[:, 3:6] /= np.maximum(np.linalg.norm(data[:, 3:6], axis=1, keepdims=True), 1.0e-8)
     return Camera(
-        s, (-0.20, 0.12, 0.16), 3.25, (-0.75, -0.67, 1.4), (1.1, 1.4, 2.5), (0.31, 0.34, 0.43), gain=1.56
+        s, (-0.12, 0.27, 0.24), 3.15, (-0.77, -0.67, 1.3), (1.1, 1.4, 2.5), (0.31, 0.34, 0.43), gain=1.52
     )
 
 
-def picture(world, width, height, view):
-    if getattr(world, "camera", None) is None:
-        world.camera = make(world)
-    f = world.camera.scene.frame
-    b = world.b
-    for name, body in world.parcels.items():
-        f[name] = body_pose(b, body)
-    for link, name in enumerate(["tug", "lift", 1, 2], -1):
-        f[name] = body_pose(b, world.robot, link)
-    x, y, _ = f["tug"][:3, 3]
-    if view == "overview":
-        args = ((-1.21, -5.28, 4.47), (-0.18, 0.19, 0.09), 31.5)
-    elif view == "detail":
-        args = ((-1.26, -2.08, 1.21), (1.15, -0.21, 0.22), 31)
-    elif view == "pickup":
-        args = ((-2.54, -2.12, 1.21), (-1.53, -0.27, 0.21), 35)
-    else:
-        args = ((x + 0.213, y - 0.155, 0.67), (x + 0.578, y, 0.108), 78)
-    return world.camera.render(*args, width, height)
+def picture(w, g, width, height, view):
+    if w.camera is None:
+        w.camera = make(w)
+    x, y, z = w.arm.tip()
+    base = w.arm.link_pose("base_link")[0]
+    bx, by = base[:2]
+    views = {
+        "station": ((-1.33, -5.40, 3.46), (-0.155, 0.28, 0.40), 29),
+        "overview": ((-0.24, -3.96, 5.91), (-0.18, 0.26, 0.15), 27),
+        "pickup": ((bx - 1.22, by - 1.99, 1.025), (bx - 0.06, by - 0.26, 0.691), 43.5),
+        "grip": ((x - 0.053, y - 0.374, z + 0.067), (x, y, z + 0.018), 33),
+        "drop": ((0.82, -1.38, 0.675), (1.43, 0.065, 0.136), 33),
+        "load": ((x - 0.66, y - 1.07, z + 0.44), (x, y + 0.085, z + 0.082), 35),
+    }
+    return update(w, view, width, height, views)

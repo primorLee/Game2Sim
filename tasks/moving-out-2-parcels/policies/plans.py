@@ -1,43 +1,52 @@
-"""Paired routes use identical controls, item order and unload behavior."""
-from env.world import DETOUR_Y, DROP_X, LANES
+"""Paired drives have the same carton order, target positions and arm actions."""
+
+from math import pi
+
+from env.layout import BASE_Y, BYPASS_Y, DROPS, START_X
 
 
-def approach(world, x, y):
-    yield from world.drive(-1.72, world.goal[1])
-    yield from world.drive(-1.72, y)
-    yield from world.drive(x, y)
+def route(scene, bypass=False, hold_last=False):
+    from env.stretch import CLOSED, LIFT, OPEN, PAD_X, PALM_REACH
 
-
-def carry_all(world, game, detour=False, hold_last=False):
-    for index, (name, (x, y, _)) in enumerate(world.start.items()):
-        game.event("drive", parcel=name)
-        yield from approach(world, x, y)
-        game.event("grasp", parcel=name)
-        yield from world.grip()
-        game.event("drive_loaded", parcel=name)
-        if detour:
-            yield from world.drive(-1.65, y)
-            yield from world.drive(-1.65, DETOUR_Y)
-            yield from world.drive(1.50, DETOUR_Y)
-        yield from world.drive(DROP_X, LANES[index])
-        if hold_last and index + 1 == len(world.start):
-            game.event("hold_in_bay", parcel=name)
+    position = START_X
+    for i, (x, y, _) in enumerate(scene.values()):
+        approach = x - PAD_X
+        end = DROPS[i] - PAD_X
+        yield "drive", approach - position
+        yield "reach", BASE_Y - PALM_REACH - y
+        yield "lift", 0.016
+        yield "fingers", CLOSED
+        yield "lift", LIFT
+        if bypass:
+            yield "turn", pi / 2
+            yield "drive", BYPASS_Y - BASE_Y
+            yield "turn", -pi / 2
+        yield "drive", end - approach
+        if bypass:
+            yield "turn", -pi / 2
+            yield "drive", BYPASS_Y - BASE_Y
+            yield "turn", pi / 2
+        if hold_last and i == len(scene) - 1:
+            yield ("wait",)
             return
-        game.event("place", parcel=name)
-        yield from world.release()
+        yield "lift", 0.021
+        yield "fingers", OPEN
+        yield "lift", LIFT
+        position = end
 
 
-def short_route(world, game):
-    return carry_all(world, game)
+def short_route(scene):
+    return route(scene)
 
 
-def detour_route(world, game):
-    return carry_all(world, game, detour=True)
+def detour_route(scene):
+    return route(scene, bypass=True)
 
 
-def carry_without_releasing_last_box(world, game):
-    return carry_all(world, game, hold_last=True)
+def carry_without_releasing_last_box(scene):
+    return route(scene, hold_last=True)
 
 
-def nothing(world, game):
-    return iter(())
+def nothing(scene):
+    while True:
+        yield ("wait",)

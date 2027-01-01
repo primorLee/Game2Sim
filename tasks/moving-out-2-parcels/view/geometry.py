@@ -41,7 +41,7 @@ def body_pose(b, idx, link=-1):
 def rgb(color):
     if isinstance(color, str):
         return np.frombuffer(bytes.fromhex(color), dtype=np.uint8) / 255.0
-    return np.asarray(color[:3])
+    return np.asarray(color)[..., :3]
 
 
 @lru_cache(maxsize=512)
@@ -142,7 +142,7 @@ class Scene:
         self.emit(vp * [r, r, height] @ basis + p, vn @ basis, color, **kw)
 
     def pipe(self, points, radius, color, **kw):
-        for a, b in zip(points, points[1:]):
+        for a, b in zip(points, points[1:]):  # noqa: RUF007 - also works on Python 3.9  # noqa: RUF007 - also works on Python 3.9  # noqa: RUF007 - also works on Python 3.9
             v = np.subtract(b, a)
             self.cyl(
                 np.add(a, b) / 2, radius, np.linalg.norm(v) + radius * 0.45, color, axis=v, n=12, **kw
