@@ -1,6 +1,6 @@
 # Notes
 
-The [suspended-fruit scene](SCENE.md) is at the picture review stage. The development results below refer to the original version. The new controller positions and stem resistance still require dynamic validation after the scene review.
+The [suspended-fruit scene](SCENE.md) is awaiting scene review. Local runs at `08f0a7c` used the same 16 layouts and the same 14.10 s visit as the previous version. All 64 runs produced five detachments, each followed by a credited lift. The 16 release-off probes and the ten paired camera checks were regenerated separately. The new trajectories contained 50,083 samples in total across the four main conditions.
 
 ## Brief
 
@@ -10,13 +10,13 @@ The [suspended-fruit scene](SCENE.md) is at the picture review stage. The develo
 
 | Quantity | Value | Interpretation |
 |---|---|---|
-| Target reach | 490 mm forward, 92 mm to either side, 140 mm lift command | Four Cartesian IK targets relative to the trolley. |
+| Target reach | 490 mm forward, 92 mm to either side, 139 mm lift command | Four Cartesian IK targets relative to the trolley. |
 | Width | 80 mm maximum opening, 52 mm crop across the fingers | Menagerie finger ranges and box collider. |
 | Load | 86 g per grasp | One free body carrying the harvest of one plot. |
 | Trolley | 72 kg chassis, bounded traction ±310 N | Planar guide. Peak sampled speed below 0.94 m/s on development harvesting runs. No turns. |
 | Actuators | Menagerie arm force limits, gripper tendon limited to ±50 N | The stock tendon gain was raised to close on the crop. Finger pad friction coefficient 1.2. No scripted attachment. |
 
-## Development evidence
+## Development evidence for the earlier scene
 
 Nine paired development layouts (100–108) each yielded five harvests per strategy. The original second/third lift bounds were 12.61 and 18.69 s. The candidate visit at 14.10 s fit this interval and was frozen before evaluation. After the placement fix below, the latest second and earliest third lifts were 12.91 and 19.29 s in development, 12.93 and 19.29 s on the reported layouts. No crop count triggers the visit. The price order won 9/9, row order 0/9 on the development set. On 9000 both won. This limits the interpretation to the explicitly selected layout family.
 
@@ -24,14 +24,14 @@ Seed 100 also tested row order with removal disabled (35), holding the final fru
 
 ## Visit timing
 
-Neither full-delivery script reacts to the visitor. For each recorded trajectory, count five units per crop lifted strictly before a hypothetical visit and four otherwise. Multiply by the prices and apply the same threshold of 32. These are recalculations on 32 trajectories, with no new physics runs. Run `python audit.py` to reproduce them.
+For the suspended-fruit version, neither full-delivery script reacts to the visitor. For each recorded trajectory, count five units per crop lifted strictly before a hypothetical visit and four otherwise. Multiply by the prices and apply the same threshold of 32. These are recalculations on 32 trajectories, with no new physics runs. Run `python audit.py` to reproduce them.
 
 | Visit (s) | 10 | 13 | 14.10 | 17 | 19.29 | 21 | 32 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Premium first, wins of 16 | 0 | 16 | 16 | 16 | 16 | 16 | 16 |
-| Row order, wins of 16 | 0 | 0 | 0 | 0 | 0 | 15 | 16 |
+| Row order, wins of 16 | 0 | 0 | 0 | 0 | 12 | 15 | 16 |
 
-Every visit after 12.93 s and up to and including 19.29 s finds exactly two protected plots in these runs. A lift on the visit tick is too late. At 21 s most row sweeps already protect enough value. The distinction depends on time pressure.
+Every visit after 12.93 s and up to and including 19.28 s finds exactly two protected plots in these runs. A lift on the visit tick is too late. At 21 s most row sweeps already protect enough value. The distinction depends on time pressure.
 
 ## Revisions and reproducibility
 

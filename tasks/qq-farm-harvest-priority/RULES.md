@@ -1,6 +1,6 @@
 # QQ Farm · Protect the harvest
 
-> The preview branch tests a new mounting method. Each fruit hangs 114 mm above the soil at reset, measured at the centre. A point constraint at the end of its 35 mm stem resists gravity. A downward constraint reaction exceeding 1 N during an upward pull releases just that fruit. This threshold is an experimental setting. Detachment alone gives no credit. Harvest requires a detached crop held on both sides above 151 mm for six samples. The earlier 66 mm threshold below belongs to the archived trials.
+> Each fruit hangs 114 mm above the soil at reset, measured at the centre. A point constraint at the end of its 35 mm stem resists gravity. A downward constraint reaction exceeding 1 N during an upward pull releases just that fruit. This threshold is an experimental setting. Detachment alone gives no credit. Harvest requires a detached crop held on both sides above 151 mm for six samples.
 
 ## Rules
 
@@ -8,7 +8,7 @@ This is an original physical experiment about harvest order. The references desc
 
 | Event | Effect | Basis |
 |---|---|---|
-| Harvest a ripe plot | Protect its remaining produce. Two-sided contact and a crop centre above 66 mm for six consecutive 10 ms samples are required. | [Gameplay overview](https://www.maigoo.com/citiao/239103.html) describes timely harvesting and storage. The lift detector is our physical adaptation. |
+| Harvest a ripe plot | Protect its remaining produce. Stem detachment, two-sided contact and a crop centre above 151 mm for six consecutive 10 ms samples are required. | [Gameplay overview](https://www.maigoo.com/citiao/239103.html) describes timely harvesting and storage. The lift detector is our physical adaptation. |
 | A friend visits | Take one unit once from each exposed plot at 14.10 s, before testing a simultaneous lift. Other plots keep their yield. | [Contemporary report](https://www.chinanews.com/cj/cj-cfgs/news/2009/12-16/2020177.shtml) describes the usual limit per ripening and an exception due to a bug. The overview reports a 40% cap. We choose one of five units (20%) in a single visit. The visitor has no simulated body. |
 | Deposit | Credit the protected yield once in the matching compartment. Revoke credit immediately on exit, renewed finger contact, loss of support or excess speed. A fresh 150 ms dwell restores credit. | Storage is from the overview. A compartment replaces the warehouse. Passing through or holding a crop is insufficient. |
 | Value | The two red plots yield 2 value units per item. The other three yield 1. | The overview describes market prices. This fixed 2:1 ratio is experimental. |

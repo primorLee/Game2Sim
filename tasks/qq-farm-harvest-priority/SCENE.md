@@ -25,4 +25,4 @@ python -m unittest tests.test_vine tests.test_camera tests.test_detect tests.tes
 
 For a faster check, use `python preview.py --width 960 --samples 4`. The stem tests evaluate the constraint reaction at reset under known loads with forward dynamics. They never execute a policy or advance the simulation clock.
 
-After the scene review, validate the full pick, release and storage dynamics, check visit timing again, rerun the matched trials and replace the old evidence. The preview renderer rejects recordings from the old fruit height.
+The static images above are separate from the [local replay results](README.md#results). The film renderer rejects recordings from the old fruit height. The pull request remains a draft pending scene review.

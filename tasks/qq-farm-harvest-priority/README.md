@@ -1,10 +1,10 @@
 # QQ Farm · Which two plots first?
 
-> **Scene review in progress.** The [new greenhouse](SCENE.md) is awaiting feedback on [issue #60](https://github.com/primorLee/Game2Sim/issues/60). The scores, videos and trajectories below belong to [the earlier scene](https://github.com/ymping666/Game2Sim/tree/6cf29fe4279a6c16eeed9491e77284cc599e3175/tasks/qq-farm-harvest-priority). Do not use them as results for the suspended fruit. Only static views and fixture checks are reported for this revision.
+> **Local validation.** The [new greenhouse](SCENE.md) is awaiting feedback on [issue #60](https://github.com/primorLee/Game2Sim/issues/60). The bundled videos, trials and recordings were regenerated using the suspended-fruit model at `08f0a7c`. Two separate checkouts and Python environments on the same Windows machine produced byte-identical trajectory archives for all 64 runs. This is a local check pending independent review.
 
 A mobile Panda harvests five ripe plots along a greenhouse aisle. A friend can take one unit from every exposed plot on a single visit. The robot must deliver all five crops and retain at least 32 of 35 value units.
 
-![Greenhouse overview](media/greenhouse.jpg)
+![Greenhouse overview](media/preview/greenhouse.jpg)
 
 ## Task
 
@@ -17,15 +17,15 @@ A mobile Panda harvests five ripe plots along a greenhouse aisle. A friend can t
 
 MuJoCo 3.13.0, NumPy 2.5.3, Python 3.12. CPU trials on Windows with an Intel i7-13700H. Rendering additionally requires a working OpenGL context. [Model provenance](ASSETS.md).
 
-One Franka Emika Panda and parallel gripper ride a wheeled trolley. A bounded slide represents travel along a single guide. No lateral steering, tyre dynamics, plant deformation or stem tearing. An 86 g rigid fruit on a bed stands for one plot. The friend is a single inventory event.
+One Franka Emika Panda and parallel gripper ride a wheeled trolley. A bounded slide represents travel along a single guide. An 86 g rigid fruit hangs from a breakable point constraint at each bed. The model omits steering, tyre dynamics, plant deformation and tissue tearing. The friend is a single inventory event.
 
-Seeds 0–15 change premium locations, bed spacing and small lateral crop offsets. Seeds 100–108 were used for development, 9000 for the aligned control. No policy training. The controller uses known indexed docking stations, public price markers and fixed IK poses, with no privileged crop pose feedback. Model inference pauses simulation time.
+Seeds 0–15 change premium locations, bed spacing and small lateral crop offsets. Seeds 100–108 and aligned seed 9000 were used during development of the original scene. The new scene uses the same evaluation layouts for comparison. No policy training. The controller uses known indexed docking stations, public price markers and fixed IK poses, with no privileged crop pose feedback. Model inference pauses simulation time.
 
 To add a policy, define a function of one argument in [policies/plans.py](policies/plans.py). Use `robot.observe()` for a 640×360 RGB image, elapsed seconds, per-plot prices and units, and stored value. Use `robot.dock(i)` to travel to station 0–4, `robot.pick()` to reach, close and lift, `robot.deposit()` to transfer and open, or `robot.wait(seconds)`. Each tool blocks as simulated time advances. Reference scripts read just the price tuple. Physics steps at 500 Hz, reference commands and detector samples at 100 Hz. The policy returns when it gives up. Run with `--try <function>`.
 
 ### Can a robot tell which plots to protect from the image?
 
-![Reset image from the robot on seed 6](media/start.png)
+![Reset image from the robot on seed 6](media/preview/robot.png)
 
 The optional `camera` policy chooses the order from one RGB frame at reset. It examines five small image patches along the diagonal from the nearest fruit to the upper left. On seed 6 the two red crops are third and fourth from the near end. An ambiguous crop or an unexpected red count makes the policy stop. It uses the same indexed docking and arm routines as the other plans. The calibration assumes fixed optics, lighting and geometry.
 
@@ -58,12 +58,12 @@ The reported score is normalized value. See `source_score` in [trials.csv](resul
 
 - Videos: [premium first](media/win.mp4) and [row order](media/lose.mp4), full seed 6 at 1×, 1280×720. The final frame is held for 1.5 s. The bottom strip follows the camera from plot 5 to 1. Each entry shows remaining units times unit value. Plot ids on screen start at 1 and trace ids at 0.
 - At the visit (14.10 s), the winning run has harvested plots 3 and 4 but stored only plot 3. The second fruit is safe in the fingers. The two runs finish with values 32 and 30 respectively.
-- [Robot view](media/robot.png) · [16 winning recordings and one loss](dataset/) · [release-only diagnostic](results/release-off.csv). The held-fruit plan wins 16/16 only with the release check removed. This is a diagnostic, outside the 64 official trials.
+- [Robot view at the first lift](media/robot.png) · [16 winning recordings and one loss](dataset/) · [release-only diagnostic](results/release-off.csv). The held-fruit plan wins 16/16 only with the release check removed. This is a diagnostic, outside the 64 local trials.
 - No layout errors in the [160-seed scan](results/layouts.csv). The full audit checks all row-order recordings against the same seeds with removal disabled. Their stored positions, velocities, controls, action labels and contact pairs are identical.
 
 ### How much does layout selection matter?
 
-The 16 official layouts test disagreement between the two orders. A separate [balanced comparison](results/balanced.csv) covers all ten ways to place two premium crops, once each, including the case where the first two are premium. Each strategy delivered all five crops on every layout.
+The 16 matched layouts test disagreement between the two orders. A separate [balanced comparison](results/balanced.csv) covers all ten ways to place two premium crops, once each, including the case where the first two are premium. Each strategy delivered all five crops on every layout.
 
 | Premium crops in first two beds | Layouts | Camera wins | Row order wins | Value per run, camera / row |
 |---|---:|---:|---:|---:|

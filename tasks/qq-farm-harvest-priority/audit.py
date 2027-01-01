@@ -114,6 +114,9 @@ def audit(full):
             ]
             order = [e["plot"] for e in events if e["event"] == "dock"]
             lifts = [e for e in events if e["event"] == "harvest"]
+            detachments = [e for e in events if e["event"] == "detached"]
+            assert [e["plot"] for e in detachments] == order
+            assert all(a["t"] < b["t"] for a, b in zip(detachments, lifts))
             assert (
                 sorted(order) == list(range(5)) and [e["plot"] for e in lifts] == order
             )
