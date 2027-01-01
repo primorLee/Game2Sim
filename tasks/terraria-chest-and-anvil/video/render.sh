@@ -14,5 +14,5 @@ renderer="${BLENDER:-blender}"
 "$renderer" -b --python-exit-code 1 -P video/replay.py -- \
   --cache "$work" --queue "$work/queue.json" --out "$work/frames" \
   --width 1600 --inset 416 --samples 12
-python video/compose.py "$clip" "$plan" "$work" "$work/$plan.mp4" --crf 21
+python video/compose.py "$clip" "$plan" "$work" "$work/$plan.mp4" --target-mb 29 --preset veryslow
 python video/validate.py "$clip" "$plan" "$work" "$work/$plan.mp4"
