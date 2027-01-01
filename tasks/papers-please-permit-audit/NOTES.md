@@ -29,6 +29,7 @@ No camera saw any printed part of a permit while its passport lay on it. `rounds
 - The shifts of seeds 0 to 399 have no fault by `env/layout.py`: every permit lies below its passport, and every shift has the mix of travellers that the shortcuts need
 - `tests/` has tests for the rules, the draw of the flaws, the detectors, the reset, the tools for a model, the film, and the windows of the renderer
 - The full scene was drawn on 2 January 2027 on a Mac with an M5 Pro, eight pictures of 1920 x 1080 in 4.5 s, and the process never had more than two windows. That was the version with five travellers
+- Before the table was played, we looked for ways to win without looking at a permit, and found none. `tests/test_opponent.py` keeps them
 - The props on the desk have contact shapes, and no plan touches one on seeds 1 to 3
 
 ## Open

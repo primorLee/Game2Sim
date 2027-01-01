@@ -106,6 +106,20 @@ Nothing on a passport tells whether the permit below it is wrong. Of the five tr
 
 A first version had five travellers, and there a good guess won 19 % of the shifts. So a single win proves little, and a policy has to win on nearly all seeds.
 
+### What an opponent can try
+
+[tests/test_opponent.py](tests/test_opponent.py) looks for ways to win without looking at a permit.
+
+| Way | What came out |
+|---|---|
+| Make the traveller react: hand the papers back without a stamp, with a paper missing, or with a stamp beside the page | On 200 seeds, every traveller reacts the same with a right and with a wrong permit, until the verdict |
+| Go by time, by touch, or by what the tools tell | Two levels that differ only in the hidden permit ran alike in every number until the verdict, through two refusals and one stamp. Tried on one seed |
+| Always do the same | The best fixed row of six stamps wins 1 shift in 30, and 1 in 25 with a look at every passport. Worked out, and counted on 5000 seeds |
+| Go by anything else in sight: names, cities, dates, the place in the row, how the papers lie | No group of travellers has more or fewer wrong permits than chance allows, on 5000 seeds |
+| See the permit from another side | No camera met a printed part of a covered permit in the rounds of `results/first_rounds/` |
+
+One weakness is left, and it needs the lifting: somebody who lifts every passport and compares name and number, but never reads the date on the permit, wins about 51 % of the shifts. Comparing only the name or only the number wins 9 %. So look at more than one seed before you say that a policy checks all of a permit.
+
 - Videos: none published yet
 - Recordings: to come with the table, the winning and the losing trial of every seed from 300 to 379, 20 rows a second, in `results/rounds/`. [env/recording.py](env/recording.py) says what is in them. The seed and the version of the layout give back the shift, and the joint positions of a row give back every pose in it. Of the contacts, a recording keeps which things touch, and no points or forces
 - What was checked in the original game, and what only in simulation: nothing was checked in the game for this task. The rules come from the pages in [RULES.md](RULES.md), and everything else was seen in simulation only
