@@ -68,6 +68,8 @@ def run(plan, seed, rules_off=()):
     try:
         getattr(plans, plan)(robot)
         if not game.over:
+            # A returned policy can end between the detector samples at 100 Hz.
+            game.seconds = round(robot.d.time, 6)
             game.finish("pot dry at handoff" if not game.water else "no nested soup at handoff")
     finally:
         robot.rec.save(robot)
