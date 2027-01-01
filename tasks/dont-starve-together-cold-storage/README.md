@@ -49,6 +49,22 @@ For seed 0 the 31% meat has 1.86 days left and the 22% pumpkin has 2.20. Putting
 
 The reference plan also succeeded on 64/64 extra seeds and 16/16 changed panels with the same geometry but different correct allocations. All 64 primary state files repeated byte for byte on the same machine. The benchmark measures planning and contact execution in this fixture. Hardware transfer and original-game outcomes remain open.
 
+## Can the percentage alone solve this version?
+
+Yes. A rule that picks readings of 17% or less and 26–31% recovers the unique correct pair in 4,096 enumerated resets. The primary comparison shows that sorting by the lowest percentages fails. It cannot establish that a successful policy used food lifetimes.
+
+The [matched-panel diagnostic](NOTES.md#matched-inventory-panels) holds all five numeric readings and rack coordinates fixed. It swaps the foods at two positions before constructing the alternate scene. On seed 0, readings remain 28, 31, 78, 22 and 53 percent. The required rack positions change from 1 + 2 to 2 + 4. A policy passes a pair if it preserves all five on both starts.
+
+| Fixed policy | Original | Exchanged | Both |
+|---|---:|---:|---:|
+| Fewest days left | 32/32 | 32/32 | 32/32 |
+| Percentage bands | 32/32 | 0/32 | 0/32 |
+| Lowest percentages | 0/32 | 22/32 | 0/32 |
+
+[192 separate trials](results/panels.csv) · [Replication script](panels.py) · [Illustrated comparison](https://github.com/primorLee/Game2Sim/issues/116#can-the-percentages-give-away-the-answer)
+
+These controls leave the generator, four official conditions and their recordings at `d6715ee` unchanged. The alternate labels deliberately fall outside that generator's support. The two-panel test checks a specific shortcut and does not identify the algorithm inside a successful policy.
+
 ## Work record
 
-@Diffire specified the manipulation task requirements, the boundary between primitives and composite skills, and the need for contact and failure tests. An AI coding assistant built the environment, original scene, controllers, test cases and analysis, ran the experiments and prepared the documentation. The contributor estimates about two hours of human work across the two companion prototypes combined. There is no separate time log per task. No core-team assistance was used. See [development notes](NOTES.md) for failures and follow-up checks.
+@Diffire specified the manipulation task requirements, the boundary between primitives and composite skills, and the need for contact and failure tests. An AI coding assistant built the environment, original scene, controllers, test cases and analysis, ran the experiments and prepared the documentation. The contributor estimates about two hours of human work across the two companion prototypes combined. There is no separate time log per task. The AI assistant also implemented and audited the panel comparison. The follow-up has no separate human time estimate. No core-team assistance was used. See [development notes](NOTES.md) for failures and follow-up checks.

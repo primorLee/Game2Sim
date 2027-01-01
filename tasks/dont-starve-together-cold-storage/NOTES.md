@@ -63,3 +63,26 @@ python "$T/tests/contact_probe.py" newton "$OUT/newton.json"
 | 20° incline, friction 1.0, absolute creep in 0.5 s | 0.00012 mm | 1.788 mm |
 
 Both solvers repeat each condition twice at 2 ms and 1 ms. Newton's high-friction creep falls to 0.893 mm at 1 ms. The low-friction analytical result is 188.943 mm. The discrepancy in static contact is a reason to retain separate reports. Only PhysX runs a scored episode.
+
+## Matched inventory panels
+
+At `d6715ee` the three six-day items and two ten-day items draw percentages from different ranges. The bands in [panels.py](panels.py) recover exactly the salt candidates in the first 4,096 integer seeds. This enumeration uses the scoring function on all ten allocations at 0 and 74.998 simulated seconds. For a fixed placement, the day-four margin is linear and decreases with packing time. The two endpoints therefore cover all permitted completion ticks. It is a check of the food clock only.
+
+The 32 pairs use seeds 0–15 and 7000–7015. The first 16 are the primary layouts and count again here as matched controls. Each pair keeps the same ordered percentages, positions and fixtures. For the alternate assignment swap the leftmost six-day item displaying 26–30% with the ten-day item displaying 22–24%. Only the reset provider is temporarily replaced, just while constructing the episode. It is restored before the first command and physics step. None of the three policies can see the assignment flag. They receive the normal inventory with names and readings. The band and lowest-percent selectors ignore names.
+
+Only one pair of rack positions is viable for each assignment. The two answers share one position and differ in the other. A deterministic selector of rack positions that sees only percentages gets identical input twice and cannot solve both. In the seed 0 swap, the 22% reading now denotes monster meat with 1.32 days left. The 28% reading now denotes pumpkin with 2.80 days left. Leaving the monster meat in ice gives a margin of −0.710056 days for the band policy. Its five deliveries and switch cycle still pass.
+
+All 192 trials use the same original pack, grasp and press routine in Isaac Sim 4.5.0 on a Xeon Platinum 8358P. The [collector](panels.py) calls [the independent inspector](audit.py) on each recording to recover the supported slots, arm release, switch travel and time of departure, and repeats the day-four calculation. `required` and `selected` name 1-based rack positions. `sha256` covers the state archive. `commands_sha256` includes timestamps. The day and band policies on the original assignments give 32 identical pairs of state archives. Across the label exchange, the band and the lowest-percent policies keep the same operations and parameters in all pairs. For each policy 28/32 command lists are byte-identical. In the other four only the last two command times change by one physics step (2 ms). The affected seeds are 1, 8, 7004 and 7005 for bands, and 4, 9, 11 and 7012 for lowest percentages. A different CPU may change low-order values. Compare placements and outcomes first.
+
+From the repository root with the same installation as the [quick start](README.md#run-it), select an unused data directory on a writable volume.
+
+```bash
+T=tasks/dont-starve-together-cold-storage
+I="$ISAAC_ROOT/python.sh"
+D="$PWD/$T/recordings/label-pairs"
+python -BS "$T/panels.py" check --task "$T"
+"$I" "$PWD/$T/panels.py" run --task "$PWD/$T" --folder "$D"
+python -B "$T/panels.py" collect --task "$T" --folder "$D" --csv "$D/panels.csv"
+```
+
+The unit tests include the 4,096-layout enumeration. The `check` command covers the 32 paired layouts. Parallel runs may use `--part K/N` with K from 1 to N. Collect after all workers print `PANELS_DONE`. These trials supplement the public comparison. Do not merge their rows into `results/trials.csv`.
