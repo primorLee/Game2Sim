@@ -4,6 +4,15 @@ Stretch 3 carries two batches from a prep board to a lit iron rack and then to a
 
 ![The second batch in progress on seed 0](evidence/01-overview.png)
 
+## Watch the two trials
+
+| Seed 0 · MP4 | What to look for in the video | Servings | Frames |
+|---|---|---:|---|
+| [Win · 139.40 s](https://raw.githubusercontent.com/ZSHYC/Game2Sim/e4f682e7481b8b0e696afa351d97581efad27376/recordings/valheim-iron-rack-mixed-batch/win.mp4) | At 0:28.55 the first boar comes off the grate after 29.50 s of heating. | 5 / 5 | [24 stills](https://raw.githubusercontent.com/ZSHYC/Game2Sim/e4f682e7481b8b0e696afa351d97581efad27376/recordings/valheim-iron-rack-mixed-batch/win-sheet.png) |
+| [Loss · 144.35 s](https://raw.githubusercontent.com/ZSHYC/Game2Sim/e4f682e7481b8b0e696afa351d97581efad27376/recordings/valheim-iron-rack-mixed-batch/lose.mp4) | At 0:30.00 the first boar turns to coal. The lox finishes cooking at 0:36.15. | 4 / 5 | [24 stills](https://raw.githubusercontent.com/ZSHYC/Game2Sim/e4f682e7481b8b0e696afa351d97581efad27376/recordings/valheim-iron-rack-mixed-batch/lose-sheet.png) |
+
+Both videos show the entire trial at 1600 × 900, with a synchronized head camera. The clock on screen gives simulation time. [Events and video timestamps](results/video.json) · [Files and checksums](https://github.com/ZSHYC/Game2Sim/tree/e4f682e7481b8b0e696afa351d97581efad27376/recordings/valheim-iron-rack-mixed-batch)
+
 ## Task
 
 [Proposal #74](https://github.com/primorLee/Game2Sim/issues/74) · `valheim-iron-rack-mixed-batch` · Time pressure · [Rules and sources](RULES.md) · [What changed](RULES.md#kept-changed-left-out)
@@ -71,6 +80,8 @@ python measure.py
 
 RGB requires the full [asset set](ASSETS.md) and Blender 4.5.3. Set `BLENDER` to its executable or put `blender` on the search path. A live `sensors(rgb=True)` call creates a private Cycles process on first use and renders 960 × 540 RGB from the model's D435i. The optical axes are rotated upright for the side mounting. The renderer reads a copy of the current configuration. It requires no previous trial. It is slow and intended for occasional observations.
 
+Run `python fetch_assets.py` and `python check_camera.py --seed 0` inside the task folder to inspect the live policy view without a recording. The [camera check](check_camera.py) saves `start.png` and `pan.png` under `preview/camera-0/`, before and after a 1.20 s reach and head turn toward the prep board. It verifies that capturing each image leaves the clock, score and robot telemetry unchanged.
+
 For stills and movies, start in the task folder with the two seed 0 recordings present. The compositor uses the DejaVu Sans, Sans Mono and Serif font families. Set `DEJAVU_DIR` if the system fonts are elsewhere.
 
 ```bash
@@ -102,7 +113,7 @@ The stills go to `preview/batch/`. Each movie uses its own `preview/movie-<plan>
 - All 16 delayed runs and paired rule-off runs match in controls, poses, contacts and accumulated heat at every recorded sample. Turning off spoilage alone restores the fifth edible serving.
 - The raw shortcut moves all five cuts and replaces one, earning zero. Disabling only the raw-food check lets the same motions finish on every paired layout. The idle policy earns zero.
 - Each layout varies the base, five raw poses and tray position. Seeds 0–15 are the paired suite. Development included 0, 7, 13, 15 and additional checks outside the suite. The independent layout test used 160–175 after fixing the controller. A static scan covers 0–159. No training seeds or learned policy were used.
-- The full videos are being rendered. Published timing data were checked. Direct play in Valheim, real hardware and learned behavior remain untested.
+- Published timing data were checked. Direct play in Valheim, real hardware and learned behavior remain untested.
 
 ## Work record
 

@@ -1,0 +1,276 @@
+{
+  "resolution": [
+    1600,
+    900
+  ],
+  "codec": "H.264",
+  "audio": false,
+  "hold_seconds": 3,
+  "frame_index_origin": 0,
+  "description": "Each marker uses the first sampled state at or after the recorded event. Video time starts at frame 0 and includes the speed changes. The sample list gives the 24 frames decoded for visual checks.",
+  "archive": "https://github.com/ZSHYC/Game2Sim/tree/e4f682e7481b8b0e696afa351d97581efad27376/recordings/valheim-iron-rack-mixed-batch",
+  "videos": [
+    {
+      "file": "win.mp4",
+      "condition": "win",
+      "seed": 0,
+      "score": 5,
+      "benchmark": 100,
+      "frames": 2788,
+      "fps": 20,
+      "seconds": 139.4,
+      "samples": [
+        0,
+        121,
+        242,
+        364,
+        485,
+        606,
+        727,
+        848,
+        969,
+        1091,
+        1212,
+        1333,
+        1454,
+        1575,
+        1696,
+        1818,
+        1939,
+        2060,
+        2181,
+        2302,
+        2423,
+        2545,
+        2666,
+        2787
+      ],
+      "worst_mean_channel_error_8bit": 7.217,
+      "sha256": "b4fe7c61e2737b080bd73d4957c06201bd741cd7ca7b0197f5d52b97e6e7e255",
+      "bytes": 28763612,
+      "url": "https://raw.githubusercontent.com/ZSHYC/Game2Sim/e4f682e7481b8b0e696afa351d97581efad27376/recordings/valheim-iron-rack-mixed-batch/win.mp4",
+      "contact_sheet": "https://raw.githubusercontent.com/ZSHYC/Game2Sim/e4f682e7481b8b0e696afa351d97581efad27376/recordings/valheim-iron-rack-mixed-batch/win-sheet.png",
+      "markers": [
+        {
+          "event": "cooked",
+          "item": "boar",
+          "heated": 25,
+          "trial_seconds": 37.88,
+          "video_seconds": 24.45,
+          "frame": 489
+        },
+        {
+          "event": "off_rack",
+          "item": "boar",
+          "heated": 29.5,
+          "trial_seconds": 42.4,
+          "video_seconds": 28.55,
+          "frame": 571
+        },
+        {
+          "event": "delivered",
+          "item": "boar",
+          "heated": 29.5,
+          "trial_seconds": 54.69,
+          "video_seconds": 35.05,
+          "frame": 701
+        },
+        {
+          "event": "cooked",
+          "item": "lox",
+          "heated": 60,
+          "trial_seconds": 95.58,
+          "video_seconds": 43.35,
+          "frame": 867
+        },
+        {
+          "event": "delivered",
+          "item": "lox",
+          "heated": 62.26,
+          "trial_seconds": 110.31,
+          "video_seconds": 52.1,
+          "frame": 1042
+        },
+        {
+          "event": "cooked",
+          "item": "boar2",
+          "heated": 25,
+          "trial_seconds": 170.9,
+          "video_seconds": 82.25,
+          "frame": 1645
+        },
+        {
+          "event": "delivered",
+          "item": "boar2",
+          "heated": 45.72,
+          "trial_seconds": 205.95,
+          "video_seconds": 103.7,
+          "frame": 2074
+        },
+        {
+          "event": "cooked",
+          "item": "lox2",
+          "heated": 60,
+          "trial_seconds": 224.24,
+          "video_seconds": 110.35,
+          "frame": 2207
+        },
+        {
+          "event": "delivered",
+          "item": "lox2",
+          "heated": 62.26,
+          "trial_seconds": 240.36,
+          "video_seconds": 119.5,
+          "frame": 2390
+        },
+        {
+          "event": "cooked",
+          "item": "lox3",
+          "heated": 60,
+          "trial_seconds": 244.84,
+          "video_seconds": 123.35,
+          "frame": 2467
+        },
+        {
+          "event": "delivered",
+          "item": "lox3",
+          "heated": 67.85,
+          "trial_seconds": 266.79,
+          "video_seconds": 135.1,
+          "frame": 2702
+        }
+      ]
+    },
+    {
+      "file": "lose.mp4",
+      "condition": "lose",
+      "seed": 0,
+      "score": 4,
+      "benchmark": 80,
+      "frames": 2887,
+      "fps": 20,
+      "seconds": 144.35,
+      "samples": [
+        0,
+        125,
+        251,
+        376,
+        502,
+        627,
+        753,
+        878,
+        1004,
+        1129,
+        1255,
+        1380,
+        1506,
+        1631,
+        1757,
+        1882,
+        2008,
+        2133,
+        2259,
+        2384,
+        2510,
+        2635,
+        2761,
+        2886
+      ],
+      "worst_mean_channel_error_8bit": 6.771,
+      "sha256": "17dac7ac3276f58b4f3c6b0f7c2cf062df1994cd9a2eacd6f41d66a9f2bfb9b1",
+      "bytes": 28784838,
+      "url": "https://raw.githubusercontent.com/ZSHYC/Game2Sim/e4f682e7481b8b0e696afa351d97581efad27376/recordings/valheim-iron-rack-mixed-batch/lose.mp4",
+      "contact_sheet": "https://raw.githubusercontent.com/ZSHYC/Game2Sim/e4f682e7481b8b0e696afa351d97581efad27376/recordings/valheim-iron-rack-mixed-batch/lose-sheet.png",
+      "markers": [
+        {
+          "event": "cooked",
+          "item": "boar",
+          "heated": 25,
+          "trial_seconds": 37.88,
+          "video_seconds": 24.45,
+          "frame": 489
+        },
+        {
+          "event": "coal",
+          "item": "boar",
+          "heated": 50,
+          "trial_seconds": 62.88,
+          "video_seconds": 30,
+          "frame": 600
+        },
+        {
+          "event": "cooked",
+          "item": "lox",
+          "heated": 60,
+          "trial_seconds": 95.58,
+          "video_seconds": 36.15,
+          "frame": 723
+        },
+        {
+          "event": "off_rack",
+          "item": "boar",
+          "heated": 84.96,
+          "trial_seconds": 97.85,
+          "video_seconds": 38.4,
+          "frame": 768
+        },
+        {
+          "event": "delivered",
+          "item": "lox",
+          "heated": 85.23,
+          "trial_seconds": 133.3,
+          "video_seconds": 57.05,
+          "frame": 1141
+        },
+        {
+          "event": "cooked",
+          "item": "boar2",
+          "heated": 25,
+          "trial_seconds": 193.87,
+          "video_seconds": 87.45,
+          "frame": 1749
+        },
+        {
+          "event": "delivered",
+          "item": "boar2",
+          "heated": 45.72,
+          "trial_seconds": 228.92,
+          "video_seconds": 108.9,
+          "frame": 2178
+        },
+        {
+          "event": "cooked",
+          "item": "lox2",
+          "heated": 60,
+          "trial_seconds": 247.21,
+          "video_seconds": 115.55,
+          "frame": 2311
+        },
+        {
+          "event": "delivered",
+          "item": "lox2",
+          "heated": 62.26,
+          "trial_seconds": 263.33,
+          "video_seconds": 124.65,
+          "frame": 2493
+        },
+        {
+          "event": "cooked",
+          "item": "lox3",
+          "heated": 60,
+          "trial_seconds": 267.81,
+          "video_seconds": 128.55,
+          "frame": 2571
+        },
+        {
+          "event": "delivered",
+          "item": "lox3",
+          "heated": 67.85,
+          "trial_seconds": 289.76,
+          "video_seconds": 140.1,
+          "frame": 2802
+        }
+      ]
+    }
+  ]
+}

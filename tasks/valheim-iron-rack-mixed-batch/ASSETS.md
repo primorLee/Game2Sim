@@ -20,9 +20,9 @@ Run `python fetch_assets.py` in this folder to retrieve the robot and scans. The
 | `downloads/` | Model from Menagerie and optional Poly Haven scans listed above. These stay local. Supply Blender separately. | Upstream terms above. [Blender](https://www.blender.org/about/license/) runs as a separate application. |
 | `evidence/`, `preview/` | Original offline RGB renders of recorded simulator states and local render cache | Apache-2.0 for the original renders. Upstream model and surface credits above apply. |
 | `recordings/` | [Fixed recording archive](https://github.com/ZSHYC/Game2Sim/tree/d29a2e85dc4ce0a5f96d55a5f74ba0c78ab88404/recordings/valheim-iron-rack-mixed-batch) of simulation data with SHA-256 checksums | Apache-2.0 |
+| Win and loss videos | [Published MP4 files and decoded contact sheets](https://github.com/ZSHYC/Game2Sim/tree/e4f682e7481b8b0e696afa351d97581efad27376/recordings/valheim-iron-rack-mixed-batch) from the seed 0 recordings and original procedural scenes | Apache-2.0 for original footage. Model and material credits above apply. |
 
 For physics alone, `python fetch_assets.py --robot-only` downloads the pinned model and verifies every file against `robot.sha256.json`. The full command checks 22 further files against the URLs and SHA-256 digests in `materials.json`. This includes the environment light. Blender 4.5.3 and downloaded assets are excluded from this pull request.
-
 
 ## Evidence tools
 
