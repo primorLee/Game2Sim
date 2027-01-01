@@ -1,0 +1,50 @@
+{
+  "id": "sokoban-storeroom",
+  "game": "Sokoban",
+  "part": "Fill a storeroom and its doorway with crates in the right order",
+  "ability": "Thinking ahead",
+  "robot": {
+    "base": "wheeled",
+    "hand": "gripper",
+    "robots": 1
+  },
+  "simulator": "MuJoCo 4.1.0",
+  "trial": "env.trial:run",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "plans": {
+    "win": "farthest_first",
+    "lose": "nearest_first",
+    "shortcut": "TODO"
+  },
+  "tested_rule": "no pulling",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "pulled",
+    "pushed two at once",
+    "moved diagonally",
+    "tipped over"
+  ],
+  "on_github": {
+    "python": "3.12",
+    "setup": [
+      "pip install -r env/requirements.txt"
+    ]
+  }
+}
