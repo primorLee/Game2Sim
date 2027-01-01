@@ -137,12 +137,18 @@ class Scripts(unittest.TestCase):
         self.assertEqual(self.play("--repeats", "2")[0], 0)
         code, said = self.check("--write", "--strict")
         self.assertEqual(code, 0, said)
+        readme = self.toy / "README.md"
+        before = readme.read_bytes()
         table = self.toy / "results" / "trials.csv"
         rows = trials.read_rows(table)
-        trials.write_rows(table, rows + [rows[0]])
+        trials.write_rows(table, rows + [rows[0], dict(rows[1], seed="00", benchmark_score="0")])
         code, said = self.check("--write", "--strict")
         self.assertNotEqual(code, 0, said)
         self.assertIn("duplicate result for win seed 0 trial 0", said)
+        self.assertIn("duplicate result for win seed 0 trial 1", said)
+        self.assertNotIn("PASS  ", said)
+        self.assertEqual(readme.read_bytes(), before)
+        self.assertNotEqual(self.check()[0], 0)
 
     def test_seeds_that_change_nothing_are_found(self):
         self.swap("env/trial.py", "place.World(seed)", "place.World(0)")

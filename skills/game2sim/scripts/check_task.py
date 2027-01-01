@@ -111,13 +111,16 @@ def look_at_plans(task, problems, remarks):
         problems.append("task.json names no tested_rule and gives no reason under why_no_rule_off")
 
 
-def look_at_rows(folder, task, rows, problems, remarks):
-    wanted = trials.conditions_of(task)
+def duplicate_results(rows):
     # Replay indexes by this key, while the summary counts every row.
     counts = Counter((r["condition"], *trials.key(r)) for r in rows)
     for (condition, seed, trial), count in counts.items():
         if count > 1:
-            problems.append(f"duplicate result for {condition} seed {seed} trial {trial}: {count} rows in trials.csv")
+            yield f"duplicate result for {condition} seed {seed} trial {trial}: {count} rows in trials.csv"
+
+
+def look_at_rows(folder, task, rows, problems, remarks):
+    wanted = trials.conditions_of(task)
     other = sorted({r["condition"] for r in rows if r["plan"] != wanted[r["condition"]][0]})
     if other:
         problems.append(f"the table holds another plan than task.json for {', '.join(other)}. Play the trials again")
@@ -189,9 +192,14 @@ def main():
         look_at_plans(task, problems, remarks)
         rows = [r for r in rows if r["condition"] in trials.conditions_of(task)]  # rows of a plan that was taken out say nothing
         look_at_rows(folder, task, rows, problems, remarks)
-        summary = trials.summary(task, rows)
-        rows = trials.split(task, rows)[0]
-        verdicts = trials.checks(task, rows) if rows else []
+        duplicates = list(duplicate_results(rows))
+        if duplicates:
+            problems.extend(duplicates)
+            rows = []  # Do not publish ambiguous counts with --write or print verdicts based on them.
+        else:
+            summary = trials.summary(task, rows)
+            rows = trials.split(task, rows)[0]
+            verdicts = trials.checks(task, rows) if rows else []
 
     readme = folder / "README.md"
     if rows and readme.exists():
