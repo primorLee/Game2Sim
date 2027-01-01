@@ -11,14 +11,16 @@ import itertools
 import json
 import math
 import re
+import subprocess
 from pathlib import Path
 from shutil import copyfile
 
 from env.fixtures import BAGS, DECK_Z, GRIP_Z
-from env.layout import slot
+from env.layout import door_box, slot, walls
 from env.recording import read
-from env.robot import FINGER_SPEED
+from env.robot import CONTROL_S, FINGER_SPEED
 from env.rules import NUMBERS, PROHIBITED
+from env.security import observers
 
 TASK = json.loads(Path("task.json").read_text(encoding="utf-8"))
 OUT = Path("results")
@@ -186,6 +188,21 @@ def compare(row, data):
     check([json.loads(line) for line in lines] == r["events"], (kind, seed, "different trace"))
 
 
+def sight(data):
+    """Recast both rays from rounded joint samples, without calling the planner."""
+    layout = data["report"]["start"]["layout"]
+    solids = tuple(b for _, b in walls(layout) if b[2] < 1.6)
+    for frame in data["frames"]:
+        q = frame["security"]
+        door = door_box(layout, layout["mirror"] * q[3])
+        seen = observers(layout, frame["q"][:2], q[:3], q[4], (*solids, door), q[-1])
+        check(
+            list(seen) == frame["vision"] and any(seen) == (frame["hud"]["detection"] > 0),
+            (data["plan"], data["seed"], frame["t"], "sight or meter disagreement"),
+        )
+    return len(data["frames"])
+
+
 def archive():
     rows = table()
     dest = OUT / "games"
@@ -200,6 +217,36 @@ def archive():
         print(dst, dst.stat().st_size, "bytes")
 
 
+def replay():
+    """Compare the full replay bytes with the digest captured before --replay."""
+    rows = table()
+    previous = {
+        Path(path): checksum
+        for checksum, path in (
+            line.split(maxsplit=1) for line in (RAW / "pre_replay.sha256").read_text(encoding="ascii").splitlines()
+        )
+    }
+    evidence = []
+    for seed in (0, 1):
+        path = path_for("win", seed)
+        current = hashlib.sha256(path.read_bytes()).hexdigest()
+        check(previous[path] == current, (seed, "different replay bytes"))
+        data = read(path)
+        row = rows["win", seed]
+        compare(row, data)
+        evidence.append(
+            {
+                "seed": seed,
+                "start": row["start"],
+                "seconds": row["seconds"],
+                "frames": len(data["frames"]),
+                "sha256_before": previous[path],
+                "sha256_after": current,
+            }
+        )
+    save("replay.csv", evidence)
+
+
 def prefix(a, b):
     # The terminal substep is generally between two samples of the continuing run.
     shorter = a["frames"][:-1]
@@ -207,14 +254,188 @@ def prefix(a, b):
     return len(shorter)
 
 
+def commands():
+    """Compare generated plans to the last command, even past the alarm or escape."""
+    from env.layout import layout_for
+    from env.routes import Tools
+    from env.skills import ZERO
+    from policies.plans import haul
+
+    rows = table()
+    report = []
+    for seed in range(160):
+        layout = layout_for(seed)
+        rush = haul(Tools(layout), False)
+        last = None
+        shared = waiting = stops = 0
+        paused = False
+        for cmd in haul(Tools(layout), True):
+            if cmd.action == "wait_in_cover":
+                check(last and cmd.q == last.q and cmd.dq == ZERO, (seed, "moved during wait"))
+                stops += not paused
+                paused = True
+                waiting += 1
+            else:
+                check(cmd == next(rush, None), (seed, shared, "different commands"))
+                last = cmd
+                shared += 1
+                paused = False
+        check(next(rush, None) is None, (seed, "extra rush command"))
+        seconds = round(waiting * CONTROL_S, 6)
+        if seed in TASK["seeds"]:
+            delta = float(rows["win", seed]["seconds"]) - float(rows["lose_rule_off", seed]["seconds"])
+            check(math.isclose(seconds, delta, abs_tol=1e-8), (seed, "unexplained timing difference"))
+        report.append(
+            {
+                "seed": seed,
+                "shared_commands": shared,
+                "cover_stops": stops,
+                "wait_ticks": waiting,
+                "wait_s": seconds,
+            }
+        )
+    save("commands.csv", report)
+    print(sum(r["shared_commands"] for r in report), "equal commands after removing cover waits")
+
+
+def timestep():
+    """Check every declared condition with a second integration rate."""
+    rows = table()
+    report = []
+    for seed, kind in itertools.product(TASK["seeds"], (*PLANS, "lose_rule_off")):
+        base = rows[kind, seed]
+        data = read(RAW / "half" / f"{kind}-{seed}.json.gz")
+        r = verify(data, kind, seed)
+        check(data["physics_dt"] == 0.0025 and data["control_dt"] == 0.01, "integration settings")
+        initial = r["events"][0]
+        check(initial["revision"].startswith(base["commit"]), "different code")
+        check(digest(r["start"]) == base["start"], (kind, seed, "different reset"))
+        for field in ("completed", "timed_out", "source_score", "benchmark_score"):
+            check(float(base[field]) == r[field], (kind, seed, field))
+        with Path(base["trace_ref"]).open(encoding="utf-8") as stream:
+            original = [json.loads(line) for line in stream]
+        changes = []
+        for a, b in itertools.zip_longest(original, r["events"]):
+            check(a and b, (kind, seed, "different number of events"))
+            for field in ("event", "action", "bag", "score", "guard", "cctv"):
+                check(a.get(field) == b.get(field), (kind, seed, a, b))
+            changes.append(abs(a["t"] - b["t"]))
+        lifts = list(handling(data, kind)) if r["completed"] else []
+        report.append(
+            {
+                "condition": kind,
+                "seed": seed,
+                "start": base["start"],
+                "seconds_5ms": base["seconds"],
+                "seconds_2.5ms": r["seconds"],
+                "max_event_shift_s": round(max(changes), 6),
+                "end": r["notes"],
+                "source_score": r["source_score"],
+                "benchmark_score": r["benchmark_score"],
+                "max_grip_motion_mm": max((x["grip_motion_mm"] for x in lifts), default=""),
+                "max_placement_mm": max((x["placement_mm"] for x in lifts), default=""),
+            }
+        )
+    save("timestep.csv", report)
+
+
+def film(kind, path):
+    """Decode all frames and compare the visible HUD with the archived trial."""
+    import numpy as np
+    from PIL import Image, ImageDraw
+
+    from env.hud import scoreboard
+    from env.render import Track
+    from env.shots import Edit
+
+    data = read(path)
+    verify(data, kind, 0)
+    track = Track(data)
+    movie = Path("downloads", kind + ".mp4")
+    info = subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-of", "json", movie])
+    (stream,) = json.loads(info)["streams"]
+    fields = ("codec_name", "pix_fmt", "width", "height", "r_frame_rate")
+    expected = ("h264", "yuv420p", 1280, 720, "24/1")
+    check(tuple(stream[k] for k in fields) == expected, (kind, "format"))
+    with movie.open("rb") as file:
+        header = file.read(1 << 20)
+    check(0 < header.find(b"moov") < header.find(b"mdat"), (kind, "faststart"))
+    times = [t for t, _ in Edit(track).times(24)] + [track.end] * 48
+    check(len(times) == int(stream["nb_frames"]), (kind, "length"))
+    # Use luminance masks so the comparison tolerates chroma subsampling,
+    # translucent backing, denoising and the lossy H.264 encode.
+    columns = [(36, 179), (226, 505), (543, 673), (704, 909), (942, 1064), (1096, 1246)]
+    worst = 0
+    cmd = [
+        "ffmpeg",
+        "-nostdin",
+        "-v",
+        "error",
+        "-xerror",
+        "-i",
+        movie,
+        "-vf",
+        "crop=1280:84:0:0,format=gray",
+        "-f",
+        "rawvideo",
+        "-",
+    ]
+    with subprocess.Popen(cmd, stdout=subprocess.PIPE) as proc:
+        for i, t in enumerate(times):
+            buf = proc.stdout.read(1280 * 84)
+            check(len(buf) == 1280 * 84, (kind, i, "truncated frame"))
+            actual = np.frombuffer(buf, dtype=np.uint8).reshape(84, 1280)
+            hud = track.sample(t)["hud"]
+            events = [e["event"] for e in track.events if e["t"] <= t]
+            bags = events.count("bag_secured")
+            opened, done = "vault_opened" in events, "escaped" in events
+            check(
+                (hud["bags"], hud["opened"], hud["score"], hud["benchmark"])
+                == (bags, opened, bags + done, 10 * opened + 15 * (bags + done)),
+                (kind, t, "score"),
+            )
+            reference = Image.new("RGB", (1280, 84), (110, 110, 110))
+            scoreboard(ImageDraw.Draw(reference, "RGBA"), hud)
+            target = np.array(reference.convert("L"))
+            for left, right in columns:
+                crop = np.s_[24:75, left:right]
+                a, b = actual[crop] > 138, target[crop] > 138
+                error = np.count_nonzero(a ^ b) / max(1, np.count_nonzero(a | b))
+                check(error < 0.12, (kind, i, t, left, "unexpected scoreboard", error))
+                worst = max(worst, error)
+        check(not proc.stdout.read(1) and proc.wait() == 0, (kind, "decode"))
+    print(kind, len(times), "frames, worst HUD mask mismatch", round(worst, 4))
+
+
+def media():
+    from PIL import Image
+
+    for kind in ("win", "lose"):
+        film(kind, OUT / "games" / f"{kind}-0.json.gz")
+    preview = OUT / "win.webp"
+    check(preview.stat().st_size < 2_000_000, "preview size")
+    with Image.open(preview) as im:
+        check(im.format == "WEBP" and im.is_animated and im.width * 9 == im.height * 16, "preview")
+        for i in range(im.n_frames):
+            im.seek(i)
+            im.load()
+        print(preview, im.size, im.n_frames, "frames")
+    for i, name in enumerate(("whole_scene", "objects_closeup", "robot_at_work", "robot_camera"), 1):
+        with Image.open(Path("downloads", f"issue_{i:02d}_{name}.png")) as im:
+            check((im.size, im.mode, im.format) == ((1280, 720), "RGB", "PNG"), (name, im.size))
+            im.verify()
+
+
 def trials():
     rows = table()
     expected = {(k, s) for k in ("win", "lose", "lose_rule_off", "shortcut") for s in TASK["seeds"]}
     check(set(rows) == expected | {("win", s) for s in range(100, 104)}, "unexpected table coverage")
     carries, controls = [], []
+    recast = 0
     for seed in (*TASK["seeds"], *range(100, 104)):
         win = read(path_for("win", seed))
         compare(rows["win", seed], win)
+        recast += sight(win)
         carries.extend(handling(win, "win"))
         if seed not in TASK["seeds"]:
             continue
@@ -232,16 +453,20 @@ def trials():
         ):
             check(data["report"]["start"] == win["report"]["start"], (kind, seed, "unmatched start"))
             check(
-                data["report"]["events"][0]["revision"] == win["report"]["events"][0]["revision"], "mixed versions"
+                data["report"]["events"][0]["revision"] == win["report"]["events"][0]["revision"],
+                "mixed versions",
             )
             if (kind, seed) in rows:
                 compare(rows[kind, seed], data)
+                recast += sight(data)
             else:
                 verify(data, kind, seed)
             if data["report"]["completed"]:
                 carries.extend(handling(data, kind))
         delta = win["report"]["seconds"] - express["report"]["seconds"]
         check(delta > 0, (seed, "express detour did not help"))
+        check(any(f["hud"]["detection"] == 1 for f in rush["frames"]), (seed, "observer disabled"))
+        check(not any(any(f["vision"]) for f in express["frames"]), (seed, "express route exposed"))
         alarm = lose["report"]["events"][-1]
         controls.append(
             {
@@ -252,6 +477,8 @@ def trials():
                 "alarm_s": alarm["t"],
                 "guard": int(alarm["guard"]),
                 "cctv": int(alarm["cctv"]),
+                "rush_source_score": lose["report"]["source_score"],
+                "rush_benchmark_score": lose["report"]["benchmark_score"],
                 "rush_off_s": rush["report"]["seconds"],
                 "matched_rush_frames": prefix(lose, rush),
                 "laser_s": laser["report"]["seconds"],
@@ -270,6 +497,7 @@ def trials():
         check(r["source_score"] == 0 and r["notes"] == reason, (plan, r["notes"]))
     save("handling.csv", carries)
     save("controls.csv", controls)
+    print(recast, "table samples matched the reconstructed sight lines and meter state")
     print(
         "Worst grip motion and placement (mm)",
         max(r["grip_motion_mm"] for r in carries),
@@ -279,6 +507,7 @@ def trials():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("checks", nargs="+", choices=("build", "archive", "trials"))
+    actions = {f.__name__: f for f in (build, archive, replay, trials, commands, timestep, media)}
+    ap.add_argument("checks", nargs="+", choices=actions)
     for key in ap.parse_args().checks:
-        {"build": build, "archive": archive, "trials": trials}[key]()
+        actions[key]()

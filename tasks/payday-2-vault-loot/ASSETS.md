@@ -6,7 +6,7 @@ Meridian Bank is an original layout. The implementation uses no PAYDAY art, maps
 
 From the task directory, in the simulator's Python environment, run `python -m env.get_assets`. The [manifest](env/assets.json) lists 30 entries and 66 downloaded files, including the USD dependencies. For each file it specifies the HTTPS source, local name, byte count, MD5 and optional ZIP member. The unpacked input files total 73,895,979 bytes. Running the command again checks complete files and resumes missing ones. The optional `PD2_REAL` directory replaces the default asset cache for surfaces, models, sky and fonts.
 
-The robot is **Clearpath Ridgeback + Franka Emika Panda** with a Franka Hand. [The loader](env/isaac/robot.py) prefers `PD2_ROBOT_USD`, then `downloads/ridgeback/ridgeback_franka.usd`, then the Isaac 5.1 Nucleus path `Robots/Clearpath/RidgebackFranka/ridgeback_franka.usd`. Keep all relative USD dependencies beside the root file. The root has MD5 `30ac2aca6d4c4c22de8a33c1d78e6582`. No sign-in or game installation is needed to fetch the manifest. Use the simulator under its own terms.
+The robot is **Clearpath Ridgeback + Franka Emika Panda** with a Franka Hand. [The loader](env/isaac/robot.py) prefers `PD2_ROBOT_USD`, then `downloads/ridgeback/ridgeback_franka.usd`, then the Isaac 5.1 Nucleus path `Robots/Clearpath/RidgebackFranka/ridgeback_franka.usd`. When downloading to an alternate cache, set `PD2_ROBOT_USD="$PD2_REAL/ridgeback/ridgeback_franka.usd"` too. Keep all relative USD dependencies beside the root file. The root has MD5 `30ac2aca6d4c4c22de8a33c1d78e6582`. No sign-in or game installation is needed to fetch the manifest. Use the simulator under its own terms.
 
 | File or folder | Asset and creator | Source and terms | Use and changes |
 |---|---|---|---|
@@ -20,6 +20,7 @@ The robot is **Clearpath Ridgeback + Franka Emika Panda** with a Franka Hand. [T
 | `downloads/fonts` | The Roboto Project Authors, Roboto Regular, Medium and Bold | [Roboto](https://github.com/googlefonts/roboto-2) under [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | Pinned TTFs for signs, duffel labels and the film HUD. |
 | `downloads` | Task authors, four `issue_*.png` plates, `win.mp4` and `lose.mp4` | Local Isaac Sim renders of the assets above | Recreate with the [render commands](README.md#render-the-evidence). Films are silent. The stills and MP4s stay local. |
 | `results/win.webp` | Task authors | Apache-2.0 preview depicting the assets above | Selected frames from the winning film. |
+| `results/crossing.svg` | Task authors | Apache-2.0 | Diagram computed by [crossing.py](crossing.py) from the two seed-zero recordings, with no external graphics. |
 | `results/games` | Task authors | Apache-2.0 simulation data | Two gzip state recordings, no USD data or video frames. |
 
 ## Surface inventory
