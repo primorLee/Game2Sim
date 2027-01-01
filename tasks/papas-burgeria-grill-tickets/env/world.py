@@ -1,6 +1,7 @@
 """MuJoCo kitchen world, robot controller, detectors wiring, and offscreen cameras."""
 
 import math
+from pathlib import Path
 from typing import Dict, Generator, Iterable, List, Optional, Tuple
 
 import mujoco
@@ -149,74 +150,152 @@ def build_xml(layout: dict, timestep: float = STEP_S) -> str:
         )
 
     wc, nc, ec = WEST_COUNTER, NORTH_COUNTER, EAST_COUNTER
+    # Visual-only diner cabinet panels and chrome pulls on robot-facing sides.
+    cab_details: List[str] = []
+    for k, cy in enumerate((-0.78, -0.26, 0.26, 0.78)):
+        cab_details.append(
+            f'<geom name="w_panel_{k}" type="box" pos="{wc["x"] + wc["hx"] - 0.015:.4f} {cy:.3f} 0.19" size="0.006 0.21 0.12" rgba="0.30 0.20 0.13 1" contype="0" conaffinity="0"/>'
+            f'<geom name="w_pull_{k}" type="box" pos="{wc["x"] + wc["hx"] - 0.006:.4f} {cy:.3f} 0.27" size="0.006 0.045 0.008" material="mat_metal" contype="0" conaffinity="0"/>'
+            f'<geom name="e_panel_{k}" type="box" pos="{ec["x"] - ec["hx"] + 0.015:.4f} {cy:.3f} 0.19" size="0.006 0.21 0.12" rgba="0.30 0.20 0.13 1" contype="0" conaffinity="0"/>'
+            f'<geom name="e_pull_{k}" type="box" pos="{ec["x"] - ec["hx"] + 0.006:.4f} {cy:.3f} 0.27" size="0.006 0.045 0.008" material="mat_metal" contype="0" conaffinity="0"/>'
+        )
+    for k, cx in enumerate((-0.34, 0.0, 0.34)):
+        cab_details.append(
+            f'<geom name="n_panel_{k}" type="box" pos="{cx:.3f} {nc["y"] - nc["hy"] + 0.015:.4f} 0.19" size="0.14 0.006 0.12" rgba="0.30 0.20 0.13 1" contype="0" conaffinity="0"/>'
+            f'<geom name="n_pull_{k}" type="box" pos="{cx:.3f} {nc["y"] - nc["hy"] + 0.006:.4f} 0.27" size="0.04 0.006 0.008" material="mat_metal" contype="0" conaffinity="0"/>'
+        )
+    # Griddle cast-iron grate bars (visual-only thin bars flush with griddle top).
+    grate_details: List[str] = []
+    for idx, (bx, by) in enumerate(layout["burners"]):
+        for off in (-0.045, 0.0, 0.045):
+            grate_details.append(
+                f'<geom name="grate_{idx}_{off:+.3f}" type="box" pos="{bx + off:.4f} {by:.4f} {GRILL_Z + 0.0012:.4f}" size="0.004 0.078 0.001" rgba="0.12 0.12 0.14 1" contype="0" conaffinity="0"/>'
+            )
+
     xml = f"""<mujoco model="papas_burgeria_grill_tickets">
   <compiler angle="radian" autolimits="true"/>
   <option timestep="{timestep}" gravity="0 0 -9.81" cone="elliptic" impratio="10" integrator="implicitfast"/>
 
   <visual>
     <global offwidth="1280" offheight="720"/>
-    <headlight ambient="0.22 0.22 0.24" diffuse="0.35 0.34 0.32" specular="0.18 0.18 0.18"/>
+    <headlight ambient="0.14 0.14 0.15" diffuse="0.30 0.29 0.27" specular="0.16 0.16 0.16"/>
     <quality shadowsize="2048"/>
-    <rgba haze="0.18 0.16 0.15 1"/>
+    <rgba haze="0.14 0.12 0.11 1"/>
   </visual>
 
   <asset>
-    <texture name="tex_floor" type="2d" builtin="checker" width="512" height="512"
-             rgb1="0.86 0.82 0.76" rgb2="0.28 0.26 0.25"/>
-    <material name="mat_floor" texture="tex_floor" texrepeat="6 5" reflectance="0.06" roughness="0.55"/>
-    <texture name="tex_wood" type="2d" builtin="gradient" width="256" height="256"
-             rgb1="0.56 0.38 0.24" rgb2="0.46 0.30 0.18"/>
-    <material name="mat_counter_side" texture="tex_wood" roughness="0.65" specular="0.15"/>
-    <material name="mat_counter_top" rgba="0.80 0.82 0.84 1" roughness="0.32" specular="0.45"/>
-    <material name="mat_grill" rgba="0.16 0.17 0.19 1" roughness="0.42" specular="0.35"/>
+    <texture name="tex_floor" type="2d" file="diner_tile.png"/>
+    <material name="mat_floor" texture="tex_floor" texrepeat="6 5" reflectance="0.03" roughness="0.52" specular="0.18"/>
+    <texture name="tex_wall" type="2d" file="subway_wall.png"/>
+    <material name="mat_wall" texture="tex_wall" texuniform="true" texrepeat="2 2" roughness="0.40" specular="0.22"/>
+    <texture name="tex_stainless" type="2d" file="stainless.png"/>
+    <material name="mat_counter_top" texture="tex_stainless" texuniform="true" texrepeat="2 2" roughness="0.28" specular="0.56"/>
+    <texture name="tex_wood" type="2d" file="dark_wood.png"/>
+    <material name="mat_counter_side" texture="tex_wood" texuniform="true" texrepeat="2 2" roughness="0.58" specular="0.18"/>
+    <texture name="tex_griddle" type="2d" file="griddle_iron.png"/>
+    <material name="mat_grill" texture="tex_griddle" texrepeat="1 1" roughness="0.46" specular="0.34"/>
+    <texture name="tex_menu" type="2d" file="menu_board.png"/>
+    <material name="mat_menu" texture="tex_menu" roughness="0.62" specular="0.12"/>
     <material name="mat_bun_bottom" rgba="0.84 0.62 0.32 1" roughness="0.72"/>
     <material name="mat_bun_top" rgba="0.82 0.56 0.26 1" roughness="0.65"/>
-    <material name="mat_robot" rgba="0.20 0.38 0.64 1" roughness="0.35" specular="0.4"/>
-    <material name="mat_robot_trim" rgba="0.92 0.52 0.18 1" roughness="0.35"/>
-    <material name="mat_metal" rgba="0.68 0.71 0.75 1" roughness="0.28" specular="0.6"/>
-    <material name="mat_brass" rgba="0.86 0.68 0.22 1" roughness="0.22" specular="0.75"/>
-    <material name="mat_wall" rgba="0.78 0.72 0.64 1" roughness="0.82"/>
+    <material name="mat_robot" rgba="0.20 0.38 0.64 1" roughness="0.30" specular="0.45"/>
+    <material name="mat_robot_trim" rgba="0.92 0.52 0.18 1" roughness="0.32"/>
+    <material name="mat_metal" texture="tex_stainless" texuniform="true" texrepeat="3 3" roughness="0.22" specular="0.72"/>
+    <material name="mat_brass" rgba="0.86 0.68 0.22 1" roughness="0.20" specular="0.80"/>
   </asset>
 
   <worldbody>
-    <light name="key_light" pos="-0.4 -0.9 2.6" dir="0.15 0.35 -0.92" diffuse="0.92 0.88 0.80"
-           specular="0.35 0.35 0.35" castshadow="true"/>
-    <light name="grill_warm" pos="0.0 0.95 1.8" dir="0 -0.15 -0.98" diffuse="0.55 0.42 0.30"
-           specular="0.22 0.18 0.14" castshadow="false"/>
-    <light name="fill_light" pos="1.4 -0.6 2.2" dir="-0.4 0.2 -0.88" diffuse="0.36 0.38 0.42"
-           specular="0.12 0.12 0.12" castshadow="false"/>
+    <light name="key_light" pos="-0.4 -1.0 2.5" dir="0.14 0.36 -0.92" diffuse="0.88 0.84 0.76"
+           specular="0.32 0.30 0.28" castshadow="true"/>
+    <light name="grill_warm" pos="0.0 1.02 1.02" dir="0 -0.10 -0.99" diffuse="0.66 0.48 0.30"
+           specular="0.24 0.18 0.14" cutoff="72" castshadow="true"/>
+    <light name="pendant_w" pos="-1.05 0.25 1.65" dir="-0.45 0.05 -0.89" diffuse="0.48 0.46 0.42"
+           specular="0.18 0.18 0.16" cutoff="88" castshadow="false"/>
+    <light name="pendant_e" pos="1.05 0.25 1.65" dir="0.45 0.05 -0.89" diffuse="0.48 0.46 0.42"
+           specular="0.18 0.18 0.16" cutoff="88" castshadow="false"/>
 
-    <camera name="overview_cam" pos="0.0 -2.65 2.42" xyaxes="1 0 0 0 0.68 0.73" fovy="46"/>
+    <camera name="overview_cam" pos="0.0 -2.92 2.38" xyaxes="1 0 0 0 0.64 0.77" fovy="52"/>
 
-    <!-- Floor and back diner walls (visual enclosure) -->
+    <!-- Floor and subway-tiled diner walls (visual enclosure) -->
     <geom name="floor" type="plane" size="3.0 2.5 0.05" material="mat_floor" friction="1.0 0.005 0.001"/>
-    <geom name="wall_north" type="box" pos="0 1.48 0.65" size="2.05 0.06 0.65" material="mat_wall"/>
-    <geom name="wall_west" type="box" pos="-1.98 0 0.65" size="0.06 1.54 0.65" material="mat_wall"/>
-    <geom name="wall_east" type="box" pos="1.98 0 0.65" size="0.06 1.54 0.65" material="mat_wall"/>
-    <geom name="tile_band_n" type="box" pos="0 1.415 0.56" size="1.92 0.008 0.08" rgba="0.72 0.20 0.18 1" contype="0" conaffinity="0"/>
-    <geom name="tile_band_w" type="box" pos="-1.915 0 0.56" size="0.008 1.42 0.08" rgba="0.72 0.20 0.18 1" contype="0" conaffinity="0"/>
-    <geom name="tile_band_e" type="box" pos="1.915 0 0.56" size="0.008 1.42 0.08" rgba="0.72 0.20 0.18 1" contype="0" conaffinity="0"/>
+    <geom name="wall_north" type="box" pos="0 1.48 0.72" size="2.05 0.06 0.72" material="mat_wall"/>
+    <geom name="wall_west" type="box" pos="-1.98 0 0.72" size="0.06 1.54 0.72" material="mat_wall"/>
+    <geom name="wall_east" type="box" pos="1.98 0 0.72" size="0.06 1.54 0.72" material="mat_wall"/>
+    <geom name="tile_band_n" type="box" pos="0 1.414 0.56" size="1.92 0.008 0.055" rgba="0.62 0.16 0.14 1" contype="0" conaffinity="0"/>
+    <geom name="tile_band_w" type="box" pos="-1.914 0 0.56" size="0.008 1.42 0.055" rgba="0.62 0.16 0.14 1" contype="0" conaffinity="0"/>
+    <geom name="tile_band_e" type="box" pos="1.914 0 0.56" size="0.008 1.42 0.055" rgba="0.62 0.16 0.14 1" contype="0" conaffinity="0"/>
+    <geom name="chair_rail_n" type="box" pos="0 1.410 0.62" size="1.92 0.014 0.014" rgba="0.22 0.18 0.16 1" contype="0" conaffinity="0"/>
+    <geom name="chair_rail_w" type="box" pos="-1.910 0 0.62" size="0.014 1.42 0.014" rgba="0.22 0.18 0.16 1" contype="0" conaffinity="0"/>
+    <geom name="chair_rail_e" type="box" pos="1.910 0 0.62" size="0.014 1.42 0.014" rgba="0.22 0.18 0.16 1" contype="0" conaffinity="0"/>
+
+    <!-- Stainless range hood with baffle filters and glowing task strip (visual-only) -->
+    <geom name="hood_body" type="box" pos="0.0 1.24 1.06" size="0.66 0.20 0.09" material="mat_metal" contype="0" conaffinity="0"/>
+    <geom name="hood_lip" type="box" pos="0.0 1.03 1.00" size="0.68 0.02 0.032" material="mat_metal" contype="0" conaffinity="0"/>
+    <geom name="hood_duct" type="box" pos="0.0 1.32 1.28" size="0.22 0.12 0.16" material="mat_metal" contype="0" conaffinity="0"/>
+    <geom name="hood_filter_l" type="box" pos="-0.30 1.22 0.965" size="0.24 0.13 0.006" rgba="0.34 0.36 0.39 1" contype="0" conaffinity="0"/>
+    <geom name="hood_filter_r" type="box" pos="0.30 1.22 0.965" size="0.24 0.13 0.006" rgba="0.34 0.36 0.39 1" contype="0" conaffinity="0"/>
+    <geom name="hood_led" type="box" pos="0.0 1.09 0.966" size="0.48 0.018 0.006" rgba="1.0 0.92 0.72 1" contype="0" conaffinity="0"/>
+
+    <!-- Wall menu board (NE back wall) -->
+    <geom name="menu_frame" type="box" pos="1.18 1.408 0.92" size="0.48 0.014 0.25" rgba="0.36 0.24 0.14 1" contype="0" conaffinity="0"/>
+    <geom name="menu_face" type="box" pos="1.18 1.392 0.92" euler="1.5708 0 0" size="0.45 0.225 0.004" material="mat_menu" contype="0" conaffinity="0"/>
+
+    <!-- Chrome ticket rail and 3 hanging order slips (NW back wall) -->
+    <geom name="ticket_rail" type="box" pos="-1.16 1.406 0.96" size="0.44 0.014 0.022" material="mat_metal" contype="0" conaffinity="0"/>
+    <geom name="slip_1" type="box" pos="-1.42 1.398 0.85" size="0.075 0.004 0.095" rgba="0.96 0.94 0.88 1" contype="0" conaffinity="0"/>
+    <geom name="slip_1_bar" type="box" pos="-1.42 1.393 0.92" size="0.070 0.002 0.012" rgba="{top_colors[layout['ticket_toppings'][1]]}" contype="0" conaffinity="0"/>
+    <geom name="slip_2" type="box" pos="-1.16 1.398 0.85" size="0.075 0.004 0.095" rgba="0.96 0.94 0.88 1" contype="0" conaffinity="0"/>
+    <geom name="slip_2_bar" type="box" pos="-1.16 1.393 0.92" size="0.070 0.002 0.012" rgba="{top_colors[layout['ticket_toppings'][2]]}" contype="0" conaffinity="0"/>
+    <geom name="slip_3" type="box" pos="-0.90 1.398 0.85" size="0.075 0.004 0.095" rgba="0.96 0.94 0.88 1" contype="0" conaffinity="0"/>
+    <geom name="slip_3_bar" type="box" pos="-0.90 1.393 0.92" size="0.070 0.002 0.012" rgba="{top_colors[layout['ticket_toppings'][3]]}" contype="0" conaffinity="0"/>
+
+    <!-- Hanging pendant lamp fixtures (flanking back wall) -->
+    <geom name="lamp_w_rod" type="cylinder" pos="-1.18 0.65 1.72" size="0.012 0.16" rgba="0.16 0.16 0.18 1" contype="0" conaffinity="0"/>
+    <geom name="lamp_w_shade" type="cylinder" pos="-1.18 0.65 1.54" size="0.14 0.035" rgba="0.62 0.16 0.14 1" contype="0" conaffinity="0"/>
+    <geom name="lamp_w_bulb" type="sphere" pos="-1.18 0.65 1.50" size="0.045" rgba="1.0 0.94 0.76 1" contype="0" conaffinity="0"/>
+    <geom name="lamp_e_rod" type="cylinder" pos="1.18 0.65 1.72" size="0.012 0.16" rgba="0.16 0.16 0.18 1" contype="0" conaffinity="0"/>
+    <geom name="lamp_e_shade" type="cylinder" pos="1.18 0.65 1.54" size="0.14 0.035" rgba="0.62 0.16 0.14 1" contype="0" conaffinity="0"/>
+    <geom name="lamp_e_bulb" type="sphere" pos="1.18 0.65 1.50" size="0.045" rgba="1.0 0.94 0.76 1" contype="0" conaffinity="0"/>
+
+    <!-- Diner counter condiments and utensils on far back corners (visual-only, clear of gripper) -->
+    <geom name="ketchup_body" type="cylinder" pos="-1.77 0.96 {COUNTER_Z + 0.075:.4f}" size="0.028 0.075" rgba="0.78 0.14 0.12 1" contype="0" conaffinity="0"/>
+    <geom name="ketchup_cap" type="cylinder" pos="-1.77 0.96 {COUNTER_Z + 0.162:.4f}" size="0.012 0.014" rgba="0.92 0.90 0.86 1" contype="0" conaffinity="0"/>
+    <geom name="mustard_body" type="cylinder" pos="-1.77 0.86 {COUNTER_Z + 0.070:.4f}" size="0.026 0.070" rgba="0.90 0.72 0.14 1" contype="0" conaffinity="0"/>
+    <geom name="mustard_cap" type="cylinder" pos="-1.77 0.86 {COUNTER_Z + 0.152:.4f}" size="0.011 0.012" rgba="0.92 0.90 0.86 1" contype="0" conaffinity="0"/>
+    <geom name="napkin_box" type="box" pos="1.76 0.98 {COUNTER_Z + 0.055:.4f}" size="0.055 0.045 0.055" material="mat_metal" contype="0" conaffinity="0"/>
+    <geom name="napkin_front" type="box" pos="1.703 0.98 {COUNTER_Z + 0.055:.4f}" size="0.004 0.032 0.038" rgba="0.96 0.95 0.92 1" contype="0" conaffinity="0"/>
+    <geom name="plate_stack" type="cylinder" pos="1.76 -0.96 {COUNTER_Z + 0.032:.4f}" size="0.068 0.032" rgba="0.94 0.92 0.88 1" contype="0" conaffinity="0"/>
+    <geom name="utensil_crock" type="cylinder" pos="-1.76 -0.98 {COUNTER_Z + 0.065:.4f}" size="0.045 0.065" rgba="0.32 0.36 0.42 1" contype="0" conaffinity="0"/>
+    <geom name="spatula_h" type="cylinder" pos="-1.76 -0.98 {COUNTER_Z + 0.165:.4f}" euler="0.18 0.12 0" size="0.008 0.065" rgba="0.62 0.40 0.22 1" contype="0" conaffinity="0"/>
 
     <!-- West prep counter -->
     <geom name="west_base" type="box" pos="{wc['x']} {wc['y']} {COUNTER_Z * 0.5 - 0.01:.4f}"
           size="{wc['hx'] - 0.02:.4f} {wc['hy'] - 0.02:.4f} {COUNTER_Z * 0.5 - 0.01:.4f}" material="mat_counter_side"/>
     <geom name="west_top" type="box" pos="{wc['x']} {wc['y']} {COUNTER_Z - 0.01:.4f}"
           size="{wc['hx']} {wc['hy']} 0.01" material="mat_counter_top" friction="1.1 0.005 0.001"/>
+    <geom name="west_kick" type="box" pos="{wc['x'] + wc['hx'] - 0.025:.4f} {wc['y']} 0.028" size="0.012 {wc['hy'] - 0.02:.4f} 0.028" rgba="0.16 0.14 0.14 1" contype="0" conaffinity="0"/>
 
     <!-- North grill counter -->
     <geom name="north_base" type="box" pos="{nc['x']} {nc['y']} {COUNTER_Z * 0.5 - 0.01:.4f}"
           size="{nc['hx'] - 0.02:.4f} {nc['hy'] - 0.02:.4f} {COUNTER_Z * 0.5 - 0.01:.4f}" material="mat_counter_side"/>
     <geom name="north_top" type="box" pos="{nc['x']} {nc['y']} {COUNTER_Z - 0.01:.4f}"
           size="{nc['hx']} {nc['hy']} 0.01" material="mat_counter_top" friction="1.1 0.005 0.001"/>
+    <geom name="north_kick" type="box" pos="{nc['x']} {nc['y'] - nc['hy'] + 0.025:.4f} 0.028" size="{nc['hx'] - 0.02:.4f} 0.012 0.028" rgba="0.16 0.14 0.14 1" contype="0" conaffinity="0"/>
     <geom name="griddle" type="box" pos="0.0 1.00 {COUNTER_Z + GRILL_THICK * 0.5:.4f}"
           size="0.56 0.18 {GRILL_THICK * 0.5:.4f}" material="mat_grill" friction="1.1 0.005 0.001"/>
+    <geom name="griddle_guard_b" type="box" pos="0.0 1.195 {COUNTER_Z + 0.045:.4f}" size="0.57 0.012 0.045" material="mat_metal" contype="0" conaffinity="0"/>
+    <geom name="griddle_guard_l" type="box" pos="-0.572 1.00 {COUNTER_Z + 0.032:.4f}" size="0.010 0.19 0.032" material="mat_metal" contype="0" conaffinity="0"/>
+    <geom name="griddle_guard_r" type="box" pos="0.572 1.00 {COUNTER_Z + 0.032:.4f}" size="0.010 0.19 0.032" material="mat_metal" contype="0" conaffinity="0"/>
     {"".join(burner_geoms)}
+    {"".join(grate_details)}
 
     <!-- East build & serve counter -->
     <geom name="east_base" type="box" pos="{ec['x']} {ec['y']} {COUNTER_Z * 0.5 - 0.01:.4f}"
           size="{ec['hx'] - 0.02:.4f} {ec['hy'] - 0.02:.4f} {COUNTER_Z * 0.5 - 0.01:.4f}" material="mat_counter_side"/>
     <geom name="east_top" type="box" pos="{ec['x']} {ec['y']} {COUNTER_Z - 0.01:.4f}"
           size="{ec['hx']} {ec['hy']} 0.01" material="mat_counter_top" friction="1.1 0.005 0.001"/>
+    <geom name="east_kick" type="box" pos="{ec['x'] - ec['hx'] + 0.025:.4f} {ec['y']} 0.028" size="0.012 {ec['hy'] - 0.02:.4f} 0.028" rgba="0.16 0.14 0.14 1" contype="0" conaffinity="0"/>
+    {"".join(cab_details)}
     {"".join(tray_geoms)}
 
     <!-- Physical spring-loaded service bell -->
@@ -306,7 +385,9 @@ class BurgeriaWorld:
         self.timestep = timestep
         self.substeps = max(1, round(CTRL_DT / timestep))
         self.dt = self.timestep * self.substeps
-        self.model = mujoco.MjModel.from_xml_string(build_xml(self.layout, timestep=timestep))
+        tex_dir = Path(__file__).resolve().parent / "textures"
+        assets = {p.name: p.read_bytes() for p in sorted(tex_dir.glob("*.png"))}
+        self.model = mujoco.MjModel.from_xml_string(build_xml(self.layout, timestep=timestep), assets=assets)
         self.data = mujoco.MjData(self.model)
         self.recorder = recorder
         self.active_action = "idle"
