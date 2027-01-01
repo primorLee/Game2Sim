@@ -38,10 +38,10 @@ python skills/game2sim/scripts/check_task.py tasks/qq-farm-harvest-priority --st
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `win` | 16/16 | 0 | 38.72 | 22 | 32 |
-| Losing plan | `lose` | 0/16 | 0 | 36.58 | 22 | 30.75 |
-| Losing plan, tested rule off | `lose` | 16/16 | 0 | 36.58 | 25 | 35 |
-| Shortcut | `shortcut` | 0/16 | 0 | 38.35 | 18 | 28 |
+| Winning plan | `win` | 16/16 | 0 | 40.16 | 22 | 32 |
+| Losing plan | `lose` | 0/16 | 0 | 38.02 | 22 | 30.75 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 38.02 | 25 | 35 |
+| Shortcut | `shortcut` | 0/16 | 0 | 39.85 | 18 | 28 |
 <!-- /results -->
 
 The reported score is normalized value. See `source_score` in [trials.csv](results/trials.csv) for the item count. The matched plans can deliver the same number of units and still differ in value. No original-game outcome has been verified.
