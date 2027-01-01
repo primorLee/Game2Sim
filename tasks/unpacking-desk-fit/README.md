@@ -1,87 +1,77 @@
-# Unpacking a study desk with five different footprints
+# Unpacking · save space for the folder
 
-A Cartesian robot pushes open a moving carton and moves five stationery items to a desk. The small memo fits in several spaces. If the gripper puts it in the closest one, the large folio loses its only legal home.
+A Panda opens a moving box and arranges five objects on a study desk. Each item must stay inside one free outline after the hand lets go. The memo pad starts closest to the only space large enough for the folder.
 
-![Opening the moving carton](results/media/open.jpg)
+[Proposal #26](https://github.com/primorLee/Game2Sim/issues/26) · [Rules and sources](RULES.md) · [Assets](ASSETS.md) · [Development notes](NOTES.md)
 
-[Inside the carton](results/media/items.jpg) · [Wrist view](results/media/wrist.jpg) · [Whole desk](results/media/room.jpg)
+![Model camera at the workcell](results/media/station.png)
 
 ## Task
 
-- Proposal [#26](https://github.com/primorLee/Game2Sim/issues/26), task `unpacking-desk-fit`, catalog entry [Unpacking](../../CATALOG.md).
-- Contributor [@weitao040702-coder](https://github.com/weitao040702-coder) coordinated the CPU task and evaluation requirements. Codex assisted with task selection, implementation, experiments and documentation.
-- Ability: understanding mechanisms. A full placement plan must respect the two dimensions of every outline. The nearest-space policy has the same five objects, pickup order and manipulation routine.
-- Five scored sub-goals: five different unpacked objects must remain in valid positions. Three action kinds are required in every win. The robot opens the carton, grasps the items and places them. Lowering and lifting are part of a grasp.
-- The room has no countdown. A player can move a misplaced item again. The reference policies submit after a single pass and a separate simulator cap stops a stalled policy.
-- [Rules and sources](RULES.md) describe the adaptation and the official game's placement-assistance option. All scenes, objects and plans are original. See [assets](ASSETS.md).
+- **Understanding mechanisms.** Reserve a complete assignment before moving, or choose the nearest empty space on each turn. Both plans use the same gripper, order and motion primitives.
+- **Five scored placements.** The memo pad, folder, pencil tin, sketchbook and journal must all be valid at once. Opening the carton is required separately.
+- **Three action types.** Open a sliding lid by pressing its handle, grasp each item, then release it in the selected space.
+- **Starts.** The five outlines and the positions in the box change with the seed. The memo and folder conflict is preserved. Paired evaluation uses 4201–4216. The first layout also illustrates development and is not held out. There is no training set. [Geometry checks](results/layouts.csv) cover 1000–1199 independently.
 
 ## Environment
 
-PyBullet DIRECT runs on the CPU. A Cartesian gantry moves its two opposing fingers over a lidded moving carton and a work surface. PyBullet motors drive five prismatic joints. A gear synchronizes the jaws. Gravity, contact and friction move each item. The bridge and vertical slide follow the robot. The support rails and room furnishings are visual. The sliding lid, handle, stops and item contacts are physical. Items have rigid cuboid collision geometry and different footprints. The pads are painted areas, so a larger item can physically rest on the desk while overhanging a boundary.
+One fixed [Franka Panda](https://github.com/bulletphysics/bullet3/tree/master/examples/pybullet/gym/pybullet_data/franka_panda) works within a single station. It uses the seven arm joints and the two original finger links. The same URDF link frames drive physics and rendering. The arm base cannot tip. A trajectory controller solves downward IK at 60 Hz and uses force-limited position motors at 240 Hz. A gear constraint couples the fingers. Parts can slip, fall and rotate. No constraint attaches the payload to the hand.
 
-A seed shuffles pad locations, varies the other four pickup columns and adds small offsets to all five objects. The memo starts opposite the only folio-sized outline. This is a deliberately difficult family for one-pass nearest assignment. It does not measure every greedy method or a policy that repairs its placements.
+The moving carton, guide stops, sliding lid, handle, work surface and five independent item envelopes have collisions. The stationary desk and arm base are anchored. The cover follows one axis with a passive brake. The objects are sized for the Panda's 80 mm opening. Coil bindings, elastic bands, the paper stack, curved tin edges, outline markings and room props are visual detail. Covers and pages cannot bend or tear.
 
-### Camera setup
-
-The simulation and replay only need the physics dependencies. For the detailed camera images in the videos, also run `python -m pip install -r view/requirements.txt` in this folder. The offscreen renderer reads the same body transforms as the contact detectors. On headless Linux use Mesa EGL with llvmpipe (`libegl1`, `libgl1-mesa-dri` and `LIBGL_ALWAYS_SOFTWARE=1`). Windows uses the available OpenGL 3.3 driver. The submitted videos used software rendering on Windows. Without the optional rendering packages the policy sees the simpler Bullet geometry via TinyRenderer.
-
-## Run it
-
-On Linux use Python 3.11 and run `python -m pip install -r env/requirements.txt` in this folder. The Windows CPU measurements used Python 3.12 with the conda-forge build of PyBullet 3.25 (Python package metadata 3.2.5). On Windows, one option is `conda create -n desk-fit -c conda-forge python=3.12 pybullet=3.25 numpy` followed by `conda activate desk-fit`.
-
-From this folder:
-
-```bash
-python -m unittest discover -s tests -t .
-python capture.py reserve 4201
-python capture.py first_free 4201
-python capture.py first_free 4201 --off fit
-python capture.py hover_last 4201 --off release
-```
-
-From the repository root:
-
-```bash
-python skills/game2sim/scripts/run_trials.py tasks/unpacking-desk-fit --replay --only win --seeds 4201
-python skills/game2sim/scripts/run_trials.py tasks/unpacking-desk-fit --replay --endings
-python skills/game2sim/scripts/check_task.py tasks/unpacking-desk-fit --strict
-```
-
-For a camera-based policy, import `Session` from the task folder. Each observation contains desk and gripper RGBA images, the count of valid placements and the outcome. The reference scripts use privileged layout information. A separate policy can interact entirely through these calls:
+The **interactive interface** accepts tool calls and returns the [main](results/media/station.png) and [wrist](results/media/wrist.png) RGBA arrays, the visible counters in `display` and the end state. Camera output uses the same meshes, materials, lighting and shadows in an observation, a preview and a video. The display gives the opening state, accepted items and count. The wrist camera is attached to the simulated hand. The optional film overlay is outside the observations.
 
 ```python
 from env.trial import Session
 
-with Session(4201) as task:
-    obs = task.observation()
-    obs = task.act("open")
-    obs = task.act("travel", 0.0, -0.27)
-    obs = task.act("lower")
-    obs = task.act("pinch")
-    obs = task.act("lift")
+with Session(4201) as game:
+    initial = game.observation()
+    next_view = game.act("wait")
+    print(next_view["main"].shape, next_view["wrist"].shape, next_view["display"])
 ```
 
-Travel takes absolute x and y in metres, with positive x rightward and positive y toward the desk. Allowed ranges are [−0.94, 0.94] and [−0.65, 0.46]. The `open` tool executes lift, travel, engage, push and lift through the same robot motors. The other tools are `engage`, `release`, `wait` and `submit`. The clock pauses between calls. Stop when `outcome` changes from `playing`.
+Actions are `move(x, y, z)` in metres from the arm base (+z up, tabletop z = 0, grasp target between the fingers), `fingers(half_gap)` in metres per finger from 0 to 0.04, `wait()` for 0.25 s and `submit()` to stop. The Cartesian workspace is x 0.21–0.67, y ±0.36, z 0.019–0.29 m. Each tool runs to its next decision point or termination. For a new scripted baseline, add `def my_plan(scene)` to [policies/plans.py](policies/plans.py). Yield tuples such as `("move", 0.45, 0.0, 0.20)`, then use `--try my_plan`. Scripts get the privileged reset layout and geometry. A camera-only agent should call `observation` and `act` instead.
+
+## Run it
+
+From the repository root with Linux Python 3.11, the physics trials need only a CPU. The local evidence was generated with Windows Python 3.12, NumPy 2.6.0 and conda-forge PyBullet 3.25 on an i7-1260P. Linux replay uses the pinned PyPI build 3.2.7 in [env/requirements.txt](env/requirements.txt). Compare endings across platforms, since contact times can vary.
+
+```bash
+python -m pip install -r tasks/unpacking-desk-fit/env/requirements.txt
+python skills/game2sim/scripts/run_trials.py tasks/unpacking-desk-fit --try reserve --seeds 4201
+python skills/game2sim/scripts/run_trials.py tasks/unpacking-desk-fit --try first_free --seeds 4201
+python skills/game2sim/scripts/run_trials.py tasks/unpacking-desk-fit --try first_free --off fit --seeds 4201
+python skills/game2sim/scripts/run_trials.py tasks/unpacking-desk-fit --try hover_last --seeds 4201
+python skills/game2sim/scripts/run_trials.py tasks/unpacking-desk-fit --try hover_last --off release --seeds 4201
+python skills/game2sim/scripts/run_trials.py tasks/unpacking-desk-fit --try nothing --seeds 4201
+python skills/game2sim/scripts/run_trials.py tasks/unpacking-desk-fit --replay --endings
+python skills/game2sim/scripts/check_task.py tasks/unpacking-desk-fit --strict
+```
+
+For cameras, previews or movies, use an OpenGL 3.3 driver. Headless Linux uses EGL with Mesa software rendering by default (Ubuntu packages `libegl1`, `libgl1-mesa-dri`). Run the Python example above from the task folder after installing the view dependencies.
+
+```bash
+cd tasks/unpacking-desk-fit
+python -m pip install -r view/requirements.txt
+python preview.py
+python capture.py reserve 4201 --trace recordings/run.jsonl.gz --video recordings/run.mp4
+```
 
 ## Results
 
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `reserve` | 16/16 | 0 | 32.83 | 1 | 100 |
-| Losing plan | `first_free` | 0/16 | 0 | 32.93 | 0 | 42.5 |
-| Losing plan, tested rule off | `first_free` | 16/16 | 0 | 31.94 | 1 | 100 |
-| Shortcut | `hover_last` | 0/16 | 0 | 32.18 | 0 | 80 |
+| Winning plan | `reserve` | 16/16 | 0 | 37.07 | 1 | 100 |
+| Losing plan | `first_free` | 0/16 | 0 | 36.24 | 0 | 51.25 |
+| Losing plan, tested rule off | `first_free` | 16/16 | 0 | 35.25 | 1 | 100 |
+| Shortcut | `hover_last` | 0/16 | 0 | 37.02 | 0 | 80 |
 <!-- /results -->
 
-- Videos: [reserve space](results/media/reserve.mp4) and [nearest free space](results/media/first-free.mp4) show seed 4201 with an overhead view, a gripper camera and score. A tool that holds the last item over its space receives no credit for that item.
-- [20 Hz recordings](results/games) contain joint positions and velocities, control targets, object poses, finger forces, cover stroke, cover contact forces, support, live credit and an event log. There is a win for every seed, plus a loss and both shortcut variants for 4201. All [event traces](results/traces) and [trial rows](results/trials.csv) include failures.
-- [200 geometry checks](results/layouts.csv) use seeds 1000–1199. The paired physics evaluation uses 4201–4216. No training, human game comparison or physical hardware evaluation was performed.
+- Videos: [winning plan](results/media/reserve.mp4) and [losing plan](results/media/first-free.mp4) show all actions on seed 4201 at 1× with a live wrist inset. [Opening contact](results/media/slide.jpg) · [Open carton](results/media/items.jpg) · [Transfer](results/media/transfer.png) · [Full desk](results/media/placed.jpg)
+- [Trial rows](results/trials.csv) and [event traces](results/traces) include all four conditions. The [versioned recording dataset](results/games) has one full win for each seed, the first loss, the shortcut and its relaxed control. Each gzip JSONL has a setup record, 20 Hz samples plus the terminal state and a full result. Samples contain poses, joint positions and speeds, hand frame, slider positions, contacts, actions, counters and intervening events. Small files live alongside the code. A checkout of this commit pins the data.
+- Developer descriptions establish the placement mechanic and assistance mode. The pad outlines are an original validation puzzle. The comparisons test scripted policies in simulation. No learned policy, hardware transfer, original-game score equivalence or human-level difficulty has been tested.
 
 ## Work record
 
-See [development notes](NOTES.md) for the control issue found in the prototype and the limitations of this task. To regenerate a recording or video, install the packages in `view/requirements.txt` and run:
-
-```bash
-python capture.py reserve 4201 --trace recordings/run.jsonl.gz --video recordings/run.mp4
-```
+@weitao040702-coder proposed and directed this task. Codex assisted with implementation, tests, renders, replay checks and documentation. Human time was not logged. The project team advised on the scene in [#26](https://github.com/primorLee/Game2Sim/issues/26). See [notes](NOTES.md) for attempted designs, limitations and what to verify next.

@@ -1,26 +1,25 @@
-# A desk placement task inspired by Unpacking
+# Five objects on a study desk
 
 ## Rules
 
-[Witch Beam's official site](https://www.unpackinggame.com/) describes putting belongings in a home, checking invalid placements, playing without a timer or score, and an assistance option that relaxes placement constraints. [The developer's update](https://witchbeam.com.au/2022/02/18/new-update-five-new-languages/) discusses item validation. This task uses that distinction between ordinary and relaxed placement. We have not measured a commercial level or asserted identical outcomes.
+[Witch Beam's game page](https://www.unpackinggame.com/) describes putting possessions away without a scored timer and relaxing placement restrictions. A [developer update](https://witchbeam.com.au/2022/02/18/new-update-five-new-languages/) discusses validation. The table identifies the task-specific mapping. No room dimensions or native point values were measured.
 
-| Event | Effect | Origin |
-|---|---|---|
-| The gripper pushes the cover along its guide by more than 0.38 m | Record opening once. Completion requires this event and five valid placements together | Added physical counterpart of opening a moving box. Opening gives no placement points. |
-| The complete horizontal footprint of a released object rests within one vacant outline on the mat | Accept it after 30 consecutive physics ticks | The general validation mechanic comes from the game. The geometry, 0.25 s dwell and exclusivity are original choices. |
-| The item moves out, another object shares its space, a finger touches it again or support is lost | Revoke credit, allow a new attempt | Adaptation of a correctable placement puzzle |
-| The `fit` rule is disabled | Accept any stable unpacked item fully on the mat, regardless of outline | Inspired by the official placement-assistance setting. Unpacking and release are still required. |
-| A held object hovers in a valid outline | Withhold credit. The diagnostic `release` ablation can award it, producing `credit_while_held` | Our shortcut test. Only the ablation waives the physical support, speed and release checks. |
-| The player completes all five placements | Finish successfully | Adapted room-level completion |
-| A policy explicitly submits an incomplete arrangement | End with partial progress, without a timeout | Evaluation convention. Players can rearrange objects before submitting. |
-| An unfinished policy reaches 100 s | Record `administrative_timeout` | Simulator limit only. There is no scored speed objective. |
+| Event | Source mechanic | Rule used here and purpose |
+| --- | --- | --- |
+| Uncover the carton | Opening a moving box | Require a finger force above 0.15 N and at least 158 mm slide travel. The lid starts closed. A high pass cannot open it. |
+| Lift | Pick an item out | Both fingers must touch the same body above 100 mm. This prevents nudging a piece directly onto a marked area. |
+| Find space | Valid placement | The horizontal AABB must lie entirely on the mat and in one unique unoccupied outline. The dimensions are benchmark choices in [layout.py](env/layout.py). |
+| Release | Put the item down | Require a supporting tabletop force over 0.01 N, no robot contact, speed below 0.025 m/s and angular speed below 0.16 rad/s for 36 ticks at 240 Hz. This excludes flyovers. |
+| Disturb an item | The player can correct a placement | A lost predicate revokes credit immediately. Objects can be placed again. |
+| Relax fit | Inspired by placement assistance | With `fit` off, stable released items on the mat can count outside their outlines. Grasp and opening remain required. |
+| Hover | Diagnostic only | With `release` off, an outline can count when the item is still held. Emit `credit_while_held`. This event is prohibited in normal play. |
 
 ## Kept, changed, left out
 
-The common task is placing unpacked items where they belong. The original workspace replaces semantic room judgments with visible rectangular spaces. The five stylized desktop objects, their dimensions in [layout.py](env/layout.py), a fixed pickup order for the paired plans, force limits and the 120 Hz time step are our own. The robot uses no yaw rotation. Narrative, room switching and game artwork are omitted.
-
-The mat measures 1.92 by 0.41 m. A valid object has a horizontal bounding box completely on the mat, with one unshared space matching its footprint unless the fit test is off. It needs a positive table normal force, zero robot contacts and speeds below 0.025 m/s and 0.16 rad/s. These thresholds prevent a hovering or transiting item from earning credit.
+This keeps unpacking and correctable placement. A fixed 175 × 694 mm mat replaces a room's semantic rules with a geometry problem. A narrow box with a captive lid, thick covers and a vertical grasp are original choices suited to the gripper. No story events, characters, room transitions, game artwork or commercial level layouts are included.
 
 ## Scoring, start, and end
 
-At reset the five items settle for half a simulated second inside a closed moving carton. The gantry starts open above the workspace. The sampled layout and all initial commands are deterministic for a seed. Completion is tested before the administrative cap. The game has no numeric points, so the required `source_score` field encodes completion as 0 or 1. The additional benchmark score is 20 per currently accepted item, from 0 to 100. Opening remains mandatory even when footprint validation is relaxed. All five must be valid together.
+The game has no numeric score here. `source_score` reports room completion as 0 or 1. Benchmark progress gives 20 points per currently accepted item. The clock starts after settling. The episode succeeds with five valid objects after opening, or ends incomplete if submitted early. The 80 s administrative cap is a simulator guard, with no speed reward.
+
+`reserve` enumerates footprint assignments before picking. `first_free` takes the nearest available outline, then tries the same placements with `fit` disabled in the control. `hover_last` holds the journal over the final outline. `nothing` waits. See [paired outcomes](results/trials.csv). None of these runs measures play in the commercial game.

@@ -1,51 +1,57 @@
-{"event": "lift", "seconds": 0.0, "args": []}
-{"event": "travel", "seconds": 0.725, "args": [0, -0.122]}
-{"event": "engage", "seconds": 1.125, "args": []}
-{"event": "travel", "seconds": 1.6167, "args": [0, -0.572]}
-{"event": "opened", "seconds": 2.125, "stroke_m": 0.38059}
-{"event": "lift", "seconds": 2.4, "args": []}
-{"event": "travel", "seconds": 3.125, "args": [-0.7147162963678472, -0.2633295568282618]}
-{"event": "lower", "seconds": 4.2167, "args": []}
-{"event": "pinch", "seconds": 4.9417, "args": []}
-{"event": "lift", "seconds": 5.4833, "args": []}
-{"event": "travel", "seconds": 6.2083, "args": [-0.36, 0.265]}
-{"event": "lower", "seconds": 7.0833, "args": []}
-{"event": "release", "seconds": 7.8083, "args": []}
-{"event": "accepted", "seconds": 8.075, "item": "memo", "count": 1}
-{"event": "lift", "seconds": 8.35, "args": []}
-{"event": "travel", "seconds": 9.075, "args": [-0.0028182670089333464, -0.2708745213015863]}
-{"event": "lower", "seconds": 9.9583, "args": []}
-{"event": "pinch", "seconds": 10.6833, "args": []}
-{"event": "lift", "seconds": 11.225, "args": []}
-{"event": "travel", "seconds": 11.95, "args": [-0.72, 0.265]}
-{"event": "lower", "seconds": 13.05, "args": []}
-{"event": "release", "seconds": 13.775, "args": []}
-{"event": "accepted", "seconds": 14.0417, "item": "folio", "count": 2}
-{"event": "lift", "seconds": 14.3167, "args": []}
-{"event": "travel", "seconds": 15.0417, "args": [-0.35703176563657407, -0.2603355914792436]}
-{"event": "lower", "seconds": 15.9167, "args": []}
-{"event": "pinch", "seconds": 16.6417, "args": []}
-{"event": "lift", "seconds": 17.1833, "args": []}
-{"event": "travel", "seconds": 17.9083, "args": [0, 0.265]}
-{"event": "lower", "seconds": 18.7833, "args": []}
-{"event": "release", "seconds": 19.5083, "args": []}
-{"event": "accepted", "seconds": 19.7833, "item": "pencil_tin", "count": 3}
-{"event": "lift", "seconds": 20.05, "args": []}
-{"event": "travel", "seconds": 20.775, "args": [0.34918819550208763, -0.28072004701079345]}
-{"event": "lower", "seconds": 21.675, "args": []}
-{"event": "pinch", "seconds": 22.4, "args": []}
-{"event": "lift", "seconds": 22.9417, "args": []}
-{"event": "travel", "seconds": 23.6667, "args": [0.72, 0.265]}
-{"event": "lower", "seconds": 24.5667, "args": []}
-{"event": "release", "seconds": 25.2917, "args": []}
-{"event": "accepted", "seconds": 25.5583, "item": "sketchbook", "count": 4}
-{"event": "lift", "seconds": 25.8333, "args": []}
-{"event": "travel", "seconds": 26.5583, "args": [0.7145995430289603, -0.27183729794271894]}
-{"event": "lower", "seconds": 27.4417, "args": []}
-{"event": "pinch", "seconds": 28.1667, "args": []}
-{"event": "lift", "seconds": 28.7083, "args": []}
-{"event": "travel", "seconds": 29.4333, "args": [0.36, 0.265]}
-{"event": "lower", "seconds": 30.3167, "args": []}
-{"event": "release", "seconds": 31.0417, "args": []}
-{"event": "accepted", "seconds": 31.3167, "item": "journal", "count": 5}
-{"event": "complete", "seconds": 31.3167, "count": 5}
+{"event": "move", "seconds": 0.0, "command": [0.438, 0.0, 0.202]}
+{"event": "fingers", "seconds": 1.0875, "command": [0.006]}
+{"event": "move", "seconds": 1.5667, "command": [0.438, 0.0, 0.106]}
+{"event": "move", "seconds": 2.0875, "command": [0.648, 0.0, 0.106]}
+{"event": "opened", "seconds": 2.8083, "stroke_m": 0.15823}
+{"event": "move", "seconds": 3.075, "command": [0.648, 0.0, 0.202]}
+{"event": "fingers", "seconds": 3.5958, "command": [0.039]}
+{"event": "move", "seconds": 4.075, "command": [0.55144, -0.26122, 0.202]}
+{"event": "move", "seconds": 5.3458, "command": [0.55144, -0.26122, 0.028000000000000004]}
+{"event": "fingers", "seconds": 6.1833, "command": [0.0165]}
+{"event": "move", "seconds": 6.6625, "command": [0.55144, -0.26122, 0.202]}
+{"event": "lifted", "seconds": 7.0167, "item": "memo"}
+{"event": "move", "seconds": 7.5, "command": [0.366, -0.132, 0.202]}
+{"event": "move", "seconds": 8.5542, "command": [0.366, -0.132, 0.033]}
+{"event": "fingers", "seconds": 9.375, "command": [0.039]}
+{"event": "accepted", "seconds": 9.6292, "item": "memo", "slot": 1, "count": 1}
+{"event": "move", "seconds": 9.8542, "command": [0.366, -0.132, 0.202]}
+{"event": "move", "seconds": 10.675, "command": [0.5477, -0.00036, 0.202]}
+{"event": "move", "seconds": 11.7125, "command": [0.5477, -0.00036, 0.04]}
+{"event": "fingers", "seconds": 12.5, "command": [0.0265]}
+{"event": "move", "seconds": 12.9792, "command": [0.5477, -0.00036, 0.202]}
+{"event": "lifted", "seconds": 13.3083, "item": "folio"}
+{"event": "move", "seconds": 13.7667, "command": [0.366, -0.264, 0.202]}
+{"event": "move", "seconds": 15.2042, "command": [0.366, -0.264, 0.045]}
+{"event": "fingers", "seconds": 15.975, "command": [0.039]}
+{"event": "accepted", "seconds": 16.2958, "item": "folio", "slot": 0, "count": 2}
+{"event": "move", "seconds": 16.4542, "command": [0.366, -0.264, 0.202]}
+{"event": "move", "seconds": 17.225, "command": [0.55037, -0.12797, 0.202]}
+{"event": "move", "seconds": 18.2958, "command": [0.55037, -0.12797, 0.034]}
+{"event": "fingers", "seconds": 19.1167, "command": [0.013500000000000002]}
+{"event": "move", "seconds": 19.5958, "command": [0.55037, -0.12797, 0.202]}
+{"event": "lifted", "seconds": 19.9417, "item": "pencil_tin"}
+{"event": "move", "seconds": 20.4167, "command": [0.366, 0.0, 0.202]}
+{"event": "move", "seconds": 21.4542, "command": [0.366, 0.0, 0.039]}
+{"event": "fingers", "seconds": 22.2417, "command": [0.039]}
+{"event": "accepted", "seconds": 22.4875, "item": "pencil_tin", "slot": 2, "count": 3}
+{"event": "move", "seconds": 22.7208, "command": [0.366, 0.0, 0.202]}
+{"event": "move", "seconds": 23.5083, "command": [0.54401, 0.12753, 0.202]}
+{"event": "move", "seconds": 24.5292, "command": [0.54401, 0.12753, 0.029000000000000005]}
+{"event": "fingers", "seconds": 25.3667, "command": [0.0195]}
+{"event": "move", "seconds": 25.8458, "command": [0.54401, 0.12753, 0.202]}
+{"event": "lifted", "seconds": 26.2, "item": "sketchbook"}
+{"event": "move", "seconds": 26.6833, "command": [0.366, 0.132, 0.202]}
+{"event": "move", "seconds": 27.5375, "command": [0.366, 0.132, 0.034]}
+{"event": "fingers", "seconds": 28.3583, "command": [0.039]}
+{"event": "accepted", "seconds": 28.675, "item": "sketchbook", "slot": 3, "count": 4}
+{"event": "move", "seconds": 28.8375, "command": [0.366, 0.132, 0.202]}
+{"event": "move", "seconds": 29.6583, "command": [0.54651, 0.26323, 0.202]}
+{"event": "move", "seconds": 30.6958, "command": [0.54651, 0.26323, 0.033]}
+{"event": "fingers", "seconds": 31.5167, "command": [0.024]}
+{"event": "move", "seconds": 31.9958, "command": [0.54651, 0.26323, 0.202]}
+{"event": "lifted", "seconds": 32.3417, "item": "journal"}
+{"event": "move", "seconds": 32.8167, "command": [0.366, 0.264, 0.202]}
+{"event": "move", "seconds": 33.6875, "command": [0.366, 0.264, 0.038]}
+{"event": "fingers", "seconds": 34.4917, "command": [0.039]}
+{"event": "accepted", "seconds": 34.7875, "item": "journal", "slot": 4, "count": 5}
+{"event": "complete", "seconds": 34.7875, "progress": 100}
