@@ -1,0 +1,26 @@
+# Closes a new proposal if its author already has two open ones, see CONTRIBUTING.md.
+# It looks at new proposals only, so older ones stay as they are. It runs no code of other people.
+name: Two parts at a time
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+jobs:
+  count:
+    if: startsWith(github.event.issue.title, '[Proposal]') && github.event.issue.user.login != github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+          NUMBER: ${{ github.event.issue.number }}
+          RULE: https://github.com/${{ github.repository }}/blob/main/CONTRIBUTING.md#1-claim-one-part-of-a-game
+        run: |
+          open=$(gh issue list --author "$AUTHOR" --state open --limit 100 --json number,title --jq "map(select(.number < $NUMBER and (.title | startswith(\"[Proposal]\")))) | sort_by(.number) | if length >= 2 then map(\"#\(.number)\") | join(\", \") else empty end")
+          echo "Two or more older open proposals of this person: ${open:-no}"
+          if [ -n "$open" ]; then
+            gh issue close "$NUMBER" --reason "not planned" --comment "Thanks for the proposal. One person can claim [two parts at a time]($RULE), and you already have $open open. So this one is closed automatically. Once you have fewer than two open, you can propose it again. If this is a mistake, please write here."
+          fi

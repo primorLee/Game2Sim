@@ -73,7 +73,7 @@ Read [references/rules.md](references/rules.md).
 
 Read [references/robot.md](references/robot.md).
 
-- Take the simplest base, hand, and number of robots that can do the work.
+- Take the simplest base, hand, and number of robots that can do the work, and take a robot that exists.
 - Measure what it can do before you design around it: reach, payload, grip width, speed, turning space.
 - Decide what it sees and what it controls. It gets what a player could see, and nothing else.
 
