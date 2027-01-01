@@ -32,7 +32,8 @@ def save(s, plan, seed, off):
         tick=ticks,
         sensor_columns="tick slot air touch rest down depth_or_height dx dy speed spin",
         sensors=np.asarray(s.evidence, "f4").reshape(-1, 11),
-        qpos=np.asarray(q, "f4"),
+        # At near-zero separation float32 can change the active contact set.
+        qpos=np.asarray(q, "f8"),
         qvel=np.asarray(v, "f4"),
         ctrl=np.asarray(u, "f4"),
         action=skills,

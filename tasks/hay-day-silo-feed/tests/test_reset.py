@@ -27,9 +27,68 @@ class Reset(unittest.TestCase):
         self.assertEqual(len(a.game.events), 1)
         self.assertLess(np.max(abs(a.d.qpos[10:] - start[10:])), 0.001)
 
-    def test_shortcut_is_live(self):
-        from env.trial import run
+    def test_shortcut_only_succeeds_with_release_disabled(self):
+        from env.layout import layout
+        from env.sim import Sim, Stop, Tools
+        from policies.plans import shortcut
 
-        r = run("shortcut", 17, ("release",))
-        self.assertTrue(r["completed"])
-        self.assertIn("unreleased_credit", [e["event"] for e in r["events"]])
+        for disabled in ((), ("release",)):
+            sim = Sim(layout(17), disabled)
+            tools = Tools(sim)
+            try:
+                shortcut(tools, sim.cfg["crops"])
+            except Stop:
+                self.assertTrue(disabled)
+            events = [e["event"] for e in sim.game.events]
+            self.assertIn("held_on_scale", events)
+            if disabled:
+                self.assertEqual(events.count("unreleased_credit"), 1)
+                self.assertEqual(sim.game.end, "success")
+            else:
+                self.assertNotIn("unreleased_credit", events)
+                self.assertEqual(tools.display(), (0, 1, 3))
+                self.assertFalse(sim.game.end)
+                tools.place()
+                with self.assertRaises(Stop):
+                    tools.press()
+                self.assertEqual(sim.game.end, "success")
+
+    def test_long_press_with_two_recipes(self):
+        from env.layout import layout
+        from env.sim import Sim, Stop, Tools
+
+        sim = Sim(layout(1000), ("capacity",))
+        tools = Tools(sim)
+        labels = list(sim.cfg["crops"])
+        for step, crop in enumerate("CWWWC"):
+            i = labels.index(crop)
+            labels[i] = "-"
+            tools.take(i)
+            tools.place()
+            if step < 2:
+                tools.press()
+        self.assertEqual(tools.display(), (4, 2, 2))
+        tools.press(hold=5)
+        self.assertEqual(tools.display(), (2, 1, 3))
+        with self.assertRaises(Stop):
+            tools.press()
+        self.assertEqual(sim.game.end, "success")
+        self.assertEqual(sum(e["event"] == "button" for e in sim.game.events), 4)
+
+    def test_tool_inputs_and_watchdog(self):
+        from env.layout import layout
+        from env.rules import LIMIT
+        from env.sim import Sim, Stop, Tools
+
+        sim = Sim(layout(19))
+        tools = Tools(sim)
+        for duration in [-1, float("nan"), float("inf")]:
+            with self.assertRaises(ValueError):
+                tools.press(duration)
+            with self.assertRaises(ValueError):
+                tools.wait(duration)
+        self.assertEqual(sim.game.tick, 0)
+        sim.game.tick = LIMIT - 1
+        with self.assertRaises(Stop):
+            tools.wait(10**30)
+        self.assertEqual((sim.game.tick, sim.game.end), (LIMIT, "watchdog"))

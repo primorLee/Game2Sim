@@ -69,6 +69,14 @@ class TestSilo(unittest.TestCase):
         self.assertEqual(g.events[-2]["event"], "unreleased_credit")
         self.assertFalse(g.receive(0, False))
 
+    def test_bad_slot_cannot_alias_or_mutate_the_silo(self):
+        g = Game("W", "CWWCW")
+        for idx in (-1, 5, True, 1.0):
+            with self.assertRaises(ValueError):
+                g.receive(idx, True)
+        self.assertFalse(g.admitted)
+        self.assertEqual((g.wheat, g.corn, len(g.events)), (2, 0, 1))
+
     def test_layout(self):
         for i in range(200, 360):
             self.assertEqual(layout(i), layout(i))

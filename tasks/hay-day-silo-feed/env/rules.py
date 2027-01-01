@@ -44,6 +44,8 @@ class Game:
             self.log(reason)
 
     def receive(self, idx, released):
+        if type(idx) is not int or not 0 <= idx < len(self.crops):
+            raise ValueError("Unknown crop slot")
         if self.end or idx in self.admitted or self.blocked:
             return False
         if not released:

@@ -1,5 +1,8 @@
 """Physical workcell. One 400 Hz clock drives motion, detectors and inventory."""
 
+from itertools import repeat
+from math import isfinite
+
 import mujoco as mj
 
 from env.detect import Lot, Switch
@@ -156,7 +159,8 @@ class Sim:
                 raise Stop
 
     def wait(self, seconds, label):
-        self.advance([self.ref] * round(HZ * seconds), label)
+        steps = min(round(HZ * seconds), LIMIT - self.game.tick)
+        self.advance(repeat(self.ref, steps), label)
 
     def move(self, xy, z, seconds, label, settle=0.12):
         key = (*xy, z)
@@ -191,7 +195,7 @@ class Tools:
         return g.wheat, g.corn, g.queued
 
     def take(self, slot):
-        if slot not in range(5):
+        if type(slot) is not int or not 0 <= slot < len(SLOTS):
             raise ValueError(slot)
         s = self._s
         xy = SLOTS[slot]
@@ -214,6 +218,7 @@ class Tools:
         s.move(SCALE, 0.195, 0.68, "withdraw")
 
     def press(self, hold=0.22):
+        hold = _duration(hold)
         s = self._s
         s.grip = 0
         s.move(BUTTON, 0.195, 0.73, "reach")
@@ -221,4 +226,12 @@ class Tools:
         s.move(BUTTON, 0.195, 0.66, "reset")
 
     def wait(self, seconds):
-        self._s.wait(min(120, max(0, seconds)), "idle")
+        self._s.wait(_duration(seconds), "idle")
+
+
+def _duration(seconds):
+    if not isinstance(seconds, (float, int)) or seconds < 0:
+        raise ValueError("Duration must be a nonnegative number of seconds")
+    if isinstance(seconds, float) and not isfinite(seconds):
+        raise ValueError("Duration must be finite")
+    return min(seconds, LIMIT / HZ)
