@@ -21,7 +21,7 @@ from env.scene import build  # noqa: E402
 from env.trial import crates_of  # noqa: E402
 from tools.picture import Painter  # noqa: E402
 
-FPS, FAST, TAIL_S = 20, 4, 6
+FPS, FAST, TAIL_S, END_S = 20, 4, 6, 3  # the last picture shows the end of the trial and stands still for END_S
 
 
 def main(plan, seed, out, *off):
@@ -37,11 +37,12 @@ def main(plan, seed, out, *off):
     font = ImageFont.load_default(26)
     film = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1280x720", "-r", str(FPS), "-i", "-",
                              "-pix_fmt", "yuv420p", "-crf", "26", out], stdin=subprocess.PIPE)
-    for row in rows[rows[:, 0] <= last][::FAST]:
+    for row in [*rows[rows[:, 0] <= last][::FAST], *[rows[-1]] * (END_S * FPS)]:
+        now = row[0] + 0.05  # a pose is recorded just before the events of its moment
         picture = painter.draw(row[1:], *view)
-        past = [e for e in events if e["t"] <= row[0] and e["event"] != "pushed"]
+        past = [e for e in events if e["t"] <= now and e["event"] != "pushed"]
         told = f"{past[-1]['event']}{': ' + past[-1]['reason'] if 'reason' in past[-1] else ''}" if past else ""
-        score = next((e["score"] for e in reversed(events) if e["t"] <= row[0]), 0)
+        score = next((e["score"] for e in reversed(events) if e["t"] <= now), 0)
         ImageDraw.Draw(picture).text((20, 16), f"{plan}, seed {seed}   {row[0]:5.1f} s   score {score}   speed x{FAST}\n{told}", fill="white", font=font,
                                      stroke_width=2, stroke_fill="black")
         film.stdin.write(np.asarray(picture).tobytes())

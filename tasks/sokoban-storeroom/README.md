@@ -6,8 +6,8 @@ A wheeled robot with one arm pushes crates onto storage places, as in Sokoban. O
 
 - Task ID: `sokoban-storeroom`
 - Proposal: TODO link to the issue
-- Authors, three at most, and what each one did: TODO
-- Others who helped: TODO
+- Authors, three at most, and what each one did: Ruslan Rakhimov ([rakhimovv](https://github.com/rakhimovv)) set the goal and the limits of the task and checked the result
+- Others who helped: none
 - Ability: Thinking ahead
 - Decision being tested: Which storage place is filled first, when the nearest one blocks the others and a push cannot be taken back
 - Changes to the rules of the game: no undo, no restart, and a door frame and handles of our own, see [RULES.md](RULES.md)
@@ -53,8 +53,8 @@ python skills/game2sim/scripts/check_task.py tasks/sokoban-storeroom
 
 ## Work record
 
-- Human hours: TODO
-- What an AI assistant did, and who verified it: an AI assistant wrote the code, the tests, and the texts, and played the trials. A second assistant reviewed the rules, the tests, and the detectors. TODO who verified it
+- Human hours: not recorded
+- What an AI assistant did, and who verified it: an AI assistant wrote the code, the tests, and the texts, and played the trials. A second assistant reviewed the rules, the tests, and the detectors. Ruslan Rakhimov verified it
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md)
-- Help from the core team: TODO
+- Help from the core team: none
 - Known limits: the task asks for one decision. The arm pushes with open fingers and does little else. No learned policy and no real robot was tried
