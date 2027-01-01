@@ -6,6 +6,7 @@ from xml.etree.ElementTree import SubElement as add
 
 import numpy as np
 
+from env import sacks
 from env.layout import BUTTON, SCALE, SLOTS
 
 DIR = Path(__file__).resolve().parents[1] / "surfaces"
@@ -116,7 +117,8 @@ def style(root):
             specular=spec,
             shininess=".32",
         )
-    for mat in ("wheat", "corn", "horizon", "feed", "weigh", "wmark", "cmark"):
+    sacks.materials(asset)
+    for mat in ("horizon", "feed", "weigh", "wmark", "cmark"):
         add(
             asset,
             "texture",
@@ -250,7 +252,7 @@ def configure(root, cfg):
     for i in range(5):
         body = w.find(f"body[@name='packet{i}']")
         body.find("geom").set("group", "3")
-        packet(body, cfg["crops"][i])
+        sacks.packet(root.find("asset"), body, i, cfg["crops"][i])
     x, y = SCALE
     block((x, y, 0.011), (0.065, 0.062, 0.011), TEAL)
     block((x, y, 0.023), (0.059, 0.056, 0.002), BLACK)
@@ -287,51 +289,6 @@ def configure(root, cfg):
     disk((0, 0, 0.0013), (0.09, 0.0003), STEEL)
     install(w)
     building(w)
-
-
-def packet(body, crop):
-    grain = crop == "W"
-    tint = ".79 .485 .237" if grain else "1 .827 .15"
-    trim = ".52 .207 .082" if grain else ".975 .51 .045"
-    # Flat gripping sides, rolled edges, a pressed top and a crimped seam.
-    part(body, (0, 0, 0), (0.0219, 0.0195, 0.030), tint, mat="weave")
-    part(body, (0, 0, 0), (0.0195, 0.0219, 0.0296), tint, mat="weave")
-    for sign in (-1, 1):
-        for side in (-1, 1):
-            part(
-                body,
-                (sign * 0.01945, side * 0.01945, 0),
-                (0.00255, 0.0296),
-                tint,
-                "cylinder",
-                "weave",
-            )
-        part(body, (0, 0, sign * 0.026), (0.022, 0.022, 0.0016), trim, mat="weave")
-    mat = "wheat" if grain else "corn"
-    for sign in (-1, 1):
-        part(
-            body,
-            (0, sign * 0.022, 0),
-            (0.018, 0.021, 0.00015),
-            "1 1 1",
-            mat=mat,
-            euler=f"{-sign * pi / 2} 0 0",
-        )
-        part(
-            body,
-            (sign * 0.022, 0, 0),
-            (0.018, 0.021, 0.00015),
-            "1 1 1",
-            mat=mat,
-            xyaxes=v((0, sign, 0, 0, 0, 1)),
-        )
-    part(
-        body,
-        (0, 0, 0.0301),
-        (0.02, 0.02, 0.00055),
-        "1 1 1",
-        mat="wmark" if grain else "cmark",
-    )
 
 
 def status(m, wheat, corn, queued):

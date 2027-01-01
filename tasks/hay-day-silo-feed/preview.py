@@ -32,6 +32,7 @@ def main(seed, samples):
         for camera, frame in [
             ("front", int(np.flatnonzero(actions == "grasp")[3])),
             ("detail", 0),
+            ("fabric", 0),
             ("overview", transport),
             ("wrist", transport),
             ("scale_view", lift),
