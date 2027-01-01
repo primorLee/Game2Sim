@@ -18,7 +18,6 @@ def paired(path, seed, profile, number):
     from pxr import UsdPhysics
     from env import course
     from env.trial import Crossing
-    from unittest.mock import patch
 
     with np.load(path, allow_pickle=False) as f:
         ref = {k: f[k] for k in f.files}
@@ -27,21 +26,29 @@ def paired(path, seed, profile, number):
         raise ValueError("Incorrect reference")
     gate = f"gate{number}"
     mark = next(
-        e for e in report["events"] if e.get("part") == gate and e["event"] == "hand_contact"
+        e
+        for e in report["events"]
+        if e.get("part") == gate and e["event"] == "hand_contact"
     )
-    pressed = next(e for e in report["events"] if e.get("part") == gate and e["event"] == "push")
+    pressed = next(
+        e for e in report["events"] if e.get("part") == gate and e["event"] == "push"
+    )
     t0 = mark["t"]
-    old = course.make
-
-    def no_contact(start, dt):
-        stage = old(start, dt)
-        for item in (gate + "/panel", f"face{number}/pad"):
-            collider = stage.GetPrimAtPath("/World/" + item)
-            UsdPhysics.CollisionAPI(collider).CreateCollisionEnabledAttr(False)
-        return stage
-
-    with patch.object(course, "make", no_contact):
-        world = Crossing(seed, profile=profile)
+    # PhysX can construct a contact manifold inside the contact offset
+    # before the first loaded hand sample. Removing that pair can already
+    # change solver order. Require bitwise equality up to that boundary.
+    log = ref["contacts"]
+    pair = log[np.isin(log[:, 1], (2 * number - 1, 3 + number))]
+    if len(pair) == 0:
+        raise ValueError("No recorded gate pair")
+    onset_tick = int(pair[:, 0].min())
+    pre_ms = round(t0 * 1000) - 2 * onset_tick
+    if pre_ms < 0:
+        raise ValueError("Hand load precedes contact report")
+    # Change exactly these two shapes in the last control interval
+    # immediately before the first recorded contact manifold.
+    world = Crossing(seed, profile=profile)
+    world.record = True  # Retain substep reports to verify removal.
     try:
         if world.start != report["start"]:
             raise ValueError("Map mismatch")
@@ -59,9 +66,13 @@ def paired(path, seed, profile, number):
         k = ceil(round(t0 * 50, 6))
         rows = []
         for i in range(k + 26):
+            if i == (onset_tick - 1) // 10 + 1:
+                for item in (gate + "/panel", f"face{number}/pad"):
+                    collider = world.robot.stage.GetPrimAtPath("/World/" + item)
+                    UsdPhysics.CollisionAPI(collider).CreateCollisionEnabledAttr(False)
             if i:
                 world.step(ref["commands"][i])
-            if i < k:
+            if 10 * i < onset_tick:
                 checks = (
                     (world.p, "base"),
                     (world.v, "velocity"),
@@ -84,6 +95,7 @@ def paired(path, seed, profile, number):
                     gate=number,
                     time_s=round(0.02 * i, 3),
                     offset_ms=round(20 * i - t0 * 1000),
+                    manifold_lead_ms=pre_ms,
                     vx=round(vx, 7),
                     vx_free=round(v_free, 7),
                     dv=round(vx - v_free, 7),
@@ -94,6 +106,10 @@ def paired(path, seed, profile, number):
                     mass_kg=round(course.mass(world.start["wall_m"]), 6),
                 )
             )
+        if any(
+            int(j) in (2 * number - 1, 3 + number) for _, j, *_ in world.contact_log
+        ):
+            raise ValueError("Removed gate made contact")
         return rows
     finally:
         world.obstacles = None
@@ -162,16 +178,42 @@ def summarize(folder):
             int(r["offset_ms"]) != first + 20 * (i - 10) for i, r in enumerate(data)
         ):
             raise ValueError(f"Invalid timestamps in {p.name}")
-        if any(float(r["dv"]) or float(r["dx_mm"]) for r in data[:10]):
+        lead = int(idx["manifold_lead_ms"])
+        if lead not in range(0, 101, 2) or any(
+            int(row["manifold_lead_ms"]) != lead for row in data
+        ):
+            raise ValueError(f"Bad contact timing in {p.name}")
+        if any(
+            float(r["dv"]) or float(r["dx_mm"])
+            for r in data
+            if int(r["offset_ms"]) < -lead
+        ):
             raise ValueError(f"Prior motion differs in {p.name}")
+        if any(
+            abs(float(r["dv"])) > 0.0001 or abs(float(r["dx_mm"])) > 0.01
+            for r in data[:10]
+        ):
+            raise ValueError(
+                f"Pre-load drift exceeds the recorded envelope in {p.name}"
+            )
         samples.extend(data)
-        pick = {k: idx[k] for k in ("seed", "profile", "gate", "hand_impulse_Ns", "mass_kg")}
+        pick = {
+            k: idx[k] for k in ("seed", "profile", "gate", "hand_impulse_Ns", "mass_kg")
+        }
         after = data[12:17]
-        mean = lambda k: round(float(np.mean([float(r[k]) for r in after])), 6)
+
+        def mean(k):
+            return round(float(np.mean([float(r[k]) for r in after])), 6)
+
         rows.append(
             dict(
                 **pick,
-                collision_s=round(float(idx["time_s"]) - float(idx["offset_ms"]) * 0.001, 3),
+                collision_s=round(
+                    float(idx["time_s"]) - float(idx["offset_ms"]) * 0.001, 3
+                ),
+                manifold_lead_ms=lead,
+                pre_load_max_dv=max(abs(float(r["dv"])) for r in data[:10]),
+                pre_load_max_dx_mm=max(abs(float(r["dx_mm"])) for r in data[:10]),
                 mean_vx=mean("vx"),
                 mean_vx_free=mean("vx_free"),
                 mean_dv=mean("dv"),
@@ -202,7 +244,10 @@ if __name__ == "__main__":
     p.add_argument("--records", type=Path, default=ROOT / "results/states")
     p.add_argument("--extra", type=Path, default=ROOT / "recordings/extra")
     p.add_argument(
-        "--profiles", nargs="+", default=["nominal"], choices=["light", "nominal", "heavy"]
+        "--profiles",
+        nargs="+",
+        default=["nominal"],
+        choices=["light", "nominal", "heavy"],
     )
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--start", type=int, default=0)

@@ -6,11 +6,10 @@ import hashlib
 import json
 from pathlib import Path
 import sys
-import numpy as np
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-from audit import load
+from audit import load  # noqa: E402
 
 
 def schedule():
@@ -58,7 +57,13 @@ def simulate(folder):
                 raise FileExistsError("Choose an empty output folder")
             seed, plan, off, mirror, profile, dt = spec
             r = run(
-                plan, seed, [off] if off else [], record=dest, mirror=mirror, profile=profile, dt=dt
+                plan,
+                seed,
+                [off] if off else [],
+                record=dest,
+                mirror=mirror,
+                profile=profile,
+                dt=dt,
             )
             print(name, seed, r["notes"], flush=True)
     finally:
@@ -95,6 +100,14 @@ def collect(folder, out):
                 seconds=r["seconds"],
                 score=r["benchmark_score"],
                 foot_plates=press,
+                pad2_s=next(
+                    (
+                        e["t"]
+                        for e in r["events"]
+                        if e["event"] == "press" and e["part"] == "pad2"
+                    ),
+                    "",
+                ),
                 gates=len(pushes),
                 reserve_s=r["source_score"],
                 wall_mm=round(1000 * r["start"]["wall_m"], 3),
