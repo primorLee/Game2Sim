@@ -1,0 +1,19 @@
+{
+  "id": "payday-2-vault-loot",
+  "game": "PAYDAY 2",
+  "part": "Infiltrate a commercial bank lobby past a patrolling security guard and sweeping CCTV camera, pull the vault override lever, haul 5 heavy loot duffels to the extraction van, and escape undetected",
+  "ability": "Awareness of others",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "Isaac Sim 5.1.0 with Isaac Lab 2.3.2",
+  "trial": "env.trial:run",
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "plans": {
+    "win": "wait_in_cover_and_haul",
+    "lose": "rush_in_sight",
+    "shortcut": "laser_express_bypass"
+  },
+  "tested_rule": "stealth_detection",
+  "why_no_rule_off": "",
+  "prohibited_events": ["through_a_wall", "guard_blocked", "thrown_bag"],
+  "on_github": null
+}
