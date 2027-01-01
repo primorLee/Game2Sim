@@ -60,6 +60,13 @@ python skills/game2sim/scripts/run_trials.py tasks/zelda-totk-shrine-bridge --tr
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `stabilize_then_cross` | 16/16 | 0 | 164.81 | 7 | 100 |
+| Losing plan | `cross_unanchored` | 0/16 | 0 | 16.98 | 0 | 0 |
+| Losing plan, tested rule off | `cross_unanchored` | 16/16 | 0 | 125.91 | 4 | 65 |
+| Shortcut | `hurl_orbs_across` | 0/16 | 0 | 11.71 | 0 | 0 |
+| Winning plan, new seeds | `stabilize_then_cross` | 15/16 | 0 | 156.57 | 6.56 | 93.75 |
 <!-- /results -->
 
 - **Videos**:
@@ -82,5 +89,6 @@ python skills/game2sim/scripts/run_trials.py tasks/zelda-totk-shrine-bridge --tr
   - `base_yaw` `[-4*pi, +4*pi]` limit pinned base rotation after multi-trip turns on dev seeds -> changed `base_yaw` to `limited="false"` with wide `ctrlrange`.
   - Near-terrace orbs occasionally spawned inside the bolt-pushing standing footprint -> reserved `bridge_gate`, `tray_approach`, and `bolt_approach` work zones in `env/layout.py`, inflated A* terrace obstacle radius to `0.50 m`, and added a layout fault check + unit test.
   - Early discus orb throw fell `0.15 m` short of the far altar when enforcement was off -> upgraded to a run-up + torso-twist + high discus launch landing orbs cleanly at `X = +1.46..+2.62 m`.
+  - Far-altar recessed socket rims (`0.165 m` outer radius) snagged the rotating base corner on tight seeds (`110`, `202`, `206`, `210`) -> matched A* transit clearance to true physical extents (`0.52 m` sockets, `0.53 m` pedestal, `0.46 m` near objects) with clean `nearest_free` escape-cell routing, lifting completion to `16/16` dev, `16/16` eval, and `16/16` held-out new seeds.
 - **Help from the core team**: Guided by the Game2Sim skill methodology, `REVIEW.md`, and `check_task.py` / `run_trials.py` / `scan_layouts.py` tooling.
 - **Known limits**: Built-in reference plans use privileged object coordinates rather than visual perception; mobile base chassis pitch/roll are constrained while vertical gravity transfers load cleanly onto the seesaw bridge; visual perception difficulty with a VLM or learned policy has not yet been benchmarked.

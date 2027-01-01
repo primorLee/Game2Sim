@@ -74,10 +74,12 @@ class ShrineSim:
         self.held_object_hint = None
         self._record_file = None
         self._next_record_t = 0.0
+        self._last_recorded_ev = 0
         if record_path is not None:
             rpath = Path(record_path)
             rpath.parent.mkdir(parents=True, exist_ok=True)
             self._record_file = gzip.open(rpath, "wt", encoding="utf-8")
+            self._write_record_header()
             self._write_record_frame(force=True)
 
         self._renderer_cache = {}
@@ -124,6 +126,12 @@ class ShrineSim:
                 cur = int(m.body_parentid[cur])
 
         self._obj_body_to_name = {self._body[n]: n for n in (*self.cw_names, *self.orb_names)}
+
+        self._cam_ids = {}
+        for cname in ("main_cam", "wrist_cam"):
+            cid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_CAMERA, cname)
+            if cid >= 0:
+                self._cam_ids[cname] = cid
 
         # Visual glow geoms (contype=0 only)
         self._glow_geoms = {}
@@ -222,7 +230,6 @@ class ShrineSim:
             "seed": self.seed,
             "bolt_side": self.layout["bolt_side"],
             "bridge_y": self.layout["bridge_y"],
-            "bridge_deg": round(self.bridge_angle_deg(), 2),
             "robot": r3(self.base_pose()),
             "counterweights": {n: r3(self.body_pos(n)) for n in self.cw_names},
             "orbs": {n: r3(self.body_pos(n)) for n in self.orb_names},
@@ -360,26 +367,58 @@ class ShrineSim:
         for idx in range(3):
             self._set_glow(f"gate_rune_bar_{idx}", self.game.gate_activated)
 
+    def _write_record_header(self):
+        if self._record_file is None:
+            return
+        header = {
+            "type": "header",
+            "seed": self.seed,
+            "rules_off": list(self.rules_off),
+            "record_hz": round(1.0 / RECORD_PERIOD_S, 2),
+            "dt": SIM_DT,
+            "nq": int(self.model.nq),
+            "nv": int(self.model.nv),
+            "start": self.start_state,
+        }
+        self._record_file.write(json.dumps(header) + "\n")
+
     def _write_record_frame(self, force=False):
         if self._record_file is None:
             return
         if not force and self.game.seconds + 1e-9 < self._next_record_t:
             return
         self._next_record_t = self.game.seconds + RECORD_PERIOD_S
-        finger_touch, _, _ = self._scan_contacts()
+        finger_touch, robot_touch, world_touch = self._scan_contacts()
+        cams = {}
+        for cname, cid in self._cam_ids.items():
+            cams[cname] = {
+                "pos": [round(float(x), 4) for x in self.data.cam_xpos[cid]],
+                "xmat": [round(float(x), 4) for x in self.data.cam_xmat[cid]],
+            }
+        new_evs = self.game.events[self._last_recorded_ev :]
+        self._last_recorded_ev = len(self.game.events)
         frame = {
+            "type": "frame",
             "t": round(self.game.seconds, 3),
             "qpos": [round(float(x), 5) for x in self.data.qpos],
             "qvel": [round(float(x), 4) for x in self.data.qvel],
+            "cameras": cams,
             "bridge_deg": round(self.bridge_angle_deg(), 2),
             "bolt_m": round(self.bolt_travel_m(), 4),
             "switch_m": round(self.switch_travel_m(), 4),
             "held": sorted(finger_touch),
+            "contacts": {
+                "ncon": int(self.data.ncon),
+                "finger": sorted(finger_touch),
+                "robot": sorted(robot_touch),
+                "world": sorted(world_touch),
+            },
             "action": self.current_action,
             "score": self.game.score,
             "benchmark_score": self.game.benchmark_score,
             "completed": self.game.completed,
             "events": len(self.game.events),
+            "new_events": new_evs,
             "glow": {k: bool(v) for k, v in self._prev_glow.items()},
         }
         self._record_file.write(json.dumps(frame) + "\n")
@@ -566,106 +605,133 @@ class ShrineSim:
         y_lo = CHAMBER_Y_MIN + ROBOT_HALF_W + 0.06
         y_hi = CHAMBER_Y_MAX - ROBOT_HALF_W - 0.06
 
-        # Build dynamic obstacle circles (inflated by robot half-diagonal + safety margin)
+        # Build dynamic obstacle circles (robot half-diagonal 0.34 m + object radius + margin).
+        # Target objects in `ignore_objs` keep a compact 0.36 m physical buffer so A* routes around them
+        # without blocking the standing pose at stand_dist >= 0.48 m.
         ignore = set(ignore_objs)
-        if self.held_object_hint:
-            ignore.add(self.held_object_hint)
+        held = self.held_object_hint
         obstacles = []
         if on_far:
-            if "pedestal" not in ignore:
-                px, py = self.layout["pedestal"]
-                obstacles.append((px, py, 0.48))
+            px, py = self.layout["pedestal"]
+            obstacles.append((px, py, 0.40 if "pedestal" in ignore else 0.53))
             for sname, spos in self.layout["sockets"].items():
-                if sname not in ignore:
-                    obstacles.append((spos[0], spos[1], 0.44))
+                obstacles.append((spos[0], spos[1], 0.40 if sname in ignore else 0.52))
         else:
             for name in (*self.cw_names, *self.orb_names):
-                if name in ignore:
+                if name == held:
                     continue
                 pos = self.body_pos(name)
                 if pos[0] < -1.10 and pos[2] < 0.35:
-                    obstacles.append((float(pos[0]), float(pos[1]), 0.50))
+                    obstacles.append((float(pos[0]), float(pos[1]), 0.36 if name in ignore else 0.46))
 
-        def segment_clear(p1, p2):
-            dist = math.hypot(p2[0] - p1[0], p2[1] - p1[1])
-            steps = max(2, int(math.ceil(dist / 0.05)))
-            for k in range(1, steps):
-                u = k / steps
-                px = p1[0] + u * (p2[0] - p1[0])
-                py = p1[1] + u * (p2[1] - p1[1])
-                if any(math.hypot(px - ox, py - oy) < rad for ox, oy, rad in obstacles):
-                    return False
-            return True
+        def run_astar(obs_list):
+            def segment_clear(p1, p2, min_scale=1.0):
+                dist = math.hypot(p2[0] - p1[0], p2[1] - p1[1])
+                steps = max(2, int(math.ceil(dist / 0.05)))
+                for k in range(1, steps):
+                    u = k / steps
+                    px = p1[0] + u * (p2[0] - p1[0])
+                    py = p1[1] + u * (p2[1] - p1[1])
+                    if any(math.hypot(px - ox, py - oy) < rad * min_scale for ox, oy, rad in obs_list):
+                        return False
+                return True
 
-        if segment_clear(start_xy, goal_xy):
-            return [goal_xy]
+            if segment_clear(start_xy, goal_xy):
+                return [goal_xy]
 
-        res = 0.08
-        nx = max(2, int(math.floor((x_hi - x_lo) / res)) + 1)
-        ny = max(2, int(math.floor((y_hi - y_lo) / res)) + 1)
+            res = 0.08
+            nx = max(2, int(math.floor((x_hi - x_lo) / res)) + 1)
+            ny = max(2, int(math.floor((y_hi - y_lo) / res)) + 1)
 
-        def to_grid(pt):
-            ix = max(0, min(nx - 1, int(round((pt[0] - x_lo) / res))))
-            iy = max(0, min(ny - 1, int(round((pt[1] - y_lo) / res))))
-            return (ix, iy)
+            def to_grid(pt):
+                ix = max(0, min(nx - 1, int(round((pt[0] - x_lo) / res))))
+                iy = max(0, min(ny - 1, int(round((pt[1] - y_lo) / res))))
+                return (ix, iy)
 
-        def to_world(cell):
-            return (x_lo + cell[0] * res, y_lo + cell[1] * res)
+            def to_world(cell):
+                return (x_lo + cell[0] * res, y_lo + cell[1] * res)
 
-        start_c = to_grid(start_xy)
-        goal_c = to_grid(goal_xy)
+            blocked = set()
+            for ix in range(nx):
+                wx = x_lo + ix * res
+                for iy in range(ny):
+                    wy = y_lo + iy * res
+                    if any(math.hypot(wx - ox, wy - oy) < rad for ox, oy, rad in obs_list):
+                        blocked.add((ix, iy))
 
-        blocked = set()
-        for ix in range(nx):
-            wx = x_lo + ix * res
-            for iy in range(ny):
-                wy = y_lo + iy * res
-                if any(math.hypot(wx - ox, wy - oy) < rad for ox, oy, rad in obstacles):
-                    blocked.add((ix, iy))
-        blocked.discard(start_c)
-        blocked.discard(goal_c)
+            def nearest_free(pt, cell):
+                if cell not in blocked:
+                    return cell, None
+                best = None
+                for ix in range(nx):
+                    for iy in range(ny):
+                        c = (ix, iy)
+                        if c in blocked:
+                            continue
+                        w = to_world(c)
+                        d = math.hypot(w[0] - pt[0], w[1] - pt[1])
+                        # Prefer escape straight out of an adjacent obstacle without clipping any other object
+                        if best is not None and d >= best[0]:
+                            continue
+                        if segment_clear(pt, w, min_scale=0.72):
+                            best = (d, c, w)
+                if best is not None:
+                    return best[1], best[2]
+                blocked.discard(cell)
+                return cell, None
 
-        # 8-connected A*
-        nbrs = [(-1, 0, 1.0), (1, 0, 1.0), (0, -1, 1.0), (0, 1, 1.0), (-1, -1, 1.414), (-1, 1, 1.414), (1, -1, 1.414), (1, 1, 1.414)]
-        open_q = [(0.0, start_c)]
-        g_score = {start_c: 0.0}
-        came = {}
-        while open_q:
-            _, cur = heapq.heappop(open_q)
-            if cur == goal_c:
-                path = [goal_xy]
-                node = cur
-                while node in came:
-                    node = came[node]
-                    if node != start_c:
-                        path.append(to_world(node))
-                path.reverse()
-                # Greedy line-of-sight shortcutting for smooth, fast motion
-                pruned = []
-                anchor = start_xy
-                idx = 0
-                while idx < len(path):
-                    far = idx
-                    for j in range(len(path) - 1, idx, -1):
-                        if segment_clear(anchor, path[j]):
-                            far = j
-                            break
-                    pruned.append(path[far])
-                    anchor = path[far]
-                    idx = far + 1
-                return pruned
-            for dx, dy, cost in nbrs:
-                nxt = (cur[0] + dx, cur[1] + dy)
-                if not (0 <= nxt[0] < nx and 0 <= nxt[1] < ny) or nxt in blocked:
-                    continue
-                ng = g_score[cur] + cost
-                if ng < g_score.get(nxt, 1e9):
-                    g_score[nxt] = ng
-                    came[nxt] = cur
-                    h = math.hypot(goal_c[0] - nxt[0], goal_c[1] - nxt[1])
-                    heapq.heappush(open_q, (ng + h, nxt))
+            start_c, start_esc = nearest_free(start_xy, to_grid(start_xy))
+            goal_c, goal_esc = nearest_free(goal_xy, to_grid(goal_xy))
 
-        return [goal_xy]
+            nbrs = [(-1, 0, 1.0), (1, 0, 1.0), (0, -1, 1.0), (0, 1, 1.0), (-1, -1, 1.414), (-1, 1, 1.414), (1, -1, 1.414), (1, 1, 1.414)]
+            open_q = [(0.0, start_c)]
+            g_score = {start_c: 0.0}
+            came = {}
+            while open_q:
+                _, cur = heapq.heappop(open_q)
+                if cur == goal_c:
+                    core = []
+                    node = cur
+                    while node in came:
+                        core.append(to_world(node))
+                        node = came[node]
+                    core.reverse()
+                    if not core or math.hypot(core[-1][0] - goal_xy[0], core[-1][1] - goal_xy[1]) > 1e-4:
+                        if goal_esc is not None:
+                            core.append(goal_esc)
+                        core.append(goal_xy)
+                    # Greedy line-of-sight shortcutting on full-clearance interior path
+                    anchor = start_esc if start_esc is not None else start_xy
+                    pruned = [start_esc] if start_esc is not None else []
+                    idx = 0
+                    while idx < len(core):
+                        far = idx
+                        for j in range(len(core) - 1, idx, -1):
+                            if segment_clear(anchor, core[j]):
+                                far = j
+                                break
+                        pruned.append(core[far])
+                        anchor = core[far]
+                        idx = far + 1
+                    return pruned
+                for dx, dy, cost in nbrs:
+                    nxt = (cur[0] + dx, cur[1] + dy)
+                    if not (0 <= nxt[0] < nx and 0 <= nxt[1] < ny) or nxt in blocked:
+                        continue
+                    ng = g_score[cur] + cost
+                    if ng < g_score.get(nxt, 1e9):
+                        g_score[nxt] = ng
+                        came[nxt] = cur
+                        h = math.hypot(goal_c[0] - nxt[0], goal_c[1] - nxt[1])
+                        heapq.heappush(open_q, (ng + h, nxt))
+            return None
+
+        res_path = run_astar(obstacles)
+        if res_path is not None:
+            return res_path
+        tight = [(ox, oy, rad * 0.88) for ox, oy, rad in obstacles]
+        res_path = run_astar(tight)
+        return res_path if res_path is not None else [goal_xy]
 
     def drive_to(self, tx, ty, tyaw=None, carrying=False, ignore_objs=()):
         """High-level collision-free A* waypoint driving between near terrace, bridge, and far altar."""
@@ -736,15 +802,15 @@ class ShrineSim:
         x_lo, x_hi = (FAR_X_MIN + ROBOT_HALF_W + 0.08, FAR_X_MAX - ROBOT_HALF_W - 0.08) if on_far else (NEAR_X_MIN + ROBOT_HALF_W + 0.08, NEAR_X_MAX - ROBOT_HALF_W - 0.10)
         y_lo, y_hi = CHAMBER_Y_MIN + ROBOT_HALF_W + 0.08, CHAMBER_Y_MAX - ROBOT_HALF_W - 0.08
 
-        # Collect current dynamic obstacles on the same terrace
+        # Collect current dynamic obstacles on the same terrace (strictly >= A* radii so chosen poses stay unblocked)
         obs = []
         if on_far:
             px, py = self.layout["pedestal"]
             if ignore_obj != "pedestal":
-                obs.append((px, py, 0.48))
+                obs.append((px, py, 0.55))
             for sname, spos in self.layout["sockets"].items():
                 if ignore_obj != sname:
-                    obs.append((spos[0], spos[1], 0.40))
+                    obs.append((spos[0], spos[1], 0.54))
         else:
             for n in (*self.cw_names, *self.orb_names):
                 if n == ignore_obj:
@@ -1015,6 +1081,7 @@ def run_trial(plan, seed, rules_off=(), record_path=None):
         if not sim.game.over and sim.game.seconds >= SAFETY_LIMIT_S:
             notes = "stopped by safety clock after deadline rule was switched off"
     finally:
+        sim._write_record_frame(force=True)
         sim.close()
 
     return {
