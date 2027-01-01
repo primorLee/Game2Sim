@@ -79,7 +79,7 @@ class Game:
             pass
         elif event == "head_hit" and cue.kind == "duck" and "head_gate" in self.off:
             event = "gate_disabled"
-        elif event not in ("fall", "head_hit", "miss", "timeout"):
+        elif event not in ("fall", "head_hit", "miss", "abandoned"):
             raise ValueError("event does not match current cue")
         if event in (
             "fall",
@@ -87,10 +87,10 @@ class Game:
             "hand_switch",
             "wrong_hand",
             "head_hit",
-            "timeout",
+            "abandoned",
         ):
             self.over = True
-            self.timed_out = event == "timeout"
+            self.timed_out = False
             self.tell(event, cue=cue.kind, **facts)
             return
         if cue.kind != "duck":

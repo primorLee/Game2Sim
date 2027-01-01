@@ -19,6 +19,6 @@ We keep side matching, sustained two-hand input, head clearance and the one-hand
 
 ## Scoring, start, and end
 
-Start standing with unpressed switches and zero streak. The source measure is consecutive notes caught, one per successful contact cue, seven possible. A cleared obstacle preserves the streak. The benchmark reports the percentage of all eight cues passed. Completion requires all cues. There is no overall speed bonus or source song timer. Failure events include hand_switch, wrong_hand, head_hit, fall and miss. A separate simulator watchdog reports timeout. There are no other characters.
+Start standing with unpressed switches and zero streak. The source measure is consecutive notes caught, one per successful contact cue, seven possible. A cleared obstacle preserves the streak. The benchmark reports the percentage of all eight cues passed. Completion requires all cues. There is no overall speed bonus or source song timer. Failure events include hand_switch, wrong_hand, head_hit, fall and miss. Early policy return is abandonment. No extra timeout is imposed. There are no other characters.
 
 The winning plan repeats the first special hand. The losing plan switches once. The shortcut stays tall under the light curtain. All three are hypotheses about rules, with zero runs in the commercial game.

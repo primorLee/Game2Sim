@@ -1,0 +1,15 @@
+{
+  "id": "synth-riders-g1-contact",
+  "game": "Synth Riders",
+  "part": "Maintain a one-handed streak while balancing at a contact station",
+  "ability": "Understanding mechanisms",
+  "robot": {"base": "humanoid", "hand": "fixed rubber hand", "robots": 1},
+  "simulator": "MuJoCo 3.5.0",
+  "trial": "env.trial:run",
+  "seeds": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
+  "plans": {"win": "win", "lose": "lose", "shortcut": "shortcut"},
+  "tested_rule": "same_hand",
+  "why_no_rule_off": "",
+  "prohibited_events": ["hand_switch","head_hit","wrong_hand","fall"],
+  "on_github": {"python": "3.12", "setup": ["pip install -r env/requirements.txt", "python env/fetch.py"]}
+}

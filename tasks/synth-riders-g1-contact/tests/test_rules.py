@@ -41,12 +41,12 @@ class Rules(unittest.TestCase):
             self.assertEqual(g.score, 0)
 
     def test_terminal(self):
-        for event in ["fall", "miss", "timeout"]:
+        for event in ["fall", "miss", "abandoned"]:
             g = Game(4)
             g.happen(event)
             g.tick(1)
             self.assertEqual(g.seconds, 0)
-            self.assertEqual(g.timed_out, event == "timeout")
+            self.assertFalse(g.timed_out)
             self.assertFalse(g.completed)
         with self.assertRaises(ValueError):
             Game(4, ["other"])

@@ -64,3 +64,18 @@ def reset(xml, dt=0.001):
 def step(m, d, target):
     d.ctrl[:] = KP * (target - d.qpos[7:36]) - KD * d.qvel[6:35]
     mj.mj_step(m, d)
+
+
+def pose(action):
+    q = REST.copy()
+    if action == "duck":
+        q[:12] = [-0.56, 0, 0, 1.12, -0.56, 0] * 2
+    elif action in ("left", "right", "both", "center_left", "center_right"):
+        for side, i, sign in (("left", 15, 1), ("right", 22, -1)):
+            if action in (side, "both"):
+                q[i : i + 4] = [-0.80, 0.38 * sign, 0, 0.5]
+            elif action == "center_" + side:
+                q[i : i + 4] = [-0.8, 0.06 * sign, -0.29 * sign, 0.5]
+    elif action != "rest":
+        raise ValueError(action)
+    return q
