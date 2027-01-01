@@ -9,7 +9,7 @@ A mobile Franka Emika Panda manipulator must quietly scavenge four essential sur
 ## Task
 
 - Task ID: `dayz-quiet-scavenge`
-- Proposal: Pending (will be linked before opening the pull request)
+- Proposal: [#151](https://github.com/primorLee/Game2Sim/issues/151)
 - Authors, three at most, and what each one did:
   - Junhao Chen — game rule extraction, MuJoCo 4.2.0 scene & pure-physics robot controller, procedural layout generator & invariant scanner, plans, unit tests, trial verification, and video rendering
 - Others who helped: None
@@ -59,6 +59,13 @@ python skills/game2sim/scripts/check_task.py tasks/dayz-quiet-scavenge --strict
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 193.03 | 120 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 7.66 | 0 | 0 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 141.88 | 120 | 100 |
+| Shortcut | `shortcut` | 0/16 | 16 | 240 | 0 | 0 |
+| Winning plan, new seeds | `win` | 16/16 | 0 | 189.14 | 120 | 100 |
 <!-- /results -->
 
 - Videos: [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/dayz-quiet-scavenge-v1/win.mp4) · [Losing trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/dayz-quiet-scavenge-v1/lose.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/dayz-quiet-scavenge-v1/recordings.zip)
