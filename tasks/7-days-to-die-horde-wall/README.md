@@ -59,6 +59,13 @@ python skills/game2sim/scripts/check_task.py tasks/7-days-to-die-horde-wall --st
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 92.67 | 1200 | 100 |
+| Losing plan | `lose` | 0/16 | 16 | 120 | 531.25 | 44.27 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 192.25 | 1200 | 100 |
+| Shortcut | `shortcut` | 0/16 | 16 | 120 | 500 | 41.67 |
+| Winning plan, new seeds | `win` | 16/16 | 0 | 92.04 | 1200 | 100 |
 <!-- /results -->
 
 - Videos: [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/7-days-to-die-horde-wall-v1/win.mp4) · [Losing trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/7-days-to-die-horde-wall-v1/lose.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/7-days-to-die-horde-wall-v1/recordings.zip)
