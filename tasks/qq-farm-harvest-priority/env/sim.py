@@ -1,0 +1,130 @@
+"""Physics, detectors and time-consuming tools shared by all controllers."""
+import numpy as np
+import mujoco as mj
+
+from env import motion, scene
+from env.layout import START, Z
+from env.detect import Detector, inside
+from env.rules import Game
+
+
+class Finished(Exception):
+    pass
+
+
+class Sim:
+    def __init__(self, beds, off=(), visual=False):
+        self.beds = beds
+        self.game = Game([b[2] for b in beds], off)
+        m = self.m = scene.build(beds, visual)
+        d = self.d = mj.MjData(m)
+        self.poses = motion.poses(m)
+        d.qpos[:10] = np.r_[START,self.poses['ready'],.04,.04]
+        d.ctrl[:] = np.r_[self.poses['ready'],255,START]
+        mj.mj_forward(m,d)
+        self.frames = []
+        self.sensors = [Detector() for _ in beds]
+        self.fingers = [m.body(k+'_finger').id for k in ('left','right')]
+        self.fruit = {m.geom(f'fruit{i}').id:i for i in range(5)}
+        self.trays = [m.geom(f'tray{i}').id for i in range(5)]
+        self.renderer = None
+        self.visual = visual
+        self.save('start')
+
+    def save(self, action):
+        d = self.d
+        self.frames.append((self.game.tick, d.qpos.copy(), d.qvel.copy(), d.ctrl.copy(),
+                            action, self.game.score, d.contact.geom.copy(), self.game.units.copy(),
+                            [s.lift for s in self.sensors]))
+
+    def detect(self):
+        d, g = self.d, self.game
+        contacts = [set() for _ in range(5)]
+        bodies = self.m.geom_bodyid
+        for a,b in d.contact.geom:
+            if a in self.fruit:
+                contacts[self.fruit[a]].add(b)
+            if b in self.fruit:
+                contacts[self.fruit[b]].add(a)
+        for i,(y,_,_) in enumerate(self.beds):
+            x,cy,z = d.qpos[10+7*i:13+7*i]
+            touching = {bodies[k] for k in contacts[i]}
+            grip = all(f in touching for f in self.fingers)
+            valid = inside(x,cy,z,y)
+            free = not any(f in touching for f in self.fingers)
+            slow = valid and np.linalg.norm(d.qvel[10+i*6:16+i*6])<.04
+            lift, rest = self.sensors[i].sample(grip, z>Z+.066, valid,
+                                                self.trays[i] in contacts[i], free, slow)
+            g.check(i,lift,valid,rest)
+
+    def move(self, action, seconds, pose=None, jaw=None, rail=None):
+        d, g = self.d, self.game
+        goal = d.ctrl.copy()
+        if pose is not None:
+            goal[:7] = self.poses[pose]
+        if rail is not None:
+            goal[8] = rail
+        if jaw is not None:
+            goal[7] = jaw
+        for ctrl in motion.segment(d.ctrl.copy(), goal, seconds):
+            d.ctrl[:] = ctrl
+            mj.mj_step(self.m,d,nstep=5)
+            g.advance()
+            self.detect()
+            g.end_tick()
+            if g.tick%5==0 or g.done:
+                self.save(action)
+            if g.done:
+                raise Finished
+
+    def image(self):
+        if self.renderer is None:
+            self.camera_model = self.m if self.visual else scene.build(self.beds,True)
+            self.camera_data = mj.MjData(self.camera_model)
+            self.renderer = mj.Renderer(self.camera_model,360,640)
+        self.camera_data.qpos[:] = self.d.qpos
+        mj.mj_forward(self.camera_model,self.camera_data)
+        self.renderer.update_scene(self.camera_data,camera='robot')
+        return self.renderer.render().copy()
+
+
+class Tools:
+    def __init__(self, sim):
+        self._sim = sim
+        self.prices = tuple(sim.game.prices)
+
+    def observe(self):
+        g = self._sim.game
+        return dict(rgb=self._sim.image(), seconds=g.tick/100, prices=self.prices,
+                    score=g.score, units=tuple(g.units))
+
+    def wait(self, seconds):
+        self._sim.move('wait', seconds)
+
+    def dock(self, i):
+        s = self._sim
+        y = s.beds[i][0]
+        distance = abs(y-s.d.ctrl[8])
+        s.move('drive', max(1.05,1.6*distance, (6*distance/2.45)**.5), rail=y, pose='ready')
+        s.move('park', .47)
+        if abs(s.d.qpos[0]-y)<.004:
+            s.game.log('dock',plot=i)
+
+    def pick(self):
+        go = self._sim.move
+        go('reach',.78,pose='pick',jaw=255)
+        go('align',.36)
+        go('grasp',.27,jaw=0)
+        go('close',.18)
+        go('lift',.8,pose='ready')
+        go('clear',.16)
+
+    def deposit(self, release=True):
+        go = self._sim.move
+        go('transfer',.82,pose='over')
+        go('lower',.72,pose='drop')
+        go('settle',.28)
+        if release:
+            go('release',.24,jaw=255)
+            go('withdraw',.67,pose='over')
+            go('return',.78,pose='ready')

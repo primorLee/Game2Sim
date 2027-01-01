@@ -1,0 +1,48 @@
+{
+  "id": "qq-farm-harvest-priority",
+  "game": "QQ Farm",
+  "part": "Protect the value of five ripe plots before one friend visits",
+  "ability": "Time pressure",
+  "robot": {
+    "base": "wheeled",
+    "hand": "gripper",
+    "robots": 1
+  },
+  "simulator": "MuJoCo 3.13.0",
+  "trial": "env.trial:run",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "plans": {
+    "win": "win",
+    "lose": "lose",
+    "shortcut": "shortcut"
+  },
+  "tested_rule": "visit",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "unreleased_credit"
+  ],
+  "on_github": {
+    "python": "3.12",
+    "setup": [
+      "pip install -r env/requirements.txt",
+      "python fetch_panda.py"
+    ]
+  }
+}
