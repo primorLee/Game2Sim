@@ -93,13 +93,20 @@ def panel(image, small, plan, seed, sample, events):
 
 
 def render(plan, seed, preview):
+    Path("recordings").mkdir(exist_ok=True)
     src = Path("recordings") / f"{plan}-{seed}.npz"
+    if not src.is_file():
+        src = Path("dataset") / src.name
+    if not src.is_file():
+        raise FileNotFoundError(f"Replay {plan} seed {seed} first")
     data = np.load(src, allow_pickle=False)
     events = json.loads(str(data["events"]))
     model = build(data["beds"], True)
     d = mj.MjData(model)
     Path("media").mkdir(exist_ok=True)
     output = Path("recordings/preview.mp4") if preview else Path(f"media/{plan}.mp4")
+    if seed != 6 and not preview:
+        output = Path("recordings") / f"{plan}-{seed}.mp4"
     writer = ffmpeg.write_frames(
         str(output),
         (1280, 720),

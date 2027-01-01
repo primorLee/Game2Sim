@@ -94,19 +94,31 @@ def decorate(root, beds):
         for i in range(count):
             a = 2 * pi * i / count + rng.uniform(-0.3, 0.3)
             l = r * rng.uniform(0.7, 1.12)
-            direction = (cos(a), sin(a), rng.uniform(0.28, 1.1))
+            slope = rng.uniform(0.22, 0.66) if i % 2 else rng.uniform(0.72, 1.35)
+            # The long axis points outwards, the wide axis stays horizontal.
+            axes = vec((cos(a), sin(a), slope, -sin(a), cos(a), 0))
+            center = (
+                x + 0.46 * l * cos(a),
+                y + 0.46 * l * sin(a),
+                z + 0.46 * l * slope,
+            )
             detail(
                 parent,
-                (
-                    x + 0.46 * l * direction[0],
-                    y + 0.46 * l * direction[1],
-                    z + 0.44 * l * direction[2],
-                ),
-                (0.18 * l, 0.052 * l, 0.69 * l),
+                center,
+                (0.61 * l, 0.245 * l, 0.048 * l),
                 rng.choice(foliage),
                 "ellipsoid",
-                zaxis=vec(direction),
+                xyaxes=axes,
             )
+            if i % 2:
+                detail(
+                    parent,
+                    (*center[:2], center[2] + 0.054 * l),
+                    (0.47 * l, 0.013 * l, 0.014 * l),
+                    ".45 .62 .17",
+                    "ellipsoid",
+                    xyaxes=axes,
+                )
 
     def finish(geom, mat):
         geom.set("rgba", "1 1 1 1")
@@ -248,14 +260,34 @@ def decorate(root, beds):
         detail(world, (x, 0, 0.46), (0.195, 2.2, 0.027), "cedar")
         for j in range(-8, 9):
             y = j * 0.25
-            detail(world, (x, y, 0.56), (0.105, 0.081), ".65 .30 .15", "cylinder")
-            detail(world, (x, y, 0.633), (0.113, 0.016), ".78 .41 .23", "cylinder")
-            detail(world, (x, y, 0.651), (0.103, 0.005), ".23 .12 .06", "cylinder")
-            plant(world, x, y, 0.653, rng.uniform(0.13, 0.23), 10)
+            if x < 1 and j % 5 in (0, 1):
+                # Nursery plugs at an earlier growth stage.
+                detail(world, (x, y, 0.526), (0.158, 0.119, 0.039), steel)
+                for a in (-0.10, 0, 0.10):
+                    for b in (-0.056, 0.056):
+                        detail(
+                            world, (x + a, y + b, 0.566), (0.046, 0.052, 0.002), "loam"
+                        )
+                        plant(world, x + a, y + b, 0.568, rng.uniform(0.028, 0.046), 5)
+            else:
+                detail(world, (x, y, 0.56), (0.105, 0.081), ".65 .30 .15", "cylinder")
+                detail(world, (x, y, 0.633), (0.113, 0.016), ".78 .41 .23", "cylinder")
+                detail(world, (x, y, 0.651), (0.103, 0.005), ".23 .12 .06", "cylinder")
+                plant(world, x, y, 0.653, rng.uniform(0.115, 0.176), 11)
+                detail(world, (x - 0.18, y, 0.603), (0.006, 0.078), rubber, "cylinder")
+                detail(
+                    world,
+                    (x - 0.135, y, 0.68),
+                    (0.006, 0.05),
+                    rubber,
+                    "cylinder",
+                    zaxis="1 0 0",
+                )
+                detail(world, (x - 0.087, y, 0.676), (0.009, 0.012), green, "cylinder")
             if j % 3 == 0:
                 for sx in [-1, 1]:
                     detail(world, (x + sx * 0.155, y, 0.22), (0.017, 0.02, 0.22), steel)
-    for x in [0.694, 1.24]:
+    for x in [0.70, 1.24]:
         detail(world, (x, 0, 0.525), (0.009, 2.18), rubber, "cylinder", zaxis="0 1 0")
     for j in range(-5, 6):
         detail(world, (1.75, j * 0.49, 1.22), (0.022, 0.018, 1.22), white)

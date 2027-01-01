@@ -49,6 +49,26 @@ class Rules(unittest.TestCase):
         g.check(0, False, False, False)
         self.assertEqual(g.score, 0)
 
+    def test_regrasp_and_loss_of_support_revoke_credit(self):
+        g = Game([2, 2, 1, 1, 1])
+        g.check(0, True, False, False)
+        for resting, free in ((True, False), (False, True)):
+            g.check(0, False, True, True)
+            self.assertEqual(g.score, 10)
+            g.check(0, False, True, resting, free)
+            self.assertEqual(g.score, 0)
+            self.assertEqual(g.events[-1]["event"], "removed")
+        g.check(0, False, True, True)
+        self.assertEqual(g.score, 10)
+
+    def test_visit_precedes_lift_on_same_tick(self):
+        g = Game([2, 2, 1, 1, 1])
+        g.tick = VISIT - 1
+        g.advance()
+        g.check(0, True, False, False)
+        g.check(0, False, True, True)
+        self.assertEqual(g.score, 8)
+
     def test_permissive_detector_flags_credit(self):
         g = Game([2, 2, 1, 1, 1], ("release",))
         g.check(0, True, False, False)

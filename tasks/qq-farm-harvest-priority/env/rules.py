@@ -47,7 +47,7 @@ class Game:
                 if not free:
                     self.log("unreleased_credit", plot=i)
                 self.log("delivery", plot=i, score=self.score)
-        elif i in self.delivered and not inside:
+        elif i in self.delivered:
             self.delivered.remove(i)
             self.log("removed", plot=i, score=self.score)
 
