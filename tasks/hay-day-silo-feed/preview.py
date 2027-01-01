@@ -10,6 +10,7 @@ from PIL import Image
 
 from env.mill import status
 from env.optics import render
+from env.rules import HZ
 from env.scene import build
 
 
@@ -18,29 +19,46 @@ def main(seed, samples):
     with np.load(path, allow_pickle=False) as d:
         cfg = json.loads(str(d["layout"]))
         poses = d["qpos"]
-        actions = d["action"]
+        # One sample for every camera. Require a real two-finger lift.
+        lifts = (d["action"] == "lift") & d["bilateral"].any(axis=1)
+        frame = int(np.flatnonzero(lifts)[6])
+        slot = int(np.flatnonzero(d["bilateral"][frame]).item())
+        seconds = d["tick"][frame] / HZ
         gauges = list(zip(d["wheat"], d["corn"], d["queued"]))
     m = build(cfg)
     out = Path("media/preview")
     out.mkdir(exist_ok=True, parents=True)
     sim = mj.MjData(m)
-    lift = np.flatnonzero(actions == "lift")[10]
-    transport = np.flatnonzero(actions == "carry")[16]
-    # The wrist view and the work view share the same simulation instant.
+    sim.qpos[:] = poses[frame]
+    mj.mj_forward(m, sim)
+    focus = sim.body(f"packet{slot}").xpos.copy()
+    # Aim only the review camera. The wrist and station optics stay unchanged.
+    cam = m.cam("fabric")
+    cam.pos[:] = focus + [0.072, -0.218, 0.036]
+    axis = cam.pos - (focus + [0, 0, 0.009])
+    axis /= np.linalg.norm(axis)
+    right = np.cross([0, 0, 1], axis)
+    right /= np.linalg.norm(right)
+    mj.mju_mat2Quat(
+        cam.quat, np.column_stack((right, np.cross(axis, right), axis)).ravel()
+    )
+    cam.fovy[0] = 30
+    mj.mj_forward(m, sim)
+    status(m, *gauges[frame])
+    print(
+        f"Seed {seed}, sample {frame}, {seconds:.2f} s, slot {slot}, {cfg['crops'][slot]}"
+    )
     size = (1080, 1920) if samples > 2 else (540, 960)
     with mj.Renderer(m, *size, max_geom=2200) as r:
-        for camera, frame in [
-            ("front", int(np.flatnonzero(actions == "grasp")[3])),
-            ("detail", 0),
-            ("fabric", 0),
-            ("overview", transport),
-            ("wrist", transport),
-            ("scale_view", lift),
-            ("station", 0),
-        ]:
-            sim.qpos[:] = poses[frame]
-            mj.mj_forward(m, sim)
-            status(m, *gauges[frame])
+        for camera in (
+            "front",
+            "detail",
+            "fabric",
+            "overview",
+            "wrist",
+            "scale_view",
+            "station",
+        ):
             r.update_scene(sim, camera=camera)
             image = Image.fromarray(render(r, samples=samples))
             image.save(out / (camera + ".jpg"), quality=95, subsampling=0)

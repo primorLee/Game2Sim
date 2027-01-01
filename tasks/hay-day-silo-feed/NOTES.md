@@ -17,3 +17,8 @@
 - The previous audit skipped the packaged loss and could read the packaged wins in place of local replays. The two inputs are now explicit. Tests corrupt in-memory copies, leaving submitted data unchanged.
 - Rendering previously assumed the existence of the recordings folder. The film script creates it and verifies the encoded frame count before replacing an existing film.
 - Machine work is separate from the contributor's estimate. The 64 paired trials contain about 44 minutes of simulated time. The two seed 1000 videos contain 912 and 669 frames including the end holds. No core-team implementation help was used.
+
+## Grain sack and preview review
+
+- The rectangular packets were hard to identify from the gripper. Each sack now carries a crop print on both faces and a letter on each side. The cloth and thread add no collision surfaces or mass. In all 17 packaged archives the poses, control samples, contacts and events matched the earlier run. Only camera metadata and geometry names changed.
+- The earlier preview mixed a starting layout and a later lift. The preview script now selects one recorded lift with contact on both fingers, freezes the state and switches cameras. Seed 22 shows the first corn sack above the middle pad at tick 1100. The comparison panel and videos use a separate evaluation seed, 1000.

@@ -4,9 +4,15 @@ A fixed Franka Emika Panda receives five crop lots for a feed mill. The two plan
 
 [Proposal #106](https://github.com/primorLee/Game2Sim/issues/106) · `hay-day-silo-feed` · Thinking ahead requested, classification pending. **Draft.** The scene is pending maintainer review.
 
-![The receiving station](media/preview/front.jpg)
+![Robot at work, lifting the front middle corn sack](media/preview/fabric.jpg)
 
-[Packet labels](media/preview/detail.jpg) · [Arm at work](media/preview/overview.jpg) · [Wrist at the same instant](media/preview/wrist.jpg) · [Policy station view](media/preview/station.jpg)
+| Receiving station | Wrist camera |
+| --- | --- |
+| ![Full station](media/preview/front.jpg) | ![Gripper view](media/preview/wrist.jpg) |
+
+All three cameras show seed 22 at 2.75 s (sample 55). Both fingertips touch the yellow corn sack. The front middle pad is empty and four sacks remain on the bench.
+
+[Bench detail](media/preview/detail.jpg) · [Arm at work](media/preview/overview.jpg) · [Wrist at the same instant](media/preview/wrist.jpg) · [Policy station view](media/preview/station.jpg)
 
 ## Task
 
@@ -16,7 +22,7 @@ A fixed Franka Emika Panda receives five crop lots for a feed mill. The two plan
 ## Environment
 
 - MuJoCo 3.13.0, Python 3.12, CPU. Development seeds 0–399, reserved training range 400–999, paired evaluation 1000–1015. The preload alternates, crop labels shuffle and the packets start up to 4 mm off centre on each axis.
-- Add `def my_plan(tools):` in `policies/plans.py`. Read `tools.picture("station")` or `tools.picture("wrist")` for 640 × 360 RGB and `tools.display()` for wheat, corn and admitted orders. Call `take(slot)` for front row slots 0–2 or rear slots 3–4, left to right in the station view. Ochre is wheat and yellow is corn. Call `place()`, `press()` or `wait(seconds)`. All methods are on tools. Return when finished. Only the three reference functions get the crop labels as a string. No controller uses the randomized packet coordinates to aim.
+- Add `def my_plan(tools):` in `policies/plans.py`. Read `tools.picture("station")` or `tools.picture("wrist")` for 640 × 360 RGB and `tools.display()` for wheat, corn and admitted orders. Call `take(slot)` for front row slots 0–2 or rear slots 3–4, left to right in the station view. Wheat sacks have a red seam and a wheat stamp. Corn sacks have a green seam and a corn stamp. Side marks read W or C. Call `place()`, `press()` or `wait(seconds)`. All methods are on tools. Return when finished. Only the three reference functions get the crop labels as a string. No controller uses the randomized packet coordinates to aim.
 - Actions block while MuJoCo steps at 400 Hz. The watchdog is 120 simulated seconds. Each recording in `recordings/` holds 20 Hz state samples and the terminal state, controls, contacts, gripper flags, inventory and event times.
 
 ## Run it
