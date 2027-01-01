@@ -153,33 +153,45 @@ def capture(
     frame_idx = 0
     step_count = 0
 
+    world = BurgeriaWorld(seed=seed, rules_off=rules_off, recorder=None)
+    r_main = None
+    r_head = None
+    if ffmpeg_proc is not None or sheet_path is not None:
+        import mujoco
+        r_main = mujoco.Renderer(world.model, 720, 1280)
+        r_head = mujoco.Renderer(world.model, 240, 320)
+
+    def render_pair(w: BurgeriaWorld) -> Tuple[np.ndarray, np.ndarray]:
+        r_main.update_scene(w.data, camera="overview_cam")
+        main_img = r_main.render().copy()
+        r_head.update_scene(w.data, camera="head_cam")
+        head_img = r_head.render().copy()
+        return main_img, head_img
+
     def on_record(w: BurgeriaWorld) -> None:
         nonlocal frame_idx, step_count
         snap = w.snapshot_20hz()
         if record_path is not None:
             records.append(snap)
-        if ffmpeg_proc is None and sheet_path is None:
+        if r_main is None:
             return
-        key_action = w.active_action.startswith(("flip:", "press_bell", "close:"))
-        # Track recent events for 1x playback near flips, cooked transitions, and bell presses.
+        key_action = w.active_action.startswith(("flip:", "press_bell"))
         if w.game.events and w.game.events[-1]["t"] > (event_times[-1] if event_times else -1.0):
             event_times.append(w.game.events[-1]["t"])
-        slow = key_action or any(abs(w.game.seconds - t_ev) <= 1.2 for t_ev in event_times[-3:])
+        slow = key_action or any(abs(w.game.seconds - t_ev) <= 1.0 for t_ev in event_times[-3:])
         speed_x = 1 if slow else fast_speed
         step_count += 1
         if (step_count - 1) % speed_x != 0 and not w.game.over:
             return
-        main = w.render("overview_cam", width=1280, height=720)
-        head = w.render("head_cam", width=320, height=240)
+        main, head = render_pair(w)
         comp = _compose_frame(main, head, label, seed, w, speed_x, font_lg, font_sm)
         if ffmpeg_proc is not None and ffmpeg_proc.stdin is not None:
             ffmpeg_proc.stdin.write(comp.tobytes())
         if sheet_path is not None:
-            # Keep a lightweight downsampled stream for the 24-frame sheet.
             sheet_frames.append(np.asarray(Image.fromarray(comp).resize((320, 180), Image.BILINEAR)))
         frame_idx += 1
 
-    world = BurgeriaWorld(seed=seed, rules_off=rules_off, recorder=on_record)
+    world.recorder = on_record
     try:
         # Record t=0 state explicitly.
         on_record(world)
@@ -196,12 +208,12 @@ def capture(
                 cur = world.ctrl_cmd
                 world.step_ctrl(cur[0], cur[1], cur[2], cur[3] + 0.340, cur[4], cur[5], cur[6])
         # Hold final frame for 1 s in video.
-        if ffmpeg_proc is not None and ffmpeg_proc.stdin is not None:
-            main = world.render("overview_cam", width=1280, height=720)
-            head = world.render("head_cam", width=320, height=240)
+        if r_main is not None:
+            main, head = render_pair(world)
             comp = _compose_frame(main, head, label, seed, world, 1, font_lg, font_sm)
-            for _ in range(fps):
-                ffmpeg_proc.stdin.write(comp.tobytes())
+            if ffmpeg_proc is not None and ffmpeg_proc.stdin is not None:
+                for _ in range(fps):
+                    ffmpeg_proc.stdin.write(comp.tobytes())
             if sheet_path is not None:
                 sheet_frames.append(np.asarray(Image.fromarray(comp).resize((320, 180), Image.BILINEAR)))
         result = {
@@ -215,6 +227,10 @@ def capture(
             "video_frames": frame_idx,
         }
     finally:
+        if r_main is not None:
+            r_main.close()
+        if r_head is not None:
+            r_head.close()
         world.close()
         if ffmpeg_proc is not None:
             if ffmpeg_proc.stdin is not None:
