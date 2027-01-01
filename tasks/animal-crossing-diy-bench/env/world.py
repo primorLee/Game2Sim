@@ -86,7 +86,7 @@ def _item_visual(name: str, hx: float, hy: float, hz: float) -> str:
             f'<geom name="{name}_lobe2" type="ellipsoid" pos="0.010 -0.008 0.002" euler="0.1 0.2 0.5" size="{hx * 0.72:.4f} {hy * 0.66:.4f} {hz * 0.78:.4f}" rgba="0.60 0.61 0.62 1" contype="0" conaffinity="0" mass="0" group="2"/>'
             f'<geom name="{name}_lobe3" type="ellipsoid" pos="-0.012 0.008 -0.002" euler="0 -0.15 -0.4" size="{hx * 0.64:.4f} {hy * 0.60:.4f} {hz * 0.70:.4f}" rgba="0.42 0.44 0.46 1" contype="0" conaffinity="0" mass="0" group="2"/>'
         )
-    if name.startswith("wood"):
+    if name.startswith("wood_"):
         return (
             f'<geom name="{name}_bark" type="cylinder" pos="0 0 0" euler="0 1.5708 0" size="{hz * 0.96:.4f} {hx * 0.96:.4f}" material="mat_bark" contype="0" conaffinity="0" mass="0" group="2"/>'
             f'<geom name="{name}_end_p" type="cylinder" pos="{hx * 0.94:.4f} 0 0" euler="0 1.5708 0" size="{hz * 0.76:.4f} 0.003" rgba="0.84 0.68 0.46 1" contype="0" conaffinity="0" mass="0" group="2"/>'
