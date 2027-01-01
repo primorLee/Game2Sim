@@ -23,10 +23,9 @@ from env.level import make  # noqa: E402
 from env.scene import build  # noqa: E402
 
 VIEWS = {  # the point it looks at, from the doorway; distance, direction, and height angle in degrees
-    "hall": ((-0.35, 0, 0.6), 3.1, 38, -20),
-    "above": ((-0.15, 0, 0.5), 3.4, -42, -38),
-    "lamps": ((-0.6, 0, 1.4), 7.5, 30, -12),
     "room": ((-0.7, 0, 0.2), 11.5, 90, -58),
+    "handle": ((-0.65, 0, 0.92), 1.0, 30, -18),
+    "work": ((-0.9, 0, 0.5), 3.3, 50, -22),
 }
 WIDE, HIGH = 1280, 720
 
