@@ -12,9 +12,8 @@ def describe(seed):
     points = list(positions.values())
     separation = min(math.dist(a, b) for a, b in zip(points, points[1:]))
     problems = []
-    if any(abs(a[0] - b[0]) < 0.18 and abs(a[1] - b[1]) < 0.18
-           for a, b in zip(points, points[1:])):
-        problems.append("Pickup row has overlapping cartons")
+    if any(abs(a[1] - b[1]) <= 0.14 + 0.09 for a, b in zip(points, points[1:])):
+        problems.append("Chassis may push a neighboring carton")
     if any(abs(y) + 0.09 >= 0.82 for _, y, _ in points):
         problems.append("Direct route may clip the divider")
     return {"layout": positions, "min_spacing_m": round(separation, 4), "problems": problems}

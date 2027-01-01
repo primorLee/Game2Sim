@@ -68,15 +68,16 @@ class World:
 
     def create_robot(self):
         b = self.b
-        base = b.createCollisionShape(p.GEOM_BOX, halfExtents=(0.23, 0.17, 0.105))
+        # A 0.28 m chassis clears adjacent cartons even at maximum opposing jitter.
+        base = b.createCollisionShape(p.GEOM_BOX, halfExtents=(0.23, 0.14, 0.105))
         palm = b.createCollisionShape(p.GEOM_BOX, halfExtents=(0.14, 0.047, 0.021))
         jaw = self.shapes((0.014, 0.065, 0.062), (0.73, 0.87, 0.91, 1))
         base_visual = b.createVisualShapeArray(
             shapeTypes=[p.GEOM_BOX] * 6,
-            halfExtents=[(0.23, 0.17, 0.105), (0.045, 0.06, 0.22)]
-                        + [(0.058, 0.042, 0.065)] * 4,
+            halfExtents=[(0.23, 0.12, 0.105), (0.045, 0.06, 0.22)]
+                        + [(0.058, 0.025, 0.065)] * 4,
             visualFramePositions=[(0, 0, 0), (0.12, 0, 0.24)]
-                                 + [(x, y, -0.073) for x in (-0.14, 0.14) for y in (-0.174, 0.174)],
+                                 + [(x, y, -0.073) for x in (-0.14, 0.14) for y in (-0.115, 0.115)],
             rgbaColors=[(0.12, 0.44, 0.68, 1), (0.16, 0.36, 0.48, 1)]
                        + [(0.06, 0.10, 0.14, 1)] * 4)
         palm_visual = b.createVisualShapeArray(

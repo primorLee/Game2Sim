@@ -11,7 +11,6 @@ from env.world import HZ
 
 FRAME_RATE = 15
 VIDEO_INTERVAL = 32
-SPEED = FRAME_RATE * VIDEO_INTERVAL / HZ
 
 
 def sample(world, game):
@@ -30,7 +29,7 @@ def sample(world, game):
             "score": len(game.delivered)}
 
 
-def make_frame(world, game, plan, seed):
+def make_frame(world, game, plan, seed, speed):
     from PIL import Image, ImageDraw, ImageFont
 
     def image(width, height, overhead):
@@ -42,9 +41,10 @@ def make_frame(world, game, plan, seed):
     draw.rectangle((0, 0, 1280, 66), fill="#10212d")
     status = "Complete" if game.completed else "Time up" if game.timed_out else "Loading"
     font = ImageFont.load_default(size=23)
-    draw.text((24, 19), f"{plan}    seed {seed}    {SPEED:g}x", fill="white", font=font)
+    draw.text((24, 19), f"{plan}    seed {seed}    {speed:g}x", fill="white", font=font)
+    clock = f"{game.seconds:.1f} s" if "deadline" in game.rules_off else f"{game.seconds:.1f}/{DEADLINE_S} s"
     draw.text((760, 19), f"{len(game.delivered)}/{game.count} boxes   "
-                         f"{game.seconds:.1f}/{DEADLINE_S} s   {status}", fill="white", font=font)
+                         f"{clock}   {status}", fill="white", font=font)
     draw.rectangle((960, 476, 1264, 695), fill="#10212d")
     draw.text((969, 481), "Robot camera", fill="white", font=ImageFont.load_default(size=16))
     frame.paste(image(288, 180, False), (968, 507))
@@ -67,8 +67,13 @@ def capture(plan, seed, trace, video, *, count=5, rules_off=()):
     def observe(world, game):
         if recording and (game.tick % 6 == 0 or game.over):
             print(json.dumps(sample(world, game), separators=(",", ":")), file=recording)
-        if writer and (game.tick % VIDEO_INTERVAL == 0 or game.over):
-            frame = make_frame(world, game, plan, seed)
+        if not writer:
+            return
+        unloading = game.events and game.events[-1]["event"] == "place"
+        near_timeout = "deadline" not in game.rules_off and game.seconds >= DEADLINE_S - 2
+        interval = HZ // FRAME_RATE if unloading or near_timeout else VIDEO_INTERVAL
+        if game.tick % interval == 0 or game.over:
+            frame = make_frame(world, game, plan, seed, interval * FRAME_RATE / HZ)
             for _ in range(FRAME_RATE if game.over else 1):
                 writer.send(frame)
 
