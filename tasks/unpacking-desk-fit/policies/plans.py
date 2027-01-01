@@ -3,6 +3,7 @@ from env.layout import COLUMNS, DESK_Y, NAMES, assignments, nearest
 
 
 def unpack(scene, order, hold_last=False):
+    yield "open",
     for name, slot in zip(NAMES, order):
         yield "travel", *scene["starts"][name]
         yield "lower",

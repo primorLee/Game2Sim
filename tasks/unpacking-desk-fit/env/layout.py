@@ -3,7 +3,8 @@ import itertools
 import random
 
 NAMES = ("memo", "folio", "pencil_tin", "sketchbook", "journal")
-# Dimensions (m) in fixed orientation. Objects share a 0.10 m height.
+# Box envelopes in metres. Sleeves and covers are included.
+HEIGHTS = dict(zip(NAMES, (.044, .054, .049, .038, .042)))
 SIZES = dict(zip(NAMES, ((.084, .074), (.157, .140), (.082, .190), (.126, .105), (.105, .142))))
 PADS = ((.110, .101), (.190, .169), (.098, .218), (.155, .129), (.132, .167))
 COLUMNS = (-.72, -.36, 0, .36, .72)

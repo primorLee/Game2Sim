@@ -20,17 +20,21 @@ class PublishedRuns(unittest.TestCase):
             with self.subTest(seed=row["seed"]):
                 recording = TASK / "results/games" / f"win-{row['seed']}.jsonl.gz"
                 lifted = set()
+                pressed = opened = False
                 with gzip.open(recording, "rt", encoding="utf-8") as stream:
                     for line in stream:
                         frame = json.loads(line)
                         if "result" in frame:
                             break
+                        pressed |= frame["cover_contact_n"] > .01
+                        opened |= pressed and frame["opened"] and frame["cover"][0] > .38
                         for name, (xyz, _) in frame["poses"].items():
                             if xyz[2] <= .17 or name in frame["on_table"]:
                                 continue
                             contacts = {link for link, force in frame["finger_forces"][name] if force > 0}
                             if {3, 4}.issubset(contacts):
                                 lifted.add(name)
+                self.assertTrue(opened)
                 self.assertEqual(lifted, set(NAMES))
                 result = frame["result"]
                 self.assertTrue(result["completed"])

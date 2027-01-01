@@ -22,6 +22,7 @@ class Validation(unittest.TestCase):
 
     def test_allow_anywhere_still_requires_unpacking_and_release(self):
         game = Puzzle(["case"], ["fit"])
+        game.opened = True
         for _ in range(DWELL):
             game.evaluate({"case": (True, None, False)})
         self.assertFalse(game.valid)

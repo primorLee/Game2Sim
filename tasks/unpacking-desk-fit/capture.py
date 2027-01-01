@@ -20,6 +20,10 @@ def sample(session):
         "tick": game.tick,
         "joints": [b.getJointState(world.robot, i)[:2] for i in range(5)],
         "targets": world.target,
+        "cover": b.getJointState(world.lid, 0)[:2],
+        "cover_contact_n": sum(c[9] for c in b.getContactPoints(world.lid, world.robot)),
+        "opened": game.opened,
+        "action": next((e for e in reversed(game.events) if "args" in e), None),
         "poses": {name: b.getBasePositionAndOrientation(body) for name, body in world.items.items()},
         "finger_forces": {name: [(c[4], c[9]) for c in b.getContactPoints(body, world.robot)]
                           for name, body in world.items.items()},

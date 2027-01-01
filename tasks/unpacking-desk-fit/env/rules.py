@@ -13,6 +13,7 @@ class Puzzle:
         self.tick = 0
         self.dwell = {name: 0 for name in names}
         self.valid = set()
+        self.opened = False
         self.events = []
         self.outcome = "playing"
 
@@ -42,7 +43,7 @@ class Puzzle:
             self.event("revoked", item=name, count=len(self.valid))
 
     def finish(self, submit=False):
-        if len(self.valid) == len(self.names):
+        if self.opened and len(self.valid) == len(self.names):
             self.outcome = "complete"
         elif submit:
             self.outcome = "incomplete"

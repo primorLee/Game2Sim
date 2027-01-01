@@ -48,11 +48,21 @@ class Session:
             if self.observe:
                 self.observe(self)
             return
+        if tool == "open":
+            # Position the finger pads behind the handle, push toward the front stop, lift clear.
+            for primitive in [("lift",), ("travel", 0, -.122), ("engage",),
+                              ("travel", 0, -.572), ("lift",)]:
+                if game.outcome == "playing":
+                    self.advance(*primitive)
+            return
         ticks = world.action(tool, *args)
         game.event(tool, args=list(args))
         for _ in range(ticks):
             world.b.stepSimulation()
             game.tick += 1
+            if not game.opened and world.cover_position() > .38:
+                game.opened = True
+                game.event("opened", stroke_m=round(world.cover_position(), 5))
             game.evaluate({name: read(world, body) for name, body in world.items.items()})
             game.finish()
             if self.observe:
