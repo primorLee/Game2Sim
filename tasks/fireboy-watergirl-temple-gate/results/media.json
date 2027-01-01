@@ -6,13 +6,30 @@
     "codec": "h264",
     "pixel_format": "yuv420p",
     "faststart": true,
-    "bytes": 64065758,
-    "frames": 1629,
-    "seconds": 67.875,
-    "checks": 1629,
-    "max_hud_mae": 3.879,
-    "min_inset_std": 44.448,
-    "sha256": "cfd5cd595c63399bbe413fc8a6723b302ff2317c26cde86fff748234fa098d5e"
+    "constant_frame_timestamps": true,
+    "audio_streams": 0,
+    "bytes": 152954856,
+    "frames": 3225,
+    "seconds": 134.375,
+    "checks": 3225,
+    "individually_verified_marks": 80625,
+    "shots": 41,
+    "camera_pairs": {
+      "hh": 2548,
+      "wh": 113,
+      "ww": 355,
+      "hw": 209
+    },
+    "min_main_std": 37.259,
+    "max_hud_mae": 1.831,
+    "max_ticker_mae": 4.243,
+    "max_lens_label_mae": 2.711,
+    "max_map_mae": 1.33,
+    "max_pose_mae": 6.0,
+    "max_inset_mae": 0.917,
+    "min_inset_std": 40.31,
+    "lens_grid_sha256": "fdb1b59774f0f94be547cd8567716034fcce7f7fdf6db41c31a04f28e38dd5e9",
+    "sha256": "22086eb4ae9293166cf7894ccbdd4df9dbf39e86886d9a1ecf2b6c6aab22d3e8"
   },
   "lose.mp4": {
     "width": 1280,
@@ -21,43 +38,64 @@
     "codec": "h264",
     "pixel_format": "yuv420p",
     "faststart": true,
-    "bytes": 26253638,
-    "frames": 578,
-    "seconds": 24.083333,
-    "checks": 578,
-    "max_hud_mae": 3.756,
-    "min_inset_std": 48.253,
-    "sha256": "39a8e692269cda3a37e649b444294777a754dd738c903bbec452c9e6f0479bc5"
+    "constant_frame_timestamps": true,
+    "audio_streams": 0,
+    "bytes": 31382826,
+    "frames": 697,
+    "seconds": 29.041667,
+    "checks": 697,
+    "individually_verified_marks": 17425,
+    "shots": 9,
+    "camera_pairs": {
+      "hh": 624,
+      "wh": 3,
+      "ww": 68,
+      "hw": 2
+    },
+    "min_main_std": 40.758,
+    "max_hud_mae": 2.246,
+    "max_ticker_mae": 3.26,
+    "max_lens_label_mae": 2.461,
+    "max_map_mae": 1.144,
+    "max_pose_mae": 5.215,
+    "max_inset_mae": 0.611,
+    "min_inset_std": 42.426,
+    "lens_grid_sha256": "194c3f713acae9c4dd962c89cc634537e58fae1e20145966d3cff301a2f952b5",
+    "sha256": "dfd72ad3609ac64225109b3ab3a375da2c483ece3b871a265d9f11a30da969e4"
   },
   "issue_01_whole_scene.png": {
     "width": 1280,
     "height": 720,
-    "bytes": 1674679,
-    "sha256": "b7d64aa38abf512a41964f4ad4a4b19c64cdb2e1ce7b602490cd25f37ad008ef"
+    "bytes": 1701469,
+    "sha256": "12676629e6d72dc8316f15db04942924ce87e3d5b83b4313815a71fea57bc2c6"
   },
   "issue_02_objects_closeup.png": {
     "width": 1280,
     "height": 720,
-    "bytes": 1712078,
-    "sha256": "574f5154beb9b5d299eca288721b806173acffbcfa7b355e4a25d2b89052885d"
+    "bytes": 1723249,
+    "sha256": "2020e025920c9073cf308d0567fde2072623b56aeca75471d7670a74616a07b4"
   },
   "issue_03_robot_at_work.png": {
     "width": 1280,
     "height": 720,
-    "bytes": 1642926,
-    "sha256": "9ff1695ec54e632d0ffce5f84a3f2bb364d4264c576554d0aeb384cb06fe91fd"
+    "bytes": 1670077,
+    "sha256": "40d839b9d4f71168e77f41da92e1571972be0af2e40e7c0de7ddeae56fa0a29a"
   },
   "issue_04_robot_camera.png": {
     "width": 1280,
     "height": 720,
-    "bytes": 1578075,
-    "sha256": "244eb13c34148a1438890fa2ddcf667f7b3b4217abe5b822eb20ac5cef9f79c7"
+    "bytes": 1509482,
+    "sha256": "939bf29a2f5f3ae3a834f936fc8ff58b3590981095e02b2f8eea45d14d31827b",
+    "native_pixel_hashes_verified": 4,
+    "time_s": 47.3,
+    "live_checkpoints": 15
   },
   "win.webp": {
-    "width": 576,
-    "height": 324,
-    "frames": 87,
-    "bytes": 1918644,
-    "sha256": "cb98b44c82a6732098c3d903d3267e2668489b5215e6c0d4ff4f7631c4f36ea9"
+    "max_excerpt_mae": 4.464,
+    "width": 736,
+    "height": 414,
+    "frames": 110,
+    "bytes": 3730630,
+    "sha256": "cdc69ed6b4c49412090e368df31dcf688399b0e25031c94205d27ab6448edd12"
   }
 }

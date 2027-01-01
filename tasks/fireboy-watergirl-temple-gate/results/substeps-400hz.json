@@ -1,0 +1,59 @@
+{
+  "revision": "8c6ec6d5242cd21cffb4d5b5173b93549704390c",
+  "seed": 20,
+  "physics_dt": 0.0025,
+  "seconds": 198.7725,
+  "steps": 79509,
+  "carries": {
+    "red_gem_1": {
+      "from_s": 5.68,
+      "until_s": 47.5425,
+      "bilateral_steps": 16745,
+      "min_pad_N": 2.5221,
+      "max_slip_mm": 0.04248,
+      "peak_at_s": 47.5125
+    },
+    "blue_gem_1": {
+      "from_s": 5.61,
+      "until_s": 47.3025,
+      "bilateral_steps": 16677,
+      "min_pad_N": 2.49771,
+      "max_slip_mm": 0.170663,
+      "peak_at_s": 45.7225
+    },
+    "red_gem_2": {
+      "from_s": 76.2,
+      "until_s": 95.7425,
+      "bilateral_steps": 7817,
+      "min_pad_N": 2.44168,
+      "max_slip_mm": 0.022794,
+      "peak_at_s": 95.21
+    },
+    "blue_gem_2": {
+      "from_s": 76.85,
+      "until_s": 96.5925,
+      "bilateral_steps": 7897,
+      "min_pad_N": 2.54276,
+      "max_slip_mm": 0.098964,
+      "peak_at_s": 96.285
+    },
+    "red_gem_3": {
+      "from_s": 119.48,
+      "until_s": 191.1025,
+      "bilateral_steps": 28649,
+      "min_pad_N": 2.47702,
+      "max_slip_mm": 0.186365,
+      "peak_at_s": 127.96
+    },
+    "blue_gem_3": {
+      "from_s": 147.02,
+      "until_s": 191.2525,
+      "bilateral_steps": 17693,
+      "min_pad_N": 2.37564,
+      "max_slip_mm": 0.319435,
+      "peak_at_s": 188.94
+    }
+  },
+  "shared_motor_samples": 24492,
+  "max_hand_frame_disagreement_m": 1.827162357754956e-15
+}
