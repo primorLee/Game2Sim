@@ -6,6 +6,7 @@ file by length and checksum. Downloads have no part in the physics.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import io
 import json
@@ -40,7 +41,7 @@ def load(url: str) -> bytes:
     for wait in WAITS:
         time.sleep(wait)
         try:
-            with urlopen(Request(url, headers=AGENT), timeout=260) as answer:
+            with urlopen(Request(url, headers=AGENT), timeout=60) as answer:
                 return answer.read()
         except (OSError, HTTPException) as error:
             trouble = error
@@ -85,11 +86,43 @@ def pack(name: str) -> None:
     image.save(folder / "arm.png")
 
 
+def verify(lists):
+    """Check every input, including the complete relative URI graph of each glTF."""
+    files = 0
+    models = 0
+    for group in lists.values():
+        for asset in group:
+            pinned = {path: (size, md5) for _, specs in asset["downloads"] for path, size, md5, _ in specs}
+            for path, (size, md5) in pinned.items():
+                if not here(path, size, md5):
+                    raise ValueError(f"missing or changed input: {path}")
+                files += 1
+            for path in pinned:
+                if not path.endswith(".gltf"):
+                    continue
+                models += 1
+                scene = json.loads((ROOT / path).read_bytes())
+                for item in scene["buffers"] + scene.get("images", []):
+                    ref = (Path(path).parent / item["uri"]).as_posix()
+                    if ref not in pinned:
+                        raise ValueError(f"{path} references unpinned file {ref}")
+    return files, models
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify", action="store_true", help="offline check of all pinned inputs, no writes")
+    args = parser.parse_args()
     lists = json.loads(LISTS.read_text(encoding="utf-8"))
+    if args.verify:
+        files, models = verify(lists)
+        print(f"Verified {files} files by size and MD5, including {models} complete glTF models.")
+        return 0
     assets = [asset for kind in lists for asset in lists[kind]]
     done, failed, pool = 0.0, [], ThreadPoolExecutor(AT_ONCE)
-    print(f"{len(assets)} assets, {sum(asset['megabytes'] for asset in assets):.0f} MB, into {ROOT}", flush=True)
+    print(
+        f"{len(assets)} assets, {sum(asset['megabytes'] for asset in assets):.0f} MB, into {ROOT}", flush=True
+    )
     jobs = {pool.submit(fetch, asset): asset for asset in assets}
     try:
         for k, job in enumerate(as_completed(jobs), 1):
@@ -117,7 +150,8 @@ def main() -> int:
             sep="\n  ",
         )
         return 1
-    print("Everything is here.")
+    files, models = verify(lists)
+    print(f"Verified {files} files and {models} glTF models.")
     return 0
 
 

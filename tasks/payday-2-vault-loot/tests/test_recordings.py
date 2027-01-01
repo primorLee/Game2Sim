@@ -34,7 +34,7 @@ class Logs(unittest.TestCase):
             rows = {r["condition"]: r for r in csv.DictReader(f) if r["seed"] == "0" and r["trial"] == "0"}
         for kind in ("win", "lose"):
             path = TASK / "results/games" / f"{kind}-0.json.gz"
-            self.assertLess(path.stat().st_size, 10_000_000)
+            self.assertLess(path.stat().st_size, 5_000_000)
             data = read(path)
             frames, r = data["frames"], data["report"]
             row = rows[kind]
@@ -59,7 +59,7 @@ class Logs(unittest.TestCase):
             )
             edit = Edit(track)
             edit_frames = list(edit.times(24))
-            self.assertLess(len(edit_frames) + 2 * 24, 300 * 24)
+            self.assertLessEqual(len(edit_frames) + 2 * 24, 180 * 24)
             self.assertEqual(edit_frames[0][0], 0)
             self.assertEqual(edit_frames[-1], (r["seconds"], 1))
             for i, (t, speed) in enumerate(edit_frames[:-1]):

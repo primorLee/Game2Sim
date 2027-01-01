@@ -20,7 +20,7 @@ from env.shapes import (
     rounded_block,
     turned,
 )
-from env.stuff import ROOT, real, scan
+from env.stuff import ROOT, real
 
 STEEL = real("Metal009", "a2a6aa", rough=0.34, metal=0.95, wide=0.75, bump=0.42)
 SATIN = real("Metal009", "888e92", rough=0.39, metal=0.90, wide=0.47, bump=0.50)
@@ -127,9 +127,6 @@ class Parts(list):
 
     def put(self, model, xyz, yaw=0.0, lean=0.0, roll=0.0):
         self.extend(placed(model, xyz, yaw, lean, roll))
-
-    def plant(self, at, high):
-        self.put(scan("potted_plant_02", (None, None, high), back=False), at)
 
     def done(self):
         return merged(self)

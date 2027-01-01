@@ -1,6 +1,6 @@
 """Render a full trial, including both native camera feeds, with an external HUD.
 
-Video encoder adapted from the Game2Sim kitchen benchmark (Apache-2.0).
+Dashboard inspired by Game2Sim Arctic Station (Apache-2.0).
 """
 
 import argparse
@@ -27,6 +27,8 @@ def encoder(path, fps):
         "-loglevel",
         "error",
         "-y",
+        "-filter_threads",
+        "1",
         "-f",
         "rawvideo",
         "-pix_fmt",
@@ -63,38 +65,39 @@ def encoder(path, fps):
     draft.replace(path)
 
 
+FILM_CAMERAS = {**CAMERAS, "overview": (1280, 800)}
 CUTAWAYS = {"survey", "opening", "lane", "cross"}
 
 
 def frames(edit, projector, times, settle):
-    """Cache one shot of native PiP before taking the external section.
+    """Both native sensors always see the complete building at the same time.
 
-    The fixed wall remains in *every* mounted view. Only the architectural
-    overview cameras may look in through the service side of the building.
+    For a section, render their frames with all solids visible before making
+    the external pass. Only one cut is held in memory at a time.
     """
     from itertools import groupby
 
     for cut, group in groupby(times, key=lambda sample: edit.scene(sample[0])[0]):
         shot = list(group)
-        name = edit.cuts[cut][1]
-        section = name in CUTAWAYS
+        section = edit.cuts[cut][1] in CUTAWAYS
         native = []
         if section:
-            for j, (t, rate) in enumerate(shot):
-                lens = "robot_" + edit.scene(t)[2]
-                img = projector.show(edit.track.sample(t), None, settle if j else max(32, settle))
-                native.append(img[lens])
+            for j, (t, _) in enumerate(shot):
+                images = projector.show(edit.track.sample(t), None, settle if j else max(32, settle))
+                native.append({key: images[key] for key in ("robot_head", "robot_wrist")})
             facade(projector, False)
-        for j, (t, rate) in enumerate(shot):
-            _, view, eye = edit.scene(t)
-            frame = edit.track.sample(t)
-            samples = max(settle, 54 if cut == 0 else 25) if not j else settle
-            views = projector.show(frame, view, samples)
+        try:
+            for j, (t, rate) in enumerate(shot):
+                _, view = edit.scene(t)
+                frame = edit.track.sample(t)
+                samples = max(settle, 54 if cut == 0 else 25) if not j else settle
+                views = projector.show(frame, view, samples)
+                if section:
+                    views.update(native[j])
+                yield t, cut, composite(views, frame, edit.track, rate)
+        finally:
             if section:
-                views["robot_" + eye] = native[j]
-            yield (t, cut, eye, composite(views, frame["hud"], edit.track, eye, rate))
-        if section:
-            facade(projector, True)
+                facade(projector, True)
 
 
 def storyboard(edit, projector, out, settle=24):
@@ -103,7 +106,7 @@ def storyboard(edit, projector, out, settle=24):
     shots = [0.0] + [(s + e) * 0.5 for s, e in zip(edit.starts, edit.starts[1:] + [edit.track.end])]
     shots.append(edit.track.end)
     times = [(t, edit.rate(t)) for t in shots]
-    for i, (t, cut, eye, image) in enumerate(frames(edit, projector, times, settle)):
+    for i, (t, cut, image) in enumerate(frames(edit, projector, times, settle)):
         name = edit.cuts[cut][1]
         tag = f"{i:02d}_{name}_{t:.2f}"
         print(tag, flush=True)
@@ -124,13 +127,13 @@ def film(edit, projector, path, times, fps, settle):
     previous = None
     tail = 0
     with encoder(path, fps) as pipe:
-        for n, (t, cut, eyes, frame) in enumerate(frames(edit, projector, times, settle)):
+        for n, (t, cut, frame) in enumerate(frames(edit, projector, times, settle)):
             rgb = frame.tobytes()
             pipe.write(rgb)
             if n % 50 == 0 or cut != previous:
                 elapsed = time.monotonic() - beginning
                 print(
-                    f"{n + 1}/{len(times)}  t={t:.3f}  {edit.cuts[cut][1]}  {eyes}  "
+                    f"{n + 1}/{len(times)}  t={t:.3f}  {edit.cuts[cut][1]}  "
                     f"{elapsed:.1f}s elapsed, {(n + 1) / elapsed:.2f} fps",
                     flush=True,
                 )
@@ -165,7 +168,7 @@ def main():
     stop = None if args.duration is None else args.start + args.duration
     times = list(edit.times(args.fps, args.start, stop, args.realtime))
     name = args.name or args.record.name.split("-")[0]
-    projector = Projection(track.layout, CAMERAS, args.samples)
+    projector = Projection(track.layout, FILM_CAMERAS, args.samples)
     if args.storyboard:
         storyboard(edit, projector, args.out, max(args.settle, 18))
     else:

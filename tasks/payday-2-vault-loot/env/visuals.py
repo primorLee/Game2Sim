@@ -11,6 +11,7 @@ from env.cameras import (
     WRIST_TURN,
     looking,
 )
+from env.dressing import dressing
 from env.isaac.robot import FINGER_PATHS
 from env.isaac.security import CCTV, DOOR
 from env.isaac.security import ROOT as SECURITY
@@ -47,6 +48,9 @@ def lighting(draw, l):
     at = (10.485, l["pivot"][1] - 0.22 * m, 1.77)
     draw.panel("/World/Light/Handle", at, 0.24, 0.38, (1, 0.786, 0.564), 2170, looking(at, l["pivot"]))
     draw.panel("/World/Light/Teller", (7.45, 2.72 * m, 2.38), 5.53, 0.104, (1, 0.82, 0.625), 2180)
+    draw.panel("/World/Light/Counter", (7.45, 3.088 * m, 2.345), 5.33, 0.145, (1.0, 0.846, 0.678), 2470)
+    for i, (x, y, z, width) in enumerate(((2.223, 3.055, 2.486, 2.0), (13.597, 3.08, 1.862, 2.4))):
+        draw.panel(f"/World/Light/Rack{i}", (x, y * m, z), width, 0.052, (0.773, 0.888, 1.0), 1630)
     for i, x in enumerate((0.30, 2.15, 3.76)):
         for j, y in enumerate((-2.09, 0.46, 2.83)):
             draw.panel(f"/World/Light/Dock{i}_{j}", (x, y, 3.371), 0.156, 1.26, (0.58, 0.775, 1.0), 2650)
@@ -62,6 +66,9 @@ def optics(draw):
     draw.model(base + "/head", housing.head_model(), EYE, quat_of(HEAD_TURN))
     draw.model(hand + "/bracket", housing.wrist_adapter())
     draw.model(hand + "/lens", housing.lens_model(), WRIST_EYE + 0.014 * WRIST_TURN[:, 2], quat_of(WRIST_TURN))
+    # Flush task light at the three existing LEDs on the wrist bracket.
+    lamp = WRIST_EYE + WRIST_TURN @ (0.0, 0.0215, 0.0085)
+    draw.panel(hand + "/task_light", lamp, 0.024, 0.006, (0.90, 0.95, 1.0), 8500, WRIST_TURN)
     for path, sign in zip(FINGER_PATHS, (-1, 1)):
         pad = Parts()
         pad.box(RUBBER, (0, sign * 0.0015, 0.042), (0.014, 0.0015, 0.014), 0.0014)
@@ -91,6 +98,7 @@ class Bank:
             architecture.vault,
             loading.loading,
             loading.panel_van,
+            dressing,
             equipment.laser_gate,
         ):
             draw.model("/World/interior/" + f.__name__, f(layout))

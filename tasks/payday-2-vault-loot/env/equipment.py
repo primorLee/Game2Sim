@@ -33,6 +33,8 @@ X = (1, 0, 0)
 Y = (0, 1, 0)
 WEST = (-1, 0, 0)
 NYLON = real("rough_linen", "383a3b", rough=0.79, wide=0.29, bump=0.75)
+GRIP = real("denim_fabric", "596675", rough=0.65, wide=0.09, bump=0.74)
+THREAD = paint("dca862", rough=0.70)
 SEAM = real("denim_fabric", "525453", rough=0.72, wide=0.12, bump=0.61)
 TRIM = real("leather_white", "252628", rough=0.53, wide=0.17, bump=0.52)
 
@@ -116,12 +118,14 @@ def duffel(index):
         p.box(TRIM, (s * 0.060, 0, 0.181), (0.009, 0.022, 0.028), 0.006)
         p.box(NYLON, (0, s * 0.124, 0.087), (0.055, 0.0018, 0.022), 0.001)
         p.label("C A S H   /   0" + str(index + 1), (0, s * 0.1264, 0.088), 0.011, PAPER, 0 if s < 0 else pi)
-    p.box(NYLON, (0, 0, GRIP_Z), (0.066, 0.027, 0.019), 0.009)
+    p.box(GRIP, (0, 0, GRIP_Z), (0.066, 0.027, 0.019), 0.009)
     for x in (-0.057, 0.057):
         p.box(TRIM, (x, 0, GRIP_Z), (0.006, 0.0277, 0.0197), 0.005)
-        p.line(SEAM, [(x, -0.019, GRIP_Z + 0.02), (x, 0.019, GRIP_Z + 0.02)], 0.00065)
+        p.line(THREAD, [(x, -0.019, GRIP_Z + 0.02), (x, 0.019, GRIP_Z + 0.02)], 0.00065)
     for y in (-0.020, 0.020):
-        p.line(SEAM, [(-0.05, y, GRIP_Z + 0.019), (0.05, y, GRIP_Z + 0.019)], 0.0008)
+        for i in range(16):
+            x = -0.049 + i * 0.0062
+            p.line(THREAD, [(x, y, GRIP_Z + 0.019), (x + 0.0046, y, GRIP_Z + 0.019)], 0.00058)
     p.box(YELLOW, (-0.198, 0.006, 0.072), (0.001, 0.046, 0.013))
     p.label(f"M D   7 4 0 {index + 1}", (-0.1994, 0.006, 0.072), 0.0095, BLACK, FACING_WEST)
     return p.done()

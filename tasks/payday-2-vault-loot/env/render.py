@@ -9,7 +9,9 @@ from PIL import Image
 
 from env.bank_env import CAMERAS
 from env.cameras import looking
+from env.layout import door_box, walls
 from env.recording import read
+from env.security import observers
 
 
 class Track:
@@ -17,6 +19,7 @@ class Track:
         self.frames = data["frames"]
         self.times = [f["t"] for f in self.frames]
         self.layout = data["report"]["start"]["layout"]
+        self.solids = tuple(b for _, b in walls(self.layout) if b[2] < 1.6)
         self.end = self.times[-1]
         self.seed = data["seed"]
         self.plan = data["plan"]
@@ -38,7 +41,14 @@ class Track:
         p = p0 * (1 - u) + p1 * u
         p[:, 3:] /= np.linalg.norm(p[:, 3:], axis=1)[:, None]
         hud = dict(a["hud"], clock=t)
-        if b["hud"]["detection"] > hud["detection"]:
+        q, watch = between("q"), between("security")
+        shutter = door_box(self.layout, self.layout["mirror"] * watch[3])
+        # Preserve the measured samples. Between them use the same moving
+        # optical centres and solid clipping as the map, including the shutter.
+        vision = observers(self.layout, q[:2], watch[:3], watch[4], (*self.solids, shutter), watch[-1])
+        if not any(vision):
+            hud["detection"] = 0.0
+        elif b["hud"]["detection"] > hud["detection"]:
             hud["detection"] += u * (b["hud"]["detection"] - hud["detection"])
         # Discrete changes occur at the physics event, even when that falls
         # between two state samples. Use the score that physics reported.
@@ -46,7 +56,16 @@ class Track:
             if a["t"] < e["t"] <= t and e["event"] in ("vault_opened", "bag_secured"):
                 for key in ("opened", "score", "benchmark", "bags"):
                     hud[key] = b["hud"][key]
-        return {**a, "q": between("q"), "security": between("security"), "bodies": p, "t": t, "hud": hud}
+        return {
+            **a,
+            "q": q,
+            "security": watch,
+            "grip": between("grip"),
+            "bodies": p,
+            "vision": vision,
+            "t": t,
+            "hud": hud,
+        }
 
 
 class Projection:
@@ -60,6 +79,8 @@ class Projection:
 
         self.world = World(layout, cameras, samples=samples)
         self.draw = self.world.draw
+        width, height = cameras["overview"]
+        self.aspect = width / height
 
     def show(self, frame, view, settle):
         import torch
@@ -72,7 +93,7 @@ class Projection:
         w.bank.update(frame["hud"])
         if view is not None:
             eye, at, fov = view[:3]
-            self.draw.camera("/World/Overview", eye, looking(eye, at), fov, 16 / 9)
+            self.draw.camera("/World/Overview", eye, looking(eye, at), fov, self.aspect)
             self.draw.focus(
                 "/World/Overview", np.linalg.norm(np.subtract(eye, at)), view[3] if len(view) > 3 else 0.0
             )
@@ -82,7 +103,7 @@ class Projection:
 def survey(l):
     """Architectural cross section from outside the service facade."""
     m = l["mirror"]
-    return (6.017, -7.76 * m, 2.117), (6.091, -0.85 * m, 1.44), 57.5
+    return (6.12, -8.08 * m, 2.27), (6.15, -0.61 * m, 1.276), 56
 
 
 def facade(projector, visible):
@@ -93,10 +114,14 @@ def facade(projector, visible):
 
 
 def camera_times(track):
-    """Two measured states on the approaches to the lever and the first lift."""
+    """Two measured bilateral contacts on the lever and the first bag."""
     grasp = next(e["t"] for e in track.events if e.get("action") == "grasp bag_1")
     lever = next(e["t"] for e in track.events if e["event"] == "vault_opened")
-    return [min(track.times, key=lambda t: abs(t - at)) for at in (lever - 0.630, grasp - 0.95)]
+    times = []
+    for goal, at in (("vault_lever", lever - 0.63), ("bag_1", grasp + 1.47)):
+        contacts = (f["t"] for f in track.frames if goal in f["bilateral_contact"])
+        times.append(min(contacts, key=lambda t: abs(t - at)))
+    return times
 
 
 def stills(track, projector, out, settle):
@@ -131,7 +156,7 @@ def stills(track, projector, out, settle):
     for u, frame in [(0, switch), (642, gate)]:
         plate.paste(Image.fromarray(frame).resize((638, 359), Image.Resampling.LANCZOS), (u, 361))
     write("issue_02_objects_closeup", plate)
-    angle = ((x - 2.269, y - 1.914 * m, 1.083), (x - 0.5, y + 0.07 * m, 0.696), 45)
+    angle = ((x - 2.20, y - 1.904 * m, 1.141), (x - 0.54, y + 0.35 * m, 0.727), 48)
     work = shot(lift + 0.523, angle)["overview"]
     write("issue_03_robot_at_work", work)
     pairs = []

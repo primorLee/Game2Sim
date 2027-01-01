@@ -14,13 +14,16 @@ from env.shots import Edit
 # Simulation time windows in the complete seed-zero edit, in chronological order.
 RANGES = (
     (0.38, 2.45),
+    (3.15, 4.92),
     (9.45, 11.76),
+    (12.04, 12.63),
     (21.73, 24.23),
     (24.67, 27.03),
     (38.52, 41.13),
     (51.19, 57.89),
     (71.55, 74.13),
-    (103.27, 105.28),
+    (150.15, 151.08),
+    (269.19, 270.59),
     (340.93, 342.79),
     (344.98, 346.73),
 )
@@ -33,7 +36,8 @@ def select_frames(movie, track, every=6):
         if i % every == 0 and any(a <= t <= b for a, b in RANGES)
     }
     indices.add(len(list(Edit(track).times(24))) - 1)
-    w, h = 640, 360
+    w, h = 896, 504
+    select = "+".join(f"eq(n,{i})" for i in sorted(indices))
     cmd = [
         "ffmpeg",
         "-nostdin",
@@ -41,10 +45,14 @@ def select_frames(movie, track, every=6):
         "error",
         "-threads",
         "4",
+        "-filter_threads",
+        "1",
         "-i",
         str(movie),
         "-vf",
-        f"scale={w}:{h}:flags=lanczos",
+        f"select='{select}',scale={w}:{h}:flags=lanczos",
+        "-fps_mode",
+        "passthrough",
         "-pix_fmt",
         "rgb24",
         "-f",
@@ -53,11 +61,8 @@ def select_frames(movie, track, every=6):
     ]
     frames = []
     with subprocess.Popen(cmd, stdout=subprocess.PIPE) as reader:
-        i = 0
         while buf := reader.stdout.read(w * h * 3):
-            if i in indices:
-                frames.append(Image.frombytes("RGB", (w, h), buf))
-            i += 1
+            frames.append(Image.frombytes("RGB", (w, h), buf))
         if reader.wait() or len(frames) != len(indices):
             raise ValueError("expected the complete 24 fps win film")
     return frames
@@ -65,7 +70,7 @@ def select_frames(movie, track, every=6):
 
 def encode(frames, out):
     """Use a fixed byte budget even if the renderer or libwebp changes."""
-    for width, quality in ((640, 80), (640, 65), (576, 57), (512, 54), (480, 44), (416, 38)):
+    for width, quality in ((896, 82), (896, 73), (832, 68), (768, 63), (704, 60), (640, 57)):
         some = [im.resize((width, width * 9 // 16), Image.Resampling.LANCZOS) for im in frames]
         data = BytesIO()
         some[0].save(
@@ -78,7 +83,7 @@ def encode(frames, out):
             duration=[142] * (len(some) - 1) + [1350],
             quality=quality,
         )
-        if data.tell() < 2_000_000:
+        if data.tell() < 4_000_000:
             out.parent.mkdir(exist_ok=True, parents=True)
             out.write_bytes(data.getvalue())
             print(f"{out}  {len(some)} frames  {width}px  quality {quality}  {data.tell()} bytes")

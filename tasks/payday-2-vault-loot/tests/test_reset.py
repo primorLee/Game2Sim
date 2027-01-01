@@ -111,6 +111,12 @@ class Physics(unittest.TestCase):
         self.assertLess(a["distance_to_centre"], half + 0.42)
 
     @unittest.skipUnless(os.environ.get("PD2_TEST_RGB") == "1", "set PD2_TEST_RGB=1 for live RTX")
+    def test_http_with_live_cameras(self):
+        result = child("http", "tests.probe", "http", "--render")
+        self.assertEqual(result["served"], result["hud"])
+        self.assertEqual(result["hud"]["clock"], 0.02)
+
+    @unittest.skipUnless(os.environ.get("PD2_TEST_RGB") == "1", "set PD2_TEST_RGB=1 for live RTX")
     def test_mounted_rgb_and_policy_boundary(self):
         a = child("live", "tests.probe", "idle", "--render")
         b = child("blind", "tests.probe", "idle")

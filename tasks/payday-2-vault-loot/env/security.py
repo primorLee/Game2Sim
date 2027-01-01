@@ -11,6 +11,7 @@ PAUSE = NUMBERS["guard_pause_s"][1]
 PERIOD = NUMBERS["cctv_period_s"][1]
 EYE_Z, TARGET_Z = 1.626, 0.22
 ACCEL_TIME = 0.28
+PITCH = {"guard": radians(16), "cctv": radians(29)}
 
 
 def beat(points):
@@ -68,7 +69,7 @@ def visible(which, eye, yaw, target, solids):
     length = (dx * dx + dy * dy + dz * dz) ** 0.5
     if length > NUMBERS[which + "_sight_m"][1]:
         return False
-    pitch = radians(16 if which == "guard" else 29)
+    pitch = PITCH[which]
     fwd = (dx * cos(yaw) + dy * sin(yaw)) * cos(pitch) - dz * sin(pitch)
     if fwd < length * cos(radians(NUMBERS[which + "_half_angle_deg"][1])):
         return False
@@ -76,10 +77,16 @@ def visible(which, eye, yaw, target, solids):
     return not any(ray_hits(eye, point, box) for box in solids)
 
 
-def observers(layout, xy, guard, camera_yaw, solids, rise=0.0):
+def viewpoints(layout, guard, camera_yaw, rise=0.0):
+    """World-space optical centres used by both the detector and review map."""
     x, y, angle = guard[:3]
     eye = (x + 0.078 * cos(angle), y + 0.078 * sin(angle), EYE_Z + rise)
     x, y, z = layout["camera"]
-    tilt = radians(29)
+    tilt = PITCH["cctv"]
     lens = (x + 0.155 * cos(tilt) * cos(camera_yaw), y + 0.155 * cos(tilt) * sin(camera_yaw), z - 0.155 * sin(tilt))
-    return (visible("guard", eye, angle, xy, solids), visible("cctv", lens, camera_yaw, xy, solids))
+    return eye, lens
+
+
+def observers(layout, xy, guard, camera_yaw, solids, rise=0.0):
+    eye, lens = viewpoints(layout, guard, camera_yaw, rise)
+    return (visible("guard", eye, guard[2], xy, solids), visible("cctv", lens, camera_yaw, xy, solids))

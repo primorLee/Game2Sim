@@ -16,7 +16,6 @@ class Edit:
         self.speeds = []
         self.starts = []
         self.real = []
-        self.wrist = []
         self.compose()
         self.starts = [entry[0] for entry in self.cuts]
         if not self.starts or self.starts[0] != 0 or self.starts != sorted(set(self.starts)):
@@ -29,14 +28,15 @@ class Edit:
                     self.speeds.append((left, a, 4.0))
                 left = max(left, b)
 
-    def cut(self, t, name, i=0, lens="head"):
+    def cut(self, t, name, i=0):
         if t < self.track.end:
-            self.cuts.append((t, name, i, lens))
+            self.cuts.append((t, name, i))
 
     def compose(self):
         tr = self.track
         self.cut(0, "survey")
-        self.cut(3.4, "approach")
+        self.cut(3.0, "teller")
+        self.cut(5.15, "approach")
         self.cut(6.95, "opening")
         latch = next((e["t"] for e in tr.events if e["event"] == "vault_opened"), None)
         if latch is None:
@@ -44,10 +44,12 @@ class Edit:
         self.cut(9.76, "beam")
         self.cut(12.29, "follow")
         self.cut(17.45, "release")
-        self.cut(latch - 2.90, "handle", 0, "wrist")
+        self.cut(latch - 2.90, "handle")
         self.cut(latch + 0.60, "portal")
         self.cut(latch + 6.44, "threshold")
         self.real.append((0, latch + 4.0))
+        # Keep brief glimpses at real speed, including the camera's scans on the later trips.
+        self.real.extend((f["t"] - 0.95, f["t"] + 0.75) for f in tr.frames if any(f["vision"]))
         for e in tr.events:
             if e.get("action") == "wait_in_cover":
                 end = next(f["t"] for f in tr.events if f["t"] > e["t"] and f["event"] == "skill")
@@ -55,10 +57,9 @@ class Edit:
         lifts = [e["t"] for e in tr.events if e["event"] == "lifted"]
         drops = [e["t"] for e in tr.events if e["event"] == "bag_secured"]
         for i, lift in enumerate(lifts):
-            self.real.append((lift - 2.43, lift + 1.66))
+            self.real.append((lift - 2.65, lift + 1.73))
             self.cut(lift - 6.13, "vault", i)
             self.cut(lift - 2.44, "pick" if i in (0, 3) else "strap", i)
-            self.wrist.append((lift - 2.44, lift - 0.62))
             self.cut(lift + 1.68, "turn", i)
             # Cross the threshold from inside the vault. Use the actual
             # recorded crossing in case a stop in cover took longer.
@@ -71,7 +72,6 @@ class Edit:
                 self.cut(out + 5.01, ("cross", "lane", "cross", None, "lane")[i], i)
             self.cut(dock - (9.1 if i == 3 else 7.56), "dock", i)
             self.cut(dock - 2.38, "deck" if i in (1, 3) else "unload", i)
-            self.wrist.append((dock - 0.26, dock + 1.46))
             self.real.append((dock - 2.19, dock + 1.37))
             if i == len(drops) - 1:
                 self.cut(dock + 1.48, "exit", i)
@@ -97,13 +97,11 @@ class Edit:
 
     def scene(self, t):
         j = bisect_right(self.starts, t) - 1
-        a, name, i, eye = self.cuts[j]
+        a, name, i = self.cuts[j]
         b = self.starts[j + 1] if j + 1 < len(self.starts) else self.track.end
         u = (t - a) / (b - a)
         p = u * u * (3 - 2 * u) - 0.5
-        if any(a <= t < b for a, b in self.wrist):
-            eye = "wrist"
-        return j, self.view(name, t, i, p), eye
+        return j, self.view(name, t, i, p)
 
     def view(self, name, t, i, p):
         tr = self.track
@@ -126,7 +124,9 @@ class Edit:
             return (ex, ey * m, ez), (ax, ay * m, az), fov
 
         if name == "survey":
-            return camera(5.91 + 0.409 * p, -7.72 + 0.39 * p, 2.35 - 0.25 * p, 6.275, -0.79, 1.366, 58 - 3 * p)
+            return camera(6.12 + 0.346 * p, -8.18 + 0.34 * p, 2.35 - 0.19 * p, 6.15, -0.64, 1.327, 60 - 2 * p)
+        if name == "teller":
+            return camera(9.998 - 0.361 * p, 1.621, 1.662, 7.364, 2.45, 1.485, 53)
         if name == "approach":
             return camera(2.626 + 0.85 * p, -1.738, 1.99 - 0.201 * p, 7.225, -0.947, 0.66, 55 - 7 * p)
         if name == "opening":
@@ -140,7 +140,9 @@ class Edit:
         if name == "follow":
             return camera(max(2.13, rx - 2.405), -1.707, 1.464, rx + 0.54, -0.988, 0.742, 62)
         if name == "lane":
-            return camera(7.23 + 0.79 * p, -5.52 + 0.28 * p, 2.491 - 0.28 * p, rx * 0.69 + 2.08, -0.45, 1.085, 52)
+            return camera(
+                7.23 + 0.79 * p, -5.52 + 0.28 * p, 2.491 - 0.28 * p, rx * 0.69 + 2.08, -0.45, 1.085, 52
+            )
         if name == "cross":
             return camera(7.02 + 0.49 * p, -6.815, 2.303 + 0.23 * p, 6.97, -0.80, 1.313, 55)
         if name == "return":
@@ -162,7 +164,7 @@ class Edit:
         if name == "turn":
             return camera(14.608, -3.435 + 0.11 * p, 1.641, 12.68, -0.902, 0.876, 57)
         if name == "dock":
-            return camera(3.887, -3.4, 1.634 + 0.23 * p, 2.48, v, 0.845, 67)
+            return camera(3.855, -3.612, 1.637 + 0.23 * p, 2.36, v + 0.232, 0.826, 69)
         if name == "deck":
             return camera(0.396, v - 0.56, 1.352, 1.942, van + 0.04, 0.797, 49 - 3 * p)
         if name == "unload":

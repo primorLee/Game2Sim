@@ -48,7 +48,11 @@ def probe(scenario, render, output):
         settings = carb.settings.get_settings()
         result["renderer"] = settings.get("/rtx/rendermode")
         result["ambient"] = settings.get("/rtx/sceneDb/ambientLightIntensity")
-    if scenario == "idle":
+    if scenario == "http":
+        from tests.test_server import live as exercise_http
+
+        result["served"] = exercise_http(bank)
+    elif scenario == "idle":
         from omni.physx import get_physx_scene_query_interface
         from pxr import UsdPhysics
 
@@ -130,7 +134,7 @@ def probe(scenario, render, output):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
-        "scenario", choices=("idle", "laser", "block", "lever", "drop", "wall", "cover", "guard", "cctv")
+        "scenario", choices=("idle", "laser", "block", "lever", "drop", "wall", "cover", "guard", "cctv", "http")
     )
     ap.add_argument("out", type=Path)
     ap.add_argument("--render", action="store_true")

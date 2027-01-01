@@ -15,12 +15,13 @@ import subprocess
 from pathlib import Path
 from shutil import copyfile
 
+from env.dressing import stock
 from env.fixtures import BAGS, DECK_Z, GRIP_Z
-from env.layout import door_box, slot, walls
+from env.layout import door_box, overlap, slot, walls
 from env.recording import read
 from env.robot import CONTROL_S, FINGER_SPEED
 from env.rules import NUMBERS, PROHIBITED
-from env.security import observers
+from env.security import TARGET_Z, observers, ray_hits, viewpoints
 
 TASK = json.loads(Path("task.json").read_text(encoding="utf-8"))
 OUT = Path("results")
@@ -75,7 +76,9 @@ def verify(data, kind, seed):
         and f[-1]["hud"]["benchmark"] == r["benchmark_score"],
         "HUD disagreement",
     )
-    expected = {"lose": "alarm_triggered", "shortcut": "laser_alarm", "idle": "timed_out"}.get(kind, "completed")
+    expected = {"lose": "alarm_triggered", "shortcut": "laser_alarm", "idle": "timed_out"}.get(
+        kind, "completed"
+    )
     check(
         e[-1]["event"] == r["notes"] == expected
         and r["completed"] == (expected == "completed")
@@ -150,10 +153,12 @@ def handling(data, kind):
 
 def build():
     rows = []
+    revision = table()["win", 0]["commit"]
     for seed in range(20, 36):
         data = read(path_for("build", seed))
         r = verify(data, "build", seed)
         events = r["events"]
+        check(events[0]["revision"].startswith(revision), (seed, "different build code"))
         rows.append(
             {
                 "seed": seed,
@@ -189,13 +194,39 @@ def compare(row, data):
 
 
 def sight(data):
-    """Recast both rays from rounded joint samples, without calling the planner."""
+    """Recast both rays and exclude the visual stock from every recorded sweep."""
     layout = data["report"]["start"]["layout"]
     solids = tuple(b for _, b in walls(layout) if b[2] < 1.6)
+    boxes = [prop.box for prop in stock(layout)]
+    # The yaw-independent envelope includes the mast and all five handles.
+    # Allow for tilt measured from the logged quaternion and for rounding.
+    low = [b for b in boxes if b[2] < 1.56]
+    previous = data["frames"][0]
     for frame in data["frames"]:
         q = frame["security"]
         door = door_box(layout, layout["mirror"] * q[3])
         seen = observers(layout, frame["q"][:2], q[:3], q[4], (*solids, door), q[-1])
+        target = (*frame["q"][:2], TARGET_Z)
+        for eye in viewpoints(layout, q[:3], q[4], q[-1]):
+            check(not any(ray_hits(eye, target, box) for box in boxes), (frame["t"], "stock on ray"))
+        for i, (a, b) in enumerate(
+            zip([previous["q"], *previous["bodies"][:5]], [frame["q"], *frame["bodies"][:5]])
+        ):
+            if i:
+                check(math.hypot(b[4], b[5]) < 0.02, (i, frame["t"], "bag tilt"))
+                radius, z0, z1 = 0.25, min(a[2], b[2]) - 0.013, max(a[2], b[2]) + 0.28
+            else:
+                radius, z0, z1 = 0.66, 0, 1.56
+            swept = (
+                min(a[0], b[0]) - radius,
+                min(a[1], b[1]) - radius,
+                z0,
+                max(a[0], b[0]) + radius,
+                max(a[1], b[1]) + radius,
+                z1,
+            )
+            check(not any(overlap(swept, box) for box in low), (i, frame["t"], "stock in sweep"))
+        previous = frame
         check(
             list(seen) == frame["vision"] and any(seen) == (frame["hud"]["detection"] > 0),
             (data["plan"], data["seed"], frame["t"], "sight or meter disagreement"),
@@ -211,10 +242,21 @@ def archive():
         src = path_for(kind, 0)
         dst = dest / f"{kind}-0.json.gz"
         compare(rows[kind, 0], read(src))
-        check(src.stat().st_size < 10_000_000, "archive budget exceeded")
+        check(src.stat().st_size < 5_000_000, "archive budget exceeded")
         copyfile(src, dst)
         check(dst.read_bytes() == src.read_bytes(), "archive copy")
         print(dst, dst.stat().st_size, "bytes")
+
+
+def baseline():
+    """Capture the original files before the official replay overwrites them."""
+    checksums = []
+    for (kind, seed), row in table().items():
+        path = path_for(kind, seed)
+        compare(row, read(path))
+        checksums.append(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path}\n")
+    (RAW / "pre_replay.sha256").write_text("".join(sorted(checksums)), encoding="ascii")
+    print(len(checksums), "recordings checked before replay")
 
 
 def replay():
@@ -223,19 +265,21 @@ def replay():
     previous = {
         Path(path): checksum
         for checksum, path in (
-            line.split(maxsplit=1) for line in (RAW / "pre_replay.sha256").read_text(encoding="ascii").splitlines()
+            line.split(maxsplit=1)
+            for line in (RAW / "pre_replay.sha256").read_text(encoding="ascii").splitlines()
         )
     }
+    check(set(previous) == {path_for(*key) for key in rows}, "incomplete replay manifest")
     evidence = []
-    for seed in (0, 1):
-        path = path_for("win", seed)
+    for (kind, seed), row in rows.items():
+        path = path_for(kind, seed)
         current = hashlib.sha256(path.read_bytes()).hexdigest()
-        check(previous[path] == current, (seed, "different replay bytes"))
+        check(previous[path] == current, (kind, seed, "different replay bytes"))
         data = read(path)
-        row = rows["win", seed]
         compare(row, data)
         evidence.append(
             {
+                "condition": kind,
                 "seed": seed,
                 "start": row["start"],
                 "seconds": row["seconds"],
@@ -245,6 +289,8 @@ def replay():
             }
         )
     save("replay.csv", evidence)
+    manifest = "".join(f"{previous[p]}  {p}\n" for p in sorted(previous))
+    (OUT / "recordings.sha256").write_text(manifest, encoding="ascii")
 
 
 def prefix(a, b):
@@ -340,11 +386,13 @@ def timestep():
 
 
 def film(kind, path):
-    """Decode all frames and compare the visible HUD with the archived trial."""
+    """Decode the whole movie and rebuild all graphics from the archived trial."""
     import numpy as np
     from PIL import Image, ImageDraw
 
-    from env.hud import scoreboard
+    from env.hud import BOTTOM, COLUMNS, FEED, HEAD, HEIGHT, LEFT, MAIN, MAP, TOP, WIDTH, WRIST
+    from env.hud import banner, scoreboard, telemetry
+    from env.minimap import SIZE
     from env.render import Track
     from env.shots import Edit
 
@@ -354,38 +402,51 @@ def film(kind, path):
     movie = Path("downloads", kind + ".mp4")
     info = subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-of", "json", movie])
     (stream,) = json.loads(info)["streams"]
-    fields = ("codec_name", "pix_fmt", "width", "height", "r_frame_rate")
-    expected = ("h264", "yuv420p", 1280, 720, "24/1")
+    fields = ("codec_name", "pix_fmt", "width", "height", "r_frame_rate", "avg_frame_rate")
+    expected = ("h264", "yuv420p", 1280, 720, "24/1", "24/1")
     check(tuple(stream[k] for k in fields) == expected, (kind, "format"))
     with movie.open("rb") as file:
         header = file.read(1 << 20)
     check(0 < header.find(b"moov") < header.find(b"mdat"), (kind, "faststart"))
-    times = [t for t, _ in Edit(track).times(24)] + [track.end] * 48
-    check(len(times) == int(stream["nb_frames"]), (kind, "length"))
-    # Use luminance masks so the comparison tolerates chroma subsampling,
-    # translucent backing, denoising and the lossy H.264 encode.
-    columns = [(36, 179), (226, 505), (543, 673), (704, 909), (942, 1064), (1096, 1246)]
-    worst = 0
+    times = list(Edit(track).times(24)) + [(track.end, 1.0)] * 48
+    check(len(times) == int(stream["nb_frames"]) <= 180 * 24, (kind, "length"))
+    check(abs(float(stream["duration"]) - len(times) / 24) < 0.001, (kind, "timing"))
+    fields = [(x, 8, right, TOP - 5) for x, right in itertools.pairwise(COLUMNS)]
+    fields += [(x, BOTTOM + 6, right, HEIGHT) for x, right in ((0, 563), (575, 718), (729, MAIN))]
+    graphics = Image.new("RGB", (WIDTH, HEIGHT))
+    draw = ImageDraw.Draw(graphics)
+    chart = (LEFT, MAP, LEFT + SIZE[0], MAP + SIZE[1])
+    panels = {"main": (0, TOP, MAIN, BOTTOM)}
+    for name, y in (("head", HEAD), ("wrist", WRIST)):
+        panels[name] = (LEFT, y, LEFT + FEED[0], y + FEED[1])
+    previous, changes = {}, dict.fromkeys(panels, 0)
+    worst_text = worst_map = worst_patch = 0
+    alerts = [0, 0]
     cmd = [
         "ffmpeg",
         "-nostdin",
         "-v",
         "error",
         "-xerror",
+        "-threads",
+        "3",
+        "-filter_threads",
+        "1",
         "-i",
         movie,
-        "-vf",
-        "crop=1280:84:0:0,format=gray",
+        "-pix_fmt",
+        "rgb24",
         "-f",
         "rawvideo",
         "-",
     ]
     with subprocess.Popen(cmd, stdout=subprocess.PIPE) as proc:
-        for i, t in enumerate(times):
-            buf = proc.stdout.read(1280 * 84)
-            check(len(buf) == 1280 * 84, (kind, i, "truncated frame"))
-            actual = np.frombuffer(buf, dtype=np.uint8).reshape(84, 1280)
-            hud = track.sample(t)["hud"]
+        for i, (t, speed) in enumerate(times):
+            buf = proc.stdout.read(WIDTH * HEIGHT * 3)
+            check(len(buf) == WIDTH * HEIGHT * 3, (kind, i, "truncated frame"))
+            image = Image.frombytes("RGB", (WIDTH, HEIGHT), buf)
+            frame = track.sample(t)
+            hud = frame["hud"]
             events = [e["event"] for e in track.events if e["t"] <= t]
             bags = events.count("bag_secured")
             opened, done = "vault_opened" in events, "escaped" in events
@@ -394,17 +455,41 @@ def film(kind, path):
                 == (bags, opened, bags + done, 10 * opened + 15 * (bags + done)),
                 (kind, t, "score"),
             )
-            reference = Image.new("RGB", (1280, 84), (110, 110, 110))
-            scoreboard(ImageDraw.Draw(reference, "RGBA"), hud)
-            target = np.array(reference.convert("L"))
-            for left, right in columns:
-                crop = np.s_[24:75, left:right]
-                a, b = actual[crop] > 138, target[crop] > 138
-                error = np.count_nonzero(a ^ b) / max(1, np.count_nonzero(a | b))
-                check(error < 0.12, (kind, i, t, left, "unexpected scoreboard", error))
-                worst = max(worst, error)
+            scoreboard(draw, hud)
+            banner(draw, track, hud, speed)
+            telemetry(graphics, draw, track, frame)
+            # Luminance masks tolerate H.264 quantisation and chroma subsampling.
+            for region in fields:
+                actual = np.asarray(image.crop(region).convert("L")) > 113
+                wanted = np.asarray(graphics.crop(region).convert("L")) > 113
+                error = np.count_nonzero(actual ^ wanted) / max(1, np.count_nonzero(actual | wanted))
+                check(error < 0.06, (kind, i, t, region, "HUD or phase", error))
+                worst_text = max(worst_text, error)
+            # Check both the full colour map and local patches. A frozen heading
+            # or cone can be a tiny fraction of a largely stationary floor plan.
+            delta = np.abs(np.asarray(image.crop(chart), dtype=np.int16) - np.asarray(graphics.crop(chart)))
+            mean = delta.mean()
+            patch = delta[:176].reshape(11, 16, 23, 16, 3).mean(axis=(1, 3, 4)).max()
+            check(mean < 3.5 and patch < 21, (kind, i, t, "minimap", mean, patch))
+            worst_map, worst_patch = max(worst_map, mean), max(worst_patch, patch)
+            for j, x in enumerate((1106, 1203)):
+                # Colour of each indicator is independently bound to its sensor.
+                r, g, _ = image.getpixel((x, MAP - 16))
+                check((r - g > 90) == bool(frame["vision"][j]), (kind, i, j, "alarm colour"))
+                alerts[j] += int(frame["vision"][j])
+            for name, region in panels.items():
+                small = np.asarray(image.crop(region).convert("L").reduce(6), dtype=np.int16)
+                check(small.std() > 4, (kind, i, name, "empty view"))
+                if i and np.abs(small - previous[name]).mean() > 1.5:
+                    changes[name] += 1
+                previous[name] = small
         check(not proc.stdout.read(1) and proc.wait() == 0, (kind, "decode"))
-    print(kind, len(times), "frames, worst HUD mask mismatch", round(worst, 4))
+    check(min(changes.values()) > 24, (kind, "stationary feed", changes))
+    check(alerts[0] and (kind == "lose" or alerts[1]), (kind, "missing alarm", alerts))
+    print(
+        f"{kind} {len(times)} frames, guard/CCTV exposure {alerts}, moving frames {changes}, "
+        f"max HUD mask mismatch {worst_text:.4f}, map RGB MAE {worst_map:.3f}, worst tile {worst_patch:.3f}"
+    )
 
 
 def media():
@@ -413,7 +498,7 @@ def media():
     for kind in ("win", "lose"):
         film(kind, OUT / "games" / f"{kind}-0.json.gz")
     preview = OUT / "win.webp"
-    check(preview.stat().st_size < 2_000_000, "preview size")
+    check(preview.stat().st_size < 4_000_000, "preview size")
     with Image.open(preview) as im:
         check(im.format == "WEBP" and im.is_animated and im.width * 9 == im.height * 16, "preview")
         for i in range(im.n_frames):
@@ -430,6 +515,7 @@ def trials():
     rows = table()
     expected = {(k, s) for k in ("win", "lose", "lose_rule_off", "shortcut") for s in TASK["seeds"]}
     check(set(rows) == expected | {("win", s) for s in range(100, 104)}, "unexpected table coverage")
+    check(len({(row["commit"], row["code"]) for row in rows.values()}) == 1, "mixed code")
     carries, controls = [], []
     recast = 0
     for seed in (*TASK["seeds"], *range(100, 104)):
@@ -494,10 +580,11 @@ def trials():
         ("drop_outside_van-20", "thrown_bag"),
     ):
         r = read(RAW / (plan + ".json.gz"))["report"]
+        check(r["events"][0]["revision"].startswith(rows["win", 0]["commit"]), (plan, "different code"))
         check(r["source_score"] == 0 and r["notes"] == reason, (plan, r["notes"]))
     save("handling.csv", carries)
     save("controls.csv", controls)
-    print(recast, "table samples matched the reconstructed sight lines and meter state")
+    print(recast, "samples matched the sight lines and meter, all rays and sweeps clear of stock")
     print(
         "Worst grip motion and placement (mm)",
         max(r["grip_motion_mm"] for r in carries),
@@ -507,7 +594,7 @@ def trials():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    actions = {f.__name__: f for f in (build, archive, replay, trials, commands, timestep, media)}
+    actions = {f.__name__: f for f in (build, archive, baseline, replay, trials, commands, timestep, media)}
     ap.add_argument("checks", nargs="+", choices=actions)
     for key in ap.parse_args().checks:
         actions[key]()

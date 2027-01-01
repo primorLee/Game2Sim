@@ -1,24 +1,36 @@
-"""Review overlays. The underlying observation cameras never see this graphics layer."""
+"""Broadcast graphics computed from recorded states, never a policy input."""
 
 from functools import lru_cache
 
 from PIL import Image, ImageDraw, ImageFont
 
-from env.stuff import ROOT
+from env.get_assets import ROOT
+from env.minimap import ALERT, CCTV, GUARD, LASER, LOOT, ROBOT, BankMap
 
-PANEL = (10, 21, 28, 237)
-LINE = (235, 239, 236, 66)
-WHITE = "#FFFDF7"
-LIGHT = "#BECFD4"
+WIDTH, HEIGHT = 1280, 720
+MAIN = 896
+TOP, BOTTOM = 84, 644
+FEED = (368, 207)
+LEFT = MAIN + 8
+HEAD, WRIST, MAP = 29, 265, 505
+COLUMNS = (0, 158, 344, 469, 632, 748, MAIN)
+PANEL = "#0B161F"
+RAIL = "#101E28"
+LINE = "#334650"
+WHITE = "#F8FAF7"
+LIGHT = "#B8CBD5"
 MINT = "#78E6C4"
 GOLD = "#FFCA79"
 RED = "#FF786B"
-TRACK = "#48585E"
+TRACK = "#364C59"
 
 
-@lru_cache(maxsize=16)
+@lru_cache(maxsize=32)
 def font(size, weight):
-    return ImageFont.truetype(str(ROOT / "fonts" / f"Roboto-{weight}.ttf"), size)
+    # Use the same glyph positions with or without a system shaping library.
+    return ImageFont.truetype(
+        str(ROOT / "fonts" / f"Roboto-{weight}.ttf"), size, layout_engine=ImageFont.Layout.BASIC
+    )
 
 
 def text(d, x, y, label, size=14, colour=LIGHT, weight="Medium", align="l"):
@@ -31,35 +43,35 @@ def timecode(t):
 
 
 def scoreboard(d, h):
-    """All measurements come from this frame's clock and public score state."""
-    d.rounded_rectangle((18, 14, 1262, 82), 10, fill=PANEL, outline=LINE)
-    for x in (208, 525, 686, 925, 1076):
-        d.line((x, 26, x, 70), fill=LINE)
-    text(d, 40, 33, "TIME LEFT" if h["deadline"] is not None else "ELAPSED")
-    clock = h["clock"]
-    t = h["deadline"] - clock if h["deadline"] is not None else clock
-    text(d, 39, 59, timecode(t), 29, WHITE, "Bold")
+    """Public quantities only. Each field has a separate region in the media audit."""
+    d.rectangle((0, 0, MAIN - 1, TOP - 1), fill=PANEL)
+    d.line((0, TOP - 1, MAIN - 1, TOP - 1), fill=LINE)
+    for x in COLUMNS[1:-1]:
+        d.line((x, 17, x, 66), fill=LINE)
+    left = h["deadline"] is not None
+    for x, name in zip(
+        COLUMNS, ("TIME LEFT" if left else "ELAPSED", "DETECTION", "VAULT", "BAGS IN VAN", "SCORE", "BENCHMARK")
+    ):
+        text(d, x + 19, 24, name, 14, LIGHT, "Bold")
+    t = h["deadline"] - h["clock"] if left else h["clock"]
+    text(d, 18, 55, timecode(t), 30, WHITE, "Bold")
     level = h["detection"]
     colour = RED if level > 0.62 else GOLD if level else MINT
-    text(d, 232, 33, "DETECTION")
-    text(d, 500, 35, f"{100 * level:.0f}%", 20, colour, "Bold", "r")
-    d.rounded_rectangle((233, 54, 500, 64), 4, fill=TRACK)
+    text(d, 177, 55, f"{100 * level:.0f}%", 25, colour, "Bold")
+    d.rounded_rectangle((247, 49, 325, 59), 2, fill=TRACK)
     if level:
-        d.rounded_rectangle((233, 54, max(234, 233 + round(267 * level)), 64), 4, fill=colour)
-    for i in range(1, 10):
-        d.line((233 + i * 26.7, 54, 233 + i * 26.7, 64), fill=PANEL)
-    text(d, 550, 33, "VAULT")
-    text(d, 549, 59, "Open" if h["opened"] else "Locked", 25, MINT if h["opened"] else GOLD, "Bold")
-    text(d, 711, 33, "BAGS IN VAN")
-    text(d, 900, 35, f"{h['bags']} / 5", 20, WHITE, "Bold", "r")
+        d.rectangle((247, 49, 247 + round(78 * level), 59), fill=colour)
+    for i in range(1, 5):
+        x = 247 + round(79 * i / 5)
+        d.line((x, 49, x, 59), fill=PANEL, width=2)
+    text(d, 362, 55, "Open" if h["opened"] else "Locked", 25, MINT if h["opened"] else GOLD, "Bold")
+    text(d, 487, 55, f"{h['bags']}/5", 25, WHITE, "Bold")
     for i in range(5):
-        x = 712 + 39 * i
-        d.rounded_rectangle((x, 54, x + 32, 64), 3, fill=MINT if i < h["bags"] else TRACK)
-    for x, label, measure, total in ((950, "SCORE", h["score"], 6), (1101, "BENCHMARK", h["benchmark"], 100)):
-        text(d, x, 33, label)
-        value = f"{measure:g}"
-        text(d, x - 1, 59, value, 27, MINT if measure == total else WHITE, "Bold")
-        text(d, x + 8 + font(27, "Bold").getlength(value), 60, f"/ {total}", 18)
+        x = 542 + 15 * i
+        d.rounded_rectangle((x, 47, x + 10, 61), 2, fill=MINT if i < h["bags"] else TRACK)
+    for x, value, total in ((650, h["score"], 6), (766, h["benchmark"], 100)):
+        text(d, x, 55, f"{value:g}", 28, MINT if value == total else WHITE, "Bold")
+        text(d, x + 6 + font(28, "Bold").getlength(f"{value:g}"), 57, f"/ {total}", 18)
 
 
 def status(track, h):
@@ -106,21 +118,67 @@ def status(track, h):
     return ("Deliver bag " if lifted > h["bags"] else "Collect bag ") + str(h["bags"] + 1), WHITE
 
 
-def composite(views, h, track, eye, rate):
-    image = Image.fromarray(views["overview"])
-    d = ImageDraw.Draw(image, "RGBA")
-    scoreboard(d, h)
+def banner(d, track, h, rate):
     label, colour = status(track, h)
-    d.rounded_rectangle((18, 625, 453, 702), 10, fill=PANEL, outline=LINE)
-    text(d, 38, 650, label, 23, colour, "Bold")
-    text(d, 39, 680, track.plan, 16, WHITE)
-    text(d, 272, 680, f"SEED  {track.seed}", 15)
-    d.line((359, 638, 359, 690), fill=LINE)
-    text(d, 405, 663, f"{rate:g}×", 24, GOLD if rate > 1 else WHITE, "Bold", "m")
-    w, h = 288, 162
-    x, y = 1260 - w, 700 - h
-    d.rounded_rectangle((x - 3, y - 27, x + w + 2, y + h + 2), 8, fill=PANEL, outline=LINE)
-    text(d, x + 9, y - 13, "ROBOT   /   " + eye.upper(), 13, WHITE, "Bold")
-    inset = Image.fromarray(views["robot_" + eye])
-    image.paste(inset.resize((w, h), Image.Resampling.LANCZOS), (x, y))
-    return image
+    d.rectangle((0, BOTTOM, MAIN - 1, HEIGHT - 1), fill=PANEL)
+    d.rectangle((0, BOTTOM, MAIN - 1, BOTTOM + 2), fill=TRACK)
+    d.rectangle((0, BOTTOM, round((MAIN - 1) * h["clock"] / track.end), BOTTOM + 2), fill=MINT)
+    text(d, 20, 670, label, 24, colour, "Bold")
+    text(d, 21, 699, f"SEED  {track.seed}    /    {track.plan}", 15, LIGHT)
+    text(d, 601, 670, "SIM TIME", 13, LIGHT, "Bold")
+    text(d, 600, 696, timecode(h["clock"]), 22, WHITE, "Bold")
+    d.line((725, 662, 725, 705), fill=LINE)
+    text(d, 748, 683, f"{rate:g}×", 26, GOLD if rate > 1 else WHITE, "Bold")
+    text(d, 792, 683, "FORWARD" if rate > 1 else "REAL TIME", 14, GOLD if rate > 1 else LIGHT, "Bold")
+
+
+@lru_cache(maxsize=2)
+def chart(track):
+    return BankMap(track, font)
+
+
+def telemetry(page, d, track, frame):
+    """Header and legend belong only to the review feed."""
+    d.rectangle((MAIN, 0, WIDTH - 1, HEIGHT - 1), fill=RAIL)
+    for i, (y, name) in enumerate(((HEAD, "HEAD"), (WRIST, "WRIST")), 1):
+        d.rectangle((LEFT + 3, y - 19, LEFT + 5, y - 10), MINT)
+        text(d, LEFT + 14, y - 14, "ROBOT  /  " + name, 14, WHITE, "Bold")
+        text(d, WIDTH - 11, y - 14, f"CAM  0{i}     640 × 360", 12, LIGHT, "Medium", "r")
+    text(d, LEFT + 3, MAP - 16, "MAP", 15, WHITE, "Bold")
+    for i, (x, label, colour) in enumerate(((1101, "GUARD", GUARD), (1199, "CCTV", CCTV))):
+        if frame["vision"][i]:
+            colour = ALERT
+        y = MAP - 16
+        if i:
+            d.rectangle((x, y - 4, x + 8, y + 4), colour)
+        else:
+            d.ellipse((x, y - 5, x + 10, y + 5), colour)
+        text(d, x + 16, y, label, 13, colour, "Bold")
+    page.paste(chart(track).draw(frame), (LEFT, MAP))
+    for x, label, colour in (
+        (908, "Robot", ROBOT),
+        (994, "Bag", LOOT),
+        (1063, "Laser", LASER),
+        (1149, "Shutter", ROBOT if frame["hud"]["opened"] else LOOT),
+    ):
+        if label == "Robot":
+            d.polygon([(x, 695), (x + 12, 701), (x, 707), (x + 3, 701)], fill=colour)
+        elif label == "Bag":
+            d.rounded_rectangle((x, 697, x + 10, 704), 1, fill=colour)
+        else:
+            d.rectangle((x + 4, 694, x + (5 if label == "Laser" else 8), 707), fill=colour)
+        text(d, x + 19, 701, label, 14)
+
+
+def composite(views, frame, track, rate):
+    page = Image.new("RGB", (WIDTH, HEIGHT), PANEL)
+    d = ImageDraw.Draw(page)
+    scoreboard(d, frame["hud"])
+    banner(d, track, frame["hud"], rate)
+    telemetry(page, d, track, frame)
+    main = Image.fromarray(views["overview"])
+    page.paste(main.resize((MAIN, BOTTOM - TOP), Image.Resampling.LANCZOS), (0, TOP))
+    for y, key in ((HEAD, "robot_head"), (WRIST, "robot_wrist")):
+        image = Image.fromarray(views[key])
+        page.paste(image.resize(FEED, Image.Resampling.LANCZOS), (LEFT, y))
+    return page

@@ -151,7 +151,7 @@ def _windows(s):
     return p.done()
 
 
-def column(w):
+def column(w, index, mirror):
     p = Parts()
     half = w / 2
     p.box(STONE, (0, 0, 1.90), (half - 0.028, half - 0.028, 1.90), 0.034)
@@ -172,10 +172,18 @@ def column(w):
         for t in (-1, 1):
             p.box(BRASS, (t * (half - 0.077), s * (half - 0.027), 1.861), (0.008, 0.006, 1.624))
         p.box(STONE, (0, s * (half - 0.011), 1.877), (half - 0.085, 0.012, 0.018))
+    # Inset wayfinding plates stay flush with the outer square of the collider.
+    plaque = Parts()
+    plaque.box(BRASS, (0, 0, 0), (0.376, 0.003, 0.206), 0.003)
+    plaque.box(ONYX, (0, -0.0035, 0), (0.364, 0.001, 0.194))
+    plaque.label(("D E P O S I T S", "M E R I D I A N", "P R I V A T E")[index], (0, -0.005, 0.026), 0.058, GILT)
+    plaque.label(("B A Y   0 1", "B A N K", "V A U L T")[index], (0, -0.005, -0.086), 0.037, PAPER)
+    plaque.box(GILT, (0, -0.005, 0.126), (0.072, 0.0004, 0.003))
+    p.put(plaque.done(), (0, -mirror * (half - 0.006), 2.143), 0 if mirror == 1 else pi)
     return p.done()
 
 
-def workstation(i):
+def workstation():
     p = Parts()
     # Screen backs facing the public, with vents, foot, hinge and badge.
     p.box(DARK, (0, 0, 0.014), (0.14, 0.095, 0.009), 0.009)
@@ -187,18 +195,6 @@ def workstation(i):
     p.box(BLACK, (0, -0.047, 0.228), (0.074, 0.009, 0.050), 0.008)
     p.label("M  /  B", (0, -0.057, 0.231), 0.021, SATIN)
     p.line(BLACK, [(0, -0.042, 0.20), (-0.036, -0.056, 0.099), (-0.021, 0.017, 0.012)], 0.006, 0.033)
-    for j in range(3):
-        p.box(PAPER, (0.341, 0.031, 0.009 + j * 0.017), (0.071, 0.087, 0.008), yaw=j * 0.048)
-    p.box(INK, (0.341, 0.031, 0.051), (0.074, 0.090, 0.002), yaw=0.12)
-    p.disc(WHITE, (-0.348, 0.017, 0.059), 0.043, 0.059)
-    for j in range(5):
-        p.line(
-            (CARBON, BRASS, INK)[j % 3],
-            [(-0.36 + j * 0.005, 0.016, 0.075), (-0.39 + j * 0.018, 0.017, 0.19 + 0.006 * (j % 3))],
-            0.005,
-        )
-    p.box(WHITE, (0.535, 0, 0.081), (0.062, 0.015, 0.081), 0.008)
-    p.label(f"0{i + 1}", (0.535, -0.016, 0.082), 0.068, INK)
     return p.done()
 
 
@@ -215,7 +211,8 @@ def teller(l):
     p.box(ONYX, (0, 0, 0.991), (2.86, 0.375, 0.034), 0.025)
     for i in range(4):
         x = (i - 1.5) * 1.39
-        p.put(workstation(i), (x, 0.131, 1.025))
+        p.put(workstation(), (x, 0.131, 1.025))
+        p.label(f"0{i + 1}", (x, -0.317, 2.512), 0.080, GILT)
         p.box(GLASS, (x, -0.096, 1.77), (0.678, 0.008, 0.636))
         p.box(STEEL, (x, -0.1, 1.028), (0.207, 0.118, 0.004))
         p.box(DARK, (x, -0.1, 1.033), (0.187, 0.103, 0.003))
@@ -235,6 +232,7 @@ def teller(l):
     p.box(WALNUT, (0, -0.073, 2.496), (2.846, 0.242, 0.093))
     p.box(BRASS, (0, -0.318, 2.423), (2.846, 0.004, 0.011))
     p.box(COVE, (0, -0.23, 2.398), (2.78, 0.012, 0.005))
+    p.box(COVE, (0, 0.104, 2.398), (2.78, 0.016, 0.005))
     p.box(INK, (0, 0.546, 2.692), (1.98, 0.021, 0.543))
     p.label("M E R I D I A N    B A N K", (0, 0.522, 2.96), 0.176, GILT, weight="Medium")
     p.label("P R I V A T E    C L I E N T S", (0, 0.522, 2.728), 0.052, PAPER)
@@ -242,8 +240,6 @@ def teller(l):
         p.box(BRASS, (x, 0.515, 2.689), (0.003, 0.007, 0.536))
     result = Parts()
     result.put(p.done(), (7.45, m * 2.973, 0), 0 if m == 1 else pi)
-    result.plant((10.96, 2.75 * m, 0.005), 1.37)
-    result.plant((4.526, 2.23 * m, 0.005), 0.99)
     return result.done()
 
 
@@ -281,7 +277,7 @@ def envelope(l):
             continue
         if key.startswith("pillar"):
             x, y, w = l["pillars"][int(key[-1])]
-            p.put(column(w), (x, y, 0))
+            p.put(column(w, int(key[-1]), l["mirror"]), (x, y, 0))
         elif key == "strike":
             p.panel(STEEL, b)
         elif key == "service":

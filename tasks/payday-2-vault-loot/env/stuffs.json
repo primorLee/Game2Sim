@@ -166,6 +166,364 @@
       "arm": "textures/denim_fabric/arm.jpg",
       "rough": 0.812,
       "metal": 0.008
+    },
+    "binder_notebook:binder_notebook": {
+      "diffuse": "models/binder_notebook/textures/binder_notebook_diff_1k.jpg",
+      "normal": "models/binder_notebook/textures/binder_notebook_nor_gl_1k.jpg",
+      "arm": "models/binder_notebook/textures/binder_notebook_arm_1k.jpg",
+      "colour": "796d55",
+      "rough": 0.637,
+      "metal": 0.056,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "clipboard:clipboard": {
+      "diffuse": "models/clipboard/textures/clipboard_diff_1k.jpg",
+      "normal": "models/clipboard/textures/clipboard_nor_gl_1k.jpg",
+      "arm": "models/clipboard/textures/clipboard_arm_1k.jpg",
+      "colour": "806859",
+      "rough": 0.492,
+      "metal": 0.213,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "stationery_supplies:stationery_supplies": {
+      "diffuse": "models/stationery_supplies/textures/stationery_supplies_diff_1k.jpg",
+      "normal": "models/stationery_supplies/textures/stationery_supplies_nor_gl_1k.jpg",
+      "arm": "models/stationery_supplies/textures/stationery_supplies_arm_1k.jpg",
+      "colour": "a8a098",
+      "rough": 0.38,
+      "metal": 0.621,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "ammo_box:ammo_box": {
+      "diffuse": "models/ammo_box/textures/ammo_box_diff_1k.jpg",
+      "normal": "models/ammo_box/textures/ammo_box_nor_gl_1k.jpg",
+      "arm": "models/ammo_box/textures/ammo_box_arm_1k.jpg",
+      "colour": "412710",
+      "rough": 0.546,
+      "metal": 0.024,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "cardboard_box_01:cardboard_box_01": {
+      "diffuse": "models/cardboard_box_01/textures/cardboard_box_01_diff_1k.jpg",
+      "normal": "models/cardboard_box_01/textures/cardboard_box_01_nor_gl_1k.jpg",
+      "arm": "models/cardboard_box_01/textures/cardboard_box_01_arm_1k.jpg",
+      "colour": "9f8c67",
+      "rough": 0.584,
+      "metal": 0.001,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "wooden_crate_01:wooden_crate_01": {
+      "diffuse": "models/wooden_crate_01/textures/wooden_crate_01_diff_1k.jpg",
+      "normal": "models/wooden_crate_01/textures/wooden_crate_01_nor_gl_1k.jpg",
+      "arm": "models/wooden_crate_01/textures/wooden_crate_01_arm_1k.jpg",
+      "colour": "724a2d",
+      "rough": 0.705,
+      "metal": 0.279,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "industrial_pastic_container:industrial_pastic_container": {
+      "diffuse": "models/industrial_pastic_container/textures/industrial_pastic_container_diff_1k.jpg",
+      "normal": "models/industrial_pastic_container/textures/industrial_pastic_container_nor_gl_1k.jpg",
+      "arm": "models/industrial_pastic_container/textures/industrial_pastic_container_arm_1k.jpg",
+      "colour": "243aa7",
+      "rough": 0.316,
+      "metal": 0.002,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "metal_toolbox:metal_toolbox": {
+      "diffuse": "models/metal_toolbox/textures/metal_toolbox_diff_1k.jpg",
+      "normal": "models/metal_toolbox/textures/metal_toolbox_nor_gl_1k.jpg",
+      "arm": "models/metal_toolbox/textures/metal_toolbox_arm_1k.jpg",
+      "colour": "6e7264",
+      "rough": 0.434,
+      "metal": 0.064,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "plastic_crate_02:plastic_crate_02": {
+      "diffuse": "models/plastic_crate_02/textures/plastic_crate_02_diff_1k.jpg",
+      "normal": "models/plastic_crate_02/textures/plastic_crate_02_nor_gl_1k.jpg",
+      "arm": "models/plastic_crate_02/textures/plastic_crate_02_arm_1k.jpg",
+      "colour": "8a8685",
+      "rough": 0.659,
+      "metal": 0.001,
+      "wide": [
+        1,
+        1
+      ],
+      "cut": "models/plastic_crate_02/textures/plastic_crate_02_alpha_1k.jpg",
+      "soft": true
+    },
+    "plastic_crate_03:plastic_crate_03": {
+      "diffuse": "models/plastic_crate_03/textures/plastic_crate_03_diff_1k.jpg",
+      "normal": "models/plastic_crate_03/textures/plastic_crate_03_nor_gl_1k.jpg",
+      "arm": "models/plastic_crate_03/textures/plastic_crate_03_arm_1k.jpg",
+      "colour": "995349",
+      "rough": 0.297,
+      "metal": 0.001,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "barrel_03:barrel_03": {
+      "diffuse": "models/barrel_03/textures/barrel_03_diff_1k.jpg",
+      "normal": "models/barrel_03/textures/barrel_03_nor_gl_1k.jpg",
+      "arm": "models/barrel_03/textures/barrel_03_arm_1k.jpg",
+      "colour": "48596d",
+      "rough": 0.474,
+      "metal": 0.036,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "security_light:security_light": {
+      "diffuse": "models/security_light/textures/security_light_diff_1k.jpg",
+      "normal": "models/security_light/textures/security_light_nor_gl_1k.jpg",
+      "arm": "models/security_light/textures/security_light_arm_1k.jpg",
+      "colour": "64655e",
+      "rough": 0.65,
+      "metal": 0.402,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "security_light:security_light_bulb": {
+      "diffuse": "models/security_light/textures/security_light_diff_1k.jpg",
+      "normal": "models/security_light/textures/security_light_nor_gl_1k.jpg",
+      "arm": "models/security_light/textures/security_light_arm_1k.jpg",
+      "colour": "64655e",
+      "rough": 0.65,
+      "metal": 0.402,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "security_light:security_light_glass": {
+      "diffuse": "models/security_light/textures/security_light_diff_1k.jpg",
+      "normal": "models/security_light/textures/security_light_nor_gl_1k.jpg",
+      "arm": "models/security_light/textures/security_light_arm_1k.jpg",
+      "colour": "64655e",
+      "rough": 0.65,
+      "metal": 0.402,
+      "wide": [
+        1,
+        1
+      ],
+      "glass": true
+    },
+    "office_notepads:office_notepads": {
+      "diffuse": "models/office_notepads/textures/office_notepads_diff_1k.jpg",
+      "normal": "models/office_notepads/textures/office_notepads_nor_gl_1k.jpg",
+      "arm": "models/office_notepads/textures/office_notepads_arm_1k.jpg",
+      "colour": "e1d5b9",
+      "rough": 0.712,
+      "metal": 0.001,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "fire_alarm:fire_alarm": {
+      "diffuse": "models/fire_alarm/textures/fire_alarm_diff_1k.jpg",
+      "normal": "models/fire_alarm/textures/fire_alarm_nor_gl_1k.jpg",
+      "arm": "models/fire_alarm/textures/fire_alarm_arm_1k.jpg",
+      "colour": "a47270",
+      "rough": 0.297,
+      "metal": 0.09,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "power_box_01:power_box_01": {
+      "diffuse": "models/power_box_01/textures/power_box_01_diff_1k.jpg",
+      "normal": "models/power_box_01/textures/power_box_01_nor_gl_1k.jpg",
+      "arm": "models/power_box_01/textures/power_box_01_arm_1k.jpg",
+      "colour": "918f8f",
+      "rough": 0.374,
+      "metal": 0.055,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "flood_lights:flood_lights": {
+      "diffuse": "models/flood_lights/textures/flood_lights_diff_1k.jpg",
+      "normal": "models/flood_lights/textures/flood_lights_nor_gl_1k.jpg",
+      "arm": "models/flood_lights/textures/flood_lights_arm_1k.jpg",
+      "colour": "7a6645",
+      "rough": 0.506,
+      "metal": 0.159,
+      "wide": [
+        1,
+        1
+      ],
+      "shine": "models/flood_lights/textures/flood_lights_emissive_1k.jpg",
+      "strength": 8
+    },
+    "flood_lights:flood_lights_glass": {
+      "diffuse": "models/flood_lights/textures/flood_lights_glass_diff_1k.jpg",
+      "normal": "models/flood_lights/textures/flood_lights_glass_nor_gl_1k.jpg",
+      "arm": "models/flood_lights/textures/flood_lights_glass_arm_1k.jpg",
+      "colour": "4b4a44",
+      "rough": 0.342,
+      "metal": 0.001,
+      "wide": [
+        1,
+        1
+      ],
+      "glass": true
+    },
+    "industrial_wall_lamp:industrial_wall_lamp": {
+      "diffuse": "models/industrial_wall_lamp/textures/industrial_wall_lamp_diff_1k.jpg",
+      "normal": "models/industrial_wall_lamp/textures/industrial_wall_lamp_nor_gl_1k.jpg",
+      "arm": "models/industrial_wall_lamp/textures/industrial_wall_lamp_arm_1k.jpg",
+      "colour": "5a534f",
+      "rough": 0.463,
+      "metal": 0.001,
+      "wide": [
+        1,
+        1
+      ],
+      "shine": "models/industrial_wall_lamp/textures/industrial_wall_lamp_emissive_1k.jpg",
+      "strength": 100
+    },
+    "industrial_wall_lamp:industrial_wall_lamp_glass": {
+      "diffuse": "models/industrial_wall_lamp/textures/industrial_wall_lamp_glass_diff_1k.jpg",
+      "normal": "models/industrial_wall_lamp/textures/industrial_wall_lamp_glass_nor_gl_1k.jpg",
+      "arm": "models/industrial_wall_lamp/textures/industrial_wall_lamp_glass_arm_1k.jpg",
+      "colour": "9c9d9e",
+      "rough": 0.617,
+      "metal": 0.001,
+      "wide": [
+        1,
+        1
+      ],
+      "glass": true
+    },
+    "wall_clock:wall_clock": {
+      "diffuse": "models/wall_clock/textures/wall_clock_diff_1k.jpg",
+      "normal": "models/wall_clock/textures/wall_clock_nor_gl_1k.jpg",
+      "arm": "models/wall_clock/textures/wall_clock_arm_1k.jpg",
+      "colour": "99a0a7",
+      "rough": 0.371,
+      "metal": 0.439,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "wall_clock:wall_clock_glass": {
+      "arm": "models/wall_clock/textures/wall_clock_glass_arm_1k.jpg",
+      "colour": "e6e6e6",
+      "rough": 0.052,
+      "metal": 0.001,
+      "wide": [
+        1,
+        1
+      ],
+      "glass": true
+    },
+    "vintage_suitcase:vintage_suitcase_01": {
+      "diffuse": "models/vintage_suitcase/textures/vintage_suitcase_01_diff_1k.jpg",
+      "normal": "models/vintage_suitcase/textures/vintage_suitcase_01_nor_gl_1k.jpg",
+      "arm": "models/vintage_suitcase/textures/vintage_suitcase_01_arm_1k.jpg",
+      "colour": "514c40",
+      "rough": 0.415,
+      "metal": 0.033,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "vintage_suitcase:vintage_suitcase_02": {
+      "diffuse": "models/vintage_suitcase/textures/vintage_suitcase_02_diff_1k.jpg",
+      "normal": "models/vintage_suitcase/textures/vintage_suitcase_02_nor_gl_1k.jpg",
+      "arm": "models/vintage_suitcase/textures/vintage_suitcase_02_arm_1k.jpg",
+      "colour": "534e41",
+      "rough": 0.415,
+      "metal": 0.033,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "potted_plant_01:potted_plant_01_pot": {
+      "diffuse": "models/potted_plant_01/textures/potted_plant_01_pot_diff_1k.jpg",
+      "normal": "models/potted_plant_01/textures/potted_plant_01_pot_nor_gl_1k.jpg",
+      "arm": "models/potted_plant_01/textures/potted_plant_01_pot_rough_1k.jpg",
+      "colour": "9d704e",
+      "rough": 0.571,
+      "metal": 0.571,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "potted_plant_01:potted_plant_01_leaves": {
+      "diffuse": "models/potted_plant_01/textures/potted_plant_01_leaves_diff_1k.jpg",
+      "normal": "models/potted_plant_01/textures/potted_plant_01_leaves_nor_gl_1k.jpg",
+      "arm": "models/potted_plant_01/textures/potted_plant_01_leaves_rough_1k.jpg",
+      "colour": "515c31",
+      "rough": 0.554,
+      "metal": 0.554,
+      "wide": [
+        1,
+        1
+      ],
+      "cut": "models/potted_plant_01/textures/potted_plant_01_leaves_alpha_1k.jpg",
+      "soft": false
+    },
+    "potted_plant_04:potted_plant_04": {
+      "diffuse": "models/potted_plant_04/textures/potted_plant_04_diff_1k.jpg",
+      "normal": "models/potted_plant_04/textures/potted_plant_04_nor_gl_1k.jpg",
+      "arm": "models/potted_plant_04/textures/potted_plant_04_arm_1k.jpg",
+      "colour": "918c7f",
+      "rough": 0.507,
+      "metal": 0.001,
+      "wide": [
+        1,
+        1
+      ]
+    },
+    "tea_set_01:tea_set_01": {
+      "diffuse": "models/tea_set_01/textures/tea_set_01_diff_2k.jpg",
+      "normal": "models/tea_set_01/textures/tea_set_01_nor_gl_2k.jpg",
+      "arm": "models/tea_set_01/textures/tea_set_01_arm_2k.jpg",
+      "colour": "d1c5b4",
+      "rough": 0.087,
+      "metal": 0.079,
+      "wide": [
+        1,
+        1
+      ]
     }
   },
   "models": {
@@ -210,6 +568,2068 @@
         ]
       },
       "colour": "9b8676"
+    },
+    "binder_notebook": {
+      "file": "models/binder_notebook/binder_notebook.gltf",
+      "colour": "796d55",
+      "triangles": 18077,
+      "box": [
+        [
+          -0.1568,
+          -0.1003,
+          -0.0021
+        ],
+        [
+          0.4272,
+          0.0996,
+          0.0232
+        ]
+      ],
+      "parts": {
+        "binder_notebook": [
+          [
+            -0.1568,
+            -0.1003,
+            -0.0021
+          ],
+          [
+            0.2084,
+            0.0996,
+            0.0158
+          ]
+        ],
+        "binder_notebook_closed": [
+          [
+            0.2566,
+            -0.1003,
+            -0.0021
+          ],
+          [
+            0.4272,
+            0.0996,
+            0.0232
+          ]
+        ]
+      }
+    },
+    "clipboard": {
+      "file": "models/clipboard/clipboard.gltf",
+      "colour": "806859",
+      "triangles": 6176,
+      "box": [
+        [
+          -0.1143,
+          -0.1588,
+          -0.0025
+        ],
+        [
+          0.1143,
+          0.1778,
+          0.0395
+        ]
+      ],
+      "parts": {
+        "clipboard": [
+          [
+            -0.1143,
+            -0.1588,
+            -0.0025
+          ],
+          [
+            0.1143,
+            0.1778,
+            0.0395
+          ]
+        ]
+      }
+    },
+    "stationery_supplies": {
+      "file": "models/stationery_supplies/stationery_supplies.gltf",
+      "colour": "a8a098",
+      "triangles": 4412,
+      "box": [
+        [
+          -0.1633,
+          -0.0418,
+          -0.0737
+        ],
+        [
+          0.1386,
+          0.0418,
+          0.0907
+        ]
+      ],
+      "parts": {
+        "stationery_supplies_pen_red": [
+          [
+            -0.1371,
+            -0.0039,
+            0.0044
+          ],
+          [
+            0.0036,
+            0.0039,
+            0.0122
+          ]
+        ],
+        "stationery_supplies_pencilcup": [
+          [
+            0.0549,
+            -0.0418,
+            -0.0737
+          ],
+          [
+            0.1386,
+            0.0418,
+            0.0102
+          ]
+        ],
+        "stationery_supplies_eraser": [
+          [
+            0.0748,
+            -0.0093,
+            0.0541
+          ],
+          [
+            0.1193,
+            0.0093,
+            0.0646
+          ]
+        ],
+        "stationery_supplies_pencil_new_a": [
+          [
+            -0.1633,
+            -0.004,
+            -0.0206
+          ],
+          [
+            0.0306,
+            0.004,
+            -0.0127
+          ]
+        ],
+        "stationery_supplies_pencil_new_b": [
+          [
+            -0.15,
+            -0.0039,
+            -0.0448
+          ],
+          [
+            0.0198,
+            0.0039,
+            -0.037
+          ]
+        ],
+        "stationery_supplies_pencil_used": [
+          [
+            -0.1251,
+            -0.004,
+            -0.0662
+          ],
+          [
+            -0.0051,
+            0.004,
+            -0.0583
+          ]
+        ],
+        "stationery_supplies_pencil_old": [
+          [
+            -0.1069,
+            -0.0039,
+            0.0828
+          ],
+          [
+            -0.0129,
+            0.0039,
+            0.0907
+          ]
+        ],
+        "stationery_supplies_pen_fancy": [
+          [
+            -0.1374,
+            -0.005,
+            0.0578
+          ],
+          [
+            -0.0062,
+            0.005,
+            0.072
+          ]
+        ],
+        "stationery_supplies_pen_blue": [
+          [
+            -0.1464,
+            -0.0045,
+            0.0287
+          ],
+          [
+            0.0146,
+            0.0045,
+            0.039
+          ]
+        ]
+      }
+    },
+    "ammo_box": {
+      "file": "models/ammo_box/ammo_box.gltf",
+      "colour": "412710",
+      "triangles": 4382,
+      "box": [
+        [
+          -0.0433,
+          -0.1291,
+          0
+        ],
+        [
+          0.0433,
+          0.1288,
+          0.1775
+        ]
+      ],
+      "parts": {
+        "ammo_box_handle_ring_b": [
+          [
+            -0.0131,
+            0.0355,
+            0.1573
+          ],
+          [
+            0.0131,
+            0.0454,
+            0.1771
+          ]
+        ],
+        "ammo_box": [
+          [
+            -0.0433,
+            -0.1291,
+            0
+          ],
+          [
+            0.0433,
+            0.1288,
+            0.1595
+          ]
+        ],
+        "ammo_box_handle_ring_a": [
+          [
+            -0.0131,
+            -0.063,
+            0.1572
+          ],
+          [
+            0.0131,
+            -0.0417,
+            0.1621
+          ]
+        ],
+        "ammo_box_latch": [
+          [
+            -0.0361,
+            -0.1256,
+            0.0495
+          ],
+          [
+            0.0361,
+            -0.1214,
+            0.071
+          ]
+        ],
+        "ammo_box_handle": [
+          [
+            -0.0103,
+            -0.0438,
+            0.1606
+          ],
+          [
+            0.0103,
+            0.0375,
+            0.1775
+          ]
+        ]
+      }
+    },
+    "cardboard_box_01": {
+      "file": "models/cardboard_box_01/cardboard_box_01.gltf",
+      "colour": "9f8c67",
+      "triangles": 16952,
+      "box": [
+        [
+          -0.1925,
+          -0.2908,
+          -0.0068
+        ],
+        [
+          0.1945,
+          0.2251,
+          0.335
+        ]
+      ],
+      "parts": {
+        "cardboard_box_01": [
+          [
+            -0.1925,
+            -0.2908,
+            -0.0068
+          ],
+          [
+            0.1945,
+            0.2251,
+            0.335
+          ]
+        ]
+      }
+    },
+    "wooden_crate_01": {
+      "file": "models/wooden_crate_01/wooden_crate_01.gltf",
+      "colour": "724a2d",
+      "triangles": 6576,
+      "box": [
+        [
+          -0.4126,
+          -0.2128,
+          -0.0079
+        ],
+        [
+          0.4126,
+          0.1961,
+          0.3417
+        ]
+      ],
+      "parts": {
+        "wooden_crate_01_lid": [
+          [
+            -0.3539,
+            -0.1961,
+            0.2995
+          ],
+          [
+            0.3539,
+            0.1961,
+            0.3417
+          ]
+        ],
+        "wooden_crate_01": [
+          [
+            -0.4126,
+            -0.2128,
+            -0.0079
+          ],
+          [
+            0.4126,
+            0.1955,
+            0.314
+          ]
+        ],
+        "wooden_crate_01_latch": [
+          [
+            -0.0161,
+            -0.2071,
+            0.2391
+          ],
+          [
+            0.0096,
+            -0.1312,
+            0.3358
+          ]
+        ]
+      }
+    },
+    "industrial_pastic_container": {
+      "file": "models/industrial_pastic_container/industrial_pastic_container.gltf",
+      "colour": "243aa7",
+      "triangles": 7118,
+      "box": [
+        [
+          -0.2256,
+          -0.3152,
+          0
+        ],
+        [
+          0.2316,
+          0.3163,
+          0.4188
+        ]
+      ],
+      "parts": {
+        "industrial_pastic_container": [
+          [
+            -0.1748,
+            -0.313,
+            0
+          ],
+          [
+            0.1748,
+            0.313,
+            0.4148
+          ]
+        ],
+        "industrial_pastic_container_lid_a": [
+          [
+            0.1617,
+            -0.3152,
+            0.2136
+          ],
+          [
+            0.2316,
+            0.3163,
+            0.4188
+          ]
+        ],
+        "industrial_pastic_container_lid_b": [
+          [
+            -0.2256,
+            -0.3152,
+            0.1779
+          ],
+          [
+            -0.1617,
+            0.3163,
+            0.4185
+          ]
+        ]
+      }
+    },
+    "metal_toolbox": {
+      "file": "models/metal_toolbox/metal_toolbox.gltf",
+      "colour": "6e7264",
+      "triangles": 14228,
+      "box": [
+        [
+          -0.2,
+          -0.1138,
+          0
+        ],
+        [
+          0.2,
+          0.1567,
+          0.3047
+        ]
+      ],
+      "parts": {
+        "metal_toolbox": [
+          [
+            -0.2,
+            -0.1138,
+            0
+          ],
+          [
+            0.2,
+            0.1057,
+            0.1221
+          ]
+        ],
+        "metal_toolbox_tray": [
+          [
+            -0.1932,
+            -0.0933,
+            0.1011
+          ],
+          [
+            0.1932,
+            0.0933,
+            0.188
+          ]
+        ],
+        "metal_toolbox_lid": [
+          [
+            -0.2,
+            -0.0435,
+            0.1171
+          ],
+          [
+            0.2,
+            0.1567,
+            0.3047
+          ]
+        ]
+      }
+    },
+    "plastic_crate_02": {
+      "file": "models/plastic_crate_02/plastic_crate_02.gltf",
+      "colour": "8a8685",
+      "triangles": 5840,
+      "box": [
+        [
+          -0.2528,
+          -0.2028,
+          0
+        ],
+        [
+          0.2528,
+          0.2028,
+          0.2541
+        ]
+      ],
+      "parts": {
+        "plastic_crate_02": [
+          [
+            -0.2528,
+            -0.2028,
+            0
+          ],
+          [
+            0.2528,
+            0.2028,
+            0.2541
+          ]
+        ]
+      }
+    },
+    "plastic_crate_03": {
+      "file": "models/plastic_crate_03/plastic_crate_03.gltf",
+      "colour": "995349",
+      "triangles": 21740,
+      "box": [
+        [
+          -0.2406,
+          -0.1325,
+          0
+        ],
+        [
+          0.2406,
+          0.1325,
+          0.2659
+        ]
+      ],
+      "parts": {
+        "plastic_crate_03": [
+          [
+            -0.2406,
+            -0.1325,
+            0
+          ],
+          [
+            0.2406,
+            0.1325,
+            0.2659
+          ]
+        ]
+      }
+    },
+    "barrel_03": {
+      "file": "models/barrel_03/barrel_03.gltf",
+      "colour": "48596d",
+      "triangles": 1473,
+      "box": [
+        [
+          -0.317,
+          -0.3193,
+          0
+        ],
+        [
+          0.317,
+          0.3193,
+          0.9305
+        ]
+      ],
+      "parts": {
+        "barrel_03": [
+          [
+            -0.317,
+            -0.3193,
+            0
+          ],
+          [
+            0.317,
+            0.3193,
+            0.9305
+          ]
+        ]
+      }
+    },
+    "security_light": {
+      "file": "models/security_light/security_light.gltf",
+      "colour": "64655e",
+      "triangles": 4668,
+      "box": [
+        [
+          -0.162,
+          -0.386,
+          -0.3593
+        ],
+        [
+          0.1612,
+          0.0312,
+          0.1716
+        ]
+      ],
+      "parts": {
+        "security_light": [
+          [
+            -0.162,
+            -0.386,
+            -0.2397
+          ],
+          [
+            0.1612,
+            0.0312,
+            0.1716
+          ]
+        ],
+        "security_light_glass": [
+          [
+            -0.1502,
+            -0.3739,
+            -0.3593
+          ],
+          [
+            0.1518,
+            -0.0719,
+            -0.1665
+          ]
+        ]
+      }
+    },
+    "office_notepads": {
+      "file": "models/office_notepads/office_notepads.gltf",
+      "colour": "e1d5b9",
+      "triangles": 666,
+      "box": [
+        [
+          -0.555,
+          -0.3287,
+          0
+        ],
+        [
+          0.5478,
+          0.3312,
+          0.022
+        ]
+      ],
+      "parts": {
+        "office_notepads_yellow_sheet": [
+          [
+            0.0383,
+            -0.3287,
+            0
+          ],
+          [
+            0.2617,
+            -0.0213,
+            0
+          ]
+        ],
+        "office_notepads_yellow_pad": [
+          [
+            0.0383,
+            0.0213,
+            0
+          ],
+          [
+            0.2617,
+            0.3287,
+            0.01
+          ]
+        ],
+        "office_notepads_note_stack": [
+          [
+            0.3522,
+            0.2188,
+            0
+          ],
+          [
+            0.5478,
+            0.3312,
+            0.01
+          ]
+        ],
+        "office_notepads_sticky_stack": [
+          [
+            0.4141,
+            -0.1209,
+            0
+          ],
+          [
+            0.4859,
+            -0.0491,
+            0.022
+          ]
+        ],
+        "office_notepads_sticky_sheet": [
+          [
+            0.4141,
+            -0.2909,
+            0
+          ],
+          [
+            0.4859,
+            -0.2191,
+            0
+          ]
+        ],
+        "office_notepads_note_sheet": [
+          [
+            0.3522,
+            0.0188,
+            0
+          ],
+          [
+            0.5478,
+            0.1312,
+            0
+          ]
+        ],
+        "office_notepads_a4_stack": [
+          [
+            -0.555,
+            0.03,
+            0
+          ],
+          [
+            -0.345,
+            0.32,
+            0.01
+          ]
+        ],
+        "office_notepads_a4_a": [
+          [
+            -0.555,
+            -0.32,
+            0
+          ],
+          [
+            -0.345,
+            -0.03,
+            0
+          ]
+        ],
+        "office_notepads_a4_b": [
+          [
+            -0.255,
+            0.025,
+            0
+          ],
+          [
+            -0.045,
+            0.315,
+            0
+          ]
+        ],
+        "office_notepads_a4_c": [
+          [
+            -0.255,
+            -0.325,
+            0
+          ],
+          [
+            -0.045,
+            -0.035,
+            0
+          ]
+        ]
+      }
+    },
+    "fire_alarm": {
+      "file": "models/fire_alarm/fire_alarm.gltf",
+      "colour": "a47270",
+      "triangles": 2705,
+      "box": [
+        [
+          -0.0497,
+          -0.0267,
+          -0.0774
+        ],
+        [
+          0.0497,
+          -0.0004,
+          0.0662
+        ]
+      ],
+      "parts": {
+        "fire_alarm": [
+          [
+            -0.0497,
+            -0.0267,
+            -0.0774
+          ],
+          [
+            0.0497,
+            -0.0004,
+            0.0662
+          ]
+        ],
+        "fire_alarm_lever": [
+          [
+            -0.0361,
+            -0.023,
+            -0.0363
+          ],
+          [
+            0.0361,
+            -0.0116,
+            0.0131
+          ]
+        ]
+      }
+    },
+    "power_box_01": {
+      "file": "models/power_box_01/power_box_01.gltf",
+      "colour": "918f8f",
+      "triangles": 21272,
+      "box": [
+        [
+          -0.2863,
+          -0.3515,
+          -0.2516
+        ],
+        [
+          0.175,
+          0.0475,
+          0.2516
+        ]
+      ],
+      "parts": {
+        "power_box_01_door": [
+          [
+            -0.2863,
+            -0.3515,
+            -0.2455
+          ],
+          [
+            -0.1605,
+            -0.0399,
+            0.2416
+          ]
+        ],
+        "power_box_01_box": [
+          [
+            -0.1705,
+            -0.047,
+            -0.2516
+          ],
+          [
+            0.175,
+            0.0475,
+            0.2516
+          ]
+        ]
+      }
+    },
+    "flood_lights": {
+      "file": "models/flood_lights/flood_lights.gltf",
+      "colour": "7a6645",
+      "triangles": 76868,
+      "box": [
+        [
+          -2.436,
+          -1.2377,
+          -0.0212
+        ],
+        [
+          2.1635,
+          0.875,
+          1.787
+        ]
+      ],
+      "parts": {
+        "flood_lights_cable_a_geo": [
+          [
+            1.7879,
+            -1.2377,
+            -0.0188
+          ],
+          [
+            2.1635,
+            -0.4264,
+            1.3568
+          ]
+        ],
+        "flood_lights_cable_b_geo": [
+          [
+            1.7879,
+            -0.2377,
+            -0.0212
+          ],
+          [
+            2.1635,
+            0.5465,
+            0.9768
+          ]
+        ],
+        "flood_lights_cable_extension_geo": [
+          [
+            1.596,
+            -0.02,
+            -0.0004
+          ],
+          [
+            1.604,
+            0.02,
+            0.9568
+          ]
+        ],
+        "flood_lights_floor_double_a_bar": [
+          [
+            -2.3229,
+            -1.1046,
+            -0.0018
+          ],
+          [
+            -1.6771,
+            -0.8954,
+            0.0532
+          ]
+        ],
+        "flood_lights_floor_double_a_handle_01": [
+          [
+            -2.3425,
+            -1.022,
+            0.1794
+          ],
+          [
+            -2.0579,
+            -0.9539,
+            0.4187
+          ]
+        ],
+        "flood_lights_floor_double_a_handle_02": [
+          [
+            -1.9424,
+            -1.0275,
+            0.1771
+          ],
+          [
+            -1.6579,
+            -0.9776,
+            0.4199
+          ]
+        ],
+        "flood_lights_floor_double_a_light_01": [
+          [
+            -2.3246,
+            -1.1198,
+            0.1183
+          ],
+          [
+            -2.0795,
+            -0.9048,
+            0.2983
+          ]
+        ],
+        "flood_lights_floor_double_a_light_02": [
+          [
+            -1.9208,
+            -1.1176,
+            0.1144
+          ],
+          [
+            -1.6755,
+            -0.9085,
+            0.2943
+          ]
+        ],
+        "flood_lights_floor_double_a_support_01": [
+          [
+            -2.3111,
+            -1.0228,
+            0.0531
+          ],
+          [
+            -2.0889,
+            -0.9772,
+            0.2181
+          ]
+        ],
+        "flood_lights_floor_double_a_support_02": [
+          [
+            -1.9107,
+            -1.0172,
+            0.0531
+          ],
+          [
+            -1.6893,
+            -0.9828,
+            0.2181
+          ]
+        ],
+        "flood_lights_floor_double_b_bar": [
+          [
+            -1.3229,
+            -1.1046,
+            -0.002
+          ],
+          [
+            -0.6771,
+            -0.8954,
+            0.053
+          ]
+        ],
+        "flood_lights_floor_double_b_handle": [
+          [
+            -1.0313,
+            -1.0648,
+            0.0515
+          ],
+          [
+            -0.9687,
+            -0.8674,
+            0.3605
+          ]
+        ],
+        "flood_lights_floor_double_b_light_01": [
+          [
+            -1.3371,
+            -1.1164,
+            0.1132
+          ],
+          [
+            -1.063,
+            -0.9089,
+            0.2932
+          ]
+        ],
+        "flood_lights_floor_double_b_light_02": [
+          [
+            -0.9369,
+            -1.1187,
+            0.1173
+          ],
+          [
+            -0.6627,
+            -0.9056,
+            0.2969
+          ]
+        ],
+        "flood_lights_floor_double_b_support_01": [
+          [
+            -1.311,
+            -1.0235,
+            0.0529
+          ],
+          [
+            -1.089,
+            -0.9765,
+            0.2179
+          ]
+        ],
+        "flood_lights_floor_double_b_support_02": [
+          [
+            -0.911,
+            -1.0194,
+            0.0529
+          ],
+          [
+            -0.689,
+            -0.9806,
+            0.2179
+          ]
+        ],
+        "flood_lights_floor_single_a_bar": [
+          [
+            -0.1229,
+            -1.1046,
+            -0.002
+          ],
+          [
+            0.1229,
+            -0.8954,
+            0.053
+          ]
+        ],
+        "flood_lights_floor_single_a_handle": [
+          [
+            -0.1417,
+            -1.0252,
+            0.1786
+          ],
+          [
+            0.1417,
+            -0.9542,
+            0.4185
+          ]
+        ],
+        "flood_lights_floor_single_a_light": [
+          [
+            -0.1206,
+            -1.1193,
+            0.1171
+          ],
+          [
+            0.1244,
+            -0.9073,
+            0.2971
+          ]
+        ],
+        "flood_lights_floor_single_a_support": [
+          [
+            -0.1111,
+            -1.0297,
+            0.0529
+          ],
+          [
+            0.1111,
+            -0.9697,
+            0.2179
+          ]
+        ],
+        "flood_lights_floor_single_b_bar": [
+          [
+            0.3769,
+            -1.1049,
+            -0.0018
+          ],
+          [
+            0.6227,
+            -0.8957,
+            0.0532
+          ]
+        ],
+        "flood_lights_floor_single_b_handle": [
+          [
+            0.4682,
+            -1.0647,
+            0.0563
+          ],
+          [
+            0.5315,
+            -0.8684,
+            0.3653
+          ]
+        ],
+        "flood_lights_floor_single_b_light": [
+          [
+            0.3619,
+            -1.1223,
+            0.1193
+          ],
+          [
+            0.6372,
+            -0.907,
+            0.2993
+          ]
+        ],
+        "flood_lights_floor_single_b_support": [
+          [
+            0.3885,
+            -1.0229,
+            0.0531
+          ],
+          [
+            0.6111,
+            -0.9778,
+            0.2181
+          ]
+        ],
+        "flood_lights_floor_single_handle_c": [
+          [
+            0.8136,
+            -1.0446,
+            0
+          ],
+          [
+            1.1864,
+            -0.8375,
+            0.342
+          ]
+        ],
+        "flood_lights_floor_single_light_c": [
+          [
+            0.8775,
+            -1.0951,
+            0.0692
+          ],
+          [
+            1.1225,
+            -0.884,
+            0.2469
+          ]
+        ],
+        "flood_lights_plug_a": [
+          [
+            1.477,
+            -1.0097,
+            0
+          ],
+          [
+            1.523,
+            -0.971,
+            0.0557
+          ]
+        ],
+        "flood_lights_plug_b": [
+          [
+            1.3772,
+            -1.0228,
+            0
+          ],
+          [
+            1.4228,
+            -0.9772,
+            0.0829
+          ]
+        ],
+        "flood_lights_plug_brick.": [
+          [
+            1.5809,
+            -1.0098,
+            0
+          ],
+          [
+            1.6191,
+            -0.9902,
+            0.1114
+          ]
+        ],
+        "flood_lights_standing_double_a_bar": [
+          [
+            -2.3229,
+            -0.1048,
+            0.6
+          ],
+          [
+            -1.6771,
+            0.1043,
+            1.4202
+          ]
+        ],
+        "flood_lights_standing_double_a_cable": [
+          [
+            -2.252,
+            -0.045,
+            0
+          ],
+          [
+            -1.8272,
+            0.875,
+            1.541
+          ]
+        ],
+        "flood_lights_standing_double_a_handle_01": [
+          [
+            -2.3423,
+            -0.0216,
+            1.5449
+          ],
+          [
+            -2.058,
+            0.028,
+            1.787
+          ]
+        ],
+        "flood_lights_standing_double_a_handle_02": [
+          [
+            -1.9432,
+            -0.0335,
+            1.5413
+          ],
+          [
+            -1.6577,
+            0.0565,
+            1.7847
+          ]
+        ],
+        "flood_lights_standing_double_a_light_01": [
+          [
+            -2.3238,
+            -0.1163,
+            1.4772
+          ],
+          [
+            -2.0788,
+            0.0922,
+            1.6572
+          ]
+        ],
+        "flood_lights_standing_double_a_light_02": [
+          [
+            -1.9173,
+            -0.123,
+            1.4815
+          ],
+          [
+            -1.6729,
+            0.0915,
+            1.6621
+          ]
+        ],
+        "flood_lights_standing_double_a_stand": [
+          [
+            -2.436,
+            -0.4075,
+            -0.0012
+          ],
+          [
+            -1.7242,
+            0.3549,
+            0.9474
+          ]
+        ],
+        "flood_lights_standing_double_a_support_01": [
+          [
+            -2.3109,
+            -0.0232,
+            1.4202
+          ],
+          [
+            -2.0891,
+            0.0227,
+            1.5852
+          ]
+        ],
+        "flood_lights_standing_double_a_support_02": [
+          [
+            -1.9116,
+            -0.0267,
+            1.4202
+          ],
+          [
+            -1.6884,
+            0.0262,
+            1.5852
+          ]
+        ],
+        "flood_lights_standing_double_b_bar": [
+          [
+            -1.3229,
+            -0.1048,
+            0.6
+          ],
+          [
+            -0.6771,
+            0.1043,
+            1.4202
+          ]
+        ],
+        "flood_lights_standing_double_b_cable": [
+          [
+            -1.2987,
+            -0.0318,
+            0.0005
+          ],
+          [
+            -0.8442,
+            0.7806,
+            1.541
+          ]
+        ],
+        "flood_lights_standing_double_b_handle": [
+          [
+            -1.0316,
+            -0.0649,
+            1.4187
+          ],
+          [
+            -0.9684,
+            0.1321,
+            1.7277
+          ]
+        ],
+        "flood_lights_standing_double_b_light_01": [
+          [
+            -1.3376,
+            -0.1176,
+            1.4768
+          ],
+          [
+            -1.0628,
+            0.0931,
+            1.6568
+          ]
+        ],
+        "flood_lights_standing_double_b_light_02": [
+          [
+            -0.938,
+            -0.1208,
+            1.4809
+          ],
+          [
+            -0.6629,
+            0.0953,
+            1.6612
+          ]
+        ],
+        "flood_lights_standing_double_b_stand": [
+          [
+            -1.2735,
+            -0.4063,
+            -0.0012
+          ],
+          [
+            -0.5636,
+            0.3566,
+            0.9474
+          ]
+        ],
+        "flood_lights_standing_double_b_support_01": [
+          [
+            -1.3111,
+            -0.0231,
+            1.4201
+          ],
+          [
+            -1.0889,
+            0.0226,
+            1.5851
+          ]
+        ],
+        "flood_lights_standing_double_b_support_02": [
+          [
+            -0.9114,
+            -0.0242,
+            1.4201
+          ],
+          [
+            -0.6886,
+            0.0237,
+            1.5851
+          ]
+        ],
+        "flood_lights_standing_double_c_bar": [
+          [
+            -0.3229,
+            -0.028,
+            0.498
+          ],
+          [
+            0.3229,
+            0.0275,
+            1.318
+          ]
+        ],
+        "flood_lights_standing_double_c_cable": [
+          [
+            -0.252,
+            -0.045,
+            0.0001
+          ],
+          [
+            0.1634,
+            0.7472,
+            1.441
+          ]
+        ],
+        "flood_lights_standing_double_c_light_01": [
+          [
+            -0.3374,
+            -0.1215,
+            1.3793
+          ],
+          [
+            -0.0628,
+            0.0915,
+            1.5597
+          ]
+        ],
+        "flood_lights_standing_double_c_light_02": [
+          [
+            0.063,
+            -0.1213,
+            1.3734
+          ],
+          [
+            0.338,
+            0.0957,
+            1.5541
+          ]
+        ],
+        "flood_lights_standing_double_c_stand": [
+          [
+            -0.3603,
+            -0.2686,
+            -0.0012
+          ],
+          [
+            0.4039,
+            0.4371,
+            0.9474
+          ]
+        ],
+        "flood_lights_standing_double_c_support_01": [
+          [
+            -0.3115,
+            -0.0247,
+            1.3179
+          ],
+          [
+            -0.0885,
+            0.0242,
+            1.4829
+          ]
+        ],
+        "flood_lights_standing_double_c_support_02": [
+          [
+            0.0886,
+            -0.0246,
+            1.3179
+          ],
+          [
+            0.3114,
+            0.0241,
+            1.4829
+          ]
+        ],
+        "flood_lights_standing_single_bar": [
+          [
+            0.8771,
+            -0.1048,
+            0.6
+          ],
+          [
+            1.1229,
+            0.1043,
+            1.42
+          ]
+        ],
+        "flood_lights_standing_single_cable": [
+          [
+            0.6407,
+            -0.0073,
+            -0.0006
+          ],
+          [
+            1.0924,
+            0.7968,
+            1.5442
+          ]
+        ],
+        "flood_lights_standing_single_light": [
+          [
+            0.8626,
+            -0.1203,
+            1.4759
+          ],
+          [
+            1.1372,
+            0.0913,
+            1.6562
+          ]
+        ],
+        "flood_lights_standing_single_stand": [
+          [
+            0.6751,
+            -0.4279,
+            -0.0012
+          ],
+          [
+            1.4229,
+            0.3107,
+            0.9474
+          ]
+        ],
+        "flood_lights_standing_single_support": [
+          [
+            0.8886,
+            -0.0235,
+            1.4199
+          ],
+          [
+            1.1114,
+            0.023,
+            1.5849
+          ]
+        ],
+        "flood_lights_wall_base": [
+          [
+            1.87,
+            -0.1803,
+            1.44
+          ],
+          [
+            2.13,
+            0,
+            1.56
+          ]
+        ],
+        "flood_lights_wall_light": [
+          [
+            1.8633,
+            -0.2799,
+            1.4242
+          ],
+          [
+            2.1367,
+            -0.071,
+            1.6034
+          ]
+        ]
+      }
+    },
+    "industrial_wall_lamp": {
+      "file": "models/industrial_wall_lamp/industrial_wall_lamp.gltf",
+      "colour": "5a534f",
+      "triangles": 4446,
+      "box": [
+        [
+          -0.1367,
+          -0.1404,
+          -0.215
+        ],
+        [
+          0.1367,
+          0,
+          0.215
+        ]
+      ],
+      "parts": {
+        "industrial_wall_lamp": [
+          [
+            -0.1367,
+            -0.1404,
+            -0.215
+          ],
+          [
+            0.1367,
+            0,
+            0.215
+          ]
+        ]
+      }
+    },
+    "wall_clock": {
+      "file": "models/wall_clock/wall_clock.gltf",
+      "colour": "99a0a7",
+      "triangles": 3658,
+      "box": [
+        [
+          -0.1602,
+          -0.0472,
+          -0.1602
+        ],
+        [
+          0.1602,
+          0,
+          0.1602
+        ]
+      ],
+      "parts": {
+        "wall_clock_minute_hand": [
+          [
+            -0.0174,
+            -0.0293,
+            -0.0118
+          ],
+          [
+            0.1005,
+            -0.029,
+            0.0641
+          ]
+        ],
+        "wall_clock_second_hand": [
+          [
+            -0.0072,
+            -0.0313,
+            -0.1328
+          ],
+          [
+            0.0228,
+            -0.0252,
+            0.0285
+          ]
+        ],
+        "wall_clock_hours_hand": [
+          [
+            -0.0766,
+            -0.0283,
+            -0.0098
+          ],
+          [
+            0.0122,
+            -0.028,
+            0.0546
+          ]
+        ],
+        "wall_clock": [
+          [
+            -0.1602,
+            -0.0472,
+            -0.1602
+          ],
+          [
+            0.1602,
+            0,
+            0.1602
+          ]
+        ]
+      }
+    },
+    "vintage_suitcase": {
+      "file": "models/vintage_suitcase/vintage_suitcase.gltf",
+      "colour": "514c40",
+      "triangles": 16474,
+      "box": [
+        [
+          -0.8034,
+          -0.1104,
+          -0.0001
+        ],
+        [
+          0.8048,
+          0.1288,
+          0.5678
+        ]
+      ],
+      "parts": {
+        "vintage_suitcase_01_bottom": [
+          [
+            0.111,
+            -0.0073,
+            -0.0001
+          ],
+          [
+            0.8048,
+            0.1288,
+            0.5591
+          ]
+        ],
+        "vintage_suitcase_01_clasp": [
+          [
+            0.2288,
+            -0.0323,
+            0.54
+          ],
+          [
+            0.6856,
+            0.0325,
+            0.5445
+          ]
+        ],
+        "vintage_suitcase_01_handle": [
+          [
+            0.3593,
+            0.0071,
+            0.5363
+          ],
+          [
+            0.5585,
+            0.0954,
+            0.5678
+          ]
+        ],
+        "vintage_suitcase_01_top": [
+          [
+            0.111,
+            -0.1104,
+            -0.0001
+          ],
+          [
+            0.8048,
+            -0.0042,
+            0.5442
+          ]
+        ],
+        "vintage_suitcase_02_bottom": [
+          [
+            -0.8034,
+            -0.0073,
+            -0.0001
+          ],
+          [
+            -0.1096,
+            0.1288,
+            0.5591
+          ]
+        ],
+        "vintage_suitcase_02_clasp": [
+          [
+            -0.6856,
+            -0.0323,
+            0.54
+          ],
+          [
+            -0.2288,
+            0.0325,
+            0.5445
+          ]
+        ],
+        "vintage_suitcase_02_handle": [
+          [
+            -0.5551,
+            0.0071,
+            0.5363
+          ],
+          [
+            -0.3559,
+            0.0954,
+            0.5678
+          ]
+        ],
+        "vintage_suitcase_02_top": [
+          [
+            -0.8034,
+            -0.1104,
+            -0.0001
+          ],
+          [
+            -0.1096,
+            -0.0042,
+            0.5442
+          ]
+        ]
+      }
+    },
+    "potted_plant_01": {
+      "file": "models/potted_plant_01/potted_plant_01.gltf",
+      "colour": "9d704e",
+      "triangles": 176226,
+      "box": [
+        [
+          -0.3384,
+          -0.2699,
+          -0.0137
+        ],
+        [
+          0.249,
+          0.3637,
+          1.3365
+        ]
+      ],
+      "parts": {
+        "potted_plant_01_stem": [
+          [
+            -0.2346,
+            -0.1761,
+            0.411
+          ],
+          [
+            0.1367,
+            0.2171,
+            1.267
+          ]
+        ],
+        "potted_plant_01_pebbles": [
+          [
+            -0.2186,
+            -0.2131,
+            -0.0137
+          ],
+          [
+            0.2117,
+            0.2179,
+            0.5303
+          ]
+        ],
+        "potted_plant_01_pot": [
+          [
+            -0.2331,
+            -0.2331,
+            0
+          ],
+          [
+            0.2331,
+            0.2331,
+            0.5314
+          ]
+        ],
+        "potted_plant_01_leaves": [
+          [
+            -0.3384,
+            -0.2699,
+            0.5833
+          ],
+          [
+            0.249,
+            0.3637,
+            1.3365
+          ]
+        ]
+      }
+    },
+    "potted_plant_04": {
+      "file": "models/potted_plant_04/potted_plant_04.gltf",
+      "colour": "918c7f",
+      "triangles": 8929,
+      "box": [
+        [
+          -0.0839,
+          -0.1008,
+          0.0004
+        ],
+        [
+          0.0839,
+          0.0839,
+          0.2678
+        ]
+      ],
+      "parts": {
+        "potted_plant_04_ground": [
+          [
+            -0.0743,
+            -0.0734,
+            0.1327
+          ],
+          [
+            0.073,
+            0.0755,
+            0.1545
+          ]
+        ],
+        "potted_plant_04_dirt": [
+          [
+            -0.0789,
+            -0.0776,
+            0.1342
+          ],
+          [
+            0.0775,
+            0.0786,
+            0.1534
+          ]
+        ],
+        "potted_plant_04_plant": [
+          [
+            -0.0624,
+            -0.1008,
+            0.1355
+          ],
+          [
+            0.0837,
+            0.0723,
+            0.2678
+          ]
+        ],
+        "potted_plant_04_pot": [
+          [
+            -0.0839,
+            -0.0839,
+            0.0004
+          ],
+          [
+            0.0839,
+            0.0839,
+            0.1554
+          ]
+        ]
+      }
+    },
+    "tea_set_01": {
+      "file": "models/tea_set_01/tea_set_01.gltf",
+      "colour": "d1c5b4",
+      "triangles": 40296,
+      "box": [
+        [
+          -0.4406,
+          -0.2003,
+          -0.0008
+        ],
+        [
+          0.4778,
+          0.2836,
+          0.1642
+        ]
+      ],
+      "parts": {
+        "tea_set_01_plate_large_square_01": [
+          [
+            -0.4406,
+            0.0937,
+            -0.0008
+          ],
+          [
+            -0.2526,
+            0.2836,
+            0.0169
+          ]
+        ],
+        "tea_set_01_cup_small_01": [
+          [
+            0.0999,
+            -0.1148,
+            0.0024
+          ],
+          [
+            0.2068,
+            0.0182,
+            0.0697
+          ]
+        ],
+        "tea_set_01_saucer_circular_03": [
+          [
+            0.3289,
+            0.1142,
+            -0.0007
+          ],
+          [
+            0.4778,
+            0.2631,
+            0.0152
+          ]
+        ],
+        "tea_set_01_plate_large_circular_03": [
+          [
+            -0.1904,
+            0.0949,
+            -0.0008
+          ],
+          [
+            -0.0029,
+            0.2824,
+            0.0169
+          ]
+        ],
+        "tea_set_01_sugar_cup_01": [
+          [
+            -0.1475,
+            -0.1323,
+            0.0024
+          ],
+          [
+            -0.0458,
+            0.0096,
+            0.0699
+          ]
+        ],
+        "tea_set_01_teapot_01": [
+          [
+            -0.429,
+            -0.2003,
+            -0.0002
+          ],
+          [
+            -0.2643,
+            0.0675,
+            0.1218
+          ]
+        ],
+        "tea_set_01_cup_small_02": [
+          [
+            0.3499,
+            -0.1148,
+            0.0024
+          ],
+          [
+            0.4568,
+            0.0182,
+            0.0697
+          ]
+        ],
+        "tea_set_01_saucer_circular_04": [
+          [
+            0.0789,
+            0.1142,
+            -0.0007
+          ],
+          [
+            0.2278,
+            0.2631,
+            0.0152
+          ]
+        ],
+        "tea_set_01_sugar_cup_01_lid": [
+          [
+            -0.1456,
+            -0.1103,
+            0.0688
+          ],
+          [
+            -0.0477,
+            -0.0124,
+            0.1026
+          ]
+        ],
+        "tea_set_01_teapot_01_lid": [
+          [
+            -0.4093,
+            -0.1223,
+            0.1146
+          ],
+          [
+            -0.2839,
+            0.0031,
+            0.1642
+          ]
+        ]
+      }
     }
   },
   "skies": {
