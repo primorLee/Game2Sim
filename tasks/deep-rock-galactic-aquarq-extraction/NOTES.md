@@ -49,6 +49,6 @@ Work log for `deep-rock-galactic-aquarq-extraction` (*Deep Rock Galactic* — Po
 
 ## Shortcut rule-off verification (`--off aquarq_thrown`)
 
-Verified explicitly with `run_trials.py`:
+Verified explicitly with `run_trials.py` on commit `eb0a33d`:
 - Command: `python skills/game2sim/scripts/run_trials.py tasks/deep-rock-galactic-aquarq-extraction --try hurl_aquarq_from_afar --off aquarq_thrown --seeds 100`
-- Result: Recorded in `README.md` after final committed run (physically hurls Aquarqs over the `0.36 m` raised collar into the hopper basin and scores `> 0 XP` / completes when `aquarq_thrown` is disabled, proving Check 3 is a real physics guard rather than a broken plan).
+- Result: `completed = True`, `source_score = 125.0 XP`, `benchmark_score = 100.0`, `247.8 s`, last event `minehead_launched` (physically hurls Aquarqs over the `0.36 m` raised collar into the hopper basin and completes when `aquarq_thrown` is disabled, proving Check 3 is a real physics guard rather than a broken plan).

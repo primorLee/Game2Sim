@@ -9,7 +9,7 @@ An unarmed wheeled Franka Emika Panda manipulator must extract **five glowing bl
 ## Task
 
 - Task ID: `deep-rock-galactic-aquarq-extraction`
-- Proposal: Pre-built submission package for `deep-rock-galactic` (link to be added when proposal issue opens)
+- Proposal: https://github.com/primorLee/Game2Sim/issues/145
 - Authors, three at most, and what each one did:
   - Junhao Chen — game rule extraction, MuJoCo 4.2.0 scene & pure-physics robot controller, procedural cavern generator & invariant scanner, plans, unit tests, trial verification, and video rendering
 - Others who helped: None
@@ -61,9 +61,16 @@ python skills/game2sim/scripts/check_task.py tasks/deep-rock-galactic-aquarq-ext
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `patrol_aware_extract` | 16/16 | 0 | 255.97 | 125 | 100 |
+| Losing plan | `direct_extract` | 0/16 | 0 | 24.89 | 21.88 | 15.75 |
+| Losing plan, tested rule off | `direct_extract` | 16/16 | 0 | 131.91 | 125 | 100 |
+| Shortcut | `hurl_aquarq_from_afar` | 0/16 | 0 | 256.98 | 0 | 0 |
+| Winning plan, new seeds | `patrol_aware_extract` | 16/16 | 0 | 256.06 | 125 | 100 |
 <!-- /results -->
 
-- Shortcut rule-off check (`--try hurl_aquarq_from_afar --off aquarq_thrown --seeds 100`): verified to physically land hurled Aquarqs over the 0.36 m hopper collar and score `125 XP` (`completed = True`, `benchmark_score = 100.0`) when `aquarq_thrown` is switched off, vs. `0 XP` (`completed = False`, `aquarq_thrown` × 5) when the guard is active.
+- Shortcut rule-off check (`--try hurl_aquarq_from_afar --off aquarq_thrown --seeds 100`): verified to physically land hurled Aquarqs over the 0.36 m hopper collar and score `125 XP` (`completed = True`, `benchmark_score = 100.0`, `247.8 s`, `minehead_launched`) when `aquarq_thrown` is switched off, vs. `0 XP` (`completed = False`, `aquarq_thrown` × 5) when the guard is active.
 - Videos: [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/deep-rock-galactic-aquarq-extraction-v1/win.mp4) · [Losing trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/deep-rock-galactic-aquarq-extraction-v1/lose.mp4) · [20 Hz state recordings for seeds 100–115 + lose seed 100](https://github.com/yisuanwang/Game2Sim/releases/download/deep-rock-galactic-aquarq-extraction-v1/recordings.zip)
 - What was checked in the original game, and what only in simulation:
   - Checked in simulation only: all 80 trials (64 declared across seeds `100..115` + 16 unseen `win` trials across seeds `200..215`), deterministic replay (`--replay --endings --seeds 100-102`), shortcut rule-off ablation (`--off aquarq_thrown`), `nothing` baseline, 216-seed layout invariant scan, and 60 s idle stability test.
@@ -74,6 +81,6 @@ python skills/game2sim/scripts/check_task.py tasks/deep-rock-galactic-aquarq-ext
 
 - Human hours: ~1.0 h specification, visual review, and verification oversight
 - What an AI assistant did, and who verified it: Implemented rules, physical event detectors, procedural Hoxxes IV cavern generator, MuJoCo 4.2.0 scene & pure-physics controller, plans, unit tests, visual polish, and media scripts; every rule, asset license/checksum, preview render, unit test, layout scan, and trial check was verified programmatically and visually by Junhao Chen's automated pipeline.
-- Attempts that failed, and what fixed them: See [NOTES.md](NOTES.md#failed-and-why) for all 8 measured issues and fixes (initial 216-seed layout geometry, Launch Button resting sag on `stiffness=42`, diagonal `chute_4` lip clip, static lane-wait stall vs. time-indexed trajectory prediction, outer corridor `aquarq_4` pocket/cone clearance, `aquarq_4` inward backup grazing `2.25 m` cone on dev seeds 1/2/6/7, ballistic throw standoff + lighting exposure wash-out, and loaded tall-pillar clearance padding for `lose_rule_off`).
+- Attempts that failed, and what fixed them: See [NOTES.md](NOTES.md#failed-and-why) for all 8 measured issues and fixes (initial 216-seed layout geometry, Launch Button resting sag on `stiffness=42`, diagonal `chute_4` lip clip, static lane-wait stall vs. time-indexed trajectory prediction, outer corridor `aquarq_4` pocket/cone clearance, `aquarq_4` inward backup grazing `2.25 m` cone on dev seeds 1/2/6/7, ballistic throw standoff + lighting exposure wash-out, and detour-guarded carried pillar clearance padding).
 - Help from the core team: None
 - Known limits: Reference plans read layout coordinates to verify physical solvability across seeds (while external policies use strictly player-visible observations in `env/agent.py`); no comparison runs were recorded inside the commercial *Deep Rock Galactic* game; real-world robot dynamics (wheel slip, rough cavern gravel, voxel terrain) are simplified.
