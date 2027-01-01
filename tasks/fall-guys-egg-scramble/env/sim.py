@@ -62,6 +62,7 @@ RIVAL_ACCEL = 2.0
 RIVAL_CLAW_OPEN = 0.155
 RIVAL_CLAW_CLOSED = 0.070
 RIVAL_LIFT_CARRY = 0.215
+RIVAL_LIFT_TRANSIT = 0.275
 RIVAL_REACH_EXTEND = 0.380
 
 
@@ -552,8 +553,8 @@ class EggScrambleEnv:
 
         if st == "idle_scan":
             self._rival_reach_cmd = 0.0
-            # Keep open hugging arms lifted above egg crowns during scan & transit so bystander eggs are never scooped
-            self._rival_lift_cmd = RIVAL_LIFT_CARRY
+            # Keep open hugging arms lifted 50 mm above egg crowns during scan & transit (even under gravity droop)
+            self._rival_lift_cmd = RIVAL_LIFT_TRANSIT
             self._rival_claw_cmd = RIVAL_CLAW_OPEN
             self._rival_held_egg = None
             if self._rival_scan_wait > 0.0:
@@ -584,7 +585,7 @@ class EggScrambleEnv:
 
         elif st == "approach_pre":
             self._rival_reach_cmd = 0.0
-            self._rival_lift_cmd = RIVAL_LIFT_CARRY
+            self._rival_lift_cmd = RIVAL_LIFT_TRANSIT
             self._rival_claw_cmd = RIVAL_CLAW_OPEN
             if not egg_still_on_pit(self._rival_target_egg):
                 self._rival_target_egg = None
@@ -604,7 +605,7 @@ class EggScrambleEnv:
             self._rival_reach_cmd = 0.0
             self._rival_claw_cmd = RIVAL_CLAW_OPEN
             if not egg_still_on_pit(self._rival_target_egg):
-                self._rival_lift_cmd = RIVAL_LIFT_CARRY
+                self._rival_lift_cmd = RIVAL_LIFT_TRANSIT
                 self._rival_target_egg = None
                 self._rival_scan_wait = 3.60
                 self._rival_state = "idle_scan"
@@ -616,15 +617,15 @@ class EggScrambleEnv:
                 bx, by = self.robot_xy()
                 # If Blue is already parked directly over this egg actively grasping it, Rival re-targets instead of ramming
                 if math.hypot(bx - ex, by - ey) < 0.62 and math.hypot(vxy[0] - ex, vxy[1] - ey) > 0.52:
-                    self._rival_lift_cmd = RIVAL_LIFT_CARRY
+                    self._rival_lift_cmd = RIVAL_LIFT_TRANSIT
                     self._rival_target_egg = None
                     self._rival_scan_wait = 1.40
                     self._rival_state = "idle_scan"
                     self._rival_timer = 0.0
-                elif self._rival_timer < 0.45:
+                elif self._rival_timer < 0.50:
                     # Smoothly lower open hugging arms to belly height while paused cleanly at pre_xy
-                    a = self._rival_timer / 0.45
-                    self._rival_lift_cmd = RIVAL_LIFT_CARRY * (1.0 - a)
+                    a = self._rival_timer / 0.50
+                    self._rival_lift_cmd = RIVAL_LIFT_TRANSIT * (1.0 - a)
                     dyaw = math.atan2(ey - vxy[1], ex - vxy[0])
                     self._rival_dock_yaw = dyaw
                     yaw_err = _wrap_angle(dyaw - self.rival_yaw())
@@ -637,7 +638,7 @@ class EggScrambleEnv:
                     arrived, des_vel = self._rival_drive_cmd(dock_xy, dyaw, 0.36)
                     cradle_x = vxy[0] + 0.38 * math.cos(self.rival_yaw())
                     cradle_y = vxy[1] + 0.38 * math.sin(self.rival_yaw())
-                    if math.hypot(cradle_x - ex, cradle_y - ey) <= 0.042 or arrived or self._rival_timer > 2.85:
+                    if math.hypot(cradle_x - ex, cradle_y - ey) <= 0.042 or arrived or self._rival_timer > 2.90:
                         self._rival_state = "hug_and_lift"
                         self._rival_timer = 0.0
 
@@ -1069,17 +1070,18 @@ class EggScrambleEnv:
         def dynamic_circles() -> list[tuple[float, float, float]]:
             circles: list[tuple[float, float, float]] = []
             rx0, ry0 = self.robot_xy()
-            # Avoid knocking over loose pit eggs on the arena floor
+            # Avoid knocking over loose pit eggs on the arena floor (including orbiting cleanly around ignore_egg)
             for ename in self.egg_info:
-                if ename in self.game.settled_eggs or ename == self.held_egg or ename == self._rival_held_egg or ename == ignore_egg:
+                if ename in self.game.settled_eggs or ename == self.held_egg or ename == self._rival_held_egg:
                     continue
                 ep = self.egg_pos(ename)
                 if float(ep[2]) > 0.14:
                     continue
                 ex, ey = float(ep[0]), float(ep[1])
+                base_r = 0.40 if ename == ignore_egg else 0.46
                 d_tgt = math.hypot(target_xy[0] - ex, target_xy[1] - ey)
                 d_cur = math.hypot(rx0 - ex, ry0 - ey)
-                rad = min(0.46, d_tgt - 0.04, d_cur - 0.04)
+                rad = min(base_r, d_tgt - 0.04, d_cur - 0.04)
                 if rad >= 0.34:
                     circles.append((ex, ey, rad))
             if avoid_rival and "rival_raider" not in self.game.off:
@@ -1143,7 +1145,7 @@ class EggScrambleEnv:
             spd = min(cruise, max(0.18, 2.8 * dist)) if is_last else min(cruise, max(0.32, 2.4 * dist))
             ux, uy = dx / max(dist, 1e-6), dy / max(dist, 1e-6)
 
-            # Reactive lateral repulsion away from Rival Raider to avoid carrier bump-drop
+            # Reactive lateral repulsion away from Rival Raider and non-target loose pit eggs
             if avoid_rival and "rival_raider" not in self.game.off:
                 vx, vy = self.rival_xy()
                 rx_v, ry_v = rx - vx, ry - vy
@@ -1152,11 +1154,25 @@ class EggScrambleEnv:
                     rep = 1.2 * (0.92 - dv_r) / 0.92
                     ux += rep * (rx_v / dv_r)
                     uy += rep * (ry_v / dv_r)
-                    nrm = math.hypot(ux, uy)
-                    ux, uy = ux / nrm, uy / nrm
                     if self.game.seconds - self._last_avoid_log_t > 2.5:
                         self._last_avoid_log_t = self.game.seconds
                         self.game.happen("rival_avoided", rival_dist_m=round(dv_r, 2))
+            if not direct:
+                for ename in self.egg_info:
+                    if ename in self.game.settled_eggs or ename == self.held_egg or ename == self._rival_held_egg or ename == ignore_egg:
+                        continue
+                    ep = self.egg_pos(ename)
+                    if float(ep[2]) > 0.14:
+                        continue
+                    rx_e, ry_e = rx - float(ep[0]), ry - float(ep[1])
+                    de = math.hypot(rx_e, ry_e)
+                    if 1e-4 < de < 0.50 and math.hypot(target_xy[0] - float(ep[0]), target_xy[1] - float(ep[1])) > 0.42:
+                        rep_e = 1.35 * (0.50 - de) / 0.50
+                        ux += rep_e * (rx_e / de)
+                        uy += rep_e * (ry_e / de)
+            nrm = math.hypot(ux, uy)
+            if nrm > 1e-6:
+                ux, uy = ux / nrm, uy / nrm
 
             w_lim = BASE_MAX_YAW_LOADED if loaded else BASE_MAX_YAW_FREE
             vw = float(np.clip(2.8 * yaw_err, -w_lim, w_lim))

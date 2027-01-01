@@ -492,7 +492,7 @@ def _build_rival_xml() -> str:
         <geom name="rival_boom_v" type="box" size="0.16 0.055 0.022" pos="-0.10 0 0.06" material="steel_silver" contype="0" conaffinity="0"/>
 
         <body name="rival_lift_body" pos="0 0 0">
-          <joint name="rival_lift" type="slide" axis="0 0 1" range="0.0 0.24" damping="14"/>
+          <joint name="rival_lift" type="slide" axis="0 0 1" range="0.0 0.30" damping="14"/>
           <inertial pos="0.04 0 0" mass="1.4" diaginertia="0.015 0.015 0.015"/>
           <!-- Rear cradle backstop pad (physical form-closure behind egg belly, 6 mm clearance) -->
           <geom name="rival_backstop_c" type="box" size="0.012 0.085 0.044" pos="0.046 0 0.0" group="3" friction="1.8 0.01 0.001" condim="4"/>

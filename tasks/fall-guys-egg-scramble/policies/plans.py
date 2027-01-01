@@ -35,13 +35,35 @@ def _egg_scramble_loop(env, aware_of_rival: bool, use_fling: bool = False) -> No
         rx, ry = env.robot_xy()
         if aware_of_rival:
             # Awareness of others: inspect Rival's visible position and contest 5-pt Golden Eggs first,
-            # targeting whichever Golden Egg the Rival is closest to so the Rival is forced to re-route.
+            # targeting whichever Golden Egg the Rival is heading toward (unless Rival is already parked on it),
+            # and yielding contested 1-pt White Eggs when Blue already holds a locked-in winning lead.
             vx, vy = env.rival_xy()
             golds = [e for e in candidates if e["kind"] == "gold"]
             if golds:
-                target = min(golds, key=lambda e: math.hypot(e["xy"][0] - vx, e["xy"][1] - vy))
+                unblocked_golds = [
+                    e for e in golds
+                    if math.hypot(e["xy"][0] - vx, e["xy"][1] - vy) >= 0.90
+                    or math.hypot(e["xy"][0] - rx, e["xy"][1] - ry) <= math.hypot(e["xy"][0] - vx, e["xy"][1] - vy)
+                ]
+                gpool = unblocked_golds if unblocked_golds else golds
+                target = min(gpool, key=lambda e: math.hypot(e["xy"][0] - vx, e["xy"][1] - vy))
             else:
-                clear_of_rival = [e for e in candidates if math.hypot(e["xy"][0] - vx, e["xy"][1] - vy) >= 0.95]
+                clear_of_rival = [e for e in candidates if math.hypot(e["xy"][0] - vx, e["xy"][1] - vy) >= 1.15]
+                if not clear_of_rival and not use_fling:
+                    if env.game.blue_score > env.game.red_score + len(avail) and len(env.game.blue_eggs) >= 5:
+                        # Clear the pit back toward the Blue Nest buzzer staging area so Rival smoothly finishes
+                        if rx > -1.95:
+                            env.drive_to(
+                                (-2.30, 0.72),
+                                target_yaw=math.pi,
+                                dest_name="blue_buzzer_stage",
+                                tol_m=0.08,
+                                avoid_rival=True,
+                                speed_hint=2,
+                            )
+                        else:
+                            env.wait_seconds(0.35, label="yield_rival_claim")
+                        continue
                 pool = clear_of_rival if clear_of_rival else candidates
                 target = min(
                     pool,
