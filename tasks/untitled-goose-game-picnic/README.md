@@ -5,7 +5,7 @@ A wheeled gripper robot steals five picnic items (`sandwich`, `apple`, `carrot`,
 ## Task
 
 - Task ID: `untitled-goose-game-picnic`
-- Proposal: pending issue link
+- Proposal: https://github.com/primorLee/Game2Sim/issues/48
 - Authors: `hlguo1` (task design, rules, simulation verification, and review)
 - Others who helped: none
 - Ability: Awareness of others
