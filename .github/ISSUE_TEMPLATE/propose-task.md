@@ -6,7 +6,6 @@ labels: proposed
 ---
 
 <!-- A claim shows others that you are at work. It does not reserve the part: the first team to finish it gets it. -->
-<!-- One person can have two open proposals at a time. A third one is closed automatically. -->
 <!-- Steps 1 and 2 of the Skill give you most of what this form asks for. Write "not decided yet" where you do not know. Short answers are fine. -->
 
 ## Task

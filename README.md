@@ -1,37 +1,38 @@
 <h2 align="center">Game2Sim: Scaling Long-Horizon Environments for Robot-Use Agents</h2>
 
 <p align="center">
-  <a href="https://primorlee.github.io/Game2Sim/"><b>Project Page</b></a> ·
-  <a href="https://primorlee.github.io/Game2Sim/#watch"><b>Film</b></a> ·
+  <a href="https://game2sim.com/"><b>Project Page</b></a> ·
+  <a href="https://game2sim.com/#watch"><b>Film</b></a> ·
   <a href="skills/game2sim/SKILL.md"><b>Skill</b></a> ·
   <a href="CATALOG.md"><b>53 Games</b></a> ·
+  <a href="https://game2sim.com/progress/"><b>Progress</b></a> ·
   <a href="CONTRIBUTING.md"><b>Contribute</b></a> ·
   <b>Paper</b> (coming soon)
 </p>
 
 <p align="center">
-  <a href="https://primorlee.github.io/Game2Sim/"><img src="https://primorlee.github.io/Game2Sim/card.jpg" width="100%" alt="Screenshots of video games on the left, a robot pushing a piano in a simulator on the right"></a>
+  <a href="https://game2sim.com/"><img src="https://game2sim.com/card.jpg" width="100%" alt="Screenshots of video games on the left, a robot pushing a piano in a simulator on the right"></a>
 </p>
 
 Robot-use agents act in the physical world through a robot, as computer-use agents act through a screen. They need long tasks in many different worlds, and video games already have them. Game2Sim turns one game after another into a simulation environment. The game sets the task, and a robot does the work. We sort 53 games by the main ability they test, describe one procedure for turning a game into a benchmark, and work through a first example with ten levels adapted from R.E.P.O.
 
 ## One procedure, many environments
 
-New games bring their own goals and rules. New levels bring new difficulties. New layouts come from a random seed, and these are some of them for one level of our first example. The [project page](https://primorlee.github.io/Game2Sim/) opens with a short film of five levels through the eyes of the robot. It also has [one whole run](https://primorlee.github.io/Game2Sim/#long), in which a script makes 258 tool calls.
+New games bring their own goals and rules. New levels bring new difficulties. New layouts come from a random seed, and these are some of them for one level of our first example. The [project page](https://game2sim.com/) opens with a short film of five levels through the eyes of the robot. It also has [one whole run](https://game2sim.com/#long), in which a script makes 258 tool calls.
 
 <p align="center">
-  <a href="https://primorlee.github.io/Game2Sim/#scale"><img src="https://primorlee.github.io/Game2Sim/media/v4-wall.webp" width="100%" alt="Dozens of house plans seen from above, each with its own rooms and furniture"></a>
+  <a href="https://game2sim.com/#scale"><img src="https://game2sim.com/media/v4-wall.webp" width="100%" alt="Dozens of house plans seen from above, each with its own rooms and furniture"></a>
 </p>
 
 ## Open call for contributors and co-authors
 
 **Turn your favorite video game into a robotics benchmark.**
 
-We invite researchers and developers to build tasks for Game2Sim. **If your task is accepted, you are a co-author of the paper.** Credit is counted in points, and reviewing the tasks of others earns points too. Round 1 closes on 14 January 2027 and has lower bars. Round 2 closes on 31 January. The [authorship policy](AUTHORSHIP.md) has the details.
+We invite researchers and developers to build tasks for Game2Sim. **If your task is accepted, you are a co-author of the paper.** Only a task of basic manipulation counts half. Credit is counted in points, and reviewing the tasks of others earns points too. Round 1 closes on 14 January 2027 and has lower bars. Round 2 closes on 31 January. The [authorship policy](AUTHORSHIP.md) has the details.
 
-One game is built and two are next. Most of the other 50 are still open in the [catalog](CATALOG.md).
+The [catalog](CATALOG.md) has 53 games to choose from. The [progress board](https://game2sim.com/progress/) shows which of them are still free, who is building what, how far each task is, and the points.
 
-1. **Claim.** Pick a game, or bring your own. Write down the rules of one part of it and choose a robot that exists, which are the first two steps of the [Skill](skills/game2sim/SKILL.md). Then [propose this part](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md), so that others see what you build. Several teams may build the same part, and the first to finish it gets it. One person can claim two parts at a time.
+1. **Claim.** Pick a game, or bring your own. Write down the rules of one part of it and choose a robot that exists, which are the first two steps of the [Skill](skills/game2sim/SKILL.md). Then [propose this part](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md), so that others see what you build. Several teams may build the same part, and the first to finish it gets it.
 2. **Build.** The other steps of the Skill lead you and your AI assistant to a tested task. A laptop is enough for many simulators, and you do not have to train a policy.
 3. **Review.** Open a pull request. GitHub plays your trials again by itself, and a reviewer checks what the task measures. We aim to give a first answer within three days. The [review criteria](REVIEW.md) say how.
 4. **Merge.** The task joins the repository with your names on it, and you join the authors of the next version of the paper.
@@ -40,7 +41,7 @@ The [contribution guide](CONTRIBUTING.md) goes through every step. If this is ne
 
 ## Where your level goes
 
-Every level lives in this repository, in a folder of its own under [`tasks/`](tasks). [`repo-arctic-station`](tasks/repo-arctic-station) shows what a finished one looks like: its rules with their sources, the code for Isaac Lab, 64 trials, and [two](https://primorlee.github.io/Game2Sim/film/arctic-win.mp4) [films](https://primorlee.github.io/Game2Sim/film/arctic-lose.mp4). GitHub refuses files over 100 MB, so large files go into a public dataset on Hugging Face, and the folder says how to download them.
+Every level lives in this repository, in a folder of its own under [`tasks/`](tasks). [`repo-arctic-station`](tasks/repo-arctic-station) shows what a finished one looks like: its rules with their sources, the code for Isaac Lab, 64 trials, and [two](https://game2sim.com/film/arctic-win.mp4) [films](https://game2sim.com/film/arctic-lose.mp4). GitHub refuses files over 100 MB, so large files go into a public dataset on Hugging Face, and the folder says how to download them.
 
 | What | Where |
 |---|---|
@@ -96,7 +97,7 @@ So far only scripts have played our ten R.E.P.O. levels. All of them are in [`ta
 - **Authorship and other private matters:** write to [lwz2077950009@outlook.com](mailto:lwz2077950009@outlook.com).
 - **WeChat:** scan this code to add us.
 
-<img src="https://primorlee.github.io/Game2Sim/media/wechat.png" width="200" alt="WeChat code. Scan it to add us as a friend">
+<img src="https://game2sim.com/media/wechat.png" width="200" alt="WeChat code. Scan it to add us as a friend">
 
 ## License
 
@@ -120,6 +121,6 @@ Both lead the project and contributed equally.
   year   = {2026},
   month  = dec,
   note   = {Technical report},
-  url    = {https://primorlee.github.io/Game2Sim/}
+  url    = {https://game2sim.com/}
 }
 ```
