@@ -17,7 +17,7 @@ def model(seed, visual=False):
         b = ET.SubElement(w, "body", name=name, pos=vec([x, y, 0.0001]))
         ET.SubElement(b, "freejoint")
         hw = 0.032 if i == 0 else 0.021
-        box(b, name + "_base", [0, 0, 0.012], [hw, hw, 0.012], 0.095 if i == 0 else 0.035)
+        box(b, name + "_base", [0, 0, 0.012], [hw, hw, 0.012], 0.065 if i == 0 else 0.035)
         box(b, name + "_grip", [0, 0, 0.045], [0.017, 0.018, 0.021], 0.035 if i == 0 else 0.025)
     for i, (x, y) in enumerate(DOCKS + SOCKETS):
         a = (0.032 if i < 2 else 0.021) + 0.007
