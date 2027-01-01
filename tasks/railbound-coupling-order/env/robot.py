@@ -16,7 +16,7 @@ CONTROL_S = 0.02
 FAST, SLOW, SWIFT = 0.60, 0.12, 2.4  # m/s, m/s, and m/s2
 SETTLE = 0.16  # s. The arm lags behind its targets by a few millimeters while it moves, and the cells leave 1 mm
 TURN = 1.8  # rad/s, the hand about the vertical
-REST = (0.30, 0.19, 0.30)
+REST = (0.28, 0.02, 0.42)  # from here the arm hides neither the board nor the tray from the camera above
 READY = [0.0, -0.35, 0.0, -2.35, 0.0, 2.0, 0.785]  # a bent arm over the table, from which every pose is found
 TOOL = 0.1034  # m from the hand to the point between the pads of the fingers
 SAFE = 0.105  # height at which a piece in the hand passes over everything on the board
@@ -33,8 +33,9 @@ def opening(half):
 
 
 def reachable(x, y, turn):
-    """Whether joint 7 can hold this heading there, with some room to spare. Joint 1 turns the whole arm toward the place."""
-    return abs(0.785 + math.atan2(y, x) - turn) < 2.75
+    """Whether joint 7 can hold this heading there. Joint 1 turns the whole arm toward the place. The limits of joint 7 are 2.9 rad to both sides, but
+    near the tray the other joints take 0.3 rad of that. We tried every cell and every place in the tray in steps of 0.1 rad."""
+    return -2.6 < 0.785 + math.atan2(y, x) - turn < 2.4
 
 
 def grasp_for(at, goal, across, now):
@@ -138,7 +139,9 @@ class Robot:
         self.doing = "grasping"
         self.fingers = opening(wide)
         yield from self.over(x, y, turn)
-        yield from self.move(x, y, z, fast=0.30)
+        yield from self.move(x, y, z + 0.030, fast=0.30)
+        yield from self.wait(SETTLE)  # the arm lags to the side too, and a finger must not come down on the house
+        yield from self.move(x, y, z, fast=0.15)
         yield from self.wait(SETTLE)
         self.fingers = CLOSED
         yield from self.wait(0.30)
@@ -156,7 +159,7 @@ class Robot:
         ax, ay, _, angle = self.world.pose_of(name)
         twist = (goal[2] - angle + math.pi) % (2 * math.pi) - math.pi
         x, y, turn = x + goal[0] - ax, y + goal[1] - ay, turn + twist
-        yield from self.move(x, y, z + 0.006, turn, fast=SLOW)
+        yield from self.move(x, y, z + 0.0095, turn, fast=SLOW)
         yield from self.wait(SETTLE)
         yield from self.move(x, y, z + 0.0005, fast=SLOW)
         self.fingers = opening(wide)
@@ -166,19 +169,27 @@ class Robot:
     def lay_piece(self, number, cell, turn):
         """Takes a piece of track from the tray by its house, turns it, and lays it into a cell."""
         kind = self.world.plan["tray"][number][0]
-        hx, hy = lay.HOUSES[kind]
+        yield from self.carry(number, *lay.cell_at(*cell), [lay.heading_of(turn + 2 * k) for k in range(2 if kind == "straight" else 1)])  # a straight piece is the same after half a turn
+
+    def carry(self, number, x, y, goals):
+        """Takes a piece by its house, wherever it lies, and sets it down at x and y with the nearest of these headings."""
+        hx, hy = lay.HOUSES[kind := self.world.plan["tray"][number][0]]
         house = lambda x, y, angle: (x + hx * math.cos(angle) - hy * math.sin(angle), y + hx * math.sin(angle) + hy * math.cos(angle))
-        x, y, _, angle = self.world.pose_of(f"piece {number}")
-        gx, gy = lay.cell_at(*cell)
+        ax, ay, _, angle = self.world.pose_of(f"piece {number}")
         quarter = math.pi / 2
         sides = (-quarter, quarter) if kind != "curve" else (-quarter, 0.0, quarter, math.pi)
-        goals = [lay.heading_of(turn + 2 * k) for k in range(2 if kind == "straight" else 1)]  # a straight piece is the same after half a turn
-        ways = [(way, goal) for goal in goals if (way := grasp_for((*house(x, y, angle), angle), (*house(gx, gy, goal), goal), sides, self.turn))]
+        ways = [(way, goal) for goal in goals if (way := grasp_for((*house(ax, ay, angle), angle), (*house(x, y, goal), goal), sides, self.turn))]
         if not ways:
             raise ValueError("no heading of the hand works for this turn")
         (_, _, first, last), goal = min(ways)
-        yield from self.take(*house(x, y, angle), HOLD, first, 0.013)
-        yield from self.put(f"piece {number}", (gx, gy, goal), *house(gx, gy, goal), HOLD, last, 0.013)
+        yield from self.take(*house(ax, ay, angle), HOLD, first, 0.013)
+        yield from self.put(f"piece {number}", (x, y, goal), *house(x, y, goal), HOLD, last, 0.013)
+
+    def rest(self):
+        """Lifts the hand and moves it out of the picture of the camera above."""
+        self.doing = "resting"
+        yield from self.move(self.place[0], self.place[1], max(SAFE, self.place[2]), fast=0.4)
+        yield from self.move(*REST, 0.0)
 
     def move_car(self, number, goal):
         """Takes a car by its sides and sets it down at (x, y, angle, height of the ground)."""

@@ -6,13 +6,15 @@ Nothing here knows about a robot, a scene, or a simulator. RULES.md says where e
 # name: (number in the game, number here, unit, where it comes from)
 NUMBERS = {
     "cars": ("1 to 4", 3, "numbered cars", "source for the range, own choice for 3: see RULES.md"),
+    "pieces": ("a number for each level", 12, "pieces of track on the board", "source for the limit, own choice for 12: see RULES.md"),
     "car_speed": ("one cell per tick", 0.10, "m/s", "own choice. All cars start together and run equally fast, as in the game"),
     "longest_round": (None, 240.0, "s", "own choice: it only stops a round that never ends"),
 }
 # rules that can be switched off for the second check, each with one line on what it does
 RULES = {
     "coupling_order": "the cars have to reach the engine in the order of their numbers. Off: any order will do",
-    "hands_off": "the robot may not touch a car at any time, nor a piece of track once the cars run. Off: it may",
+    "piece_limit": "no more than 12 pieces of track may lie on the board when the cars start. Off: as many as the tray holds",
+    "hands_off": "the robot may not touch or push a car at any time, also not with a thing in its hand, nor touch a piece of track once the cars run. Off: it may",
 }
 
 
@@ -64,14 +66,14 @@ class Game:
         elif event == "dispatched":
             if not self.running:
                 self.running = True
-                self.tell(event)
+                self.tell(event, pieces=len(self.laid))
+                if len(self.laid) > self.number["pieces"] and self.on("piece_limit"):
+                    self.end("too_many_pieces", pieces=len(self.laid), allowed=self.number["pieces"])
         elif event == "coupled":
             self.couple(facts["car"])
-        elif event in ("cars_collided", "car_derailed", "car_stranded"):
+        elif event in ("cars_collided", "car_derailed", "car_stranded", "loose_piece"):
             self.end(event, **facts)
-        elif event in ("car_touched", "track_touched_while_running"):
-            if event.startswith("track") and not self.running:
-                return
+        elif event in ("car_touched", "car_pushed", "track_touched_while_running"):
             if self.on("hands_off"):
                 self.end(event, **facts)
             else:

@@ -12,11 +12,13 @@ ROBOT = Path(__file__).resolve().parent.parent / "downloads" / "franka_emika_pan
 STEP_S = 0.002
 GRIP_FORCE = 40.0  # N on both fingers together. The data sheet of the hand allows 70 N for as long as one likes
 GRIP_STIFF = 6000.0
-PIECE_MASS, CAR_MASS = 0.030, 0.060  # kg
+PIECE_MASS, CAR_MASS = 0.030, 0.056  # kg. Four balls of steel add 4 g to a car
+BALL_R = 0.0032
+ROLLERS = ((0.015, 0.0036), (0.015, -0.0036), (-0.015, 0.0036), (-0.015, -0.0036))  # where the balls sit under a car
 PULL, EAGER = 0.15, 3.0  # N, the most a car pulls, and N per m/s, how hard its motor corrects its speed
 BOARD = (0.215, 0.675, -0.625, 0.175)  # the edges of the board on the table
-TRAY = (0.140, 0.615, 0.206, 0.502)
-BEAD = (0.001, 0.0015)  # half the width and half the height of the strips between the cells
+TRAY = (0.140, 0.525, 0.206, 0.594)
+BEAD = (0.001, 0.0038)  # half the width and half the height of the strips between the cells. They end 0.4 mm below the track, so that a car rolls over the gap
 LEVER_UP, LEVER_LONG, LEVER_ON, LEVER_END = 0.030, 0.085, math.radians(28), math.radians(36)  # the axis, the handle, and where it switches and stops
 ENGINE = (0.040, 0.0115, 0.014)
 BOX, BALL, ROD = mujoco.mjtGeom.mjGEOM_BOX, mujoco.mjtGeom.mjGEOM_SPHERE, mujoco.mjtGeom.mjGEOM_CYLINDER
@@ -136,9 +138,10 @@ def build(plan, seen=False):
         car.add_geom(name=f"car {k}", type=BOX, size=lay.CAR, mass=CAR_MASS, rgba=PAINT[k], friction=[0.6, 0.005, 0.0001])
         for side in (-1, 1):
             car.add_geom(name=f"bogie {k} {side}", type=ROD, pos=[side * lay.BOGIE, 0, -up + 0.0022], size=[0.0075, 0.0012, 0], mass=0.0, rgba=(0.15, 0.15, 0.16, 1), friction=[0.03, 0.001, 0.0001], priority=2, **BOGIES)
-            for wheel in (-1, 1):
-                car.add_geom(name=f"wheel {k} {side} {wheel}", type=BALL, pos=[side * lay.BOGIE, wheel * 0.0034, -up + 0.004], size=[0.004, 0, 0], mass=0.0, rgba=(0.15, 0.15, 0.16, 1),
-                             friction=[0.02, 0.001, 0.0001], priority=2)  # these balls slide where real wheels would roll
+        for n, (px, py) in enumerate(ROLLERS):  # steel balls in sockets, as under a heavy table. They roll, and do not slide
+            ball = car.add_body(name=f"ball {k} {n}", pos=[px, py, -up + BALL_R])
+            ball.add_joint(name=f"ball {k} {n}", type=mujoco.mjtJoint.mjJNT_BALL, damping=2e-7, armature=2e-8)
+            ball.add_geom(name=f"ball {k} {n}", type=BALL, size=[BALL_R, 0, 0], mass=0.0011, rgba=(0.62, 0.62, 0.64, 1), friction=[0.4, 0.001, 0.00002], priority=2)
         car.add_site(name=f"motor {k}", pos=[0, 0, -up + 0.006])
         motor = spec.add_actuator(name=f"motor {k}", trntype=mujoco.mjtTrn.mjTRN_SITE, target=f"motor {k}")
         motor.gear, motor.gainprm[0], motor.biastype = [1, 0, 0, 0, 0, 0], EAGER, mujoco.mjtBias.mjBIAS_AFFINE

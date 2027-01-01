@@ -16,6 +16,7 @@ SEATED = 0.0025  # m, how far a piece may lie from the middle of its cell. The s
 SQUARE = math.radians(4)
 TOUCH = 0.0005  # m, closer than this counts as contact
 STILL, STRANDED_S = 0.01, 1.5  # m/s and s
+PUSHED = 0.004  # m. A car that is farther from its start before the lever is pulled was pushed
 
 
 class World:
@@ -40,8 +41,8 @@ class World:
             body = m.body(m.geom_bodyid[g]).name
             if body.startswith("robot/"):
                 self.owner[g] = -2
-            elif body.startswith("car "):
-                self.owner[g] = int(body[4:])
+            elif body.startswith(("car ", "ball ")):
+                self.owner[g] = int(body.split()[1])
             elif body.startswith("piece "):
                 self.owner[g] = 100 + int(body[6:])
             elif m.geom(g).name == "engine":
@@ -57,7 +58,10 @@ class World:
         self.meets = {}  # a pair that touches: Held
         self.still = {k: Held(STRANDED_S, 0.0) for k in self.cars}
         self.off = {k: Held(0.05, 0.05) for k in self.cars}
+        self.pushed = {k: Held(0.03, 0.10) for k in self.cars}
+        self.gripped = Held(0.03, 0.10)  # the robot touches a piece while the cars run
         self.arrival = {}
+        self.touch = -1  # what the robot touches: -1 nothing, 1 to 3 a car, 100 and more a piece of track. For the recording
         self.rows, self.looks = [], 0
         mujoco.mj_forward(self.model, self.data)
 
@@ -116,16 +120,27 @@ class World:
     def detect(self, dt):
         game, pairs = self.game, self.touching()
         if self.lever.step(dt, self.lever_at() > scene.LEVER_ON) == "began":
+            loose = self.loose()
             game.happen("dispatched")
             self.data.ctrl[self.car_motors] = lay.SPEED
+            if loose:
+                game.happen("loose_piece", piece=loose[0])
         held = {b - 100 for a, b in pairs if a == -2 and b >= 100}
+        self.touch = max((b for a, b in pairs if a == -2), default=-1)
         if self.looks % 2 == 0:
             self.look_at_pieces(2 * dt, held)
         if game.over:
             return
+        if self.gripped.step(dt, bool(held) and game.running) == "began":  # also if the hand held it before the cars ran
+            game.happen("track_touched_while_running", piece=min(held))
         for pair in set(self.meets) | pairs:
             if self.meets.setdefault(pair, Held(0.03, 0.10)).step(dt, pair in pairs) == "began":
                 self.met(*pair)
+        if not game.running:
+            for k, start in enumerate(self.plan["starts"], 1):
+                x, y, _ = lay.start_at(start)
+                if self.pushed[k].step(dt, math.dist(self.pose_of(f"car {k}")[:2], (x, y)) > PUSHED) == "began":
+                    game.happen("car_pushed", car=k)
         if game.running:
             for k in self.cars:
                 name = f"car {k}"
@@ -136,13 +151,21 @@ class World:
                 elif self.still[k].step(dt, self.speed_of(name) < STILL) == "began":
                     game.happen("car_stranded", car=k)
 
+    def loose(self):
+        """The pieces that lie on or above the board, but not in a cell. They could hold up a car."""
+        low_x, high_x, low_y, high_y = scene.BOARD
+        out = []
+        for k in self.pieces:
+            x, y, *_ = self.pose_of(f"piece {k}")
+            if k not in self.cell_of and low_x - 0.03 < x < high_x + 0.03 and low_y - 0.03 < y < high_y + 0.03:
+                out.append(k)
+        return out
+
     def met(self, a, b):
         """Something touches something else for the first time, or again after a while."""
         game = self.game
         if a == -2 and 1 <= b < 100:
             game.happen("car_touched", car=b)
-        elif a == -2 and b >= 100:
-            game.happen("track_touched_while_running", piece=b - 100)
         elif 0 <= a < 100 and 1 <= b < 100 and game.running:
             last = game.train[-1] if game.train else 0
             if last in (a, b):
@@ -172,4 +195,4 @@ class World:
     def row(self):
         """What the recording keeps, 20 times a second."""
         d = self.data
-        return self.game.seconds, d.qpos.copy(), d.ctrl.copy(), self.robot.doing, len(self.game.train), self.game.running
+        return self.game.seconds, d.qpos.copy(), d.ctrl.copy(), self.robot.doing, len(self.game.train), self.game.running, self.touch

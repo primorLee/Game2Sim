@@ -11,7 +11,7 @@ A piece lies in a cell with a turn of 0 to 3 quarters. With turn 0
 """
 
 import math
-from collections import Counter, deque
+from collections import deque
 
 COLUMNS, ROWS = 5, 4
 STEP = ((1, 0), (0, 1), (-1, 0), (0, -1))
@@ -45,15 +45,6 @@ def joins(piece, turn):
     else:  # a car that comes up the trunk would take the curve, as in the game. No layout here uses that
         ways = {0: 0, 3: 0, 2: 1} if piece == "left" else {0: 0, 1: 0, 2: 3}
     return {(a + turn) % 4: (b + turn) % 4 for a, b in ways.items()}
-
-
-def needs(layout):
-    """How many of each piece a layout takes. A layout maps cells to (piece, turn)."""
-    return Counter(piece for piece, _ in layout.values())
-
-
-def fits(layout, stock):
-    return all(count <= stock.get(piece, 0) for piece, count in needs(layout).items())
 
 
 def way(layout, start, exit_row):
@@ -102,56 +93,94 @@ def far_from(exit_row, blocked):
     return far
 
 
-def every_layout(starts, exit_row, rocks, most, limit=60000):
-    """All layouts of at most `most` pieces in which every piece is used and every car gets to the station.
+CELLS = [(c, r) for r in range(ROWS) for c in range(COLUMNS)]
+NUMBER = {cell: k for k, cell in enumerate(CELLS)}
+NEXT = [[NUMBER.get(after(cell, heading), -1) for heading in range(4)] for cell in CELLS]  # the cell that follows, and -1 beside the board
+TURNS = [(h, (h + 1) % 4, (h + 3) % 4) for h in range(4)]
 
-    Each one comes once. Cars only merge, and never cross or turn back. Returns None if the search would take more than `limit` steps.
+
+class TooMany(Exception):
+    """The search would take longer than we want to wait."""
+
+
+def search(starts, exit_row, rocks, most, limit=60000):
+    """All layouts of at most `most` pieces in which every piece is used and every car gets to the station, each of them once.
+
+    A layout comes as (pieces, ways, flow): how many pieces it has, how long the way of each car is, and for every cell the heading with which
+    cars leave it and the one or two headings with which they enter, or None. Cars only merge, and never cross or turn back.
     """
     blocked = set(rocks) | {start[:2] for start in starts}
-    far = far_from(exit_row, blocked)
-    flow, found, steps = {}, [], [0]  # cell: [out, [ins], car]
+    near = far_from(exit_row, blocked)
+    far = [near.get(cell, 99) for cell in CELLS]
+    door, count = NUMBER[COLUMNS - 1, exit_row], len(starts)
+    flow, owner, run_out = [None] * len(CELLS), [-1] * len(CELLS), [0.0] * len(CELLS)
+    found, total, steps = [], [0.0] * count, 0
 
-    def enter(i, cell, heading, left):
-        steps[0] += 1
-        if steps[0] > limit:
-            raise OverflowError
-        if cell == (COLUMNS, exit_row):
-            if heading == 0:
-                begin(i + 1, left)
+    def enter(i, k, heading, left, run):
+        nonlocal steps
+        steps += 1
+        if steps > limit:
+            raise TooMany
+        if k < 0:
             return
-        here = flow.get(cell)
+        here = flow[k]
         if here:
-            out, ins, owner = here
-            if owner != i and len(ins) == 1 and piece_for(out, (ins[0], heading)):
-                ins.append(heading)
-                begin(i + 1, left)
-                ins.pop()
+            who = owner[k]
+            if who != i and len(here) == 2:
+                out, first = here
+                if out != first and out == heading or out == first and (heading - out) % 2:  # one comes straight and one from the side
+                    flow[k] = (out, first, heading)
+                    total[i] = run + (STRAIGHT if heading == out else CURVE) + total[who] - run_out[k]
+                    begin(i + 1, left)
+                    flow[k] = here
             return
-        if cell not in far or left < (far[cell] if not i else 1):
+        if left < (1 if i else far[k]) or far[k] == 99:
             return
-        for out in (heading, (heading + 1) % 4, (heading + 3) % 4):
-            flow[cell] = [out, [heading], i]
-            enter(i, after(cell, out), out, left - 1)
-            del flow[cell]
+        owner[k] = i
+        for out in TURNS[heading]:
+            length = run + (STRAIGHT if out == heading else CURVE)
+            flow[k] = (out, heading)
+            run_out[k] = length
+            if k == door and out == 0:
+                total[i] = length
+                begin(i + 1, left - 1)
+            else:
+                enter(i, NEXT[k][out], out, left - 1, length)
+        flow[k] = None
+        owner[k] = -1
 
     def begin(i, left):
-        if i == len(starts):
-            found.append({cell: piece_for(out, tuple(ins)) for cell, (out, ins, _) in flow.items()})
+        if i == count:
+            found.append((most - left, tuple(total), tuple(flow)))
         else:
-            enter(i, after(starts[i][:2], starts[i][2]), starts[i][2], left)
+            column, row, heading = starts[i]
+            enter(i, NEXT[NUMBER[column, row]][heading], heading, left, 0.5)
 
-    try:
-        begin(0, most)
-    except OverflowError:
-        return None
+    begin(0, most)
     return found
 
 
-def best(layouts, starts, exit_row, gap, in_order):
-    """The layout with the fewest pieces in which no two cars run into each other, and, if `in_order`, car 1 arrives first, car 2 second, and so on."""
-    good = []
-    for layout in layouts:
-        lengths = ways(layout, starts, exit_row)
-        if spacing(lengths) >= gap and (not in_order or order_of(lengths) == tuple(range(len(starts)))):
-            good.append((len(layout), max(lengths), sorted(layout.items()), layout))
-    return min(good)[3] if good else None
+def as_layout(flow):
+    """A layout as a map from cells to (piece, turn)."""
+    return {cell: piece_for(here[0], here[1:]) for cell, here in zip(CELLS, flow) if here}
+
+
+def count_of(flow):
+    """How many straight pieces, curves, left and right switches a layout takes."""
+    straight = curve = left = right = 0
+    for here in flow:
+        if here is None:
+            continue
+        if len(here) == 2:
+            if here[0] == here[1]:
+                straight += 1
+            else:
+                curve += 1
+        else:
+            out, a, b = here
+            side = (a if b == out else b) - out
+            if side % 4 == 3:  # it comes from the left side of the trunk and runs toward the right
+                left += 1
+            else:
+                right += 1
+    return straight, curve, left, right
