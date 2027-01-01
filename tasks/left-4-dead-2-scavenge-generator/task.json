@@ -1,0 +1,15 @@
+{
+  "id": "left-4-dead-2-scavenge-generator",
+  "game": "Left 4 Dead 2",
+  "part": "Scavenge mode — collect five fuel jerrycans and fuel and start the generator past a patrolling Infected",
+  "ability": "Awareness of others",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115],
+  "plans": {"win": "flank_and_pour", "lose": "direct_run", "shortcut": "toss_and_skip"},
+  "tested_rule": "infected_awareness",
+  "why_no_rule_off": "",
+  "prohibited_events": ["can_thrown", "premature_ignition", "patrol_barricaded"],
+  "on_github": {"python": "3.12", "setup": ["pip install -r env/requirements.txt"]}
+}
