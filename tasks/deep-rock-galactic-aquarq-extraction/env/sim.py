@@ -625,27 +625,57 @@ class AquarqExtractionEnv:
         if direct:
             path = [start_xy, tuple(target_xy)]
         else:
-            dyn_obs = list(extra_obstacles) if extra_obstacles else []
+            base_obs = list(extra_obstacles) if extra_obstacles else []
             if not self.game.rule_on("glyphid_patrol"):
                 gxy = self.visible_glyphid_state()["xy"]
-                dyn_obs.append((gxy[0] - 0.36, gxy[1] - 0.36, gxy[0] + 0.36, gxy[1] + 0.36))
-            if self.held_aquarq is not None:
-                # Carried Aquarq rides at z~0.40 m, ~0.53 m ahead of base center: pad tall basalt pillars by +0.24 m
-                for pil in self.layout["pillars"]:
-                    px, py = pil["pos"]
-                    hx, hy = pil["half"]
-                    dyn_obs.append((px - hx - 0.24, py - hy - 0.24, px + hx + 0.24, py + hy + 0.24))
+                base_obs.append((gxy[0] - 0.36, gxy[1] - 0.36, gxy[0] + 0.36, gxy[1] + 0.36))
             clr = ROBOT_CLEARANCE_LOADED if self.held_aquarq is not None else ROBOT_CLEARANCE_FREE
-            path = shortest_path_2d(
+
+            def _poly_len(pts: list[tuple[float, float]]) -> float:
+                return sum(math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]) for i in range(len(pts) - 1))
+
+            base_path = shortest_path_2d(
                 start_xy,
                 target_xy,
                 self._obs_static,
                 clearance=clr,
                 step=0.22,
-                extra_obstacles=dyn_obs or None,
+                extra_obstacles=base_obs or None,
             )
-            if path is None:
-                path = shortest_path_2d(start_xy, target_xy, self._obs_static, clearance=0.38, step=0.22)
+            if base_path is None and base_obs:
+                base_path = shortest_path_2d(
+                    start_xy,
+                    target_xy,
+                    self._obs_static,
+                    clearance=0.38,
+                    step=0.22,
+                    extra_obstacles=base_obs,
+                )
+            if base_path is None:
+                base_path = shortest_path_2d(start_xy, target_xy, self._obs_static, clearance=0.38, step=0.22)
+
+            path = base_path
+            if self.held_aquarq is not None and base_path is not None:
+                # Carried Aquarq rides at z~0.40 m, ~0.53 m ahead of base center: prefer padded tall pillars
+                # whenever extra padding clears pillar corners without pinching an alcove doorway into a long detour.
+                base_len = _poly_len(base_path)
+                for pad in (0.24, 0.14, 0.08):
+                    padded = list(base_obs)
+                    for pil in self.layout["pillars"]:
+                        px, py = pil["pos"]
+                        hx, hy = pil["half"]
+                        padded.append((px - hx - pad, py - hy - pad, px + hx + pad, py + hy + pad))
+                    cand = shortest_path_2d(
+                        start_xy,
+                        target_xy,
+                        self._obs_static,
+                        clearance=clr,
+                        step=0.22,
+                        extra_obstacles=padded,
+                    )
+                    if cand is not None and _poly_len(cand) <= base_len + 1.8:
+                        path = cand
+                        break
             if path is None:
                 path = [start_xy, tuple(target_xy)]
 
