@@ -230,6 +230,23 @@ class Scripts(unittest.TestCase):
         table.write_text(self.table().replace(",", ";"), encoding="utf-8")
         self.assertIn("trials.csv has no column", self.check()[1])
 
+    def test_replay_compares_scientific_numbers_without_coercing_hashes(self):
+        base = {
+            "start": "12345e6789",
+            "completed": "1",
+            "timed_out": "0",
+            "seconds": "38.0",
+            "source_score": "1e-05",
+            "benchmark_score": "0.5",
+            "prohibited_action": "",
+        }
+        reformatted = {**base, "seconds": "3.8E+01", "source_score": "0.00001", "benchmark_score": ".5"}
+        self.assertEqual(run_trials.other(run_trials.SAME, base, reformatted), [])
+        other_start = {**base, "start": "98765e4321"}
+        self.assertEqual(run_trials.other(run_trials.SAME, base, other_start), ["start"])
+        leading_zero_start = {**base, "start": "0000012345"}
+        self.assertEqual(run_trials.other(run_trials.SAME, {**base, "start": "12345"}, leading_zero_start), ["start"])
+
     @unittest.skipUnless(os.name == "nt", "only Windows refuses to replace a file that is open")
     def test_a_table_that_is_open_in_a_spreadsheet_costs_no_trial(self):
         table = self.toy / "trials.csv"
