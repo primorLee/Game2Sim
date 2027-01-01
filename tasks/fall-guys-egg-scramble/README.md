@@ -9,13 +9,13 @@ A wheeled Franka Emika Panda mobile manipulator competes in real time against an
 ## Task
 
 - Task ID: `fall-guys-egg-scramble`
-- Proposal: Pre-built submission package for `fall-guys` (link to be added when proposal issue opens)
+- Proposal: [#143](https://github.com/primorLee/Game2Sim/issues/143)
 - Authors, three at most, and what each one did:
   - Junhao Chen — game rule extraction, MuJoCo 4.2.0 stadium & pure-physics Rival/Panda runtime, procedural layout generator & 216-seed invariant scanner, reference plans, unit tests, trial verification, and video rendering
 - Others who helped: None
 - Ability: Awareness of others
 - Decision being tested: Reading the visible Rival Red Raider's position to contest high-value 5-point Golden Eggs first and yield/route around the Rival (`win`) instead of ignoring the Rival and naively sweeping nearby 1-point White Eggs while the Rival secures both Golden Eggs (`lose`).
-- Scored sub-goals per winning trial: `>= 5` (every winning trial achieves `5–7` scored Blue Nest egg deposits `egg_scored_blue` plus `1` Blue Nest score-lock buzzer press `nest_buzzer_pressed`, totaling `6–8` physical sub-goals).
+- Scored sub-goals per winning trial: `>= 5` (every declared winning trial on seeds `100..115` achieves `6–7` scored Blue Nest egg deposits `egg_scored_blue` including both Golden Eggs plus `1` Blue Nest score-lock buzzer press `nest_buzzer_pressed`, totaling `7–8` scored sub-goals; across all 16 held-out unseen seeds `200..215`, every trial achieves `5–8` scored sub-goals with `0` timeouts).
 - Kinds of physical action: `4` distinct physical actions per winning trial — **driving** (wheeled A* navigation & Rival-avoidance), **grasping** (parallel-jaw Franka friction grasp on egg crowns), **placing** (lifting over the `0.135 m` nest rim and releasing into recessed Blue Nest slots), and **pressing** (depressing the spring-loaded Blue Nest Score-Lock Buzzer `>= 28 mm`).
 - Changes to the rules of the game: Keeps the exact `1 pt` White Egg / `5 pt` Golden Egg scoring and unscaled `120 s` (`2:00`, `\lambda = 1.00`) round clock; scales from 3 teams (`43` white + `3` gold) to 2 head-to-head teams (`7` white + `2` gold, so `2 * 5 > 7 * 1`) with one autonomous physical Rival Red Raider and adds a physical nest score-lock buzzer; leaves out stealing already-nested eggs, jumping/diving, and 30-player crowd collisions. See [RULES.md](RULES.md).
 
@@ -60,9 +60,18 @@ python skills/game2sim/scripts/check_task.py tasks/fall-guys-egg-scramble --stri
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `counter_rival_scramble` | 16/16 | 0 | 70.02 | 14.44 | 84.93 |
+| Losing plan | `ignore_rival_scramble` | 0/16 | 0 | 61.76 | 6.56 | 38.6 |
+| Losing plan, tested rule off | `ignore_rival_scramble` | 16/16 | 0 | 80.77 | 17 | 100 |
+| Shortcut | `fling_eggs_into_nest` | 0/16 | 0 | 71.72 | 0 | 0 |
+| Winning plan, new seeds | `counter_rival_scramble` | 16/16 | 0 | 72.25 | 13.62 | 80.15 |
 <!-- /results -->
 
-- Shortcut rule-off check (`--try fling_eggs_into_nest --off egg_thrown --seeds 100`): verified live (scores cleanly and qualifies when `egg_thrown` is disabled, proving Check 3 blocks a real physical shortcut; exact output recorded below after trial run).
+- Shortcut rule-off check (`--try fling_eggs_into_nest --off egg_thrown --seeds 100`): **`completed`, benchmark score `82.35` (`14.0 pts`, 2 Golden + 4 White eggs) in `71.48 s`, last event `round_qualified`** — proving Check 3 blocks a real, fast, high-scoring physical shortcut.
+- Idle baseline (`--try nothing --seeds 100`): **`not completed`, score `0`, `120.0 s`, last event `match_time_expired`**.
+- Deterministic replay check (`--replay --endings --seeds 100-102`): **`12/12` trials came out the same** across `win`, `lose`, `lose_rule_off`, and `shortcut`.
 - Videos: [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/fall-guys-egg-scramble-v1/win.mp4) · [Losing trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/fall-guys-egg-scramble-v1/lose.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/fall-guys-egg-scramble-v1/recordings.zip)
 - What was checked in the original game, and what only in simulation:
   - Checked in simulation only: all 80 trials (64 declared across seeds `100..115` + 16 unseen `win` trials across seeds `200..215`), deterministic replay (`--replay --endings --seeds 100-102`), shortcut rule-off ablation (`--try fling_eggs_into_nest --off egg_thrown`), idle baseline (`--try nothing`), 216-seed layout invariant scan, and 60 s idle stability test.
@@ -73,6 +82,6 @@ python skills/game2sim/scripts/check_task.py tasks/fall-guys-egg-scramble --stri
 
 - Human hours: ~1.0 h specification, visual review, and verification oversight
 - What an AI assistant did, and who verified it: Implemented rules, detectors, procedural layout generator, MuJoCo 4.2.0 arena & pure-physics Rival/Panda runtime, shared-skill plans, unit tests, visual polish, and media scripts; every rule, asset license, preview render, unit test, layout scan, and strict trial check was verified programmatically and visually.
-- Attempts that failed, and what fixed them: See [NOTES.md](NOTES.md#failed-and-why) for all 8 measured issues and fixes (Blue Nest stand clearance, studio exposure balance, egg crown overhang removal, Rival rim-snag fix during retraction, base coasting brake + IK settling, Rival front-hook form-closure clearance, planar catapult fling tuning, and bump-drop grace timer separating Rival fumbles from voluntary throws).
+- Attempts that failed, and what fixed them: See [NOTES.md](NOTES.md#failed-and-why) for all 10 measured issues and fixes (Blue Nest stand clearance, studio exposure balance, egg crown overhang removal, Rival rim-snag fix during retraction, base coasting brake + IK settling, Rival front-hook form-closure clearance, planar catapult fling tuning, bump-drop grace timer, Rival transit lift above `27 mm` gravity droop, and yielding contested 1-pt end-game eggs to the buzzer staging area).
 - Help from the core team: None
 - Known limits: Reference plans read arena pit egg positions and Rival position to verify solvability (while external policies use strictly player-visible observations in `env/agent.py`); no comparison runs were played inside the commercial *Fall Guys* client; planar wheeled dynamics simplify wheel slip and tipping.
