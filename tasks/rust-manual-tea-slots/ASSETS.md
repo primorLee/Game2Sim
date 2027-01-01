@@ -11,3 +11,35 @@
 Run `python env/bootstrap.py` in this folder with Git and HTTPS access to GitHub. This fetches the two public revisions above without login, stages only the files in [the SHA-256 manifest](env/bench.json) and verifies each before use. It never installs into an existing checkout. A local checkout with identical files can be selected with `PHYS_LADDER`. Unset that variable to use the version in downloads.
 
 The dependency versions in [requirements.txt](env/requirements.txt) cover CPU simulation and the Python renderer. Rendering also uses an OpenGL context and video export calls FFmpeg with libx264. Films have no audio.
+
+## Versioned evidence
+
+The fixed [evidence tree](https://github.com/zijianzhang30/Game2Sim/tree/62af4e73f0613cf68b06f6dfa58173698d9a63b7) lives on an independent branch in the contributor's fork. Use a fresh destination from this task folder.
+
+```sh
+git init -q downloads/evidence
+git -C downloads/evidence fetch --depth=1 https://github.com/zijianzhang30/Game2Sim.git 62af4e73f0613cf68b06f6dfa58173698d9a63b7
+git -C downloads/evidence checkout --detach FETCH_HEAD
+(cd downloads/evidence && shasum -a 256 -c SHA256SUMS)
+python verify_logs.py downloads/evidence/recordings
+```
+
+The archive covers every declared seed with one complete win each, plus the loss, disabled-order control and shortcut for seed 300. Each gzipped JSONL sample contains seconds, the full generalized positions and velocities, commanded joint targets, current action, contact pairs and loads, bilateral gripper contacts, score and new events. At 20 Hz with extras on events, the qpos array plus forward kinematics recovers the body and camera poses. No interpolation or simulated motion is added in replay.
+
+To render the same stills and silent films in a new directory with OpenGL and FFmpeg installed, run
+
+```sh
+mkdir -p recordings/preview
+cp downloads/evidence/recordings/win-300.jsonl.gz downloads/evidence/recordings/lose-300.jsonl.gz recordings/preview/
+python replay_view.py recordings/preview 300
+python replay_movie.py recordings/preview 300
+```
+
+To regenerate all 64 logs from physics with an empty destination, run
+
+```sh
+R5_RECORDINGS=recordings/all python ../../skills/game2sim/scripts/run_trials.py . --replay
+python verify_logs.py recordings/all --full
+```
+
+The verifier checks sample spacing, state dimensions, terminal time, output, winning grasps and releases, and every event against the committed trace. Floating-point differences on other processors can change contact details. Use the repository's `--endings` replay to compare outcomes across hardware.
