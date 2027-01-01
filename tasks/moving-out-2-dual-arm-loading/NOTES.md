@@ -1,88 +1,103 @@
-# Notes for reproducing the shared loading bay
+# Bay 04 development and reproduction
 
-## The brief
+## Brief
 
-[Proposal #17](https://github.com/primorLee/Game2Sim/issues/17) describes the initial three-object open-deck pilot. This task implements the five-object experiment. The question is how to schedule the same operations under a deadline. The cooperative lift is a common prefix. It is possible to move the rail using one central grasp.
+A large lift is followed by a scheduling problem. Two mobile Pandas collect a 772 mm cabinet at a warehouse bench, drive it through a dock door and put it on a wide platform in the truck. Each mover makes two more trips to a narrow stand. A natural control is to let one mover do its work, then the other. Can the second leave earlier while keeping the same destinations and grasping motions?
 
-## What the paired experiment says
+The original [proposal](https://github.com/primorLee/Game2Sim/issues/17) began with a smaller fixed-base pilot. The first PR used a tabletop rail. The [maintainer requested travel and a more representative scene](https://github.com/primorLee/Game2Sim/pull/18#issuecomment-8276538086) and [confirmed the revised prototype and native view](https://github.com/primorLee/Game2Sim/pull/18#issuecomment-8281050525). This revision replaces the tabletop numbers. The two videos use native MuJoCo views throughout. No external beauty render supplies policy observations.
 
-Seeds 4101–4116 were run after fixing the 29 s deadline. The right arm either starts 2.8 s after the rail phase ends or immediately after the left arm finishes its second retreat. Both arms have an identical schedule in the rail phase. The same side always takes the same two cartons. The right arm waits in the same pose in both plans. There is no simulated planning delay.
+## Paired results
 
-| Measurement | Evidence |
+Run [audit.py](audit.py) on [the trial table](results/trials.csv) and its traces. Each layout has one reset digest shared by the four conditions. Each pair compares the same dispatch plan with a different wait, using uncensored completions. The 75 s timeout records how long play was allowed to continue.
+
+| Measure | Result |
 |---|---|
-| Mean staggered completion | 22.309 s, range 21.954–22.626 s |
-| Mean serial completion without the deadline | 34.839 s, range 34.434–35.496 s |
-| Paired time saved | Mean 12.530 s, sample SD 0.168 s, range 12.280–12.880 s |
-| Relative time saved | 35.96% averaged within each pair, with uncensored serial time as denominator |
+| Staggered, seeds 6101–6116 | Mean 55.236 s, range 54.964–55.414 |
+| Serial, same seeds with the deadline disabled | Mean 95.946 s, range 95.518–96.336 |
+| Within-seed seconds saved | Mean 40.710, sample SD 0.168, range 40.420–40.980 |
+| Within-seed percentage saved | Mean 42.43%, using each uncensored serial time as denominator |
+| Final state of the timed serial policy | Three items delivered in every trial. For [6101](results/traces/lose-6101-0.jsonl), R1 enters at 72.694 s and starts lowering at 74.100 s. The deadline arrives before release and R2 is still at pickup |
+| Additional layouts | Eight staggered trials on seeds 6201–6208. These do not enter the paired estimates |
 
-Recompute with [audit.py](audit.py) from the [trial table](results/trials.csv) and the traces. Time is simulated from the first command to the first qualifying tick. A 0.35 s reset settle is excluded. Serial deadline losses leave four delivered objects. The serial rule-off prefix matches the timed trace up to expiry. With the deadline off the administrative cap remains 40 s. Neither clock adds a pause to the other schedule.
+The scripted baseline has access to the initial layout. The gains apply to these fixed paths, grasping skills and speed limits. An alternative controller could reduce the number of trips, try a different grasp or use other landing positions. No result here proves that the schedule is optimal or that every solo policy must fail.
 
-## Mechanics and measurement
+## Plant and measurements
 
-The public [Panda model](ASSETS.md) is instantiated twice at x = ±0.690 m. The controller uses a fixed downward wrist orientation. Joints follow a quintic Cartesian path through a Jacobian solve every 20 ms and cubic Hermite interpolation every 2 ms. The third joint stays at zero in the reference solution. Joint targets include velocity feedforward and a bias-force correction. Each parallel gripper uses a tendon position servo with gain 1350 N/m, damping 32 N s/m and ±64 N tendon force limits. Pad friction is 1.35. These numbers are simulator settings. No joint is welded to an object. No free-body state is set during the round.
+World +Y leads into the truck. All five free bodies start on a 0.535 m bench. The reference cabinet grip points are 0.520 m apart, facing upward. The robot origins start at x = ±0.76 m next to the cabinet. A shared transit to the truck is followed by two returns per mover. A single-file shelf admits cartons across its 0.336 m width. The x offsets of the bases change smoothly between the pickup bench and the truck. Motion never sets the pose of a load.
 
-| Quantity | Measured or designed comparison |
+| Quantity | Choice and check |
 |---|---|
-| Grip width | 76 mm open target. Handles are 42 mm wide, cartons 46 mm and the rail body 66 mm |
-| Support | Nominal rail mass 0.33 kg, weight about 3.24 N. In all 48 staggered evaluations the left hand supplies 49.85–50.02% of the measured mean vertical support during translation. No deck contact in that interval |
-| Payload sensitivity | 48 two-hand trials crossed 0.22, 0.66 and 1.00 kg with lengths 460 and 540 mm. All delivered the rail. This covers only the rail phase |
-| Reach | [Geometric scan](results/layouts.csv) measures horizontal distance to initial and final grasp locations. It excludes intermediate waypoints. IK checks reference joint ranges and a conservative 2.175 rad/s reference speed bound on the full path |
-| Passage | Physical gap 152 mm. Each carton is 82 mm across. At gap entry the carton centres were 93.8–93.9 mm above the table on the 48 staggered runs. The rail goes over the 105 mm divider |
-| Timing | Lowering 0.64 s, closure 0.32 s, lifting 0.66 s, landing 0.68 s, opening 0.32 s and retraction 0.54 s. Translation times depend on distance. The caps and durations are our choices |
-| Numerical checks | Peak measured arm joint speed 2.0082 rad/s and maximum computed penetration 0.755 mm over all 96 evaluation rows. No incidental contact flags. Incidental pairs exclude deck support, finger contacts with the rail and finger contacts with same-side cartons |
+| Reach | [200 layouts](results/layouts.csv) on seeds 5600–5799. Maximum horizontal reach to an initial grasp 0.613 m. Minimum nominal approach margin 0.060 m. These are geometric screens. IK checks joint ranges on the arm paths |
+| Drive | Each 112 kg platform supports one Panda. World-frame velocity requests are capped at 0.84 m/s and ±0.70 rad/s. A velocity servo clips the resultant drive force at 240 N and yaw torque at ±48 Nm. Velocity limits apply to commands. Impacts can disturb the base |
+| Arms | [Franka FER limits](https://frankarobotics.github.io/docs/robot_specifications.html) give 2.175 rad/s for the first four joints and 2.61 for the last three. All reference paths use the smaller bound. The Menagerie actuator limits are 87 and 12 Nm respectively. Position and speed feedforward at 500 Hz interpolate IK samples at 50 Hz. The third joint reference stays at zero |
+| Grip | The maximum gap is 80 mm. Each lifting tab is 42 mm thick. The tendon stiffness is 1350 N/m and damping 32 N s/m. A 64 N tendon cap with an equal split yields at most 32 N per finger. The nominal two-pad friction bound per gripper is 2 × 32 × 1.35 = 86.4 N. This is an upper bound, separate from measured support |
+| Cabinet | Mass 2.45 kg, weight 24.03 N. The drive interval covers 88,490 physics ticks across the 24 staggered wins. Both grippers supplied upward force above 0.1 N at every one of those ticks. Per-trial mean upward forces ranged from 12.016 to 12.019 N on the left and 12.016 to 12.020 N on the right. Peak tilt 0.064°. Minimum centre height minus 90 mm was 0.6938 m |
+| Cartons | Each weighs about 4.71 N at mass 0.48 kg. The reference raises each by 0.263 m. Contact and dynamics determine the actual trajectory |
+| Numerical checks | Across the 72 evaluation rows, maximum measured arm-joint speed 1.514 rad/s, base speed 0.7581 m/s and penetration 0.439 mm. No incidental contact flags. These exclude cargo contacts with the three work surfaces and gripper fingers |
+| Visibility | 423 collision geoms are shared by the scoring and textured models. [Tests](tests/test_playback.py) compare collision masks, transforms, friction, masses, inertias, camera mounts and limits. Meshes, textures and cosmetic primitives are rendered on a separate copy of the recorded pose |
 
-**Event semantics.** A command names an intended motion. `contact`, `clear`, `entered`, `gate`, `credit` and `revoke` are measured separately. The simulator step supplies the contact geometry and forces for the beginning of each interval. Velocities and displayed poses refer to that same instant. Support and robot touch use active contacts with normal force above 0.00001 N. A projected oriented bounding box is checked for each collision shape. A dwell needs 126 eligible samples spanning 125 intervals. The rail report uses a mean over the commanded horizontal transfer. `min_lift_mm` measures the change in centre height from rest, which is not the lowest corner of a tilted rail. `rail_settled` reports credit entering the end-of-retreat tick. The scorer always processes the current tick before deciding timeout.
+The base is a planar approximation with decorative wheels. There is no drivetrain, suspension, traction loss model, hardware latency or certified safety controller. The truck is stationary at the height of the warehouse floor. There is no physical deployment claim.
 
-**Policy interface.** The baseline receives a factory for a single scheduling request. The underlying skills have exact initial poses and slot targets and use no vision. An external policy may choose the same library of movements. It may instead return `robot(feedback=callable)`. The example `park` in [plans.py](policies/plans.py) uses only proprioception. The feedback dictionary contains `t`, `qpos`, `qvel` and `credit` from the previous observation. Each 18-vector consists of seven joints then two finger slides per arm. Joint and slide units are rad and m. The 16 control elements use mean slide displacement in [0, 0.04] m for each gripper. Joint bias compensation still applies. The low-level feedback interface has no object tracker or camera stream, so it has a different information budget than the scripted skills.
+## Failure controls
 
-## Counterexamples and ablations
+[54 development runs](results/controls.csv) were kept out of the trial table. Recreate the controls with `python diagnostics.py --jobs 4` in the task folder. The two calibration plans use eight development seeds each. The grouped probes below use 5400–5403 unless otherwise marked.
 
-The [diagnostic table](results/diagnostics.csv) has 236 development rows. The [route table](results/routes.csv) adds 32. They are separate from the 96 evaluations in the README. Rail-only rows deliberately leave whole-round completion and score blank.
-
-| Test on seeds 3020–3027 | Observation and implication |
+| Intervention | Observation |
 |---|---|
-| Start offsets of 0, 1.4, 2.8 and 4.2 s | Simultaneous use of the low passage produced interference and 0/8 wins. Each nonzero offset won 8/8. The 2.8 s reference gives margin. It is not the fastest setting |
-| Carry the last carton in without letting go | 0/8 wins with the full detector, also 0/8 without the deadline. First-entry scoring admits 8/8 and produces `invalid_credit`. With the full detector the held carton never qualifies |
-| Stand still | 0/8 wins and no points. The clock expires |
-| Open one gripper but keep moving it | Rail delivery in 2/8 with the left open and 3/8 with the right open. Both moving arms can still contact the load |
-| Hold one arm at its normal start | End-handle attempts delivered 0/8 per side. An idle hand can interfere physically |
-| Park the unused wrist at 430 mm and grasp centrally | 8/8 deliveries per side. A preliminary end grasp followed by release and central regrasp also worked 8/8 per side. The short push moved the rail but delivered 0/8 per side. This is one push distance, not an upper bound on pushing |
-| Lift the cartons above the walls | Simultaneous direct paths averaged 16.745 s. Serial direct paths averaged 29.175 s, with 2/8 inside 29 s. Both are legal. All route controls ran to completion with the deadline off, then their times were compared to the frozen limit |
+| Both carton routines leave at once | 0/4 complete. L1 and R1 first make contact at 27.022–27.454 s. The hard contact cases reached 11.96 mm penetration, so we do not interpret their impact forces as hardware measurements |
+| Reduce the departure gap to 1.6 s | 4/4 complete with no incidental contacts. The conservative 2.4 s choice is one workable schedule |
+| Reverse the serial order on 5400, deadline off | Finishes in 95.904 s |
+| Hold the bases at the pickup bench | 0/4 complete, zero points |
+| Idle one worker, either side | Neither side delivered the cabinet alone. Each trial finished with 40 points. The active worker retained its assigned two carton trips |
+| Leave either gripper open but keep both robots moving | No cabinet delivery in eight attempts. These are end-grasp ablations. Other uses of a single robot remain untested |
+| Keep R2 in the right hand and remove the clock | 0/4 complete, 80 points at the administrative cap |
+| Keep R2 held but award entry alone | 4/4 complete with five invalid credits each. The weaker detector rewards carrying items through the footprint while still in the air |
+| Leave both robots stationary on 5400 | Zero points at 75 s and no discernible drift of the cargo centres in the saved states |
 
-The route control is deliberately different from the matched plans. The two timing strategies establish a result for one set of robot skills. Higher clearance can bypass the gap. The rail alone does not require two arms. A central pick includes an approach from the handle start, and the parked-arm control changes the unused wrist's height. Do not interpret timing differences between these grasp strategies as pure load sharing.
+## Camera policy
 
-## Attempts that failed
+In [policies/plans.py](policies/plans.py), a function may return a callback instead of a schedule request. For example, add the following stationary driver, or use the supplied `camera_idle`. For a headless Linux host install OSMesa and select `MUJOCO_GL=osmesa` before importing MuJoCo.
 
-- Unconstrained redundancy in the outer pickup produced a reference joint speed of 5.29 rad/s in one development layout. Holding the reference for joint 3 at zero removed the wrist swing.
-- The first rail approach let the palms graze the divider on five of twelve calibration layouts, even though all items ended inside. Seed 3002 first touched at 0.504 s. Moving the rail pickup range away from the divider cleared those contacts. Changes to the interpolator were also made before final calibration.
-- At zero offset, forcing both arms through the gap led to deep interpenetrations (up to 25.447 mm) and joint speeds above the reference limit. Some bad one-gripper runs also hit the divider. These are failed controls. Their contact forces after impact are unsuitable for hardware inference.
-- In a first central-grasp probe the passive hand sat over a handle and supplied some of the load. Raising that wrist removed this confound. The alternative grasp has a different start and stays out of the paired evaluation.
-- Direct server downloads timed out. Dependencies were installed from a local cache of the public PyPI wheels, and the public Menagerie files were checked against the pinned manifest. The evaluator uses the same versions and needs no graphics context. Public asset download was checked separately.
+```python
+def inspect_bay(robot):
+    import numpy as np
+    from env.tools import driver
 
-## Reproducing the extra checks
+    def act(obs):
+        q = obs["qpos"]
+        left = driver(q[3:10], 0.076)
+        right = driver(q[15:22], 0.076)
+        return np.concatenate([left, right])
 
-Use the environment and shell variables from the [README](README.md#run-it). These commands leave the official table intact. The layout scan replaces only the corresponding geometric scan.
-
-```bash
-python "$S/scan_layouts.py" "$T" --seeds 3200-3399
-python "$S/run_trials.py" "$T" --try park --seeds 3000
-python "$S/run_trials.py" "$T" --try shortcut --off deadline --seeds 3020
-python "$S/run_trials.py" "$T" --try high_serial --off deadline --seeds 3023
-python "$T/diagnostics.py" --workers 2
-python "$T/route_check.py" --workers 2
+    return act
 ```
 
-The last two commands write to `recordings/`. For 20 Hz debug states and actions set `LOADING_RECORD=1` before replaying. The repository excludes these arrays. All 96 evaluation rows have committed event traces. Leave the recording option off when running the diagnostic sweep, since probes of the same plan share a filename. For optional video rendering install Pillow 12.3.0, FFmpeg with libx264, DejaVu fonts and OSMesa. The recorder reruns the named trial, samples its poses at 25 fps, then holds the terminal state for 1.6 s.
+Run `python "$S/run_trials.py" "$T" --try inspect_bay --seeds 5400` from the root. The library imports this function and calls its returned policy every 50 simulation steps. Adding code under `policies/` changes the version digest, so experiment on a copy. The existing `nothing` uses the fast state-only path for the stationary control.
+
+- `rgb` contains four 480 × 320 uint8 colour frames named `Lcam`, `Lwrist`, `Rcam` and `Rwrist`. The first camera on each side looks over the load from a rigid mast. The wrist view is carried by the hand. Occlusions by the arms, fingertips and cargo are real.
+- `qpos` and `qvel` contain two blocks of 12 robot coordinates. Each starts with x and y displacement from its base origin (±0.76, −1.45 m) and yaw. Seven arm angles and two finger slides follow. Velocities use the same order. `instruction`, `score` and `seconds_left` provide the public task state. The score comes from the previous physics tick.
+- [driver](env/tools.py) takes seven joint targets in radians, full jaw opening in metres, optional `vx`, `vy` in world m/s and `turn` in rad/s. It returns seven targets, mean finger slide, drive velocities, turn and a reserved zero. Concatenate left then right. References are held for 100 ms while low-level feedback runs at 500 Hz. The robot can miss or slip. The callback gets no success bit.
+
+## Reproduction
+
+The recorded code version is `379d3af`, code digest `044383fc51`. Use the [README setup](README.md#run-it). A CPU replay of seed 6101 took about 16 seconds after installation on an AMD EPYC 7742. This is elapsed wall time. The benchmark measures simulation seconds. A second checkout reproduced all 72 entries with the official replay comparison. The separate tape audit checked all 105,300 saved samples across the 72 runs. A rerun uses the installed packages and the checked robot cache. The isolated Python 3.12 verification used local wheels and a verified cache after the server's remote download timed out. A separate empty-cache check downloaded and verified all 69 public files. The standard scoring and replay commands require no OpenGL render context. The 19 tests include an optional camera callback test that runs only with BAY_CAMERA_TEST=1. Eight tests skip when the simulation packages are absent.
 
 ```bash
-MUJOCO_GL=osmesa python "$T/film.py" win 4101 "$T/recordings/win.mp4"
-MUJOCO_GL=osmesa python "$T/film.py" lose 4101 "$T/recordings/lose.mp4"
+python "$S/scan_layouts.py" "$T" --seeds 5600-5799
+python "$S/run_trials.py" "$T" --replay
+python "$T/audit.py" --tapes "$T/recordings"
+(cd "$T" && python -S -m unittest discover -s tests -t .)
+(cd "$T" && MUJOCO_GL=osmesa BAY_CAMERA_TEST=1 python -m unittest discover -s tests -t .)
 ```
 
-## Local reproduction
+To generate the table in a fresh copy without results, use `run_trials.py` once with the declared defaults, then with `--only win --seeds 6201-6208`. Development diagnostics are stored separately. Rerunning does not require the published recordings.
 
-A new Linux checkout of the trial commit and a new Python 3.12 environment on the same host reproduced all 96 rows and their event traces with the official strict replay comparison. The idle control timed out after 29 simulated seconds with zero credit. The separate diagnostic and route scripts reproduced their respective CSV files byte for byte. This is a same-host test. Verification on a different processor and independent implementation review remain open.
+**Video playback.** With Pillow, DejaVu Sans, FFmpeg with libx264 and a working MuJoCo renderer installed, put the [archived NPZ files](RECORDINGS.md) in `recordings/` in the task folder. Then run these commands from that folder.
 
-## Open questions
+```bash
+export MUJOCO_GL=osmesa
+python film.py recordings/win-6101-on.npz win.mp4 --jobs 2
+python film.py recordings/lose-6101-on.npz lose.mp4 --jobs 2 --probe recordings/simultaneous-5400-on.npz
+```
 
-Transfer to the commercial game, physical robots, genuinely different pickup distributions and policies with perception error remains untested. The task does not model damage, base movement, stacking, perception, controller latency or human communication. Scope confirmation and independent review are up to the maintainers.
+The main view follows the movers, with a mast or wrist view in the corner. Selected travel intervals play at 3×. Close interactions and the ends of the trials play at 1×. The source is sampled at 20 Hz plus the exact terminal tick. The published MP4s use an additional two-pass compression step to stay below 10 MB each.

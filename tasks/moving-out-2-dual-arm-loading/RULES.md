@@ -1,65 +1,44 @@
-# Moving Out 2 · Two Panda arms at one loading bay
+# Moving Out 2 · Two mobile movers at a timed loading bay
 
-**Ability tested: time pressure.** In a timed move, the team must fit all requested items into a truck. In this tabletop adaptation, two arms first share a long load. Can one arm start work on a carton while the other is still loading, and leave enough room for both to finish in time?
-
-The [Game2Sim starter][starter] changes the route of one mobile robot. [This proposal][proposal] fixes the routes of two arms and changes the start times of their carton transfers. Each plan faces the same geometry, grasping problem and clock.
+**Ability tested** Time pressure. The question is whether two movers can overlap trips without obstructing the single-file receiving area. The [starter][starter] asks one robot to choose a route. This [task][proposal] varies when the second mover starts its return to the pickup bench. All scored plans use the same scene, mechanics, and controller.
 
 ## Rules
 
 | Rule | When this happens | This changes | Number in the game | Source | Number here | Why it differs |
 |---|---|---|---|---|---|---|
-| Crew | A round starts | One controller commands both movers | 1–4 players. Dual Mover Mode lets one pad control 2 movers | **Source** [Team17][faq], [GamesRadar+][pad], [A-to-J][play]. **Own choice** of hardware | 2 fixed Pandas, 1 controller | Isolate the timing of two manipulators without navigation or network delays |
-| Manifest | The seed sets the starting layout | Every required item starts outside the bay | Varies by job. Loads can differ in size and weight | **Source** [SMG Studio][smg], [GamingTrend][gt]. **Own choice** of count | 1 long rail and 4 cartons | The rail allows a shared grasp. Two cartons per arm permit repeated decisions about overlap |
-| Delivery | One whole item stays in the bay, supported, released and still for the dwell interval | Add that item to the delivered set once | Packing matters with disappearance on delivery off. Exact detector unknown | **Source** [SMG Studio][smg], [Twinfinite][stars]. **Own choice** of detector | 0.250 s continuously | Reject a fly-through, a held load or a bounce |
-| Displacement | An item ceases to qualify before the round ends | Remove its credit immediately and restart its dwell on re-entry | Cargo can roll back out. Exact scoring update unknown | **Source** [A-to-J][play]. **Own choice** of revocation | 0 s grace | Keep early placements physically relevant to later moves |
-| Completion | All distinct items qualify together by the last allowed tick | End the round successfully | 1 star for passing a timed job. Pro time has a separate reward | **Source** [Twinfinite][stars], [LadiesGamers][switch], [A-to-J][play] | 1 pass star for 5 of 5 | Isolate the normal pass objective |
-| `deadline` | The last allowed tick ends with the manifest incomplete | End with a timed loss | Level-specific. No matching game layout | **Source** [SMG Studio][smg], [GamingTrend][gt]. **Measured** robot times, **own choice** of cutoff | **29 s** | Calibrate to the actual work on this table |
-| Administrative cap | The trial reaches the independent simulation limit incomplete | End the trial and record an administrative timeout | No equivalent used | **Own choice** | 40 s | Bound the cost of a stalled policy, including with the deadline off |
+| Crew | A round starts | One controller operates both movers | 1–4 players. Dual Mover Mode supports 2 movers on one controller | [Team17][faq], [GamesRadar+][pad], [A-to-J][play] | 2 mobile Pandas | Own choice to retain coordinated handling and travel without network timing |
+| Manifest | The layout resets | All required items start outside the truck | Job-specific objects of different sizes and weights | [SMG Studio][smg], [GamingTrend][gt] | 1 cabinet and 4 cartons | Own choice to require one common lift in the reference plans and two subsequent trips per side |
+| Handling | A load is lifted or pushed | Physics determines its motion | Heavy loads can benefit from help. Exact mechanics unknown | [SMG Studio][smg], [LadiesGamers][switch], [A-to-J][play] | 2.45 kg cabinet and 0.48 kg cartons with tabs | Own choices for frictional grasps, with no attachment or required hand count |
+| Delivery | An item is inside, supported, released and still | Add one distinct delivery after a dwell | Packing matters when items remain present. Exact trigger unknown | [SMG Studio][smg], [Twinfinite][stars] | 0.250 s continuously | Own detector rejects an overhang, a held object and an airborne pass |
+| Displacement | An item ceases to qualify | Revoke immediately and reset its dwell | Cargo can fall back out. Exact scoring transition unknown | [A-to-J][play] | 0 s grace | Own choice to keep placed loads physically relevant |
+| Completion | All items qualify together | End in success | 1 star for passing the timed job. Pro time has a separate reward | [Twinfinite][stars], [LadiesGamers][switch], [A-to-J][play] | 1 pass star for 5 of 5 | Test the normal pass only |
+| Deadline | The last tick ends short of the goal | End in timed loss | Job-specific. No matching layout | [SMG Studio][smg], [GamingTrend][gt] | 75 s | Measured on separate development layouts, with a whole-second cutoff chosen here |
+| Administrative cap | An uncapped attempt stalls | Stop and label it separately | No equivalent used | Own choice | 112 s | Bound compute with the tested rule disabled |
 
 ### Physical definition of a delivery
 
-**Own choices.** The receiving area is x ∈ [−390, 390] mm and y ∈ [60, 340] mm. At y = 0 two dividers, 24 mm thick and 105 mm high, extend from |x| = 76 to 485 mm. The resulting 152 mm gap fits one 82 mm carton at the reference orientation. The entire horizontal footprint of every collision box of an item must fit inside the marked rectangle, including the rail handles. Visual markings play no role. The deck must support the item and neither arm may be in contact with it. Linear speed must stay below 0.010 m/s and angular speed below 0.10 rad/s. These tolerances admit small residual motion at rest. The dwell spans 125 intervals of 2 ms. Any interruption resets that item's timer. All five timers must qualify on the same tick.
+[Detector](env/detect.py) uses a conservative local box around each item. The cabinet half-extents are 386, 161 and 140 mm, including pulls and lifting cleats. Cartons use 108, 81 and 131 mm, including the tab. Project the rotated box onto world X and Y. All edges must lie within one receiving stand, including the boundary. The wide stand measures 836 × 540 mm and the narrow one 336 × 1222 mm. Both tops are 535 mm high. The source stand, floor, truck bed and other cargo cannot supply delivery support.
 
-The two low dividers leave a shared opening. The reference plans carry the long rail over the dividers and route the cartons through the gap. These are motion choices. The scorer gives no bonus for a prescribed route, grip, transport order, continuous lift or number of hands. A slid item can qualify after release and settling. A perfectly lifted item can still miss the bay.
+Every 2 ms the item must exert a positive normal contact force above 0.00001 N on the same stand and have no robot contact above that threshold. Its free-joint speed norms must be below 0.010 m/s and 0.10 rad/s. The start and end samples must be 125 consecutive time intervals apart. Losing any condition restarts the timer. The two scored surfaces and the pickup locations are defined in [layout.py](env/layout.py). Nominal destination points are planner waypoints. An alternative policy may choose any qualifying spot.
 
 ## Kept, changed, left out
 
-| Mechanic | Treatment | Reason |
+| Kept | Changed for embodied control | Left out |
 |---|---|---|
-| Timed loading with persistent cargo | Kept | Earlier placements take space and can move during later transfers. The optional [delivery removal and time extensions][smg] are off |
-| Two movers handling a bulky object, then splitting up | Kept as a strategy | [Heavier items encourage teamwork][smg]. Physics determines whether one gripper can deliver the rail |
-| Grab, move and release | Changed | Two-finger contact and friction replace [button controls][smg]. There is no automatic attachment or snap to a target |
-| Narrow passage and truck packing | Changed | The [moving and packing problem][play] becomes a shared entrance and one flat receiving area. Direct deck support excludes stacking |
-| Solo balancing and additional players | Left out | One-arm tests keep the two-arm scene and masses fixed. [The game can change difficulty with player count][faq] |
-| House navigation, destructible obstacles, special moves and other modes | Left out | One loading station isolates scheduling. There is no separate throw command or scripted damage |
-| Pro time, side objectives and campaign progress | Left out | Other stars could reward decisions unrelated to passing this job |
+| Team relocation under a clock, variable loads and a shared truck | Two physical arms on force-limited planar mobile bases. One task controller commands both | Networking, animated movers and other jobs |
+| Assistance on a bulky object | Two end grips are useful. A one-handed policy is legal and has no score penalty | Assist settings, explicit grab links and automatic attachment |
+| Cargo remains present and can be displaced | Free six-degree-of-freedom objects, lifting tabs and two level stands, one single-file | Item disappearance, damage and breakage |
+| Travel between pickup and truck | Original dock geometry, randomized pickup positions and nominal slots | A particular map, character, artwork or asset from the game |
+| Passing a timed job | Calibrated deadline, release detector, tie-break and secondary progress score | Pro time, optional tasks and campaign progression |
 
-## Scoring, start and end
+## Scoring, start, and end
 
-- The **source score** (`source_score`) is the pass component alone, 1 star for completion and 0 otherwise. In a rule-off trial it describes completion under the modified rules. It is never a measured outcome from the commercial game.
-- The **benchmark score** (`benchmark_score`) is our progress measure, 20 points per currently delivered item, from 0 to 100. Four valid items at expiry yield 80 points and a loss. Repeated entries cannot earn duplicate points.
-- Each seed resets the robot and cargo. No delivery, time or credit carries over. The clock starts after reset and counts simulated time only. One tick is 0.002 s, an implementation choice.
-- Check completion on the deadline tick before expiring the clock. A delivery that still needs one more tick loses. Either clock ending the trial sets `timed_out`. The last event distinguishes the timed objective from the administrative cap.
-- Switching off `deadline` removes only the timed objective. The same serial plan must then finish with the original detector, motions, layout and cap. On development seeds 3000–3011, the slowest staggered run took 22.596 s and the fastest of both serial orders took 34.586 s. We rounded the midpoint (28.591 s) to the nearest whole second before testing. See [development data](results/diagnostics.csv).
+1. Build a new world state, reset the arms above the cleats, settle for 0.35 s and start at zero. All conditions share the seed and start digest. The controller has no right to edit the physical state after reset.
+2. [Game.tick](env/rules.py) grants and revokes distinct credits. The benchmark score equals 100 times the fraction currently delivered. The game score is the timed pass star, 1 for a complete job and 0 otherwise. Each missing load costs 20 benchmark points.
+3. Evaluate completion before the clock on the same tick. A fifth credit exactly at 75.000 s wins. Otherwise the trace ends with `deadline` and a list of missing items. Both the deadline and the separate `administrative_cap` set `timed_out`. They have different final events.
+4. In `lose_rule_off` the same serial plan runs with `deadline` disabled. The cap stays on. The independent diagnostic `--off delivery` latches XY entry alone. It records `invalid_credit` for any credit lacking full validation. This is the only prohibited event. Waiting, collisions, dropping, solo handling and unconventional paths are legal. Their consequences follow from the physics and the clock.
 
-## Other characters
-
-None. The second arm receives commands from the same policy as the first.
-
-## What the player cannot do
-
-The forbidden outcome is **credit for an item that fails the delivery test**. The trace event `invalid_credit` appears in [the prohibited event list](task.json). Merely entering the bay while held is allowed. Counting that entry as a delivery is the error. The diagnostic version that awards credit on first entry tests whether the shortcut would exploit a weaker scorer. It changes the delivery check independently of the clock.
-
-## Plans
-
-| Plan | What it does | Result in the game | Rounds played in the game |
-|---|---|---|---:|
-| `win` | Carry the rail together, then overlap compatible parts of the carton transfers | Untested | 0 |
-| `lose` | Carry the rail together, then run the same carton transfers one at a time | Untested | 0 |
-| `shortcut` | Bring the last carton into the bay while keeping hold of it | Untested | 0 |
-| `nothing` | Leave the starting layout alone until the clock expires | Untested | 0 |
-
-See [simulation results](README.md#results). No trial in the original game was used for calibration.
+**Calibration.** The eight uncensored pairs in [controls.csv](results/controls.csv) on seeds 5400–5407 gave a slowest staggered completion of 55.218 s and a fastest serial completion of 95.578 s. Their midpoint is 75.398 s. We rounded to 75 s and fixed it before the evaluation. With `delivery` relaxed the held-carton shortcut wins. With just the clock removed it still fails. [Tests](tests/test_rules.py) cover settling, loss of credit, the last tick and the cap.
 
 ## Evidence and limits
 
