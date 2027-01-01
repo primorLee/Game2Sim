@@ -41,7 +41,7 @@ In all these rounds, no ray from a camera met any printed part of a permit while
 
 ## Failed, and why
 
-- On a Mac, MuJoCo 4.2.0 leaves a hidden window behind whenever the size of a picture changes. We know this from its source and have not seen it ourselves. Pictures now come from one canvas of one size, and `look/windows.py` counts the windows
+- On a Mac, MuJoCo 4.2.0 leaves a hidden window behind whenever the size of the viewport changes, even if the canvas stays the same. Our first repair drew small pictures into a corner of one large canvas, which caused just that: the second picture on a Mac brought a third window, and the program stopped itself. The reason is in `FilamentContext::ValidateSwapChains`. Now every picture fills the canvas, small ones are made from large ones, `tests/test_one_window.py` copies the rule of MuJoCo and counts, and `look/windows.py` counts on the Mac. The new repair has not run on a Mac yet
 - The fingers hit the passport hard enough to push it through the drawer. The motor of the gripper now follows a target that moves at 0.10 m/s, and contacts of the papers are stiffer
 - The arm at rest stood between the ceiling camera and the papers, so nothing could be read. It now rests to the left
 - The camera at the wrist sat inside its own case and saw only that. It moved 14 mm forward

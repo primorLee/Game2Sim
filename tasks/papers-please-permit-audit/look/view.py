@@ -7,9 +7,13 @@
 On a computer without a graphics card, set G2S_SOFTWARE=1. Then the processor draws, which is slow. G2S_API chooses "opengl" or "vulkan",
 if the default does not work. MuJoCo 4.2.0 offers no other choice.
 
-On a Mac, MuJoCo 4.2.0 opens a new hidden window whenever the size of the target changes, and the old one stays. So a view has one canvas of
-one size from start to end. A smaller picture is drawn into a corner of it and cut out. Use `with View(...) as view:`, so that the renderer
-goes away at the end, and also after an error.
+Every picture of a view fills its whole canvas, and there is no way to ask for a smaller one. Before it draws, MuJoCo 4.2.0 compares the width
+and the height of the VIEWPORT, not those of the target, with the last ones (FilamentContext::ValidateSwapChains). If they differ, it makes a
+new swap chain, which is a hidden window on a Mac. The old window is handed to an event loop that Python does not run, so it stays. A small
+picture in a corner of a large canvas does exactly that. Make small pictures from large ones, with shrunk().
+
+A process makes one renderer and no more, so a second view needs a process of its own. Other light needs no new renderer, and other colors do
+(G2S_TONE), so those need a new process too. Use `with View(...) as view:`, so that the renderer goes away at the end, and also after an error.
 """
 
 import gc
@@ -32,8 +36,16 @@ def from_to(eye, at):
     return camera
 
 
+def shrunk(picture, times):
+    """A smaller copy of a picture. Each new pixel is the mean of times x times old ones."""
+    high, wide = picture.shape[0] // times, picture.shape[1] // times
+    return picture[:high * times, :wide * times].reshape(high, times, wide, times, 3).mean((1, 3)).round().astype(np.uint8)
+
+
 class View:
-    """The booth while one traveller stands at the window. Each traveller has other papers, so each one needs a view of its own."""
+    """The booth while one traveller stands at the window. Each traveller has other papers, so each one needs a view, and a process, of its own."""
+
+    renderers = 0  # made in this process
 
     def __init__(self, plan, wide, high, turn=0, surroundings=True, small=None):
         self.wide, self.high, self.turn = wide, high, turn
@@ -41,10 +53,11 @@ class View:
         self.data = mujoco.MjData(self.model)
         self.drawer, self.seen = None, None
         self.canvas = np.zeros((high, wide, 3), np.uint8)
+        self.first_count = None  # windows of this process after the first picture
         self.light = {}  # how many times as strong as in look/booth.py each light is: "sun", "sky light", and "lamps" for the rest
 
-    def picture(self, qpos, camera, marks=(), size=None):
-        """`camera` is the name of a camera of the level, or an MjvCamera. `size` is (wide, high), if smaller than the view."""
+    def picture(self, qpos, camera, marks=()):
+        """`camera` is the name of a camera of the level, or an MjvCamera."""
         if self.drawer is None:
             self.start()
         ink_on(self.model, marks)
@@ -61,15 +74,13 @@ class View:
         if isinstance(camera, str):
             eye = mujoco.MjvCamera()
             eye.type, eye.fixedcamid = int(mujoco.mjtCamera.mjCAMERA_FIXED), self.model.camera(camera).id
-        wide, high = size or (self.wide, self.high)
-        if wide > self.wide or high > self.high:
-            raise ValueError(f"{wide} x {high} does not fit on the canvas of {self.wide} x {self.high}")
-        corner = (0.0, 0.0, wide / self.wide, high / self.high)  # from the lower left, as shares of the canvas
-        self.drawer.render([Shot(scene="booth", target="canvas", viewport=corner, camera=mujoco.mjv_camera2GLCamera(self.model, self.data, eye))])
-        open_now = windows.count()
-        if open_now is not None and open_now > windows.MOST:
-            raise SystemExit(f"STOPPED: this process has {open_now} windows")
-        return self.canvas[self.high - high:, :wide].copy()
+        self.drawer.render([Shot(scene="booth", target="canvas", camera=mujoco.mjv_camera2GLCamera(self.model, self.data, eye))])
+        now = windows.count()
+        if self.first_count is None:
+            self.first_count = now
+        elif now is not None and now > self.first_count:
+            raise SystemExit(f"STOPPED: a later picture opened another window, {self.first_count} before and {now} now")
+        return self.canvas.copy()
 
     def __enter__(self):
         return self
@@ -88,6 +99,9 @@ class View:
         from mujoco.rendering.filament.model_scene import ModelScene
         from mujoco.rendering.filament.renderer import Renderer
 
+        if View.renderers:
+            raise RuntimeError("this process has made a renderer before. Start a new process for another one")
+        View.renderers += 1
         name = "GRAPHICS_API_" + os.environ.get("G2S_API", "default").upper()
         if not hasattr(mjrf.GraphicsApi, name):
             raise SystemExit(f"this version of MuJoCo has no {name}")

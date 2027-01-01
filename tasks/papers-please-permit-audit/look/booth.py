@@ -29,8 +29,8 @@ MADE_OF = {"dado": "wall", "ceiling": "wall", "cover": "leather"}  # the same su
 PLAIN = {"steel": ((0.56, 0.57, 0.58, 1), 1.0, 0.34), "dark steel": ((0.20, 0.21, 0.22, 1), 1.0, 0.45), "black": ((0.02, 0.02, 0.022, 1), 0.0, 0.5), "paper": ((0.78, 0.74, 0.62, 1), 0.0, 0.9),
          "red": ((0.42, 0.02, 0.02, 1), 0.0, 0.32), "green": ((0.02, 0.20, 0.07, 1), 0.0, 0.32), "signal red": ((0.55, 0.03, 0.02, 1), 0.0, 0.5), "signal white": ((0.80, 0.80, 0.78, 1), 0.0, 0.5),
          "brass": ((0.62, 0.44, 0.17, 1), 1.0, 0.35), "glass": ((0.80, 0.92, 0.90, 0.10), 0.0, 0.05), "lit": ((1.0, 0.97, 0.88, 1), 0.0, 0.6)}
-SUN, SUN_LUX, SKY_LUX, STOPS = (0.30, 0.55, -0.62), 70000.0, 4500.0, 0.9  # the low sun of a hazy day, the sky, and the exposure
-TUBE, LAMP = 110000.0, 50000.0  # all four strengths are chosen by eye on small pictures, so that room and window fit into one exposure. They are not those of real lamps
+SUN, SUN_LUX, SKY_LUX, STOPS = (0.30, 0.55, -0.62), 70000.0, 6000.0, 0.9  # the low sun of a hazy day, the sky, and the exposure
+TUBE, LAMP = 140000.0, 55000.0  # all four strengths are chosen by eye on small pictures, so that room and window fit into one exposure. They are not those of real lamps
 TONE = "aces"  # how bright light becomes a color on the screen. G2S_TONE takes another one: pbr_neutral, filmic, aces_legacy, or linear
 LAMP_AT = (0.47, 0.66)
 

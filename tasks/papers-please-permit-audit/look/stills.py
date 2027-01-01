@@ -6,9 +6,10 @@
 right. Each one stays below 600 KB. --more also draws the pictures that we did not choose.
 
 --search first draws small pictures under 27 mixtures of sun, sky, and lamps, takes the one in which the room and the view through the
-window both have a good brightness, and puts the best six side by side into light.jpg. --light 1,0.5,1.6 takes a mixture of your own.
+window both have a good brightness, and puts the best six side by side into light.jpg. --light 1,0.5,1.3 takes a mixture of your own.
 
-Before anything else, it draws two pictures of different size and stops if the second one brought another window, see look/windows.py.
+All pictures of one process have one size, and the small ones are made from large ones. It stops as soon as a picture brings another window
+than the first one had, see look/view.py.
 """
 
 import argparse
@@ -75,15 +76,15 @@ def search(view, film, when, out):
     """Tries mixtures of light on a small picture of the whole scene. The room should have a mean brightness near 100 of 255, and the window one near 150."""
     from PIL import Image, ImageDraw
 
-    from look.view import from_to
+    from look.view import from_to, shrunk
 
     row, (eye, at) = cameras(when)["scene"]
     window, found = window_in(eye, at, 640, 360), []
-    for sun, sky, lamps in itertools.product((0.6, 1.0, 1.6), (0.5, 1.0, 2.0), (0.6, 1.0, 1.6)):
+    for sun, sky, lamps in itertools.product((0.6, 1.0, 1.6), (0.5, 1.0, 2.0), (0.7, 1.0, 1.3)):
         view.light = {"sun": sun, "sky light": sky, "lamps": lamps}
-        picture = view.picture(film["qpos"][row], from_to(eye, at), film["marks"][row], (640, 360))
+        picture = shrunk(view.picture(film["qpos"][row], from_to(eye, at), film["marks"][row]), WIDE // 640)
         gray = picture.mean(axis=2)
-        room, outside, lost = gray[~window].mean(), gray[window].mean(), (gray > 250).mean() + (gray < 6).mean()
+        room, outside, lost = gray[~window].mean(), gray[window].mean(), (gray > 225).mean() + (gray < 6).mean()  # above 225, the white case of the robot loses its shape
         worth = -abs(math.log(max(room, 1) / 100)) - 0.7 * abs(math.log(max(outside, 1) / 150)) - 2.0 * lost - 0.05 * math.log(sky)  # the light of the sky passes through walls, so less of it looks better
         found.append((worth, (sun, sky, lamps), picture))
         print(f"light {sun},{sky},{lamps}: room {room:.0f}, window {outside:.0f}, lost {100 * lost:.1f} %, worth {worth:.2f}", flush=True)
@@ -98,20 +99,17 @@ def search(view, film, when, out):
 
 
 def trial(view, film, when, uncounted):
-    """Draws a small and a large picture, and stops if the second one brought another window."""
+    """Draws two pictures and tells how many windows there are after each. The view itself stops if the second one brought another window."""
     from look import windows
     from look.view import from_to
 
-    (row, where), counts = cameras(when)["scene"], []
-    for size in ((640, 360), (WIDE, HIGH)):
-        view.picture(film["qpos"][row], from_to(*where), film["marks"][row], size)
-        counts.append(windows.count())
-    print(f"windows after the first picture: {counts[0]}, after the second: {counts[1]}", flush=True)
-    if None in counts:
-        if sys.platform == "darwin" and not uncounted:
-            raise SystemExit("STOPPED: the windows cannot be counted here. Look whether the computer has become slow, and add --uncounted to go on")
-    elif counts[1] > counts[0]:
-        raise SystemExit("STOPPED: the second picture opened another window")
+    for i, name in enumerate(("scene", "close")):
+        row, where = cameras(when)[name]
+        view.picture(film["qpos"][row], from_to(*where), film["marks"][row])
+        now = windows.count()
+        print(f"windows after picture {i + 1}: {now}", flush=True)
+    if now is None and sys.platform == "darwin" and not uncounted:
+        raise SystemExit("STOPPED: the windows cannot be counted here. Look whether the computer has become slow, and add --uncounted to go on")
 
 
 def main():
@@ -125,6 +123,7 @@ def main():
     asked = asked.parse_args()
     from PIL import Image
 
+    from look import windows
     from look.view import View, from_to
 
     film = load(asked.recording)
@@ -142,7 +141,7 @@ def main():
                 continue
             begin = time.time()
             drawn[name] = Image.fromarray(view.picture(film["qpos"][row], camera if isinstance(camera, str) else from_to(*camera), film["marks"][row]))
-            print(f"{name}: second {film['t'][row]:.2f} of the round, drawn in {time.time() - begin:.1f} s, mean brightness {np.asarray(drawn[name]).mean():.0f}", flush=True)
+            print(f"{name}: second {film['t'][row]:.2f} of the round, drawn in {time.time() - begin:.1f} s, mean brightness {np.asarray(drawn[name]).mean():.0f}, windows: {windows.count()}", flush=True)
     for name, parts in {**FOUR, **{k: (k,) for k in drawn if k.startswith("more")}}.items():
         picture = drawn[parts[0]]
         if len(parts) == 2:
