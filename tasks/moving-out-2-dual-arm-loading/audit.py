@@ -1,111 +1,153 @@
-"""Audit the paired trials and print effect sizes, using only the checked-in evidence."""
+"""Check trial traces, whole recordings and paired timings against the submitted table."""
 
+import argparse
 import csv
 import itertools
 import json
-from collections import Counter, defaultdict
+import statistics as st
 from pathlib import Path
-from statistics import mean, stdev
+
+import numpy as np
 
 ROOT = Path(__file__).resolve().parent
 
 
-def main():
-    task = json.loads((ROOT / "task.json").read_text())
-    seeds = task["seeds"]
-    with (ROOT / "results/trials.csv").open(newline="") as f:
+def read_tape(path, events, row):
+    with np.load(path, allow_pickle=False) as z:
+        m = json.loads(str(z["meta"]))
+        k = z["k"]
+        assert m["seed"] == int(row["seed"]) and m["plan"] == row["plan"]
+        assert m["disabled"] == (
+            ["deadline"] if row["condition"] == "lose_rule_off" else []
+        )
+        assert not m["interrupted"] and m["events"] == m["summary"]["events"] == events
+        assert k[0] == 0 and np.all(np.diff(k[:-1]) == 25) and 0 < k[-1] - k[-2] <= 25
+        assert abs(m["dt"] * k[-1] - float(row["seconds"])) < 1e-6
+        assert z["event_count"][-1] == len(events)
+        credit = z["credit"]
+        assert np.sum(credit[-1]) * 20 == float(row["benchmark_score"])
+        for key, width in [("qpos", 59), ("qvel", 54), ("action", 24), ("ctrl", 22)]:
+            values = z[key]
+            assert values.shape == (len(k), width) and np.isfinite(values).all()
+        for key in (
+            "xyz",
+            "quat",
+            "camera_pos",
+            "camera_mat",
+            "touch",
+            "fingers",
+            "credit",
+        ):
+            assert len(z[key]) == len(k)
+        assert set(m["cameras"]) >= {"Lcam", "Rcam", "Lwrist", "Rwrist"}
+        assert z["offset"][0] == 0 and z["offset"][-1] == len(z["contacts"])
+        assert np.all(np.diff(z["offset"]) >= 0)
+        ctrl = z["ctrl"]
+        for pos in (16, 19):
+            assert np.linalg.norm(ctrl[:, pos : pos + 2], axis=1).max() <= 240.0001
+            assert np.abs(ctrl[:, pos + 2]).max() <= 48.0001
+        if row["condition"] == "shortcut":
+            assert z["touch"][-1, -1] and not credit[-1, -1]
+        return len(k)
+
+
+def audit(tapes):
+    with (ROOT / "results/trials.csv").open() as f:
         rows = list(csv.DictReader(f))
-    pairs = defaultdict(dict)
-    by_seed = defaultdict(dict)
-    shares = []
-    gates = []
-    for r in rows:
-        s = int(r["seed"])
-        plan = r["condition"]
-        trace = [
+    task = json.loads((ROOT / "task.json").read_text())
+    starts = {}
+    times = {}
+    loads = []
+    peaks = []
+    samples = 0
+    for row in rows:
+        s = int(row["seed"])
+        c = row["condition"]
+        events = [
             json.loads(line)
-            for line in (ROOT / r["trace_ref"]).read_text().splitlines()
+            for line in (ROOT / row["trace_ref"]).read_text().splitlines()
         ]
-        assert trace[0]["event"] == "reset" and trace[0]["seed"] == s
-        assert trace[-1]["t"] == float(r["seconds"])
-        assert trace[-1]["event"] == (
-            "complete" if r["completed"] == "1" else "deadline"
+        assert row["start"] == starts.setdefault(s, row["start"])
+        assert events[0]["seed"] == s and all(
+            a["t"] <= b["t"] for a, b in itertools.pairwise(events)
         )
-        assert all(a["t"] <= b["t"] for a, b in itertools.pairwise(trace))
-        assert not r["prohibited_action"]
-        assert not any(e["event"] in task["prohibited_events"] for e in trace)
-        assert plan not in pairs[s]
-        pairs[s][plan] = r
-        by_seed[s][plan] = trace
-        counts = Counter(e["event"] for e in trace)
-        delivered = set()
-        for e in trace:
+        credits = set()
+        for e in events:
             if e["event"] == "credit":
-                assert e["item"] not in delivered
-                delivered.add(e["item"])
+                assert e["item"] not in credits
+                credits.add(e["item"])
             elif e["event"] == "revoke":
-                delivered.remove(e["item"])
-        assert 20 * len(delivered) == float(r["benchmark_score"])
-        assert int(r["source_score"]) == int(len(delivered) == 5)
-        assert (
-            counts["incidental"] == 0 and not json.loads(r["notes"])["incidental_ticks"]
+                credits.remove(e["item"])
+            assert e["event"] not in task["prohibited_events"]
+        assert len(credits) * 20 == float(row["benchmark_score"])
+        win = len(credits) == 5
+        assert int(row["completed"]) == int(row["source_score"]) == int(win)
+        assert int(row["timed_out"]) == int(not win)
+        assert events[-1]["event"] == ("complete" if win else "deadline")
+        assert events[-1]["t"] == float(row["seconds"])
+        if win:
+            assert {"grasp", "drive", "land", "release"} <= {
+                e.get("phase") for e in events
+            }
+        if c == "win":
+            loads.append(next(e for e in events if e["event"] == "cabinet_drive"))
+        peaks.append(json.loads(row["notes"]))
+        assert c not in times.setdefault(s, {})
+        times[s][c] = float(row["seconds"])
+        if tapes:
+            suffix = "deadline" if c == "lose_rule_off" else "on"
+            path = tapes / f"{row['plan']}-{s}-{suffix}.npz"
+            samples += read_tape(path, events, row)
+    listed = task["seeds"]
+    assert len(set(starts.values())) == len(starts)
+    assert all(
+        set(times[s]) == {"win", "lose", "lose_rule_off", "shortcut"} for s in listed
+    )
+    serial = [times[s]["lose_rule_off"] for s in listed]
+    stagger = [times[s]["win"] for s in listed]
+    delta = [x - y for x, y in zip(serial, stagger)]
+    print(
+        len(rows),
+        "traces,",
+        len(starts),
+        "distinct starts,",
+        samples,
+        "tape samples checked",
+    )
+    for name, xs in [
+        ("win", stagger),
+        ("serial", serial),
+        ("paired_s", delta),
+        ("paired_percent", [100 * d / x for d, x in zip(delta, serial)]),
+    ]:
+        print(
+            name,
+            "mean, SD, min, max",
+            *(round(f(xs), 4) for f in (st.mean, st.stdev, min, max)),
         )
-        if plan == "shortcut":
-            assert any(e["event"] == "entered" and e["item"] == "R2" for e in trace)
-            assert "R2" not in delivered and trace[-1]["missing"] == ["R2"]
-            assert [
-                e["event"]
-                for e in trace
-                if e.get("item") == "R2" and e["event"] in ("contact", "clear")
-            ][-1] == "contact"
-        if plan == "win":
-            passages = [e for e in trace if e["event"] == "gate"]
-            assert sorted(e["item"] for e in passages) == ["L1", "L2", "R1", "R2"]
-            gates.extend(e["height_mm"] for e in passages)
-            transfer = next(e for e in trace if e["event"] == "rail_transfer")
-            assert transfer["deck_ticks"] == 0 and min(transfer["support_N"]) > 0
-            shares.append(100 * transfer["support_N"][0] / sum(transfer["support_N"]))
-    assert len({r["start"] for r in rows}) == len(pairs)
-    diffs = []
-    pct = []
-    for s in seeds:
-        block = pairs[s]
-        assert {r["start"] for r in block.values()} == {block["win"]["start"]}
-        t = by_seed[s]
-        serial = t["lose"][1:-1]
-        assert serial == t["lose_rule_off"][1 : 1 + len(serial)]
-        assert t["lose_rule_off"][1 + len(serial)]["t"] > t["lose"][-1]["t"]
-        start = next(i for i, e in enumerate(t["win"]) if e.get("item") == "L1")
-        assert t["win"][1:start] == t["lose"][1:start]
-        fast = float(block["win"]["seconds"])
-        slow = float(block["lose_rule_off"]["seconds"])
-        diffs.append(slow - fast)
-        pct.append(100 * (slow - fast) / slow)
     print(
-        f"{len(rows)} traces, {len(seeds)} matched sets, {len(shares)} complete staggered transfers"
-    )
-    for key in ("win", "lose_rule_off"):
-        times = [float(pairs[s][key]["seconds"]) for s in seeds]
-        print(key, "mean, min, max (s)", mean(times), min(times), max(times))
-    print(
-        "paired saving (s): mean, SD, min, max",
-        mean(diffs),
-        stdev(diffs),
-        min(diffs),
-        max(diffs),
-    )
-    print("mean within-layout saving (%)", mean(pct))
-    print("range of left rail support shares (%)", min(shares), max(shares))
-    print("carton center heights on gap entry (mm)", min(gates), max(gates))
-    print(
-        "peak joint speed (rad/s)",
-        max(json.loads(r["notes"])["peak_rad_s"] for r in rows),
+        "cabinet drive, both/all ticks",
+        sum(e["both"] for e in loads),
+        sum(e["ticks"] for e in loads),
     )
     print(
-        "maximum contact depth (mm)",
-        max(json.loads(r["notes"])["depth_mm"] for r in rows),
+        "mean force ranges",
+        [
+            (min(e["mean_N"][i] for e in loads), max(e["mean_N"][i] for e in loads))
+            for i in (0, 1)
+        ],
     )
+    print(
+        "peak tilt and minimum centre-height minus half-height",
+        max(e["tilt_deg"] for e in loads),
+        min(e["min_bottom_m"] for e in loads),
+    )
+    print("peaks", {k: max(x[k] for x in peaks) for k in peaks[0] if k != "first"})
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--tapes", type=Path, help="also cross-check every local replay tape"
+    )
+    audit(parser.parse_args().tapes)

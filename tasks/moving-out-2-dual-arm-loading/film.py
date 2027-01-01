@@ -1,223 +1,270 @@
-"""Render a complete trial at 1x, with a brief labeled hold on its last state.
-
-    python film.py win 4101 win.mp4
-    python film.py lose 4101 lose.mp4
-    python film.py win 4101 preview.png --at 6.5
-
-Requires Pillow, DejaVu fonts and (for movies) ffmpeg with libx264. Set
-MUJOCO_GL before starting Python if rendering on a headless machine.
-"""
+"""Make a player view and a robot view from the exact same recorded time sample."""
 
 import argparse
-import math
+import atexit
+import itertools
+import json
 import subprocess
 from functools import lru_cache
+from multiprocessing import get_context
 from pathlib import Path
 
 import mujoco as mj
-from env.trial import simulate
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-WIDTH, HEIGHT, HEADER, VIEW = 1280, 860, 80, 676
-FPS, HOLD = 25, 40
-BG, WHITE, GRAY = "#101b28", "#f2f7fc", "#b2c3d4"
-LINE, GREEN, CORAL = "#34495b", "#65e2bf", "#ff9b7d"
-PLANS = {"win": "Overlapping moves", "lose": "Serial moves"}
+from env.layout import START
+from env.scene import scene
+from env.tools import visible
+
+BG = "#101c28"
+MUTED = "#b4c9ce"
+LIGHT = "#f7f9f6"
+MINT = "#66e2be"
+ORANGE = "#ffac65"
+W, H = 1280, 864
+FPS = 20
 
 
 @lru_cache(None)
-def font(size, face):
-    name = {
-        "bold": "DejaVuSans-Bold.ttf",
-        "mono": "DejaVuSansMono.ttf",
-        "regular": "DejaVuSans.ttf",
-    }[face]
-    path = Path("/usr/share/fonts/truetype/dejavu") / name
-    return ImageFont.truetype(str(path) if path.is_file() else name, size)
+def font(size, bold=True):
+    name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
+    f = Path("/usr/share/fonts/truetype/dejavu") / name
+    return ImageFont.truetype(str(f) if f.exists() else name, size)
 
 
-def hud(rgb, plan, seed, result, t):
-    """The count comes from scoring events, including loss of prior credit."""
-    delivered = set()
-    for event in result["events"]:
-        if event["t"] > t + 1e-9:
-            continue
-        if event["event"] == "credit":
-            delivered.add(event["item"])
-        elif event["event"] == "revoke":
-            delivered.discard(event["item"])
-    done = t >= result["seconds"] - 1e-9
-    deadline = result["deadline"]
-    remaining = max(0, deadline - t)
-    if done:
-        state = (
-            "Complete"
-            if result["completed"]
-            else "Time up"
-            if remaining < 1e-9
-            else "Incomplete"
-        )
-        color = GREEN if result["completed"] else CORAL
-    else:
-        state = "In progress"
-        color = WHITE
+def read(path):
+    with np.load(path, allow_pickle=False) as z:
+        meta = json.loads(str(z["meta"]))
+        assert not meta["interrupted"]
+        ts = np.around(z["k"] * meta["dt"], 3)
+        return meta, ts, z["qpos"], z["credit"]
 
-    frame = Image.new("RGB", (WIDTH, HEIGHT), BG)
-    frame.paste(Image.fromarray(rgb), (0, HEADER))
-    draw = ImageDraw.Draw(frame)
 
-    def label(x, y, text, size, fill=WHITE, face="regular", anchor="lm"):
-        draw.text((x, y), text, fill=fill, font=font(size, face), anchor=anchor)
+def timeline(path, start, end):
+    meta, ts, _, _ = read(path)
+    events = meta["events"]
+    # Preserve normal speed for both arms around manipulation and scoring.
+    fast = np.zeros(len(ts), bool)
+    for item in meta["items"]:
+        commands = [
+            e for e in events if e.get("item") == item and e["event"] == "command"
+        ]
+        for a, b in itertools.pairwise(commands):
+            if a["phase"] in ("return", "drive"):
+                fast |= (ts > a["t"] + 0.55) & (ts < b["t"] - 2.15)
+    for e in events:
+        if e["event"] != "command" or e.get("phase") not in ("return", "drive"):
+            fast[(ts >= e["t"] - 2.12) & (ts < e["t"] + 0.5)] = False
+    if meta["plan"] == "simultaneous" or end == 5:
+        fast[:] = False
+    j = int(np.searchsorted(ts, start))
+    limit = min(int(np.searchsorted(ts, end, side="right")), len(ts))
+    while j < limit:
+        step = 3 if j + 3 < limit and fast[j : j + 3].all() else 1
+        yield str(path), j, step
+        j += step
 
-    label(28, 39, "Dual Panda loading", 32, face="bold")
-    draw.line((398, 23, 398, 57), fill=LINE, width=2)
-    label(424, 40, PLANS[plan], 27, GREEN if plan == "win" else "#c1baff", "bold")
-    playback = "Final frame held" if done else "1× speed"
-    label(1250, 40, f"MuJoCo   /   Seed {seed}   /   {playback}", 21, GRAY, anchor="rm")
 
-    label(30, 786, "Delivered", 20, GRAY)
-    label(28, 826, f"{len(delivered)} / 5", 32, face="bold")
-    for i in range(5):
-        x = 138 + i * 27
-        draw.rounded_rectangle(
-            (x, 817, x + 20, 834), radius=3, fill=GREEN if i < len(delivered) else LINE
-        )
-    draw.line((296, 778, 296, 840), fill=LINE, width=2)
-    label(332, 787, f"{t:.3f} s elapsed", 21, GRAY, "mono")
-    label(935, 787, f"{deadline:g} s limit", 21, GRAY, "mono", "rm")
-    draw.rounded_rectangle((332, 819, 935, 831), radius=6, fill=LINE)
-    progress = round(603 * min(1, t / deadline))
-    if progress:
-        draw.rounded_rectangle(
-            (332, 819, 332 + progress, 831),
-            radius=min(6, progress // 2),
-            fill=color if done else "#85bfe4",
-        )
-    draw.line((973, 778, 973, 840), fill=LINE, width=2)
-    label(1250, 785, state, 23, color, "bold", "rm")
+def setup():
+    global model, data, view, lens, opt
+    model = scene(True)
+    model.vis.quality.shadowsize = 1536
+    data = mj.MjData(model)
+    opt = visible()
+    view = mj.Renderer(model, width=1280, height=720, max_geom=3000)
+    lens = mj.Renderer(model, width=306, height=204, max_geom=3000)
+    atexit.register(view.close)
+    atexit.register(lens.close)
+
+
+@lru_cache(2)
+def cached(path):
+    return read(path)
+
+
+def draw(job):
+    path, j, step = job
+    meta, ts, ps, credits = cached(path)
+    t = ts[j]
+    plan = meta["plan"]
+    crash = plan == "simultaneous"
+    first = plan == "win"
+    seed = meta["seed"]
+    count = int(sum(credits[j]))
+    final = j == len(ts) - 1
+    events = [e for e in meta["events"] if e["t"] <= t]
+    commands = [e for e in events if e["event"] == "command"]
+    phase = commands[-1]["phase"] if commands else "settle"
+    item = commands[-1]["item"] if commands else "cabinet"
+    hand = "R" if item[0] == "R" else "L"
+    camera = (
+        "wrist"
+        if phase in ("lower", "grasp", "lift", "land", "release", "clear")
+        else "cam"
+    )
+    # Keep the joint load in frame. During split work follow the active rover.
+    data.qpos[:] = ps[j]
+    mj.mj_forward(model, data)
+    left, right = START + ps[j, [1, 13]]
+    active = left if hand == "L" else right
+    centre = (left + right) / 2
+    gap = abs(left - right)
+    follow = np.clip((gap - 1.7) / 2, 0, 1) if plan == "lose" else 0.0
+    cam = mj.MjvCamera()
+    cam.type = mj.mjtCamera.mjCAMERA_FREE
+    cam.lookat[:] = [0.12, centre * (1 - follow) + active * follow, 0.84]
+    cam.azimuth = 97
+    cam.elevation = -28
+    cam.distance = 3.85 + min(gap, 2) * 0.52
+    view.update_scene(data, camera=cam, scene_option=opt)
+    im = Image.new("RGB", (W, H), BG)
+    im.paste(Image.fromarray(view.render()), (0, 72))
+    lens.update_scene(data, camera=hand + camera, scene_option=opt)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle(
+        (969, 90, 1265, 317), radius=9, fill=BG, outline="#aac2c6", width=1
+    )
+    im.paste(
+        Image.fromarray(lens.render()).resize((282, 188), Image.Resampling.LANCZOS),
+        (976, 97),
+    )
+
+    def label(x, y, text, size=20, color=LIGHT, b=True, anchor="lm"):
+        d.text((x, y), text, font=font(size, b), fill=color, anchor=anchor)
+
+    label(
+        989,
+        300,
+        ("LEFT" if hand == "L" else "RIGHT")
+        + ("   /   WRIST" if camera == "wrist" else "   /   MAST"),
+        16,
+        MINT,
+    )
+    tag = {"win": "STAGGERED", "lose": "SERIAL", "simultaneous": "COLLISION PROBE"}[
+        plan
+    ]
+    accent = MINT if first else ORANGE
+    d.rectangle((0, 0, 10, 71), fill=accent)
+    label(28, 25, "BAY 04    /    " + tag, 24)
+    label(29, 53, f"Plan {plan}     ·     Seed {seed}", 17, MUTED, False)
+    label(526, 37, f"{count} / {len(meta['items'])}   LOADED", 23)
+    label(824, 37, f"SCORE   {100 * count // len(meta['items'])}", 21, accent)
+    left_s = meta["deadline"] - t
     label(
         1251,
-        826,
-        f"{remaining:.3f} s left",
-        29,
-        CORAL if not done and remaining < 3 else color,
-        "mono",
-        "rm",
+        37,
+        f"{left_s:05.2f} s   LEFT",
+        25,
+        ORANGE if left_s < 8 else LIGHT,
+        anchor="rm",
     )
-    return frame
-
-
-def encode(path, render, seconds):
-    """Frame n samples t=n/FPS. Show the terminal tick even between frames."""
-    command = [
-        "ffmpeg",
-        "-nostdin",
-        "-loglevel",
-        "error",
-        "-y",
-        "-filter_threads",
-        "1",
-        "-f",
-        "rawvideo",
-        "-pix_fmt",
-        "rgb24",
-        "-s:v",
-        f"{WIDTH}x{HEIGHT}",
-        "-framerate",
-        str(FPS),
-        "-i",
-        "pipe:0",
-        "-an",
-        "-vf",
-        "scale=out_color_matrix=bt709",
-        "-pix_fmt",
-        "yuv420p",
-        "-colorspace",
-        "bt709",
-        "-color_primaries",
-        "bt709",
-        "-color_trc",
-        "bt709",
-        "-c:v",
-        "libx264",
-        "-threads:v",
-        "2",
-        "-preset",
-        "medium",
-        "-crf",
-        "18",
-        "-maxrate",
-        "2400k",
-        "-bufsize",
-        "3600k",
-        "-movflags",
-        "+faststart",
-        str(path),
-    ]
-    with subprocess.Popen(command, stdin=subprocess.PIPE) as writer:
-        for n in range(math.ceil(seconds * FPS - 1e-9)):
-            writer.stdin.write(render(n / FPS).tobytes())
-        last = render(seconds).tobytes()
-        for _ in range(HOLD):
-            writer.stdin.write(last)
-        writer.stdin.close()
-        if writer.wait():
-            raise RuntimeError(f"ffmpeg returned {writer.returncode}")
+    actions = {
+        "settle": "Ready at pickup",
+        "return": "Return to pickup",
+        "align": "Align over handle",
+        "lower": "Lower gripper",
+        "grasp": "Close gripper",
+        "lift": "Lift",
+        "drive": "Drive into truck",
+        "land": "Set down",
+        "release": "Release",
+        "clear": "Withdraw",
+        "tuck": "Stow arm",
+    }
+    title = (
+        "Cabinet   /   Both Pandas"
+        if item == "cabinet"
+        else ("Left Panda" if hand == "L" else "Right Panda") + "   /   Carton " + item
+    )
+    status = title + "     ·     " + actions.get(phase, phase)
+    if final:
+        status = (
+            "ALL FIVE DELIVERED"
+            if meta["summary"]["completed"]
+            else "TIMEOUT    /    Missing   " + "  ".join(events[-1]["missing"])
+        )
+    if crash:
+        first_hit = next((e for e in events if e["event"] == "incidental"), None)
+        status = "Development run    /    " + (
+            "Cartons collide" if first_hit else "No departure gap"
+        )
+    d.rectangle((0, 792, W, 795), fill="#334856")
+    d.rectangle((0, 792, int(W * t / meta["deadline"]), 795), fill=accent)
+    label(29, 829, status, 23, accent if final or crash else LIGHT)
+    label(1034, 829, f"{t:06.3f} s", 22, MUTED, anchor="rm")
+    label(1250, 829, "FINAL HOLD" if final else f"{step}×", 21, accent, anchor="rm")
+    return im.tobytes()
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("plan", choices=PLANS)
-    parser.add_argument("seed", type=int)
-    parser.add_argument("output", type=Path)
-    parser.add_argument(
-        "--at", type=float, help="save a single PNG at this simulation time (s)"
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("recording", type=Path)
+    p.add_argument("movie")
+    p.add_argument(
+        "--probe", type=Path, help="append a separate development collision excerpt"
     )
-    args = parser.parse_args()
-    suffix = ".mp4" if args.at is None else ".png"
-    if args.output.suffix.lower() != suffix:
-        parser.error(f"expected a {suffix} path")
-    result = simulate(args.plan, args.seed, (), record=True)
-    model, states = result["model"], result["qpos"]
-    dt, seconds = model.opt.timestep, result["seconds"]
-    if len(states) != round(seconds / dt) + 1:
-        raise ValueError(
-            "Expected one state per simulation tick, including reset and terminal states"
-        )
-    if args.at is not None and not 0 <= args.at <= seconds:
-        parser.error(f"choose a time from 0 to {seconds} s")
-
-    # These settings affect only the view of the completed simulation.
-    model.vis.global_.fovy = 31
-    model.vis.global_.offwidth = max(WIDTH, model.vis.global_.offwidth)
-    model.vis.global_.offheight = max(VIEW, model.vis.global_.offheight)
-    model.vis.headlight.ambient[:] = [0.29, 0.29, 0.32]
-    model.vis.headlight.diffuse[:] = [0.30, 0.30, 0.30]
-    if model.nlight >= 2:
-        model.light_diffuse[0] = [0.355, 0.345, 0.327]
-        model.light_diffuse[1] = [0.12, 0.13, 0.175]
-    camera = mj.MjvCamera()
-    mj.mjv_defaultCamera(camera)
-    camera.lookat[:] = [0, 0.01, 0.22]
-    camera.azimuth, camera.elevation, camera.distance = 90, -52, 2.08
-    options = mj.MjvOption()
-    options.geomgroup[3:] = 0
-    data = mj.MjData(model)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with mj.Renderer(model, height=VIEW, width=WIDTH) as renderer:
-
-        def render(t):
-            index = round(t / dt)
-            data.qpos[:] = states[index]
-            mj.mj_forward(model, data)
-            renderer.update_scene(data, camera=camera, scene_option=options)
-            return hud(renderer.render(), args.plan, args.seed, result, index * dt)
-
-        if args.at is None:
-            encode(args.output, render, seconds)
-        else:
-            render(args.at).save(args.output)
-    print(f"{args.output}  {args.output.stat().st_size:,} bytes  trial {seconds:.3f} s")
+    p.add_argument("--jobs", type=int, default=1)
+    p.add_argument(
+        "--sample", action="store_true", help="only the opening five seconds"
+    )
+    p.add_argument("--crf", default="22")
+    args = p.parse_args()
+    main_jobs = list(timeline(args.recording, 0, 5 if args.sample else np.inf))
+    jobs = main_jobs.copy()
+    if args.probe:
+        jobs.extend(timeline(args.probe, 25.0, 31.0))
+    print(len(main_jobs), len(jobs), flush=True)
+    cmd = [
+        "ffmpeg",
+        "-loglevel",
+        "error",
+        "-y",
+        "-f",
+        "rawvideo",
+        "-vcodec",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        f"{W}x{H}",
+        "-r",
+        str(FPS),
+        "-i",
+        "-",
+        "-an",
+        "-vcodec",
+        "libx264",
+        "-threads",
+        "4",
+        "-preset",
+        "medium",
+        "-crf",
+        args.crf,
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        args.movie,
+    ]
+    with (
+        get_context("spawn").Pool(args.jobs, initializer=setup) as pool,
+        subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc,
+    ):
+        # Bound the number of large, uncompressed frames in flight.
+        for start in range(0, len(jobs), 3 * args.jobs):
+            for i, raw in enumerate(
+                pool.imap(draw, jobs[start : start + 3 * args.jobs]), start
+            ):
+                proc.stdin.write(raw)
+                if i == len(main_jobs) - 1 and not args.sample:
+                    for _ in range(2 * FPS):
+                        proc.stdin.write(raw)
+            if start % (12 * args.jobs) == 0:
+                print(start, flush=True)
+        proc.stdin.close()
+        if proc.wait():
+            raise RuntimeError("video encoder failed")
 
 
 if __name__ == "__main__":
