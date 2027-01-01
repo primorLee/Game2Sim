@@ -29,9 +29,9 @@ New games bring their own goals and rules. New levels bring new difficulties. Ne
 
 We invite researchers and developers to build tasks for Game2Sim. **If your task is accepted, you are a co-author of the paper.** Credit is counted in points, and reviewing the tasks of others earns points too. Round 1 closes on 14 January 2027 and has lower bars. Round 2 closes on 31 January. The [authorship policy](AUTHORSHIP.md) has the details.
 
-One game is built and two are next. The other 50 are waiting in the [catalog](CATALOG.md).
+One game is built and two are next. Most of the other 50 are still open in the [catalog](CATALOG.md).
 
-1. **Claim.** Pick a game, or bring your own. Write down the rules of one part of it and choose the robot, which are the first two steps of the [Skill](skills/game2sim/SKILL.md). Then [propose this part](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md), so that others see what you build. Several teams may build the same part, and the first to finish it gets it.
+1. **Claim.** Pick a game, or bring your own. Write down the rules of one part of it and choose a robot that exists, which are the first two steps of the [Skill](skills/game2sim/SKILL.md). Then [propose this part](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md), so that others see what you build. Several teams may build the same part, and the first to finish it gets it. One person can claim two parts at a time.
 2. **Build.** The other steps of the Skill lead you and your AI assistant to a tested task. A laptop is enough for many simulators, and you do not have to train a policy.
 3. **Review.** Open a pull request. GitHub plays your trials again by itself, and a reviewer checks what the task measures. We aim to give a first answer within three days. The [review criteria](REVIEW.md) say how.
 4. **Merge.** The task joins the repository with your names on it, and you join the authors of the next version of the paper.

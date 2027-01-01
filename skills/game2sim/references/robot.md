@@ -14,6 +14,7 @@ A more capable robot gives a different task. If you take one, say why.
 
 ## Use a robot that exists
 
+- Take a robot that has a model name, such as Franka Panda, Stretch 3, TIAGo, or Unitree G1, and use its published 3D model. The Game2Sim repository [accepts no gantry and no robot of your own design](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md#what-a-task-needs). [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) has models for MuJoCo, and [robot_descriptions](https://github.com/robot-descriptions/robot_descriptions.py) lists URDF files that PyBullet and other simulators can load. Check the license of each model. Some allow no changes or no commercial use.
 - Start from a model with real limits for torque, speed, payload, and grip width. Compare them with the data sheet. Ready-made settings can be far too strong: in Isaac Lab 2.3.2 the arm joints of the Unitree G1 may use 300 Nm, while [Isaac Lab-Arena](https://github.com/isaac-sim/IsaacLab-Arena/blob/release/0.1.1/isaaclab_arena/embodiments/g1/g1.py) sets 25 Nm for the shoulder, the elbow, and the wrist roll, and 5 Nm for the other two wrist joints.
 - A base that slides along two axes and turns, without rolling wheels, is a common simplification. It is fine if you say so and limit its force and speed.
 - Turn on contact between the robot and everything else, between the arm and its own body, between two arms, and between robots.

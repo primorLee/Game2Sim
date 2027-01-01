@@ -38,6 +38,7 @@ We tell you whether the part fits, and label the issue `claimed`. You can go on 
 - **A claim does not reserve the part. The first team to finish it gets it.** A claim shows others that you are at work, and several teams may build the same part.
 - Finished means that your pull request is [ready for review](#4-open-a-pull-request) and that the checker finds no problem.
 - If another team is faster, turn yours into another part of the game or into a level that is hard in a new way. It then counts as a task of your own.
+- **One person can claim two parts at a time**, which means two open proposals. A third one is closed automatically. Once one of the two is accepted or withdrawn, you can propose the next. Proposals that are older than this rule stay open.
 - If you stop, say so in the issue.
 - Anybody may build a [starter idea](STARTER_IDEAS.md) for practice, without a proposal. To get it merged, propose it like any other part.
 
@@ -63,6 +64,7 @@ State the units, and keep the score of the game apart from any score you add. Le
 
 - **Length.** In every trial, the winning plan completes at least five scored sub-goals and uses at least three kinds of action. A scored sub-goal is an event that the rules of the game score or that brings the level closer to its end, such as a delivered item, a served dish, or an opened door. Each time it happens counts. Kinds of action are, for example, driving, grasping, placing, pushing, pulling, opening, pressing, pouring, cutting, wiping, climbing, and handing over. The README names both numbers. A task of basic manipulation may be shorter, and it earns half the [points](AUTHORSHIP.md#points).
 - **Seeds.** At least 16, declared in `task.json`.
+- **Robot.** Use a robot that exists and has a model name: a robot arm, a wheeled robot, or a humanoid, with a gripper or a dexterous hand. Franka Panda, Stretch 3, TIAGo, and Unitree G1 are examples. We do not accept a gantry or a robot of your own design. [Step 2 of the Skill](skills/game2sim/references/robot.md#use-a-robot-that-exists) says where to find models.
 - **Scene.** The finished task shows a place that looks as real as possible, with its surroundings, light, and materials. You build only the scene of your part, not the whole game. Plain colored blocks on an empty floor are fine while you build. Finish one corner first and post a picture of it in your issue, so that we can tell you whether it is enough before you do the rest. [The look](skills/game2sim/references/scene.md#the-look) shows how.
 - **Videos.** Both are 720p or larger, and at most five minutes long after you speed them up. The main picture has the view of a player of the game, and a small picture in a corner shows a camera of the robot. The score, the plan, the seed, and the speed factor are on the screen.
 - **Recordings.** Upload the full recording of one trial for every seed to your dataset, whether it was won or lost. It is the file that [step 8 of the Skill](skills/game2sim/references/report.md#record-while-playing-render-later) writes, with the poses, the joints, the contacts, the score, the events, and the actions.
