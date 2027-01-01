@@ -5,7 +5,7 @@ A wheeled gripper robot works a multi-step DIY sequence in a MuJoCo island clear
 ## Task
 
 - Task ID: `animal-crossing-diy-bench`
-- Proposal: pending issue link
+- Proposal: https://github.com/primorLee/Game2Sim/issues/52
 - Authors: `hlguo1` (task design, rules, simulation verification, and review)
 - Others who helped: none
 - Ability: Long-horizon planning
