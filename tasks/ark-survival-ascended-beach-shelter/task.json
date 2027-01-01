@@ -1,0 +1,15 @@
+{
+  "id": "ark-survival-ascended-beach-shelter",
+  "game": "ARK: Survival Ascended",
+  "part": "Gather driftwood timber wall beams and a woven thatch door panel across a dinosaur-patrolled tropical beach clearing, seat them into a beach-camp shelter foundation, and throw the physical wooden door-bar latch",
+  "ability": "Awareness of others",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115],
+  "plans": {"win": "win", "lose": "lose", "shortcut": "shortcut"},
+  "tested_rule": "dinosaur_aggro_enforcement",
+  "why_no_rule_off": "",
+  "prohibited_events": ["shelter_left_unlatched", "material_thrown", "material_shoved_on_floor"],
+  "on_github": {"python": "3.12", "setup": ["pip install --no-cache-dir -r env/requirements.txt"]}
+}
