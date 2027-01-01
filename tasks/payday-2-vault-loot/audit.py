@@ -17,7 +17,7 @@ from shutil import copyfile
 
 from env.dressing import stock
 from env.fixtures import BAGS, DECK_Z, GRIP_Z
-from env.layout import door_box, overlap, slot, walls
+from env.layout import door_box, slot, walls
 from env.recording import read
 from env.robot import CONTROL_S, FINGER_SPEED
 from env.rules import NUMBERS, PROHIBITED
@@ -193,19 +193,22 @@ def compare(row, data):
     check([json.loads(line) for line in lines] == r["events"], (kind, seed, "different trace"))
 
 
-def sight(data):
+def sight(data, kind):
     """Recast both rays and exclude the visual stock from every recorded sweep."""
     layout = data["report"]["start"]["layout"]
     solids = tuple(b for _, b in walls(layout) if b[2] < 1.6)
     boxes = [prop.box for prop in stock(layout)]
     # The yaw-independent envelope includes the mast and all five handles.
     # Allow for tilt measured from the logged quaternion and for rounding.
-    low = [b for b in boxes if b[2] < 1.56]
+    margin = [math.inf, math.inf]
+    visible = [0, 0]
     previous = data["frames"][0]
     for frame in data["frames"]:
         q = frame["security"]
         door = door_box(layout, layout["mirror"] * q[3])
         seen = observers(layout, frame["q"][:2], q[:3], q[4], (*solids, door), q[-1])
+        for j, exposed in enumerate(seen):
+            visible[j] += int(exposed)
         target = (*frame["q"][:2], TARGET_Z)
         for eye in viewpoints(layout, q[:3], q[4], q[-1]):
             check(not any(ray_hits(eye, target, box) for box in boxes), (frame["t"], "stock on ray"))
@@ -217,21 +220,31 @@ def sight(data):
                 radius, z0, z1 = 0.25, min(a[2], b[2]) - 0.013, max(a[2], b[2]) + 0.28
             else:
                 radius, z0, z1 = 0.66, 0, 1.56
-            swept = (
-                min(a[0], b[0]) - radius,
-                min(a[1], b[1]) - radius,
-                z0,
-                max(a[0], b[0]) + radius,
-                max(a[1], b[1]) + radius,
-                z1,
+            x0, x1 = min(a[0], b[0]) - radius, max(a[0], b[0]) + radius
+            y0, y1 = min(a[1], b[1]) - radius, max(a[1], b[1]) + radius
+            # Largest separating axis gap is a lower bound on Euclidean
+            # clearance. Nonpositive means the closed boxes intersect.
+            gap = min(
+                max(x0 - u1, u0 - x1, y0 - v1, v0 - y1, z0 - w1, w0 - z1) for u0, v0, w0, u1, v1, w1 in boxes
             )
-            check(not any(overlap(swept, box) for box in low), (i, frame["t"], "stock in sweep"))
+            check(gap > 0, (kind, data["seed"], i, frame["t"], "stock in sweep"))
+            group = int(i > 0)
+            margin[group] = min(margin[group], gap)
         previous = frame
         check(
             list(seen) == frame["vision"] and any(seen) == (frame["hud"]["detection"] > 0),
             (data["plan"], data["seed"], frame["t"], "sight or meter disagreement"),
         )
-    return len(data["frames"])
+    return {
+        "condition": kind,
+        "seed": data["seed"],
+        "frames": len(data["frames"]),
+        "guard_visible_samples": visible[0],
+        "cctv_visible_samples": visible[1],
+        "peak_meter": max(f["hud"]["detection"] for f in data["frames"]),
+        "chassis_gap_mm": round(1000 * margin[0], 3),
+        "bag_gap_mm": round(1000 * margin[1], 3),
+    }
 
 
 def archive():
@@ -291,6 +304,27 @@ def replay():
     save("replay.csv", evidence)
     manifest = "".join(f"{previous[p]}  {p}\n" for p in sorted(previous))
     (OUT / "recordings.sha256").write_text(manifest, encoding="ascii")
+
+
+def extras():
+    """Pin the additional interventions and finer integration runs separately."""
+    rows = table()
+    trace = Path(rows["win", 0]["trace_ref"]).read_text(encoding="utf-8").splitlines()
+    revision = json.loads(trace[0])["revision"]
+    paths = [path_for("build", seed) for seed in range(20, 36)]
+    paths.extend(path_for(k, s) for k in ("idle", "express_off") for s in TASK["seeds"])
+    paths.extend(
+        [RAW / "block_guard_patrol-20-no_stealth_detection.json.gz", RAW / "drop_outside_van-20.json.gz"]
+    )
+    paths.extend(RAW / "half" / f"{k}-{s}.json.gz" for k, s in rows if s in TASK["seeds"])
+    lines = []
+    for path in sorted(paths):
+        data = read(path)
+        check(data["report"]["events"][0]["revision"] == revision, (path, "different code revision"))
+        check(data["physics_dt"] == (0.0025 if path.parent.name == "half" else 0.005), (path, "step"))
+        lines.append(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path}\n")
+    (OUT / "extra_recordings.sha256").write_text("".join(lines), encoding="ascii")
+    print(len(lines), "control and timestep recordings checked")
 
 
 def prefix(a, b):
@@ -388,7 +422,7 @@ def timestep():
 def film(kind, path):
     """Decode the whole movie and rebuild all graphics from the archived trial."""
     import numpy as np
-    from PIL import Image, ImageDraw
+    from PIL import Image, ImageChops, ImageDraw
 
     from env.hud import BOTTOM, COLUMNS, FEED, HEAD, HEIGHT, LEFT, MAIN, MAP, TOP, WIDTH, WRIST
     from env.hud import banner, scoreboard, telemetry
@@ -420,7 +454,7 @@ def film(kind, path):
     for name, y in (("head", HEAD), ("wrist", WRIST)):
         panels[name] = (LEFT, y, LEFT + FEED[0], y + FEED[1])
     previous, changes = {}, dict.fromkeys(panels, 0)
-    worst_text = worst_map = worst_patch = 0
+    worst_text = worst_map = worst_patch = worst_luma = 0
     alerts = [0, 0]
     cmd = [
         "ffmpeg",
@@ -467,10 +501,15 @@ def film(kind, path):
                 worst_text = max(worst_text, error)
             # Check both the full colour map and local patches. A frozen heading
             # or cone can be a tiny fraction of a largely stationary floor plan.
-            delta = np.abs(np.asarray(image.crop(chart), dtype=np.int16) - np.asarray(graphics.crop(chart)))
+            decoded, expected = image.crop(chart), graphics.crop(chart)
+            delta = np.abs(np.asarray(decoded, dtype=np.int16) - np.asarray(expected))
             mean = delta.mean()
             patch = delta[:176].reshape(11, 16, 23, 16, 3).mean(axis=(1, 3, 4)).max()
-            check(mean < 3.5 and patch < 21, (kind, i, t, "minimap", mean, patch))
+            # Luma keeps full resolution in yuv420p. A small tile can expose
+            # a one-frame timing error even if only a marker has moved.
+            luma = ImageChops.difference(decoded.convert("L"), expected.convert("L")).reduce(8).getextrema()[1]
+            check(mean < 3.5 and patch < 21 and luma < 10, (kind, i, t, "minimap", mean, patch, luma))
+            worst_luma = max(worst_luma, luma)
             worst_map, worst_patch = max(worst_map, mean), max(worst_patch, patch)
             for j, x in enumerate((1106, 1203)):
                 # Colour of each indicator is independently bound to its sensor.
@@ -488,7 +527,8 @@ def film(kind, path):
     check(alerts[0] and (kind == "lose" or alerts[1]), (kind, "missing alarm", alerts))
     print(
         f"{kind} {len(times)} frames, guard/CCTV exposure {alerts}, moving frames {changes}, "
-        f"max HUD mask mismatch {worst_text:.4f}, map RGB MAE {worst_map:.3f}, worst tile {worst_patch:.3f}"
+        f"max HUD mask mismatch {worst_text:.4f}, map RGB MAE {worst_map:.3f}, "
+        f"worst RGB tile {worst_patch:.3f}, worst luma tile {worst_luma}"
     )
 
 
@@ -517,11 +557,11 @@ def trials():
     check(set(rows) == expected | {("win", s) for s in range(100, 104)}, "unexpected table coverage")
     check(len({(row["commit"], row["code"]) for row in rows.values()}) == 1, "mixed code")
     carries, controls = [], []
-    recast = 0
+    clearances = []
     for seed in (*TASK["seeds"], *range(100, 104)):
         win = read(path_for("win", seed))
         compare(rows["win", seed], win)
-        recast += sight(win)
+        clearances.append(sight(win, "win"))
         carries.extend(handling(win, "win"))
         if seed not in TASK["seeds"]:
             continue
@@ -544,7 +584,7 @@ def trials():
             )
             if (kind, seed) in rows:
                 compare(rows[kind, seed], data)
-                recast += sight(data)
+                clearances.append(sight(data, kind))
             else:
                 verify(data, kind, seed)
             if data["report"]["completed"]:
@@ -584,6 +624,8 @@ def trials():
         check(r["source_score"] == 0 and r["notes"] == reason, (plan, r["notes"]))
     save("handling.csv", carries)
     save("controls.csv", controls)
+    save("clearance.csv", clearances)
+    recast = sum(record["frames"] for record in clearances)
     print(recast, "samples matched the sight lines and meter, all rays and sweeps clear of stock")
     print(
         "Worst grip motion and placement (mm)",
@@ -594,7 +636,9 @@ def trials():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    actions = {f.__name__: f for f in (build, archive, baseline, replay, trials, commands, timestep, media)}
+    actions = {
+        f.__name__: f for f in (build, archive, baseline, replay, trials, commands, timestep, extras, media)
+    }
     ap.add_argument("checks", nargs="+", choices=actions)
     for key in ap.parse_args().checks:
         actions[key]()

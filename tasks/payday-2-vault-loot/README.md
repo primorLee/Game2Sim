@@ -18,7 +18,7 @@ A **Clearpath Ridgeback + Franka Emika Panda** must pull a lever, take five heav
 
 ## Environment
 
-The bank measures 15.8 × 7.6 × 3.8 m. Three marble columns separate the robot's route from an 80 kg articulated guard. The loading bay is screened from the patrol. A wall separates the laser route from the lobby. The 460 kg shutter, 0.48 kg lever and five 1.2 kg bags all respond to contacts. The hand closes on 54 mm handles and carries the bags by friction.
+The bank measures 15.8 × 7.6 × 3.8 m. The teller windows, custody racks, loading bay and van use [23 CC0 models](ASSETS.md#3d-model-inventory). Three marble columns separate the robot's route from an 80 kg articulated guard. The loading bay is screened from the patrol. A wall separates the laser route from the lobby. The 460 kg shutter, 0.48 kg lever and five 1.2 kg bags all respond to contacts. The hand closes on 54 mm handles and carries the bags by friction.
 
 - **Robot.** One wheeled platform with the native NVIDIA RidgebackFranka articulation, seven arm joints and a two-finger Franka Hand. [Joint order and limits](env/robot.py) and [actuator settings](env/isaac/robot.py) use metres, radians, seconds, newtons and newton-metres.
 - **Engine.** Isaac Sim 5.1.0 with Isaac Lab 2.3.2 and Python 3.11. PhysX runs on the CPU at 200 Hz. We used a Xeon Platinum 8558P host with an RTX PRO 6000 for camera and film work. The full simulator is required, so `on_github` is null.
@@ -46,6 +46,40 @@ To use the shared runner, add a function taking one environment to [policies/pla
 
 **Reference access.** The scripted plans have more information than an observation-only policy. They use taught floor marks, the lever pivot, dock slots, wall geometry and the [public patrol and sweep functions](env/security.py). They share four physical actions, `drive`, `pull`, `grasp` and `place`. The cautious plan delays departure at cover. The rush plan omits that single decision. Neither reads live bag poses or writes contact state. These scores measure the value of timing with a known schedule.
 
+### HTTP evaluation
+
+After fetching the assets, start one episode from the task directory with `python -m env.server --seed 0 --port 8770`. [The server](env/server.py) listens on loopback. All Kit calls stay on the simulation thread. Restart the process to change the start. The HTTP layer and its [socket tests](tests/test_server.py) use the Python standard library. The live simulator still requires Isaac Lab and an RTX device.
+
+| Request | Result |
+|---|---|
+| `GET /instructions` | Goal, units and joint order |
+| `GET /tools` | JSON schema for the `step` tool |
+| `POST /start` | Current observation. An empty request or `{}` does not advance or reset the episode. |
+| `POST /call` | Hold one target for 1–100 ticks of 10 ms each. Return the observation after the last tick or earlier termination. |
+| `GET /summary` | Current public `hud` only |
+
+The following client holds the starting pose for 20 ms and reads both cameras. Each response to `/start` and `/call` carries `data.q`, `data.dq`, `data.hud` and two base64 PNGs in `pictures`. Both PNGs have 640 × 360 RGB pixels. The observer view, plan, seed, object poses, schedule, grasp state and map never enter the HTTP response.
+
+```python
+import base64
+import json
+from urllib.request import Request, urlopen
+
+def post(path, body):
+    request = Request("http://localhost:8770/" + path, json.dumps(body).encode(),
+                      {"Content-Type": "application/json"})
+    with urlopen(request) as response:
+        return json.load(response)
+
+obs = post("start", {})
+target = {"q": obs["data"]["q"], "ticks": 2}
+obs = post("call", {"name": "step", "arguments": target})
+head, wrist = (base64.b64decode(obs["pictures"][k]) for k in ("robot_head", "robot_wrist"))
+print(obs["data"]["hud"])
+```
+
+A malformed command returns HTTP 400. A call before start or after termination returns 409. Requests over 8 KiB return 413. None of these cases advances the clock.
+
 ## Run it
 
 Install [Isaac Lab 2.3.2 with Isaac Sim 5.1.0](https://isaac-sim.github.io/IsaacLab/v2.3.2/source/setup/installation/pip_installation.html) first. Run `python -c "import isaacsim"` interactively to review the simulator terms. Use that interpreter for the following commands from the repository root. Rendering also requires FFmpeg with libx264.
@@ -56,20 +90,28 @@ On shared hardware, put the **outer command** inside your device isolation envir
 task=tasks/payday-2-vault-loot
 scripts=skills/game2sim/scripts
 python -m pip install -r "$task/env/requirements.txt"
-(cd "$task" && python -m env.get_assets)
+(cd "$task" && python -m env.get_assets && python -S -m env.get_assets --verify)
 (cd "$task" && python -S -m unittest discover -s tests -t . -v)
 python -S "$scripts/scan_layouts.py" "$task" --seeds 0-159
 (cd "$task" && PD2_TEST_RGB=1 python -m unittest discover -s tests -t . -v)
 python "$scripts/run_trials.py" "$task" --try nothing --seeds 0
-python "$scripts/run_trials.py" "$task" --replay --only win --seeds 0-1
+python "$scripts/run_trials.py" "$task" --replay
 PD2_TEST_RGB=1 python "$scripts/check_task.py" "$task" --strict
 ```
 
 With an empty result directory, `python "$scripts/run_trials.py" "$task"` plays the four declared conditions. For parallel runs give each process a distinct `--part K/N` and run `--merge` when they have all exited. The runner resumes completed rows. On a checkout containing the published table, use `--replay` to compare new trajectories with the saved traces. See [the verification procedure](NOTES.md#reproducing-the-checks) for the additional controls.
 
+### Download the rendered evidence
+
+The release target is the fixed tag [`v2`](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/tree/v2). The release directory contains the stills and movies at its root and the winning logs under `recordings/`. The asset fetcher installs the separate simulation inputs. To fetch the release into the ignored cache, run this from the repository root.
+
+```bash
+hf download lyang116/payday-2-vault-loot --repo-type dataset --revision v2 --local-dir tasks/payday-2-vault-loot/downloads
+```
+
 ### Render the evidence
 
-Run inside the task after downloading the assets. The two small state recordings are sufficient to reconstruct the films without a trial rerun. The final command for the camera plate deliberately replays the policy in live physics. Use an isolated RTX device on shared hosts. The renderer uses one device, with `PD2_RENDER_GPU` selecting its index in the visible set.
+Run inside the task after downloading the assets. The two small state recordings are sufficient to reconstruct the films without a trial rerun. The `env.eyes` command also runs the controller in live physics to capture the camera plate. Use an isolated RTX device on shared hosts. The renderer uses one device, with `PD2_RENDER_GPU` selecting its index in the visible set.
 
 ```bash
 python -m env.render results/games/win-0.json.gz
@@ -80,9 +122,11 @@ python -m env.highlights
 python audit.py media
 ```
 
-The [wide view](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/resolve/v1/issue_01_whole_scene.png) opens the near wall for inspection. The [detail plate](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/resolve/v1/issue_02_objects_closeup.png) combines three close-ups. The [work view](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/resolve/v1/issue_03_robot_at_work.png) captures the first lift. The [sensor plate](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/resolve/v1/issue_04_robot_camera.png) puts native head images on the left and wrist images on the right at two instants. All four are 1280 × 720.
+The [wide view](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/resolve/v2/issue_01_whole_scene.png) opens the near wall for inspection. The [detail plate](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/resolve/v2/issue_02_objects_closeup.png) combines three close-ups. The [work view](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/resolve/v2/issue_03_robot_at_work.png) captures the first lift. The [sensor plate](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/resolve/v2/issue_04_robot_camera.png) puts native head images on the left and wrist images on the right during bilateral contact with the lever and the first handle. All four plates are 1280 × 720.
 
-The media audit uses FFprobe and FFmpeg to decode the films and compare the six scoreboard fields with the state log on every frame. Run it with the same Pillow text layout engine used for rendering. These films used RAQM. If the glyph positions differ across machines, check `python -c "from PIL import features; print(features.check('raqm'))"` and make the FriBidi library visible to Pillow.
+The films show an 896-pixel-wide external view next to simultaneous head and wrist feeds and a [floor plan](env/minimap.py). The feeds keep the entire building intact during exterior cutaways. The dashboard uses 20 Hz poses and substep events. Each coloured region shows where the observer could see the chassis target at 0.22 m above the floor. Sloping sight lines stop at solid cover. The guard is yellow and the CCTV camera is cyan. A clear sight line to the actual chassis turns the corresponding field red and adds a ring around the robot. A brief glimpse can clear before the meter reaches 100%.
+
+The media audit decodes every frame with FFmpeg. It checks all six HUD fields, phase and playback speed against the state log, compares the full map and local areas with the rendered geometry, and checks the two exposure indicators separately. It also checks for blank or frozen feeds. Use the pinned Roboto files and Pillow's basic text layout. FFprobe checks H.264, 24 fps, 1280 × 720 and yuv420p. The audit verifies the fast-start header and the terminal hold.
 
 For a copy of the original renders, verify the transfer with `sha256sum -c results/media.sha256` in the task directory. The [checksums](results/media.sha256) cover four PNGs, two films and the preview. New renders can differ with GPU, denoiser history and encoder.
 
@@ -100,7 +144,7 @@ For a copy of the original renders, verify the transfer with `sha256sum -c resul
 
 ![In seed zero, the middle pillar blocks sight during the winning wait. Rushing exposes the chassis until the alarm fires.](results/crossing.svg)
 
-The two overhead views show the last common sample before the alarm. The guard has the same position and heading. Waiting keeps the chassis behind the column until a brief glimpse is all the guard gets. The [figure script](crossing.py) reads both archived trials and checks the rays against the logged sight flags before plotting the meter.
+The two overhead views show the last common sample before the alarm. The guard has the same position and heading. Waiting keeps the chassis behind the column until a brief glimpse is all the guard gets. The [figure script](crossing.py) reads both archived trials and checks the rays against the logged sight flags before plotting the meter. The [clearance table](results/clearance.csv) reports visibility and minimum distances from the prop boxes for all 68 trials.
 
 The [command comparison](results/commands.csv) checks the proposed movement on all 160 layouts without running physics. Removing the stationary cover waits leaves 5,374,602 identical position, velocity and action commands. For each of the 16 declared starts the waits account for the entire time difference between the win and the rush with vision disabled, an average of 16.53 s.
 
@@ -108,11 +152,12 @@ Across the declared starts the camera caught the rushing robot 14 times and the 
 
 Running all 64 trials again at [twice the physics rate](results/timestep.csv) preserved every outcome, score and event sequence. Event times shifted by at most 2.5 ms. The [calibration and stability checks](NOTES.md#heights-and-numerical-sensitivity) cover grip motion, set-down error, idle drift and camera use.
 
-A fresh replay on the same host reproduced all 68 rows, including losses and extra layouts. Every compressed state log matched its [SHA-256 digest](results/recordings.sha256) byte for byte. [Verification commands](NOTES.md#reproducing-the-checks) cover both the two requested wins and the complete table.
+A fresh replay on the same host reproduced all 68 rows, including losses and extra layouts. Every compressed state log matched its [SHA-256 digest](results/recordings.sha256) byte for byte. [Verification commands](NOTES.md#reproducing-the-checks) cover the full table and the additional controls.
 
-- Videos: [Win](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/resolve/v1/win.mp4) · [Loss](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/resolve/v1/lose.mp4). Both MP4s, the four stills, and one full state recording per declared seed (`0–15`) are archived at fixed revision `v1` in [`lyang116/payday-2-vault-loot`](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/tree/v1) (see [ASSETS.md](ASSETS.md) for the download command). The [win](results/games/win-0.json.gz) and [loss](results/games/lose-0.json.gz) state logs and [animated preview](results/win.webp) travel with the repository.
-- Compare the films at 00:07.79 when the cautious robot stops. The guard catches the rushing robot at 00:09.29. In the win, look for the latch at 00:23.92, the first lift at 00:32.79, the first delivery at 00:44.08 and the fifth at 02:32.12.
-- The two films cover the full simulation time with marked fast-forward segments and a two-second terminal hold. Exterior cutaways are for review. The inset is a mounted camera with the bank intact. The simulation clock excludes policy thinking time.
+- Videos: [Win](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/resolve/v2/win.mp4) · [Loss](https://huggingface.co/datasets/lyang116/payday-2-vault-loot/resolve/v2/lose.mp4). [Release inventory and checksums](ASSETS.md#release-files-at-revision-v2). The [win](results/games/win-0.json.gz) and [loss](results/games/lose-0.json.gz) state logs and [animated preview](results/win.webp) travel with the repository.
+- Compare the films around 00:07.79 when the cautious robot stops. At 00:09.25 the middle column still shields the waiting robot. The guard catches the rushing robot at 00:09.29.
+- In the win, look for the latch at 00:23.92, the first lift at 00:32.92, the first delivery at 00:44.21 and the fifth at 02:39.38. At 01:15.50 the CCTV field briefly turns red as the robot crosses the gap.
+- The win shows 346.86 s of simulation in 166.67 s, with travel at up to 4×. All pickups, placements and exposures play at 1×. The 11.33 s loss plays at 1× throughout. Both include two seconds on the final state. The simulation clock excludes policy thinking time.
 - The [trial table](results/trials.csv) records starts, revisions and trace paths. [Handling measurements](results/handling.csv) and [replay digests](results/replay.csv) are computed independently from the 20 Hz state logs. Only simulation was tested. The game sources describe the premise. No original-game trials, real-hardware trials or vision-policy success rates are claimed.
 
 ## Work record

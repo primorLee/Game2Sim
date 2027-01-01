@@ -57,6 +57,23 @@ class Evidence(unittest.TestCase):
             for leg, alarm in (("rush", "alarm_s"), ("express", "laser_s")):
                 self.assertEqual(int(c[f"matched_{leg}_frames"]), math.ceil(round(float(c[alarm]) * 20, 6)))
 
+    def test_dressing_and_visibility_coverage(self):
+        frames = {(r["condition"], int(r["seed"])): int(r["frames"]) for r in records("replay")}
+        clearances = records("clearance")
+        self.assertEqual(len(clearances), len(self.rows))
+        for row in clearances:
+            key = row["condition"], int(row["seed"])
+            count = frames.pop(key)
+            self.assertEqual(int(row["frames"]), count)
+            for field in ("chassis_gap_mm", "bag_gap_mm"):
+                self.assertGreater(float(row[field]), 0)
+            seen = [int(row[k + "_visible_samples"]) for k in ("guard", "cctv")]
+            self.assertTrue(all(0 <= n <= count for n in seen))
+            peak = float(row["peak_meter"])
+            self.assertEqual(peak > 0, any(seen))
+            self.assertEqual(peak == 1, key[0] in ("lose", "lose_rule_off"))
+        self.assertFalse(frames)
+
     def test_every_delivery_has_contact_and_one_credit(self):
         rows = records("handling")
         measured = {(r["condition"], int(r["seed"]), r["bag"]): r for r in rows}
@@ -82,15 +99,20 @@ class Evidence(unittest.TestCase):
 
     def test_replay_and_clock_provenance(self):
         repeats = records("replay")
-        self.assertEqual([int(r["seed"]) for r in repeats], [0, 1])
+        self.assertEqual(len(repeats), len(self.rows))
+        self.assertEqual({(r["condition"], int(r["seed"])) for r in repeats}, set(self.rows))
+        self.assertEqual(len({(r["code"], r["commit"]) for r in self.rows.values()}), 1)
+        manifest = (OUT / "recordings.sha256").read_text(encoding="ascii").splitlines()
         for r in repeats:
-            row = self.rows["win", int(r["seed"])]
+            row = self.rows[r["condition"], int(r["seed"])]
             self.assertEqual((r["start"], r["seconds"]), (row["start"], row["seconds"]))
             self.assertEqual(r["sha256_before"], r["sha256_after"])
-        self.assertEqual(
-            hashlib.sha256((OUT / "games/win-0.json.gz").read_bytes()).hexdigest(),
-            repeats[0]["sha256_before"],
-        )
+            self.assertEqual(int(r["frames"]), math.ceil(round(float(r["seconds"]) * 20, 6)) + 1)
+            switch = "-no_stealth_detection" if r["condition"] == "lose_rule_off" else ""
+            name = f"recordings/{row['plan']}-{r['seed']}{switch}.json.gz"
+            self.assertIn(f"{r['sha256_after']}  {name}", manifest)
+            trace = (TASK / row["trace_ref"]).read_text(encoding="utf-8").splitlines()
+            self.assertTrue(json.loads(trace[0])["revision"].startswith(row["commit"]))
         build = records("build_clock")
         self.assertEqual([int(r["seed"]) for r in build], list(range(20, 36)))
         self.assertTrue(all(int(r["secured"]) == len(BAGS) for r in build))
@@ -134,6 +156,21 @@ class Evidence(unittest.TestCase):
                     self.assertLess(float(r[field]), limit)
                 else:
                     self.assertEqual(r[field], "")
+
+    def test_control_and_timestep_manifest(self):
+        files = {f"wait_in_cover_and_haul-{s}-no_deadline" for s in range(20, 36)}
+        files.update(f"nothing-{s}" for s in SEEDS)
+        files.update(f"laser_express_bypass-{s}-no_laser_alarm_active" for s in SEEDS)
+        files.update(("block_guard_patrol-20-no_stealth_detection", "drop_outside_van-20"))
+        files.update(f"half/{k}-{s}" for k, s in self.rows if s in SEEDS)
+        expected = {f"recordings/{name}.json.gz" for name in files}
+        lines = (OUT / "extra_recordings.sha256").read_text(encoding="ascii").splitlines()
+        self.assertEqual(len(lines), len(expected))
+        for line in lines:
+            digest, path = line.split("  ")
+            self.assertRegex(digest, "^[0-9a-f]{64}$")
+            expected.remove(path)
+        self.assertFalse(expected)
 
     def test_cover_waits_explain_the_paired_time_difference(self):
         plans = records("commands")

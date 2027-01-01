@@ -65,8 +65,10 @@ class Dashboard(unittest.TestCase):
                 self.assertEqual(list(frame["vision"]), f["vision"])
                 self.assertEqual(frame["hud"], f["hud"])
             if kind == "win":
-                for t, obj in zip(camera_times(track), ("vault_lever", "bag_1")):
-                    self.assertIn(obj, track.sample(t)["bilateral_contact"])
+                for t, obj, index in zip(camera_times(track), ("vault_lever", "bag_1"), (-1, 0)):
+                    contact = track.frames[track.times.index(t)]
+                    self.assertIn(obj, contact["bilateral_contact"])
+                    self.assertGreater(min(contact["fingers"][index]), 1.0)
             times = list(Edit(track).times(24))
             self.assertLessEqual(len(times) + 48, 24 * 180)
             alarms = [track.sample(t)["vision"] for t, speed in times if speed == 1]

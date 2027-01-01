@@ -2,7 +2,7 @@
 
 ## The brief
 
-One **Clearpath Ridgeback + Franka Emika Panda** must decide when to leave cover. A guard and a panning camera watch two gaps on independent cycles. Pull a real hinge, cross the open portal, make five friction carries and stop at the dock. The negative control changes just the waits. A second route makes a separate laser rule necessary. The owner's brief specified the native mobile arm first, the photos first and a continuous run through the full experiments. The native robot passed the reach and contact tests. No lifting column or alternate robot was needed.
+One **Clearpath Ridgeback + Franka Emika Panda** must decide when to leave cover. A guard and a panning camera watch two gaps on independent cycles. Pull a real hinge, cross the open portal, make five friction carries and stop at the dock. The negative control changes just the waits. A second route makes a separate laser rule necessary. The native arm passed the reach and contact tests without a lifting column.
 
 The branch has a screened dock at x = 0–4 m, a lobby and parallel service hall at 4–11.4 m and a steel vault at 11.4–15.8 m. The deposit tables are 0.65 m high. The lever pivot is at 0.692 m and the van deck at 0.60 m. The robot can move between all three without changing platforms. The lever switch requires contact and a sustained angle. The guard, door and pan motors use finite forces. Every bag falls under gravity. Only a reset sets a body pose in a live trial.
 
@@ -57,43 +57,57 @@ The alarm comparisons include 11,629 matching pre-alarm samples for vision and 2
 
 Recasting the rays from rounded joint poses agreed with both visibility flags and the presence of a nonzero meter in all 261,994 samples across the 68 table rows. This uses the same geometry and visibility function as the simulation. The separate PhysX ray tests check the pillar colliders. All 16 rushes with the alarm disabled still filled the meter. All 16 express completions with the laser disabled stayed out of sight at every recorded sample.
 
-The sensor plate uses the live observation arrays at 23.30 and 37.80 s. Both live samples matched recorded time, positions, velocities, loose bodies, security joints, forces at the fingers and HUD. Comparing the live and offline camera plates gives a mean absolute difference of 6.986 levels on an 8-bit RGB scale. Rendering history and sampling differ. The delivered policy image is the live readout. The listed dimensions are output sizes. RTX uses DLSS internally and raises its input size for the small cameras.
+### What the cameras and map measure
+
+The 68 fresh state logs come from simulator commit `77ebee5` with runner code hash `a709b28dc4`. For a separate regression check against `a575f90`, we compared each log in memory after substituting only the previous revision string in its first event and recompressing with the original settings. All 68 matched the earlier file digests. This comparison left both sets of files untouched. The official replay uses the unmodified files and the current digests.
+
+The [dressing list](env/dressing.py) gives each of the 60 placements a world-space bounding box. A mesh test fits every vertex to that bound on both mirrors. The [layout test](tests/test_dressing.py) checks the chassis, rotating load, straight approaches, laser plane and sight-line envelopes in all 160 layouts. The tables keep a free strip for the hand. Low loads at the dock sit beyond the floor boundary or deep inside the van. Upper racks leave the mast clear.
+
+The [state audit](audit.py) checks each consecutive pair of chassis and bag poses against every prop box. It also casts the two measured observer-to-chassis segments through the full set of boxes, even when a wall already blocks the observer. The [clearance table](results/clearance.csv) reports the sample counts for each observer and the smallest separating gaps. The sweep extends 0.66 m around the base centre and 0.25 m around each bag centre in both horizontal axes, including turning allowance. Across the 68 episodes the tightest gaps were 28.786 mm for the base and 7.623 mm for a bag. These are lower bounds for the sampled sweeps. The separate 160-layout check covers the approach and turn corridors.
+
+The [map test](tests/test_dashboard.py) compares the vectorised grid against the scalar detector at 143,360 world targets, including rays parallel to solid faces and three shutter positions. The [map](env/minimap.py) represents the portion of each tilted 3D cone where a target at chassis height is visible. Faint rays connect the lens to the visible footprint across the blind area near each observer.
+
+Every movie frame samples the two mounted cameras and the review view at the same simulation time. The recording retains 20 Hz states and substep events. Translation and joint interpolation, short-arc quaternion interpolation and an independent ray test at the interpolated pose fill the intervals between states. Only the external camera pass can hide the service facade. The map shows six seconds of measured travel, the van slots, five bag poses, the shutter and the laser line. The review graphics stay outside the [HTTP observation](env/server.py).
+
+The sensor plate shows live observations at two moments of bilateral contact. The pads registered 20.614 and 31.406 N on the lever at 23.30 s and 27.523 and 27.522 N on the first bag at 40.20 s. [The capture script](env/eyes.py) checks the time, joint positions and velocities, loose bodies, security joints, finger forces and HUD against the recording before taking each pair. The live plate differs from the offline image by a mean absolute 6.650 levels per 8-bit RGB channel. Rendering history and sampling differ. RTX uses DLSS internally and raises its input size for the smaller cameras.
+
+The [media audit](audit.py) decoded all 4,000 winning frames (166.67 s) and 272 losing frames (11.33 s) at 24 fps. Each film includes a two-second hold on its final state. In the win the guard saw the chassis in seven frames and the camera in eleven. The loss had fourteen guard exposures plus the 48 held alarm frames. These are counts of video frames. Use the state log for exposure durations. Across both films and two FFmpeg builds (6.1.1 and 9.0.2), the largest difference between an encoded HUD field and its reconstructed mask was 2.01% of their combined foreground pixels. The largest frame-wide mean absolute RGB error on the map was 2.19 levels out of 255.
 
 ### Reproducing the checks
 
-Set `task` and `scripts` as in the [README](README.md#run-it) and work from the repository root. Use an empty trial directory for a fresh run. The following example is serial except for the 12 disjoint parts, which can also be run one at a time. Each part owns its table. Finish all parts before merging. To check saved results without modifying the table, substitute `--replay` for the partitioned run.
-
-```bash
-for part in $(seq 1 12); do
-    python "$scripts/run_trials.py" "$task" --part "$part/12" &
-done
-wait
-python "$scripts/run_trials.py" "$task" --merge
-python "$scripts/run_trials.py" "$task" --only win --seeds 100-103
-(cd "$task" && python audit.py archive)
-(cd "$task" && sha256sum recordings/wait_in_cover_and_haul-{0,1}.json.gz > recordings/pre_replay.sha256)
-python "$scripts/run_trials.py" "$task" --replay --only win --seeds 0-1
-(cd "$task" && sha256sum -c recordings/pre_replay.sha256)
-python "$scripts/run_trials.py" "$task" --try wait_in_cover_and_haul --off deadline --seeds 20-35
-python "$scripts/run_trials.py" "$task" --try nothing --seeds 0-15
-python "$scripts/run_trials.py" "$task" --try laser_express_bypass --off laser_alarm_active --seeds 0-3
-python "$scripts/run_trials.py" "$task" --try laser_express_bypass --off laser_alarm_active --seeds 4-15
-python "$scripts/run_trials.py" "$task" --try block_guard_patrol --off stealth_detection --seeds 20
-python "$scripts/run_trials.py" "$task" --try drop_outside_van --seeds 20
-(cd "$task" && python audit.py build replay trials)
-(cd "$task" && python -S audit.py commands)
-```
-
-Each `--try` leaves the official CSV alone. The environment saves a review log for the audit. The [audit](audit.py) checks the event stream against the table and traces, then compares every recorded pose, target, finger force and HUD sample strictly before the terminal frame between each alarm and its paired intervention. The terminal substep can lie between two samples in the continuing run. The archive command copies the seed-zero logs only after comparing them with the recorded trials.
-
-The two winning replays have matching [SHA-256 digests](results/replay.csv) before and after the replay, including every state sample. For a fresh reproduction, use the same code revision. The recording stores the last Git commit touching the simulator, policies or task settings. Use `python -S crossing.py` inside the task to regenerate the sight-line diagram from the archived pair.
-
-We also replayed all 68 rows in a separate directory on the same machine, in nine disjoint parts, with the downloaded USD and no path override. Every event trace and every compressed recording matched the original byte for byte. To repeat the comparison serially, start with an empty `recordings/` directory, keep `results/` intact and run the commands below from the repository root. Without a seed filter the runner also plays the four extra layouts. The first command checks outcomes and events. The second checks the state logs against the [reference digests](results/recordings.sha256). A byte comparison also depends on the processor, Python and compression library.
+Set `task` and `scripts` as in the [README](README.md#run-it). To verify a checkout, keep the reference tables and compare all 68 trials with their recorded traces and [checksums](results/recordings.sha256). The runner includes the extra seeds when no seed filter is set. A byte comparison depends on the code revision, processor, Python and compression library.
 
 ```bash
 python "$scripts/run_trials.py" "$task" --replay
 (cd "$task" && sha256sum -c results/recordings.sha256)
 ```
+
+For a fresh table in a separate checkout, commit any simulator, policy and task changes first. With a previous table, `--again` replays rows whose code changed. With no table the first pass plays all declared trials. The explicit extra-seed command fills any missing winning rows. The seven parts are disjoint and may run serially. Finish all parts before merging.
+
+```bash
+for part in $(seq 1 7); do
+    python "$scripts/run_trials.py" "$task" --again --part "$part/7" &
+done
+wait
+python "$scripts/run_trials.py" "$task" --merge
+python "$scripts/run_trials.py" "$task" --only win --seeds 100-103
+(cd "$task" && python -S audit.py archive baseline)
+for part in $(seq 1 7); do
+    python "$scripts/run_trials.py" "$task" --replay --part "$part/7" &
+done
+wait
+(cd "$task" && sha256sum -c recordings/pre_replay.sha256 && python -S audit.py replay)
+python "$scripts/run_trials.py" "$task" --try wait_in_cover_and_haul --off deadline --seeds 20-35
+python "$scripts/run_trials.py" "$task" --try nothing --seeds 0-15
+python "$scripts/run_trials.py" "$task" --try laser_express_bypass --off laser_alarm_active --seeds 0-15
+python "$scripts/run_trials.py" "$task" --try block_guard_patrol --off stealth_detection --seeds 20
+python "$scripts/run_trials.py" "$task" --try drop_outside_van --seeds 20
+(cd "$task" && python audit.py build trials commands && python -S crossing.py)
+```
+
+Each `--try` leaves the official CSV alone. The environment saves a review log for the audit. The [audit](audit.py) checks the event stream against the table and traces. It compares every recorded pose, target, finger force and HUD sample strictly before the terminal frame between each alarm and its paired intervention. The terminal substep can lie between two samples in the continuing run. The archive step copies the seed-zero logs after comparing them with the recorded trials.
+
+The baseline step checks and hashes every full log before `--replay` regenerates it. [Replay evidence](results/replay.csv) records both SHA-256 digests, frame counts, conditions, starts and times. The recording stores the last Git commit touching the simulator, policies or task settings.
 
 From the task directory, reproduce the four empty-room probes and the integration check as follows.
 
@@ -116,8 +130,10 @@ for s in $(seq 0 15); do
             --out "recordings/half/$condition-$s.json.gz"
     done
 done
-python audit.py timestep
+python audit.py timestep extras
 ```
+
+The [additional checksums](results/extra_recordings.sha256) cover the 16 clock trials, 16 idle runs, 16 trips with the curtain disabled, two contact probes and 64 finer-step runs. The audit checks the recorded code revision and step size before hashing. Use `sha256sum -c results/extra_recordings.sha256` to verify a full local reproduction.
 
 ## Open
 
@@ -134,4 +150,4 @@ The procedural trim, lettering, status lights, beam glow, clothing and decorativ
 - At 0.755 m from the base origin the first low reach would require joint 6 at about 3.249 rad. Moving to a 0.900 m standoff reached 30 mm without extending the USD's 3 rad stop.
 - The original fingertip contact allowed 6.164 mm of bottom motion during braking. Flat contact patches and limited yaw acceleration reduced it below 2 mm. A separate pilot reached 95.9 mm/s on a finger. The quintic close now targets at most 47 mm/s with a 48 mm/s drive limit.
 - The first service turn cleared the chassis but the forward edge of the bag overlapped the end of the divider by 58 mm. The state log showed the load twisting at about 52.1 s. The loaded route now stops 158 mm earlier and side-steps with 100 mm of nominal clearance. The divider, grasp forces, alarm and scoring thresholds stayed fixed. A regression test projects the whole bag through the turn on both mirrors. All reported trials were run again after this fix.
-- An extra preflight ran the checker outside the device namespace. Its test interpreter started Kit on GPU 0 for two diagnostics and briefly exceeded the 12-worker allowance by one. We stopped the check, excluded both diagnostics and repeated the suite inside the single-device namespace on GPU 2. The launch logs for the reported trials, calibration, integration checks, rerun tests and renders identify the assigned device. Isolate the outer checker too, even for a parent started with `-S`.
+- In an earlier version a preflight started Kit outside the device namespace. Those diagnostics were discarded. The outer checker launches new interpreters, so this revision runs the entire checker and its children inside the same single-device namespace used for the trials and renders.

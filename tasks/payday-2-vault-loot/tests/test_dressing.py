@@ -2,6 +2,7 @@
 
 import json
 import unittest
+from itertools import combinations
 from math import hypot
 
 from env.dressing import stock
@@ -90,3 +91,19 @@ class Dressing(unittest.TestCase):
                     p.box[3] < 0 or m * p.at[1] + p.size[1] / 2 < -HALF for p in objects if p.support == "apron"
                 )
             )
+
+    def test_no_interpenetrating_stock(self):
+        for seed in range(160):
+            # Touching is permitted for stacked crates. Only the cup sits
+            # inside the rim of another piece of stock.
+            objects = [(p, p.box) for p in stock(layout_for(seed))]
+            for (p, a), (q, b) in combinations(objects, 2):
+                if not overlap(a, b):
+                    continue
+                depth = min(min(a[i + 3], b[i + 3]) - max(a[i], b[i]) for i in range(3))
+                if depth > 1e-6:
+                    self.assertEqual(
+                        {p.only, q.only},
+                        {"tea_set_01_saucer_circular_03", "tea_set_01_cup_small_01"},
+                        (seed, p.name, q.name),
+                    )

@@ -18,8 +18,11 @@ EXTRAS = {"seed": 981, "schedule": "private", "bags_xy": [[1, 2]], "grasp": True
 class Pixels:
     shape = (1, 2, 3)
 
+    def __init__(self, value):
+        self.value = value
+
     def tobytes(self):
-        return b"\xff\x80\x00\x10\x20\x30"
+        return bytes([self.value, 128, 0, 16, 32, 48])
 
 
 class Stub:
@@ -44,7 +47,7 @@ class Stub:
 
     def observe(self, render):
         assert render
-        rgb = dict(EXTRAS, overview=Pixels(), robot_head=Pixels(), robot_wrist=Pixels())
+        rgb = dict(EXTRAS, overview=Pixels(11), robot_head=Pixels(255), robot_wrist=Pixels(72))
         return dict(EXTRAS, q=[0.0] * 12, dq=[0.0] * 12, hud=self.hud(), rgb=rgb)
 
     def step(self, q, dq):
@@ -80,7 +83,8 @@ def check_observation(obs, size):
     assert set(data) == {"hud", "q", "dq"} and set(data["hud"]) == FIELDS
     assert len(data["dq"]) == len(data["q"]) == 12
     assert set(obs["pictures"]) == {"robot_head", "robot_wrist"}
-    for encoded in obs["pictures"].values():
+    assert obs["pictures"]["robot_head"] != obs["pictures"]["robot_wrist"]
+    for name, encoded in obs["pictures"].items():
         raw = base64.b64decode(encoded, validate=True)
         assert raw[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", raw[16:24]) == size
         assert raw[24:26] == b"\x08\x02"
@@ -88,7 +92,7 @@ def check_observation(obs, size):
         pixels = zlib.decompress(raw[41:-16])
         assert len(pixels) == (size[0] * 3 + 1) * size[1]
         if size == (2, 1):
-            assert pixels == b"\0" + Pixels().tobytes()
+            assert pixels == b"\0" + Pixels(255 if name == "robot_head" else 72).tobytes()
         else:
             from PIL import Image
             from io import BytesIO
