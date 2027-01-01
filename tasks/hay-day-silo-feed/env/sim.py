@@ -32,11 +32,12 @@ class Sim:
         self.cap = m.geom("cap").id
         self.index = {m.geom("lot" + str(i)).id: i for i in range(5)}
         self.frames = []
+        self.evidence = []
         self.denied = set()
         self.renderer = None
         self.speed = 0.0
         self.peak = 0.0
-        mj.mj_forward(m, d)
+        mj.mj_step1(m, d)
         for _ in range(120):
             self.step(self.ref)
         self.start = d.qpos.round(5).tolist()
@@ -45,7 +46,10 @@ class Sim:
     def step(self, ref):
         self.d.ctrl[:7] = ref + self.d.qfrc_bias[:7] / self.gain
         self.d.ctrl[7] = self.grip
-        mj.mj_step(self.m, self.d)
+        # Complete integration and then refresh contacts and kinematics at the
+        # exact pose detectors see. The split step supports implicitfast.
+        mj.mj_step2(self.m, self.d)
+        mj.mj_step1(self.m, self.d)
 
     def save(self, action):
         g, d = self.game, self.d
@@ -77,8 +81,13 @@ class Sim:
                 finger |= m.geom_bodyid[b if a == self.cap else a] in self.fingers
         depth = d.qpos[9]
         self.peak = max(self.peak, depth)
-        if self.key.update(depth, finger):
-            g.log("button", travel_mm=round(depth * 1000, 2))
+        pressed = self.key.update(depth, finger)
+        if finger or self.key.down:
+            self.evidence.append(
+                (g.tick, -1, 0, 0, 0, self.key.down, depth, 0, 0, 0, 0)
+            )
+        if pressed:
+            g.log("button", down_ticks=self.key.down, travel_mm=round(depth * 1000, 2))
             g.press()
         for i, lot in enumerate(self.lots):
             if g.end or i in g.admitted:
@@ -97,8 +106,24 @@ class Sim:
             released, held = lot.update(
                 len(fingers) == 2, z, centered, on, still, not fingers
             )
+            if lot.air or lot.touch:
+                self.evidence.append(
+                    (
+                        g.tick,
+                        i,
+                        lot.air,
+                        lot.touch,
+                        lot.rest,
+                        0,
+                        z,
+                        x - SCALE[0] if on else 0,
+                        y - SCALE[1] if on else 0,
+                        (v[:3] @ v[:3]) ** 0.5 if on else 0,
+                        (v[3:] @ v[3:]) ** 0.5 if on else 0,
+                    )
+                )
             if lot.lifted and not was:
-                g.log("lift", slot=i)
+                g.log("lift", slot=i, air_ticks=lot.air)
             if held and i not in self.denied:
                 self.denied.add(i)
                 g.log("held_on_scale", slot=i)
@@ -114,7 +139,7 @@ class Sim:
                     0,
                 ]
                 d.qvel[10 + 6 * i : 16 + 6 * i] = 0
-                mj.mj_forward(m, d)
+                mj.mj_step1(m, d)
 
     def advance(self, refs, label):
         g = self.game
@@ -152,9 +177,14 @@ class Tools:
             raise ValueError(view)
         s = self._s
         if s.renderer is None:
-            s.renderer = mj.Renderer(s.m, height=360, width=640)
+            s.renderer = mj.Renderer(s.m, height=360, width=640, max_geom=2200)
+        from env.mill import status
+
+        status(s.m, *self.display())
         s.renderer.update_scene(s.d, camera=view)
-        return s.renderer.render()
+        from env.optics import render
+
+        return render(s.renderer, samples=4)
 
     def display(self):
         g = self._s.game
@@ -175,7 +205,7 @@ class Tools:
     def place(self, release=True):
         s = self._s
         s.move(SCALE, 0.195, 1.1, "carry")
-        s.move(SCALE, 0.060 if not release else 0.082, 0.67, "weigh", 0.42)
+        s.move(SCALE, 0.060 if not release else 0.076, 0.67, "weigh", 0.42)
         if release:
             s.grip = 255
             s.wait(0.36, "release")

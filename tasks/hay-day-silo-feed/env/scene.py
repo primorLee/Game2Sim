@@ -74,17 +74,17 @@ def build(cfg):
         hand,
         "camera",
         name="wrist",
-        pos="-.12 0 .02",
-        xyaxes="0 1 0 .65 0 -.76",
+        pos="-.125 0 .04",
+        xyaxes="0 1 0 .59 0 -.81",
         fovy="78",
     )
     camera(world, "overview", (1.32, -0.67, 1.21), (0.30, 0, 0.235), 43)
     camera(world, "station", (0.46, -0.45, 0.88), (0.435, -0.02, 0), 46)
-    camera(world, "detail", (0.74, -0.52, 0.32), (0.45, -0.15, 0.05), 33)
+    camera(world, "detail", (0.74, -0.52, 0.32), (0.45, -0.15, 0.032), 38)
     box(world, "bench", (0.32, 0, -0.03), (0.46, 0.39, 0.03), ".35 .25 .18")
     box(world, "bin", (0.33, 0, -0.415), (0.28, 0.12, 0.015), ".15 .16 .16")
     box(world, "scale", (*SCALE, 0.017), (0.065, 0.062, 0.017), ".30 .51 .55")
-    box(world, "console", (*BUTTON, 0.017), (0.047, 0.05, 0.017), ".15 .23 .23")
+    box(world, "console", (*BUTTON, 0.013), (0.047, 0.05, 0.013), ".15 .23 .23")
     key = ET.SubElement(world, "body", name="switch", pos=vec((*BUTTON, 0.052)))
     ET.SubElement(
         key,
@@ -120,4 +120,14 @@ def build(cfg):
             friction="1.5 .005 .0001",
             solref=".007 1",
         )
-    return mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
+    camera(world, "front", (0.87, -1.24, 0.997), (0.332, 0.035, 0.235), 42)
+    camera(world, "scale_view", (0.667, -0.345, 0.44), (0.445, 0.224, 0.125), 38)
+    from env import mill
+
+    mill.configure(root, cfg)
+    model = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
+    mill.finish(model)
+    mill.status(
+        model, 2 * int(cfg["preload"] == "W"), 2 * int(cfg["preload"] == "C"), 0
+    )
+    return model

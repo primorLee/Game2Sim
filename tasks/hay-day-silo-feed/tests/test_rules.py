@@ -22,6 +22,16 @@ class TestSilo(unittest.TestCase):
         for o in orders:
             self.assertEqual(play(o, ["capacity"]).queued, 4)
 
+    def test_all_valid_paths_by_preload(self):
+        for preload, expected in (("W", {"CWWCW", "CWCWW"}), ("C", {"WWWCW", "WWCWW"})):
+            candidates = {
+                "".join(o[1:]) for o in permutations("WWWWCC") if o[0] == preload
+            }
+            self.assertEqual(
+                {o for o in candidates if play(preload + o).end == "success"}, expected
+            )
+            self.assertTrue(all(o[0] != preload for o in expected))
+
     def test_one_choice(self):
         for prefix in ("WCWW", "CWWW"):
             win = play(prefix + "CW")

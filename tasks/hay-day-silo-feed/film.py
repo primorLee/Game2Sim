@@ -10,6 +10,7 @@ import mujoco as mj
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from env.mill import status
 from env.rules import HZ
 from env.scene import build
 
@@ -36,7 +37,7 @@ def annotate(im, inset, sample, end, plan, seed):
     green = "#99edcc"
     draw.rectangle((0, 0, 1280, 58), ink)
     label(24, 29, "THE FEED MILL", 24, cream)
-    label(248, 29, "PHYSICS PILOT    /    " + plan.upper(), 18)
+    label(248, 29, "SILO PRIORITY    /    " + plan.upper(), 18)
     label(660, 29, f"SEED  {seed}        1x       {tick / HZ:05.2f} s", 18)
     label(1065, 29, f"{n} / 4  queued", 23, green)
     draw.rectangle((16, 458, 344, 678), ink)
@@ -105,11 +106,15 @@ def render(plan, seed, preview):
     )
     out.send(None)
     try:
-        with mj.Renderer(m, 720, 1280) as main, mj.Renderer(m, 180, 320) as wrist:
+        with (
+            mj.Renderer(m, 720, 1280, max_geom=2200) as main,
+            mj.Renderer(m, 180, 320, max_geom=2200) as wrist,
+        ):
             for k, i in enumerate(frames):
                 d.qpos[:] = poses[i]
                 mj.mj_forward(m, d)
-                main.update_scene(d, camera="overview")
+                status(m, w[i], c[i], n[i])
+                main.update_scene(d, camera="front")
                 wrist.update_scene(d, camera="wrist")
                 frame = annotate(
                     Image.fromarray(main.render()),

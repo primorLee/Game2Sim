@@ -30,6 +30,8 @@ def save(s, plan, seed, off):
         layout=json.dumps(s.cfg),
         events=json.dumps(s.game.events),
         tick=ticks,
+        sensor_columns="tick slot air touch rest down depth_or_height dx dy speed spin",
+        sensors=np.asarray(s.evidence, "f4").reshape(-1, 11),
         qpos=np.asarray(q, "f4"),
         qvel=np.asarray(v, "f4"),
         ctrl=np.asarray(u, "f4"),
