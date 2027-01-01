@@ -5,7 +5,7 @@ A wheeled robot with one arm works a restaurant kitchen under the rules of the G
 ## Task
 
 - Task ID: `job-simulator-gourmet-chef`
-- Proposal: PROPOSAL_ISSUE
+- Proposal: [#175](https://github.com/primorLee/Game2Sim/issues/175)
 - Authors, three at most, and what each one did: Henry Shen, who chose the question and reviews, checks, and submits the task. See the work record for the AI assistant
 - Others who helped: none
 - Ability: Basic manipulation, as in the catalog. The task still has a losing plan and a tested rule, so all three checks apply
