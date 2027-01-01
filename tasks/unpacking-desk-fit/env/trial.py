@@ -1,0 +1,82 @@
+"""Game2Sim entry point and a step-by-step interface for camera policies."""
+import pybullet as p
+
+from env.detect import read
+from env.layout import NAMES, describe
+from env.rules import Puzzle
+from env.world import Desk
+from policies import plans
+
+
+class Session:
+    def __init__(self, seed, rules_off=(), observe=None):
+        self.world = Desk(seed)
+        self.game = Puzzle(NAMES, rules_off)
+        self.observe = observe
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        self.world.close()
+
+    def picture(self, width=384, height=216, wrist=False):
+        b = self.world.b
+        if wrist:
+            x, y, z = b.getLinkState(self.world.robot, 2)[0]
+            eye, focus, fov = (x+.075, y-.265, z+.115), (x, y, z-.09), 60
+        else:
+            eye, focus, fov = (0, -1.1, 1.9), (0, .012, 0), 34
+        return b.getCameraImage(width, height, b.computeViewMatrix(eye, focus, (0, 0, 1)),
+                                b.computeProjectionMatrixFOV(fov, width/height, .02, 6),
+                                renderer=p.ER_TINY_RENDERER)[2]
+
+    def observation(self):
+        return {"desk": self.picture(), "wrist": self.picture(wrist=True),
+                "placed": len(self.game.valid), "outcome": self.game.outcome}
+
+    def act(self, tool, *args):
+        self.advance(tool, *args)
+        return self.observation()
+
+    def advance(self, tool, *args):
+        game, world = self.game, self.world
+        if game.outcome != "playing":
+            raise RuntimeError("This round is over")
+        if tool == "submit":
+            game.finish(submit=True)
+            if self.observe:
+                self.observe(self)
+            return
+        ticks = world.action(tool, *args)
+        game.event(tool, args=list(args))
+        for _ in range(ticks):
+            world.b.stepSimulation()
+            game.tick += 1
+            game.evaluate({name: read(world, body) for name, body in world.items.items()})
+            game.finish()
+            if self.observe:
+                self.observe(self)
+            if game.outcome != "playing":
+                break
+
+    def result(self):
+        game = self.game
+        return {"start": self.world.scene, "completed": game.outcome == "complete",
+                "timed_out": game.outcome == "administrative_timeout", "seconds": game.seconds,
+                "source_score": int(game.outcome == "complete"),
+                "benchmark_score": 100*len(game.valid)/len(NAMES), "events": game.events}
+
+
+def run(plan, seed, rules_off=(), *, observe=None):
+    with Session(seed, rules_off, observe) as env:
+        if observe:
+            observe(env)
+        policy = plan if callable(plan) else getattr(plans, plan)
+        for action in policy(env.world.scene):
+            env.advance(*action)
+            if env.game.outcome != "playing":
+                break
+        if env.game.outcome == "playing":
+            env.advance("submit")
+        return env.result()
