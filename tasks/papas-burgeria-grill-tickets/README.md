@@ -5,7 +5,7 @@ A wheeled gripper robot works a three-ticket diner shift in MuJoCo: it loads raw
 ## Task
 
 - Task ID: `papas-burgeria-grill-tickets`
-- Proposal: pending (draft ready for submission)
+- Proposal: https://github.com/primorLee/Game2Sim/issues/47
 - Authors: `hlguo1` (task design, rules, simulation verification, and review)
 - Others who helped: none
 - Ability: Time pressure
