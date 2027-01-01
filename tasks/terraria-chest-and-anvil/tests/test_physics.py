@@ -43,6 +43,7 @@ class Physics(unittest.TestCase):
 
     def test_policy_returns_copies_and_respects_limits(self):
         import numpy as np
+
         from env.agent import Player
 
         r = self.make()
@@ -84,6 +85,7 @@ class Physics(unittest.TestCase):
 
     def test_unhandled_ore_cannot_create_a_product(self):
         import mujoco as mj
+
         from env.layout import FORGE, HALF, TOP
 
         r = self.make(0)

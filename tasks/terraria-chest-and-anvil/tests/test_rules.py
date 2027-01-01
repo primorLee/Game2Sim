@@ -135,3 +135,30 @@ class Ledger(unittest.TestCase):
         cfg["initial"]["Pb2"] = [1.3, -0.72]
         cfg["desk"] = 0.05
         self.assertTrue({"support", "work surfaces", "reach"} <= set(faults(cfg)))
+        cfg["base"] = 8
+        cfg["initial"].pop("Fe1")
+        self.assertTrue({"inventory", "base"} <= set(faults(cfg)))
+
+    def test_every_chest_pair_gives_only_one_viable_allocation(self):
+        from itertools import combinations
+
+        outcomes = []
+        for first, second in combinations(BARS, 2):
+            g = smelt(Game())
+            stage(g, [*WOOD, first, second])
+            self.assertEqual(g.score, 4)
+            stage(g, g.live & set(BARS))
+            if g.score == 5:
+                outcomes.append((first, second))
+            else:
+                self.assertEqual(g.reason, "mixed_metals")
+        self.assertEqual(outcomes, [("Pb1", "Pb2")])
+
+    def test_end_does_not_consume_on_reject_or_retry(self):
+        game = chest(Game(), "Fe1")
+        before = game.live.copy()
+        stage(game, before & set(BARS))
+        total = len(game.events)
+        game.evaluate(before, (), (), True)
+        self.assertEqual(game.live, before)
+        self.assertEqual(len(game.events), total)

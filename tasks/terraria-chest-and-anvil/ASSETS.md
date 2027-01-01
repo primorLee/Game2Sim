@@ -19,6 +19,11 @@ Run `python fetch_assets.py` in this folder to retrieve the robot and scans. The
 | `env/` | Procedural workshop, ore trays, billets, ingots, chest and anvil. The script also creates the physical scene and cameras. | Apache-2.0 for original work |
 | `downloads/` | Stretch 3 model and optional Poly Haven surfaces, all excluded from git. Install Blender separately. | Upstream terms above. [Blender](https://www.blender.org/about/license/) runs as a separate application. |
 | `evidence/`, `preview/` | Original views rendered from simulator states and a local geometry cache | Apache-2.0 for original renders with model and surface credits above |
-| `recordings/` | Simulator traces, overlays and two rendered trials, published outside the task folder | Apache-2.0 for original work |
+| `recordings/` | [Fixed recording archive](https://github.com/ZSHYC/Game2Sim/tree/f48f388a8b1e6a3b1c35511b5517d4ea869253fa/recordings/terraria-chest-and-anvil) with SHA-256 checksums | Apache-2.0 for original work |
 
 `python fetch_assets.py --robot-only` downloads the version of Stretch used for physics. The full command adds 22 files for the scene materials. The downloader checks both new and cached bytes against `robot.sha256.json` and `materials.json`. No game assets are redistributed.
+
+
+## Evidence tools
+
+`fetch_recordings.py` retrieves only the public gzip files listed in `results/recordings.sha256`. They are stored in `downloads/trials/` to keep locally generated traces separate. The original recording and video scripts are released under Apache-2.0. The optional renderer uses locally installed [DejaVu fonts](https://dejavu-fonts.github.io/License.html), [Blender](https://www.blender.org/about/license/) and [FFmpeg](https://ffmpeg.org/legal.html). No fonts, executables, game images, audio or game models are bundled.

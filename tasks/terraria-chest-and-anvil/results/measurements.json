@@ -1,0 +1,147 @@
+{
+  "seed": 0,
+  "period_s": 0.1,
+  "seconds": 321.05,
+  "measurements": {
+    "approach_speed_m_s": {
+      "n": 941,
+      "minimum": 4.3e-05,
+      "median": 0.09396,
+      "maximum": 0.164576
+    },
+    "base_speed_m_s": {
+      "n": 3210,
+      "minimum": 6e-06,
+      "median": 0.073089,
+      "maximum": 0.164576
+    },
+    "carry_height_m": {
+      "n": 1090,
+      "minimum": 0.870983,
+      "median": 0.897906,
+      "maximum": 0.901235
+    },
+    "carry_speed_m_s": {
+      "n": 1090,
+      "minimum": 0.008402,
+      "median": 0.093953,
+      "maximum": 0.163797
+    },
+    "friction_estimate_N": {
+      "n": 1090,
+      "minimum": 28.446611,
+      "median": 31.168827,
+      "maximum": 58.59947
+    },
+    "friction_to_weight": {
+      "n": 1090,
+      "minimum": 8.579161,
+      "median": 13.504081,
+      "maximum": 27.071938
+    },
+    "opening_m": {
+      "n": 223,
+      "minimum": 0.127051,
+      "median": 0.127073,
+      "maximum": 0.129324
+    },
+    "payload_kg": {
+      "n": 1090,
+      "minimum": 0.175,
+      "median": 0.235,
+      "maximum": 0.338
+    },
+    "reach_m": {
+      "n": 3210,
+      "minimum": 0.067,
+      "median": 0.429,
+      "maximum": 0.51257
+    }
+  },
+  "friction_estimate_N_by_object": {
+    "Fe1": {
+      "n": 92,
+      "minimum": 28.994572,
+      "median": 29.647115,
+      "maximum": 32.844313
+    },
+    "Fe2": {
+      "n": 99,
+      "minimum": 28.633052,
+      "median": 29.439251,
+      "maximum": 32.864249
+    },
+    "Fe3": {
+      "n": 179,
+      "minimum": 28.61191,
+      "median": 29.677533,
+      "maximum": 32.810874
+    },
+    "Fe4": {
+      "n": 101,
+      "minimum": 29.623029,
+      "median": 30.82625,
+      "maximum": 32.940675
+    },
+    "Fe5": {
+      "n": 98,
+      "minimum": 29.634821,
+      "median": 30.891114,
+      "maximum": 32.816992
+    },
+    "Pb1": {
+      "n": 70,
+      "minimum": 28.446611,
+      "median": 29.210426,
+      "maximum": 31.57104
+    },
+    "Pb2": {
+      "n": 63,
+      "minimum": 28.56492,
+      "median": 29.334402,
+      "maximum": 31.600661
+    },
+    "anvil": {
+      "n": 72,
+      "minimum": 43.925383,
+      "median": 44.717181,
+      "maximum": 46.61814
+    },
+    "chest": {
+      "n": 49,
+      "minimum": 58.277846,
+      "median": 58.393209,
+      "maximum": 58.59947
+    },
+    "ore1": {
+      "n": 73,
+      "minimum": 43.790449,
+      "median": 43.850594,
+      "maximum": 44.145385
+    },
+    "ore2": {
+      "n": 45,
+      "minimum": 43.876343,
+      "median": 43.934496,
+      "maximum": 44.057725
+    },
+    "ore3": {
+      "n": 35,
+      "minimum": 43.829867,
+      "median": 43.904963,
+      "maximum": 44.033009
+    },
+    "wood1": {
+      "n": 38,
+      "minimum": 46.282741,
+      "median": 46.35119,
+      "maximum": 46.467482
+    },
+    "wood2": {
+      "n": 76,
+      "minimum": 46.164572,
+      "median": 46.244366,
+      "maximum": 46.475749
+    }
+  }
+}
