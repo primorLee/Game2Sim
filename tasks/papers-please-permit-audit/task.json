@@ -1,0 +1,15 @@
+{
+  "id": "papers-please-permit-audit",
+  "game": "Papers, Please",
+  "part": "Check five travellers at a border window: read the passport, lift it off the entry permit, compare both, stamp the visa, and hand the papers back",
+  "ability": "Understanding mechanisms",
+  "robot": {"base": "fixed", "hand": "gripper", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315],
+  "plans": {"win": "win", "lose": "lose", "shortcut": "deny_all"},
+  "tested_rule": "permit_must_agree",
+  "why_no_rule_off": "",
+  "prohibited_events": ["handed_back_unstamped"],
+  "on_github": {"python": "3.12", "setup": ["pip install -r env/requirements.txt", "python env/get_robot.py"]}
+}
