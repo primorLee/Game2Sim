@@ -123,6 +123,7 @@ class ScavengeEnv:
 
         # Optional 20 Hz full-state recording
         self._record_fp = None
+        self._last_rec_event_idx = 0
         self._record_path = pathlib.Path(record_path) if record_path else None
         if self._record_path is not None:
             self._record_path.parent.mkdir(parents=True, exist_ok=True)
@@ -523,7 +524,7 @@ class ScavengeEnv:
         self._update_visual_indicators()
         self.game.tick(DT_CTRL)
         self._step_count += 1
-        if self._step_count % 5 == 0:
+        if self._step_count % 5 == 0 or self.game.over:
             self._write_record_frame()
 
     def _run_detectors(self):
@@ -680,24 +681,44 @@ class ScavengeEnv:
     def _write_record_frame(self):
         if self._record_fp is None:
             return
-        d = self.data
+        m, d = self.model, self.data
         pour_prog = 0.0
         if self.pouring_can and self.pouring_can in self._pour_monitors:
             pm = self._pour_monitors[self.pouring_can]
             pour_prog = round(pm.progress_s / max(pm.need_s, 1e-6), 3)
+        contacts = sorted({
+            tuple(sorted((
+                mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_BODY, int(m.geom_bodyid[int(d.contact[i].geom1)])) or "world",
+                mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_BODY, int(m.geom_bodyid[int(d.contact[i].geom2)])) or "world",
+            )))
+            for i in range(d.ncon)
+        })
+        cameras = {}
+        for cam_name in ("main_cam", "wrist_cam"):
+            cid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_CAMERA, cam_name)
+            if cid >= 0:
+                cameras[cam_name] = {
+                    "pos": [round(float(v), 3) for v in d.cam_xpos[cid]],
+                    "mat": [round(float(v), 3) for v in d.cam_xmat[cid]],
+                }
+        new_events = self.game.events[self._last_rec_event_idx :]
+        self._last_rec_event_idx = len(self.game.events)
         rec = {
             "t": round(self.game.seconds, 3),
             "qpos": [round(float(v), 4) for v in d.qpos],
             "qvel": [round(float(v), 3) for v in d.qvel],
+            "cameras": cameras,
             "held_can": self.held_can,
             "pouring_can": self.pouring_can,
             "pour_progress": pour_prog,
+            "contacts": [list(pair) for pair in contacts],
             "infected_state": self.game.infected_state,
             "health": self.game.health,
             "clock_s": round(self.game.clock_s, 2),
             "cans_poured": self.game.cans_poured,
             "score": self.game.score,
             "benchmark_score": self.game.benchmark_score,
+            "events": new_events,
             "action": self._current_action,
             "speed_hint": self._speed_hint,
         }
