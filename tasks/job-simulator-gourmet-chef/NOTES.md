@@ -29,7 +29,7 @@ This task reuses the robot, the controller, the skills, and the recorder of our 
 
 - Rules, detectors, and layouts with tests that need no simulator. Tests with the simulator: reset, pressing the stove button, the tools alone.
 - Trials of 16 seeds, the three checks. New seeds 100 to 115 with the winning plan.
-- Recordings of every seed for the winning and the losing plan, videos of a win, a loss, and the shortcut, in the Hugging Face dataset `HanyueShen/job-simulator-gourmet-chef`, tag `v1`.
+- Recordings of every seed for the winning and the losing plan, videos of a win, a loss, and the shortcut, in the Hugging Face dataset `HanyueShen/job-simulator-gourmet-chef`, tag `v2`.
 
 ## Open
 
