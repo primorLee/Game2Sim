@@ -1,0 +1,19 @@
+{"t": 2.48, "event": "papers_arrive", "traveller": 1, "score": 0, "right": 0}
+{"t": 7.26, "event": "stamped", "traveller": 1, "color": "green", "x_mm": -2.4, "y_mm": -31.4, "score": 0, "right": 0}
+{"t": 12.96, "event": "citation", "traveller": 1, "stamps": ["green"], "reason": "permit_number admitted", "score": 0, "right": 0}
+{"t": 15.87, "event": "papers_arrive", "traveller": 2, "score": 0, "right": 0}
+{"t": 20.64, "event": "stamped", "traveller": 2, "color": "green", "x_mm": 1.1, "y_mm": -31.4, "score": 0, "right": 0}
+{"t": 26.34, "event": "citation", "traveller": 2, "stamps": ["green"], "reason": "permit_name admitted", "score": 0, "right": 0}
+{"t": 29.25, "event": "papers_arrive", "traveller": 3, "score": 0, "right": 0}
+{"t": 34.02, "event": "stamped", "traveller": 3, "color": "green", "x_mm": -4.1, "y_mm": -31.3, "score": 0, "right": 0}
+{"t": 39.72, "event": "citation", "traveller": 3, "stamps": ["green"], "reason": "permit_number admitted", "score": -5, "right": 0}
+{"t": 42.63, "event": "papers_arrive", "traveller": 4, "score": -5, "right": 0}
+{"t": 47.42, "event": "stamped", "traveller": 4, "color": "green", "x_mm": -2.4, "y_mm": -31.4, "score": -5, "right": 0}
+{"t": 53.12, "event": "citation", "traveller": 4, "stamps": ["green"], "reason": "permit_number admitted", "score": -10, "right": 0}
+{"t": 56.03, "event": "papers_arrive", "traveller": 5, "score": -10, "right": 0}
+{"t": 60.8, "event": "stamped", "traveller": 5, "color": "green", "x_mm": 1.1, "y_mm": -31.4, "score": -10, "right": 0}
+{"t": 66.5, "event": "judged_right", "traveller": 5, "stamps": ["green"], "score": -5, "right": 1}
+{"t": 69.41, "event": "papers_arrive", "traveller": 6, "score": -5, "right": 1}
+{"t": 74.2, "event": "stamped", "traveller": 6, "color": "green", "x_mm": -0.8, "y_mm": -31.3, "score": -5, "right": 1}
+{"t": 79.92, "event": "citation", "traveller": 6, "stamps": ["green"], "reason": "passport_expired admitted", "score": -15, "right": 1}
+{"t": 79.92, "event": "shift_over", "citations": 5, "reason": "a clean shift needs every traveller judged right", "score": -15, "right": 1}

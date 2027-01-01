@@ -1,0 +1,19 @@
+{"t": 2.9, "event": "papers_arrive", "traveller": 1, "score": 0, "right": 0}
+{"t": 7.1, "event": "stamped", "traveller": 1, "color": "red", "x_mm": -3.0, "y_mm": -31.4, "score": 0, "right": 0}
+{"t": 12.3, "event": "citation", "traveller": 1, "stamps": ["red"], "reason": "applicant was clear for entry", "score": 0, "right": 0}
+{"t": 15.21, "event": "papers_arrive", "traveller": 2, "score": 0, "right": 0}
+{"t": 19.4, "event": "stamped", "traveller": 2, "color": "red", "x_mm": -0.7, "y_mm": -31.3, "score": 0, "right": 0}
+{"t": 24.6, "event": "citation", "traveller": 2, "stamps": ["red"], "reason": "applicant was clear for entry", "score": 0, "right": 0}
+{"t": 27.51, "event": "papers_arrive", "traveller": 3, "score": 0, "right": 0}
+{"t": 31.68, "event": "stamped", "traveller": 3, "color": "red", "x_mm": -2.5, "y_mm": -31.4, "score": 0, "right": 0}
+{"t": 36.86, "event": "judged_right", "traveller": 3, "stamps": ["red"], "score": 5, "right": 1}
+{"t": 39.77, "event": "papers_arrive", "traveller": 4, "score": 5, "right": 1}
+{"t": 44.56, "event": "stamped", "traveller": 4, "color": "green", "x_mm": -0.8, "y_mm": -31.4, "score": 5, "right": 1}
+{"t": 50.26, "event": "citation", "traveller": 4, "stamps": ["green"], "reason": "permit_number admitted", "score": 0, "right": 1}
+{"t": 53.17, "event": "papers_arrive", "traveller": 5, "score": 0, "right": 1}
+{"t": 57.36, "event": "stamped", "traveller": 5, "color": "red", "x_mm": 1.1, "y_mm": -31.4, "score": 0, "right": 1}
+{"t": 62.56, "event": "citation", "traveller": 5, "stamps": ["red"], "reason": "applicant was clear for entry", "score": -5, "right": 1}
+{"t": 65.47, "event": "papers_arrive", "traveller": 6, "score": -5, "right": 1}
+{"t": 69.68, "event": "stamped", "traveller": 6, "color": "red", "x_mm": 1.9, "y_mm": -31.3, "score": -5, "right": 1}
+{"t": 74.9, "event": "judged_right", "traveller": 6, "stamps": ["red"], "score": 0, "right": 2}
+{"t": 74.9, "event": "shift_over", "citations": 4, "reason": "a clean shift needs every traveller judged right", "score": 0, "right": 2}

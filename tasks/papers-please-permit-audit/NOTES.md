@@ -34,9 +34,13 @@ No camera saw any printed part of a permit while its passport lay on it. `rounds
 
 ## Open
 
-- The table of 80 seeds, the two videos, and new pictures, all on the Mac
 - A model that plays with `interface.py`
 - A person who checks the rules in the game, the pictures, and the videos
+
+## The tables
+
+- They were played with commit `5960198` and the fingerprint `a583b416fb`. The Mac had this code from a package and not from git, so it wrote `no-git` into the column `commit`. The commit was put in by hand afterwards, in both tables, and nothing else in them was changed. The package was compared with the commit file by file before the first trial. `check_task.py` goes by the fingerprint
+- While they were played and while the pictures and videos were drawn, the windows were counted twice a second. The trials opened none, and the drawing never more than two
 
 ## Failed, and why
 

@@ -1,0 +1,25 @@
+{"t": 2.53, "event": "papers_arrive", "traveller": 1, "score": 0, "right": 0}
+{"t": 7.32, "event": "stamped", "traveller": 1, "color": "green", "x_mm": -3.4, "y_mm": -31.3, "score": 0, "right": 0}
+{"t": 12.28, "event": "stamped", "traveller": 1, "color": "red", "x_mm": -3.4, "y_mm": -31.3, "score": 0, "right": 0}
+{"t": 17.5, "event": "judged_right", "traveller": 1, "stamps": ["green", "red"], "score": 5, "right": 1}
+{"t": 20.41, "event": "papers_arrive", "traveller": 2, "score": 5, "right": 1}
+{"t": 25.2, "event": "stamped", "traveller": 2, "color": "green", "x_mm": 2.6, "y_mm": -31.3, "score": 5, "right": 1}
+{"t": 30.12, "event": "stamped", "traveller": 2, "color": "red", "x_mm": 2.6, "y_mm": -31.2, "score": 5, "right": 1}
+{"t": 35.32, "event": "citation", "traveller": 2, "stamps": ["green", "red"], "reason": "applicant was clear for entry", "score": 5, "right": 1}
+{"t": 38.23, "event": "papers_arrive", "traveller": 3, "score": 5, "right": 1}
+{"t": 43.02, "event": "stamped", "traveller": 3, "color": "green", "x_mm": 2.5, "y_mm": -31.3, "score": 5, "right": 1}
+{"t": 47.98, "event": "stamped", "traveller": 3, "color": "red", "x_mm": 2.5, "y_mm": -31.2, "score": 5, "right": 1}
+{"t": 53.18, "event": "judged_right", "traveller": 3, "stamps": ["green", "red"], "score": 10, "right": 2}
+{"t": 56.09, "event": "papers_arrive", "traveller": 4, "score": 10, "right": 2}
+{"t": 60.86, "event": "stamped", "traveller": 4, "color": "green", "x_mm": -2.3, "y_mm": -31.4, "score": 10, "right": 2}
+{"t": 65.78, "event": "stamped", "traveller": 4, "color": "red", "x_mm": -2.4, "y_mm": -31.4, "score": 10, "right": 2}
+{"t": 70.98, "event": "judged_right", "traveller": 4, "stamps": ["green", "red"], "score": 15, "right": 3}
+{"t": 73.89, "event": "papers_arrive", "traveller": 5, "score": 15, "right": 3}
+{"t": 78.68, "event": "stamped", "traveller": 5, "color": "green", "x_mm": -2.7, "y_mm": -31.4, "score": 15, "right": 3}
+{"t": 83.62, "event": "stamped", "traveller": 5, "color": "red", "x_mm": -2.7, "y_mm": -31.3, "score": 15, "right": 3}
+{"t": 88.82, "event": "citation", "traveller": 5, "stamps": ["green", "red"], "reason": "applicant was clear for entry", "score": 15, "right": 3}
+{"t": 91.73, "event": "papers_arrive", "traveller": 6, "score": 15, "right": 3}
+{"t": 96.5, "event": "stamped", "traveller": 6, "color": "green", "x_mm": 2.4, "y_mm": -31.3, "score": 15, "right": 3}
+{"t": 101.4, "event": "stamped", "traveller": 6, "color": "red", "x_mm": 2.4, "y_mm": -31.3, "score": 15, "right": 3}
+{"t": 106.58, "event": "judged_right", "traveller": 6, "stamps": ["green", "red"], "score": 20, "right": 4}
+{"t": 106.58, "event": "shift_over", "citations": 2, "reason": "a clean shift needs every traveller judged right", "score": 20, "right": 4}

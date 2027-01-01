@@ -1,0 +1,19 @@
+{"t": 2.62, "event": "papers_arrive", "traveller": 1, "score": 0, "right": 0}
+{"t": 6.84, "event": "stamped", "traveller": 1, "color": "red", "x_mm": -1.6, "y_mm": -31.4, "score": 0, "right": 0}
+{"t": 12.06, "event": "citation", "traveller": 1, "stamps": ["red"], "reason": "applicant was clear for entry", "score": 0, "right": 0}
+{"t": 14.97, "event": "papers_arrive", "traveller": 2, "score": 0, "right": 0}
+{"t": 19.16, "event": "stamped", "traveller": 2, "color": "red", "x_mm": 0.3, "y_mm": -31.4, "score": 0, "right": 0}
+{"t": 24.36, "event": "judged_right", "traveller": 2, "stamps": ["red"], "score": 5, "right": 1}
+{"t": 27.27, "event": "papers_arrive", "traveller": 3, "score": 5, "right": 1}
+{"t": 31.48, "event": "stamped", "traveller": 3, "color": "red", "x_mm": -2.8, "y_mm": -31.3, "score": 5, "right": 1}
+{"t": 36.68, "event": "judged_right", "traveller": 3, "stamps": ["red"], "score": 10, "right": 2}
+{"t": 39.59, "event": "papers_arrive", "traveller": 4, "score": 10, "right": 2}
+{"t": 43.76, "event": "stamped", "traveller": 4, "color": "red", "x_mm": -2.8, "y_mm": -31.3, "score": 10, "right": 2}
+{"t": 48.94, "event": "citation", "traveller": 4, "stamps": ["red"], "reason": "applicant was clear for entry", "score": 10, "right": 2}
+{"t": 51.85, "event": "papers_arrive", "traveller": 5, "score": 10, "right": 2}
+{"t": 56.04, "event": "stamped", "traveller": 5, "color": "red", "x_mm": -0.1, "y_mm": -31.4, "score": 10, "right": 2}
+{"t": 61.24, "event": "citation", "traveller": 5, "stamps": ["red"], "reason": "applicant was clear for entry", "score": 5, "right": 2}
+{"t": 64.15, "event": "papers_arrive", "traveller": 6, "score": 5, "right": 2}
+{"t": 68.34, "event": "stamped", "traveller": 6, "color": "red", "x_mm": -2.6, "y_mm": -31.3, "score": 5, "right": 2}
+{"t": 73.54, "event": "judged_right", "traveller": 6, "stamps": ["red"], "score": 10, "right": 3}
+{"t": 73.54, "event": "shift_over", "citations": 3, "reason": "a clean shift needs every traveller judged right", "score": 10, "right": 3}

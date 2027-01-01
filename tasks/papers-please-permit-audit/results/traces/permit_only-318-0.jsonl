@@ -1,0 +1,31 @@
+{"t": 2.51, "event": "papers_arrive", "traveller": 1, "score": 0, "right": 0}
+{"t": 6.56, "event": "permit_uncovered", "traveller": 1, "score": 0, "right": 0}
+{"t": 12.19, "event": "passport_back", "traveller": 1, "score": 0, "right": 0}
+{"t": 17.62, "event": "stamped", "traveller": 1, "color": "green", "x_mm": 0.6, "y_mm": -31.4, "score": 0, "right": 0}
+{"t": 23.34, "event": "citation", "traveller": 1, "stamps": ["green"], "reason": "passport_expired admitted", "score": 0, "right": 0}
+{"t": 26.25, "event": "papers_arrive", "traveller": 2, "score": 0, "right": 0}
+{"t": 30.31, "event": "permit_uncovered", "traveller": 2, "score": 0, "right": 0}
+{"t": 35.97, "event": "passport_back", "traveller": 2, "score": 0, "right": 0}
+{"t": 40.82, "event": "stamped", "traveller": 2, "color": "red", "x_mm": -0.8, "y_mm": -31.4, "score": 0, "right": 0}
+{"t": 46.02, "event": "judged_right", "traveller": 2, "stamps": ["red"], "score": 5, "right": 1}
+{"t": 48.93, "event": "papers_arrive", "traveller": 3, "score": 5, "right": 1}
+{"t": 52.99, "event": "permit_uncovered", "traveller": 3, "score": 5, "right": 1}
+{"t": 58.69, "event": "passport_back", "traveller": 3, "score": 5, "right": 1}
+{"t": 64.08, "event": "stamped", "traveller": 3, "color": "green", "x_mm": -2.1, "y_mm": -31.5, "score": 5, "right": 1}
+{"t": 69.78, "event": "judged_right", "traveller": 3, "stamps": ["green"], "score": 10, "right": 2}
+{"t": 72.69, "event": "papers_arrive", "traveller": 4, "score": 10, "right": 2}
+{"t": 76.74, "event": "permit_uncovered", "traveller": 4, "score": 10, "right": 2}
+{"t": 82.37, "event": "passport_back", "traveller": 4, "score": 10, "right": 2}
+{"t": 87.22, "event": "stamped", "traveller": 4, "color": "red", "x_mm": -0.6, "y_mm": -31.4, "score": 10, "right": 2}
+{"t": 92.42, "event": "judged_right", "traveller": 4, "stamps": ["red"], "score": 15, "right": 3}
+{"t": 95.33, "event": "papers_arrive", "traveller": 5, "score": 15, "right": 3}
+{"t": 99.39, "event": "permit_uncovered", "traveller": 5, "score": 15, "right": 3}
+{"t": 105.05, "event": "passport_back", "traveller": 5, "score": 15, "right": 3}
+{"t": 109.88, "event": "stamped", "traveller": 5, "color": "red", "x_mm": -3.0, "y_mm": -31.3, "score": 15, "right": 3}
+{"t": 115.06, "event": "judged_right", "traveller": 5, "stamps": ["red"], "score": 20, "right": 4}
+{"t": 117.97, "event": "papers_arrive", "traveller": 6, "score": 20, "right": 4}
+{"t": 122.02, "event": "permit_uncovered", "traveller": 6, "score": 20, "right": 4}
+{"t": 127.65, "event": "passport_back", "traveller": 6, "score": 20, "right": 4}
+{"t": 133.1, "event": "stamped", "traveller": 6, "color": "green", "x_mm": -3.2, "y_mm": -31.3, "score": 20, "right": 4}
+{"t": 138.82, "event": "judged_right", "traveller": 6, "stamps": ["green"], "score": 25, "right": 5}
+{"t": 138.82, "event": "shift_over", "citations": 1, "reason": "a clean shift needs every traveller judged right", "score": 25, "right": 5}

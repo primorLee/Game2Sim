@@ -11,8 +11,8 @@ Each traveller who is judged right gives the same share of 100 points, and `comp
 3. [env/layout.py](env/layout.py) turns a seed into a shift and finds faults in it, [env/scene.py](env/scene.py) builds the desk in MuJoCo, and [env/world.py](env/world.py) runs it and watches what happens.
 4. [env/robot.py](env/robot.py) holds the skills that all plans share, and [policies/plans.py](policies/plans.py) the plans.
 5. [interface.py](interface.py) is the way in for a model: pictures and numbers come out, and tools go in. [by_tools.py](by_tools.py) plays a level through it.
-6. `results/trials.csv` will have a row for every trial of the four conditions, 80 seeds each. `results/extra.csv` will have five more conditions on the same seeds, for which the table of the Skill has no row. [extra.py](extra.py) plays them. Both are still to come, see [Results](#results).
-7. `results/rounds/` will hold recordings, and `results/machine.json` the computer that played the tables.
+6. `results/trials.csv` has a row for every trial of the four conditions, 80 seeds each. `results/extra.csv` has five more conditions on the same seeds, for which the table of the Skill has no row, and [extra.py](extra.py) plays them. See [Results](#results).
+7. `results/rounds/` holds recordings, `results/traces/` what happened in every trial, and `results/machine.json` the computer that played the tables.
 8. `results/first_rounds/` holds the single rounds on seeds 1 to 3 from the building of the task, with the numbers read from them. They are no result.
 9. [look/](look) dresses the level as a booth on a winter day, and [film.py](film.py) turns a recording into a video. Only pictures use them, and the trials never do.
 
@@ -72,7 +72,7 @@ python skills/game2sim/scripts/run_trials.py tasks/papers-please-permit-audit --
 python skills/game2sim/scripts/check_task.py tasks/papers-please-permit-audit
 ```
 
-The third command repeats one row of the table once it is there, and the fifth one the first row of `extra.csv`. On one core of a shared server with an AMD EPYC 9754, a winning round of seeds 1 to 3 took about 8 s. Every round leaves a recording in `recordings/`, which git ignores.
+The third command repeats one row of the table, and the fifth one the first row of `extra.csv`. On one core of a shared server with an AMD EPYC 9754, a winning round of seeds 1 to 3 took about 8 s. Every round leaves a recording in `recordings/`, which git ignores.
 
 Pictures of a round, and a video. Both need Python 3.12 or later, and the surfaces and props are another 42 MB:
 
@@ -86,10 +86,36 @@ python film.py results/rounds/win-307.npz --out downloads/win.mp4 --seconds 5
 
 ## Results
 
-**The tables have not been played yet.** So far only single rounds were played, on seeds 1, 2, and 3. They show that the parts work, and nothing more. They stand in [NOTES.md](NOTES.md#single-rounds-while-building).
-
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 127.94 | 30 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 78.97 | 14.38 | 57.29 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 78.97 | 30 | 100 |
+| Shortcut | `deny_all` | 0/16 | 0 | 73.46 | 15.31 | 59.38 |
+| Winning plan, new seeds | `win` | 64/64 | 0 | 127.78 | 30 | 100 |
+| Losing plan, new seeds | `lose` | 0/64 | 0 | 79.02 | 12.34 | 53.91 |
+| Losing plan, tested rule off, new seeds | `lose` | 64/64 | 0 | 79.02 | 30 | 100 |
+| Shortcut, new seeds | `deny_all` | 0/64 | 0 | 73.5 | 16.72 | 62.76 |
 <!-- /results -->
+
+Five more conditions, from `results/extra.csv`, on the same 80 seeds:
+
+| Condition | Plan | Rule off | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|---|
+| Shortcut, its rule off | `deny_all` | `no_false_denial` | 80/80 | 0 | 73.5 | 30 | 100 |
+| The best guess | `guess` | none | 2/80 | 0 | 76.1 | 13.5 | 57.71 |
+| Permit only | `permit_only` | none | 0/80 | 0 | 139.26 | 25 | 83.33 |
+| Both stamps on every passport | `both_stamps` | none | 0/80 | 0 | 106.58 | 16.44 | 62.08 |
+| All green | `approve_all` | none | 0/80 | 0 | 80.11 | 1.94 | 37.92 |
+
+All 720 trials were played once, on a Mac with an Apple M5 Pro, see [results/machine.json](results/machine.json). They took 20 minutes of processor time in all, and none of the processes that played them used more than 76 MB.
+
+- **What the table shows.** The two plans use the same skills, and differ in one thing: whether the robot lifts a passport that looks good. The plan that lifts it has a clean shift on all 80 seeds. The one that trusts it has none: it lets in two wrong travellers on 35 seeds, three on 32, and four on 13. Of these 218 travellers, 91 had another number on the permit, 79 another name, and 48 a permit that had run out. When nobody asks for the permit, the same losing plan has a clean shift on all 80
+- **The shortcut.** A red stamp for everybody turns away one to three people whose papers are in order, on every seed. Without the citation for that, it wins all 80 and reads nothing
+- **New seeds.** 316 to 379 were played by no robot before the table, and neither were 300 to 315
+- **Repeats.** On the Mac, 12 trials of the table were played again, its four conditions on seeds 300, 340, and 379, and all came out the same. Before the table, the Mac played all nine conditions on seeds 1, 2, and 3. Each of these 27 trials had the same events at the same times as on the server with its other kind of processor
+- **Rounds that end with the clock.** None
 
 ### How far guessing goes
 
@@ -97,12 +123,14 @@ Nothing on a passport tells whether the permit below it is wrong. Of the five tr
 
 | Permits looked at, of the five that matter | Shifts without a citation, worked out | Played |
 |---|---|---|
-| 0, the plan `guess` | 4 % | to come |
+| 0, the plan `guess` | 4 % | 2 of 80, or 2.5 % |
 | 1 | 8 % | not played |
 | 2 | 16 % | not played |
 | 3 | 32 % | not played |
 | 4 | 60 % | not played |
-| 5, the plan `win` | 100 % | to come |
+| 5, the plan `win` | 100 % | 80 of 80 |
+
+A player with a chance of 4 % wins 3.2 of 80 shifts, give or take 1.8 (one standard deviation), so 2 is no surprise. They were seeds 302 and 361, the same two that the rules alone predict. 80 rounds tell a chance only roughly: after 2 wins, anything between 0.3 and 8.7 % is plausible (95 % interval, Clopper and Pearson).
 
 A first version had five travellers, and there a good guess won 19 % of the shifts. So a single win proves little, and a policy has to win on nearly all seeds.
 
@@ -118,18 +146,18 @@ A first version had five travellers, and there a good guess won 19 % of the shif
 | Go by anything else in sight: names, cities, dates, the place in the row, how the papers lie | No group of travellers has more or fewer wrong permits than chance allows, on 5000 seeds |
 | See the permit from another side | No camera met a printed part of a covered permit in the rounds of `results/first_rounds/` |
 
-One weakness is left, and it needs the lifting: somebody who lifts every passport and compares name and number, but never reads the date on the permit, wins about 51 % of the shifts. Comparing only the name or only the number wins 9 %. So look at more than one seed before you say that a policy checks all of a permit.
+One weakness is left, and it needs the lifting: somebody who lifts every passport and compares name and number, but never reads the date on the permit, wins about half of the shifts. This is worked out from how the flaws are drawn, 50.4 %, and no robot has played it. By the rules alone, such a player would win 38 of the 80 seeds of the table. Comparing only the name or only the number would win 9 %. So look at more than one seed before you say that a policy checks all of a permit.
 
-- Videos: none published yet
-- Recordings: to come with the table, the winning and the losing trial of every seed from 300 to 379, 20 rows a second, in `results/rounds/`. [env/recording.py](env/recording.py) says what is in them. The seed and the version of the layout give back the shift, and the joint positions of a row give back every pose in it. Of the contacts, a recording keeps which things touch, and no points or forces
+- Videos and pictures: a win, 142 s, and a loss, 92 s, both on seed 307 and at real speed. The win stops for a few seconds after the first wrong permit and after the first right one, and the loss at each of its two citations. They are in [papers_please/](https://github.com/ChenYX24/game2sim-gate-media/tree/main/papers_please) of the author's repository for media
+- Recordings: the winning and the losing trial of every seed from 300 to 379, 20 rows a second, 160 files, 19.5 MB, in [results/rounds/](results/rounds). [env/recording.py](env/recording.py) says what is in them. The seed and the version of the layout give back the shift, and the joint positions of a row give back every pose in it. Of the contacts, a recording keeps which things touch, and no points or forces
 - What was checked in the original game, and what only in simulation: nothing was checked in the game for this task. The rules come from the pages in [RULES.md](RULES.md), and everything else was seen in simulation only
-- Checks that do not pass or do not apply, and why: there is no table yet, so none of the three can pass
+- Checks that do not pass or do not apply, and why: all of them pass
 - What was not tested: a comparison with the original game, a model or a learned policy, a real robot, and the check on GitHub
 
 ## Work record
 
 - Human hours: to be filled in by the author before this leaves draft
-- What an AI assistant did, and who verified it: Gemini, an AI assistant, wrote a first draft of the idea, and later checked the numbers, links, and wording of the proposal. Claude (Claude Opus 5.6, in Claude Code) read the sources, changed the plan, wrote the code, the tests, and these pages, played the first rounds on a server, and wrote the script that plays the tables and draws the pictures on a Mac. **No person has verified any of it yet**
+- What an AI assistant did, and who verified it: Gemini, an AI assistant, wrote a first draft of the idea, and later checked two versions of the proposal against the sources, the code, and the recordings of seeds 1 to 3. It has not checked the tables. Claude (Claude Opus 5.6, in Claude Code) read the sources, changed the plan, wrote the code, the tests, and these pages, played the first rounds on a server, and wrote the script that played the tables and drew the pictures on a Mac. **No person has verified any of it yet**
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed-and-why)
 - Help from the core team: none, apart from the Skill and its scripts
 - Known limits: the flaws are of five kinds, and a policy that always lifts and compares has solved the decision. Every shift asks for the same movements, so the level asks little of grasping. Our plans do not read from pictures, so nobody has shown yet that the letters can be read in them, although they look large enough
