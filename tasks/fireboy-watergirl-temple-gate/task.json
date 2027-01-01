@@ -1,0 +1,19 @@
+{
+  "id": "fireboy-watergirl-temple-gate",
+  "game": "Fireboy and Watergirl",
+  "part": "Two wheeled Franka Panda mobile manipulators cooperate across a three-chamber stone facility using spring floor buttons, a hinged gate lever, a pushed ballast crate, and matching crystal collection while avoiding asymmetric hazard basins",
+  "ability": "Cooperation",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 2},
+  "simulator": "Isaac Sim 5.1.0 with Isaac Lab 2.3.2",
+  "trial": "env.trial:run",
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "plans": {
+    "win": "cooperate_and_hold",
+    "lose": "rush_without_holding",
+    "shortcut": "cross_goo_bypass"
+  },
+  "tested_rule": "button_requires_hold",
+  "why_no_rule_off": "",
+  "prohibited_events": ["through_a_wall", "gate_wedged", "wrong_element_gem"],
+  "on_github": null
+}
