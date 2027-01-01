@@ -3,7 +3,7 @@
     python agent/play.py --seed 0          plays with the example below, which only looks and waits
 
 Write your own `decide(observation, history) -> (tool name, arguments)` and pass it to play(). The observation
-holds the instruction, the picture of a camera, the foods seen in it, and the numbers of the screen. The waiting
+holds the instruction, the picture of a camera, and the numbers of the screen (ticket, clock, patience, score, stove). The waiting
 clock of the customer runs while the tools act, not while the agent thinks, which the README says next to any result.
 """
 

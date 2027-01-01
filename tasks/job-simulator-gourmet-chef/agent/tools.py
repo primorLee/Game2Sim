@@ -4,8 +4,12 @@ A robot-use agent plays the round through these tools, as a player plays with th
 takes time in the simulation, and the waiting clock of the customer runs while it acts. A tool says what a
 person would notice, and never whether a grip holds or where a food lies. The agent has to look for itself.
 
-    look(camera)                   the picture of a camera (robot_head or player, 720 x 1280 RGB), the screen numbers,
-                                   and which foods can be seen in that picture, with the pixel where each one is
+    look(camera)                   the picture of a camera (robot_head or player, 720 x 1280 RGB) and the numbers of the
+                                   screen: the ticket, the waiting clock, the patience, the score, and whether the stove
+                                   is on. How done the patty is, what lies on the tray, and what the hand holds, the
+                                   model has to see in the picture: the patty is pink, brown, or black.
+                                   Tools(task, privileged=True) adds "seen", the foods in the picture with their pixels,
+                                   from a segmentation render. That is a separate, privileged track: report it as such
     go(place)                      drives to a place in front of a counter: start, pantry:0 .. pantry:5 (the six
                                    places of the pantry counter, from south to north), stove,
                                    pass:spot0 .. pass:spot3 (the four places of the tray), pass:bell
@@ -31,9 +35,9 @@ CAMERAS = ["robot_head", "player"]
 AT = 0.03            # m: how close the base has to stand to a place for the counter in front of it to count
 
 TOOLS = [
-    {"name": "look", "description": "Picture of a camera, robot_head (on the robot) or player (fixed, over the kitchen), the numbers on the screen "
-                                    "(ticket, waiting clock, patience, score, stove, patty doneness, what lies on the tray, what the hand holds), "
-                                    "and the foods that can be seen in the picture, each with its pixel [row, column] and size in pixels.",
+    {"name": "look", "description": "Picture of a camera, robot_head (on the robot) or player (fixed, over the kitchen), and the numbers on the screen: "
+                                    "the ticket, the waiting clock, the patience, the score, and whether the stove is on. "
+                                    "How done the patty is shows in its colour: pink raw, brown cooked, black burnt.",
      "input_schema": {"type": "object", "properties": {"camera": {"type": "string", "enum": CAMERAS}}}},
     {"name": "go", "description": "Drive to a place in front of a counter. pantry:0 to pantry:5 are the six places of the pantry counter, from south to north; "
                                   "stove stands at the griddle and its switch; pass:spot0 to pass:spot3 at the four places of the tray; pass:bell at the bell.",
@@ -74,8 +78,11 @@ def places(lay=None):
 
 
 class Tools:
-    def __init__(self, task, camera=(720, 1280)):
+    SCREEN = ("ticket", "waiting_s", "patience_s", "score", "stove")   # what the screen of the game may show
+
+    def __init__(self, task, camera=(720, 1280), privileged=False):
         self.task, self.sk, self.sim = task, task.skills, task.sim
+        self.privileged = privileged
         self.camera = camera
         self.places = places(task.layout)
         self._renderer = None
@@ -115,7 +122,10 @@ class Tools:
         r = self._renderer
         r.update_scene(self.sim.data, camera=camera)
         image = r.render()
-        # which foods the picture shows, as a detector on the picture would find them
+        screen = {k: hud[k] for k in self.SCREEN}
+        if not self.privileged:
+            return {"image": image, "camera": camera, **screen}
+        # the privileged track: which foods the picture shows, from the simulator's segmentation
         r.enable_segmentation_rendering()
         r.update_scene(self.sim.data, camera=camera)
         seg = r.render()
@@ -125,7 +135,7 @@ class Tools:
             rows, cols = np.nonzero((seg[:, :, 0] == g) & (seg[:, :, 1] == int(mujoco.mjtObj.mjOBJ_GEOM)))
             if len(rows):
                 seen[n] = {"pixel": [int(rows.mean()), int(cols.mean())], "pixels": int(len(rows))}
-        return {"image": image, "camera": camera, "seen": seen, **hud}
+        return {"image": image, "camera": camera, "seen": seen, **screen}
 
     def go(self, place):
         if place not in self.places:

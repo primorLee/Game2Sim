@@ -10,9 +10,9 @@ cooked, then burnt. The robot puts the food on the tray and rings the bell, and 
 
 # name: (number in the game, number here, unit, where it comes from)
 NUMBERS = {
-    "cook_s": (None, 25.0, "s", "own choice: seconds on the hot griddle until the patty is cooked. The game shows the change by colour and gives no number"),
+    "cook_s": (None, 25.0, "s", "own choice: seconds on the hot griddle until the patty is cooked. No source gives a number"),
     "burn_s": (None, 55.0, "s", "own choice: seconds on the hot griddle until the patty is burnt, 30 s after it is cooked"),
-    "patience_s": (None, 600.0, "s", "own choice: how long the customer waits for the order. The job has no visible clock"),
+    "patience_s": (None, 600.0, "s", "own choice: how long the customer waits for the order. The game has no time limits (RULES.md)"),
     "order_items": (None, 4, "items", "own choice: a bun, a patty, and two toppings"),
 }
 # rules that can be switched off for the second check, each with one line on what it does

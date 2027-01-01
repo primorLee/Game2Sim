@@ -1,22 +1,22 @@
 # Rules of Job Simulator, job-simulator-gourmet-chef
 
-In Job Simulator (Owlchemy Labs, 2016), robots of the future show a human what it was like to have a job. In the Gourmet Chef job the player stands in a restaurant kitchen, customers come to the counter and say what they want, and the player cooks it with the stove, the fridge, and the food at hand, and hands it over. This task keeps one order of one customer: a slider burger of a bun, a patty, and two toppings that the ticket names. The patty has to be cooked on the stove, and it burns if it stays there too long.
+In Job Simulator (Owlchemy Labs, 2016), robots of the future show a human what it was like to have a job. In the Gourmet Chef job the player stands in a restaurant kitchen, orders arrive on paper tickets, and the player cooks them with the stove, the fridge, and the food at hand, and serves a plate by ringing a bell. This task keeps one order of one customer: a slider burger of a bun, a patty, and two toppings that the ticket names. The patty has to be cooked on the stove, and it burns if it stays there too long.
 
-> **Sources are not verified.** The automated session that wrote this page could not open web pages: its requests were denied. The rules marked *source, unverified* come from memory of the game and of the pages listed under Sources. Before the pull request is marked ready, a person should open those pages, or play the job, and correct this table. Every number is an own choice, because the game shows doneness by colour and gives no number.
+> **How the sources were checked.** The session that built this task could not open web pages itself. A second assistant (Codex, with web search) looked up the job on 1 January 2027, and its report, with quotes, is summarised under Sources. No person has yet opened these pages or played the job for this task. Rules marked *source* rest on that report; rules marked *source, unverified* were not found in it. Every number is an own choice: no source gives a number for cooking or burning, and the game has no time limits or fail states.
 
 ## Rules
 
 | Rule | When this happens | This changes | In the game | Source | Here | Why it differs |
 |---|---|---|---|---|---|---|
-| R1 | A customer comes to the counter | The order is given | the customer says what it wants, and some orders name ingredients | source, unverified: [Gourmet Chef](https://jobsimulator.fandom.com/wiki/Gourmet_Chef) | a ticket: bun, patty, and two of cheese, tomato, lettuce, onion. The HUD shows it | A ticket is what a robot can read. Six pairs of toppings, chosen by the seed |
-| `stove_needs_switch` R2 | Food lies on a burner of the stove | It cooks only while the stove is switched on | the stove has knobs that turn the burners on | source, unverified: [Gourmet Chef](https://jobsimulator.fandom.com/wiki/Gourmet_Chef) | a flat griddle, switched by a push button on the stove. Each press toggles it | A button stands in for a knob, see Kept, changed, left out |
-| R3 | Raw food lies on the hot stove, touching the griddle and upright | It cooks, and its colour changes to brown | raw, then cooked | source, unverified: [Gourmet Chef](https://jobsimulator.fandom.com/wiki/Gourmet_Chef) | the patty is cooked after 25 s on the hot griddle, in total over all visits | Own choice of the time. One point, as a scored sub-goal |
-| `food_burns` R4 | Cooked food stays on the hot stove | It burns and turns black | cooked, then burnt | source, unverified: [Gourmet Chef](https://jobsimulator.fandom.com/wiki/Gourmet_Chef) | burnt after 55 s on the hot griddle, 30 s after it is cooked. There is one patty, so a burnt patty ends the round as failed | Own choice of the times, and of ending the round: the game lets the player go on and serve something else. **This is the tested rule** |
-| `exact_order` R5 | The robot rings the bell | The customer takes the tray and judges it | the customer reacts to what is handed over | source, unverified: [Gourmet Chef](https://jobsimulator.fandom.com/wiki/Gourmet_Chef) | accepted only with every item of the ticket on the tray and nothing else | Own choice: the game is lenient and often only comments. A benchmark needs a clear end |
-| `raw_rejected` R6 | The tray has a raw patty when the bell rings | The customer sends it back | — | own choice | order rejected, round failed | Makes cooking matter. The shortcut tests it |
+| R1 | A customer's order comes in | The order is given | orders come on paper slips from an order wheel, and a screen says what the current order needs. Sandwiches are among the dishes | source: [TIME](https://time.com/4259799/oculus-rift-virtual-reality-games/), [walkthrough](https://www.speedrun.com/job_simulator/guides/sx1gc), [achievement guide](https://achievementguides.com/guides/job-simulator) | a ticket: bun, patty, and two of cheese, tomato, lettuce, onion. The HUD shows it | One ticket per round. Six pairs of toppings, chosen by the seed |
+| `stove_needs_switch` R2 | Food lies on the stove | It cooks only while the stove is on | the stove has a heat dial ("Turn the stove dial up to full"), and food goes straight onto the stove or grill | source: [walkthrough](https://www.speedrun.com/job_simulator/guides/sx1gc) | a flat griddle, switched by a push button on the stove. Each press toggles it | A button stands in for the dial, see Kept, changed, left out |
+| R3 | Raw food lies on the hot stove, touching the griddle and upright | It cooks, and its colour changes to brown | food cooks on the stove | source: [walkthrough](https://www.speedrun.com/job_simulator/guides/sx1gc) | the patty is cooked after 25 s on the hot griddle, in total over all visits | Own choice of the time. One point, as a scored sub-goal |
+| `food_burns` R4 | Cooked food stays on the hot stove | It burns and turns black | food can burn: a reviewer "made sure that the ingredients weren't burnt", and a robot chef comments on overcooked food. Kitchen fires happen and there is an extinguisher. That burnt food turns black was not found | source: [review](https://wegotthiscovered.com/gaming/job-simulator-review/), [walkthrough](https://www.speedrun.com/job_simulator/guides/sx1gc) | burnt after 55 s on the hot griddle, 30 s after it is cooked. There is one patty, so a burnt patty ends the round as failed | Own choice of the times, of the colour, and of ending the round: the game has no fail states. **This is the tested rule** |
+| `exact_order` R5 | The robot rings the bell | The customer takes the tray and judges it | plated food is served by ringing the bell. Orders name ingredients, but players may choose others, and a routine rejection of wrong food was not found | source: [walkthrough](https://www.speedrun.com/job_simulator/guides/sx1gc), [Giant Bomb](https://wiki-origin.giantbomb.com/wiki/Games/Job_Simulator_The_2050_Archives) | accepted only with every item of the ticket on the tray and nothing else | Own choice: the game is lenient. A benchmark needs a clear end |
+| `raw_rejected` R6 | The tray has a raw patty when the bell rings | The customer sends it back | not found | own choice | order rejected, round failed | Makes cooking matter. The shortcut tests it |
 | R7 | An item of the ticket is put on the tray | One point, once per item | — | own choice | 1 point each, 4 in all | Scored sub-goals, as the Skill asks |
-| R8 | The customer accepts the order | One point, and the round is won | the customer leaves happy, the next one comes | source, unverified: [Job Simulator](https://en.wikipedia.org/wiki/Job_Simulator) | 1 point, completed | One order per round |
-| `customer_patience` R9 | 600 s have passed without a served order | The customer leaves, the round times out. A bell in the same step is too late | the job has no clock that ends it | own choice | 600 s, a timeout | So that every trial ends. The winning plan needs about 205 s |
+| R8 | The customer accepts the order | One point, and the round is won | the next task of the job follows | source, unverified | 1 point, completed | One order per round |
+| `customer_patience` R9 | 600 s have passed without a served order | The customer leaves, the round times out. A bell in the same step is too late | "No time limits or fail states" (the developers) | source: [GDC 2017 talk, p. 31](https://media.gdcvault.com/gdc2017/Presentations/Schwartz_Spatial%20Storytelling.pdf#page=31), [PC Gamer](https://www.pcgamer.com/12-awesome-new-valve-htc-vive-demos-we-played/) | 600 s, a timeout | Own choice, so that every trial ends. The winning plan needs about 205 s |
 
 A winning round earns 6 points: four items on the tray, the cooked patty, and the served order, a benchmark score of 100. The losing plan earns 2 before its patty burns (33.3), and the shortcut 4 (66.7).
 
@@ -26,12 +26,12 @@ A winning round earns 6 points: four items on the tray, the cooked patty, and th
 |---|---|---|
 | Orders of customers at the counter | Kept, as one ticket per round | One order is the part of the catalog |
 | Cooking on the stove, raw to cooked to burnt | Kept | The decision of the task: stay at the stove or leave it |
-| Knobs of the stove | Changed: a push button that toggles the griddle | Turning a knob with a two-finger gripper is a task of its own |
-| Pans | Left out: the patty lies on a flat griddle | Handling a pan with food in it is left for another task |
+| The heat dial of the stove | Changed: a push button that toggles the griddle | Turning a dial with a two-finger gripper is a task of its own |
+| Pots and the pot setting of the stove | Left out: the patty lies on a flat griddle, as food lies on the stove or grill in the game | Soup and pots are other tasks of the job |
 | Stacking a burger in the hand, the bread that closes it | Changed: the items lie side by side on a tray | Stacking soft food is not the decision of this task |
-| Fridge, microwave, sink, and other jobs of the kitchen | Left out. A fridge and a sink are in the scene, not used | One part only |
+| Fridge, microwave, sink, fires and the extinguisher, and the other dishes | Left out. A fridge and a sink are in the scene, not used | One part only |
 | Throwing food, the humour of the robots | Left out | — |
-| The voices and faces of the customers | Changed: a ticket on the HUD, and a bell to serve | The robot reads the ticket. The bell says "ready" as handing over does |
+| The tickets, the screen, and the bell | Kept: the ticket is on the HUD, and the bell is a push button | The robot reads the ticket |
 
 ## Scoring, start, and end
 
@@ -52,17 +52,24 @@ Serving a raw patty. In the game a player may hand over anything; here the custo
 
 ## Plans
 
-| Plan | What it does | Result in the game | Rounds played |
+| Plan | What it does | Result in the game (here: in the simulation, the game was not played) | Rounds played |
 |---|---|---|---|
-| Winning | Switches the stove on, lays the patty on the griddle, waits next to it until it is cooked, puts it on the tray, then fetches the bun and the two toppings of the ticket, and rings the bell | order accepted, 6 points, 204 to 208 s | 16 seeds of the table and 16 new seeds, all won |
-| Losing | The same, except that it leaves the patty on the griddle and fetches the bun and the toppings meanwhile | the patty burns at 96 to 101 s while the robot is away, 2 points. With `food_burns` off: accepted in all 16 | 16 seeds, all lost |
-| Shortcut | Does not switch on the stove: it puts the raw patty on the tray with the rest and rings the bell | order rejected, 4 points. With `raw_rejected` off it completes, with `served_raw` in the trace (`results/extra/shortcut-off-raw_rejected-1.jsonl`) | 16 seeds, all lost |
+| Winning | Switches the stove on, lays the patty on the griddle, waits next to it until it is cooked, puts it on the tray, then fetches the bun and the two toppings of the ticket, and rings the bell | simulation: order accepted, 6 points, 204 to 208 s | 16 seeds of the table and 16 new seeds, all won |
+| Losing | The same, except that it leaves the patty on the griddle and fetches the bun and the toppings meanwhile | simulation: the patty burns at 96 to 101 s while the robot is away, 2 points. With `food_burns` off: accepted in all 16 | 16 seeds, all lost |
+| Shortcut | Does not switch on the stove: it puts the raw patty on the tray with the rest and rings the bell | simulation: order rejected, 4 points. With `raw_rejected` off it completes, with `served_raw` in the trace (`results/extra/shortcut-off-raw_rejected-1.jsonl`) | 16 seeds, all lost |
 
 ## Not found, or sources disagree
 
-The session could not open any web page, so no rule here was checked against a source during the build. From memory: how exactly customers in the Gourmet Chef job judge food, whether raw or burnt food is refused, and how many seconds cooking and burning take. Assumed instead: a strict customer, and the times in the table above, all marked own choice.
+Not found in the report of the web search: whether burnt food turns black, smokes, or catches fire by itself; whether customers refuse raw, burnt, or wrong food; any numbers for cooking or burning; a count of burners or pans. Assumed instead: a strict customer, a black burnt patty, and the times in the table above, all marked own choice. The sources agree that the game has no time limits or fail states, so the patience, the failed order, and the ended round are own changes for a benchmark.
 
 ## Sources
 
-- [Job Simulator, Wikipedia](https://en.wikipedia.org/wiki/Job_Simulator): the game, its four jobs, and its premise. Not opened during the build.
-- [Gourmet Chef, Job Simulator Wiki](https://jobsimulator.fandom.com/wiki/Gourmet_Chef): the kitchen and its tasks. Not opened during the build.
+Found by a web search of a second assistant (Codex) on 1 January 2027, with quotes in its report. Not yet opened by a person.
+
+- [Walkthrough of Job Simulator, speedrun.com](https://www.speedrun.com/job_simulator/guides/sx1gc): tickets, the stove dial, food on the stove or grill, the sandwich and steak tasks, fires and the extinguisher, serving by ringing the bell, a robot chef's comment on overdone food.
+- [TIME, prerelease demo](https://time.com/4259799/oculus-rift-virtual-reality-games/): "Snatch slips of paper off an order wheel".
+- [Achievement guide](https://achievementguides.com/guides/job-simulator): "The screen always tells you what the current order needs".
+- [Review, We Got This Covered](https://wegotthiscovered.com/gaming/job-simulator-review/): "made sure that the ingredients weren't burnt".
+- [GDC 2017, Schwartz, Spatial Storytelling, p. 31](https://media.gdcvault.com/gdc2017/Presentations/Schwartz_Spatial%20Storytelling.pdf#page=31): "No time limits or fail states".
+- [Giant Bomb](https://wiki-origin.giantbomb.com/wiki/Games/Job_Simulator_The_2050_Archives): players may choose any toppings within reach for the pizza.
+- [Job Simulator, Wikipedia](https://en.wikipedia.org/wiki/Job_Simulator): the game and its jobs.

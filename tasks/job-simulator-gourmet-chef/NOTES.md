@@ -33,7 +33,7 @@ This task reuses the robot, the controller, the skills, and the recorder of our 
 
 ## Open
 
-- Verify every rule marked *source, unverified* in RULES.md against the game or its wiki.
+- Open the sources of RULES.md, which a second assistant found, or play the job, and check the rules marked *source*.
 - Let a model play through `agent/tools.py`.
 - More levels: two orders at once on two burners, a second customer, a pan.
 
@@ -41,7 +41,7 @@ This task reuses the robot, the controller, the skills, and the recorder of our 
 
 - The first corner pictures had wall tiles drawn as stripes: MuJoCo lays a 2d texture through the x-y plane of a box. The walls are now turned boxes, as in our earlier task.
 - The first button cap rested on the counter, so pressing it pushed into the counter. The cap now stands its travel above the collar.
-- Web pages could not be opened in the session, so the rules could not be checked against sources.
+- Web pages could not be opened in the session, and a research subagent was denied too. Codex, which can search the web, found the sources of RULES.md afterwards. Its first try failed because it was started outside a git folder.
 - The action labels of the recording were overwritten by the waits and moves inside each skill, so a recording showed only driving, reaching, tucking, and waiting. Each skill now passes its own label down.
 - The head camera on the mast saw mostly the arm. It now sits 1.42 m high and looks down over the arm.
 - The first review (Codex, read only, `logs` of the session) found, with synthetic inputs to the trial callback: food held 5 mm above the hot griddle cooked, because heat needed only the height; an item that the fingers closed on again still counted on the tray, and the tray kept an item for 0.3 s after it left; the bell was judged before the clock of the step advanced; the layouts needed numpy, so the tests without the simulator failed; there was no trace of the shortcut with its rule off; and the own points were reported as the score of the game. All were fixed: heat now needs a contact with the griddle, the tray lets go at once, the clock advances first, the layouts use the standard library, the shortcut with `raw_rejected` off is in `results/extra/`, and the points are the benchmark score. Tests were added for the first three, and all trials were played again. The first trials had passed all three checks in spite of these faults.

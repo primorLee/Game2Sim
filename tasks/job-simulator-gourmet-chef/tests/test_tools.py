@@ -17,9 +17,12 @@ class ToolsOnly(unittest.TestCase):
         from env.trial import Task
 
         task = Task(0)
-        tools = Tools(task, camera=(180, 320))
+        tools = Tools(task, camera=(180, 320), privileged=True)     # the test uses "seen" to check the camera
         self.assertEqual({t["name"] for t in TOOLS}, {"look", "go", "pick", "place_on_griddle", "place_on_tray", "press", "release", "wait"})
         self.assertIn("error", tools.call("go", {"where": "stove"}))
+        plain = Tools(task, camera=(180, 320)).call("look", {"camera": "player"})
+        for secret in ("seen", "patty", "on_tray", "holding"):
+            self.assertNotIn(secret, plain)     # only the picture and the screen of the game
         seen = tools.call("look", {"camera": "player"})
         self.assertEqual(seen["image"].shape, (180, 320, 3))
         self.assertEqual(seen["ticket"], ["bun", "patty", "cheese", "tomato"])
