@@ -11,7 +11,7 @@ import mujoco
 import numpy as np
 
 from env.detect import CELL_M, Crate, Held, Together
-from env.level import HANDLES, before_door, make, shut, way
+from env.level import HANDLES, before_door, in_the_way, make, shut, way
 from env.robot import CARRY, CONTROL_S, LEAN, Robot, wrap
 from env.rules import Game
 from env.scene import BAR, BAR_Z, DOOR_AT, DOOR_BAR_Z, DOOR_HALF, DOOR_WAY, WIDTH, build, downward
@@ -22,7 +22,8 @@ TIP = 0.435  # the fingertips in front of the middle of the base while it pushes
 REACH = 0.5 + WIDTH / 2 + BAR  # from the base to the crate with the hand on the handle
 
 
-DOING = ("nothing", "walk", "open", "push", "pull")  # the action in progress, as the recording counts it
+DOING = ("nothing", "walk", "open", "push", "pull", "drive", "hand", "grip", "wait")  # the action in progress, as the recording counts it
+RECORDINGS = Path(__file__).resolve().parents[1] / "recordings"
 
 
 class Over(Exception):
@@ -36,6 +37,7 @@ class World:
         self.pull = HANDLES if "no pulling" in self.game.off else ()
         self.m = build(self.whole)
         self.ids = [self.m.body(f"crate{i}").id for i in range(crates)]
+        self._robot = self.m.body_rootid[self.m.body("base").id]
         self.touched, self.rows, self._ticks, self.doing = set(), [] if record else None, 0, "nothing"
         self.robot = Robot(self.m, self.whole.man, self._after_tick)
         self.d = self.robot.d
@@ -95,11 +97,10 @@ class World:
         for a, b in self.d.contact.geom:
             for crate, other in ((a, b), (b, a)):
                 body = self.m.geom_bodyid[other]
-                if self.m.geom_bodyid[crate] in self.ids and body and body not in self.ids:
+                if self.m.geom_bodyid[crate] in self.ids and self.m.body_rootid[body] == self._robot:
                     self.touched.add(self.m.body(body).name)
                     touching |= 1 << self.ids.index(self.m.geom_bodyid[crate])
-        if self.rows is not None:
-            self.rows.append((np.r_[self.d.time, self.d.qpos].astype(np.float32), self.d.ctrl.astype(np.float32), touching, game.score, DOING.index(self.doing)))
+        # The door counts as open when it has slid nearly all the way. A crate would already fit past it from 0.77 m on.
         change = self._opened.step(WATCH_S, self.d.qpos[self._slid] > 0.9 * DOOR_WAY)
         if change:
             self.door_open = change == "began"
@@ -115,6 +116,8 @@ class World:
             if change:
                 game.happen("stored" if change == "began" else "left its place", crate=i, place=p)
         self._before = places
+        if self.rows is not None:  # after the events of this moment, so that the score holds them
+            self.rows.append((np.r_[self.d.time, self.d.qpos].astype(np.float32), self.d.ctrl.astype(np.float32), touching, game.score, DOING.index(self.doing)))
 
     # skills
     def play(self, steps):
@@ -147,9 +150,13 @@ class World:
         return None if self.robot.drive(x + way[0], y + way[1], near=0.02) else "its way was blocked"
 
     def open_door(self):
-        """Walks to the door, shuts the fingers on its handle, and slides it aside. Returns False when something went wrong."""
+        """Walks to the door, shuts the fingers on its handle, and slides it aside. An open door needs no work. Returns False when something went wrong."""
+        if self.door_open:
+            return True
         steps = way(self.level, self.crates, self.man, before_door(self.whole))
         fault = "it could not get to the door" if steps is None else None
+        if in_the_way(self.whole, map(self.place, range(len(self.ids)))):
+            fault = "a crate stands in front of the door"
         if not fault:
             if not self.play(steps):
                 return False
@@ -173,13 +180,15 @@ class World:
             return "the handle of the door was out of reach"
         robot.grip = 0.0
         robot.wait(0.6)
-        slid = robot.drive(bar - 0.5, to, speed=0.3, near=0.012)
+        robot.drive(bar - 0.5, to, speed=0.3, near=0.012)
         robot.grip = 255.0
         robot.wait(0.5)
         if not robot.drive(clear, to, near=0.02):
             return "it could not back off from the door"
         self._lower()
-        return None if slid and self.door_open and robot.drive(x - 1, to, near=0.02) else "the door did not open"
+        if not self.door_open:
+            return "the door did not open"
+        return None if robot.drive(x - 1, to, near=0.02) else "the door is open, but it could not get beside the doorway"
 
     def _push(self, i, way, count):
         """The open fingers push on the middle of the face behind the crate."""
@@ -253,12 +262,11 @@ class World:
         """The whole trial, 20 times a second, for videos and for finding faults. Git ignores this folder.
 
         rows: the time and all joints, those of the crates are their poses. names: what stands in which column. control: what the motors get.
-        touching: one bit for each crate that the robot touches. score, doing: a number of `actions`. events: the trace, as JSON."""
+        touching: one bit for each crate that the robot touches. score: that of the game. doing: a number of `actions`. events: the trace, as JSON."""
         if self.rows:
-            folder = Path(__file__).resolve().parents[1] / "recordings"
-            folder.mkdir(exist_ok=True)
+            RECORDINGS.mkdir(exist_ok=True)
             rows, control, touching, score, doing = (np.array(part) for part in zip(*self.rows))
             names = ["time"] + [f"{self.m.joint(j).name or self.m.body(self.m.jnt_bodyid[j]).name}.{k}" for j in range(self.m.njnt)
                                 for k in range({0: 7, 1: 4}.get(int(self.m.jnt_type[j]), 1))]
-            np.savez_compressed(folder / f"{name}.npz", rows=rows, names=names, control=control, motors=[self.m.actuator(i).name for i in range(self.m.nu)],
+            np.savez_compressed(RECORDINGS / f"{name}.npz", rows=rows, names=names, control=control, motors=[self.m.actuator(i).name for i in range(self.m.nu)],
                                 touching=touching.astype(np.uint8), score=score, doing=doing.astype(np.uint8), actions=DOING, events=json.dumps(self.game.events))

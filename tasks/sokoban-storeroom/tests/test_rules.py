@@ -132,6 +132,23 @@ class Plans(unittest.TestCase):
             self.assertTrue(board.open_door())
             self.assertIsNotNone(level.way(board.level, board.crates, board.man, {board.level.places[0]}))
 
+    def test_the_door_stays_shut_while_a_crate_stands_in_front_of_it(self):
+        for seed in SEEDS:
+            x, y = level.make(seed).places[0]
+            slide = level.make(seed).slide
+            for cell, opens in (((x - 1, y), False), ((x - 1, y + slide), False), ((x - 1, y - slide), True), ((x - 2, y), True)):
+                board = Board(seed)
+                board.man, board.crates = (0, 0) if cell != (0, 0) else (0, 1), (cell, *board.crates[1:])
+                self.assertEqual((board.open_door(), board.door_open), (opens, opens))
+                self.assertNotIn(board.man, board.crates)
+
+    def test_an_open_door_moves_nobody(self):
+        board = Board(7000)
+        self.assertTrue(board.open_door())
+        board.man = (0, 0)
+        self.assertTrue(board.open_door())
+        self.assertEqual((board.man, [event["event"] for event in board.game.events]), ((0, 0), ["door opened"]))
+
     def test_the_board_reports_pulls_and_empty_places(self):
         board = play(nearest_first, 7000, off=["no pulling"])
         told = [event["event"] for event in board.game.events]

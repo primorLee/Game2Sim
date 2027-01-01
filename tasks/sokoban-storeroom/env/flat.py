@@ -1,6 +1,6 @@
 """The level as a board: every move works at once. The plans run here by the rules alone."""
 
-from env.level import HANDLES, before_door, make, moved, shut, way
+from env.level import HANDLES, before_door, in_the_way, make, moved, shut, way
 from env.rules import Game
 
 
@@ -16,7 +16,11 @@ class Board:
         return self.whole if self.door_open else shut(self.whole)
 
     def open_door(self):
-        """Walks to the door and slides it open. Afterward the robot stands beside the doorway."""
+        """Walks to the door and slides it open. Afterward the robot stands beside the doorway. An open door needs no work."""
+        if self.door_open:
+            return True
+        if in_the_way(self.whole, self.crates):
+            return False
         steps = way(self.level, self.crates, self.man, before_door(self.whole))
         if steps is None or not self.play(steps):
             return False

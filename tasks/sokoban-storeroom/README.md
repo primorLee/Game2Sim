@@ -68,7 +68,7 @@ cd tasks/sokoban-storeroom
 python -m env.tools 800
 ```
 
-This starts a trial and reads one call per line, such as `{"tool": "open_door"}` or `{"tool": "push", "direction": "east", "cells": 2}`. After every call it answers with one line of JSON: what happened, the score, the cells of crates, places, and robot, and the path of a picture from the camera of the robot. `{"tool": "help"}` lists the tools. The picture needs OpenGL.
+This starts a trial and reads one call per line, such as `{"tool": "open_door"}` or `{"tool": "push", "direction": "east", "cells": 2}`. After every call it answers with one line of JSON: what happened, the score, the cells of crates, places, and robot, and the path of a picture from the camera of the robot. `{"tool": "help"}` lists the tools. The picture needs OpenGL. When the input ends, the recording is in `recordings/model-800.npz`, and `tools/video.py model 800 out.mp4` makes a video of it.
 
 ## Results
 

@@ -7,6 +7,7 @@ The picture is written to recordings/eye.png after every call. {"tool": "help"} 
 """
 
 import json
+import math
 import os
 import struct
 import sys
@@ -14,6 +15,8 @@ import zlib
 from pathlib import Path
 
 from env.level import HANDLES, Move, moves
+
+RECORDINGS = Path(__file__).resolve().parents[1] / "recordings"
 
 WAYS = {"east": (1, 0), "west": (-1, 0), "north": (0, 1), "south": (0, -1)}
 HELP = {
@@ -27,6 +30,13 @@ HELP = {
     "grip": "open: true or false",
     "wait": "seconds",
 }
+
+
+def number(given):
+    """A number that a base or a hand can go to. JSON in Python also knows NaN and Infinity, and one of them in a motor spoils the trial."""
+    if not math.isfinite(float(given)):
+        raise ValueError(f"{given} is not a number to work with")
+    return float(given)
 
 
 class Tools:
@@ -53,14 +63,17 @@ class Tools:
         self._renderer.update_scene(self.world.d, camera="robot")
         return self._renderer.render()
 
-    def call(self, tool, **given):
+    def call(self, tool, /, **given):
         """Uses one tool and returns what happened in words. When the trial ends in the middle of it, env.world.Over goes on to the caller."""
-        if tool not in HELP:
+        if not isinstance(tool, str) or tool not in HELP:
             return "no such tool, there are " + ", ".join(HELP)
         try:
+            self.world.doing = tool if tool in ("drive", "hand", "grip", "wait") else "nothing"  # the others say it themselves
             return getattr(self, "_" + tool)(**given) or "done"
         except (TypeError, KeyError, ValueError) as error:
             return f"these arguments do not fit: {error}. {tool} takes {HELP[tool]}"
+        finally:
+            self.world.doing = "nothing"
 
     def _look(self):
         return None
@@ -75,9 +88,9 @@ class Tools:
         return self._steps("pull", direction, cells)
 
     def _steps(self, kind, direction, cells):
-        world, way = self.world, WAYS[direction]
+        world, way, cells = self.world, WAYS[direction], int(number(cells))
         crates, man, steps = world.crates, world.man, []
-        for _ in range(int(cells)):
+        for _ in range(cells):
             found = next(((m, *after) for m, *after in moves(world.level, crates, man, HANDLES) if (m.kind, m.direction) == (kind, way)), None)
             if found is None:
                 break
@@ -87,26 +100,26 @@ class Tools:
             return f"not possible: no {kind} to the {direction} from here"
         if not world.play(steps):
             return world.game.events[-1].get("reason", "it went wrong")
-        return None if len(steps) == int(cells) else f"only {len(steps)} of {cells} cells were possible"
+        return None if len(steps) == cells else f"only {len(steps)} of {cells} cells were possible"
 
     def _open_door(self):
         return None if self.world.open_door() else self.world.game.events[-1].get("reason", "it went wrong")
 
     def _drive(self, x, y, yaw):
-        return None if self.world.robot.drive(float(x), float(y), float(yaw)) else "it did not arrive"
+        return None if self.world.robot.drive(number(x), number(y), number(yaw)) else "it did not arrive"
 
     def _hand(self, forward, height, lean=20):
         from env.scene import downward
 
         robot = self.world.robot
-        return None if robot.move_hand([robot.local(float(forward), float(height))], downward(robot.base()[2], float(lean)), 1.5) else "out of reach"
+        return None if robot.move_hand([robot.local(number(forward), number(height))], downward(robot.base()[2], number(lean)), 1.5) else "out of reach"
 
     def _grip(self, open):
         self.world.robot.grip = 255.0 if open else 0.0
         self.world.robot.wait(0.6)
 
     def _wait(self, seconds):
-        self.world.robot.wait(min(float(seconds), 600.0))
+        self.world.robot.wait(min(number(seconds), 600.0))
 
 
 def write_png(path, pixels):
@@ -123,32 +136,34 @@ def main(seed):
     from env.world import Over, World
 
     tools = Tools(World(int(seed), longest_s=LONGEST_S))
-    picture = Path(__file__).resolve().parents[1] / "recordings" / "eye.png"
+    picture = RECORDINGS / "eye.png"
     picture.parent.mkdir(exist_ok=True)
 
     def answer(said):
         write_png(picture, tools.eye())
         print(json.dumps({"said": said, "picture": str(picture), **tools.state()}), flush=True)
 
-    answer("the trial begins")
-    for line in sys.stdin:
-        if not line.strip():
-            continue
-        try:
-            call = json.loads(line)
-            tool = call.pop("tool")
-        except (ValueError, KeyError, AttributeError, TypeError):
-            answer('a call looks like {"tool": "walk", "direction": "east"}')
-            continue
-        if tool == "help":
-            print(json.dumps(HELP), flush=True)
-            continue
-        try:
-            answer(tools.call(tool, **call))
-        except Over:
-            answer("the trial is over")
-            break
-    tools.world.save(f"model-{seed}")
+    try:
+        answer("the trial begins")
+        for line in sys.stdin:
+            if not line.strip():
+                continue
+            try:
+                call = json.loads(line)
+                tool = call.pop("tool")
+            except (ValueError, KeyError, AttributeError, TypeError):
+                answer('a call looks like {"tool": "walk", "direction": "east"}')
+                continue
+            if tool == "help":
+                print(json.dumps(HELP), flush=True)
+                continue
+            try:
+                answer(tools.call(tool, **call))
+            except Over:
+                answer("the trial is over")
+                break
+    finally:  # whatever ends the loop, the trial leaves its recording
+        tools.world.save(f"model-{seed}")
 
 
 if __name__ == "__main__":

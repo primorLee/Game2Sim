@@ -66,6 +66,12 @@ def before_door(level):
     return {(x - 2, y), (x - 1, y + 1), (x - 1, y - 1)}
 
 
+def in_the_way(level, crates):
+    """Whether a crate stands where the robot works at the door: in front of its handle, or where the robot ends. Takes cells and meters."""
+    x, y = level.places[0]
+    return any(abs(a - (x - 1)) < 0.8 and -0.65 < (b - y) * level.slide < 1.65 for a, b in crates)
+
+
 def moves(level, crates, man, pull=()):
     """Every legal move: what it is, and the crates and the man after it. A crate behind the man may come along in the directions of pull."""
     for dx, dy in DIRECTIONS:

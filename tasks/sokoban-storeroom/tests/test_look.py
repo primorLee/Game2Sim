@@ -37,6 +37,26 @@ class Look(unittest.TestCase):
                 if isinstance(a, np.ndarray) and not field.startswith(DRAWN):
                     np.testing.assert_array_equal(a, b, field)
 
+    def test_no_goods_stand_in_a_wall(self):
+        import mujoco
+        import numpy as np
+
+        from env.level import make
+        from env.scene import build
+
+        for seed in range(12):  # with the longest and the shortest aisles to each side
+            model = build(make(seed))
+            walls = np.array([model.geom_pos[g] for g in range(model.ngeom) if model.geom(g).name.startswith("wall_")])
+            goods = [g for g in range(model.ngeom) if model.geom_type[g] == 7 and model.mesh(model.geom_dataid[g]).name in ("look_racks", "look_wood", "look_drums", "look_cartons")]
+            self.assertEqual(len(goods), 4)
+            for g in goods:
+                mesh, turn = model.geom_dataid[g], np.empty(9)
+                mujoco.mju_quat2Mat(turn, model.geom_quat[g])
+                first = model.mesh_vertadr[mesh]
+                points = model.mesh_vert[first:first + model.mesh_vertnum[mesh]] @ turn.reshape(3, 3).T + model.geom_pos[g]
+                inside = (np.abs(points[:, None] - walls[None]) < 0.499).all(2).any()
+                self.assertFalse(inside, (seed, model.mesh(mesh).name))
+
 
 if __name__ == "__main__":
     unittest.main()
