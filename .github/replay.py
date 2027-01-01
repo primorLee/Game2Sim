@@ -104,23 +104,30 @@ def play(folder):
         faults.append("A policy that does nothing completes the level.")
 
     rows, plans = trials.read_rows(place / "results" / "trials.csv"), trials.conditions_of(task)
-    jobs = list(dict.fromkeys((row["condition"], row["seed"]) for row in rows if row["condition"] in plans))
+    wanted = [row for row in rows if row["condition"] in plans]
+    crashed = [f"{row['condition']} seed {row['seed']}" for row in wanted if trials.crashed(row)]
+    wrong = [f"{row['condition']} seed {row['seed']}" for row in wanted if not trials.crashed(row) and row["plan"] != plans[row["condition"]][0]]
+    jobs = list(dict.fromkeys((row["condition"], row["seed"]) for row in wanted if not trials.crashed(row) and row["plan"] == plans[row["condition"]][0]))
     with ThreadPoolExecutor(os.cpu_count()) as pool:  # every trial has a process of its own, so a simulator that dies takes no other trial with it
         told = list(pool.map(lambda job: run("--replay", "--endings", "--only", job[0], "--seeds", job[1]), jobs))
     ends = [re.search(END, text) for text in told]
     count = lambda *groups: sum(int(end[at]) for end in ends if end for at in groups if end[at] and end[at] != "none")
     played, changed, ended = count(1, 3), count(2), count(4)
     broken = [f"{condition} seed {seed}" for (condition, seed), end in zip(jobs, ends) if not end]
+    if crashed:
+        faults.append(f"{trials.few(crashed)} crashed in results/trials.csv and cannot be replayed.")
+    if wrong:
+        faults.append(f"{trials.few(wrong)} in results/trials.csv used another plan than task.json.")
     if broken:
         faults.append(f"{trials.few(broken)} broke off. The log says why.")
     if ended:
         faults.append(f"{ended} of {played} trials ended in another way than in the table.")
-    if not played and not broken:
+    if not played and not broken and not crashed and not wrong:
         faults.append("results/trials.csv holds no trial of the plans in task.json.")
 
     more = []
     if played and not ended:
-        more.append(f"**{'' if broken else 'All '}{played} trials ended as in the table.** "
+        more.append(f"**{'' if broken or crashed or wrong else 'All '}{played} trials ended as in the table.** "
                     + (f"{changed} gave other numbers, which can happen on another processor." if changed else "Every number is the same."))
     took = time.time() - began
     more += ["", *([] if idle[1] == "crashed" else [f"- A policy that does nothing: {idle[1]}, {idle[2]}"]),

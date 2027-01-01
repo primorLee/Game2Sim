@@ -348,6 +348,15 @@ class Scripts(unittest.TestCase):
         self.assertIn("**2 trials ended as in the table.**", page, "the others are played all the same")
         self.swap("policies/plans.py", "    return iter(1)", "    world.parcels = dict.fromkeys(world.parcels, LOADING)\n    return iter(())")
         self.assertIn("**A policy that does nothing completes the level.**", self.github("play", self.toy)[2])
+        rows = trials.read_rows(self.toy / "results" / "trials.csv")
+        rows[0]["completed"] = ""
+        rows[1]["plan"] = "stale_plan"
+        trials.write_rows(self.toy / "results" / "trials.csv", rows)
+        code, _, page, _ = self.github("play", self.toy)
+        self.assertNotEqual(code, 0)
+        self.assertIn("**win seed 0 crashed in results/trials.csv and cannot be replayed.**", page)
+        self.assertIn("**win seed 1 in results/trials.csv used another plan than task.json.**", page)
+        self.assertNotIn("All 1 trials ended as in the table", page)
         shutil.rmtree(self.toy / "results")
         self.assertIn("**results/trials.csv holds no trial of the plans in task.json.**", self.github("play", self.toy)[2])
         self.swap("env/trial.py", "import math\n", "import math\nimport a_simulator_that_nobody_installed\n")
