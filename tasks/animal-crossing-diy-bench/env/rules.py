@@ -13,7 +13,7 @@ NUMBERS: Dict[str, Tuple[Optional[float], float, str, str]] = {
     "button_press_m": (None, 0.012, "m", "own choice, downward plunger travel on DIY craft button"),
     "tree_strike_m": (None, 0.012, "m", "own choice, horizontal pad travel for each tree chop"),
     "settle_s": (None, 0.20, "s", "own choice, settling dwell on patio mat"),
-    "time_limit": (None, 150.0, "s", "measured from dev seeds 16-23 (1.5x slowest win 94.09 s, rounded up)"),
+    "time_limit": (None, 185.0, "s", "measured from dev seeds 16-23 (1.5x slowest win 122.57 s, rounded up)"),
 }
 
 RULES: Dict[str, str] = {

@@ -67,7 +67,8 @@ class Session:
         outcome = "completed" if w.game.completed else ("timeout" if w.game.timed_out else ("failed" if w.game.over else "playing"))
         return {
             "overview_rgb": w.render("overview_cam", width=width, height=height),
-            "head_rgb": w.render("head_cam", width=width, height=height),
+            "head_rgb": w.render("d435i_camera_rgb", width=width, height=height),
+            "wrist_rgb": w.render("d405_rgb", width=width, height=height),
             "hud": {
                 "seconds": round(w.game.seconds, 2),
                 "axe_crafted": w.game.axe_crafted,
@@ -79,8 +80,14 @@ class Session:
                 "outcome": outcome,
             },
             "joints": {
-                k: round(w.joint(k), 4)
-                for k in ("base_x", "base_y", "base_yaw", "lift_z", "reach_x", "left_finger", "craft_slide", "tree_slide")
+                "base_x": round(w.joint("base_x"), 4),
+                "base_y": round(w.joint("base_y"), 4),
+                "base_yaw": round(w.joint("base_yaw"), 4),
+                "joint_lift": round(w.joint("joint_lift"), 4),
+                "arm_ext": round(w.arm_ext(), 4),
+                "joint_gripper_slide": round(w.joint("joint_gripper_slide"), 4),
+                "craft_slide": round(w.joint("craft_slide"), 4),
+                "tree_slide": round(w.joint("tree_slide"), 4),
             },
         }
 

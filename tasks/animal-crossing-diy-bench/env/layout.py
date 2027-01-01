@@ -5,25 +5,26 @@ import random
 from typing import Dict, List, Tuple
 
 BENCH_Y = 1.26
-BENCH_Z = 0.300
-MEADOW_Z = 0.080
+BENCH_Z = 0.580
+MEADOW_Z = 0.180
 STUMP_X = -1.56
-STUMP_Z = 0.300
-PATIO_Z = 0.040
+STUMP_Z = 0.480
+PATIO_Z = 0.160
 
 FORAGE_NAMES = ("branch_1", "branch_2", "stone_1")
 WOOD_NAMES = ("wood_1", "wood_2", "wood_3")
 ALL_PROPS = FORAGE_NAMES + WOOD_NAMES + ("flimsy_axe", "wooden_chair")
 
+# Every graspable item has hz >= 0.016 (>= 32 mm tall) for solid Stretch 3 fingertip overlap above surface_z + 0.022.
 ITEM_DIMS: Dict[str, Tuple[float, float, float]] = {
-    "branch_1": (0.036, 0.022, 0.012),
-    "branch_2": (0.036, 0.022, 0.012),
-    "stone_1": (0.030, 0.030, 0.015),
-    "wood_1": (0.032, 0.028, 0.015),
-    "wood_2": (0.032, 0.028, 0.015),
-    "wood_3": (0.032, 0.028, 0.015),
-    "flimsy_axe": (0.031, 0.031, 0.018),
-    "wooden_chair": (0.034, 0.034, 0.022),
+    "branch_1": (0.036, 0.026, 0.016),
+    "branch_2": (0.036, 0.026, 0.016),
+    "stone_1": (0.032, 0.032, 0.018),
+    "wood_1": (0.034, 0.030, 0.018),
+    "wood_2": (0.034, 0.030, 0.018),
+    "wood_3": (0.034, 0.030, 0.018),
+    "flimsy_axe": (0.032, 0.032, 0.020),
+    "wooden_chair": (0.036, 0.036, 0.024),
 }
 
 ITEM_MASS: Dict[str, float] = {
@@ -77,11 +78,11 @@ def make_layout(seed: int) -> dict:
     craft_btn = [round(0.16 + rng.uniform(-0.012, 0.012), 4), round(BENCH_Y + rng.uniform(-0.006, 0.006), 4)]
     axe_rack = [round(-0.74 + rng.uniform(-0.012, 0.012), 4), BENCH_Y, round(BENCH_Z + ITEM_DIMS["flimsy_axe"][2], 4)]
     chair_rack = [round(1.12 + rng.uniform(-0.012, 0.012), 4), BENCH_Y, round(BENCH_Z + ITEM_DIMS["wooden_chair"][2], 4)]
-    patio = [round(1.36 + rng.uniform(-0.025, 0.025), 4), round(-0.68 + rng.uniform(-0.030, 0.030), 4)]
+    patio = [round(1.38 + rng.uniform(-0.025, 0.025), 4), round(-0.68 + rng.uniform(-0.030, 0.030), 4)]
     robot = [
         round(0.12 + rng.uniform(-0.10, 0.10), 4),
-        round(-0.10 + rng.uniform(-0.10, 0.10), 4),
-        round(math.pi * 0.5 + rng.uniform(-0.22, 0.22), 4),
+        round(-0.06 + rng.uniform(-0.10, 0.10), 4),
+        round(math.pi + rng.uniform(-0.20, 0.20), 4),
     ]
 
     return {
@@ -132,7 +133,7 @@ def validate_layout(layout: dict) -> Dict[str, object]:
         problems.append("craft button too close to recipe pads")
 
     px, py = layout["patio_xy"]
-    if not (1.28 <= px <= 1.44 and -0.78 <= py <= -0.58):
+    if not (1.28 <= px <= 1.46 and -0.78 <= py <= -0.58):
         problems.append("patio mat out of bounds")
 
     return {
