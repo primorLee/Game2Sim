@@ -1,7 +1,8 @@
 """The map: a hall, a doorway one cell wide, and a storeroom behind it. Cells only, no simulator.
 
 The doorway is one storage place. The other places are at the ends of the aisle behind it, and their crates already stand in the
-aisle. A crate in the doorway shuts the storeroom, so it has to come last.
+aisle. A crate in the doorway shuts the storeroom, so it has to come last. The frame at the inner end of the doorway lets the robot
+through and no crate.
 """
 
 import heapq
@@ -11,7 +12,9 @@ from collections import namedtuple
 DIRECTIONS = ((1, 0), (-1, 0), (0, 1), (0, -1))
 HALL = (5, 5)  # cells along x and y
 
-Level = namedtuple("Level", "free places crates man")  # places[0] is the doorway, crates[0] starts in the hall
+HANDLES = ((1, 0), (-1, 0))  # where a crate can be pulled to when it has handles: they are on the two faces along x
+
+Level = namedtuple("Level", "free places crates man frame")  # places[0] is the doorway, crates[0] starts in the hall
 Move = namedtuple("Move", "kind crate direction")  # kind: walk, push, or pull
 
 
@@ -32,22 +35,22 @@ def make(seed, crates=2):
         inside.append((wide + 1, door[1] + end * draw.randrange(1, length)))
     middle = [(x, y) for x in range(1, wide - 1) for y in range(1, deep - 1)]
     draw.shuffle(middle)
-    return Level(frozenset(free), tuple(places), (middle[0], *inside), middle[1])
+    return Level(frozenset(free), tuple(places), (middle[0], *inside), middle[1], frozenset((door, (wide + 1, door[1]))))
 
 
-def moves(free, crates, man, pull=False):
-    """Every legal move: what it is, and the crates and the man after it. With pull, a crate behind the man may come along."""
+def moves(level, crates, man, pull=()):
+    """Every legal move: what it is, and the crates and the man after it. A crate behind the man may come along in the directions of pull."""
     for dx, dy in DIRECTIONS:
         ahead, behind = (man[0] + dx, man[1] + dy), (man[0] - dx, man[1] - dy)
-        if ahead not in free:
+        if ahead not in level.free:
             continue
         if ahead in crates:
             beyond, which = (ahead[0] + dx, ahead[1] + dy), crates.index(ahead)
-            if beyond in free and beyond not in crates:
+            if beyond in level.free and beyond not in crates and {ahead, beyond} != level.frame:
                 yield Move("push", which, (dx, dy)), moved(crates, which, beyond), ahead
             continue
         yield Move("walk", None, (dx, dy)), crates, ahead
-        if pull and behind in crates:
+        if (dx, dy) in pull and behind in crates and {behind, man} != level.frame:
             which = crates.index(behind)
             yield Move("pull", which, (dx, dy)), moved(crates, which, man), ahead
 
@@ -56,7 +59,7 @@ def moved(crates, which, cell):
     return crates[:which] + (cell,) + crates[which + 1:]
 
 
-def search(free, crates, man, places, pull=False):
+def search(level, crates, man, places, pull=()):
     """The moves with the fewest pushes and pulls, and among those the fewest steps, after which a crate stands on each of the places.
     None when no moves do it. Counting steps alone would push a crate out of the way where a walk around it is a little longer."""
     start, goal = (crates, man), set(places)
@@ -71,7 +74,7 @@ def search(free, crates, man, places, pull=False):
                 move, state = came[state]
                 way.append(move)
             return way[::-1]
-        for move, *after in moves(free, *state, pull):
+        for move, *after in moves(level, *state, pull):
             after, cost = tuple(after), (shoved + (move.kind != "walk"), steps + 1)
             if after not in best or cost < best[after]:
                 best[after], came[after] = cost, (move, state)

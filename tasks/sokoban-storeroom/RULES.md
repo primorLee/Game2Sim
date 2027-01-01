@@ -14,6 +14,7 @@ All sources were read on 2027-01-01. H is the [manual of Soko-Ban by Spectrum Ho
 | No diagonals | A crate moves across the grid | Not possible in the game. Here the trial stops | 4 directions | source: T, and the reference card of H for the IBM PC | 4 directions | |
 | Blocked | A wall or a crate is behind the crate | Nothing moves | - | source for the second crate: O, rule 2. No source says it of walls in words | - | |
 | Stored | A crate stands on a storage place | +100 points, taken back when it leaves | 100 | source: H, p. 23 | 100 | |
+| Door frame | A crate in the doorway is pushed on into the storeroom | Nothing moves | Not in the game: a crate goes through any opening of one cell | own choice | 0.56 m wide, crate 0.6 m, robot 0.5 m | An arm can drag a crate aside that stands behind the doorway, which no player can. The level loses nothing: by the rules of the game a crate in the doorway is final with and without the frame |
 | Any crate, any place | All crates are stored, whichever stands where | The level is completed, +5000 points | 5000 | source: T; H, p. 14 and 23 | 5000 | |
 | Cost of pushing | Every eighth push | -10 points | 10 per 8 | source: H, p. 23 | 10 per 8 | |
 | As many places as crates | At the start | - | equal | source: H, p. 20 | 2 and 2 | The count is our own choice, the fewest with which the order matters |

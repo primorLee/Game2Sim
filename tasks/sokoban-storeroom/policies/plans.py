@@ -8,7 +8,7 @@ def follow(order, world):
     move crates that already stand on a place. It ends when no moves help."""
     places = order(world.level)
     for count in range(1, len(places) + 1):
-        steps = search(world.level.free, world.crates, world.man, places[:count], world.can_pull)
+        steps = search(world.level, world.crates, world.man, places[:count], world.pull)
         if steps is None:
             return
         yield from steps

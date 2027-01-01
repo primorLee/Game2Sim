@@ -73,8 +73,9 @@ class Rules(unittest.TestCase):
 class Moves(unittest.TestCase):
     ROW = frozenset((x, 0) for x in range(4))
 
-    def after(self, crates, man, pull=False, free=ROW):
-        return {(move.kind, move.direction): (crates, man) for move, crates, man in level.moves(free, crates, man, pull)}
+    def after(self, crates, man, pull=(), free=ROW, frame=frozenset()):
+        room = level.Level(free, (), crates, man, frame)
+        return {(move.kind, move.direction): (crates, man) for move, crates, man in level.moves(room, crates, man, pull)}
 
     def test_a_push_moves_the_crate_one_cell_and_the_man_behind_it(self):
         self.assertEqual(self.after(((1, 0),), (0, 0)), {("push", (1, 0)): (((2, 0),), (1, 0))})
@@ -85,7 +86,12 @@ class Moves(unittest.TestCase):
 
     def test_a_pull_exists_only_when_it_is_allowed(self):
         self.assertNotIn(("pull", (1, 0)), self.after(((0, 0),), (1, 0)))
-        self.assertEqual(self.after(((0, 0),), (1, 0), pull=True)["pull", (1, 0)], (((1, 0),), (2, 0)))
+        self.assertEqual(self.after(((0, 0),), (1, 0), pull=level.HANDLES)["pull", (1, 0)], (((1, 0),), (2, 0)))
+
+    def test_the_frame_lets_the_man_through_and_no_crate(self):
+        frame = frozenset(((1, 0), (2, 0)))
+        self.assertEqual(self.after(((1, 0),), (0, 0), frame=frame), {})
+        self.assertIn(("walk", (1, 0)), self.after((), (1, 0), frame=frame))
 
     def test_there_are_four_directions(self):
         square = frozenset((x, y) for x in range(3) for y in range(3))
@@ -112,7 +118,7 @@ class Plans(unittest.TestCase):
                 with self.subTest(crates=crates, seed=seed):
                     board = play(nearest_first, seed, crates)
                     self.assertIn(board.level.places[0], board.crates)
-                    self.assertIsNone(level.search(board.level.free, board.crates, board.man, board.level.places))
+                    self.assertIsNone(level.search(board.level, board.crates, board.man, board.level.places))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """The level as a board: every move works at once. The plans run here by the rules alone."""
 
-from env.level import make, moved
+from env.level import HANDLES, make, moved
 from env.rules import Game
 
 
@@ -9,7 +9,7 @@ class Board:
         self.level = make(seed, crates)
         self.crates, self.man = self.level.crates, self.level.man
         self.game = Game(off, crates)
-        self.can_pull = "no pulling" in self.game.off
+        self.pull = HANDLES if "no pulling" in self.game.off else ()
 
     def do(self, move):
         """Plays one move of the search and reports what a detector would report."""
