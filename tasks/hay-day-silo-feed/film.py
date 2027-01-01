@@ -11,6 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from env.mill import status
+from env.optics import render as sample_light
 from env.rules import HZ
 from env.scene import build
 
@@ -65,6 +66,10 @@ def annotate(im, inset, sample, end, plan, seed):
     msg = {"success": "Order complete", "silo_deadlock": "Full silo, missing corn"}.get(
         end, "Ready to press" if w >= 2 and c else "Waiting for ingredients"
     )
+    if n == 2 and w == 2 and c == 0:
+        msg = "Two spaces left. Corn or wheat?"
+    elif n == 2 and w == 2 and c == 2:
+        msg = "Full, but the recipe is ready"
     label(901, 676, msg, 17, cream if n != 4 else green)
     return im
 
@@ -117,8 +122,8 @@ def render(plan, seed, preview):
                 main.update_scene(d, camera="front")
                 wrist.update_scene(d, camera="wrist")
                 frame = annotate(
-                    Image.fromarray(main.render()),
-                    Image.fromarray(wrist.render()),
+                    Image.fromarray(sample_light(main)),
+                    Image.fromarray(sample_light(wrist)),
                     (ticks[i], actions[i], w[i], c[i], n[i]),
                     events[-1]["event"] if i == len(ticks) - 1 else "",
                     plan,

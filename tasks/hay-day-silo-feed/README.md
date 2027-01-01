@@ -34,7 +34,7 @@ python skills/game2sim/scripts/check_task.py tasks/hay-day-silo-feed
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
 | Winning plan | `win` | 16/16 | 0 | 44.06 | 4 | 100 |
-| Losing plan | `lose` | 0/16 | 0 | 31.92 | 2 | 50 |
+| Losing plan | `lose` | 0/16 | 0 | 31.89 | 2 | 50 |
 | Losing plan, tested rule off | `lose` | 16/16 | 0 | 44.05 | 4 | 100 |
 | Shortcut | `shortcut` | 0/16 | 0 | 43.89 | 3 | 75 |
 <!-- /results -->
