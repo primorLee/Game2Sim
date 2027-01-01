@@ -1,0 +1,47 @@
+{"t": 0.0, "event": "round_started", "revision": "cb17f9dde00a57b0d54aaa175fde2299dbb2d021", "off": ["button_requires_hold"], "score": 0}
+{"t": 0.0, "event": "skill", "robot": "panda_fire", "action": "drive", "score": 0}
+{"t": 0.0, "event": "skill", "robot": "panda_water", "action": "drive", "score": 0}
+{"t": 0.61, "event": "pool_entered", "robot": "panda_fire", "pool": "lava_pool", "score": 0}
+{"t": 0.67, "event": "pool_entered", "robot": "panda_water", "pool": "water_pool", "score": 0}
+{"t": 4.05, "event": "skill", "robot": "panda_water", "action": "grasp blue_gem_1", "score": 0}
+{"t": 4.11, "event": "skill", "robot": "panda_fire", "action": "grasp red_gem_1", "score": 0}
+{"t": 6.29, "event": "gem_collected", "gem": "blue_gem_1", "robot": "panda_water", "height": 0.206175, "dwell": 0.3, "fingers_N": [29.131, 30.002], "score": 1}
+{"t": 6.35, "event": "gem_collected", "gem": "red_gem_1", "robot": "panda_fire", "height": 0.206176, "dwell": 0.3, "fingers_N": [29.206, 29.932], "score": 2}
+{"t": 9.65, "event": "skill", "robot": "panda_fire", "action": "drive", "score": 2}
+{"t": 11.31, "event": "button_pressed", "plate": "hold_button_a", "force": 35.48706881701946, "stroke_mm": 28.39, "dwell": 0.0, "crate": false, "contact_N": [44.96, 0.0, 0.0], "score": 2}
+{"t": 11.31, "event": "gate_command", "gate": "gate_a", "direction": "raise", "score": 2}
+{"t": 12.005, "event": "gate_open", "gate": "gate_a", "height": 1.81598, "score": 2}
+{"t": 12.57, "event": "skill", "robot": "panda_fire", "action": "press hold_button_a", "score": 2}
+{"t": 12.65, "event": "skill", "robot": "panda_fire", "action": "drive", "score": 2}
+{"t": 12.65, "event": "skill", "robot": "panda_water", "action": "drive", "score": 2}
+{"t": 13.765, "event": "button_released", "plate": "hold_button_a", "force": 34.924724604934454, "stroke_mm": 27.94, "dwell": 0.0, "crate": false, "contact_N": [23.32, 0.0, 0.0], "score": 2}
+{"t": 18.75, "event": "gate_a_crossed", "held_by": [], "robot": "panda_water", "score": 2}
+{"t": 23.76, "event": "button_pressed", "plate": "hold_button_b", "force": 35.16128985211253, "stroke_mm": 28.129, "dwell": 0.0, "crate": false, "contact_N": [0.0, 44.88, 0.0], "score": 2}
+{"t": 25.0, "event": "skill", "robot": "panda_water", "action": "press hold_button_b", "score": 2}
+{"t": 25.08, "event": "skill", "robot": "panda_fire", "action": "drive", "score": 2}
+{"t": 25.08, "event": "skill", "robot": "panda_water", "action": "hold hold_button_b", "score": 2}
+{"t": 30.045, "event": "gate_a_crossed", "held_by": ["hold_button_b"], "robot": "panda_fire", "score": 2}
+{"t": 35.16, "event": "skill", "robot": "panda_fire", "action": "pull temple_lever", "score": 2}
+{"t": 36.885, "event": "lever_flipped", "angle": 45.07066, "score": 2}
+{"t": 36.885, "event": "gate_command", "gate": "lever_gate", "direction": "raise", "score": 2}
+{"t": 37.58, "event": "gate_open", "gate": "lever_gate", "height": 1.81598, "score": 2}
+{"t": 39.18, "event": "skill", "robot": "panda_fire", "action": "drive", "score": 2}
+{"t": 39.18, "event": "skill", "robot": "panda_water", "action": "drive", "score": 2}
+{"t": 40.24, "event": "button_released", "plate": "hold_button_b", "force": 34.46568734943867, "stroke_mm": 27.573, "dwell": 0.0, "crate": false, "contact_N": [0.0, 35.87, 0.0], "score": 2}
+{"t": 47.95, "event": "skill", "robot": "panda_water", "action": "drive", "score": 2}
+{"t": 48.77, "event": "skill", "robot": "panda_fire", "action": "grasp red_gem_2", "score": 2}
+{"t": 48.79, "event": "skill", "robot": "panda_water", "action": "grasp blue_gem_2", "score": 2}
+{"t": 51.01, "event": "gem_collected", "gem": "red_gem_2", "robot": "panda_fire", "height": 0.206175, "dwell": 0.3, "fingers_N": [29.185, 29.948], "score": 3}
+{"t": 51.03, "event": "gem_collected", "gem": "blue_gem_2", "robot": "panda_water", "height": 0.206176, "dwell": 0.3, "fingers_N": [29.213, 29.925], "score": 4}
+{"t": 54.33, "event": "skill", "robot": "panda_fire", "action": "drive", "score": 4}
+{"t": 54.33, "event": "skill", "robot": "panda_water", "action": "drive", "score": 4}
+{"t": 62.36, "event": "skill", "robot": "panda_fire", "action": "push stone_crate", "score": 4}
+{"t": 65.275, "event": "button_pressed", "plate": "plate_b", "force": 35.24291329085827, "stroke_mm": 28.194, "dwell": 0.0, "crate": false, "contact_N": [0.0, 0.0, 41.91], "score": 4}
+{"t": 68.255, "event": "plate_latched", "plate": "plate_b", "force": 37.49998984858394, "stroke_mm": 30.0, "dwell": 0.25, "crate": true, "contact_N": [0.0, 0.0, 68.68], "score": 4}
+{"t": 68.255, "event": "gate_command", "gate": "gate_b", "direction": "raise", "score": 4}
+{"t": 68.82, "event": "skill", "robot": "panda_fire", "action": "drive", "score": 4}
+{"t": 68.95, "event": "gate_open", "gate": "gate_b", "height": 1.81598, "score": 4}
+{"t": 74.75, "event": "skill", "robot": "panda_water", "action": "drive", "score": 4}
+{"t": 79.48, "event": "exit_entered", "robot": "panda_fire", "score": 4}
+{"t": 79.725, "event": "exit_entered", "robot": "panda_water", "score": 4}
+{"t": 80.22, "event": "completed", "dwell": 0.5, "score": 6}
