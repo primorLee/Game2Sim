@@ -11,8 +11,7 @@ plan(seed) says what the customer orders and where each food lies. Lengths in me
 """
 
 import math
-
-import numpy as np
+import random
 
 ROOM = (0.0, 6.0, 0.0, 5.0)      # inside of the walls: x0, x1, y0, y1
 WALL_T = 0.15
@@ -71,17 +70,18 @@ def plan(seed):
     The order is a bun, a patty, and two of the four toppings. The six foods lie on the six places of the
     pantry counter in an order that the seed mixes, each shifted by up to 1 cm and turned.
     """
-    rng = np.random.default_rng(seed)
+    rng = random.Random(seed)     # the standard library, so that the layouts need no numpy
     pairs = [(a, b) for i, a in enumerate(TOPPINGS) for b in TOPPINGS[i + 1:]]
     toppings = list(pairs[seed % len(pairs)])
-    slots = [int(k) for k in rng.permutation(len(PANTRY_SLOTS))]
+    slots = list(range(len(PANTRY_SLOTS)))
+    rng.shuffle(slots)
     food = []
     for name, slot in zip(NAMES, slots):
         food.append({
             "name": name, "slot": slot,
-            "x": round(PANTRY_X + float(rng.uniform(-0.01, 0.01)), 4),
-            "y": round(PANTRY_SLOTS[slot] + float(rng.uniform(-0.01, 0.01)), 4),
-            "yaw": round(float(rng.uniform(-0.5, 0.5)), 3),
+            "x": round(PANTRY_X + rng.uniform(-0.01, 0.01), 4),
+            "y": round(PANTRY_SLOTS[slot] + rng.uniform(-0.01, 0.01), 4),
+            "yaw": round(rng.uniform(-0.5, 0.5), 3),
         })
     return {"seed": seed, "order": ["bun", "patty"] + toppings, "food": food}
 

@@ -9,6 +9,7 @@ from env import detect as D
 from env import layout as L
 from env.rules import Game
 
+MAX_POINTS = 6          # 4 items on the tray, the patty cooked, the order served
 LONGEST_S = 900.0      # own limit on simulated time, in case a plan never ends. The customer leaves at 600 s before it
 
 
@@ -63,7 +64,7 @@ class Task:
         self.record = record
         names = [f["name"] for f in self.layout["food"]]
         self.grip = {n: D.Held(start_s=0.2, end_s=0.3) for n in names}
-        self.tray = {n: D.Held(start_s=0.3, end_s=0.3) for n in names}
+        self.tray = {n: D.Held(start_s=0.3, end_s=0.0) for n in names}
         self.button = {n: D.Held(start_s=0.05, end_s=0.1) for n in ("stove", "bell")}
         self.sim.reset(L.START)
         self.sim.hooks.append(self._after_step)
@@ -83,11 +84,16 @@ class Task:
     # --- the detectors and the rules, after every control step ---
     def _after_step(self, sim):
         g, dt = self.game, 0.01
-        griddle = []
+        # first what the food does on the griddle in the step that has passed, with the stove as it was
+        griddle = [n for n in self.grip
+                   if D.on_griddle(sim.food_pos(n), n) and sim.food_up(n) > 0.95 and sim.touches_geom(n, "griddle")]
+        g.tick(dt, griddle)
+        # then the events of this step: hands, tray, buttons
         for n, grip in self.grip.items():
             pos = sim.food_pos(n)
+            held = sim.held(n)
             lifted = pos[2] > L.COUNTER_Z + L.half_height(n) + 0.03
-            change = grip.step(dt, sim.held(n) and lifted)
+            change = grip.step(dt, held and lifted)
             if change == "began":
                 g.happen("picked_up", food=n)
             elif change == "ended":
@@ -99,18 +105,18 @@ class Task:
                     g.happen("dropped", food=n, at=[round(v, 3) for v in pos])
                 else:
                     g.happen("put_down", food=n, at=[round(v, 3) for v in pos])
-            resting = not sim.held(n) and sim.food_speed(n) < 0.05 and sim.food_up(n) > 0.95
-            t = self.tray[n].step(dt, D.on_tray(pos, n) and (resting or self.tray[n].on) and not grip.on)
+            # on the tray: it has to rest there, let go of, for 0.3 s. It is off at once when a finger
+            # holds it again or it leaves the tray
+            resting = sim.food_speed(n) < 0.05 and sim.food_up(n) > 0.95
+            there = D.on_tray(pos, n) and not held and not grip.on
+            t = self.tray[n].step(dt, there and (resting or self.tray[n].on))
             if t == "began":
                 g.happen("placed_on_tray", food=n)
             elif t == "ended":
                 g.happen("taken_off_tray", food=n)
-            if D.on_griddle(pos, n):
-                griddle.append(n)
         for n, b in self.button.items():
             if b.step(dt, D.pressed(sim.button_depth(n))) == "began":
                 g.happen("pressed", button=n)
-        g.tick(dt, griddle)
         if self.record is not None and round(sim.t / dt) % 5 == 0:
             self.record(self, sim)
         if sim.t >= LONGEST_S and not g.over:
@@ -137,8 +143,8 @@ def run(plan, seed, rules_off=(), look=False, record=None):
         "completed": g.completed,
         "timed_out": g.timed_out,
         "seconds": g.seconds,
-        "source_score": g.score,
-        "benchmark_score": None,
+        "source_score": 1 if g.completed else 0,                  # orders served, the only count the game keeps
+        "benchmark_score": round(100.0 * g.score / MAX_POINTS, 2),  # own points, see RULES.md, from 0 to 100
         "start": task.start,
         "events": g.events,
         "notes": notes,

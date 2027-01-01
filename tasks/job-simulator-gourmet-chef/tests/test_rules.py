@@ -144,6 +144,15 @@ class Serving(unittest.TestCase):
         g.tick(0.01, ["patty"])
         self.assertEqual(len(g.events), n)
 
+    def test_bell_after_patience_is_too_late(self):
+        g = Game(ORDER, off=["raw_rejected"])
+        plate(g, ORDER)
+        for _ in range(int(NUMBERS["patience_s"][1] / 0.01)):
+            g.tick(0.01)
+        g.happen("pressed", button="bell")
+        self.assertEqual(g.reason, "customer_left")
+        self.assertFalse(g.completed)
+
     def test_unknown_rule(self):
         with self.assertRaises(ValueError):
             Game(ORDER, off=["no_such_rule"])

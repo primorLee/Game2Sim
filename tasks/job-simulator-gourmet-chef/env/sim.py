@@ -46,6 +46,7 @@ class Sim:
         self.food_q = {n: m.jnt_qposadr[m.body_jntadr[b]] for n, b in self.food.items()}
         self.food_v = {n: m.jnt_dofadr[m.body_jntadr[b]] for n, b in self.food.items()}
         self.button_q = {n: m.jnt_qposadr[name(mujoco.mjtObj.mjOBJ_JOINT, j)] for n, j in (("stove", "stove_button"), ("bell", "bell"))}
+        self.griddle_geom = name(mujoco.mjtObj.mjOBJ_GEOM, "griddle")
         self.robot_bodies = {b for b in range(m.nbody) if m.body_rootid[b] == name(mujoco.mjtObj.mjOBJ_BODY, "chassis")}
         # finger pads: stiff, high-friction contacts, as references/physics.md of the skill says
         for g in range(m.ngeom):
@@ -132,6 +133,17 @@ class Sim:
         """The food touches both fingers. This is what a detector may know. The plans ask only through the events."""
         b = self.food[n]
         return self.touching(b, {self.left}) and self.touching(b, {self.right})
+
+    def touches_geom(self, n, geom):
+        """The food touches the geom of that name."""
+        d, m = self.data, self.model
+        g = self.griddle_geom if geom == "griddle" else mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, geom)
+        b = self.food[n]
+        for i in range(d.ncon):
+            c = d.contact[i]
+            if (c.geom1 == g and m.geom_bodyid[c.geom2] == b) or (c.geom2 == g and m.geom_bodyid[c.geom1] == b):
+                return True
+        return False
 
     # --- control ---
     def _apply(self):

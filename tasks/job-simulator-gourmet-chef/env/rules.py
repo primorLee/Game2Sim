@@ -108,7 +108,7 @@ class Game:
             self.end("order_accepted", completed=True)
 
     def tick(self, dt, on_griddle=()):
-        """Call once per step, with the food that lies on the griddle now."""
+        """Call once per step, before the events of the step, with the food that lay on the griddle during it."""
         if self.over:
             return
         self.seconds += dt

@@ -32,7 +32,10 @@ def resting_on(pos, name, top_z, tolerance=0.006):
 
 
 def on_griddle(pos, name):
-    """The foot of the food on the hot plate, its centre inside the round hot area."""
+    """The foot of the food at the height of the hot plate, its centre inside the round hot area.
+
+    Heat needs this and also a contact of the food with the griddle, see env/trial.py.
+    """
     gx, gy, r = L.GRIDDLE
     return (pos[0] - gx) ** 2 + (pos[1] - gy) ** 2 <= r ** 2 and resting_on(pos, name, L.COUNTER_Z + L.GRIDDLE_T)
 
