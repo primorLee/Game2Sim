@@ -1,19 +1,25 @@
-"""Game2Sim entry point and a step-by-step interface for camera policies."""
+"""A round can be played interactively or through the repository's paired runner."""
 
-import pybullet as p
-
-from env.detect import read
-from env.layout import NAMES, describe
-from env.rules import Puzzle
-from env.world import Desk
+from env.layout import describe, layout  # noqa: F401
+from env.rules import Game
 from policies import plans
 
 
 class Session:
     def __init__(self, seed, rules_off=(), observe=None):
-        self.world = Desk(seed)
-        self.game = Puzzle(NAMES, rules_off)
+        from env.detect import Station
+
+        self.scene = layout(seed)
+        self.game = Game(self.scene, rules_off)
+        self.world = Station(self.scene)
         self.observe = observe
+        self.action = ("reset",)
+        if observe:
+            try:
+                observe(self)
+            except BaseException:
+                self.world.close()
+                raise
 
     def __enter__(self):
         return self
@@ -21,32 +27,16 @@ class Session:
     def __exit__(self, *args):
         self.world.close()
 
-    def picture(self, width=384, height=216, wrist=False):
-        from importlib.util import find_spec
+    def picture(self, width=384, height=216, view="station"):
+        from view.scene import picture
 
-        if find_spec("moderngl") and find_spec("PIL"):
-            from view.scene import picture
-
-            return picture(self.world, width, height, "wrist" if wrist else "desk")
-        b = self.world.b
-        if wrist:
-            x, y, z = b.getLinkState(self.world.robot, 2)[0]
-            eye, focus, fov = (x + 0.075, y - 0.265, z + 0.115), (x, y, z - 0.09), 60
-        else:
-            eye, focus, fov = (0, -1.1, 1.9), (0, 0.012, 0), 34
-        return b.getCameraImage(
-            width,
-            height,
-            b.computeViewMatrix(eye, focus, (0, 0, 1)),
-            b.computeProjectionMatrixFOV(fov, width / height, 0.02, 6),
-            renderer=p.ER_TINY_RENDERER,
-        )[2]
+        return picture(self.world, self.game, width, height, view)
 
     def observation(self):
         return {
-            "desk": self.picture(),
-            "wrist": self.picture(wrist=True),
-            "placed": len(self.game.valid),
+            "main": self.picture(1280, 720),
+            "wrist": self.picture(640, 360, view="wrist"),
+            "display": self.game.display(),
             "outcome": self.game.outcome,
         }
 
@@ -55,63 +45,50 @@ class Session:
         return self.observation()
 
     def advance(self, tool, *args):
-        game, world = self.game, self.world
-        if game.outcome != "playing":
+        g = self.game
+        if g.outcome != "playing":
             raise RuntimeError("This round is over")
+        self.action = (tool, *args)
         if tool == "submit":
-            game.finish(submit=True)
+            if args:
+                raise ValueError("No arguments for submit")
+            g.end("incomplete")
             if self.observe:
                 self.observe(self)
             return
-        if tool == "open":
-            # Position the finger pads behind the handle, push toward the front stop, lift clear.
-            for primitive in [
-                ("lift",),
-                ("travel", 0, -0.122),
-                ("engage",),
-                ("travel", 0, -0.572),
-                ("lift",),
-            ]:
-                if game.outcome == "playing":
-                    self.advance(*primitive)
-            return
-        ticks = world.action(tool, *args)
-        game.event(tool, args=list(args))
-        for _ in range(ticks):
-            world.b.stepSimulation()
-            game.tick += 1
-            if not game.opened and world.cover_position() > 0.38:
-                game.opened = True
-                game.event("opened", stroke_m=round(world.cover_position(), 5))
-            game.evaluate({name: read(world, body) for name, body in world.items.items()})
-            game.finish()
+        step = self.world.action(tool, *args)
+        g.event(tool, command=list(args))
+        for _ in step:
+            self.world.b.stepSimulation()
+            g.tick += 1
+            self.world.evaluate(g)
+            if g.tick >= g.limit and g.outcome == "playing":
+                g.end("administrative_timeout")
             if self.observe:
                 self.observe(self)
-            if game.outcome != "playing":
+            if g.outcome != "playing":
                 break
 
     def result(self):
-        game = self.game
+        g = self.game
         return {
-            "start": self.world.scene,
-            "completed": game.outcome == "complete",
-            "timed_out": game.outcome == "administrative_timeout",
-            "seconds": game.seconds,
-            "source_score": int(game.outcome == "complete"),
-            "benchmark_score": 100 * len(game.valid) / len(NAMES),
-            "events": game.events,
+            "completed": g.outcome == "complete",
+            "timed_out": g.outcome == "administrative_timeout",
+            "start": self.scene,
+            "events": g.events,
+            "seconds": g.seconds,
+            "source_score": g.source_score(),
+            "benchmark_score": g.progress(),
         }
 
 
 def run(plan, seed, rules_off=(), *, observe=None):
-    with Session(seed, rules_off, observe) as env:
-        if observe:
-            observe(env)
+    with Session(seed, rules_off, observe) as session:
         policy = plan if callable(plan) else getattr(plans, plan)
-        for action in policy(env.world.scene):
-            env.advance(*action)
-            if env.game.outcome != "playing":
+        for action in policy(session.scene):
+            session.advance(*action)
+            if session.game.outcome != "playing":
                 break
-        if env.game.outcome == "playing":
-            env.advance("submit")
-        return env.result()
+        if session.game.outcome == "playing":
+            session.advance("submit")
+        return session.result()

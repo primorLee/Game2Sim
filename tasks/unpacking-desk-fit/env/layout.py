@@ -1,15 +1,21 @@
-"""Seeded counterexamples to assigning each item to the nearest free space."""
+"""Desk pad footprints and deliberately conflicting nearest placements. SI units."""
+
 import itertools
 import random
 
 NAMES = ("memo", "folio", "pencil_tin", "sketchbook", "journal")
-# Box envelopes in metres. Sleeves and covers are included.
-HEIGHTS = dict(zip(NAMES, (.044, .054, .049, .038, .042)))
-SIZES = dict(zip(NAMES, ((.084, .074), (.157, .140), (.082, .190), (.126, .105), (.105, .142))))
-PADS = ((.110, .101), (.190, .169), (.098, .218), (.155, .129), (.132, .167))
-COLUMNS = (-.72, -.36, 0, .36, .72)
-DESK_Y = .265
-TRAY_Y = -.270
+SIZES = dict(
+    zip(NAMES, ((0.057, 0.041), (0.112, 0.061), (0.120, 0.035), (0.091, 0.047), (0.080, 0.056)))
+)
+HEIGHTS = dict(zip(NAMES, (0.041, 0.053, 0.047, 0.042, 0.046)))
+PADS = ((0.073, 0.055), (0.127, 0.078), (0.136, 0.049), (0.106, 0.062), (0.096, 0.074))
+COLUMNS = (-0.264, -0.132, 0.0, 0.132, 0.264)
+DESK_X = 0.366
+TRAY_X = 0.549
+MAT = (0.175, 0.694)
+COVER_Z = 0.077
+RIDGE = -0.060
+OPEN_STROKE = 0.158
 
 
 def layout(seed):
@@ -17,19 +23,22 @@ def layout(seed):
     pads = list(PADS)
     rng.shuffle(pads)
     locations = list(COLUMNS)
-    # The memo sits across from the only pad wide enough for the folio.
+    # Align the smallest item with the only bay large enough for the folder.
     first = locations.pop(pads.index(PADS[1]))
     rng.shuffle(locations)
-    starts = {name: (x + rng.uniform(-.013, .013), TRAY_Y + rng.uniform(-.012, .012))
-              for name, x in zip(NAMES, [first] + locations)}
+    starts = {
+        name: [round(TRAY_X + rng.uniform(-0.006, 0.006), 5), round(y + rng.uniform(-0.005, 0.005), 5)]
+        for name, y in zip(NAMES, [first] + locations)
+    }
     return {"starts": starts, "pads": pads}
 
 
 def assignments(scene):
-    """Enumerate perfect matches for this five-item problem."""
     for order in itertools.permutations(range(len(NAMES))):
-        if all(all(side <= limit for side, limit in zip(SIZES[name], scene["pads"][slot]))
-               for name, slot in zip(NAMES, order)):
+        if all(
+            all(side <= limit for side, limit in zip(SIZES[name], scene["pads"][slot]))
+            for name, slot in zip(NAMES, order)
+        ):
             yield order
 
 
@@ -37,8 +46,8 @@ def nearest(scene):
     free = list(range(len(NAMES)))
     result = []
     for name in NAMES:
-        x, _ = scene["starts"][name]
-        slot = min(free, key=lambda i: abs(COLUMNS[i] - x))
+        y = scene["starts"][name][1]
+        slot = min(free, key=lambda i: abs(COLUMNS[i] - y))
         free.remove(slot)
         result.append(slot)
     return tuple(result)
@@ -52,5 +61,12 @@ def describe(seed):
         problems.append("No legal layout")
     if nearest(scene) in matches:
         problems.append("The paired policies agree")
-    return {"layout": scene, "valid_assignments": len(matches),
-            "folio_column": scene["pads"].index(PADS[1]), "problems": problems}
+    for name, (x, y) in scene["starts"].items():
+        if abs(x - TRAY_X) + SIZES[name][0] / 2 >= 0.079 or abs(y) + SIZES[name][1] / 2 >= 0.392:
+            problems.append("Carton overhang")
+    return {
+        "layout": scene,
+        "valid_assignments": len(matches),
+        "folio_column": scene["pads"].index(PADS[1]),
+        "problems": problems,
+    }

@@ -1,113 +1,175 @@
-"""Record a run at 20 Hz and export its two CPU camera views."""
+"""Capture a complete trial at 20 Hz. Optional video uses the policy cameras."""
 
 import argparse
 import gzip
 import json
-from contextlib import ExitStack, closing
 from pathlib import Path
 
-from env.rules import HZ
+from env.arm import FINGERS, HZ, JOINTS
 from env.trial import run
 
 FPS = 20
+STEP = HZ // FPS
 
 
-def sample(session):
-    world, game = session.world, session.game
-    b = world.b
+def vec(values):
+    return [round(x, 6) for x in values]
+
+
+def pose(state):
+    return vec(state[0]) + vec(state[1])
+
+
+def snapshot(session):
+    w, g = session.world, session.game
+    b = w.b
+    joints = b.getJointStates(w.robot, JOINTS)
+    parts = dict(w.parts)
+    axes = {**w.buttons}
+    fixtures = {}
+    axes["lid"] = w.lid
+    names = {i: k for k, i in {**parts, **axes, **fixtures, "arm": w.robot, "surface": w.table}.items()}
+    contacts = []
+    for c in b.getContactPoints():
+        if c[9] > 0.001:
+            contacts.append(
+                [
+                    names.get(c[1], c[1]),
+                    names.get(c[2], c[2]),
+                    c[3],
+                    c[4],
+                    *vec(c[6]),
+                    *vec(c[7]),
+                    round(c[9], 4),
+                ]
+            )
     return {
-        "tick": game.tick,
-        "joints": [b.getJointState(world.robot, i)[:2] for i in range(5)],
-        "targets": world.target,
-        "camera_mount": [0.075, -0.153, 0.080],
-        "cover": b.getJointState(world.lid, 0)[:2],
-        "cover_contact_n": sum(c[9] for c in b.getContactPoints(world.lid, world.robot)),
-        "opened": game.opened,
-        "action": next((e for e in reversed(game.events) if "args" in e), None),
-        "poses": {name: b.getBasePositionAndOrientation(body) for name, body in world.items.items()},
-        "finger_forces": {
-            name: [(c[4], c[9]) for c in b.getContactPoints(body, world.robot)]
-            for name, body in world.items.items()
-        },
-        "on_table": [name for name, body in world.items.items() if b.getContactPoints(body, world.desk)],
-        "placed": sorted(game.valid),
+        "tick": g.tick,
+        "seconds": round(g.seconds, 6),
+        "action": session.action,
+        "q": vec(c[0] for c in joints),
+        "dq": vec(c[1] for c in joints),
+        "hand": pose(b.getLinkState(w.robot, 8)[4:6]),
+        "tip": vec(w.tip()),
+        "held": [k for k, v in parts.items() if set(FINGERS) <= w.grip_contacts(v)],
+        "parts": {k: pose(b.getBasePositionAndOrientation(v)) for k, v in parts.items()},
+        "sliders": {k: vec(b.getJointState(v, 0)[:2]) for k, v in axes.items()},
+        "lid_force": round(w.cover_force(), 5),
+        "contacts": contacts,
+        "display": g.display(),
+        "source_score": g.source_score(),
+        "outcome": g.outcome,
     }
 
 
-def frame(session, plan, seed, speed, action):
-    from view.film import compose
+class Capture:
+    def __init__(self, args):
+        self.args = args
+        self.written = 0
+        self.out = None
+        self.video = None
+        self.frame_count = 0
+        if args.trace:
+            args.trace.parent.mkdir(parents=True, exist_ok=True)
+            self.out = gzip.open(args.trace, "wt", encoding="utf-8", compresslevel=6)  # noqa: SIM115 - closed in main
+        if args.video:
+            from imageio_ffmpeg import write_frames
 
-    game = session.game
-    end = (
-        ""
-        if game.outcome == "playing"
-        else ("Complete" if game.outcome == "complete" else "Incomplete arrangement")
-    )
-    if not game.opened and action != "reset":
-        action = "Opening the moving carton"
-    return compose(
-        session.picture(1280, 720),
-        session.picture(288, 162, wrist=True),
-        "Study   /   Unpacking",
-        plan,
-        seed,
-        speed,
-        f"{len(game.valid)} / 5 placed",
-        f"{game.seconds:.1f} s",
-        action,
-        end,
-    )
-
-
-def record(plan, seed, trace=None, video=None, off=()):
-    with ExitStack() as stack:
-        stream = None
-        writer = None
-        if trace:
-            trace.parent.mkdir(parents=True, exist_ok=True)
-            stream = stack.enter_context(gzip.open(trace, "wt", encoding="utf-8"))
-        if video:
-            import imageio_ffmpeg
-
-            video.parent.mkdir(parents=True, exist_ok=True)
-            writer = stack.enter_context(
-                closing(
-                    imageio_ffmpeg.write_frames(
-                        str(video), (1280, 720), fps=FPS, codec="libx264", quality=7
-                    )
-                )
+            args.video.parent.mkdir(parents=True, exist_ok=True)
+            self.video = write_frames(
+                str(args.video),
+                (1280, 720),
+                fps=FPS,
+                codec="libx264",
+                quality=6,
+                macro_block_size=1,
+                output_params=["-movflags", "+faststart"],
             )
-            writer.send(None)
+            self.video.send(None)
 
-        next_tick = 0
+    def log(self, data):
+        if self.out:
+            self.out.write(json.dumps(data, separators=(",", ":"), allow_nan=False) + "\n")
 
-        def observe(session):
-            nonlocal next_tick
-            game = session.game
-            final = game.outcome != "playing"
-            if stream and (game.tick % 6 == 0 or final):
-                print(json.dumps(sample(session), separators=(",", ":")), file=stream)
-            if writer:
-                action = next((e["event"] for e in reversed(game.events) if "args" in e), "reset")
-                speed = 1 if game.seconds < 3 or action in ("lower", "release", "pinch", "submit") else 3
-                if final or game.tick >= next_tick:
-                    next_tick = game.tick + speed * HZ // FPS
-                    pixels = frame(session, plan, seed, speed, action)
-                    for _ in range(FPS if final else 1):
-                        writer.send(pixels)
+    def __call__(self, session):
+        g = session.game
+        if g.tick % STEP and g.outcome == "playing":
+            return
+        if g.tick == 0:
+            self.log(
+                {
+                    "seed": self.args.seed,
+                    "plan": self.args.plan,
+                    "rules_off": self.args.off,
+                    "layout": session.scene,
+                    "hz": HZ,
+                    "record_hz": FPS,
+                    "joints": JOINTS,
+                    "poses": "world xyz m + xyzw",
+                    "camera": "station and hand frame (view/panda_view.py)",
+                    "contacts": "body A/B, link A/B, point on B, unit normal on B, force N",
+                }
+            )
+        if self.out:
+            data = snapshot(session)
+            data["events"] = g.events[self.written :]
+            self.written = len(g.events)
+            self.log(data)
+        if self.video:
+            from view.film import compose
 
-        result = run(plan, seed, off, observe=observe)
-        if stream:
-            print(json.dumps({"result": result}, separators=(",", ":")), file=stream)
-        return result
+            title = "Study desk"
+            score = f"{len(g.valid)} / 5 items"
+            action = f"{session.action[0]}    |    " + ("box open" if g.opened else "slide the lid")
+            if g.lifted:
+                action += f"    |    lifted {len(g.lifted)} of 5"
+            failure = "Check the outlines    /    " + str(len(g.valid)) + " items fit"
+            end = ""
+            if g.outcome != "playing":
+                end = "Complete" if g.outcome == "complete" else failure
+            frame = compose(
+                session.picture(1280, 720),
+                session.picture(288, 162, "wrist"),
+                title,
+                self.args.plan,
+                self.args.seed,
+                1,
+                score,
+                f"{g.seconds:.1f} s",
+                action,
+                end,
+            )
+            self.video.send(frame)
+            self.frame_count += 1
+            if end:
+                for _ in range(FPS):
+                    self.video.send(frame)
+
+    def close(self):
+        if self.out:
+            self.out.close()
+        if self.video:
+            self.video.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plan")
+    parser.add_argument("seed", type=int)
+    parser.add_argument("--off", action="append", default=[])
+    parser.add_argument("--trace", type=Path)
+    parser.add_argument("--video", type=Path)
+    args = parser.parse_args()
+    if not (args.trace or args.video):
+        parser.error("Choose --trace, --video or both")
+    writer = Capture(args)
+    try:
+        result = run(args.plan, args.seed, args.off, observe=writer)
+        writer.log({"result": result})
+        print(result["completed"], result["seconds"], result["events"][-1], writer.frame_count)
+    finally:
+        writer.close()
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("plan", choices=("reserve", "first_free", "hover_last", "nothing"))
-    parser.add_argument("seed", type=int)
-    parser.add_argument("--off", choices=("fit", "release"), action="append", default=[])
-    parser.add_argument("--video", type=Path)
-    parser.add_argument("--trace", type=Path)
-    result = record(**vars(parser.parse_args()))
-    print({k: result[k] for k in ("completed", "timed_out", "seconds", "benchmark_score")})
+    main()

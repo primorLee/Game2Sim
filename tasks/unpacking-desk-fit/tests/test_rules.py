@@ -1,44 +1,35 @@
 import unittest
 
-from env.rules import DWELL, LIMIT, Puzzle
+from env.layout import NAMES, layout
+from env.rules import DWELL, Game
 
 
-class Validation(unittest.TestCase):
-    def test_dwell_and_removal(self):
-        game = Puzzle(["book"])
-        for _ in range(DWELL - 1):
-            game.evaluate({"book": (True, 0, True)})
-        self.assertFalse(game.valid)
-        game.evaluate({"book": (True, 0, True)})
-        self.assertEqual(game.valid, {"book"})
-        game.evaluate({"book": (True, 0, False)})
-        self.assertFalse(game.valid)
+class Rules(unittest.TestCase):
+    def test_movement_without_contact_cannot_open(self):
+        g = Game(layout(11))
+        g.cover(0.18, 0)
+        self.assertFalse(g.opened)
+        g.lift("memo")
+        self.assertFalse(g.lifted)
+        g.cover(0.11, 1.2)
+        self.assertFalse(g.opened)
+        g.cover(0.175, 0)
+        self.assertTrue(g.opened)
 
-    def test_no_shared_space(self):
-        game = Puzzle(["red", "blue"])
+    def test_success_needs_lifts(self):
+        g = Game(layout(11))
+        g.cover(0.17, 1.0)
+        readings = {name: (True, i, True) for i, name in enumerate(NAMES)}
         for _ in range(DWELL):
-            game.evaluate({"red": (True, 1, True), "blue": (True, 1, True)})
-        self.assertFalse(game.valid)
+            g.evaluate(readings)
+        self.assertEqual(g.source_score(), 0)
+        for name in NAMES:
+            g.lift(name)
+        for _ in range(DWELL):
+            g.evaluate(readings)
+        self.assertEqual(g.source_score(), 1)
+        self.assertEqual(g.progress(), 100)
 
-    def test_allow_anywhere_still_requires_unpacking_and_release(self):
-        game = Puzzle(["case"], ["fit"])
-        game.opened = True
-        for _ in range(DWELL):
-            game.evaluate({"case": (True, None, False)})
-        self.assertFalse(game.valid)
-        for _ in range(DWELL):
-            game.evaluate({"case": (False, None, True)})
-        self.assertFalse(game.valid)
-        for _ in range(DWELL):
-            game.evaluate({"case": (True, None, True)})
-        game.finish()
-        self.assertEqual(game.outcome, "complete")
-
-    def test_cap_and_submission_have_distinct_endings(self):
-        game = Puzzle(["item"])
-        game.finish(submit=True)
-        self.assertEqual(game.outcome, "incomplete")
-        game = Puzzle(["item"])
-        game.tick = LIMIT
-        game.finish()
-        self.assertEqual(game.outcome, "administrative_timeout")
+    def test_unknown_ablation(self):
+        with self.assertRaises(ValueError):
+            Game(layout(12), ("contact",))

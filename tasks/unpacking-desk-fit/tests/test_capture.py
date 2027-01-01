@@ -1,46 +1,24 @@
-"""Verify each successful recording against the event log, including both fingers."""
+"""Check what a reviewer can verify independently from the stored motion records."""
 
-import csv
 import gzip
 import json
-from pathlib import Path
 import unittest
-
-from env.layout import NAMES
-
-
-TASK = Path(__file__).resolve().parents[1]
+from pathlib import Path
 
 
-class PublishedRuns(unittest.TestCase):
-    def test_lift_and_result(self):
-        with (TASK / "results/trials.csv").open(newline="") as stream:
-            wins = [row for row in csv.DictReader(stream) if row["condition"] == "win"]
-        self.assertEqual(len(wins), 16)
-        for row in wins:
-            with self.subTest(seed=row["seed"]):
-                recording = TASK / "results/games" / f"win-{row['seed']}.jsonl.gz"
-                lifted = set()
-                pressed = opened = False
-                with gzip.open(recording, "rt", encoding="utf-8") as stream:
-                    for line in stream:
-                        frame = json.loads(line)
-                        if "result" in frame:
-                            break
-                        pressed |= frame["cover_contact_n"] > 0.01
-                        opened |= pressed and frame["opened"] and frame["cover"][0] > 0.38
-                        for name, (xyz, _) in frame["poses"].items():
-                            if xyz[2] <= 0.17 or name in frame["on_table"]:
-                                continue
-                            contacts = {
-                                link for link, force in frame["finger_forces"][name] if force > 0
-                            }
-                            if {3, 4}.issubset(contacts):
-                                lifted.add(name)
-                self.assertTrue(opened)
-                self.assertEqual(lifted, set(NAMES))
-                result = frame["result"]
-                self.assertTrue(result["completed"])
-                self.assertAlmostEqual(result["seconds"], float(row["seconds"]), delta=0.001)
-                trace = (TASK / row["trace_ref"]).read_text(encoding="utf-8")
-                self.assertEqual(result["events"], [json.loads(line) for line in trace.splitlines()])
+class Evidence(unittest.TestCase):
+    def test_lid_then_transfers(self):
+        recordings = Path(__file__).resolve().parents[1] / "results/games"
+        count = 0
+        for p in sorted(recordings.glob("win-*.jsonl.gz")):
+            with gzip.open(p, "rt", encoding="utf8") as h:
+                rows = [json.loads(line) for line in h]
+            data = rows[1:-1]
+            held = {name for row in data for name in row["held"] if row["parts"][name][2] > 0.10}
+            self.assertEqual(len(held), 5, p.name)
+            self.assertGreater(max(row["sliders"]["lid"][0] for row in data), 0.158)
+            self.assertTrue(any(row["lid_force"] > 0.15 for row in data))
+            self.assertEqual(len(data[-1]["display"]["accepted"]), 5)
+            self.assertTrue(rows[-1]["result"]["completed"])
+            count += 1
+        self.assertEqual(count, 16)

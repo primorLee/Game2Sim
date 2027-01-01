@@ -1,13 +1,15 @@
-"""Desk corner, stationery, sliding carton and XYZ stage, in world metres."""
+"""A daylight study, hand-scale stationery and an articulated Franka Panda."""
 
 import math
 import random
 
 import numpy as np
-from env.layout import COLUMNS, DESK_Y, HEIGHTS, SIZES, TRAY_Y
+
+from env.layout import COLUMNS, DESK_X, HEIGHTS, MAT, RIDGE, SIZES, TRAY_X
 
 from .camera import Camera
-from .geometry import DARK, LIGHT, STEEL, Scene, X, Y, Z, body_pose, pose, rot
+from .geometry import DARK, STEEL, Scene, X, Y, Z, body_pose, rot
+from .panda_view import frame, panda, update
 
 BRASS = "b68d51"
 OAK = "oak_wood_planks"
@@ -18,9 +20,16 @@ ACCENT = "cd5533"
 
 
 def stationery(s, name):
-    x, y = SIZES[name]
+    x, y = {
+        "memo": (0.084, 0.074),
+        "folio": (0.157, 0.140),
+        "pencil_tin": (0.082, 0.190),
+        "sketchbook": (0.126, 0.105),
+        "journal": (0.105, 0.142),
+    }[name]
     h = HEIGHTS[name]
     top = h * 0.5
+    size = (x, y)
     if name == "memo":
         for side in range(9):
             s.box(
@@ -82,97 +91,22 @@ def stationery(s, name):
             s.tag((-0.006, 0.017, top + 0.0002), 0.053, 0.018, "JOURNAL", ink, "ebc885")
             s.box((-0.028, -y * 0.5, 0), (0.009, 0.008, 0.001), "b9903d")
 
-
-def carton(s):
-    s.group("carton")
-    s.box((0, TRAY_Y, 0.0004), (1.9, 0.348, 0.0008), "bf905e", tex="painted_plaster_wall", scale=1.07)
-    for x in (-0.88, 0, 0.88):
-        s.box((x, TRAY_Y, 0.00088), (0.004, 0.344, 0.0004), "77502d")
-    for side in (-1, 1):
-        s.box((0, TRAY_Y + side * 0.186, 0.06), (1.94, 0.024, 0.12), KRAFT, 0.003)
-        s.box((side * 0.964, TRAY_Y, 0.06), (0.024, 0.376, 0.12), KRAFT, 0.002)
-        s.box((0, TRAY_Y + side * 0.186, 0.119), (1.931, 0.018, 0.003), "dab179", 0.001)
-        for x in (-0.87, -0.28, 0.28, 0.87):
-            s.box((x, TRAY_Y + side * 0.198, 0.06), (0.075, 0.0015, 0.119), "c89c60", rough=0.39)
-        s.box((side * 0.964, TRAY_Y, 0.119), (0.012, 0.371, 0.003), "dfb47a")
-    for y in (-0.06, -0.889):
-        s.box((0, y, 0.128), (1.92, 0.022, 0.018), "824f2a", 0.003)
-    s.tag((0, TRAY_Y - 0.199, 0.058), 0.265, 0.056, "STUDY    /    02", PAPER, DARK, u=X, v=Z)
-    s.group("cover")
-    s.box(
-        (0, 0, 0),
-        (1.956, 0.396, 0.012),
-        (1.12, 0.82, 0.54),
-        0.003,
-        tex="painted_plaster_wall",
-        scale=1.23,
-    )
-    s.box((0, 0.060, 0.039), (0.29, 0.026, 0.066), "765032", 0.005)
-    s.box((0, 0.06, 0.068), (0.287, 0.027, 0.008), "d5a864", 0.002)
-    s.tag((0, 0.047, 0.042), 0.18, 0.039, "SLIDE OPEN", "62412a", PAPER, u=X, v=Z)
-    for x in (-0.81, 0.81):
-        s.box((x, 0, 0.0066), (0.061, 0.394, 0.001), "d2a667", rough=0.3)
-        for sign in (-1, 1):
-            s.box((x + sign * 0.03, 0, 0.007), (0.001, 0.392, 0.0005), "9c713c")
-    s.box((0, 0, 0.0063), (1.94, 0.002, 0.0004), "74432b")
-    s.tag((-0.575, 0.042, 0.0067), 0.274, 0.074, "02   /   OFFICE", PAPER, "563e28")
-    s.tag((0.526, -0.076, 0.0067), 0.26, 0.063, "HANDLE WITH CARE", KRAFT, "53351e")
-    for t in (-1, 1):
-        s.box((t * 0.019, -0.113, 0.007), (0.009, 0.063, 0.0015), "4d3b2d", R=rot(Z, -t * 0.65))
-    s.box((0, -0.069, 0.007), (0.009, 0.095, 0.0015), "4d3b2d")
+    rotation = rot(Z, math.pi / 2) if name == "pencil_tin" else np.eye(3)
+    sx, sy = size[::-1] if name == "pencil_tin" else size
+    fit_mesh(s, name, (SIZES[name][0] / sx, SIZES[name][1] / sy, 1), rotation=rotation)
 
 
-def robot(s):
-    gunmetal = "465458"
-    s.group("stand")
-    for side in (-1, 1):
-        x = side * 1.04
-        for y in (-0.695, 0.711):
-            s.box((x, y, 0.012), (0.136, 0.127, 0.024), DARK, 0.008)
-            s.box((x, y, 0.266), (0.059, 0.055, 0.505), STEEL, 0.005, metal=0.73)
-            s.box((x, y - 0.028, 0.28), (0.013, 0.002, 0.49), gunmetal)
-            for dx in (-0.047, 0.047):
-                s.fastener((x + dx, y, 0.025), 0.009)
-        s.box((x, 0, 0.507), (0.064, 1.46, 0.064), gunmetal, 0.006, metal=0.62)
-        s.cyl((x, 0, 0.539), 0.010, 1.398, STEEL, Y, 16, metal=0.82)
-        s.box((x, -0.756, 0.505), (0.076, 0.081, 0.079), DARK, 0.008)
-        s.box((x, -0.79, 0.505), (0.072, 0.018, 0.075), ACCENT, 0.004)
-    s.group("bridge")
-    # The rail follows Y. A short cantilever leaves the contact patch visible.
-    s.box((0, 0.108, 0.553), (2.087, 0.048, 0.076), LIGHT, 0.005, metal=0.52)
-    s.box((0, 0.081, 0.553), (2.061, 0.006, 0.022), gunmetal, metal=0.65)
-    s.cyl((0, 0.067, 0.548), 0.009, 2.084, STEEL, X, 16, metal=0.8)
-    for x in (-1.04, 1.04):
-        s.box((x, 0.108, 0.55), (0.092, 0.154, 0.102), gunmetal, 0.01, metal=0.26)
-        s.box((x, 0.108, 0.596), (0.094, 0.161, 0.021), ACCENT, 0.005)
-        for y in (0.061, 0.149):
-            s.fastener((x, y, 0.609), 0.0085)
-    s.group("head")
-    s.box((0, 0.033, 0.56), (0.121, 0.117, 0.134), DARK, 0.008)
-    s.box((0, 0.036, 0.619), (0.124, 0.124, 0.036), ACCENT, 0.007)
-    s.tag((0, 0.036, 0.638), 0.096, 0.026, "AXIS Z", ACCENT, "fff1d8")
-    for x in (-0.04, 0.04):
-        s.cyl((x, -0.005, 0.493), 0.008, 0.076, STEEL)
-    s.group("palm")
-    s.box((0, 0, 0.212), (0.047, 0.04, 0.425), "889497", 0.003, metal=0.68)
-    s.box((0, -0.022, 0.213), (0.011, 0.005, 0.421), DARK, 0.002)
-    s.box((0, 0, 0), (0.272, 0.044, 0.028), gunmetal, 0.005, metal=0.45)
-    s.box((0, 0, 0.021), (0.148, 0.055, 0.034), LIGHT, 0.004)
-    s.box((0, -0.027, 0.018), (0.098, 0.005, 0.027), ACCENT, 0.002)
-    for x in (-0.099, 0.099):
-        s.fastener((x, 0, 0.015))
-    s.pipe([(0, 0, 0.082), (0.061, -0.079, 0.096), (0.075, -0.145, 0.099)], 0.005, DARK)
-    s.box((0.075, -0.159, 0.103), (0.043, 0.046, 0.034), DARK, 0.006)
-    s.cyl((0.074, -0.147, 0.089), 0.014, 0.016, "364e5c", (0, 0.5, -1), rough=0.17)
-    for j in (3, 4):
-        s.group(j)
-        s.box((0, 0, 0), (0.022, 0.062, 0.092), STEEL, 0.004, metal=0.65)
-        s.box((0.010 if j == 3 else -0.010, 0, -0.017), (0.004, 0.060, 0.055), DARK, 0.0016)
-        s.box((0, 0, 0.055), (0.022, 0.032, 0.026), gunmetal, 0.003)
-        s.box((0, -0.031, 0.015), (0.018, 0.003, 0.04), ACCENT, 0.001)
+def fit_mesh(s, key, scale, offset=(0, 0, 0), rotation=None):
+    """Fit the visual details into a measured collision envelope before rendering."""
+    if rotation is None:
+        rotation = np.eye(3)
+    for data in s.parts[key]:
+        data[:, :3] = (data[:, :3] @ rotation.T) * scale + offset
+        data[:, 3:6] = (data[:, 3:6] @ rotation.T) / scale
+        data[:, 3:6] /= np.maximum(np.linalg.norm(data[:, 3:6], axis=1, keepdims=True), 1e-8)
 
 
-def room(s, world):
+def room(s):
     s.box((0, 0, -0.032), (2.70, 1.88, 0.064), (1.02, 1.08, 1.12), 0.012, tex=OAK, scale=2.84)
     s.box((0, 1.074, 0.22), (14, 0.121, 3.7), (1.13, 1.17, 1.09), tex="painted_plaster_wall", scale=1.88)
     s.box((0, 0, -0.86), (16, 14, 0.105), "805738", tex=OAK, scale=4)
@@ -197,13 +131,13 @@ def room(s, world):
         s.cyl((x, 0.931, z + 0.072), 0.008, 0.012, ACCENT, Y)
         for k in range(3):
             s.box((x - 0.018, 0.931, z + 0.029 - k * 0.024), (0.088 - k * 0.009, 0.001, 0.003), "92795d")
-    p = (-1.196, 0.56)
+    p = (-1.192, -0.56)
     s.cyl((*p, 0.021), 0.127, 0.042, GREEN)
     s.cyl((*p, 0.046), 0.07, 0.013, BRASS)
-    s.pipe([(*p, 0.05), (-1.171, 0.61, 0.531), (-0.86, 0.504, 0.787)], 0.016, BRASS, metal=0.77)
-    s.cyl((-0.86, 0.504, 0.72), 0.079, 0.135, GREEN)
-    s.cyl((-0.86, 0.504, 0.657), 0.117, 0.041, GREEN)
-    s.cyl((-0.86, 0.504, 0.635), 0.108, 0.007, "ffe3a4", glow=3)
+    s.pipe([(*p, 0.05), (-1.17, -0.64, 0.476), (-0.902, -0.566, 0.669)], 0.016, BRASS, metal=0.77)
+    s.cyl((-0.902, -0.566, 0.603), 0.079, 0.135, GREEN)
+    s.cyl((-0.902, -0.566, 0.540), 0.117, 0.041, GREEN)
+    s.cyl((-0.902, -0.566, 0.518), 0.108, 0.007, "ffe3a4", glow=3)
     rng = random.Random(17)
     for i in range(11):
         x = 0.32 + i * 0.058
@@ -242,48 +176,111 @@ def room(s, world):
         0.009,
         PAPER,
     )
-    s.box((0, DESK_Y, 0.0004), (1.924, 0.41, 0.0008), "244d4b")
+    fit_mesh(s, "room", (1.40 / 2.7, 1.42 / 1.88, 0.8), (0.34, 0, 0))
+
+
+def carton(s, scene):
+    s.group("desk")
+    s.box((0, 0, 0.001), (0.20, 0.20, 0.002), "525d64", 0.0008, metal=0.58)
+    for u in (-0.085, 0.085):
+        for v in (-0.085, 0.085):
+            s.fastener((u, v, 0.003), 0.005)
+    s.pipe(
+        [
+            (-0.074, 0, 0.028),
+            (-0.143, 0.026, 0.007),
+            (-0.19, 0.127, 0.007),
+            (-0.166, 0.45, 0.007),
+            (-0.2, 0.76, 0.007),
+        ],
+        0.005,
+        DARK,
+    )
+    for j in range(3):
+        s.box(
+            (0.074, -0.534, 0.003 + j * 0.006),
+            (0.146, 0.203, 0.006),
+            ("476777", "dfc189", "99604b")[j],
+            0.002,
+            R=rot(Z, 0.049 * j),
+        )
+    s.tag((0.07, -0.513, 0.0182), 0.103, 0.028, "STUDIO    /    02", "99604b", PAPER)
+    s.cyl((0.135, -0.545, 0.022), 0.0037, 0.152, "d3a552", (0.13, 1, 0), 8)
+    s.cyl((0.145, -0.467, 0.022), 0.0039, 0.012, BRASS, (0.13, 1, 0), 12)
+    s.cyl((0.965, -0.281, 0.003), 0.061, 0.006, "945d3d")
+    s.box((DESK_X, 0, 0.0004), (*MAT, 0.0008), "244d4b", 0.0003)
     for side in (-1, 1):
-        s.box((0, DESK_Y + side * 0.196, 0.0012), (1.907, 0.002, 0.0007), "a6966d")
-    for x, (width, depth) in zip(COLUMNS, world.scene["pads"]):
-        s.box((x, DESK_Y, 0.0015), (width, depth, 0.001), "f4dc9c")
-        s.box((x, DESK_Y, 0.0021), (width - 0.009, depth - 0.009, 0.0005), "426a61")
+        s.box((DESK_X + side * 0.082, 0, 0.00105), (0.0011, 0.681, 0.00045), "b69a65")
+    for y, size in zip(COLUMNS, scene["pads"]):
+        s.box((DESK_X, y, 0.00125), (*size, 0.0004), "e8d39e", 0.00012)
+        s.box((DESK_X, y, 0.00150), (size[0] - 0.004, size[1] - 0.004, 0.0002), "385f56")
+    s.tag((DESK_X, -0.324, 0.00135), 0.11, 0.019, "DESK    /    02", "244d4b", "e8d39e")
+    s.box((TRAY_X, 0, 0.0005), (0.16, 0.785, 0.001), "bc8757", tex="painted_plaster_wall")
+    for j in (-0.328, -0.199, -0.067, 0.067, 0.199, 0.328):
+        s.box((TRAY_X, j, 0.0011), (0.155, 0.0014, 0.0002), "845931")
+    for side in (-1, 1):
+        s.box((TRAY_X + side * 0.085, 0, 0.033), (0.01, 0.804, 0.066), KRAFT, 0.0015)
+        s.box((TRAY_X, side * 0.397, 0.033), (0.16, 0.01, 0.066), KRAFT, 0.0015)
+        s.box((TRAY_X + side * 0.085, 0, 0.066), (0.01, 0.804, 0.0015), "e2b576")
+        s.box((TRAY_X, side * 0.397, 0.066), (0.16, 0.01, 0.0015), "e2b576")
+        s.box((0.637, side * 0.410, 0.072), (0.365, 0.009, 0.022), "705439", 0.001)
+        for y in (-0.327, -0.135, 0.135, 0.327):
+            s.box((TRAY_X + side * 0.09, y, 0.033), (0.0008, 0.025, 0.066), "d3a265", rough=0.3)
+        s.box((0.637, side * 0.410, 0.031), (0.365, 0.006, 0.062), "b58151", 0.001)
+        for x in (0.46, 0.63, 0.818):
+            s.box((x, side * 0.410, 0.034), (0.014, 0.013, 0.068), "926537", 0.001)
+    for x in (0.452, 0.829):
+        s.box((x, 0, 0.077), (0.007, 0.800, 0.011), "805a37", 0.001)
+        for y in (-0.385, 0.385):
+            s.box((x, y, 0.036), (0.007, 0.02, 0.072), "805a37")
+    s.tag((TRAY_X, -0.4026, 0.033), 0.122, 0.028, "STUDY   /   02", PAPER, DARK, u=X, v=Z)
+    s.group("cover")
+    s.box(
+        (0, 0, 0),
+        (0.182, 0.808, 0.010),
+        (1.10, 0.84, 0.52),
+        0.002,
+        tex="painted_plaster_wall",
+        scale=1.32,
+    )
+    s.box((RIDGE, 0, 0.025), (0.016, 0.110, 0.04), "6b4425", 0.002)
+    s.box((RIDGE, 0, 0.045), (0.016, 0.110, 0.0018), "956339", 0.0005)
+    s.tag((RIDGE - 0.0085, 0, 0.027), 0.099, 0.021, "SLIDE OPEN", "704125", PAPER, u=-Y, v=Z)
+    for y in (-0.346, 0.346):
+        s.box((0, y, 0.0054), (0.18, 0.032, 0.0008), "d7a664", rough=0.34)
+        for a in (-0.016, 0.016):
+            s.box((0, y + a, 0.0059), (0.179, 0.0008, 0.0002), "a17043")
+    s.box((0, 0, 0.00535), (0.00085, 0.805, 0.0007), "9d6b3c")
+    s.tag((-0.019, -0.19, 0.0058), 0.154, 0.040, "02   /   OFFICE", PAPER, DARK, u=-Y, v=X)
+    s.tag((0.032, 0.193, 0.0059), 0.135, 0.036, "FRAGILE", KRAFT, "503623", u=-Y, v=X)
+    s.box((0.027, 0, 0.0059), (0.071, 0.004, 0.001), DARK)
+    for side in (-1, 1):
+        s.box((0.052, 0.008 * side, 0.006), (0.027, 0.004, 0.001), DARK, R=rot(Z, -side * 0.607))
 
 
-def make(world):
+def make(w):
     s = Scene()
-    room(s, world)
-    carton(s)
-    robot(s)
-    for name in world.items:
+    room(s)
+    carton(s, w.scene)
+    for name in w.parts:
         s.group(name)
         stationery(s, name)
+    panda(s)
     return Camera(
-        s, (0, 0, 0.24), 1.83, (-0.88, 0.31, 1.44), (-0.86, 0.5, 0.62), (1.00, 0.72, 0.35), 1.30
+        s, (0.35, 0, 0.2), 1.11, (-0.88, 0.35, 1.3), (-0.127, -0.426, 0.412), (1.0, 0.72, 0.35), 1.41
     )
 
 
-def picture(w, width, height, view):
-    if getattr(w, "camera", None) is None:
+def picture(w, g, width, height, view):
+    if w.camera is None:
         w.camera = make(w)
-    b = w.b
-    f = w.camera.scene.frame
-    for name, body in w.items.items():
-        f[name] = body_pose(b, body)
-    f["cover"] = body_pose(b, w.lid, 0)
-    for j, name in ((2, "palm"), (3, 3), (4, 4)):
-        f[name] = body_pose(b, w.robot, j)
-    x, y, z = f["palm"][:3, 3]
-    f["bridge"] = pose((0, y, 0))
-    f["head"] = pose((x, y, 0))
-    if view == "wrist":
-        args = ((x + 0.075, y - 0.153, z + 0.080), (x, y, z - 0.096), 78)
-    elif view == "items":
-        args = ((-0.15, -1.01, 1.57), (0.0, -0.249, 0.07), 33)
-    elif view == "open":
-        args = ((-0.96, -2.48, 1.85), (-0.065, -0.048, 0.174), 36.5)
-    elif view == "room":
-        args = ((0.32, -3.01, 2.54), (0, 0.012, 0.147), 29)
-    else:
-        args = ((0, -1.54, 2.90), (0, -0.032, 0.104), 28)
-    return w.camera.render(*args, width, height)
+    f = update(w)
+    f["cover"] = body_pose(w.b, w.lid, 0)
+    views = {
+        "station": ((0.91, -1.56, 1.30), (0.335, 0.01, 0.226), 35.5),
+        "open": ((0.814, -0.714, 0.627), (0.535, 0.003, 0.094), 36),
+        "items": ((0.28, -0.10, 0.49), (0.55, 0.0, 0.026), 46),
+        "placed": ((0.702, -0.06, 0.879), (0.366, 0.0, 0.014), 30),
+        "top": ((0.418, -0.119, 1.56), (0.44, 0.01, 0.012), 39),
+    }
+    return frame(w, view, views, width, height)
