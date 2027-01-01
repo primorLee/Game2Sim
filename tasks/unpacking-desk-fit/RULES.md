@@ -6,6 +6,7 @@
 
 | Event | Effect | Origin |
 |---|---|---|
+| The gripper pushes the cover along its guide by more than 0.38 m | Record opening once. Completion requires this event and five valid placements together | Added physical counterpart of opening a moving box. Opening gives no placement points. |
 | The complete horizontal footprint of a released object rests within one vacant outline on the mat | Accept it after 30 consecutive physics ticks | The general validation mechanic comes from the game. The geometry, 0.25 s dwell and exclusivity are original choices. |
 | The item moves out, another object shares its space, a finger touches it again or support is lost | Revoke credit, allow a new attempt | Adaptation of a correctable placement puzzle |
 | The `fit` rule is disabled | Accept any stable unpacked item fully on the mat, regardless of outline | Inspired by the official placement-assistance setting. Unpacking and release are still required. |
@@ -22,4 +23,4 @@ The mat measures 1.92 by 0.41 m. A valid object has a horizontal bounding box co
 
 ## Scoring, start, and end
 
-At reset the five items settle for half a simulated second in a shallow tray. The gantry starts open above the workspace. The sampled layout and all initial commands are deterministic for a seed. Completion is tested before the administrative cap. The game has no numeric points, so the required `source_score` field encodes completion as 0 or 1. The additional benchmark score is 20 per currently accepted item, from 0 to 100. All five must be valid together.
+At reset the five items settle for half a simulated second inside a closed moving carton. The gantry starts open above the workspace. The sampled layout and all initial commands are deterministic for a seed. Completion is tested before the administrative cap. The game has no numeric points, so the required `source_score` field encodes completion as 0 or 1. The additional benchmark score is 20 per currently accepted item, from 0 to 100. Opening remains mandatory even when footprint validation is relaxed. All five must be valid together.
