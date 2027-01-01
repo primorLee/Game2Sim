@@ -24,7 +24,7 @@ Win on five deliveries worth at least 32. Five deliveries below 32 end in a loss
 ## Counterfactuals
 
 - Disable only `visit` to replay row order without losses. Watchdog and clock stay on.
-- The shortcut retains the last fruit in the fingers inside the tray. Disable only `release` to credit entry. Every premature credit emits `unreleased_credit`. This intentionally permissive version also credits earlier fruit before release.
+- The shortcut holds the last fruit against the tray bottom. Switching off `release` allows the fingers to stay in contact. It still requires a valid lift, containment, floor support and 150 ms at low speed. Each credit with the fingers touching emits `unreleased_credit`. This ablation can also credit the earlier fruit before the fingers open.
 - Seeds 9000–9099 put both premium plots first. This is a separate control where a row sweep is also appropriate. Evaluation seeds use the remaining nine pairs, deliberately testing disagreement between the orderings.
 
 The source material supports the motivation. No matched runs in the commercial game or tests on hardware have been performed.

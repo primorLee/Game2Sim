@@ -1,0 +1,165 @@
+"""Render an uninterrupted replay of the saved physical states. No policy runs here."""
+
+import argparse
+import json
+from functools import lru_cache
+from pathlib import Path
+
+import imageio_ffmpeg as ffmpeg
+import mujoco as mj
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+from env.scene import build
+
+NAVY = "#11292b"
+LIME = "#d8fa92"
+LIGHT = "#f3f7eb"
+
+
+@lru_cache(None)
+def font(size):
+    for family in ("DejaVuSans-Bold.ttf", "arialbd.ttf"):
+        try:
+            return ImageFont.truetype(family, size)
+        except OSError:
+            pass
+    return ImageFont.load_default(size)
+
+
+def panel(image, small, plan, seed, sample, events):
+    seconds, score, action, units, prices = sample
+    visit = next(e for e in events if e["event"] == "visit")
+    loss = sum((5 - n) * v for n, v in zip(units, prices))
+    show = [e for e in events if e["t"] <= seconds]
+    delivered = sum(e["event"] == "delivery" for e in show)
+    protected = [e["plot"] for e in show if e["event"] == "harvest"]
+    docks = [e["plot"] for e in show if e["event"] == "dock"]
+    outcome = show[-1]["event"] if show else ""
+    d = ImageDraw.Draw(image)
+
+    def label(pos, message, size=18, color=LIGHT):
+        d.text(pos, message, font=font(size), fill=color, anchor="lm")
+
+    d.rectangle((0, 0, 1280, 57), NAVY)
+    label((22, 29), "QQ FARM   /   HARVEST PRIORITY", 20, LIME)
+    label((410, 29), "WIN   Premium first" if plan == "win" else "LOSE   Row order", 21)
+    label((840, 29), f"SEED  {seed}      1x      {seconds:05.2f} s")
+    label((1140, 29), f"{score} / 32", 26, LIME)
+    d.rectangle((12, 487, 340, 706), NAVY)
+    image.paste(small, (16, 491))
+    label((26, 687), "ROBOT CAMERA", 15, LIME)
+    label((196, 687), action.upper(), 15)
+    d.rounded_rectangle((357, 640, 957, 706), radius=9, fill=NAVY)
+    label((375, 660), f"Picked {len(protected)}   Stored {delivered}", 15)
+    label((375, 687), f"Value lost    {int(loss)}", 16)
+    for col, k in enumerate(reversed(range(5))):
+        x = 560 + col * 79
+        tint = "#ff816b" if prices[k] == 2 else "#ffcc62"
+        if action not in ("drive", "park") and docks and docks[-1] == k:
+            d.rounded_rectangle((x - 9, 646, x + 57, 700), radius=5, fill="#315451")
+        label((x, 660), f"P{k + 1}", 15, tint)
+        label(
+            (x, 686),
+            f"{units[k]} x {int(prices[k])}",
+            16,
+            "#ffb695" if units[k] < 5 else LIGHT,
+        )
+    if outcome in ("success", "low_value"):
+        status = "TARGET MET" if outcome == "success" else "BELOW TARGET"
+        explain = f"{int(score)} value stored"
+    elif seconds < visit["t"]:
+        status = "FRIEND VISIT"
+        explain = f"In {visit['t'] - seconds:.1f} seconds"
+    else:
+        status = "FRIEND VISITED"
+        explain = "Lost 1 each at " + ", ".join(
+            "P" + str(i + 1) for i in visit["exposed"]
+        )
+    d.rounded_rectangle((980, 75, 1260, 141), radius=9, fill=NAVY)
+    label((996, 96), status, 17, LIME)
+    label((996, 122), explain, 16)
+    if 0 <= seconds - visit["t"] < 3.5:
+        safe = sorted(set(range(5)) - set(visit["exposed"]))
+        d.rounded_rectangle((18, 75, 392, 141), radius=9, fill=NAVY)
+        label(
+            (34, 96),
+            "PROTECTED    " + " + ".join("P" + str(i + 1) for i in safe),
+            17,
+            LIME,
+        )
+        label((34, 122), "Picking protects yield. Storage scores.", 16)
+    return image
+
+
+def render(plan, seed, preview):
+    src = Path("recordings") / f"{plan}-{seed}.npz"
+    data = np.load(src, allow_pickle=False)
+    events = json.loads(str(data["events"]))
+    model = build(data["beds"], True)
+    d = mj.MjData(model)
+    Path("media").mkdir(exist_ok=True)
+    output = Path("recordings/preview.mp4") if preview else Path(f"media/{plan}.mp4")
+    writer = ffmpeg.write_frames(
+        str(output),
+        (1280, 720),
+        fps=20,
+        codec="libx264",
+        quality=None,
+        output_params=[
+            "-crf",
+            "22",
+            "-preset",
+            "veryfast",
+            "-threads",
+            "3",
+            "-movflags",
+            "+faststart",
+        ],
+    )
+    writer.send(None)
+    sheet = Image.new("RGB", (1440, 1218))
+    indices = np.linspace(0, len(data["tick"]) - 1, 24, dtype=int).tolist()
+    ticks, poses, scores, actions, units = [
+        data[k] for k in ("tick", "qpos", "score", "action", "units")
+    ]
+    with mj.Renderer(model, 720, 1280) as row, mj.Renderer(model, 180, 320) as robot:
+        try:
+            for i, tick in enumerate(ticks):
+                d.qpos[:] = poses[i]
+                mj.mj_forward(model, d)
+                row.update_scene(d, camera="row")
+                robot.update_scene(d, camera="robot")
+                frame = panel(
+                    Image.fromarray(row.render()),
+                    Image.fromarray(robot.render()),
+                    plan,
+                    seed,
+                    (tick / 100, scores[i], actions[i], units[i], data["beds"][:, 2]),
+                    events,
+                )
+                writer.send(frame.tobytes())
+                if i in indices:
+                    n = indices.index(i)
+                    sheet.paste(
+                        frame.resize((360, 203)), (360 * (n % 4), 203 * (n // 4))
+                    )
+                if i % 100 == 0:
+                    print(plan, i, len(ticks), flush=True)
+                if preview and i == 99:
+                    frame.save("recordings/preview.jpg", quality=95)
+                    return
+            for _ in range(30):
+                writer.send(frame.tobytes())
+            sheet.save(f"recordings/{plan}-frames.jpg", quality=90)
+        finally:
+            writer.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plan", choices=["win", "lose"])
+    parser.add_argument("--seed", type=int, default=6)
+    parser.add_argument("--preview", action="store_true")
+    args = parser.parse_args()
+    render(args.plan, args.seed, args.preview)

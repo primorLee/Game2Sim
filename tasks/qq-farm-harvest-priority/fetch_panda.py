@@ -1,8 +1,9 @@
 """Fetch just the upstream arm at a fixed Git commit (public, no account)."""
-from pathlib import Path
+
 import shutil
 import subprocess
 import tempfile
+from pathlib import Path
 
 PIN = "75baad4273c9baa79bbafd158a96098831a96b3a"
 MODEL = "franka_emika_panda"
@@ -15,8 +16,10 @@ def fetch():
         return
     target.parent.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
+
         def git(*args):
             subprocess.run(["git", "-C", tmp, *args], check=True)
+
         git("init", "--quiet")
         git("remote", "add", "origin", URL)
         git("sparse-checkout", "init", "--cone")

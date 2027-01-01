@@ -5,7 +5,7 @@ def collect(robot, order, hold_last=False):
     for j, i in enumerate(order):
         robot.dock(i)
         robot.pick()
-        robot.deposit(release=not (hold_last and j==4))
+        robot.deposit(release=not (hold_last and j == 4))
 
 
 def win(robot):
