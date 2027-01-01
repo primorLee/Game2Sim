@@ -1,4 +1,5 @@
 """Game2Sim entry point and a step-by-step interface for camera policies."""
+
 import pybullet as p
 
 from env.detect import read
@@ -21,19 +22,33 @@ class Session:
         self.world.close()
 
     def picture(self, width=384, height=216, wrist=False):
+        from importlib.util import find_spec
+
+        if find_spec("moderngl") and find_spec("PIL"):
+            from view.scene import picture
+
+            return picture(self.world, width, height, "wrist" if wrist else "desk")
         b = self.world.b
         if wrist:
             x, y, z = b.getLinkState(self.world.robot, 2)[0]
-            eye, focus, fov = (x+.075, y-.265, z+.115), (x, y, z-.09), 60
+            eye, focus, fov = (x + 0.075, y - 0.265, z + 0.115), (x, y, z - 0.09), 60
         else:
-            eye, focus, fov = (0, -1.1, 1.9), (0, .012, 0), 34
-        return b.getCameraImage(width, height, b.computeViewMatrix(eye, focus, (0, 0, 1)),
-                                b.computeProjectionMatrixFOV(fov, width/height, .02, 6),
-                                renderer=p.ER_TINY_RENDERER)[2]
+            eye, focus, fov = (0, -1.1, 1.9), (0, 0.012, 0), 34
+        return b.getCameraImage(
+            width,
+            height,
+            b.computeViewMatrix(eye, focus, (0, 0, 1)),
+            b.computeProjectionMatrixFOV(fov, width / height, 0.02, 6),
+            renderer=p.ER_TINY_RENDERER,
+        )[2]
 
     def observation(self):
-        return {"desk": self.picture(), "wrist": self.picture(wrist=True),
-                "placed": len(self.game.valid), "outcome": self.game.outcome}
+        return {
+            "desk": self.picture(),
+            "wrist": self.picture(wrist=True),
+            "placed": len(self.game.valid),
+            "outcome": self.game.outcome,
+        }
 
     def act(self, tool, *args):
         self.advance(tool, *args)
@@ -50,8 +65,13 @@ class Session:
             return
         if tool == "open":
             # Position the finger pads behind the handle, push toward the front stop, lift clear.
-            for primitive in [("lift",), ("travel", 0, -.122), ("engage",),
-                              ("travel", 0, -.572), ("lift",)]:
+            for primitive in [
+                ("lift",),
+                ("travel", 0, -0.122),
+                ("engage",),
+                ("travel", 0, -0.572),
+                ("lift",),
+            ]:
                 if game.outcome == "playing":
                     self.advance(*primitive)
             return
@@ -60,7 +80,7 @@ class Session:
         for _ in range(ticks):
             world.b.stepSimulation()
             game.tick += 1
-            if not game.opened and world.cover_position() > .38:
+            if not game.opened and world.cover_position() > 0.38:
                 game.opened = True
                 game.event("opened", stroke_m=round(world.cover_position(), 5))
             game.evaluate({name: read(world, body) for name, body in world.items.items()})
@@ -72,10 +92,15 @@ class Session:
 
     def result(self):
         game = self.game
-        return {"start": self.world.scene, "completed": game.outcome == "complete",
-                "timed_out": game.outcome == "administrative_timeout", "seconds": game.seconds,
-                "source_score": int(game.outcome == "complete"),
-                "benchmark_score": 100*len(game.valid)/len(NAMES), "events": game.events}
+        return {
+            "start": self.world.scene,
+            "completed": game.outcome == "complete",
+            "timed_out": game.outcome == "administrative_timeout",
+            "seconds": game.seconds,
+            "source_score": int(game.outcome == "complete"),
+            "benchmark_score": 100 * len(game.valid) / len(NAMES),
+            "events": game.events,
+        }
 
 
 def run(plan, seed, rules_off=(), *, observe=None):
