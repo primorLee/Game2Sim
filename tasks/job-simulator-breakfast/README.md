@@ -1,0 +1,67 @@
+# Job Simulator: Classic Breakfast
+
+A Franka Panda arm at a kitchen counter cooks the first order of the Gourmet Chef job in Job Simulator: it pulls the order ticket, turns on the grill, takes a strip of bacon and an egg out of a drawer, fries them, puts them on the plate, and rings the bell. It wins when the order is served, and the score of the game is the number of green rows on the instruction board, 0 to 4. What makes it hard is the handling of many small, different things by contact alone: a thin strip, an egg that must crack when it is dropped but not when it is set down, a drawer, a dial, a ticket, and a bell button that only rises once cooked food lies on the plate.
+
+## Task
+
+- Task ID: `job-simulator-breakfast`
+- Proposal: [#169](https://github.com/primorLee/Game2Sim/issues/169)
+- Authors, three at most, and what each one did: pentium3. I am responsible for design, implementation, experiments and verification, with AI assistance for research, code and testing.
+- Others who helped: none
+- Ability: Basic manipulation
+- Decision being tested: none, because working slowly is enough
+- Length: the winning plan reaches 5 scored sub-goals in every trial (the four rows of the board, then the served order) with 6 kinds of action (pulling, turning, grasping, placing, dropping, pressing)
+- Changes to the rules of the game: see [RULES.md](RULES.md). The main ones: the cold shelf is a drawer, the egg cracks when it hits something at 1 m/s or faster (our choice, the game gives no number), and a time limit of 180 s of our own ends a trial, because the game has no clock. The times of the game stay as they are, because the measured time factor is 1
+
+## Environment
+
+- Simulator and version, hardware, dependencies: MuJoCo 4.2.0 and NumPy 2.4.6 on Python 3.11 or later, see `env/requirements.txt`. The trials run on one CPU core, about 3 s of wall time for the 56 s of a winning trial. Videos need a graphics card or OSMesa for rendering, Pillow, and ffmpeg
+- Robot: one Franka Emika Panda with the Franka Hand, fixed to the counter, model from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/franka_emika_panda). The catalog suggests a wheeled base. In the game the player mostly stands at one place with the stations to the left and right, so a fixed arm with every station in reach is the simplest robot that does the work. The gripper squeezes with 70 N, as the data sheet says, see `env/arm.py`
+- What the policy sees: two cameras of the scene, `player` where the player's head would be, behind the robot and looking down at the counter, and `wrist` on the side of the hand. A policy renders them with `mujoco.Renderer` at the size and rate it wants. The videos use 1280 × 720 and 352 × 198 at 25 frames per second. It also sees the joint angles and the opening of the fingers, and what the game shows: the rows of the instruction board (ticket, grill, bacon, egg: done or not) and whether the bell is up, from `k.screen()`. Not the positions of the food, not whether it is cooked, not whether the grip holds
+- What the policy controls: joint targets for the seven joints in rad and the gripper from 0 (closed) to 255 (8 cm open), 50 times per second. The plans use skills built on this (straight moves of the hand with the fingers down, close, open), which read the true state of the scene
+- Start and seeds: a seed moves the plate by up to 2 cm, the ticket printer by up to 2 cm, and the bacon and the egg in the drawer by up to 0.8 cm across and 1.5 cm along it. Seeds 0 to 15 are reported in the table. Seeds 20 to 35 were used for building: the time factor and the time limit were measured on them
+- Your own policy: a function of the kitchen `k` that yields once per control tick, after it has set the targets with `k.arm.command(q, grip)`, like the plans in `policies/plans.py`. It may read `k.arm.q()`, `k.arm.finger_gap()`, `k.screen()`, and the two cameras, as a player would. `run_trials.py tasks/job-simulator-breakfast --try <its name>` plays a function of `policies/plans.py` and leaves the table alone
+- What is simplified:
+  - The food is rigid. The bacon does not bend, and the egg is an ellipsoid until it cracks. Then the rules put a flat fried egg where it hit, and the whole egg disappears with its shell. The game drops two loose halves of the shell, which count for nothing. Here there are none. Nothing spills or splashes
+  - Cooking is a timer of the rules on the hot grill, not heat. The colours of the food and the glow of the grill are only drawn, from the state of the rules
+  - The egg stands in a cup of eight small blocks, so that it does not roll away. The drawer, the ticket, and the dial run on their joints without touching the cabinet or the counter
+  - The bell is hidden below the counter and rises on a position actuator when the rules say so. Its button is a spring. The ticket cannot be torn off, it only slides out of its slot
+  - The arm is fixed and cannot tip. The finger pads have a friction coefficient of 2.0, as rubber pads may have
+
+## Run it
+
+```bash
+pip install -r tasks/job-simulator-breakfast/env/requirements.txt  # MuJoCo and NumPy, in a new environment
+python tasks/job-simulator-breakfast/env/get_assets.py             # the robot from MuJoCo Menagerie, 33 MB
+python skills/game2sim/scripts/run_trials.py tasks/job-simulator-breakfast --try nothing  # one round in which nobody acts, to see that it works
+python skills/game2sim/scripts/run_trials.py tasks/job-simulator-breakfast --replay
+python skills/game2sim/scripts/check_task.py tasks/job-simulator-breakfast
+```
+
+To record a trial and make a video of it, from the task folder, with `pip install pillow` and ffmpeg:
+
+```bash
+RECORDINGS=recordings python ../../skills/game2sim/scripts/run_trials.py . --try win --seeds 0
+MUJOCO_GL=egl python -m env.film recordings/win-0.jsonl.gz win-0.mp4
+```
+
+## Results
+
+<!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 55.62 | 4 |  |
+| Shortcut | `shortcut` | 0/16 | 16 | 180 | 1 |  |
+<!-- /results -->
+
+- Videos: TODO links to one trial of the winning plan and one of the shortcut, after the upload
+- What was checked in the original game, and what only in simulation: nobody on the team owns the game. The rules come from one recorded playthrough and from written sources, see [RULES.md](RULES.md). Everything else was checked only in simulation
+- Checks that do not pass or do not apply, and why: the second check does not apply, because a task of basic manipulation has no losing plan and no tested rule. With the rule `cooked_first` switched off, the shortcut is served after 37 s on seed 20, so this rule is what stops it
+
+## Work record
+
+- Human hours: TODO
+- What an AI assistant did, and who verified it: Claude Code (Claude Opus 5.5) searched the sources, measured the times in the recording, and wrote the code, the tests, and the documents. pentium3 chose the part, the robot, and the simulator, and checks the results and the videos
+- Attempts that failed, and what fixed them: an egg standing on its tip fell over and rolled away, so it stands in a cup. A round fried egg swung out of the fingers, so it is a flat box. The gripper of the model squeezed with about 1 N, so it squeezes with 70 N as the real one. The fingers dragged on the counter, so the hand stops 13 mm above what it picks. The dial stood in the way of the open drawer, and the drawer handle was too close for a finger, so the layout moved. The egg was pushed out of the fingers by the drawer wall, so the fingers open only 6 cm there
+- Help from the core team: none
+- Known limits: the winning plan does not watch the food, so the bacon and the egg burn before they reach the plate. The game still serves burnt food, and the bacon of the recorded player burnt too. All times of the game come from one recording and are good to about 1 s. The plans read the true state of the scene, so they show that the task can be done, not how well a policy that only sees the cameras does it
