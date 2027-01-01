@@ -44,8 +44,8 @@ python skills/game2sim/scripts/check_task.py tasks/hay-day-silo-feed
 <!-- /results -->
 
 - Videos: [Complete win](media/win.mp4) and [complete loss](media/lose.mp4) on seed 1000. Both use the recorded states at 20 Hz, with a 1.5 s hold on the last frame. The two rows on the panel show crop units by colour and orders queued in green. The dial shows total fill up to four.
-- [Per-seed recordings](dataset/) include all 16 winning trajectories and the seed 1000 loss. [Event traces](results/traces/) cover all four conditions. Run `python audit.py` from this folder to cross-check the decision, crop ledger and sensor windows. The 400 Hz sensor rows record qualifying contact intervals with the columns in `sensor_columns`. Slot −1 denotes the switch.
-- To reproduce the media from this directory, install `imageio-ffmpeg==0.8.2` and use `python film.py win`, `python film.py lose` and `python compare.py`. For the development stills, run `python ../../skills/game2sim/scripts/run_trials.py . --try win --seeds 22` followed by `python preview.py 22 4`. The model and videos share the scene and lighting sampler. The overview and enlarged stills use review cameras or higher resolution.
+- [Per-seed recordings](dataset/) include all 16 winning trajectories and the seed 1000 loss. [Event traces](results/traces/) cover all four conditions. Run `python audit.py` here to check the 17 packaged archives against their traces, stock balances, sensor windows and grasp flags. After a full replay run `python audit.py --source recordings --physics` to inspect all 64 local archives and recompute contacts from every saved pose. Exact contact comparisons were tested on the same Windows machine and MuJoCo build. The 400 Hz sensor rows record qualifying contact intervals with the columns in `sensor_columns`. Slot −1 denotes the switch.
+- To reproduce the media from this directory, install `imageio-ffmpeg==0.8.2` and use `python film.py win`, `python film.py lose` and `python compare.py`. These commands use the packaged dataset even if another trial exists locally. Use `--source recordings` with the film script to render your own replay. For the development stills, run `python ../../skills/game2sim/scripts/run_trials.py . --try win --seeds 22` followed by `python preview.py 22 4`. The model and videos share the scene and lighting sampler. The overview and enlarged stills use review cameras or higher resolution.
 
 ### Why both full silos behave differently
 
@@ -59,4 +59,4 @@ The [work log](NOTES.md) distinguishes development runs from the comparison. No 
 
 ## Work record
 
-ymping666 selected the task and directed development. Codex assisted with research, physics, scripts, tests and documentation. Human review of the trial evidence and scene is pending.
+ymping666 selected the task, directed development and reviewed the preview and results. Estimated human effort was about one hour, separate from simulation and rendering. Codex assisted with research, physics, scripts, tests and documentation. Final human sign-off and maintainer review remain open.

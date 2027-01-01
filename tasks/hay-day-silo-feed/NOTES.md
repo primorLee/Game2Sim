@@ -7,5 +7,13 @@
 - Development seeds 20–35 exercised the winning route and held-packet control. Layout scan 200–359 checks quantity, spacing and reach envelope, not dynamic success. The physical controller targets the nominal jig centres even when the packet starts off centre.
 - Panda fingers open to 80 mm. The lot is 44 mm across and weighs 80 g. On development seed 12 the initial prototype peaked near 1.51 rad/s at the arm joints and 11.9 mm of switch travel. Arm force limits are retained.
 - In a separate checkout of the block prototype (77395ee), all 64 trials reproduced on the same machine. Prototype contact arrays could precede the saved poses by 2.5 ms. The new version splits the physics step and records after refreshing contacts. It gives the switch 18 mm of clearance for its 15 mm travel.
-- Sensor rows at 400 Hz are retained during bilateral lifts, qualifying scale contact and finger presses. The 20 Hz trajectory alone cannot prove a 20 ms threshold. Run `python audit.py` after replay to verify the trigger windows, stock balances, packet identities and paired decisions.
+- Sensor rows at 400 Hz are retained during bilateral lifts, qualifying scale contact and finger presses. The 20 Hz trajectory alone cannot prove a 20 ms threshold. Run `python audit.py --source recordings --physics` after replay to verify the trigger windows, stock balances, packet identities and paired decisions.
 - The production scene needs maintainer feedback. The task tests order planning under limited storage, not autonomous farming or a long production chain.
+
+## Reproduction checks on 1 January 2027
+
+- With the original single-precision poses, recomputing contacts could change fingertip contact pairs near separation. Grasp labels were unchanged. Saving double-precision positions removed the discrepancy. A fresh replay on the same Windows host reproduced all 64 event traces and results. The full contact check covered 52,533 frames, including 14,761 in the 17 published archives.
+- A held packet earns no intake. Releasing it on a second attempt allows recovery. With capacity disabled and two complete recipes in stock, holding the physical button for five seconds queued only one order. A second press queued the other.
+- The previous audit skipped the packaged loss and could read the packaged wins in place of local replays. The two inputs are now explicit. Tests corrupt in-memory copies, leaving submitted data unchanged.
+- Rendering previously assumed the existence of the recordings folder. The film script creates it and verifies the encoded frame count before replacing an existing film.
+- Machine work is separate from the contributor's estimate. The 64 paired trials contain about 44 minutes of simulated time. The two seed 1000 videos contain 912 and 669 frames including the end holds. No core-team implementation help was used.
