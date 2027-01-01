@@ -9,7 +9,7 @@ A wheeled Alterra Franka Emika Panda maintenance rover must execute an emergency
 ## Task
 
 - Task ID: `subnautica-cyclops-power-cells`
-- Proposal: Pending proposal link update prior to PR
+- Proposal: [#170](https://github.com/primorLee/Game2Sim/issues/170)
 - Authors, three at most, and what each one did:
   - Junhao Chen — game rule extraction, MuJoCo 4.2.0 Cyclops engine-room scene & pure-physics robot controller, procedural layout generator & invariant scanner, plans, unit tests, trial verification, and video rendering
 - Others who helped: None
@@ -60,6 +60,13 @@ python skills/game2sim/scripts/check_task.py tasks/subnautica-cyclops-power-cell
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 158.77 | 8 | 100 |
+| Losing plan | `lose` | 0/16 | 16 | 80 | 4 | 50 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 156.55 | 8 | 100 |
+| Shortcut | `shortcut` | 0/16 | 16 | 80 | 1 | 12.5 |
+| Winning plan, new seeds | `win` | 16/16 | 0 | 158.1 | 8 | 100 |
 <!-- /results -->
 
 - Videos: [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/subnautica-cyclops-power-cells-v1/win.mp4) · [Losing trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/subnautica-cyclops-power-cells-v1/lose.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/subnautica-cyclops-power-cells-v1/recordings.zip)
