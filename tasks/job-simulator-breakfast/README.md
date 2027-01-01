@@ -10,7 +10,7 @@ A Franka Panda arm at a kitchen counter cooks the first order of the Gourmet Che
 - Others who helped: none
 - Ability: Basic manipulation
 - Decision being tested: none, because working slowly is enough
-- Length: the winning plan reaches 5 scored sub-goals in every trial (the four rows of the board, then the served order) with 6 kinds of action (pulling, turning, grasping, placing, dropping, pressing)
+- Length: the winning plan reaches 7 scored sub-goals in every trial (ticket pulled, grill on, bacon cooked, egg cooked, bacon on the plate, egg on the plate, order served) with 6 kinds of action (pulling, turning, grasping, placing, dropping, pressing)
 - Changes to the rules of the game: see [RULES.md](RULES.md). The main ones: the cold shelf is a drawer, the egg cracks when it hits something at 1 m/s or faster (our choice, the game gives no number), and a time limit of 180 s of our own ends a trial, because the game has no clock. The times of the game stay as they are, because the measured time factor is 1
 
 ## Environment
@@ -60,7 +60,7 @@ MUJOCO_GL=egl python -m env.film recordings/win-0.jsonl.gz win-0.mp4
 
 ## Work record
 
-- Human hours: TODO
+- Human hours: about 10
 - What an AI assistant did, and who verified it: Claude Code (Claude Opus 5.5) searched the sources, measured the times in the recording, and wrote the code, the tests, and the documents. pentium3 chose the part, the robot, and the simulator, and checks the results and the videos
 - Attempts that failed, and what fixed them: an egg standing on its tip fell over and rolled away, so it stands in a cup. A round fried egg swung out of the fingers, so it is a flat box. The gripper of the model squeezed with about 1 N, so it squeezes with 70 N as the real one. The fingers dragged on the counter, so the hand stops 13 mm above what it picks. The dial stood in the way of the open drawer, and the drawer handle was too close for a finger, so the layout moved. The egg was pushed out of the fingers by the drawer wall, so the fingers open only 6 cm there
 - Help from the core team: none
