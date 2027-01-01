@@ -42,6 +42,22 @@ No camera saw any printed part of a permit while its passport lay on it. `rounds
 - They were played with commit `5960198` and the fingerprint `a583b416fb`. The Mac had this code from a package and not from git, so it wrote `no-git` into the column `commit`. The commit was put in by hand afterwards, in both tables, and nothing else in them was changed. The package was compared with the commit file by file before the first trial. `check_task.py` goes by the fingerprint
 - While they were played and while the pictures and videos were drawn, the windows were counted twice a second. The trials opened none, and the drawing never more than two
 
+## For a next version
+
+These lie in `env/`. A change there gives the code a new fingerprint, and all 720 trials would have to be played again. So they are only written down, in the README:
+
+- `World.detect` could ask for a passport that lies with its printed side up, and work out the corners of a turned stamp
+- The event `permit_uncovered` could come as soon as a camera can read the permit, and not after 0.3 s with nothing above it
+
+## Tried after the check of 2 January 2027
+
+One traveller each, on seed 3, with the server and the code of the tables. They wrote no recordings.
+
+- **Side by side.** The robot took the passport aside, the program moved the permit 66 mm towards the robot, and the robot set the passport down in its place, stamped it, and pushed the drawer. The traveller took the papers and was judged right
+- **A passport turned by 42 degrees.** The middle of the stamp came down in the middle of the visa page, and the stamp counted
+- **A quick peek.** The passport was lifted by 20 or 30 mm, moved along y, and brought back at once. At the acceleration of our skills, 2.2 m/s2, 131 mm was the first distance with the event, and the permit could be read from 134 mm on. So every peek that could read left an event. At 3.3 m/s2 and 134 mm, the permit could be read for 0.04 s, and at 5.5 m/s2 and 150 mm for 0.16 s, both without an event
+- `--try nothing` on seed 300 ends after 420 s with `shift_too_long` and no score
+
 ## Failed, and why
 
 - On a Mac, MuJoCo 4.2.0 leaves a hidden window behind whenever the size of the viewport changes, even if the canvas stays the same. Our first repair drew small pictures into a corner of one large canvas, which caused just that: the second picture on a Mac brought a third window, and the program stopped itself. The reason is in `FilamentContext::ValidateSwapChains`. Now every picture fills the canvas, small ones are made from large ones, `tests/test_one_window.py` copies the rule of MuJoCo and counts, and `look/windows.py` counts on the Mac. The new repair ran on a Mac with two windows from the first picture to the last

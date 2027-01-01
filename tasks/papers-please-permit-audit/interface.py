@@ -24,6 +24,7 @@ from env.world import World
 
 WIDE, HIGH = 1280, 720
 CAMERAS = {"desk": "desk", "wrist": "robot/wrist"}
+NEEDS = {"look_at": ("x", "y"), "pick_up": ("x", "y", "z"), "put_down": ("x", "y", "z"), "stamp": ("color", "y")}  # what a tool cannot do without
 REACH = ((0.30, 0.62), (-0.12, 0.36))  # m, the part of the desk in which pick_up, put_down, and look_at work, along x and along y
 TOOLS = {
     "look_at": "x, y. Holds the camera at the wrist above this place",
@@ -83,7 +84,14 @@ class Session:
             raise ValueError(f"the tools are {', '.join(TOOLS)}")
         if self.task is not None:
             return "refused: the robot is still busy"
-        robot, numbers = self.level.robot, {name: float(words[name]) for name in ("x", "y", "z", "heading") if name in words}
+        missing = [name for name in NEEDS.get(tool, ()) if name not in words]
+        if missing:
+            return f"refused: {tool} needs {' and '.join(missing)}"
+        try:
+            numbers = {name: float(words[name]) for name in ("x", "y", "z", "heading") if name in words}
+        except (TypeError, ValueError):
+            return "refused: x, y, z, and heading are numbers"
+        robot = self.level.robot
         if tool in ("look_at", "pick_up", "put_down"):
             x, y, z, heading = numbers["x"], numbers["y"], numbers.get("z", 0.0), numbers.get("heading", 0.0)
             if not (REACH[0][0] <= x <= REACH[0][1] and REACH[1][0] <= y <= REACH[1][1] and 0 <= z <= 0.05 and abs(heading) <= 0.8):

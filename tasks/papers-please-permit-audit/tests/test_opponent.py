@@ -9,6 +9,7 @@ import math
 import unittest
 
 from env import layout as lay
+from env.papers import BELOW, LOOK_GOOD
 from env.papers import test_of as flaws_of
 from env.papers import wrong_with_passport
 from env.rules import Game
@@ -106,6 +107,35 @@ class Tricks(unittest.TestCase):
         self.assertEqual(won["permit_expired",], 0)  # nobody gets by with the permit alone, without comparing it
         self.assertLess(max(won["permit_number",], won["permit_name",]), 0.13)
         self.assertLess(max(won.values()), 0.56)
+        for part in (("permit_number", "permit_expired"), ("permit_name", "permit_expired")):  # who never compares the name, and who never compares the number: 25.2 % each
+            self.assertTrue(0.2 < won[part] < 0.3, (part, won[part]))
+
+    def test_citations_seen_live_raise_the_score_and_win_no_more_shifts(self):
+        """Somebody who lifts nothing, but sees after each stamp whether it was a citation, and guesses the next one from that. The score rises to 65.3 points, worked out, and the clean shifts stay at 4 %."""
+
+        def more_wrong(seen):
+            """Whether the next permit is wrong in at least half of the ways that are left."""
+            left = [who for who in BELOW if all((i in who) == wrong for i, wrong in enumerate(seen))]
+            return 2 * sum(len(seen) in who for who in left) >= len(left)
+
+        def best(seen=()):
+            """The most travellers with a good passport that can be judged right on average, in units of one way of 25."""
+            left = [who for who in BELOW if all((i in who) == wrong for i, wrong in enumerate(seen))]
+            if len(seen) == LOOK_GOOD or not left:
+                return 0
+            wrong = sum(len(seen) in who for who in left)
+            return max(wrong, len(left) - wrong) + best((*seen, True)) + best((*seen, False))
+
+        self.assertEqual(1 + best() / len(BELOW), 3.92)  # of six, and the one with a wrong passport is always right
+        right, clean = 0, 0
+        for seed in MANY:
+            seen, hits = (), 1
+            for _, t in good_ones(lay.layout_of(seed)):
+                hits += more_wrong(seen) == (t["flaw"] is not None)
+                seen += (t["flaw"] is not None,)
+            right, clean = right + hits, clean + (hits == lay.TRAVELLERS)
+        self.assertAlmostEqual(right / len(MANY), 3.92, delta=0.06)
+        self.assertLess(clean / len(MANY), 0.06)
 
 
 @unittest.skipIf(MISSING, MISSING)

@@ -39,6 +39,8 @@ Each traveller who is judged right gives the same share of 100 points, and `comp
   - Gravity does not pull on the arm, as if its motors always held it up. The grip is set to 40 N
   - Nobody is seen behind the glass. A force pushes the drawer in, and when it is out again, the program exchanges the papers for those of the next traveller
   - The props on the desk have simple contact shapes, and those at the walls have none
+  - A stamp counts if its middle comes down at least 20 mm inside the edges of the visa page. The check does not ask which way the passport is turned or whether its printed side is up. So with a passport that lies askew, the corners of a stamp can stick out of the page by up to 8 mm and it still counts. A passport turned by 42 degrees was accepted on seed 3. Our plans stamp passports that lie nearly straight
+  - The trace says `permit_uncovered` once the whole print of the permit has been clear of the passport for 0.3 s. Reading does not wait for that. So a very quick peek can read the permit, while the trace has no such event and the band below our video says "hidden below the passport". We tried it on seed 3. At the pace of our own skills the event always came. With movements that speed up 1.5 to 2.5 times as hard, a camera could read the whole permit for up to 0.16 s without it. The tools of `interface.py` are too slow for this. Our plans uncover a permit for more than 5 s each time
 
 ### Your own policy
 
@@ -66,13 +68,14 @@ From the root of the repository:
 ```bash
 pip install -r tasks/papers-please-permit-audit/env/requirements.txt
 python tasks/papers-please-permit-audit/env/get_robot.py  # 34 MB, no account
+python skills/game2sim/scripts/run_trials.py tasks/papers-please-permit-audit --try nothing  # one round in which nobody acts, to see that it works. It stops after 420 s of simulated time
 python skills/game2sim/scripts/run_trials.py tasks/papers-please-permit-audit --replay --only win --seeds 300
 python skills/game2sim/scripts/run_trials.py tasks/papers-please-permit-audit --replay
 python skills/game2sim/scripts/run_trials.py tasks/papers-please-permit-audit --try deny_all --off no_false_denial --seeds 300
 python skills/game2sim/scripts/check_task.py tasks/papers-please-permit-audit
 ```
 
-The third command repeats one row of the table, and the fifth one the first row of `extra.csv`. On one core of a shared server with an AMD EPYC 9754, a winning round of seeds 1 to 3 took about 8 s. Every round leaves a recording in `recordings/`, which git ignores.
+The fourth command repeats one row of the table, and the sixth one the first row of `extra.csv`. On one core of a shared server with an AMD EPYC 9754, a winning round of seeds 1 to 3 took about 8 s. Every round leaves a recording in `recordings/`, which git ignores.
 
 Pictures of a round, and a video. Both need Python 3.12 or later, and the surfaces and props are another 42 MB:
 
@@ -146,9 +149,24 @@ A first version had five travellers, and there a good guess won 19 % of the shif
 | Go by anything else in sight: names, cities, dates, the place in the row, how the papers lie | No group of travellers has more or fewer wrong permits than chance allows, on 5000 seeds |
 | See the permit from another side | No camera met a printed part of a covered permit in the rounds of `results/first_rounds/` |
 
-One weakness is left, and it needs the lifting: somebody who lifts every passport and compares name and number, but never reads the date on the permit, wins about half of the shifts. This is worked out from how the flaws are drawn, 50.4 %, and no robot has played it. By the rules alone, such a player would win 38 of the 80 seeds of the table. Comparing only the name or only the number would win 9 %. So look at more than one seed before you say that a policy checks all of a permit.
+Some weaknesses are left. The chances and scores are worked out from how the flaws are drawn, and no robot has played them:
 
-- Videos and pictures: a win, 142 s, and a loss, 92 s, both on seed 307 and at real speed. The win stops for a few seconds after the first wrong permit and after the first right one, and the loss at each of its two citations. They are in [papers_please/](https://github.com/ChenYX24/game2sim-gate-media/tree/main/papers_please) of the author's repository for media
+- **Half a check of the permit wins sometimes.** This needs the lifting, so it is no way around the decision. These players lift every passport, compare only a part of the permit, and trust the rest:
+
+| What is never looked at on the permit | Shifts without a citation | On the 80 seeds of the table, by the rules alone |
+|---|---|---|
+| The date | 50.4 % | 38 |
+| The name | 25.2 % | 24 |
+| The number | 25.2 % | 20 |
+| Name and date, so only the number is compared | 9.3 % | 9 |
+| Number and date, so only the name is compared | 9.3 % | 6 |
+
+- **The benchmark score rises with live citations.** The screen shows a citation right after a wrong stamp. Somebody who lifts nothing and guesses each next traveller from the citations so far gets 3.92 of six right on average, which is a benchmark score of 65.3. Without this it is 63.3 at best, and the shortcut `deny_all` got 62.1 on the table. The chance of a clean shift stays at 4 %, because the first citation already spoils it. So judge a policy by its clean shifts and not by this score
+- **Other ways to uncover the permit count too.** The robot may push the passport aside in place of lifting it, and may hand the two papers back side by side. The traveller asks only that both lie in the drawer and that the visa page has a stamp. Side by side was tried on seed 3, and the traveller took them. The permit has to come into view all the same
+
+So look at many seeds before you say that a policy checks all of a permit.
+
+- Videos: [a win](TODO-win_seed307.mp4), 142 s, and [a loss](TODO-lose_seed307.mp4), 92 s, both on seed 307 and at real speed. The win stops for a few seconds after the first wrong permit and after the first right one, and the loss at each of its two citations. [film.py](film.py) made them from the recordings of the table
 - Recordings: the winning and the losing trial of every seed from 300 to 379, 20 rows a second, 160 files, 19.5 MB, in [results/rounds/](results/rounds). [env/recording.py](env/recording.py) says what is in them. The seed and the version of the layout give back the shift, and the joint positions of a row give back every pose in it. Of the contacts, a recording keeps which things touch, and no points or forces
 - What was checked in the original game, and what only in simulation: nothing was checked in the game for this task. The rules come from the pages in [RULES.md](RULES.md), and everything else was seen in simulation only
 - Checks that do not pass or do not apply, and why: all of them pass
@@ -157,7 +175,7 @@ One weakness is left, and it needs the lifting: somebody who lifts every passpor
 ## Work record
 
 - Human hours: to be filled in by the author before this leaves draft
-- What an AI assistant did, and who verified it: Gemini, an AI assistant, wrote a first draft of the idea, and later checked two versions of the proposal against the sources, the code, and the recordings of seeds 1 to 3. It has not checked the tables. Claude (Claude Opus 5.6, in Claude Code) read the sources, changed the plan, wrote the code, the tests, and these pages, played the first rounds on a server, and wrote the script that played the tables and drew the pictures on a Mac. **No person has verified any of it yet**
+- What an AI assistant did, and who verified it: Gemini, an AI assistant, wrote a first draft of the idea, and later checked two versions of the proposal against the sources, the code, and the recordings of seeds 1 to 3. After the tables were played, it checked commit `820f207`. It worked out the results of 27 of the 80 seeds again from their traces, 243 trials in all nine conditions, and compared 54 recordings. It played the winning trial of seed 300 again, with the same events, looked for ways around the permit, and compared the pictures, the length and size of the videos, and the licenses with what these pages say. It found no way around the permit, and the weaknesses above that it named are written down now. It did not open the pages of the wiki, which refuse automated readers, and compared the rules with the summaries of a search engine only, see [RULES.md](RULES.md#how-the-sources-were-read). It also did not look at the traces of the other 53 seeds one by one, play the original game, or check what changed after that commit. Claude (Claude Opus 5.6, in Claude Code) read the sources, changed the plan, wrote the code, the tests, and these pages, played the first rounds on a server, and wrote the script that played the tables and drew the pictures on a Mac. **No person has verified any of it yet**
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed-and-why)
 - Help from the core team: none, apart from the Skill and its scripts
 - Known limits: the flaws are of five kinds, and a policy that always lifts and compares has solved the decision. Every shift asks for the same movements, so the level asks little of grasping. Our plans do not read from pictures, so nobody has shown yet that the letters can be read in them, although they look large enough

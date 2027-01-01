@@ -167,7 +167,7 @@ class Guessing(unittest.TestCase):
 
 class Layouts(unittest.TestCase):
     def test_no_layout_has_a_fault(self):
-        for seed in range(300):
+        for seed in range(400):
             self.assertEqual(lay.faults(lay.layout_of(seed)), [], seed)
 
     def test_two_to_four_travellers_have_a_flaw_that_only_the_permit_shows(self):

@@ -2,7 +2,7 @@
 
 An inspector sits in a booth at a border. One traveller after the other hands in papers, and the inspector lets them in with a green stamp or turns them away with a red one. From the fourth day on, foreigners also need an entry permit, and its details have to agree with the passport. This part keeps one short shift of that kind: six travellers, each with a passport that lies on top of a permit.
 
-**Nobody has played the original game for this task.** The rules come from the pages below, read on 1 January 2027. The developer's own pages describe the work but give no numbers.
+**Nobody has played the original game for this task.** The rules come from the pages below. [How they were read](#how-the-sources-were-read) stands under the table. The developer's own pages describe the work but give no numbers.
 
 ## Rules
 
@@ -16,7 +16,7 @@ An inspector sits in a booth at a border. One traveller after the other hands in
 | `pay` | A traveller leaves who was judged right | Credits | 5 | **source**: [Citation][cite] | 5 | |
 | `free_citations` | A traveller leaves who was judged wrong | No pay, and from the third citation of the day on a penalty | 0, 0, 5, 5, 10, 15, 20 credits, and so on | **source**: [Citation][cite] | The same | |
 | `clean shift` | The last traveller has left | The level counts as completed if there was no citation | The best plaque of the game, "Excellence", is for no citations. Citations alone never end the game | **source** for the plaque: [Plaques][plaque]. To make it the goal is our **own choice** | No citation | A level needs one clear goal. The first two citations of a day cost nothing in the game, so the credits alone would say little about six travellers |
-| `stamp on the visa page` | A stamp touches the passport for 50 ms | A visa, if the whole stamp lies on the visa page. If not, the ink is there and does not count | Not found | **own choice** | The page is 54 x 56 mm and the stamp 40 x 40 mm | |
+| `stamp on the visa page` | A stamp touches the passport for 50 ms | A visa, if the whole stamp lies on the visa page. If not, the ink is there and does not count. This is worked out for a passport that lies straight, see [What is simplified](README.md#environment) | Not found | **own choice** | The page is 54 x 56 mm and the stamp 40 x 40 mm | |
 | `longest_shift` | The round lasts this long | It stops with a timeout | A day has a clock, and no new traveller comes after it ends | **own choice** | 420 s | We leave the clock of the day out, and this one only stops a round that never ends |
 
 [permit]: https://papersplease.fandom.com/wiki/Entry_permit
@@ -30,7 +30,9 @@ An inspector sits in a booth at a border. One traveller after the other hands in
 [plaque]: https://papersplease.fandom.com/wiki/Plaques
 [wiki]: https://en.wikipedia.org/wiki/Papers,_Please
 
-The pages of the wiki refuse automated readers, so they were read through the public interface of the same site, `api.php`. Please open them in a browser.
+### How the sources were read
+
+**Nobody has opened the pages of the wiki, papersplease.fandom.com.** They refuse automated readers with an error 403. On 1 January 2027, Claude, an AI assistant, asked the public interface of the same site, `api.php`, for the source text of these articles, and took the rules and the two quotes from it. Gemini, another AI assistant, read seven of them in the same way: Entry permit, Discrepancy, Issuing city, Expiration date, Citation, Plaques, and Entry denial. In its last check, on 2 January, it used no more than the summaries of a search engine. Entry approval was read by Claude only. The page of Wikipedia did open for both, and the quote stands on it. So please open the links of the wiki in a browser before you rely on them.
 
 ## Kept, changed, left out
 

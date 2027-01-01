@@ -37,6 +37,10 @@ class Interface(unittest.TestCase):
         self.assertRaises(ValueError, self.play.start, "sing")
         for tool, words in (("pick_up", {"x": 5, "y": 0, "z": 0}), ("stamp", {"color": "blue", "y": -0.03}), ("stamp", {"color": "red", "y": 0.3}), ("put_down", {"x": 0.5, "y": 0.1, "z": 0.4})):
             self.assertTrue(self.play.start(tool, **words).startswith("refused"), tool)
+        for tool, words, missing in (("look_at", {"x": 0.5}, "y"), ("pick_up", {"x": 0.5, "y": 0.0}, "z"), ("put_down", {}, "x and y and z"), ("stamp", {"y": -0.03}, "color"), ("stamp", {"color": "red"}, "y")):
+            self.assertEqual(self.play.start(tool, **words), f"refused: {tool} needs {missing}")
+        self.assertEqual(self.play.start("look_at", x="left", y=None), "refused: x, y, z, and heading are numbers")
+        self.assertIsNone(self.play.task)
         self.assertEqual(self.play.start("rest"), "started")
         self.assertTrue(self.play.start("rest").startswith("refused"))
 
