@@ -106,8 +106,13 @@ class Robot:
 
     def take_passport(self):
         """Takes the passport by its two long edges."""
-        self.doing = "grasping"
         x, y, z, turn = self.world.pose_of("passport")
+        yield from self.take(x, y, z + lay.PASSPORT[2], turn)
+
+    def take(self, x, y, top, turn=0.0):
+        """Closes the fingers on a passport whose middle lies here and whose upper side is at the height `top`."""
+        self.doing = "grasping"
+        z = top - lay.PASSPORT[2]
         self.fingers = OPEN
         yield from self.over(x, y, turn)
         low = z - lay.PASSPORT[2] + GRIP_UP
@@ -133,10 +138,7 @@ class Robot:
         x, y, z, turn = home
         yield from self.move(x, y, z + 0.10)
         yield from self.put_passport(*lay.ASIDE, floor=0.0, turn=0.0)
-        self.doing = "reading"
-        ex, ey = self.world.pose_of("permit")[:2]
-        yield from self.move(ex, ey + 0.058, SAFE - 0.05, 0.0)  # the camera beside the hand is then above the permit
-        yield from self.wait(0.6)
+        yield from self.look_at(*self.world.pose_of("permit")[:2])
         seen = self.world.read("permit")
         yield from self.take_passport()
         self.doing = "lifting"
@@ -144,31 +146,40 @@ class Robot:
         yield from self.put_passport(x, y, z - lay.PASSPORT[2], turn)
         return seen
 
+    def look_at(self, x, y):
+        """Holds the camera beside the hand above a place, close enough to read a paper there."""
+        self.doing = "reading"
+        yield from self.move(x, y + 0.058, SAFE - 0.05, 0.0)
+        yield from self.wait(0.6)
+
     def stamp(self, *colors):
-        """Pulls the bar out by a stamp until the stamp hangs over the visa page, presses it down, and pushes the bar back."""
-        thick_at = (lay.KNOB[2] + 0.063)
+        """Stamps the visa page of the passport in the drawer once with each color."""
         for color in colors:
-            px, py, _, turn = self.world.pose_of("passport")
-            target = py + lay.VISA[0] * math.cos(turn)
-            y = lay.STAMPS[color] + self.world.bar_out()
-            self.doing = "grasping"
-            self.fingers = AJAR
-            yield from self.over(lay.DOC_X, y, 0.0)
-            yield from self.move(lay.DOC_X, y, thick_at, fast=0.3)
-            self.fingers = CLOSED
-            yield from self.wait(0.3)
-            self.doing = "pulling"
-            yield from self.move(lay.DOC_X, target, thick_at, fast=0.35)
-            yield from self.wait(0.1)
-            self.doing = "pressing"
-            yield from self.move(lay.DOC_X, target, thick_at - 0.033, fast=SLOW)
-            yield from self.wait(0.2)
-            yield from self.move(lay.DOC_X, target, thick_at, fast=0.3)
-            self.doing = "pushing"
-            yield from self.move(lay.DOC_X, lay.STAMPS[color] - 0.003, thick_at, fast=0.4)
-            self.fingers = AJAR
-            yield from self.wait(0.2)
-            yield from self.move(lay.DOC_X, lay.STAMPS[color], SAFE)
+            _, y, _, turn = self.world.pose_of("passport")
+            yield from self.stamp_at(color, y + lay.VISA[0] * math.cos(turn))
+
+    def stamp_at(self, color, target):
+        """Pulls the bar out by a stamp until the stamp hangs over y = `target`, presses it down, and pushes the bar back."""
+        thick_at = (lay.KNOB[2] + 0.063)
+        y = lay.STAMPS[color] + self.world.bar_out()
+        self.doing = "grasping"
+        self.fingers = AJAR
+        yield from self.over(lay.DOC_X, y, 0.0)
+        yield from self.move(lay.DOC_X, y, thick_at, fast=0.3)
+        self.fingers = CLOSED
+        yield from self.wait(0.3)
+        self.doing = "pulling"
+        yield from self.move(lay.DOC_X, target, thick_at, fast=0.35)
+        yield from self.wait(0.1)
+        self.doing = "pressing"
+        yield from self.move(lay.DOC_X, target, thick_at - 0.033, fast=SLOW)
+        yield from self.wait(0.2)
+        yield from self.move(lay.DOC_X, target, thick_at, fast=0.3)
+        self.doing = "pushing"
+        yield from self.move(lay.DOC_X, lay.STAMPS[color] - 0.003, thick_at, fast=0.4)
+        self.fingers = AJAR
+        yield from self.wait(0.2)
+        yield from self.move(lay.DOC_X, lay.STAMPS[color], SAFE)
 
     def hand_back(self):
         """Pushes the drawer out to the traveller with closed fingers, and gets out of the way."""

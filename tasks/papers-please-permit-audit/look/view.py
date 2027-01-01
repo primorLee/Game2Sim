@@ -1,8 +1,8 @@
 """Draws the booth with the Filament renderer of MuJoCo.
 
     from look.view import View
-    view = View(plan, wide=1280, high=720)
-    picture = view.picture(data.qpos, "desk", turn=0, marks=[])      # an array of high x wide x 3 bytes
+    with View(plan, wide=1280, high=720) as view:
+        picture = view.picture(data.qpos, "desk", turn=0, marks=[])      # an array of high x wide x 3 bytes
 
 On a computer without a graphics card, set G2S_SOFTWARE=1. Then the processor draws, which is slow. G2S_API chooses "opengl" or "vulkan",
 if the default does not work. MuJoCo 4.2.0 offers no other choice.
@@ -23,7 +23,7 @@ import mujoco
 import numpy as np
 
 from look import windows
-from look.booth import dress, ink_on
+from look.booth import dress, show
 
 
 def from_to(eye, at):
@@ -43,24 +43,24 @@ def shrunk(picture, times):
 
 
 class View:
-    """The booth while one traveller stands at the window. Each traveller has other papers, so each one needs a view, and a process, of its own."""
+    """The booth with the papers of all travellers of a shift, or of those in `turns`."""
 
     renderers = 0  # made in this process
 
-    def __init__(self, plan, wide, high, turn=0, surroundings=True, small=None):
-        self.wide, self.high, self.turn = wide, high, turn
-        self.model = dress(plan, turn, surroundings, small).compile()
+    def __init__(self, plan, wide, high, turns=None, surroundings=True, small=None):
+        self.wide, self.high = wide, high
+        self.model = dress(plan, turns, surroundings, small).compile()
         self.data = mujoco.MjData(self.model)
         self.drawer, self.seen = None, None
         self.canvas = np.zeros((high, wide, 3), np.uint8)
         self.first_count = None  # windows of this process after the first picture
         self.light = {}  # how many times as strong as in look/booth.py each light is: "sun", "sky light", and "lamps" for the rest
 
-    def picture(self, qpos, camera, marks=()):
-        """`camera` is the name of a camera of the level, or an MjvCamera."""
+    def picture(self, qpos, camera, turn=0, marks=()):
+        """`camera` is the name of a camera of the level, or an MjvCamera. `turn` counts the travellers from 0."""
         if self.drawer is None:
             self.start()
-        ink_on(self.model, marks)
+        show(self.model, turn, marks)
         self.data.qpos[:] = qpos
         mujoco.mj_kinematics(self.model, self.data)
         mujoco.mj_camlight(self.model, self.data)

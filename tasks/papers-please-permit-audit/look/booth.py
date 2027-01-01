@@ -26,10 +26,10 @@ TINT = {"wall": (0.80, 0.74, 0.58, 1), "dado": (0.26, 0.38, 0.31, 1), "ceiling":
         "concrete": (0.82, 0.82, 0.80, 1), "metal": (0.55, 0.66, 0.58, 1), "leather": (0.62, 0.78, 0.62, 1), "cover": (0.60, 0.28, 0.22, 1), "snow": (1, 1, 1, 1)}
 MADE_OF = {"dado": "wall", "ceiling": "wall", "cover": "leather"}  # the same surface in another shade
 # color, metallic, roughness
-PLAIN = {"steel": ((0.56, 0.57, 0.58, 1), 1.0, 0.34), "dark steel": ((0.20, 0.21, 0.22, 1), 1.0, 0.45), "black": ((0.02, 0.02, 0.022, 1), 0.0, 0.5), "paper": ((0.78, 0.74, 0.62, 1), 0.0, 0.9),
+PLAIN = {"steel": ((0.56, 0.57, 0.58, 1), 1.0, 0.34), "dark steel": ((0.20, 0.21, 0.22, 1), 1.0, 0.45), "tray": ((0.055, 0.058, 0.065, 1), 0.0, 0.60), "black": ((0.02, 0.02, 0.022, 1), 0.0, 0.5), "paper": ((0.78, 0.74, 0.62, 1), 0.0, 0.9),
          "red": ((0.42, 0.02, 0.02, 1), 0.0, 0.32), "green": ((0.02, 0.20, 0.07, 1), 0.0, 0.32), "signal red": ((0.55, 0.03, 0.02, 1), 0.0, 0.5), "signal white": ((0.80, 0.80, 0.78, 1), 0.0, 0.5),
          "brass": ((0.62, 0.44, 0.17, 1), 1.0, 0.35), "glass": ((0.80, 0.92, 0.90, 0.10), 0.0, 0.05), "lit": ((1.0, 0.97, 0.88, 1), 0.0, 0.6)}
-SUN, SUN_LUX, SKY_LUX, STOPS = (0.30, 0.55, -0.62), 70000.0, 6000.0, 0.9  # the low sun of a hazy day, the sky, and the exposure
+SUN, SUN_LUX, SKY_LUX, STOPS = (0.30, 0.55, -0.62), 112000.0, 12000.0, 0.9  # the low sun of a hazy day, the sky, and the exposure
 TUBE, LAMP = 140000.0, 55000.0  # all four strengths are chosen by eye on small pictures, so that room and window fit into one exposure. They are not those of real lamps
 TONE = "aces"  # how bright light becomes a color on the screen. G2S_TONE takes another one: pbr_neutral, filmic, aces_legacy, or linear
 LAMP_AT = (0.47, 0.66)
@@ -118,6 +118,10 @@ class Dresser:
         shape.face([corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], places=[(0, 1), (1, 1), (1, 0), (0, 0)])
         shape.add_to(self.spec, name)
         return body.add_geom(name=name, type=mujoco.mjtGeom.mjGEOM_MESH, meshname=name, material=name, pos=middle, contype=0, conaffinity=0, mass=0)
+
+    def print(self, picture):
+        """A printed page. A draft makes it smaller."""
+        return picture[:: 1 + bool(self.small), :: 1 + bool(self.small)].copy()
 
     def prop(self, name, at, turn=0.0, size=1.0, only=None, lit=None, upright=True):
         """Puts a prop of Poly Haven somewhere. `lit` is the word in the name of a material that glows."""
@@ -268,7 +272,7 @@ def furnish(d, plan):
     d.prop("binders", (0.02, -0.72, 0.0), 1.9, only=("closed",))
     d.prop("binders", (0.03, -0.73, 0.027), 1.6, only=("closed",))
     d.prop("thermos", (0.30, -0.93, 0.0), 2.2)
-    d.prop("pens", (0.27, -0.70, 0.0366), 0.4, only=("pencilcup",))
+    d.prop("pens", (0.27, -0.70, 0.0737), 0.4, only=("pencilcup",))
     d.prop("pens", (0.15, 0.70, 0.0265), 1.2, only=("pen_blue",))
     s = d.fresh("paper", "black", "steel", "dark steel", "red", "green", "signal white")
     between(s["dark steel"], (0.376, 0.110, 1.33), (0.396, 0.130, z1), soft=0.003)  # the camera hangs on this rod
@@ -285,9 +289,9 @@ def furnish(d, plan):
 
 def machine(d):
     """The drawer, and the bar with its two stamps."""
-    steel = d.fresh("steel", "dark steel", "black")
+    steel = d.fresh("steel", "tray")
     near, far, wide = lay.DRAWER
-    between(steel["steel"], (near, -wide, 0.0012), (far, wide, lay.PLATE), soft=0.0015)
+    between(steel["tray"], (near, -wide, 0.0012), (far, wide, lay.PLATE), soft=0.0015)
     between(steel["steel"], (lay.LIP_X - 0.004, -0.05, 0.002), (lay.LIP_X + 0.004, 0.05, lay.LIP_HIGH), soft=0.002)
     d.hang(d.spec.body("drawer"), steel)
     bar = d.fresh("steel", "dark steel", "brass")
@@ -323,9 +327,8 @@ def machine(d):
     d.sheet(d.spec.worldbody, "case label", printed.label("VISA STAMPS", 80, 20, tall=7.0), (x - 0.0603, -0.48, 0.040), (0.055, 0.0138), tilt=((0, -1, 0), (0, 0, 1)))
 
 
-def papers(d, plan, turn):
-    """What the traveller with this number, counted from 0, has laid into the drawer. Both marks wait out of sight until a stamp comes down."""
-    traveller = plan["travellers"][turn]
+def papers(d, plan, turns):
+    """What these travellers, counted from 0, lay into the drawer. Every page and every mark is there from the start, and show() moves those that are not needed out of sight."""
     hx, hy, hz = lay.PASSPORT
     s = d.fresh("cover", "paper")
     between(s["cover"], (-hx, -hy, -hz), (hx, hy, -hz + 0.0016), soft=0.0006)
@@ -334,7 +337,8 @@ def papers(d, plan, turn):
         between(s["paper"], (-hx + 0.0012, a, -hz + 0.0014), (hx - 0.0012, b, hz - 0.0002), soft=0.0008)
     body = d.spec.body("passport")
     d.hang(body, s)
-    d.sheet(body, "passport page", printed.passport(traveller["passport"]), (0, 0, hz), (hy - 0.0008, hx - 0.0008))
+    for turn in turns:
+        d.sheet(body, f"passport page {turn}", d.print(printed.passport(plan["travellers"][turn]["passport"])), (0, 0, hz), (hy - 0.0008, hx - 0.0008))
     for color in lay.STAMPS:
         d.sheet(body, f"{color} ink", printed.ink(color, plan["today"]), (0, 0, -3.0), (lay.PAD, lay.PAD), rough=0.9)
     px, py, pz = lay.PERMIT
@@ -342,11 +346,12 @@ def papers(d, plan, turn):
     between(s["paper"], (-px, -py, -pz), (px, py, pz - 0.0002), soft=0.0005)
     body = d.spec.body("permit")
     d.hang(body, s)
-    d.sheet(body, "permit page", printed.permit(traveller["permit"]), (0, 0, pz), (py - 0.0003, px - 0.0003))
+    for turn in turns:
+        d.sheet(body, f"permit page {turn}", d.print(printed.permit(plan["travellers"][turn]["permit"])), (0, 0, pz), (py - 0.0003, px - 0.0003))
 
 
-def dress(plan, turn=0, surroundings=True, small=None):
-    """`small` makes a draft for a computer with little memory: scanned pictures of so many pixels, and the contact shapes of the robot."""
+def dress(plan, turns=None, surroundings=True, small=None):
+    """`turns` names the travellers whose papers will be seen, and without it all are. `small` makes a draft for a computer with little memory: scanned pictures of so many pixels, and the contact shapes of the robot."""
     spec = scene.build(seen=not small)
     spec.stat.extent, spec.stat.center = 3.0, [0.3, 0, 0.2]
     spec.visual.map.znear, spec.visual.map.zfar = 0.006, 20
@@ -366,15 +371,22 @@ def dress(plan, turn=0, surroundings=True, small=None):
     lights(spec)
     room(d)
     machine(d)
-    papers(d, plan, turn)
+    papers(d, plan, range(len(plan["travellers"])) if turns is None else turns)
     if surroundings:
         outside(d)
         furnish(d, plan)
     return spec
 
 
-def ink_on(model, marks):
-    """Lays the marks of the stamps onto the passport. Each is a color and a place on it in meters."""
+def show(model, turn, marks):
+    """Shows the papers of this traveller, and the marks of the stamps on the passport. Each mark is a color and a place in meters."""
+    for paper, half in (("passport", lay.PASSPORT), ("permit", lay.PERMIT)):
+        for k in range(lay.TRAVELLERS):
+            page = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, f"{paper} page {k}")
+            if page >= 0:
+                model.geom_pos[page] = (0, 0, half[2] if k == turn else -3.0)
+            elif k == turn:
+                raise ValueError(f"this view was made without the papers of traveller {turn + 1}")
     for color in lay.STAMPS:
         model.geom_pos[model.geom(f"{color} ink").id] = (0, 0, -3.0)
     for k, (color, x, y) in enumerate(marks):

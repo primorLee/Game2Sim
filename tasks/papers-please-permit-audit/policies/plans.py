@@ -4,7 +4,9 @@ What a plan knows about the papers comes from World.read(), which gives the text
 Where the papers lie, they take from the true state.
 """
 
-from env.papers import wrong_with_passport, wrong_with_permit
+import random
+
+from env.papers import BELOW, wrong_with_passport, wrong_with_permit
 
 
 def shift(level, choose, stamp=True):
@@ -40,6 +42,21 @@ def win(level):
 
 def lose(level):
     yield from inspector(level, look_below=False)
+
+
+def guess(level):
+    """Denies if the passport is wrong, never lifts it, and guesses who has a wrong permit. It knows how travellers are drawn, so nobody guesses better: one shift in 25 on average."""
+    below = random.Random(f"guess {level.game.today}").choice(BELOW)  # one of the 25 ways, and all are equally likely
+    seen = []
+
+    def choose(level):
+        if wrong_with_passport(level.read("passport"), level.game.today):
+            return ("red",)
+        seen.append(level.game.turn)
+        return ("red",) if len(seen) - 1 in below else ("green",)
+        yield
+
+    yield from shift(level, choose)
 
 
 def always(*colors):

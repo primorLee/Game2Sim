@@ -1,51 +1,120 @@
 # Papers, Please: lift the passport and check the permit before you stamp
 
-A fixed robot arm works one short shift at the window of a border booth. Five travellers lay a passport and an entry permit into a drawer, the passport on top. The robot reads the papers, pulls a green or a red stamp over the visa page, presses it down, and pushes the drawer back. At least two travellers have papers that are wrong only on the permit, and the passport hides the permit completely. Completing the shift shows that a policy looks for what it cannot see before it acts.
+A fixed robot arm works one short shift at the window of a border booth. Six travellers lay a passport and an entry permit into a drawer, the passport on top. The robot reads the papers, pulls a green or a red stamp over the visa page, presses it down, and pushes the drawer back. Two to four travellers have papers that are wrong only on the permit, and the passport hides the permit completely. So a robot that stamps what looks right from above lets somebody in who may not enter, on every seed. Completing the shift shows that a policy looks for what it cannot see before it acts.
 
-**This folder is a prototype.** It has run single rounds on a few seeds. The trials for a result table, the videos, and the check by a person are still to come.
+Each traveller who is judged right gives the same share of 100 points, and `completed` in the table says whether the shift ended without a citation. No model has played yet.
+
+## What is in this folder
+
+1. [RULES.md](RULES.md) holds the rules, their sources, and what we chose ourselves.
+2. [env/papers.py](env/papers.py) decides who comes with which papers and what is wrong with them, and [env/rules.py](env/rules.py) decides what an event means.
+3. [env/layout.py](env/layout.py) turns a seed into a shift and finds faults in it, [env/scene.py](env/scene.py) builds the desk in MuJoCo, and [env/world.py](env/world.py) runs it and watches what happens.
+4. [env/robot.py](env/robot.py) holds the skills that all plans share, and [policies/plans.py](policies/plans.py) the plans.
+5. [interface.py](interface.py) is the way in for a model: pictures and numbers come out, and tools go in. [by_tools.py](by_tools.py) plays a level through it.
+6. `results/trials.csv` will have a row for every trial of the four conditions, 80 seeds each. `results/extra.csv` will have five more conditions on the same seeds, for which the table of the Skill has no row. [extra.py](extra.py) plays them. Both are still to come, see [Results](#results).
+7. `results/rounds/` will hold recordings, and `results/machine.json` the computer that played the tables.
+8. [look/](look) dresses the level as a booth on a winter day, and [film.py](film.py) turns a recording into a video. Only pictures use them, and the trials never do.
 
 ## Task
 
 - Task ID: `papers-please-permit-audit`
 - Proposal: not posted yet
-- Authors, three at most, and what each one did: @ChenYX24 is responsible for the task
-- Others who helped: two AI assistants, see the work record
+- Authors, three at most, and what each one did: [@ChenYX24](https://github.com/ChenYX24) is responsible for this task. What the author decided and checked by hand stands in the pull request
+- Others who helped: no other person. The assistants stand in the [work record](#work-record)
 - Ability: understanding mechanisms, as the closest of the seven
 - Decision being tested: whether the robot lifts the passport and compares the permit with it before it picks a stamp
-- Changes to the rules of the game: see [RULES.md](RULES.md)
+- Length: 12 scored sub-goals in a winning round, which are six right stamps and six dossiers handed back. Five kinds of action: grasping, placing, pulling the bar with the stamps, pressing a stamp, and pushing the drawer
+- Changes to the rules of the game: a clean shift is the goal, and the stamps move in place of the passport. See [RULES.md](RULES.md#kept-changed-left-out)
 
 ## Environment
 
-- Simulator and version, hardware, dependencies: MuJoCo 4.2.0 and NumPy 2.4.6 on one CPU core. A round of the winning plan takes about 15 s and less than 70 MB of memory. Pictures also need `mujoco-studio` 4.2.0, Pillow, and Python 3.12
-- Robot: fixed, gripper, 1 in total. Franka Emika Panda from MuJoCo Menagerie. It is bolted to the desk, because everything happens within its reach
-- What the policy sees: a camera under the ceiling that looks straight down, and a camera at the wrist. Our own plans get the text of a paper from `World.read()`, and only while a camera sees all of it, sharp enough to read
-- What the policy controls: targets for the seven joints in rad and for the gripper from 0 (closed) to 255 (open), 50 times a second
-- Start and seeds: a seed changes the date, the travellers, their flaws and order, how the papers lie, and when the first drawer comes. Seeds 1 to 99 are for building, 100 to 299 for training, and 300 to 315 for testing
-- Your own policy: a function in `policies/plans.py` takes the running desk, sets its motors, and yields once for each step of 20 ms. `run_trials.py tasks/papers-please-permit-audit --try <its name>` plays it
-- What is simplified: papers are stiff boards. The motors of the arm do not feel its weight. Nobody is seen behind the glass. Our plans take the position of the papers, the drawer, and the stamps from the simulator, and do not read text from a picture. The props in the pictures, such as the lamp and the clock, have no contact shapes yet
+- Simulator and version, hardware, dependencies: MuJoCo 4.2.0 and NumPy 2.4.6, with Python 3.11 or later. One processor core and about 70 MB of memory for a trial. No graphics card. Pictures and videos need Python 3.12 or later, because the renderer of MuJoCo does
+- Robot: one Franka Emika Panda with its parallel gripper, from MuJoCo Menagerie. It is bolted to the desk, because everything happens within its reach. No joint is asked to turn faster than the data sheet allows
+- What the policy sees: a model gets two pictures, one from a camera under the ceiling that looks straight down and one from a camera at the wrist, and the clock, the credits, the citations, and the place of the hand. `look()` does not tell what is printed on a paper, whether the fingers hold something, or whether a stamp came down in the right place. `point()` tells which place on the desk a chosen pixel shows. **Our own plans get the text of a paper from the program and not from a picture.** They get it only while rays from one of the two cameras meet every printed part of that paper and its letters are at least 8 pixels high. The place of the papers comes from the simulator too
+- What the policy controls: a model starts tools, which are `look_at`, `pick_up`, `put_down`, `stamp`, `push_drawer`, and `rest`. Below them, a policy sets targets for the seven joints in rad and for the gripper from 0 (closed) to 255 (open), 50 times a second. The physics runs in steps of 2 ms
+- Start and seeds: a seed decides the date, the travellers, their flaws and order, how the papers lie, and when the first drawer comes. Seeds 1, 2, and 3 are played while building, and the tests use 0 to 399 for layouts and some up to 4999 for the draw of the flaws. The table uses 300 to 315, and 316 to 379 as new seeds. No robot played them before the table, but the rules alone were walked through on all of them, without a simulator. Seeds from 1000 on are free for training
+- What is simplified:
+  - Papers are stiff boards, and a passport is always open
+  - Gravity does not pull on the arm, as if its motors always held it up. The grip is set to 40 N
+  - Nobody is seen behind the glass. A force pushes the drawer in, and when it is out again, the program exchanges the papers for those of the next traveller
+  - The props on the desk have simple contact shapes, and those at the walls have none
+
+### Your own policy
+
+**In Python.** A policy is a function in `policies/plans.py`. It gets the running level and returns a generator, which is advanced 50 times a second. `nothing` is the shortest one. `run_trials.py tasks/papers-please-permit-audit --try <its name> --seeds 1000` plays it and leaves the table alone. A fair policy reads only `Session.look()` and `Session.point()`. `level.plan`, `level.data`, and `level.game` are the true state.
+
+**With a model.** `Session` takes the running level or starts one of its own. The level stands still while the model thinks. Pictures need Python 3.12.
+
+```python
+from interface import TOOLS, Session
+
+play = Session(seed=1000)             # play.briefing tells the rules in words, TOOLS describes the tools
+play.wait(5)                          # lets the level run until the robot is done, and for 5 s at most. The first papers come in meanwhile
+seen = play.look()                    # seen["pictures"]["desk"] is an array of 720 x 1280 x 3
+place = play.point("desk", 640, 300)  # the place on the desk that a pixel shows, as x, y, z
+play.start("pick_up", x=place[0], y=place[1], z=place[2])
+play.wait(20)
+```
+
+[by_tools.py](by_tools.py) acts with these tools. It won on seed 1, in 159.88 s of simulated time. It looks at no picture: it gets the text of a paper as our plans do, and works out the pixel of a paper from its true place. So it shows that the tools are enough to act, and not that the pictures are enough to see. Both files lie outside `env/`, because no trial of the tables needs them.
 
 ## Run it
 
+From the root of the repository:
+
 ```bash
 pip install -r tasks/papers-please-permit-audit/env/requirements.txt
-python tasks/papers-please-permit-audit/env/get_robot.py
-python skills/game2sim/scripts/run_trials.py tasks/papers-please-permit-audit --try win
+python tasks/papers-please-permit-audit/env/get_robot.py  # 34 MB, no account
+python skills/game2sim/scripts/run_trials.py tasks/papers-please-permit-audit --replay --only win --seeds 300
+python skills/game2sim/scripts/run_trials.py tasks/papers-please-permit-audit --replay
+python skills/game2sim/scripts/run_trials.py tasks/papers-please-permit-audit --try deny_all --off no_false_denial --seeds 300
+python skills/game2sim/scripts/check_task.py tasks/papers-please-permit-audit
+```
+
+The third command repeats one row of the table once it is there, and the fifth one the first row of `extra.csv`. On one core of a shared server with an AMD EPYC 9754, a winning round of seeds 1 to 3 took about 8 s. Every round leaves a recording in `recordings/`, which git ignores.
+
+Pictures of a round, and a video. Both need Python 3.12 or later, and the surfaces and props are another 42 MB:
+
+```bash
+cd tasks/papers-please-permit-audit
+pip install mujoco-studio==4.2.0 pillow imageio imageio-ffmpeg
+python look/get_assets.py
+python look/stills.py results/rounds/win-307.npz  # writes into downloads/stills/
+python film.py results/rounds/win-307.npz --out downloads/win.mp4 --seconds 5
 ```
 
 ## Results
 
+**The tables have not been played yet.** So far only single rounds were played, on seeds 1, 2, and 3. They show that the parts work, and nothing more. They stand in [NOTES.md](NOTES.md#single-rounds-while-building).
+
 <!-- results -->
 <!-- /results -->
 
-- Single rounds while building: see [NOTES.md](NOTES.md). They are not a result table
-- Videos: not recorded yet
-- What was checked in the original game, and what only in simulation: nothing was checked in the game
-- Checks that do not pass or do not apply, and why: `check_task.py` cannot pass yet, because the table and the videos are missing
+### How far guessing goes
+
+Nothing on a passport tells whether the permit below it is wrong. Of the five travellers with a good passport, two to four have a wrong permit. There are 25 ways to choose them, and a seed takes each one equally often. So these chances can be worked out. They hold for somebody who knows all of this, turns away the one traveller with a wrong passport, and guesses as well as possible:
+
+| Permits looked at, of the five that matter | Shifts without a citation, worked out | Played |
+|---|---|---|
+| 0, the plan `guess` | 4 % | to come |
+| 1 | 8 % | not played |
+| 2 | 16 % | not played |
+| 3 | 32 % | not played |
+| 4 | 60 % | not played |
+| 5, the plan `win` | 100 % | to come |
+
+A first version had five travellers, and there a good guess won 19 % of the shifts. So a single win proves little, and a policy has to win on nearly all seeds.
+
+- Videos: none published yet
+- Recordings: to come with the table, the winning and the losing trial of every seed from 300 to 379, 20 rows a second, in `results/rounds/`. [env/recording.py](env/recording.py) says what is in them. The seed and the version of the layout give back the shift, and the joint positions of a row give back every pose in it. Of the contacts, a recording keeps which things touch, and no points or forces
+- What was checked in the original game, and what only in simulation: nothing was checked in the game for this task. The rules come from the pages in [RULES.md](RULES.md), and everything else was seen in simulation only
+- Checks that do not pass or do not apply, and why: there is no table yet, so none of the three can pass
+- What was not tested: a comparison with the original game, a model or a learned policy, a real robot, and the check on GitHub
 
 ## Work record
 
-- Human hours: not counted yet
-- What an AI assistant did, and who verified it: Gemini wrote a first draft of the idea. Claude (Claude Opus 5.6, in Claude Code) read the sources, changed the plan, wrote the code, and ran the rounds. No person has verified it yet
-- Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md)
-- Help from the core team: none so far
-- Known limits: see "What is simplified"
+- Human hours: to be filled in by the author before this leaves draft
+- What an AI assistant did, and who verified it: Gemini, an AI assistant, wrote a first draft of the idea, and later checked the numbers, links, and wording of the proposal. Claude (Claude Opus 5.6, in Claude Code) read the sources, changed the plan, wrote the code, the tests, and these pages, played the first rounds on a server, and wrote the script that plays the tables and draws the pictures on a Mac. **No person has verified any of it yet**
+- Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed-and-why)
+- Help from the core team: none, apart from the Skill and its scripts
+- Known limits: the flaws are of five kinds, and a policy that always lifts and compares has solved the decision. Every shift asks for the same movements, so the level asks little of grasping. Our plans do not read from pictures, so nobody has shown yet that the letters can be read in them, although they look large enough

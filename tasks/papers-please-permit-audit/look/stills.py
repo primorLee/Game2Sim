@@ -82,7 +82,7 @@ def search(view, film, when, out):
     window, found = window_in(eye, at, 640, 360), []
     for sun, sky, lamps in itertools.product((0.6, 1.0, 1.6), (0.5, 1.0, 2.0), (0.7, 1.0, 1.3)):
         view.light = {"sun": sun, "sky light": sky, "lamps": lamps}
-        picture = shrunk(view.picture(film["qpos"][row], from_to(eye, at), film["marks"][row]), WIDE // 640)
+        picture = shrunk(view.picture(film["qpos"][row], from_to(eye, at), when["turn"], film["marks"][row]), WIDE // 640)
         gray = picture.mean(axis=2)
         room, outside, lost = gray[~window].mean(), gray[window].mean(), (gray > 225).mean() + (gray < 6).mean()  # above 225, the white case of the robot loses its shape
         worth = -abs(math.log(max(room, 1) / 100)) - 0.7 * abs(math.log(max(outside, 1) / 150)) - 2.0 * lost - 0.05 * math.log(sky)  # the light of the sky passes through walls, so less of it looks better
@@ -105,7 +105,7 @@ def trial(view, film, when, uncounted):
 
     for i, name in enumerate(("scene", "close")):
         row, where = cameras(when)[name]
-        view.picture(film["qpos"][row], from_to(*where), film["marks"][row])
+        view.picture(film["qpos"][row], from_to(*where), when["turn"], film["marks"][row])
         now = windows.count()
         print(f"windows after picture {i + 1}: {now}", flush=True)
     if now is None and sys.platform == "darwin" and not uncounted:
@@ -131,7 +131,7 @@ def main():
     when = moments(film, plan)
     asked.out.mkdir(parents=True, exist_ok=True)
     drawn = {}
-    with View(plan, WIDE, HIGH, when["turn"]) as view:
+    with View(plan, WIDE, HIGH, [when["turn"]]) as view:
         trial(view, film, when, asked.uncounted)
         light = search(view, film, when, asked.out) if asked.search else asked.light
         view.light = dict(zip(("sun", "sky light", "lamps"), light))
@@ -140,7 +140,7 @@ def main():
             if name.startswith("more") and not asked.more:
                 continue
             begin = time.time()
-            drawn[name] = Image.fromarray(view.picture(film["qpos"][row], camera if isinstance(camera, str) else from_to(*camera), film["marks"][row]))
+            drawn[name] = Image.fromarray(view.picture(film["qpos"][row], camera if isinstance(camera, str) else from_to(*camera), when["turn"], film["marks"][row]))
             print(f"{name}: second {film['t'][row]:.2f} of the round, drawn in {time.time() - begin:.1f} s, mean brightness {np.asarray(drawn[name]).mean():.0f}, windows: {windows.count()}", flush=True)
     for name, parts in {**FOUR, **{k: (k,) for k in drawn if k.startswith("more")}}.items():
         picture = drawn[parts[0]]

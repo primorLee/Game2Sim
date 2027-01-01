@@ -9,7 +9,7 @@ import random
 
 from env.papers import test_of, travellers_of
 
-VERSION = 1  # raise it when an old seed gives another layout than before
+VERSION = 2  # raise it when an old seed gives another layout than before
 
 PASSPORT = (0.034, 0.060, 0.004)  # half sizes of an open passport in hard covers. The fingers hold the two long edges, 68 mm apart
 PERMIT = (0.029, 0.055, 0.002)  # smaller all around, so that the passport covers it
@@ -26,7 +26,7 @@ STAMPS = {"red": -0.20, "green": -0.27}  # where the two stamps hang along y whi
 BAR_TRAVEL = 0.28
 PAD_HIGH, PRESS_TRAVEL = 0.048, 0.040
 KNOB = (0.011, 0.014, 0.100, 0.190)  # half thickness, half width, and the lower and upper end of the handle of a stamp
-TRAVELLERS = 5
+TRAVELLERS = 6
 
 
 def layout_of(seed):
@@ -60,7 +60,7 @@ def faults(plan):
     found, flaws = [], [t["flaw"] for t in plan["travellers"]]
     below = sum(f is not None and f.startswith("permit") for f in flaws)
     above = sum(f is not None and f.startswith("passport") for f in flaws)
-    if len(flaws) != TRAVELLERS or below < 2 or above < 1 or flaws.count(None) < 1:
+    if len(flaws) != TRAVELLERS or not 2 <= below <= 4 or above != 1:
         found.append("the mix of travellers lets a shortcut through")
     for i, traveller in enumerate(plan["travellers"], start=1):
         if test_of(traveller, plan["today"]) != [traveller["flaw"]] * (traveller["flaw"] is not None):

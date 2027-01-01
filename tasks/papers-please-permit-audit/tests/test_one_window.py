@@ -14,15 +14,17 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-import mujoco
-import numpy as np
-
 if not hasattr(collections.abc, "Buffer"):  # Python 3.11. The real renderer needs 3.12
     collections.abc.Buffer = bytes
-from mujoco import mjrf
-from mujoco.rendering.filament.renderer import View as Shot
+try:
+    import mujoco
+    import numpy as np
+    from mujoco import mjrf
+    from mujoco.rendering.filament.renderer import View as Shot
 
-from look import stills, view as look_view, windows
+    from look import stills, view as look_view, windows
+except ImportError as fault:  # as in the first check on GitHub
+    raise unittest.SkipTest(str(fault))
 
 WIDE, HIGH = 1920, 1080
 SMALL = """<mujoco><worldbody><light name="sun"/><light name="sky light"/><light name="lamp"/>
@@ -82,7 +84,7 @@ def counted():
         for one in (
             mock.patch.object(mjrf, "Context", context), mock.patch.object(look_view.View, "renderers", 0, create=True),
             mock.patch.dict(sys.modules, {"mujoco.rendering.filament.renderer": renderer, "mujoco.rendering.filament.model_scene": scene}),
-            mock.patch.object(look_view, "dress", lambda *_: mujoco.MjSpec.from_string(SMALL)), mock.patch.object(look_view, "ink_on", lambda *_: None),
+            mock.patch.object(look_view, "dress", lambda *_: mujoco.MjSpec.from_string(SMALL)), mock.patch.object(look_view, "show", lambda *_: None),
             mock.patch.object(windows, "count", lambda *_: told.windows), contextlib.redirect_stdout(io.StringIO()),
         ):
             all_of.enter_context(one)

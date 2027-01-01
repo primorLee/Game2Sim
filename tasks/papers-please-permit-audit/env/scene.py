@@ -13,7 +13,14 @@ GRIP_STIFF = 6000.0
 DRAWER_MASS, BAR_MASS, STAMP_MASS = 0.6, 0.8, 0.12
 PASSPORT_MASS, PERMIT_MASS = 0.08, 0.02
 SPRING, PRELOAD = 300.0, 3.0
-BOX = mujoco.mjtGeom.mjGEOM_BOX
+BOX, CYLINDER, CAPSULE = mujoco.mjtGeom.mjGEOM_BOX, mujoco.mjtGeom.mjGEOM_CYLINDER, mujoco.mjtGeom.mjGEOM_CAPSULE
+# What stands around on the desk, in simple shapes around the props of look/booth.py. The plans never touch them, and a hand that goes astray hits something
+PROPS = {  # name: kind, two opposite corners, or the two ends of the axis and the radius
+    "lamp foot": (BOX, (0.44, 0.64, 0.0), (0.50, 0.72, 0.05)), "lamp lower arm": (CAPSULE, (0.47, 0.69, 0.06), (0.47, 0.965, 0.37), 0.025), "lamp upper arm": (CAPSULE, (0.47, 0.95, 0.42), (0.47, 0.62, 0.62), 0.025),
+    "lamp head": (BOX, (0.39, 0.385, 0.60), (0.587, 0.65, 0.80)), "calendar": (BOX, (0.5625, 0.285, 0.0), (0.6375, 0.385, 0.012)), "forms": (BOX, (-0.005, 0.5715, 0.0), (0.205, 0.8685, 0.023)),
+    "binder": (BOX, (-0.208, -0.509, 0.0), (0.031, -0.29, 0.024)), "upper binder": (BOX, (-0.081, -0.476, 0.025), (0.122, -0.303, 0.05)),
+    "thermos": (CYLINDER, (0.30, -0.938, 0.0), (0.30, -0.938, 0.32), 0.056), "cup": (CYLINDER, (0.359, -0.662, 0.0), (0.359, -0.662, 0.084), 0.042),
+}
 
 
 def robot_spec(seen):
@@ -59,12 +66,18 @@ def build(seen=False):
         middle, half = [(a + b) / 2 for a, b in zip(low, high)], [(b - a) / 2 for a, b in zip(low, high)]
         return body.add_geom(name=name, type=BOX, pos=middle, size=half, rgba=rgba, **more)
 
-    box("desk", (-0.25, -0.75, -0.04), (1.05, 0.75, 0.0), (0.45, 0.31, 0.19, 1))
+    box("desk", (-0.27, -1.15, -0.04), (1.05, 1.15, 0.0), (0.45, 0.31, 0.19, 1))
     # the window: a pane in a frame, with a gap below it
     box("pane", (lay.GLASS_X - 0.004, -0.75, lay.SLOT_HIGH), (lay.GLASS_X + 0.004, 0.75, 1.0), (0.7, 0.85, 0.9, 0.25), group=4)  # the rays that stand for sight pass through this group
     for side in (-1, 1):
         low, high = sorted((side * 0.13, side * 0.75))
         box(f"sill {side}", (lay.GLASS_X - 0.02, low, 0), (lay.GLASS_X + 0.02, high, lay.SLOT_HIGH), (0.35, 0.36, 0.35, 1))
+
+    for name, (kind, a, b, *radius) in PROPS.items():
+        if kind == BOX:
+            box(name, a, b, (0.5, 0.5, 0.5, 1))
+        else:
+            world.add_geom(name=name, type=kind, fromto=[*a, *b], size=[radius[0], 0, 0], rgba=(0.5, 0.5, 0.5, 1))
 
     drawer = world.add_body(name="drawer", pos=[0, 0, 0.001])
     drawer.add_joint(name="drawer", type=mujoco.mjtJoint.mjJNT_SLIDE, axis=[1, 0, 0], range=[0, lay.DRAWER_OUT + 0.003], limited=True, damping=6.0, frictionloss=1.0)

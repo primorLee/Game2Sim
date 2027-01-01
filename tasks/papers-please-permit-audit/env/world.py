@@ -14,6 +14,7 @@ LOOK_S = 0.010  # the detectors look this often
 PUSH, PUSH_PACE = 12.0, 0.18  # N and m/s, the hand of the traveller on the drawer
 DIGIT = 0.006  # m, the height of the smallest printed letters that matter
 SHARP = 8  # pixels that such a letter has to have in a picture of 1280 x 720
+CONTACTS = ("fingers on passport", "fingers on permit", "fingers on red stamp", "fingers on green stamp", "fingers on drawer", "red stamp on passport", "green stamp on passport", "robot on something else")
 STAND = {"permit": lay.PLATE + 0.001 + lay.PERMIT[2], "passport": lay.PLATE + 0.001 + 2 * lay.PERMIT[2] + lay.PASSPORT[2]}
 
 
@@ -29,8 +30,7 @@ class World:
         self.q = {name: m.joint(name).qposadr[0] for name in ("drawer", "bar", "red", "green", "permit", "passport")}
         self.v = {name: m.joint(name).dofadr[0] for name in self.q}
         self.geom = {name: m.geom(name).id for name in ("passport", "permit", "drawer", "red pad", "green pad")}
-        self.robot_geoms = np.array([m.body(m.geom_bodyid[g]).name.startswith("robot/") for g in range(m.ngeom)])
-        self.drawer_geoms = np.array([m.body(m.geom_bodyid[g]).name == "drawer" for g in range(m.ngeom)])
+        self.body_of = [m.body(m.geom_bodyid[g]).name for g in range(m.ngeom)]
         self.robot = Robot(self)
         for at, value in zip(self.arm_q, self.robot.joints):
             self.data.qpos[at] = value
@@ -42,7 +42,6 @@ class World:
         self.down = {color: Held(0.05, 0.05) for color in lay.STAMPS}
         self.out = Held(0.30, 0.0)
         self.open = Held(0.30, 0.10)
-        self.open_pairs = self.touch_drawer = False
         self.rows, self.looks = [], 0
         self.lay_down()
         mujoco.mj_forward(self.model, self.data)
@@ -165,6 +164,22 @@ class World:
         pairs = self.data.contact.geom[self.data.contact.dist < 0.0005] if self.data.ncon else ()
         return {frozenset((int(a), int(b))) for a, b in pairs}
 
+    def met(self):
+        """What touches what right now, for each name in CONTACTS."""
+        out = dict.fromkeys(CONTACTS, False)
+        short = lambda body: "fingers" if body.endswith("_finger") else "robot" if body.startswith("robot/") else f"{body} stamp" if body in lay.STAMPS else body
+        for pair in self.touching():
+            bodies = [self.body_of[g] for g in pair]
+            first, second = sorted(map(short, bodies), key=lambda body: body not in ("fingers", "robot"))
+            if first in ("fingers", "robot") and second in ("fingers", "robot"):
+                continue
+            name = next((name for name in (f"{first} on {second}", f"{second} on {first}") if name in out), None)
+            if name:
+                out[name] = True
+            elif first in ("fingers", "robot"):
+                out["robot on something else"] = True
+        return out
+
     def detect(self, dt):
         pairs = self.touching()
         for color, held in self.down.items():
@@ -184,4 +199,5 @@ class World:
     def row(self):
         """What the recording keeps, 20 times a second."""
         d = self.data
-        return self.game.seconds, d.qpos.copy(), d.ctrl.copy(), self.game.turn, [list(mark) for mark in self.ink], self.robot.doing, self.game.score, self.game.right
+        met = self.met()
+        return [met[name] for name in CONTACTS], self.game.seconds, d.qpos.copy(), d.ctrl.copy(), self.game.turn, [list(mark) for mark in self.ink], self.robot.doing, self.game.score, self.game.right
