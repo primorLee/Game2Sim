@@ -1,0 +1,48 @@
+{
+  "id": "a-little-to-the-left-book-orders",
+  "game": "A Little to the Left",
+  "part": "Arrange six physical book spines by height or thickness",
+  "ability": "Understanding mechanisms",
+  "robot": {
+    "base": "wheeled",
+    "hand": "gripper",
+    "robots": 1
+  },
+  "simulator": "MuJoCo 3.3.7",
+  "trial": "env.trial:run",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "plans": {
+    "win": "win",
+    "lose": "lose",
+    "shortcut": "shortcut"
+  },
+  "tested_rule": "order",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "duplicate_credit",
+    "held_credit"
+  ],
+  "on_github": {
+    "python": "3.12",
+    "setup": [
+      "pip install -r env/requirements.txt"
+    ]
+  }
+}
