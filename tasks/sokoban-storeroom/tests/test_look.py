@@ -4,7 +4,7 @@ import unittest
 from importlib.util import find_spec
 from pathlib import Path
 
-READY = find_spec("mujoco") and (Path(__file__).resolve().parents[1] / "downloads" / "franka_emika_panda" / "panda.xml").exists()
+READY = find_spec("mujoco") and (Path(__file__).resolve().parents[1] / "downloads" / "stanford_tidybot" / "tidybot.xml").exists()
 TOUCH = ("type", "contype", "conaffinity", "condim", "priority", "size", "pos", "quat", "friction", "solref", "solimp", "margin", "gap", "rbound")
 DRAWN = ("body_geom", "body_bvh", "dof_length")  # these count the drawn shapes too. Only sleeping uses the last one, and it is off
 

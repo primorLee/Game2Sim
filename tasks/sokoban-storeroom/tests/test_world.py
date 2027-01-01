@@ -10,7 +10,7 @@ from importlib.util import find_spec
 from pathlib import Path
 from unittest import mock
 
-READY = find_spec("mujoco") and (Path(__file__).resolve().parents[1] / "downloads" / "franka_emika_panda" / "panda.xml").exists()
+READY = find_spec("mujoco") and (Path(__file__).resolve().parents[1] / "downloads" / "stanford_tidybot" / "tidybot.xml").exists()
 ALL = ["no pulling", "one at a time", "no diagonals"]
 
 

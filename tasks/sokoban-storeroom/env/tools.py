@@ -117,7 +117,7 @@ class Tools:
         return None if robot.move_hand([robot.local(number(forward), number(height))], downward(robot.base()[2], number(lean)), 1.5) else "out of reach"
 
     def _grip(self, open):
-        self.world.robot.grip = 255.0 if open else 0.0
+        self.world.robot.grip = 0.0 if open else 255.0
         self.world.robot.wait(0.6)
 
     def _wait(self, seconds):

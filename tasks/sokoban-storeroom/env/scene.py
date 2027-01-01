@@ -1,4 +1,4 @@
-"""The level in MuJoCo: a hall, a doorway with a sliding door, a storeroom, crates, and a Franka Panda on a wheeled base. Cells of 1 m, all lengths in meters.
+"""The level in MuJoCo: a hall, a doorway with a sliding door, a storeroom, crates, and the Stanford TidyBot. Cells of 1 m, all lengths in meters.
 
 Nothing is welded, and no position is written after the reset. Only files that run() imports may import this one.
 """
@@ -11,13 +11,14 @@ import mujoco
 
 from env.look import dress
 
-PANDA = Path(__file__).resolve().parents[1] / "downloads" / "franka_emika_panda" / "panda.xml"
+ROBOT = Path(__file__).resolve().parents[1] / "downloads" / "stanford_tidybot" / "tidybot.xml"
 WIDTH, HEIGHT, MASS = 0.6, 1.04, 16.0  # crate
 JAMB_GAP, FRAME = 0.008, 0.56  # room on each side of a crate in the doorway; opening at its inner end, for the robot and no crate
 JAMB = [(-0.5, 0.42), (-0.25, WIDTH / 2 + JAMB_GAP), (0.5, WIDTH / 2 + JAMB_GAP), (0.5, 0.5), (-0.5, 0.5)]  # its outline on the floor
-FLOOR_MU, PAD_MU = 0.25, 2.0
+FLOOR_MU = 0.25
 FORCE = 60.0  # N, the most that the base pushes with. One crate needs 39 N, two need 78 N
-MOUNT, BASE_HALF, BASE_KG = 0.305, 0.25, 120.0
+TURN, ARM_NM = 20.0, {"large": 54.0, "small": 34.0}  # N m: the most that the base turns with, and the joints of the arm
+EYE = (-0.2, 0.15, 1.14)  # the camera of the robot, on its base. It sees over the crates and past the arm, and passes under the rail of the door
 BAR, BAR_Z = 0.07, 0.78  # handle: how far the upright bar stands in front of the face, and the height of its middle
 DOOR_AT, DOOR_HALF, DOOR_BAR_Z = -0.525, (0.02, 0.46, 0.55), 0.97  # door: its middle before that of the doorway, half sizes, height of its handle
 DOOR_WAY, DOOR_KG, DOOR_N = 1.0, 20.0, 8.0  # how far it slides, its mass, and its friction in the rail
@@ -30,10 +31,10 @@ def text(*numbers):
 
 def build(level, plain=False):
     """The model of a level. It is the same whichever rules are switched off. Plain leaves the finished look out and touches the same."""
-    if not PANDA.exists():
+    if not ROBOT.exists():
         raise FileNotFoundError("the model of the robot is missing. Run: python env/get_robot.py")
-    root = ET.parse(PANDA).getroot()
-    root.find("compiler").set("meshdir", str(PANDA.parent / "assets"))
+    root = ET.parse(ROBOT).getroot()
+    root.find("compiler").set("meshdir", str(ROBOT.parent / "assets"))
     root.find("option").attrib.update(timestep=str(STEP_S), cone="elliptic", impratio="10")
     root.remove(root.find("keyframe"))
     ET.SubElement(ET.SubElement(root, "visual"), "global", offwidth="1280", offheight="720")
@@ -44,7 +45,7 @@ def build(level, plain=False):
     add_rooms(root, world, level, rub)
     add_door(world, level, rub)
     add_crates(world, level, rub)
-    add_robot(root, world, rub)
+    add_robot(root)
     if not plain:
         dress(root, world, level, {"jamb": JAMB, "frame": FRAME, "width": WIDTH, "height": HEIGHT, "bar_z": BAR_Z, "door": DOOR_HALF, "way": DOOR_WAY, "door_at": DOOR_AT})
     return mujoco.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
@@ -93,25 +94,20 @@ def add_crates(world, level, rub):
                 ET.SubElement(crate, "geom", name=f"{name}{i}{side}", type="box", pos=text(*pos), size=text(*size), mass=".05", rgba=".1 .3 .8 1", friction=rub)
 
 
-def add_robot(root, world, rub):
-    """The arm of the Panda with its own servos, on a box that slides along x and y and turns. The box cannot tip."""
-    arm, motors = world.find("body[@name='link0']"), root.find("actuator")
-    world.remove(arm)
-    base = ET.SubElement(world, "body", name="base")
-    for name, kind, axis, most in (("bx", "slide", "1 0 0", FORCE), ("by", "slide", "0 1 0", FORCE), ("byaw", "hinge", "0 0 1", 20)):
-        ET.SubElement(base, "joint", name=name, type=kind, axis=axis, limited="false")
-        ET.SubElement(motors, "motor", name=name, joint=name, forcerange=f"-{most} {most}")
-    ET.SubElement(base, "geom", name="chassis", type="box", pos="0 0 .155", size=text(BASE_HALF, BASE_HALF, 0.15), mass=str(BASE_KG), rgba=".24 .27 .3 1", friction=rub)
-    arm.set("pos", f"0 0 {MOUNT}")
-    base.append(arm)
-    ET.SubElement(arm.find(".//body[@name='hand']"), "site", name="grip", pos="0 0 .1029", size=".003", rgba="0 0 0 0")
-    for i in range(1, 6):
-        pad = root.find(f".//default[@class='fingertip_pad_collision_{i}']/geom")
-        pad.attrib.update(priority="1", solref=".004 1", friction=f"{PAD_MU} .005 .0001")
-    ET.SubElement(base, "camera", name="robot", pos="-.2 0 1.35", xyaxes="0 -1 0 .6 0 .8", fovy="75")  # on the base, behind the arm
-    fingers = root.find("actuator/general[@name='actuator8']")  # 2400 N/m in place of 100, so that it holds a bar. Its limit of 100 N stays
-    fingers.set("gainprm", f"{0.04 * 2400 / 255} 0 0")
-    fingers.set("biasprm", "0 -2400 -10")
+def add_robot(root):
+    """The published model stays as it is, but for its motors and one more camera. The motors of its base are servos without a limit: they become
+    motors that push with FORCE at most. Those of its arm get the peak torque of the manual. The camera stands on a thin mast at the back of the
+    base, because the two cameras of the model look at the floor and at the hand."""
+    motors = root.find("actuator")
+    for i, (name, most) in enumerate((("joint_x", FORCE), ("joint_y", FORCE), ("joint_th", TURN))):
+        motors.remove(motors.find(f"position[@name='{name}']"))
+        motors.insert(i, ET.Element("motor", name=name, joint=name, forcerange=text(-most, most)))
+    for size, most in ARM_NM.items():
+        root.find(f".//default[@class='{size}_actuator']/position").set("forcerange", text(-most, most))
+    base, (x, y, z) = root.find("worldbody/body[@name='base_link']"), EYE
+    for name, kind, pos, size in (("mast", "cylinder", (x, y, (z + 0.325) / 2), (0.012, (z - 0.325) / 2)), ("eye", "box", (x, y, z), (0.0125, 0.045, 0.0125))):
+        ET.SubElement(base, "geom", name=name, type=kind, pos=text(*pos), size=text(*size), mass="0", rgba=".1 .1 .11 1")
+    ET.SubElement(base, "camera", name="robot", pos=text(x + 0.014, y, z), xyaxes="0 -1 0 .42 0 .91", fovy="75")
 
 
 def downward(yaw, lean=0.0):
@@ -119,5 +115,5 @@ def downward(yaw, lean=0.0):
     import numpy as np
 
     c, s, a = math.cos(yaw), math.sin(yaw), math.radians(lean)
-    tilt = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]])
-    return np.array([[c, s, 0.0], [s, -c, 0.0], [0.0, 0.0, -1.0]]) @ tilt
+    side, along = np.array([-s, c, 0.0]), np.array([c * math.sin(a), s * math.sin(a), -math.cos(a)])
+    return np.column_stack([side, np.cross(along, side), along])

@@ -18,7 +18,7 @@ from env.scene import BAR, BAR_Z, DOOR_AT, DOOR_BAR_Z, DOOR_HALF, DOOR_WAY, WIDT
 
 WATCH_S = 0.05  # how often the detectors look
 STILL_S = 0.5  # how long a crate has to rest on a place
-TIP = 0.435  # the fingertips in front of the middle of the base while it pushes
+TIP = 0.447  # the fingertips in front of the middle of the base while it pushes
 REACH = 0.5 + WIDTH / 2 + BAR  # from the base to the crate with the hand on the handle
 
 
@@ -37,7 +37,7 @@ class World:
         self.pull = HANDLES if "no pulling" in self.game.off else ()
         self.m = build(self.whole)
         self.ids = [self.m.body(f"crate{i}").id for i in range(crates)]
-        self._robot = self.m.body_rootid[self.m.body("base").id]
+        self._robot = self.m.body_rootid[self.m.body("base_link").id]
         self.touched, self.rows, self._ticks, self.doing = set(), [] if record else None, 0, "nothing"
         self.robot = Robot(self.m, self.whole.man, self._after_tick)
         self.d = self.robot.d
@@ -178,10 +178,10 @@ class World:
         if not (robot.move_hand([robot.local(0.5, 0.8)], downward(0, 40), 1.5) and robot.move_hand([robot.local(0.5, DOOR_BAR_Z)], downward(0, 60), 1.0)
                 and robot.drive(bar - 0.5, y)):
             return "the handle of the door was out of reach"
-        robot.grip = 0.0
+        robot.grip = 255.0
         robot.wait(0.6)
         robot.drive(bar - 0.5, to, speed=0.3, near=0.012)
-        robot.grip = 255.0
+        robot.grip = 0.0
         robot.wait(0.5)
         if not robot.drive(clear, to, near=0.02):
             return "it could not back off from the door"
@@ -226,14 +226,14 @@ class World:
             return "the handle was out of reach"
         if not robot.drive(*(np.array(self.place(i)) + REACH * out)):
             return "it could not get to the handle"
-        robot.grip = 0.0
+        robot.grip = 255.0
         robot.wait(0.6)
         return None
 
     def _let_go(self, back_to):
         """Opens the fingers, drives back, and lowers the arm again."""
         robot = self.robot
-        robot.grip = 255.0
+        robot.grip = 0.0
         robot.wait(0.5)
         if not robot.drive(*back_to, near=0.02):
             return "it could not back off from the handle"

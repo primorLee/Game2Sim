@@ -1,5 +1,5 @@
 """What the cameras see: brick walls, a worn floor, painted steel, a sliding door, wooden crates, goods around
-the room, the base of the robot, and eight lamps.
+the room, and eight lamps.
 
 Everything here is drawn and nothing touches: no mass, no contact. dress() hides the plain boxes of env/scene.py and draws finished
 shapes in their place, so the physics is the same with and without it. Lengths in meters. The pictures are in textures/, see ASSETS.md.
@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 TEXTURES = Path(__file__).resolve().parents[1] / "textures"
-HIDDEN = "3"  # the group of shapes that are only touched. The Panda uses the same one
+HIDDEN = "3"  # the group of shapes that are only touched. The TidyBot uses the same one
 MATERIALS = {  # size of one picture in meters, its files, color over the picture, metallic
     "floor": (3.0, ("floor_color", "floor_normal", "floor_orm"), "1 1 1 1", 0),
     "brick": (1.5, ("brick_color", "brick_normal", "brick_orm"), "1 1 1 1", 0),
@@ -122,7 +122,7 @@ def dress(root, world, level, sizes):
     floor, door = world.find("geom[@name='floor']"), level.places[0]
     del floor.attrib["rgba"]
     floor.set("material", "floor")
-    hide = add_walls(root, world) | add_doorway(root, world, door, sizes) | add_base(root, world.find("body[@name='base']"))
+    hide = add_walls(root, world) | add_doorway(root, world, door, sizes)
     hide |= add_door(root, world.find("body[@name='door']"), world, level, sizes)
     add_goods(root, world)
     add_building(root, world)
@@ -353,30 +353,6 @@ def add_crate(root, crate, sizes):
     handles.into(root, crate, "look_handles")
     screws.into(root, crate, "look_screws")
     return hide
-
-
-def add_base(root, base):
-    """The base: a painted cover, a rubber bumper around it, and wheels below, all inside the box that is touched."""
-    cover, rubber, steel = Shape("white steel"), Shape("rubber"), Shape("gray steel")
-    cover.box((0, 0, 0.2), (0.235, 0.235, 0.097), 0.02)
-    steel.box((0, 0, 0.3), (0.14, 0.14, 0.005), 0.002)
-    rubber.box((0, 0, 0.13), (0.25, 0.25, 0.03), 0.012)
-    steel.box((0, 0, 0.085), (0.2, 0.15, 0.03), 0.004)
-    for x in (0.155, -0.155):
-        for y in (0.2, -0.2):
-            start = len(rubber.points)
-            rubber.turned((0, 0, 0), [(0.055, -0.022), (0.072, -0.016), (0.072, 0.016), (0.055, 0.022)])
-            hub = len(steel.points)
-            steel.turned((0, 0, 0), [(0, -0.018), (0.056, -0.018), (0.056, 0.018), (0, 0.018)])
-            for shape, first in ((rubber, start), (steel, hub)):  # lay the axle along y
-                for k in range(first, len(shape.points)):
-                    a, b, c = shape.points[k]
-                    shape.points[k] = (x + a, y - c, 0.077 + b)
-                    a, b, c = shape.normals[k]
-                    shape.normals[k] = (a, -c, b)
-    for shape, name in ((cover, "look_cover"), (rubber, "look_rubber"), (steel, "look_frame")):
-        shape.into(root, base, name)
-    return {"chassis"}
 
 
 def screw(shape, axis, side, at, across, z, radius=0.0055, sides=10):
