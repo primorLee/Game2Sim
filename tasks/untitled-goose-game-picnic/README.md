@@ -59,11 +59,11 @@ To regenerate recordings and videos, install `Pillow` and `ffmpeg` and run `MUJO
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `lure_and_steal` | 16/16 | 0 | 91.58 | 5 | 100 |
-| Losing plan | `ignore_gardener` | 0/16 | 0 | 2.5 | 0 | 16.67 |
-| Losing plan, tested rule off | `ignore_gardener` | 16/16 | 0 | 70.91 | 5 | 100 |
+| Winning plan | `lure_and_steal` | 16/16 | 0 | 91.59 | 5 | 100 |
+| Losing plan | `ignore_gardener` | 0/16 | 0 | 2.49 | 0 | 14.59 |
+| Losing plan, tested rule off | `ignore_gardener` | 16/16 | 0 | 70.94 | 5 | 100 |
 | Shortcut | `pass_over_hedge` | 0/16 | 0 | 41.72 | 0 | 0 |
-| Winning plan, new seeds | `lure_and_steal` | 16/16 | 0 | 91.59 | 5 | 100 |
+| Winning plan, new seeds | `lure_and_steal` | 16/16 | 0 | 91.61 | 5 | 100 |
 <!-- /results -->
 
 - Videos: [lure_and_steal win (seed 0)](results/media/win.mp4) · [ignore_gardener spotted (seed 0)](results/media/lose.mp4)

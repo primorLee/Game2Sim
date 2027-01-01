@@ -36,6 +36,7 @@ Measured on seed `0` (`lure_and_steal`, `timestep=0.002`):
 - Pure-stdlib `rules.py`, `detect.py`, `layout.py`, `gardener.py`, `trial.py`, `plans.py`, and tests (Python 3.9 compatible).
 - 160-seed layout scan: 160 unique, 0 problems (`min_item_gap_m` `0.167-0.193`, `min_blanket_gap_m` `0.188-0.210`).
 - Frozen code committed at `82e8d8c`.
+- Visual realism pass: added 6 procedural PNG textures (`env/textures/`), sunlit skybox, and visual-only garden props (foliage tufts, gabled shed, raised vegetable/tulip beds, stepping stones, hose line, gate brace/hinges with `mass="0"` so inertia is unchanged); re-ran `--again` and media captures.
 
 ## Open
 
