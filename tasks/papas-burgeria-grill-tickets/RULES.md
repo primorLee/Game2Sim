@@ -12,7 +12,7 @@ A single mobile gripper robot works a three-ticket shift across a prep counter, 
 | `bell_pressed` | Spring-loaded service bell plunger depresses past threshold for 0.06 s | Evaluates the lowest open ticket with a 4-layer tray stack (or lowest open ticket if none has 4 layers) | Ticket slot submission at Build Station | [Flipline Fandom](https://fliplinefandom.fandom.com/wiki/Papa%27s_Burgeria) + own choice | 0.012 m travel, 0.06 s hold | Physical plunger replaces dragging a paper ticket |
 | `stack_order` | Bell evaluated on a tray | Requires exactly one `bbun`, `patty`, matching `topping`, `tbun` in ascending Z order within 8.5 cm of tray center | Bottom bun, patty, topping, top bun | [Flipline Fandom](https://fliplinefandom.fandom.com/wiki/Papa%27s_Burgeria) | 0.085 m radius, 4 layers | Rigid cuboid stack with deterministic order check |
 | `cook_check` | Validly stacked burger is submitted at the bell | Rejects undercooked (`undercooked_patty_served`) or burned (`burned_patty_served`) patties with zero credit | Grill Station score drops sharply for raw/burnt meat | [Flipline Studios Wiki](https://fliplinestudios.fandom.com/wiki/Papa%27s_Burgeria_To_Go!) | Both faces >= 16.0 s and < 90.0 s | Binary gate so raw-patty shortcuts cannot win; toggleable via `rules_off=("cook_check",)` |
-| `order_deadline` | Shift clock reaches the deadline | Ends shift immediately (`timed_out=True`, `order_deadline_expired`) | Waiting/lobby patience drives day score | [Flipline Studios Wiki](https://fliplinestudios.fandom.com/wiki/Papa%27s_Burgeria_To_Go!) + measured | 215.0 s | Measured midway between dev seeds 16-23 slowest win (170.52 s) and fastest serial loss (256.32 s) |
+| `order_deadline` | Shift clock reaches the deadline | Ends shift immediately (`timed_out=True`, `order_deadline_expired`) | Waiting/lobby patience drives day score | [Flipline Studios Wiki](https://fliplinestudios.fandom.com/wiki/Papa%27s_Burgeria_To_Go!) + measured | 224.0 s | Measured midway between dev seeds 16-23 slowest win (180.67 s) and fastest serial loss (267.98 s) |
 
 ## Kept, changed, left out
 
@@ -33,7 +33,7 @@ A single mobile gripper robot works a three-ticket shift across a prep counter, 
 - Start of a level: robot parked near `(0, -0.42)` with open gripper at carry height; 12 ingredients placed on West prep counter in shuffled per-group slots; 3 burners jittered on North griddle; 3 trays and service bell jittered on East counter.
 - The level is completed when: all 3 tickets are validly served (`source_score == 3`).
 - The level is lost when: the shift hits `order_deadline` (timeout), or all 3 tickets are resolved with at least one rejected (`shift_failed_bad_orders`).
-- Time limit: added for this benchmark (`215.0 s`), calibrated on held-out dev seeds `16-23` before running reported seeds `0-15`.
+- Time limit: added for this benchmark (`224.0 s`), calibrated on held-out dev seeds `16-23` before running reported seeds `0-15`.
 
 ## Other characters
 
@@ -57,4 +57,4 @@ Physics allows stacking raw patties, burnt patties, or wrong-order burgers and r
 
 ## Not found, or sources disagree
 
-The Flipline wikis do not publish exact per-face grill seconds for the original Flash/HTML5 build, nor exact numeric score deductions for raw vs burnt patties. The 16.0 s minimum cook time and 90.0 s burn time are own choices scaled to the robot cycle time, and `order_deadline` (215.0 s) is measured from dev seeds 16-23. No live comparison was run against the commercial game.
+The Flipline wikis do not publish exact per-face grill seconds for the original Flash/HTML5 build, nor exact numeric score deductions for raw vs burnt patties. The 16.0 s minimum cook time and 90.0 s burn time are own choices scaled to the robot cycle time, and `order_deadline` (224.0 s) is measured from dev seeds 16-23. No live comparison was run against the commercial game.
