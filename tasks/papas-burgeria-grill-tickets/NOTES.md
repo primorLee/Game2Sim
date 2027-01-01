@@ -53,6 +53,7 @@ Midpoint between slowest dev win (170.52 s) and fastest dev loss (256.32 s) is 2
 - Shared-skill policies (`interleaved_grill`, `serial_tickets`, `serve_raw_patty`, `nothing`).
 - 160-seed layout scan (seeds 0-159, zero problems, 160 unique layouts).
 - Dev-seed calibration (seeds 16-23) and timestep-halving check (seed 0).
+- Visual realism pass: added 6 procedural PNG textures (`env/textures/`) and visual-only diner surroundings (range hood, menu board, ticket rail, pendant lamps, cabinet panels/pulls, griddle grates/guards, condiments); verified 8/8 identical replay on seeds 0-1 before re-running `--again`.
 
 ## Open
 
