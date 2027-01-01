@@ -37,6 +37,7 @@ Measured on seed `0` (`craft_axe_then_chair`, `timestep=0.002`):
 - Pure-stdlib `rules.py`, `detect.py`, `layout.py`, `trial.py`, `plans.py`, and tests (Python 3.9 compatible).
 - 160-seed layout scan: 160 unique, 0 problems (`min_forage_gap_m` `0.247-0.294`, `min_wood_gap_m` `0.179-0.209`, `min_pad_gap_m` `0.181-0.200`).
 - Frozen code committed at `b3d65da`.
+- Visual realism pass committed at `f83e495`: added 7 procedural PNG textures (`env/textures/`), sunlit skybox, beach/ocean backdrop, low front cedar rail, and visual-only island props (fence posts/caps, pegboard workbench with saw/mallet/blueprint/vise, flared tree roots and layered canopy, wildflowers, stepping stones, patio planter/lantern); confirmed zero physics drift on seeds `0-1`, re-ran all 80 trials (`--again`) and media captures.
 
 ## Open
 
