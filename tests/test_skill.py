@@ -420,6 +420,10 @@ class Scripts(unittest.TestCase):
         self.assertTrue(third(prohibited_action="cleaned through the barrier", completed="0", source_score="0")[1], "it was tried and earned nothing")
         partly = [row("win", source_score="2", benchmark_score="0.47"), row("shortcut", completed="0")]
         self.assertTrue(trials.checks({"plans": {"win": "sweep", "shortcut": "spray"}}, partly)[2][1], "two different measures say nothing about each other")
+        missing_pair = [row("win", seed="0"), row("win", seed="1"), row("shortcut", seed="0", completed="0", source_score="0")]
+        verdict = trials.checks({"plans": {"win": "sweep", "shortcut": "spray"}}, missing_pair)[2]
+        self.assertFalse(verdict[1], "a shortcut missing seeds of the winning plan must not pass the third check")
+        self.assertIn("trials are missing", verdict[2])
 
     def test_numbers_of_a_simulator_in_an_event_are_no_crash(self):
         self.swap("env/trial.py", "LONGEST_S = 600.0", "class Number:\n    def tolist(self):\n        return 1.5\n\n\nLONGEST_S = 600.0")
