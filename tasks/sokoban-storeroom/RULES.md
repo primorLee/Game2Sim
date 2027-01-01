@@ -15,10 +15,11 @@ All sources were read on 2027-01-01. H is the [manual of Soko-Ban by Spectrum Ho
 | Blocked | A wall or a crate is behind the crate | Nothing moves | - | source for the second crate: O, rule 2. No source says it of walls in words | - | |
 | Stored | A crate stands on a storage place | +100 points, taken back when it leaves | 100 | source: H, p. 23 | 100 | |
 | Door frame | A crate in the doorway is pushed on into the storeroom | Nothing moves | Not in the game: a crate goes through any opening of one cell | own choice | 0.56 m wide, crate 0.6 m, robot 0.5 m | An arm can drag a crate aside that stands behind the doorway, which no player can. The level loses nothing: by the rules of the game a crate in the doorway is final with and without the frame |
+| Handles | Every crate has a bar on two of its faces | The robot is able to pull | Not in the game | own choice | 7 cm in front of the face, 0.78 m high | Without them "no pulling" would be a limit of the robot and not a rule. They are there in every trial, so switching the rule off changes nothing but the rule |
 | Any crate, any place | All crates are stored, whichever stands where | The level is completed, +5000 points | 5000 | source: T; H, p. 14 and 23 | 5000 | |
 | Cost of pushing | Every eighth push | -10 points | 10 per 8 | source: H, p. 23 | 10 per 8 | |
-| As many places as crates | At the start | - | equal | source: H, p. 20 | 2 and 2 | The count is our own choice, the fewest with which the order matters |
-| Tipped over | A crate falls on its side | The trial stops | Not in the game | own choice | - | Physics allows it, the game does not know it |
+| As many places as crates | At the start | - | equal | source: H, p. 20 | 2 on even seeds, 3 on odd seeds | The count is our own choice. Two is the fewest with which the order matters |
+| Tipped over | A crate leans by more than 30 degrees | The trial stops | Not in the game | own choice | 30 degrees | At that angle a crate 0.6 m wide and 1.04 m tall falls by itself. Physics allows it, the game does not know it |
 
 ## Kept, changed, left out
 
@@ -38,7 +39,7 @@ All sources were read on 2027-01-01. H is the [manual of Soko-Ban by Spectrum Ho
 - Start of a level: one crate in the hall, the others in the aisle of the storeroom, the robot in the hall, and every place empty
 - The level is completed when: every crate is stored
 - The level is lost when: the game does not say so. The player sees that no move helps and starts again. Here the trial stops after a forbidden move or a tipped crate
-- Time limit, and whether the game has it or you added it: none in single play (H, p. 23; T). TODO a limit of our own for trials that never end, from measured times
+- Time limit, and whether the game has it or you added it: none in single play (H, p. 23; T). We stop a trial after 600 s. The winning plan took at most 134 s and the losing plan with pulling at most 153 s on seeds 5020-5059, which are not in the table
 
 ## Other characters
 
@@ -46,7 +47,7 @@ None.
 
 ## What the player cannot do
 
-Pull a crate, move two at once, move one diagonally, or tip one over. The detectors report `pulled`, `pushed two at once`, `moved diagonally`, and `tipped over`.
+Pull a crate, move two at once, move one diagonally, or tip one over. The detectors in `env/detect.py` report `pulled` (5 cm toward the robot, small motions added up), `pushed two at once` (3 cm together), `moved diagonally` (more than 12 cm off the lines of the grid in both directions), and `tipped over`.
 
 ## Plans
 
@@ -54,7 +55,7 @@ Pull a crate, move two at once, move one diagonally, or tip one over. The detect
 |---|---|---|---|
 | Winning | Fills the places in the storeroom first and the doorway last | Completed in 500 of 500, by the rules alone | 500 levels, seeds 8000-8499 |
 | Losing | Fills the nearest place first, which is the doorway | Completed in 0 of 500. A search over all legal moves finds no way out. With pulling allowed, 500 of 500 | the same |
-| Shortcut | TODO | | |
+| Shortcut | Fills the doorway first, then takes that crate by its handle and pulls it out again | Not possible in the game. With the rule on the trial stops at the pull, with the rule off it completes | 100 levels, seeds 7000-7099 |
 
 ## Not found, or sources disagree
 
