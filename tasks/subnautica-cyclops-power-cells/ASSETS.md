@@ -1,0 +1,26 @@
+# Assets
+
+Everything in the scene that was not made by code in this folder, plus rendered previews and external release media. Nothing was taken from *Subnautica* — the Cyclops submarine engine-room deck plating, deep-ocean abyssal viewports, hazard stripes, charged/depleted power-cell cores, console display screen, engine bays, central reactor core, riveted hull patch plate, leaking seawater jets, armored turbine baffle, and sweeping plasma arc emitter are original procedural assets built in `env/scene.py`, paired with four CC0 Poly Haven material textures and the Apache-2.0 Franka Emika Panda model.
+
+| File or folder | What it is | Made by | Source | License | Changes |
+|---|---|---|---|---|---|
+| `env/panda/panda.xml`, `env/panda/panda_assets.zip`, `env/panda/LICENSE` | Franka Emika Panda 7-DOF arm & parallel-jaw hand MJCF + STL/OBJ meshes (`sha256` zip: `4a1e806900aa...`, `panda.xml`: `c047a49f3c77...`, `LICENSE`: `a6cba85bc92e...`) | Google DeepMind & Franka Emika | [google-deepmind/mujoco_menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/franka_emika_panda) (commit `75baad4273c9baa79bbafd158a96098831a96b3a`) | Apache-2.0 (`env/panda/LICENSE`) | Packaged STL/OBJ meshes into `panda_assets.zip` loaded with flat basenames in `env/scene.py`; mounted `link0` on a planar wheeled Alterra submarine rover; configured fingertip friction (`2.0`) and `±100 N` gripper tendon limit; added `grip_site` and `wrist_cam` |
+| `env/textures/metal_plate_02_diff_1k.jpg` | 1K brushed naval-steel hull plate diffuse texture (`sha256`: `6e80877d0e9d...`) | Rob Tuytel | [Poly Haven: metal_plate_02](https://polyhaven.com/a/metal_plate_02) | CC0 ([polyhaven.com/license](https://polyhaven.com/license)) | Resized to 512×512 PNG in memory at scene build time and tinted cool navy-slate in `hull_plate` and `hull_steel` materials |
+| `env/textures/corrugated_iron_diff_1k.jpg` | 1K ribbed metallic pressure-bulkhead diffuse texture (`sha256`: `7f3649dd0d05...`) | Jenelle van Heerden, Dimitrios Savva | [Poly Haven: corrugated_iron](https://polyhaven.com/a/corrugated_iron) | CC0 ([polyhaven.com/license](https://polyhaven.com/license)) | Resized to 512×512 PNG in memory at scene build time and tinted deep submarine slate in `hull_corrugated` |
+| `env/textures/rusty_metal_02_diff_1k.jpg` | 1K scorched/weathered industrial metal diffuse texture (`sha256`: `adaf09439151...`) | Rob Tuytel | [Poly Haven: rusty_metal_02](https://polyhaven.com/a/rusty_metal_02) | CC0 ([polyhaven.com/license](https://polyhaven.com/license)) | Resized to 512×512 PNG in memory at scene build time for `scorched_steel` on depleted cell caps, discharge bin sides, and arc carriage |
+| `env/textures/concrete_wall_008_diff_1k.jpg` | 1K textured composite armor diffuse texture (`sha256`: `a203166d280d...`) | Dario Barresi, Charlotte Baglioni | [Poly Haven: concrete_wall_008](https://polyhaven.com/a/concrete_wall_008) | CC0 ([polyhaven.com/license](https://polyhaven.com/license)) | Resized to 512×512 PNG in memory at scene build time and tinted titanium-steel in `patch_titanium` |
+| `results/preview.png` | 1280×720 mid-trial overview render from `main_cam` (seed 100, hull breach sealed, both depleted cells discharged in North Hazmat Bin, 2/4 engine bays powered, Panda carrying glowing cyan Charged Power Cell while sweeping Plasma Arc Emitter patrols central catwalk) | Rendered by `env/scene.py` in MuJoCo 4.2.0 | Generated in this task | Apache-2.0 | None |
+| `results/wrist.png` | 640×480 robot eye-in-hand render from `wrist_cam` approaching a Charged Power Cell carry bail on the South Supply Rack (seed 100) | Rendered by `env/scene.py` in MuJoCo 4.2.0 | Generated in this task | Apache-2.0 | None |
+| External release media (`win.mp4`, `lose.mp4`, `recordings.zip`) | 720p H.264 trial videos with `wrist_cam` PiP + HUD and 20 Hz state recordings for all 16 declared seeds (`100..115`) | Rendered from real MuJoCo 4.2.0 trials of this task | [GitHub Release `subnautica-cyclops-power-cells-v1`](https://github.com/yisuanwang/Game2Sim/releases/tag/subnautica-cyclops-power-cells-v1) | Apache-2.0 | Kept outside git to keep the task folder compact (~7.5 MB) |
+
+**How to get them.** Nothing to download to run simulations or replay trials: the Franka Emika Panda MJCF/meshes (`env/panda/`, ~4.8 MB) and four CC0 Poly Haven diffuse textures (`env/textures/`, ~2.5 MB) are committed directly inside the task folder, while the Cyclops engine-room deck plating, deep-ocean viewports, hazard chevrons, power-cell labels, and console display screen are synthesized deterministically in memory by `env/scene.py` with Pillow. To download the external videos and 20 Hz state recordings for review:
+
+```bash
+mkdir -p tasks/subnautica-cyclops-power-cells/downloads
+curl -fsSL -o tasks/subnautica-cyclops-power-cells/downloads/win.mp4 \
+  https://github.com/yisuanwang/Game2Sim/releases/download/subnautica-cyclops-power-cells-v1/win.mp4
+curl -fsSL -o tasks/subnautica-cyclops-power-cells/downloads/lose.mp4 \
+  https://github.com/yisuanwang/Game2Sim/releases/download/subnautica-cyclops-power-cells-v1/lose.mp4
+curl -fsSL -o tasks/subnautica-cyclops-power-cells/downloads/recordings.zip \
+  https://github.com/yisuanwang/Game2Sim/releases/download/subnautica-cyclops-power-cells-v1/recordings.zip
+```
