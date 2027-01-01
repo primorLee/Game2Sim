@@ -65,13 +65,19 @@ def play(run, task, job, version):
         events, start = told.get("events", []), told.get("start")
         forbidden = [e["event"] for e in events if e["event"] in task.get("prohibited_events", [])]
         trace = "".join(json.dumps(e, default=trials.plain) + "\n" for e in events)
-        bare = lambda value: value.item() if hasattr(value, "item") else value  # one number of numpy or torch, also in an array
+
+        def number(name, digits):
+            value = told[name]
+            if hasattr(value, "item"):  # one number of numpy or torch, also in an array
+                value = value.item()
+            return round(trials.finite(name, value), digits)
+
         row.update(
             start="" if start is None else trials.digest(start),
             completed=int(bool(told["completed"])), timed_out=int(bool(told["timed_out"])),
-            seconds=round(bare(told["seconds"]), 3),
-            source_score=round(bare(told["source_score"]), 6),
-            benchmark_score="" if told.get("benchmark_score") is None else round(bare(told["benchmark_score"]), 6),
+            seconds=number("seconds", 3),
+            source_score=number("source_score", 6),
+            benchmark_score="" if told.get("benchmark_score") is None else number("benchmark_score", 6),
             prohibited_action=forbidden[0] if forbidden else "",
             trace_ref=f"results/traces/{condition}-{seed}-{trial}.jsonl", notes=told.get("notes") or "",
         )

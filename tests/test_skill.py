@@ -421,6 +421,39 @@ class Scripts(unittest.TestCase):
         partly = [row("win", source_score="2", benchmark_score="0.47"), row("shortcut", completed="0")]
         self.assertTrue(trials.checks({"plans": {"win": "sweep", "shortcut": "spray"}}, partly)[2][1], "two different measures say nothing about each other")
 
+    def test_a_nonfinite_result_crashes_and_can_be_played_again(self):
+        original = '"source_score": game.score'
+        broken = original + ', "benchmark_score": float("inf") if seed == 0 else 0'
+        self.swap("env/trial.py", original, broken)
+        code, said = self.play("--only", "win")
+        self.assertNotEqual(code, 0, said)
+        self.assertIn("1 trials crashed", said)
+        rows = trials.read_rows(self.toy / "results" / "trials.csv")
+        self.assertTrue(trials.crashed(rows[0]))
+        self.assertIn("benchmark_score", rows[0]["notes"])
+        self.assertFalse(rows[0]["trace_ref"])
+        self.assertEqual(rows[1]["benchmark_score"], "0")
+        self.swap("env/trial.py", broken, original)
+        code, said = self.play("--only", "win")
+        self.assertEqual(code, 0, said)
+        self.assertIn("1 trials to play", said)
+
+    def test_nonfinite_numbers_in_a_table_cannot_pass_the_checks_or_replay(self):
+        self.assertEqual(self.play()[0], 0)
+        table = self.toy / "results" / "trials.csv"
+        rows = trials.read_rows(table)
+        readme = self.toy / "README.md"
+        before = readme.read_bytes()
+        for name, value in (("seconds", "NaN"), ("source_score", "-inf"), ("benchmark_score", "inf")):
+            with self.subTest(name=name):
+                trials.write_rows(table, [dict(rows[0], **{name: value}), *rows[1:]])
+                for code, said in (self.check("--write", "--strict"), self.play("--replay", "--endings")):
+                    self.assertNotEqual(code, 0, said)
+                    self.assertIn("win, seed 0, trial 0", said)
+                    self.assertIn(name, said)
+                    self.assertNotIn("Traceback", said)
+                self.assertEqual(readme.read_bytes(), before)
+
     def test_numbers_of_a_simulator_in_an_event_are_no_crash(self):
         self.swap("env/trial.py", "LONGEST_S = 600.0", "class Number:\n    def tolist(self):\n        return 1.5\n\n\nLONGEST_S = 600.0")
         self.swap("env/trial.py", "parcel=name)", "parcel=name, speed=Number())")
