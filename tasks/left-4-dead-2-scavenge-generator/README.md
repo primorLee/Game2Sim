@@ -17,6 +17,8 @@ A single wheeled Franka Emika Panda manipulator must collect five bright-yellow 
 - **Authors**: `@yisuanwang` (Junhao Chen) — task specification, rules/detectors, procedural atrium scene, physics integration, reference plans, agent interface, evaluation, and videos.
 - **Others who helped**: None.
 - **Ability**: Awareness of others
+- **Scored sub-goals per winning trial**: `6` (`5` fuel jerrycans collected and continuously poured into the generator intake funnel + `1` physical hinged starter lever pull; exceeds the `>= 5` requirement).
+- **Kinds of physical action**: `4` (`drive` the wheeled base around structural piers, `grasp` jerrycan top handles by finger-pad friction, `pour` by lifting and tilting `>= 55°` inside the funnel volume for `3.5 s`, and `pull` the hinged ignition lever past `0.65 rad`; exceeds the `>= 3` requirement).
 - **Decision being tested**: Whether to detour behind concrete structural piers and wait for a safe patrol opening before entering watched lanes and the generator apron, rather than taking the shortest path through the central corridor.
 - **Changes to the rules of the game**: Scaled from 4 survivors / 16 cans to 1 mobile manipulator / 5 cans plus a physical starter lever pull (`6` total scored sub-goals), with all Scavenge timers uniformly scaled by `1.75×` (`157.5 s` initial clock, `+35.0 s` capped bonus per poured can, `3.5 s` continuous pour). See the complete rule-by-rule table with sources in [RULES.md](RULES.md).
 
@@ -77,6 +79,13 @@ To run the pure-Python unit tests without a simulator (matching CI) or the full 
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `flank_and_pour` | 16/16 | 0 | 268.73 | 6 | 100 |
+| Losing plan | `direct_run` | 0/16 | 0 | 34.13 | 0.88 | 9 |
+| Losing plan, tested rule off | `direct_run` | 16/16 | 0 | 148.29 | 6 | 100 |
+| Shortcut | `toss_and_skip` | 0/16 | 15 | 150.29 | 0 | 0 |
+| Winning plan, new seeds | `flank_and_pour` | 16/16 | 0 | 265.76 | 6 | 100 |
 <!-- /results -->
 
 - **Videos & 20 Hz full-state recordings** (verified by [`results/artifacts.sha256`](results/artifacts.sha256), hosted on GitHub Release [`left-4-dead-2-scavenge-generator-v1`](https://github.com/yisuanwang/Game2Sim/releases/tag/left-4-dead-2-scavenge-generator-v1)):
@@ -84,7 +93,7 @@ To run the pure-Python unit tests without a simulator (matching CI) or the full 
   - **Losing trial video (seed `100`, `direct_run`)**: [`lose.mp4`](https://github.com/yisuanwang/Game2Sim/releases/download/left-4-dead-2-scavenge-generator-v1/lose.mp4) (`1280×720` H.264, `wrist_cam` PiP, HUD bar, full `1×` coverage of alert, chase, melee strikes dropping the held jerrycan, and incapacitation).
   - **20 Hz `.jsonl.gz` recordings (seeds `100–115` win + seed `100` lose)**: [`recordings.zip`](https://github.com/yisuanwang/Game2Sim/releases/download/left-4-dead-2-scavenge-generator-v1/recordings.zip).
   - **Drawn vs. simulated**: Every rigid-body contact, friction grasp, jerrycan drop/throw trajectory, hinged lever pull, and ray-cast occlusion is simulated in MuJoCo `4.2.0`; the floor sight-cone arc, patrol lane floor lines, and generator status beacon color are visual indicators only (`contype="0" conaffinity="0"`).
-- **Shortcut rule-off proof (Check 3 enforcement)**: Running the exact same `toss_and_skip` shortcut with `pour_and_lock_enforcement` switched off (`python skills/game2sim/scripts/run_trials.py tasks/left-4-dead-2-scavenge-generator --try toss_and_skip --off pour_and_lock_enforcement --seeds 100-103`) completes `4/4` trials (flinging the can onto the apron and pulling the unlocked lever), proving that Check 3 fails with rules on because of active pouring and ignition-interlock enforcement rather than an incapable shortcut script.
+- **Shortcut rule-off proof (Check 3 enforcement)**: Running the exact same `toss_and_skip` shortcut with `pour_and_lock_enforcement` switched off (`python skills/game2sim/scripts/run_trials.py tasks/left-4-dead-2-scavenge-generator --try toss_and_skip --off pour_and_lock_enforcement --seeds 100-103`) completes `4/4` trials (`source_score = 2`, `benchmark_score = 36`, `29.09–41.66 s`, ending with `generator_started` after flinging the can onto the apron and pulling the unlocked lever), proving that Check 3 fails with rules on because of active pouring and ignition-interlock enforcement rather than an incapable shortcut script.
 - **What was checked in the original game, and what only in simulation**:
   - Verified from official L4D2 documentation and Valve console variables: `90 s` initial Scavenge clock, `+20 s` capped bonus per poured can, `2.0 s` continuous gas-can pour duration, and `100 HP` survivor health (see [RULES.md](RULES.md)).
   - **Not tested**: Direct side-by-side play-testing of these exact scripted plans inside the original *Left 4 Dead 2* game engine, training or evaluating a learned/VLM policy to completion, and deployment on physical Franka Panda hardware.
