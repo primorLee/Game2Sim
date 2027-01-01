@@ -306,7 +306,7 @@ def checks(task, rows):
     higher = [row for row, its, won in pairs if not its <= won]  # finds "nan" too
     ties = [row for row, its, won in pairs if its == won]
     cheated = [row for row in short if row["prohibited_action"] and yes(row["completed"])]
-    remarks = [] if short and {key(row) for row in short} <= set(best) else ["trials are missing"]
+    remarks = [] if short and {key(row) for row in short} == set(best) else ["trials are missing"]
     if higher:
         remarks.append(f"it scores more on seeds {seeds(higher)}")
     if cheated:  # nobody can beat a full score, so a forbidden way to it would only show as a tie
