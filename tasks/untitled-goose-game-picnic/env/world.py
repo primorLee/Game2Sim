@@ -1,6 +1,7 @@
 """MuJoCo garden world for Untitled Goose Game picnic heist."""
 
 import math
+from pathlib import Path
 from typing import Dict, Generator, Iterable, List, Optional, Tuple
 
 import mujoco
@@ -105,53 +106,110 @@ def build_xml(layout: dict, timestep: float = STEP_S) -> str:
 
     bcx, bcy = BLANKET_CENTER
     bhx, bhy = BLANKET_HALF
+    # Visual-only foliage tufts along hedges, cobblestone path, and garden bed plantings.
+    decor_geoms: List[str] = []
+    for k, hy in enumerate((-1.48, -1.24, -1.00, -0.76, -0.56)):
+        r = 0.08 + (k % 2) * 0.015
+        decor_geoms.append(
+            f'<geom name="hs_tuft_{k}" type="ellipsoid" pos="{HEDGE_X} {hy:.2f} {TALL_HEDGE_H + 0.01:.3f}" size="0.075 {r:.3f} 0.065" material="mat_hedge" contype="0" conaffinity="0"/>'
+        )
+    for k, hy in enumerate((0.60, 0.84, 1.08, 1.32, 1.56)):
+        decor_geoms.append(
+            f'<geom name="hn_tuft_{k}" type="ellipsoid" pos="{HEDGE_X} {hy:.2f} {LOW_HEDGE_H + 0.005:.3f}" size="0.068 0.095 0.036" material="mat_hedge" contype="0" conaffinity="0"/>'
+        )
+    for k, hx_p in enumerate((-1.80, -1.20, -0.60, 0.0, 0.60, 1.20, 1.75)):
+        decor_geoms.append(
+            f'<geom name="wn_tuft_{k}" type="ellipsoid" pos="{hx_p:.2f} 1.82 0.85" size="0.22 0.11 0.08" material="mat_hedge" contype="0" conaffinity="0"/>'
+        )
+    # Cobblestone stepping path leading through the open doorway (Y=0.12)
+    for k, sx_p in enumerate((-0.78, -0.46, -0.14, 0.18, 0.56, 0.88, 1.20, 1.50)):
+        decor_geoms.append(
+            f'<geom name="step_stone_{k}" type="cylinder" pos="{sx_p:.2f} {0.10 + (k % 2) * 0.05:.2f} 0.003" size="{0.11 + (k % 3) * 0.01:.3f} 0.003" material="mat_stone" contype="0" conaffinity="0"/>'
+        )
+    # Raised garden bed cabbages & tulips along west wall (clear of gardener patrol & shed)
+    for k, gy_p in enumerate((-0.62, -0.36, -0.10, 0.16, 0.42)):
+        decor_geoms.append(
+            f'<geom name="cabbage_{k}" type="sphere" pos="-1.86 {gy_p:.2f} 0.17" size="0.068" rgba="{0.28 + (k % 2) * 0.05:.2f} 0.62 0.28 1" contype="0" conaffinity="0"/>'
+        )
+    for k, ty_p in enumerate((0.92, 1.12, 1.32, 1.52)):
+        col = "0.88 0.22 0.22 1" if k % 2 == 0 else "0.94 0.78 0.18 1"
+        decor_geoms.append(
+            f'<geom name="stem_{k}" type="cylinder" pos="-0.60 {ty_p:.2f} 0.14" size="0.008 0.06" rgba="0.22 0.52 0.20 1" contype="0" conaffinity="0"/>'
+            f'<geom name="tulip_{k}" type="sphere" pos="-0.60 {ty_p:.2f} 0.21" size="0.028" rgba="{col}" contype="0" conaffinity="0"/>'
+        )
+
     return f"""<mujoco model="untitled_goose_game_picnic">
   <compiler angle="radian" autolimits="true"/>
   <option timestep="{timestep}" gravity="0 0 -9.81" cone="elliptic" impratio="10" integrator="implicitfast"/>
 
   <visual>
     <global offwidth="1280" offheight="720"/>
-    <headlight ambient="0.26 0.28 0.26" diffuse="0.38 0.37 0.34" specular="0.14 0.14 0.14"/>
+    <headlight ambient="0.14 0.16 0.14" diffuse="0.30 0.29 0.26" specular="0.12 0.12 0.12"/>
     <quality shadowsize="2048"/>
-    <rgba haze="0.72 0.82 0.90 1"/>
+    <rgba haze="0.68 0.80 0.88 1"/>
   </visual>
 
   <asset>
-    <texture name="tex_grass" type="2d" builtin="checker" width="512" height="512"
-             rgb1="0.32 0.56 0.26" rgb2="0.28 0.51 0.23"/>
-    <material name="mat_grass" texture="tex_grass" texrepeat="8 6" roughness="0.90" specular="0.05"/>
-    <texture name="tex_blanket" type="2d" builtin="checker" width="256" height="256"
-             rgb1="0.82 0.18 0.18" rgb2="0.94 0.92 0.88"/>
-    <material name="mat_blanket" texture="tex_blanket" texrepeat="4 5" roughness="0.85"/>
-    <material name="mat_hedge" rgba="0.16 0.36 0.15 1" roughness="0.92"/>
-    <material name="mat_wood" rgba="0.54 0.36 0.20 1" roughness="0.72"/>
-    <material name="mat_gate" rgba="0.62 0.42 0.24 1" roughness="0.65"/>
-    <material name="mat_stone" rgba="0.62 0.60 0.56 1" roughness="0.82"/>
-    <material name="mat_robot" rgba="0.92 0.92 0.90 1" roughness="0.32" specular="0.4"/>
+    <texture name="tex_sky" type="skybox" builtin="gradient" rgb1="0.58 0.78 0.96" rgb2="0.90 0.94 0.96" width="512" height="512"/>
+    <texture name="tex_grass" type="2d" file="lawn_grass.png"/>
+    <material name="mat_grass" texture="tex_grass" texrepeat="6 5" roughness="0.94" specular="0.04"/>
+    <texture name="tex_blanket" type="2d" file="gingham.png"/>
+    <material name="mat_blanket" texture="tex_blanket" texrepeat="3 4" roughness="0.88" specular="0.06"/>
+    <texture name="tex_hedge" type="2d" file="hedge_leaf.png"/>
+    <material name="mat_hedge" texture="tex_hedge" texuniform="true" texrepeat="2 2" roughness="0.94" specular="0.04"/>
+    <texture name="tex_wood" type="2d" file="timber_wood.png"/>
+    <material name="mat_wood" texture="tex_wood" texuniform="true" texrepeat="2 2" roughness="0.72" specular="0.12"/>
+    <material name="mat_gate" texture="tex_wood" texuniform="true" texrepeat="2 2" rgba="0.96 0.90 0.82 1" roughness="0.66"/>
+    <texture name="tex_stone" type="2d" file="stone_wall.png"/>
+    <material name="mat_stone" texture="tex_stone" texuniform="true" texrepeat="2 2" roughness="0.86" specular="0.08"/>
+    <texture name="tex_soil" type="2d" file="soil_bed.png"/>
+    <material name="mat_soil" texture="tex_soil" texuniform="true" texrepeat="2 2" roughness="0.96" specular="0.02"/>
+    <material name="mat_robot" rgba="0.92 0.92 0.90 1" roughness="0.30" specular="0.45"/>
     <material name="mat_robot_trim" rgba="0.92 0.54 0.14 1" roughness="0.35"/>
     <material name="mat_metal" rgba="0.66 0.69 0.72 1" roughness="0.28" specular="0.6"/>
-    <material name="mat_brass" rgba="0.86 0.68 0.22 1" roughness="0.22" specular="0.75"/>
+    <material name="mat_brass" rgba="0.86 0.68 0.22 1" roughness="0.20" specular="0.78"/>
   </asset>
 
   <worldbody>
-    <light name="sun_key" pos="1.8 -1.6 3.6" dir="-0.40 0.35 -0.85" diffuse="0.98 0.94 0.84"
-           specular="0.28 0.28 0.25" castshadow="true"/>
-    <light name="sky_fill" pos="-1.5 1.2 2.8" dir="0.3 -0.2 -0.92" diffuse="0.34 0.40 0.48"
-           specular="0.10 0.10 0.10" castshadow="false"/>
+    <light name="sun_key" pos="1.9 -1.8 3.6" dir="-0.40 0.36 -0.84" diffuse="1.02 0.96 0.84"
+           specular="0.26 0.24 0.22" castshadow="true"/>
+    <light name="sky_fill" pos="-1.6 1.4 2.8" dir="0.32 -0.22 -0.92" diffuse="0.38 0.44 0.54"
+           specular="0.08 0.08 0.08" castshadow="false"/>
 
-    <camera name="overview_cam" pos="0.15 -3.35 3.10" xyaxes="1 0 0 0 0.68 0.73" fovy="46"/>
+    <camera name="overview_cam" pos="0.15 -3.45 3.12" xyaxes="1 0 0 0 0.67 0.74" fovy="47"/>
 
-    <geom name="ground" type="plane" size="4.0 3.0 0.05" material="mat_grass" friction="1.0 0.005 0.001"/>
+    <geom name="ground" type="plane" size="10.0 10.0 0.05" material="mat_grass" friction="1.0 0.005 0.001"/>
 
     <!-- Garden boundary walls -->
     <geom name="wall_west" type="box" pos="-2.15 0.09 0.42" size="0.08 1.77 0.42" material="mat_hedge"/>
     <geom name="wall_north" type="box" pos="-0.05 1.82 0.42" size="2.18 0.08 0.42" material="mat_hedge"/>
     <geom name="wall_south" type="box" pos="-0.05 -1.64 0.42" size="2.18 0.08 0.42" material="mat_hedge"/>
     <geom name="wall_east" type="box" pos="2.05 0.09 0.42" size="0.08 1.77 0.42" material="mat_stone"/>
+    <geom name="wall_east_cap" type="box" pos="2.05 0.09 0.86" size="0.11 1.79 0.03" rgba="0.72 0.69 0.63 1" contype="0" conaffinity="0"/>
 
-    <!-- Garden shed (visual prop in NW corner) -->
-    <geom name="shed" type="box" pos="-1.75 1.15 0.42" size="0.28 0.38 0.42" rgba="0.46 0.30 0.18 1"/>
-    <geom name="shed_roof" type="box" pos="-1.75 1.15 0.87" size="0.32 0.42 0.04" rgba="0.36 0.20 0.14 1" contype="0" conaffinity="0"/>
+    <!-- Detailed garden shed in NW corner (visual-only roof, door, window, pots) -->
+    <geom name="shed" type="box" pos="-1.75 1.15 0.42" size="0.28 0.38 0.42" material="mat_wood"/>
+    <geom name="shed_roof_l" type="box" pos="-1.90 1.15 0.90" euler="0 -0.45 0" size="0.22 0.43 0.03" rgba="0.44 0.22 0.16 1" contype="0" conaffinity="0"/>
+    <geom name="shed_roof_r" type="box" pos="-1.60 1.15 0.90" euler="0 0.45 0" size="0.22 0.43 0.03" rgba="0.44 0.22 0.16 1" contype="0" conaffinity="0"/>
+    <geom name="shed_door" type="box" pos="-1.466 1.05 0.34" size="0.008 0.14 0.32" rgba="0.34 0.22 0.14 1" contype="0" conaffinity="0"/>
+    <geom name="shed_knob" type="sphere" pos="-1.452 1.14 0.33" size="0.016" material="mat_brass" contype="0" conaffinity="0"/>
+    <geom name="shed_win_f" type="box" pos="-1.466 1.36 0.56" size="0.010 0.09 0.09" rgba="0.90 0.88 0.84 1" contype="0" conaffinity="0"/>
+    <geom name="shed_win_g" type="box" pos="-1.462 1.36 0.56" size="0.006 0.072 0.072" rgba="0.56 0.72 0.82 1" contype="0" conaffinity="0"/>
+    <geom name="pot_1" type="cylinder" pos="-1.38 0.72 0.07" size="0.065 0.07" rgba="0.72 0.36 0.22 1" contype="0" conaffinity="0"/>
+    <geom name="pot_1_plant" type="sphere" pos="-1.38 0.72 0.17" size="0.068" material="mat_hedge" contype="0" conaffinity="0"/>
+    <geom name="can_body" type="cylinder" pos="-1.38 1.56 0.09" size="0.065 0.09" rgba="0.48 0.56 0.58 1" contype="0" conaffinity="0"/>
+    <geom name="can_spout" type="cylinder" pos="-1.31 1.56 0.13" euler="0 0.9 0" size="0.012 0.07" rgba="0.48 0.56 0.58 1" contype="0" conaffinity="0"/>
+
+    <!-- Raised timber garden beds (visual-only along west & north walls) -->
+    <geom name="bed_w_frame" type="box" pos="-1.86 -0.10 0.07" size="0.18 0.72 0.07" material="mat_wood" contype="0" conaffinity="0"/>
+    <geom name="bed_w_soil" type="box" pos="-1.86 -0.10 0.132" size="0.145 0.68 0.012" material="mat_soil" contype="0" conaffinity="0"/>
+    <geom name="bed_n_frame" type="box" pos="-0.60 1.22 0.06" size="0.12 0.44 0.06" material="mat_wood" contype="0" conaffinity="0"/>
+    <geom name="bed_n_soil" type="box" pos="-0.60 1.22 0.112" size="0.09 0.40 0.012" material="mat_soil" contype="0" conaffinity="0"/>
+
+    <!-- Visual garden hose leading under hedge from faucet to sprinkler -->
+    <geom name="hose_e" type="cylinder" pos="{(fx + 0.40) * 0.5:.3f} {fy:.3f} 0.016" euler="0 1.5708 0" size="0.016 {abs(fx - 0.40) * 0.5:.3f}" rgba="0.18 0.50 0.24 1" contype="0" conaffinity="0"/>
+    <geom name="hose_w" type="cylinder" pos="{(0.40 + sx) * 0.5:.3f} {(fy + sy) * 0.5:.3f} 0.016" euler="0 1.5708 0" size="0.016 {abs(0.40 - sx) * 0.5:.3f}" rgba="0.18 0.50 0.24 1" contype="0" conaffinity="0"/>
+    {"".join(decor_geoms)}
 
     <!-- Divider along X = 0.40: tall hedge south, hinged gate center, low hedge north -->
     <geom name="hedge_south" type="box" pos="{HEDGE_X} -1.03 {TALL_HEDGE_H * 0.5:.4f}"
@@ -160,14 +218,19 @@ def build_xml(layout: dict, timestep: float = STEP_S) -> str:
           size="0.05 0.65 {LOW_HEDGE_H * 0.5:.4f}" material="mat_hedge"/>
     <geom name="gate_post_s" type="box" pos="{HEDGE_X} -0.46 0.22" size="0.06 0.03 0.22" material="mat_wood"/>
     <geom name="gate_post_n" type="box" pos="{HEDGE_X} 0.46 0.22" size="0.06 0.03 0.22" material="mat_wood"/>
+    <geom name="post_cap_s" type="box" pos="{HEDGE_X} -0.46 0.455" size="0.072 0.042 0.015" material="mat_wood" contype="0" conaffinity="0"/>
+    <geom name="post_cap_n" type="box" pos="{HEDGE_X} 0.46 0.455" size="0.072 0.042 0.015" material="mat_wood" contype="0" conaffinity="0"/>
 
     <!-- Physical hinged garden gate (swings west into the yard when pushed from east lawn) -->
     <body name="garden_gate" pos="{HEDGE_X} -0.42 0.0">
       <joint name="gate_hinge" type="hinge" axis="0 0 1" range="0.0 1.65" damping="1.2" frictionloss="0.45"/>
       <geom name="gate_leaf" type="box" pos="0.0 0.42 0.24" size="0.025 0.39 0.20" mass="1.8"
             material="mat_gate" friction="0.6 0.005 0.001"/>
-      <geom name="gate_rail_top" type="box" pos="0.0 0.42 0.38" size="0.030 0.39 0.022" rgba="0.50 0.34 0.18 1" contype="0" conaffinity="0"/>
-      <geom name="gate_rail_bot" type="box" pos="0.0 0.42 0.10" size="0.030 0.39 0.022" rgba="0.50 0.34 0.18 1" contype="0" conaffinity="0"/>
+      <geom name="gate_rail_top" type="box" pos="0.0 0.42 0.38" size="0.032 0.39 0.022" mass="0" rgba="0.48 0.32 0.18 1" contype="0" conaffinity="0"/>
+      <geom name="gate_rail_bot" type="box" pos="0.0 0.42 0.10" size="0.032 0.39 0.022" mass="0" rgba="0.48 0.32 0.18 1" contype="0" conaffinity="0"/>
+      <geom name="gate_brace" type="box" pos="0.0 0.42 0.24" euler="0.34 0 0" size="0.028 0.36 0.018" mass="0" rgba="0.46 0.30 0.16 1" contype="0" conaffinity="0"/>
+      <geom name="gate_hinge_t" type="box" pos="0.0 0.05 0.38" size="0.035 0.055 0.014" mass="0" rgba="0.22 0.22 0.24 1" contype="0" conaffinity="0"/>
+      <geom name="gate_hinge_b" type="box" pos="0.0 0.05 0.10" size="0.035 0.055 0.014" mass="0" rgba="0.22 0.22 0.24 1" contype="0" conaffinity="0"/>
     </body>
 
     <!-- Garden bench holding the 5 picnic items -->
@@ -175,10 +238,13 @@ def build_xml(layout: dict, timestep: float = STEP_S) -> str:
           size="0.14 0.48 {BENCH_Z * 0.5 - 0.01:.4f}" material="mat_wood"/>
     <geom name="bench_top" type="box" pos="0.18 1.02 {BENCH_Z - 0.01:.4f}"
           size="0.16 0.50 0.01" material="mat_wood" friction="1.1 0.005 0.001"/>
+    <geom name="bench_trim" type="box" pos="0.18 1.02 {BENCH_Z - 0.025:.4f}" size="0.168 0.508 0.008" rgba="0.40 0.26 0.14 1" contype="0" conaffinity="0"/>
 
-    <!-- Red-and-white picnic blanket on east lawn -->
+    <!-- Woven red-and-cream gingham picnic blanket on east lawn -->
     <geom name="picnic_blanket" type="box" pos="{bcx} {bcy} {BLANKET_Z * 0.5:.4f}"
           size="{bhx} {bhy} {BLANKET_Z * 0.5:.4f}" material="mat_blanket" friction="1.1 0.005 0.001"/>
+    <geom name="picnic_basket_prop" type="box" pos="1.78 1.38 0.11" size="0.12 0.16 0.11" material="mat_wood" contype="0" conaffinity="0"/>
+    <geom name="picnic_basket_lid" type="box" pos="1.78 1.38 0.225" size="0.13 0.17 0.018" rgba="0.68 0.48 0.26 1" contype="0" conaffinity="0"/>
 
     <!-- Sprinkler target in SW yard -->
     <geom name="sprinkler_base" type="cylinder" pos="{sx} {sy} 0.03" size="0.08 0.03" rgba="0.22 0.52 0.78 1" contype="0" conaffinity="0"/>
@@ -283,7 +349,9 @@ class GardenWorld:
         self.timestep = timestep
         self.substeps = max(1, round(CTRL_DT / timestep))
         self.dt = self.timestep * self.substeps
-        self.model = mujoco.MjModel.from_xml_string(build_xml(self.layout, timestep=timestep))
+        tex_dir = Path(__file__).resolve().parent / "textures"
+        assets = {p.name: p.read_bytes() for p in sorted(tex_dir.glob("*.png"))}
+        self.model = mujoco.MjModel.from_xml_string(build_xml(self.layout, timestep=timestep), assets=assets)
         self.data = mujoco.MjData(self.model)
         self.recorder = recorder
         self.active_action = "idle"
