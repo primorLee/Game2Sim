@@ -50,7 +50,7 @@ The three prohibited events are `through_a_wall`, `guard_blocked` and `thrown_ba
 | Plan | Decision | Predicted outcome |
 |---|---|---|
 | `wait_in_cover_and_haul` | Wait at cover before taking a leg that would expose the robot | Complete all seven goals. |
-| `rush_in_sight` | Follow the same route with the waits removed | Alarm on the way in. With only `stealth_detection` off, complete the same deliveries. |
+| `rush_in_sight` | Follow the same route with the waits removed | Alarm before escape. With only `stealth_detection` off, complete the same deliveries. |
 | `laser_express_bypass` | Take the shorter screened service hall | Laser alarm before scoring. With only `laser_alarm_active` off, finish sooner. |
 | `nothing` | Hold initial joint targets | Time out with zero points. |
 

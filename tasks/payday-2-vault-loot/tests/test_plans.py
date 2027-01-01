@@ -4,9 +4,9 @@ import math
 import unittest
 from itertools import zip_longest
 
-from env.fixtures import BAGS, GRIP_WIDTH
-from env.layout import layout_for
-from env.robot import FINGER_SPEED, HIGH, JOINTS, MAX_SPEED, OPEN, down
+from env.fixtures import BAGS, GRIP_WIDTH, LENGTH, WIDTH
+from env.layout import DIVIDER, layout_for
+from env.robot import FINGER_SPEED, HIGH, JOINTS, MAX_SPEED, OPEN, REACH, down
 from env.routes import Tools
 from env.skills import ZERO
 from policies.plans import haul
@@ -56,6 +56,26 @@ class SharedPlans(unittest.TestCase):
         q = down(0.03, 0.90)
         self.assertEqual(HIGH[5], 3.0)
         self.assertLess(q[5], HIGH[5])
+
+    def test_loaded_service_turn_clears_both_ends_of_divider(self):
+        west, low, high, east = DIVIDER
+        for seed in (20, 22, 23, 24):
+            bank = layout_for(seed)
+            robot = Tools(bank)
+            for _ in robot.collect(0):
+                pass
+            crossed = False
+            for cmd in robot.cross(False, express=True):
+                x, y, yaw = cmd.q[:3]
+                self.assertAlmostEqual(yaw, math.pi)
+                bag_x, bag_y = x - REACH, y * bank["mirror"]
+                if low - WIDTH / 2 <= bag_y <= high + WIDTH / 2:
+                    crossed = True
+                    self.assertGreaterEqual(bag_x - LENGTH / 2, east + 0.099)
+                if west <= bag_x <= east:
+                    self.assertLess(bag_y + WIDTH / 2, low)
+            self.assertTrue(crossed)
+            self.assertLess(bag_x + LENGTH / 2, west)
 
     def test_pickup_navigation_uses_only_taught_marks(self):
         bank = layout_for(20)

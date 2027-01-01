@@ -8,9 +8,9 @@ from __future__ import annotations
 
 from math import ceil, pi
 
-from env.fixtures import BAGS
-from env.layout import slot, walls
-from env.robot import CONTROL_S, stand
+from env.fixtures import BAGS, LENGTH
+from env.layout import DIVIDER, slot, walls
+from env.robot import CONTROL_S, REACH, stand
 from env.security import observers, pan, patrol
 from env.skills import Driver, ramp
 
@@ -71,12 +71,19 @@ class Tools(Driver):
     def cross(self, inbound, cautious=True, express=False):
         speed = 0.72 if inbound else 0.67
         start, end = (self._bay, self._vault) if inbound else (self._vault, self._bay)
+        if not inbound:
+            if express:
+                # Stop short of the divider. The bag leads the base through
+                # the side-step, so leave 10 cm beyond its forward edge.
+                start = max(start, DIVIDER[3] + REACH + LENGTH / 2 + 0.10)
+            yield from self.drive(start, self._lane, speed=speed)
         if express:
             y = -2.665 * self._map["mirror"]
             yield from self.drive(start, y, 0 if inbound else pi)
             yield from self.drive(end, y, speed=speed)
         else:
-            yield from self.drive(start, self._lane)
+            if inbound:
+                yield from self.drive(start, self._lane)
             for i, x in enumerate(self._stops if inbound else self._stops[::-1]):
                 if cautious and i:
                     yield from self.wait(self._departure(x, speed), "wait_in_cover")
@@ -96,7 +103,6 @@ class Tools(Driver):
         yield from self.grasp(BAGS[index])
         yield from self.drive(self._turn, y, speed=0.62)
         yield from self.drive(self._turn, self._lane, pi)
-        yield from self.drive(self._vault, self._lane, speed=0.67)
 
     def deliver(self, index, express=False):
         x, y, yaw = stand(*slot(self._map, index), pi)
