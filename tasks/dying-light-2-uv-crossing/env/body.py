@@ -13,6 +13,8 @@ from pxr import PhysxSchema as P
 from pxr import UsdGeom as G
 from pxr import UsdPhysics as U
 
+from .walk import joint_gravity
+
 BASE = Path(__file__).resolve().parents[1]
 ROBOT = json.loads(gzip.decompress((BASE / "assets/body.json.gz").read_bytes()))
 DT = 0.002
@@ -178,7 +180,8 @@ class Body:
             mix = arm[0]
             kp = self.kp[s] + mix * (self.left_kp - self.kp[s])
             kd = self.kd[s] + mix * (self.left_kd - self.kd[s])
-            compensation = self.art.get_gravity_compensation_forces()[0, self.order[s]]
+            gravity = self.art.get_gravity_compensation_forces()[0]
+            compensation = joint_gravity(gravity, len(self.order))[self.order[s]]
             des = (1.0 - mix) * target[s] + mix * np.asarray(arm[1:])
             torque[s] = (des - self.q[s]) * kp - self.dq[s] * kd + mix * compensation
         self.buf[0, self.order] = np.clip(torque, -self.limit, self.limit)

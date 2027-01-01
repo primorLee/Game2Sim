@@ -7,6 +7,13 @@ def clip(v, limit):
     return max(-limit, min(limit, float(v)))
 
 
+def joint_gravity(wrench, joint_count):
+    """Strip the force and moment at the free root before indexing joint torques."""
+    if len(wrench) != joint_count + 6:
+        raise ValueError("Expected a six-axis base wrench followed by one torque per DOF")
+    return wrench[6:]
+
+
 class Walker:
     def __init__(self, step, read):
         self._step = step
