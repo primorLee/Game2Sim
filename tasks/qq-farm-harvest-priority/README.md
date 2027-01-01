@@ -2,6 +2,8 @@
 
 A mobile Panda harvests five ripe plots along a greenhouse aisle. A friend can take one unit from every exposed plot on a single visit. The robot must deliver all five crops and retain at least 32 of 35 value units.
 
+![Greenhouse overview](media/greenhouse.jpg)
+
 ## Task
 
 - Task ID: `qq-farm-harvest-priority`. [Proposal #60](https://github.com/primorLee/Game2Sim/issues/60).
@@ -45,6 +47,17 @@ python skills/game2sim/scripts/check_task.py tasks/qq-farm-harvest-priority --st
 <!-- /results -->
 
 The reported score is normalized value. See `source_score` in [trials.csv](results/trials.csv) for the item count. The matched plans can deliver the same number of units and still differ in value. No original-game outcome has been verified.
+
+- Videos: [premium first](media/win.mp4) and [row order](media/lose.mp4), full seed 6 at 1×, 1280×720. The final frame is held for 1.5 s. The bottom strip follows the camera from plot 5 to 1. Each entry shows remaining units times unit value. Plot ids on screen start at 1 and trace ids at 0.
+- At the visit (14.10 s), the winning run has harvested plots 3 and 4 but stored only plot 3. The second fruit is safe in the fingers. The two runs finish with values 32 and 30 respectively.
+- [Robot view](media/robot.png) · [16 winning recordings and one loss](dataset/) · [release-only diagnostic](results/release-off.csv). The held-fruit plan wins 16/16 only with the release check removed. This is a diagnostic, outside the 64 official trials.
+- No layout errors in the [160-seed scan](results/layouts.csv). The full audit checks all row-order recordings against the same seeds with removal disabled. Their stored positions, velocities, controls, action labels and contact pairs are identical.
+
+### Inspect or regenerate the evidence
+
+From this task directory run `python audit.py` to check the archive and all trial traces. Each NPZ contains 20 Hz samples plus the last state. Divide `tick` by 100 for seconds. Use `qpos` with the headless model to reconstruct poses. The files also include controls, velocities, actions, score, units, bilateral finger contact, camera transforms and JSON events. Slice `contact_pairs` between successive `contact_offsets` and look up the corresponding `geom_names`.
+
+For the full local audit, replay all four conditions first, then run the repository runner with `--try shortcut --off release --seeds 0-15` and run `python audit.py --full` here. To render the films after replay, install `pillow==13.0.0 imageio-ffmpeg==0.8.2` and run `python film.py win` and `python film.py lose`. A five-second check is available with `--preview`. Rendering uses a separate model with the same joints and additional visual geometry. Labels and picture-in-picture are composited after rendering.
 
 ## Work record
 
