@@ -274,6 +274,20 @@ class Scripts(unittest.TestCase):
         self.assertIn("16 trials to play", self.play("--again")[1])
         self.assertNotIn("the code has changed", self.check()[1])
 
+    def test_exact_replay_needs_the_recorded_trace(self):
+        self.assertEqual(self.play()[0], 0)
+        path = self.toy / "results" / "traces" / "win-0-0.jsonl"
+        path.unlink()
+        code, said = self.play("--replay")
+        self.assertNotEqual(code, 0, said)
+        self.assertIn("missing trace: results/traces/win-0-0.jsonl", said)
+        self.assertIn("1 of 12 trials differ", said)
+        self.assertFalse(path.exists(), "replay must not recreate the missing evidence")
+        self.assertEqual(self.play("--replay", "--only", "lose")[0], 0)
+        code, said = self.play("--replay", "--endings")
+        self.assertEqual(code, 0, said)
+        self.assertIn("missing trace", said)
+
     def test_on_another_computer_the_numbers_may_differ_and_the_endings_may_not(self):
         self.play()
         table, before = self.toy / "results" / "trials.csv", self.table()
