@@ -38,6 +38,57 @@ class OneCrate(unittest.TestCase):
     def test_pulling_from_far_away_is_a_pull(self):
         self.assertEqual(lead(line((0, 0), (0.06, 0)), (3.0, 0.0)), ["pulled"])
 
+    def test_dragging_it_past_the_side_of_the_robot_is_a_pull(self):
+        """The base stands beside the crate and drives along with it, so the distance between them never changes."""
+        for beside in (-0.9, 0.9):
+            self.assertEqual(lead(line((0, 0), (0.3, 0)), lambda at: (at[0], at[1] + beside)), ["pulled"])
+        self.assertEqual(lead(line((0, 0), (0.04, 0)), lambda at: (at[0], 0.9)), [])
+
+    def test_dragging_it_sideways_in_short_strokes_with_pushes_between_is_a_pull(self):
+        """4 cm sideways, 4 cm away from the robot, and again from the other side, so that the crate only creeps along y."""
+        crate, found, x, y = Crate(0, 0), [], 0.0, 0.0
+        for stroke in range(4):
+            way = 1 if stroke % 2 else -1
+            for dx, dy in [(0, 0.002)] * 20 + [(0.002 * way, 0)] * 20:
+                x, y = x + dx, y + dy
+                found += crate.step(x, y, 1.0, (x - 0.9 * way, y))
+        self.assertEqual(found, ["pulled"])
+
+    def test_sixty_degrees_from_straight_away_is_a_pull(self):
+        self.assertEqual(lead(line((0, 0), (0.05, 0.087)), (-5.0, 0.0)), ["pulled"])
+
+    def test_a_push_the_same_way_as_a_drag_before_it_adds_nothing(self):
+        crate, found = Crate(0, 0), []
+        for i in range(1, 31):
+            found += crate.step(0, 0.001 * i, 1.0, (-0.9, 0.001 * i))
+        for i in range(1, 31):
+            found += crate.step(0, 0.03 + 0.01 * i, 1.0, (0, -0.9))
+        self.assertEqual(found, [])
+
+    def test_in_another_cell_it_counts_from_zero_and_tells_again(self):
+        """Each leg: where the crate goes, and where the robot stands from there."""
+
+        def play(*legs):
+            crate, found, at = Crate(0, 0), [], (0, 0)
+            for to, (rx, ry) in legs:
+                for x, y in line(at, to)[1:]:
+                    found += crate.step(x, y, 1.0, (x + rx, y + ry))
+                at = to
+            return found
+
+        behind, beside = (-0.9, 0), (0, -0.9)
+        self.assertEqual(play(((0, 0.04), behind), ((1, 0.04), behind), ((1, 0.08), behind)), ["pushed"])
+        self.assertEqual(play(((-0.06, 0), behind), ((1, 0), behind), ((0.94, 0), behind)), ["pulled", "pushed", "pulled"])
+        self.assertEqual(play(((0.06, 0), beside), ((1, 0), behind), ((1.06, 0), beside)), ["pulled", "pushed", "pulled"])
+
+    def test_trembling_sideways_during_a_push_is_no_pull(self):
+        path = [(0.005 * i, 0.01 * (i % 2)) for i in range(201)]
+        self.assertEqual(lead(path, lambda at: (at[0] - 0.8, 0)), ["pushed"])
+
+    def test_pushing_it_back_to_where_it_was_takes_a_short_pull_back(self):
+        path = (line((0, 0), (-0.04, 0), 40) + line((-0.04, 0), (0, 0), 40)) * 3
+        self.assertEqual(lead(path, WEST), [])
+
     def test_a_crate_at_rest_does_nothing(self):
         self.assertEqual(lead([(0.0002 * (i % 2), 0) for i in range(5000)], WEST), [])
 

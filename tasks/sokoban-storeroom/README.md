@@ -45,6 +45,7 @@ python skills/game2sim/scripts/check_task.py tasks/sokoban-storeroom
 | Shortcut | `pull_it_back` | 0/32 | 0 | 46.85 | 100 |  |
 <!-- /results -->
 
+- The timeouts of the losing plan are dead ends and not a slow robot: in each of these trials the plan stops because no move helps, and nothing happens until our own limit of 600 s. The game does not declare a loss
 - Videos: [a trial that wins](results/win.mp4) and [a trial that loses](results/lose.mp4)
 - What was checked in the original game, and what only in simulation: the rules come from manuals and the official site. Nobody played this part in an original game, and no recording was found of a player who makes this mistake
 - Checks that do not pass or do not apply, and why: none
