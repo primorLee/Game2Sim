@@ -38,9 +38,12 @@ Measured directly in MuJoCo 4.2.0 (`dt = 0.002 s`, `cone = elliptic`, `impratio 
 - Built visual/proprioceptive external agent wrapper (`env/agent.py`) with optional HTTP JSON server and live MuJoCo tests (`tests/test_agent.py`).
 - Visually inspected `results/preview.png` (`1280x720`) and `results/wrist.png` (`640x480`).
 
+- Verified all 80 official trials on commit `787676a` (`code = 3c35b6ce40`): evaluation `seeds 100..115` (`win` `16/16` at mean `153.64 s`, `lose` `0/16` `16x bridge_tipped` at mean `16.86 s`, `lose_rule_off` `16/16` at mean `115.03 s`, `shortcut` `0/16` `16x orb_thrown` at mean `11.59 s`) + held-out new `seeds 200..215` (`win` `16/16` at mean `150.53 s`), `--try nothing --seeds 100` (`not completed, score 0, 270.0 s, time_limit_expired`), shortcut rule-off proof `--try hurl_orbs_across --off throw_and_parapet_enforcement --seeds 100-103` (scores `45, 45, 30, 30`), and `--replay --seeds 100-102` (`12/12` trials identical).
+- Recorded 20 Hz full-state gzip-JSONL files for all 16 evaluation winning trials (`100..115`) plus seed `100` loss (`recordings.zip`), rendered `1280x720` H.264 `win.mp4` and `lose.mp4` with `wrist_cam` PiP and HUD, visually inspected 24-frame (`win`) and 12-frame (`lose`) contact sheets against `results/trials.csv`, and uploaded all artifacts to immutable GitHub Release `zelda-totk-shrine-bridge-v1` with SHA-256 verification in `results/artifacts.sha256`.
+
 ## Open
 
-- Official evaluation trials (`seeds 100..115` + held-out `200..215` + `--try nothing` + `--try hurl_orbs_across --off throw_and_parapet_enforcement --seeds 100-103` + `--replay`), 20 Hz full-state recordings, 720p videos (`win.mp4`, `lose.mp4`), public GitHub Release upload, and final `check_task.py --write --strict` sign-off.
+- None (submission complete; awaiting independent Review A & Review B).
 
 ## Failed, and why
 

@@ -62,18 +62,18 @@ python skills/game2sim/scripts/run_trials.py tasks/zelda-totk-shrine-bridge --tr
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `stabilize_then_cross` | 16/16 | 0 | 164.81 | 7 | 100 |
-| Losing plan | `cross_unanchored` | 0/16 | 0 | 16.98 | 0 | 0 |
-| Losing plan, tested rule off | `cross_unanchored` | 16/16 | 0 | 125.91 | 4 | 65 |
-| Shortcut | `hurl_orbs_across` | 0/16 | 0 | 11.71 | 0 | 0 |
-| Winning plan, new seeds | `stabilize_then_cross` | 15/16 | 0 | 156.57 | 6.56 | 93.75 |
+| Winning plan | `stabilize_then_cross` | 16/16 | 0 | 153.64 | 7 | 100 |
+| Losing plan | `cross_unanchored` | 0/16 | 0 | 16.86 | 0 | 0 |
+| Losing plan, tested rule off | `cross_unanchored` | 16/16 | 0 | 115.03 | 4 | 65 |
+| Shortcut | `hurl_orbs_across` | 0/16 | 0 | 11.59 | 0 | 0 |
+| Winning plan, new seeds | `stabilize_then_cross` | 16/16 | 0 | 150.53 | 7 | 100 |
 <!-- /results -->
 
 - **Videos**:
   - Winning trial (`stabilize_then_cross`, seed 100, `7/7` sub-goals, `100/100` benchmark points): [win.mp4 (1280x720, H.264, wrist_cam PiP + HUD)](https://github.com/yisuanwang/Game2Sim/releases/download/zelda-totk-shrine-bridge-v1/win.mp4)
   - Losing trial (`cross_unanchored`, seed 100, `0/7` sub-goals, ends by `bridge_tipped`): [lose.mp4 (1280x720, H.264, wrist_cam PiP + HUD)](https://github.com/yisuanwang/Game2Sim/releases/download/zelda-totk-shrine-bridge-v1/lose.mp4)
   - Full-state 20 Hz recordings (`16` evaluation wins `100..115` + seed `100` loss): [recordings.zip](https://github.com/yisuanwang/Game2Sim/releases/download/zelda-totk-shrine-bridge-v1/recordings.zip) (SHA-256 verified against `results/artifacts.sha256`; see [ASSETS.md](ASSETS.md)).
-- **Shortcut proof (`throw_and_parapet_enforcement` switched off)**: Verified via `run_trials.py tasks/zelda-totk-shrine-bridge --try hurl_orbs_across --off throw_and_parapet_enforcement --seeds 100-103` (details recorded after official run).
+- **Shortcut proof (`throw_and_parapet_enforcement` switched off)**: Verified via `run_trials.py tasks/zelda-totk-shrine-bridge --try hurl_orbs_across --off throw_and_parapet_enforcement --seeds 100-103`: all 4 seeds launch energy orbs across the `2.24 m` chasm onto the far altar without stabilizing or crossing the bridge, scoring `45/100` (`3/3` orbs on seeds `100` and `101`) and `30/100` (`2/3` orbs on seeds `102` and `103`), whereas with enforcement ON `hurl_orbs_across` scores `0/100` on `16/16` trials (`orb_thrown` at `~11.6 s`).
 - **What was checked in the original game, and what only in simulation**:
   - Checked against public documentation of *Zelda: Tears of the Kingdom* (*Rotsumamu Shrine* seesaw counterbalance puzzle and *Shrine of Light* orb-socket / pressure-switch mechanics).
   - Not tested in the commercial game itself, not evaluated with a learned/VLM policy, and not executed on a physical Franka Emika Panda robot — all quantitative trials, timestep-halving invariance (`0.001 s` vs `0.002 s`), and grip-while-driving tests were measured in MuJoCo `4.2.0`.
