@@ -33,9 +33,18 @@ Written by the assistant on 1 January 2027 and posted as proposal #181. No perso
 - Open the pages that RULES.md cites, or play, and check the rules marked *source*.
 - Let a model play through `agent/tools.py`.
 - Queues with pieces that do not fit the route, so that the robot also has to choose where to put a spare piece, and cross pieces.
-- Held-out seeds for the winning plan, and trials with an error in where the plan aims.
+- Trials with an error in where the plan aims. (The winning plan has been played on new seeds 16 to 31.)
 
 ## Failed, and why
 
 - A first session of the assistant stopped at a usage limit after the code and one recording. A second session filled in task.json, the tests, and the pages, and played the trials. No code of env/ or policies/ was changed between the two sessions other than a comment.
 - The first test of the losing plan by the rules alone laid all tiles at once, before the flooz started, and so the losing plan won there. The test now lets 10 s pass per tile, as the robot needs about 15 s.
+
+## Three robots
+
+Added on 2 January 2027, when the repository came to ask for three robot models. The robot now stands in `env/robot.py`: the files of Menagerie, the mount on the base, the joints, the carrying pose, the point between the pads, the gripper commands, and the tuning of the pads. The folders of the Panda, the UR5e, and the Gen3 differ only there, in `env/assets.json`, in `task.json`, and in the pages. `diff -rq` of the folders without `downloads/` and `results/` shows nothing else. With the robot moved into `env/robot.py`, the Panda repeats the trials of the first version with every number the same.
+
+- The carrying pose of each arm was solved by inverse kinematics for the same point of the hand as the Panda's.
+- The 2F-85 of Menagerie opens to 85 mm. Its opening was measured in the simulator (pad frames 98 mm apart when open and 15 mm when closed, so 13.3 mm is subtracted). The point between its pads is 8 mm above the finger tips, as on the Panda.
+- Each arm has a column of its own on the base: the Panda and the UR5e on 0.30 m, 0.15 m ahead of the middle of the base, and the Gen3 on 0.50 m, 0.37 m ahead of the middle of the base. This is part of the robot, not of the scene.
+- Times are not scaled: all three robots use the same skills and speeds.

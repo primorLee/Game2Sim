@@ -69,3 +69,7 @@ Take a tile out of queue order (`out_of_queue`), set one in turned (`turned_piec
 ## Not found, or sources disagree
 
 The times of the countdown and of the flow, and the minimum length of the first levels, were not found; they are our own. The sources disagree on whether the end piece must be reached (computer manual: yes, NES review: no); we follow the computer manual. The sources describe several versions of the game (computer, Acorn Electron, NES), and we took each rule from the version that states it.
+
+## Robots
+
+Three robots of different models play this level, each in its own task folder, without the others, with the same rules, seeds, and plans: the Panda in [`pipe-mania-flooz`](../pipe-mania-flooz), the UR5e in [`pipe-mania-flooz-ur5e`](../pipe-mania-flooz-ur5e), and the Gen3 in [`pipe-mania-flooz-gen3`](../pipe-mania-flooz-gen3). No time is scaled for any of them (factor 1). Nothing in the scene changed for them. The column on the base that carries the arm belongs to the robot, see `env/robot.py`: the Panda and the UR5e on 0.30 m, 0.15 m ahead of the middle of the base, and the Gen3 on 0.50 m, 0.37 m ahead of the middle of the base.
