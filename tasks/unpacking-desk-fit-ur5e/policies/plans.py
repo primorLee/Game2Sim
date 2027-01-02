@@ -70,6 +70,10 @@ def actions(plan, kind, card):
         yield from take(0.44, (slot - 2) * 0.084)
         j = [1, 0, 2, 3, 4][i] if kind == "study" and plan != "first_free" else i
         x, y = 0.61, (j - 2) * 0.084
+        # UR5e lateral tracking lag during a loaded traverse. A single proportional
+        # feed-forward term, saturated at 0.30 mm, uses nominal bay indices only.
+        travel = (j - slot) * 0.084
+        y += min(0.0003, max(-0.0003, 0.0015 * travel))
         if kind == "warehouse":
             if plan == "detour_route":
                 yield ("drive", -0.19)
