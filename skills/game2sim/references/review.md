@@ -73,7 +73,7 @@ Look for each of them, one by one. When a person finds a new kind of fault, add 
 | Something soft, such as cloth or dough, is a stiff body | If the level has something soft: `env/` uses neither deformables nor flex |
 | The video was drawn by another program than the pictures for the model, or by Blender | The line about the renderer in the form, and the code that writes each of them |
 | Plain boxes, flat colors, jagged shadows, an empty window, things without labels, wrong proportions, or a scene that is too dark | Questions 6 to 9 |
-| Grasping, placing, or a part of them, such as lowering the arm or lifting, is counted as a kind of action. None of them counts | The README |
+| Simple grasping or placing, or a part of it, such as lowering the arm or lifting, is counted as a kind of action. None of these counts | The README |
 | The seeds change almost nothing, such as a few millimeters | `describe(seed)`, or the starts in the traces |
 | The trials were played with older code | `check_task.py` |
 | The recordings hold only a list of events | One of the uploaded files |
