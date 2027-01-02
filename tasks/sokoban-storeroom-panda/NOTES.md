@@ -11,7 +11,7 @@ For the next person or assistant who works on this folder.
 
 ## The robot
 
-A Franka Panda on the wheeled base of the Stanford TidyBot. This folder is a copy of [`sokoban-storeroom`](../sokoban-storeroom), and its `NOTES.md` has the history of the level. What differs is in `env/arm.py`, in the files of the robot that `env/get_robot.py` downloads, and in the tests and pages that name the robot.
+A Franka Panda on the wheeled base of the Stanford TidyBot. This folder is a copy of [`sokoban-storeroom`](../sokoban-storeroom), and its `NOTES.md` has the history of the level. What differs is in `env/arm.py`, in three lines of `env/robot.py` that limit the speed of the gripper, in the files of the robot that `env/get_robot.py` downloads, and in the tests and pages that name the robot.
 
 | Measure | Value | Compared with |
 |---|---|---|
@@ -49,5 +49,6 @@ A Franka Panda on the wheeled base of the Stanford TidyBot. This folder is a cop
 
 - The published spring of the gripper: it holds a bar of 4 cm with about 1 N a finger, and the handle slipped out. Now it is stiffer, with the same limit of force.
 - A stiff spring without a limit of speed: the fingers closed at 1.7 m/s, hit the bar with up to 2.8 kN, and sank 12 mm into it. At the 5 cm/s of the real hand they sink 3 mm.
+- Fingers slowed by damping in their joints: while the robot pulled a crate they bounced on the handle, 7 to 25 times in a pull of 9 s, and held nothing for about 1 % of the time. The door handle they held without a gap. Now the command of the gripper moves at 5 cm/s and the joints have the published damping. The robot starts to pull while they still close, with 26 N a finger, which holds 52 N at friction 1.0. In six pulls it was never under 40 N after that, and there was no gap.
 - The arm in the middle of the plate: it could not fold far enough to push. It stands 10 cm farther back.
 - A lower hand while pushing: the flange above it pushed on the handle of the crate, at 0.58 m height.

@@ -86,8 +86,6 @@ class Panda(unittest.TestCase):
             for k in range(theirs.body_jntnum[i]):
                 joint = theirs.joint(theirs.body_jntadr[i] + k)
                 for field in ("range", "limited", "axis", "stiffness", "damping", "armature", "frictionloss"):
-                    if field == "damping" and joint.name.startswith("finger"):  # it limits the speed of the fingers
-                        continue
                     np.testing.assert_array_equal(getattr(ours.joint(joint.name), field), getattr(joint, field), f"{joint.name} {field}")
         for i in range(7):
             motor = models[0].actuator(i)
@@ -130,6 +128,32 @@ class Panda(unittest.TestCase):
             self.assertTrue(40 < force < 55, pressed)
         self.assertLess(depth[0], 0.004)
         self.assertLess(fastest[0], 0.055)  # m/s, the real ones move at 0.05
+
+    def test_the_grip_stays_firm_while_it_pulls(self):
+        import mujoco
+        import numpy as np
+
+        world, weakest = self.world([(3, 2)], (2, 2)), {}
+        robot, after = world.robot, world.robot.after_tick
+        self.assertIsNone(world._grab(0, (-1, 0)))
+
+        def watch():
+            pressed, force = {"left_finger": 0.0, "right_finger": 0.0}, np.zeros(6)
+            for i, contact in enumerate(world.d.contact):
+                for shape in contact.geom:
+                    name = world.m.body(world.m.geom_bodyid[shape]).name
+                    if name in pressed:
+                        mujoco.mj_contactForce(world.m, world.d, i, force)
+                        pressed[name] += force[0]
+            for name, newton in pressed.items():
+                weakest[name] = min(newton, weakest.get(name, newton))
+            after()
+
+        robot.after_tick = watch
+        x, y = robot.base()[:2]
+        robot.drive(x - 1.5, y, limit=12, speed=0.25, near=0.012)
+        self.assertLess(world.place(0)[0], 1.6)  # it came along
+        self.assertGreater(min(weakest.values()), 20, weakest)  # N, right at the start, while they still close. Fingers that bounce let go for moments
 
     def test_the_fingertips_lead_when_it_pushes(self):
         from env.arm import TIP

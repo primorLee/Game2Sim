@@ -1,6 +1,7 @@
 """The arm of the robot: a Franka Panda with its own gripper, on the base of the Stanford TidyBot, where the TidyBot has its Kinova arm.
 
-Both models are published in MuJoCo Menagerie. Everything that differs from the TidyBot of tasks/sokoban-storeroom is in this file.
+Both models are published in MuJoCo Menagerie. What differs from the TidyBot of tasks/sokoban-storeroom is in
+this file, and env/robot.py moves the command of the gripper at the speed of these fingers.
 """
 
 import math
@@ -17,7 +18,7 @@ REST = (1, 0, 1, 0, 1, 0, 0)  # the joints that the search keeps near HOME, so t
 FINGERTIP = 0.1  # from the hand to the middle between the fingertips
 TIP = 0.433  # the fingertips in front of the middle of the base while it pushes. From 0.45 m on they would graze the open door
 GRIP_N, GRIP_KP = 100.0, 5000.0  # the published limit of the gripper, 50 N a finger, and the stiffness that reaches it on a bar
-FINGER_M_S = 0.05  # the speed of a finger, from the manual of the hand. Without a limit the light fingers hit a bar with more than 2000 N
+GRIP_S = 0.8  # from open to shut: 4 cm for each finger at 5 cm/s, the speed in the manual of the hand. Without a limit the light fingers hit a bar with more than 2000 N
 OPEN = {"finger_joint1": 0.04, "finger_joint2": 0.04}  # the fingers at the start
 SETTLE_S = 0.2  # how long the arm needs to come to rest after a motion
 
@@ -42,8 +43,6 @@ def robot():
     base.append(link)
     hand = link.find(".//body[@name='hand']")
     ET.SubElement(hand, "site", name="pinch_site", pos=f"0 0 {FINGERTIP}", quat="1 0 0 -1")  # x is the way the fingers open
-    for finger in hand.iter("joint"):
-        finger.set("damping", f"{GRIP_N / 2 / FINGER_M_S:g}")
     gripper = root.find("actuator/general[@name='actuator8']")  # as published it holds a bar of 4 cm with 1 N, because its spring is weak
     gripper.attrib.update(gainprm=f"{GRIP_KP * 0.04 / 255:.9g} 0 0", biasprm=f"0 {-GRIP_KP:g} {-GRIP_KP / 50:g}", forcerange=f"{-GRIP_N:g} {GRIP_N:g}")
     return root

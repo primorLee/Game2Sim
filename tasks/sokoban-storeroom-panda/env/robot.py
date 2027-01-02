@@ -9,7 +9,7 @@ import math
 import mujoco
 import numpy as np
 
-from env.arm import CARRY, HOME, JOINTS, LEAN, OPEN, REST, SETTLE_S, motor
+from env.arm import CARRY, GRIP_S, HOME, JOINTS, LEAN, OPEN, REST, SETTLE_S, motor
 from env.scene import FORCE, downward
 
 CONTROL_S = 0.01
@@ -38,6 +38,7 @@ class Robot:
         self.d.qpos[self.arm_q] = self.target
         mujoco.mj_forward(model, self.d)
         self.grip, self.goal, self.speed = 0.0, self.base().copy(), 0.6
+        self._shut = 0.0  # what the gripper is told now. It follows `grip` at the speed of the real fingers
         self._force, self._v, self._turn = np.zeros(2), np.zeros(2), 0.0
         self.target = self.reach(self.local(*CARRY), downward(yaw, LEAN), self.target)
         self.d.qpos[self.arm_q] = self.target
@@ -98,7 +99,9 @@ class Robot:
         self._turn += np.clip(np.clip(4 * wrap(off[2]), -1.0, 1.0) - self._turn, -0.02, 0.02)
         d.ctrl[:2], d.ctrl[2] = force, 60 * (self._turn - d.qvel[self.v0 + 2])
         d.ctrl[3:3 + ARM] = self.target + d.qfrc_bias[self.arm_v] / self.gain
-        d.ctrl[3 + ARM] = motor(self.grip)
+        most = 255.0 * CONTROL_S / GRIP_S
+        self._shut += min(most, max(-most, self.grip - self._shut))
+        d.ctrl[3 + ARM] = motor(self._shut)
         for _ in range(round(CONTROL_S / m.opt.timestep)):
             mujoco.mj_step(m, d)
         self.after_tick()
