@@ -5,6 +5,30 @@ import math
 from env.layout import FLOOR, PARTS, POT, RADIUS
 
 
+def arrivals(origin, rotation, speed, spin, gravity, pot, rim, radius):
+    """Flight time and catch count for a metered dose at the lower lip.
+
+    Seven equal parcels leave different points on the rim. The rigid guide
+    gives each parcel its launch velocity. Count only downward crossings of
+    the open disk, allowing 2 mm for the parcel radius.
+    """
+    caught = 0
+    last = 0.0
+    for j in range(-3, 4):
+        angle = j * 0.11
+        local = (-0.029 * math.cos(angle), 0.029 * math.sin(angle), 0.035)
+        dx, dy, dz = rotation @ local
+        x, y, z = origin + (dx, dy, dz)
+        if z <= rim:
+            continue
+        vx, vz = -speed - spin * dz, spin * dx
+        flight = (vz + math.sqrt(vz * vz + 2 * gravity * (z - rim))) / gravity
+        last = max(last, flight)
+        if math.hypot(x + vx * flight - pot[0], y - pot[1]) < radius - 0.002:
+            caught += 1
+    return float(last), caught
+
+
 class Detector:
     def __init__(self, m):
         self.bodies = [m.body(n).id for n in PARTS]
@@ -22,6 +46,12 @@ class Detector:
         self.ready = True
         self.carriage = m.body("carriage").id
         self.dwell = 0
+        self.plate_dwell = 0
+        self.plate_limit = float(m.geom("plate").size[0] - math.hypot(0.020, 0.020))
+        self.rim = float(m.geom("wall0").pos[2] + m.geom("wall0").size[2])
+        self.inner = float(m.geom("floor").size[0] - m.geom("wall0").size[0])
+        self.gravity = float(-m.opt.gravity[2])
+        self.flight = None
         self.held = ""
 
     def sample(self, d):
@@ -59,10 +89,16 @@ class Detector:
                 inside.append(i)
             if i == 3:
                 raised = dist > RADIUS + 0.018 and z > -0.001
-                on_plate = (
-                    self.bases[i],
-                    self.plate,
-                ) in contacts and idx not in fingers
+                px, py, pz = d.geom_xpos[self.plate]
+                stable = (
+                    (self.bases[i], self.plate) in contacts
+                    and idx not in fingers
+                    and math.hypot(x - px, y - py) < self.plate_limit
+                    and abs(z - pz - 0.002) < 0.001
+                    and d.xmat[idx, 8] > 0.995
+                )
+                self.plate_dwell = self.plate_dwell + 1 if stable else 0
+                on_plate = self.plate_dwell >= 15
                 overhead = dist < RADIUS - 0.031 and FLOOR + 0.045 < z < FLOOR + 0.20
         depth = d.joint("plunger").qpos[0]
         if depth < 0.002:
@@ -77,11 +113,28 @@ class Detector:
         self.dwell = (
             self.dwell + 1 if slide > 0.122 and tilt > 1.40 and two_fingers else 0
         )
+        if self.dwell == 3 and self.flight is None:
+            cup = d.body("cup")
+            delay, count = arrivals(
+                cup.xpos,
+                cup.xmat.reshape(3, 3),
+                d.joint("pour_slide").qvel[0],
+                d.joint("pour_tilt").qvel[0],
+                self.gravity,
+                d.geom_xpos[self.floor],
+                self.rim,
+                self.inner,
+            )
+            self.flight = (d.time + delay, count)
+        delivery = False
+        if self.flight is not None and d.time >= self.flight[0]:
+            delivery = "caught" if self.flight[1] >= 6 else "spilled"
+            self.flight = None
         return (
             inside,
             raised,
             on_plate,
             overhead,
-            self.dwell == 3,
+            delivery,
             press and slide < 0.009,
         )

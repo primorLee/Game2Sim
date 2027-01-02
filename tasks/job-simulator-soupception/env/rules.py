@@ -110,6 +110,9 @@ class Game:
             self.happen("pitcher_filled")
         if pour and self.cup and self.pot_selected:
             self.cup = False
+            if pour == "spilled":
+                self.happen("spill")
+                return
             self.pour_until = self.seconds + 0.75
             self.happen("dispense", already_full=self.water)
             if not self.water:
