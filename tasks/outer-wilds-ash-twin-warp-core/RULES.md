@@ -1,5 +1,7 @@
 # Rules of Outer Wilds, outer-wilds-ash-twin-warp-core
 
+> All rules, numbers, layout distributions, scoring, and pass/fail criteria are shared verbatim with companion Robot 2 ([`outer-wilds-ash-twin-warp-core-ur5e-allegro`](../outer-wilds-ash-twin-warp-core-ur5e-allegro/RULES.md), wheeled Universal Robots UR5e + Wonik Allegro 16-DOF 4-finger dexterous hand).
+
 The player executes an **Ash Twin Project Warp Core Extraction** under Supernova countdown time pressure to power the Nomai Vessel before the sun explodes. First, two carved Nomai Projection Stones (`1.90 kg` each) must be lifted and seated onto two spring-loaded Pedestal Sockets (`760 N/m`, `>= 18 mm` vertical compression) to align the Ash Twin security interlock. Next, the robot must physically swing the Hinged Nomai Orb-Track Lever past its `45 deg` friction detent so the Split Armored Core Containment Shutter slides open along MuJoCo slide joints, exposing the fragile twin-helix Advanced Warp Core (`1.45 kg`). The robot must gently extract the Advanced Warp Core by pure fingertip friction without dropping or subjecting it to excess impact shock (`>= 1.35 m/s` shatters it), time its Eastbound transit across the sweeping Sand-Column / Solar-Flare Thermal Pulse patrolling the central Ash Twin corridor, and lower the intact core upright into the recessed Vessel Warp Socket before the scaled `85.0 s` Supernova countdown expires.
 
 ## Rules

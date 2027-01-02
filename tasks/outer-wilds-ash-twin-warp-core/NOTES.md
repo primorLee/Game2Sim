@@ -20,6 +20,7 @@
   - `win` unseen new seeds (`200..215`): **16/16** (`53.41 s` mean, `6/6` source, `100/100` benchmark)
 - Verified exact `12/12` bit-for-bit replay on seeds `100..102` and `check_task.py --strict` (`3/3 PASS`, `38/38` unit tests OK).
 - Calibrated `supernova_time_limit_s = 85.0 s` exclusively from dev seeds `0..7` (`52.36–54.45 s`, `1.56x` slowest dev run) without tuning on declared seeds `100..115` or unseen seeds `200..215`.
+- Added companion Robot 2 of another kind ([`outer-wilds-ash-twin-warp-core-ur5e-allegro`](../outer-wilds-ash-twin-warp-core-ur5e-allegro/): wheeled Universal Robots UR5e + Wonik Allegro 16-DOF 4-finger dexterous hand) sharing the exact same chamber, rules, layouts, seeds, policies, scoring, and single live MuJoCo 4.2.0 EGL renderer, and published unified immutable release `outer-wilds-ash-twin-warp-core-v2`.
 
 ## Attempts that failed, and what fixed them
 
