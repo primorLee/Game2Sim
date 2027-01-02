@@ -132,7 +132,7 @@ A winning round takes 399 to 453 s and a losing one 281 to 342 s. Every losing r
 ## Work record
 
 - Human hours: not recorded
-- What an AI assistant did, and who verified it: an AI assistant wrote the code, the tests, and the texts, measured in the recordings, and played the trials. Other AI assistants reviewed the rules, the detectors, and the tests in two rounds, the finished look and the videos in two more, the tools for a model in a fifth, a fresh one reviewed the whole task in a sixth, three more reviewed the washing, the other two robots, the repairs, and these pages, and one more the code of the new look of the guests and steaks. No person has verified it yet
+- What an AI assistant did, and who verified it: an AI assistant wrote the code, the tests, and the texts, measured in the recordings, and played the trials. Other AI assistants reviewed the rules, the detectors, and the tests in two rounds, the finished look and the videos in two more, the tools for a model in a fifth, a fresh one reviewed the whole task in a sixth, three more reviewed the washing, the other two robots, the repairs, and these pages, and one more the code of the new look of the guests and steaks. Ruslan Rakhimov reviewed sampled frames from the four videos of this task, a win with each of the three robots and a loss with the first one: all four matched their descriptions, with no obvious clipping or floating in the frames inspected
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed)
 - Help from the core team: none
 - Known limits: the right cooking order is the same on every seed. Seeds change the orders, the tables, and the places on the counter, and by the rules alone that gives 9 different rounds
