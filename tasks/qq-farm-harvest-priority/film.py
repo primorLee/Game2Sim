@@ -45,9 +45,8 @@ def panel(image, small, plan, seed, sample, events):
 
     d.rectangle((0, 0, 1280, 57), NAVY)
     label((22, 29), "QQ FARM   /   HARVEST PRIORITY", 20, LIME)
-    result = "WIN" if events[-1]["event"] == "success" else "LOSE"
     strategy = "Premium first" if plan == "win" else "Row order"
-    label((410, 29), f"{result}   {strategy}", 21)
+    label((410, 29), strategy, 21)
     label((840, 29), f"SEED  {seed}      1x      {seconds:05.2f} s")
     label((1140, 29), f"{score} / 32", 26, LIME)
     d.rectangle((12, 487, 340, 706), NAVY)
@@ -93,6 +92,21 @@ def panel(image, small, plan, seed, sample, events):
             LIME,
         )
         label((34, 122), "Picking protects yield. Storage scores.", 16)
+    if seconds < 4:
+        d.rounded_rectangle((358, 544, 970, 627), radius=10, fill=NAVY)
+        label((377, 567), "DELIVER FIVE CROPS   /   KEEP 32 VALUE", 17, LIME)
+        label((377, 601), "Open the guard and press start. Red crops pay double.", 18)
+    if outcome in ("success", "low_value"):
+        won = outcome == "success"
+        color = LIME if won else "#ffb695"
+        d.rounded_rectangle((353, 502, 1027, 623), radius=12, fill=NAVY)
+        label((376, 537), "TARGET MET" if won else "BELOW TARGET", 26, color)
+        label((794, 537), f"{score} / 32 stored", 23)
+        label(
+            (376, 582),
+            f"All {delivered} delivered. The visit cost {int(loss)} of 35 value units.",
+            21,
+        )
     return image
 
 
@@ -104,7 +118,7 @@ def render(plan, seed, preview):
     if not src.is_file():
         raise FileNotFoundError(f"Replay {plan} seed {seed} first")
     data = np.load(src, allow_pickle=False)
-    if data["qpos"].shape[1] != 46 or data["qpos"][0, -34] < Z + 0.09:
+    if data["qpos"].shape[1] != 47 or data["qpos"][0, -35] < Z + 0.09:
         raise ValueError(
             "This recording predates the suspended fruit. Use the original renderer at 6cf29fe."
         )

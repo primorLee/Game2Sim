@@ -10,7 +10,7 @@ The [suspended-fruit scene](SCENE.md) is awaiting scene review. Local runs at `0
 
 | Quantity | Value | Interpretation |
 |---|---|---|
-| Target reach | 490 mm forward, 92 mm to either side, 139 mm lift command | Five Cartesian IK targets relative to the trolley. |
+| Target reach | 490 mm forward, 92 mm to either side, 139 mm lift command | Eight Cartesian IK targets relative to the trolley. |
 | Width | 80 mm maximum opening, 52 mm crop across the fingers | Menagerie finger ranges and box collider. |
 | Load | 86 g per grasp | One free body carrying the harvest of one plot. |
 | Trolley | 72 kg chassis, bounded traction ±310 N | Planar guide. Peak sampled speed below 0.94 m/s on development harvesting runs. No turns. |
@@ -47,7 +47,7 @@ The scripted visit and value scale are controlled benchmark choices. Only one cr
 
 ## Visit timing
 
-In this folder, the latest second harvest was 13.75 s and the earliest third was 20.11 s with dispatch included. The 14.10 s visit remains between the two across all 16 layouts.
+In this folder, the latest second harvest was 13.93 s and the earliest third was 19.80 s with dispatch included. The 14.10 s visit remains between the two across all 16 layouts.
 
 Before the dispatch key was added, the parallel gripper had its latest second harvest at 12.93 s and earliest third at 19.28 s. For the Allegro hand these were 12.98 s and 19.30 s. The visit remains at 14.10 s. For each hand, advancing the visit to 10 s would make both orders fail on all layouts, and delaying it to 32 s would make both succeed. This sensitivity calculation fixes the recorded lift times.
 
@@ -59,6 +59,8 @@ For both hands, save-time contacts are evaluated on a separate state after integ
 
 ## Three-model revision
 
-First dock dispatches the cart. The hand must depress a 60 g spring key by more than 6 mm before leaving the end post. This takes 0.82 s including retraction and counts against the visit clock. The pull against a stem must exceed 1 N upward. The FR3 uses its own published inertias, joint limits, collision meshes and position actuators. The wrist axes have 12 N m force limits. The parallel gripper comes from the Panda model. A fixed flange mount approximates the interface. Hardware integration has not been tested.
+At the first dock the hand pushes a passive guard along its guides, travels back to the exposed key and presses it. The 155 g cover must travel at least 112 mm and the 60 g spring key more than 6 mm. The 1.76 s sequence includes retraction and counts against the visit clock. A stem can break during closure when upward load exceeds 1 N. Detachment and lifting are both part of picking and earn no extra action type. The FR3 uses its own published inertias, joint limits, collision meshes and position actuators. The wrist axes have 12 N m force limits. The parallel gripper comes from the Panda model. A fixed flange mount approximates the interface. Hardware integration has not been tested.
 
 In a development check the iiwa and FR3 held fruit just above the tray at a 29 mm target. The final target for these two arms is 25 mm. This restores tray contact during the held-fruit control. The bilateral contact, rest and release requirements are unchanged. No extra human time has been estimated for this automated pass.
+
+The pre-guard audit found that a stem could separate while the hand closed. The recorded detachment did not establish a distinct pull. A passive slide now obstructs dispatch. The audit checks its handle contact and stroke before button engagement. Parking, alignment and settling pauses were shortened for all plans and arms. The 14.10 s visit, 60 s watchdog, scoring, seed list and contact requirements are unchanged. These are regression runs on known layouts.

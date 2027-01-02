@@ -47,4 +47,4 @@ The source material supports the motivation. No matched runs in the commercial g
 
 ## Station controls
 
-First dock dispatches the cart. The hand must depress a 60 g spring key by more than 6 mm before leaving the end post. This takes 0.82 s including retraction and counts against the visit clock. The pull against a stem must exceed 1 N upward. These physical interfaces are additions to the benchmark. Neither grasping nor placing is counted as an action kind.
+At the first dock the hand pushes a passive guard along its guides, travels back to the exposed key and presses it. The 155 g cover must travel at least 112 mm and the 60 g spring key more than 6 mm. The 1.76 s sequence includes retraction and counts against the visit clock. A stem can break during closure when upward load exceeds 1 N. Detachment and lifting are both part of picking and earn no extra action type. These physical interfaces are additions to the benchmark. Neither grasping nor placing is counted as an action kind.

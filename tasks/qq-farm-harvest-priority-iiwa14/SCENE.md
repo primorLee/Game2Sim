@@ -1,8 +1,8 @@
 # Greenhouse inspection · seed 6
 
-[Issue #60](https://github.com/primorLee/Game2Sim/issues/60) requested an inspection of the suspended fruit, light and surfaces. The aisle, bench, hand and approach camera come from the same recorded two-sided lift at 4.35 s on seed 6. The greenhouse overview, reset camera and vine detail show the start.
+[Issue #60](https://github.com/primorLee/Game2Sim/issues/60) requested an inspection of the suspended fruit, light and surfaces. The aisle, bench, hand and approach camera come from the same recorded two-sided lift at 5.80 s on seed 6. The greenhouse overview, reset camera and vine detail show the start.
 
-![Panda over the third bed](media/preview/aisle.jpg)
+![Arm over the third bed](media/preview/aisle.jpg)
 
 ## Inspect the changes
 
