@@ -1,0 +1,10 @@
+{"t": 59.08, "event": "patty_cooked", "patty": "patty_1", "side_a_s": 16.0, "side_b_s": 35.77, "cooked": true, "burned": false, "score": 0}
+{"t": 63.88, "event": "patty_cooked", "patty": "patty_2", "side_a_s": 16.0, "side_b_s": 33.37, "cooked": true, "burned": false, "score": 0}
+{"t": 68.68, "event": "patty_cooked", "patty": "patty_3", "side_a_s": 16.0, "side_b_s": 30.59, "cooked": true, "burned": false, "score": 0}
+{"t": 114.04, "event": "bell_pressed", "ticket": 1, "stack_ok": true, "patty": "patty_1", "topping": "tomato", "side_a_s": 23.18, "side_b_s": 35.77, "cooked": true, "burned": false, "score": 0}
+{"t": 114.04, "event": "ticket_served", "ticket": 1, "patty": "patty_1", "topping": "tomato", "score": 1}
+{"t": 146.26, "event": "bell_pressed", "ticket": 2, "stack_ok": true, "patty": "patty_2", "topping": "cheese", "side_a_s": 26.05, "side_b_s": 33.37, "cooked": true, "burned": false, "score": 1}
+{"t": 146.26, "event": "ticket_served", "ticket": 2, "patty": "patty_2", "topping": "cheese", "score": 2}
+{"t": 180.03, "event": "bell_pressed", "ticket": 3, "stack_ok": true, "patty": "patty_3", "topping": "lettuce", "side_a_s": 28.41, "side_b_s": 30.59, "cooked": true, "burned": false, "score": 2}
+{"t": 180.03, "event": "ticket_served", "ticket": 3, "patty": "patty_3", "topping": "lettuce", "score": 3}
+{"t": 180.03, "event": "completed", "served": 3, "cooked": 3, "score": 3}

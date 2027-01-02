@@ -1,0 +1,50 @@
+{
+  "id": "papas-burgeria-grill-tickets-google-robot",
+  "game": "Papa's Burgeria",
+  "part": "Grill, flip, stack, and serve three burger tickets before the shift deadline",
+  "ability": "Time pressure",
+  "robot": {
+    "base": "wheeled",
+    "hand": "gripper",
+    "robots": 1
+  },
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "plans": {
+    "win": "interleaved_grill",
+    "lose": "serial_tickets",
+    "shortcut": "serve_raw_patty"
+  },
+  "tested_rule": "order_deadline",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "undercooked_patty_served",
+    "burned_patty_served",
+    "wrong_stack_order"
+  ],
+  "on_github": {
+    "python": "3.12",
+    "setup": [
+      "pip install -r env/requirements.txt",
+      "python env/get_robot.py"
+    ]
+  }
+}
