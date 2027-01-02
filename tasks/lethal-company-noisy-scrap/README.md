@@ -61,6 +61,8 @@ At the 134 s deadline, the smallest wrist-guided margin was **0.164 s**. Even th
 
 ## Watch and inspect
 
+[The yard from above](views/yard.jpg) · [Ship](views/ship.jpg) · [Scrap](views/scrap.jpg) · [First pickup](views/pickup.jpg) · [Head after pickup](views/head.png) · [Wrist before pickup](views/wrist.png)
+
 - Videos: [Win · 52.32 s](https://github.com/MichaelCao0/Game2Sim/releases/download/issue69-data-v2/panda-win-0.mp4) · [Loss · 41.64 s](https://github.com/MichaelCao0/Game2Sim/releases/download/issue69-data-v2/panda-lose-0.mp4). Both use seed 0 and show the same start.
 - [Versioned dataset](https://github.com/MichaelCao0/Game2Sim/releases/tag/issue69-data-v2) · [ZIP · 117.0 MB](https://github.com/MichaelCao0/Game2Sim/releases/download/issue69-data-v2/panda-data.zip) · [SHA-256 manifest](https://github.com/MichaelCao0/Game2Sim/releases/download/issue69-data-v2/SHA256SUMS) · [Download and verify](ASSETS.md#inspect-the-evidence)
 
