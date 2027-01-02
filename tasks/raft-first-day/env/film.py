@@ -207,19 +207,19 @@ class Board:
         pen.ellipse([x - 17, y - 17, x + 17, y + 17], fill=(255, 214, 96))
         pen.text((cx, cy - 32), f"{int(t // 60)}:{int(t % 60):02d}", font=self.fonts[34], fill=INK, anchor="mm")
         pen.text((268, 50), TITLE, font=self.fonts[26], fill=PALE, anchor="lm")
-        pen.text((268, 104), f"{score:.0f} of 9 goals", font=self.fonts[44], fill=INK, anchor="lm")
+        pen.text((268, 104), f"score {score:.0f}", font=self.fonts[44], fill=INK, anchor="lm")
 
     def goals(self, pen, w, h, state, over):
-        rows = [("foundations armored", len(state["armoured"]), 2), ("cups of fresh water", state["cups"], 3), ("barrel pulled in", state["barrels"], 1), ("potato cooked", state["potato"] in ("cooked", "eaten") or state["cooked"] >= 1, 1),
+        rows = [("foundations armored", len(state["armoured"]), 2), ("cups of fresh water", state["cups"], 0), ("barrel pulled in", state["barrels"], 1), ("potato cooked", state["potato"] in ("cooked", "eaten") or state["cooked"] >= 1, 1),
                 ("meal eaten", state["potato"] == "eaten", 1), ("still alive at sunset", over, 1)]
         for k, (text, done, of) in enumerate(rows):
-            y, full = 36 + 46 * k, int(done) >= of
+            y, full = 36 + 46 * k, int(done) >= max(of, 1)
             pen.ellipse([20, y - 13, 46, y + 13], outline=GREEN if full else PALE, width=4, fill=GREEN if full else None)
             if full:
                 pen.line([26, y, 32, y + 7, 41, y - 6], fill=(16, 40, 30), width=5)
             pen.text((64, y), text, font=self.fonts[30], fill=INK if full else PALE, anchor="lm")
-            if of > 1:
-                pen.text((w - 20, y), f"{min(int(done), of)}/{of}", font=self.fonts[30], fill=INK if done else PALE, anchor="rm")
+            if of != 1:  # there is no limit to the cups
+                pen.text((w - 20, y), f"{int(done)}/{of}" if of else f"{int(done)}", font=self.fonts[30], fill=INK if done else PALE, anchor="rm")
 
 
 def warning(events, t, about):

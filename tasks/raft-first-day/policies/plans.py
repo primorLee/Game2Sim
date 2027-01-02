@@ -21,13 +21,14 @@ def nothing(me):
 
 
 def do(me, steps):
-    """One skill after the other. It stops when the hand is empty and should not be. When the shark bites the foundation that it needs, or the one under it, it lets go, and `day` makes it leave."""
+    """One skill after the other. It stops when the hand is empty and should not be. When the shark bites the foundation that it needs, or the one under it, it lets go of everything but the cup, and `day` makes it leave."""
     game, tool = me.game, None
     for skill, *what in steps:
         tile = what[0] if what and what[0] in TILES else ON.get(skill, "grill")
         for _ in getattr(me, skill)(*what):
             if tile in game.lost or tile == game.bitten or game.bitten == me.place() and game.seconds > game.bite_at + 6:
-                yield from me.let_go()
+                if me.holding != "cup":  # the cup would fall into the sea, so it stays in the hand
+                    yield from me.let_go()
                 return
             yield
         tool = TAKES.get(skill, None if skill.startswith(("put", "set", "lay", "grill", "serve")) else tool)
@@ -95,7 +96,10 @@ def day(me, tiles, nails=True):
     while True:
         if me.game.bitten:
             yield from me.leave(me.game.bitten)
-        yield from do(me, next_work(me, plates, nails))
+        work = next_work(me, plates, nails)
+        if work and me.holding == "cup":  # left over from work that the shark has stopped
+            work = work[1:] if work[0] == ("take_cup",) else [("let_go",) if "purifier" in me.game.lost else ("set_cup",), *work]
+        yield from do(me, work)
         yield from me.wait(0.1)
 
 
