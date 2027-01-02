@@ -20,6 +20,7 @@ Each traveller who is judged right gives the same share of 100 points, and `comp
 
 - Task ID: `papers-please-permit-audit`
 - Proposal: not posted yet
+- Close to: [issue #179](https://github.com/primorLee/Game2Sim/issues/179) proposes the same game, with the same booth and also six travellers. It was posted after our tables were played. We have read its text and seen no code. There, the decision is whether the robot compares the expiry date on the passport with the calendar, and entry permits are left out. Here, it is whether the robot lifts the passport and compares it with the permit that it hides. The pull request asks the maintainers whether this counts as a part of its own
 - Authors, three at most, and what each one did: [@ChenYX24](https://github.com/ChenYX24) is responsible for this task. What the author decided and checked by hand stands in the pull request
 - Others who helped: no other person. The assistants stand in the [work record](#work-record)
 - Ability: understanding mechanisms, as the closest of the seven
