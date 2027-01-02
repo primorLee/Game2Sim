@@ -69,7 +69,7 @@ The same commands work for `tasks/rob-run-street-dropoff-ur5e` and `tasks/rob-ru
 ## Work record
 
 - Human hours: 0 so far (AI assistant drafted the task while the owner reviews)
-- What an AI assistant did, and who verified it: an AI assistant drafted the environment, ran the trials and wrote the notes; @beili16796 is to check every number.
+- What an AI assistant did, and who verified it: an AI assistant (DeepSeek Harness desktop assistant, model deepseek-v4.1-flash-1214) drafted the environment, ran the trials and wrote the notes; @beili16796 is to check every number.
 - Attempts that failed, and what fixed them: TIAGo's hook gripper could not hold a crate (the crate slipped in every lift); replaced by the Menagerie Panda arm on a wheeled base, 2 ms physics step, station keeping of the base while the arm moves. A UFactory xArm7 was tried as the third arm and dropped: its IK jumped between branches at full reach and threw crates; replaced by the Kinova Gen3. The UR5e needed the gripper turned 180 degrees about the vertical axis to stay clear of its own wrist, and a self-collision check inside IK.
 - Help from the core team: none yet
 - Known limits: the officer is a scripted patrol; the goods are light and friction is raised; only the standing station-keeping and the skill-based plans are used (no learned policy).
