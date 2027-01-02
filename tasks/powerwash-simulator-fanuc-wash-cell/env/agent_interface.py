@@ -9,7 +9,7 @@ class WashCell:
     """A model receives camera images and proprioception, not simulator truth."""
     def __init__(self,seed):
         self.m,self.d=w.build(seed); self.coverage=np.zeros(self.m.ngeom)
-        self._events=[];w.settle(self.m,self.d,1.)
+        self.enabled=False;self._events=[];w.settle(self.m,self.d,1.)
         self.renderer=None
     def observe(self):
         if self.renderer is None:self.renderer=mj.Renderer(self.m,height=360,width=640)
@@ -22,7 +22,7 @@ class WashCell:
                 'joint_velocity_rad_s':self.d.qvel[:6].copy(),
                 'gripper_command':float(self.d.ctrl[6]),
                 'cleaned_cells':int((self.coverage>=.14).sum()),'total_cells':54,
-                'time_s':float(self.d.time)}
+                'time_s':float(self.d.time),'washer_enabled':self.enabled}
     def action(self,joints_rad,gripper_0_255,spray_on=False):
         """Advance 0.28 simulated seconds. Absolute radians; max target change 0.8 rad/s.
         The spray gate is the actual bilateral-contact and dwell/ray detector.
@@ -33,8 +33,15 @@ class WashCell:
         q=np.clip(q,self.m.jnt_range[:6,0],self.m.jnt_range[:6,1])
         self.d.ctrl[:6]+=np.clip(q-self.d.ctrl[:6],-.8*.28,.8*.28)
         self.d.ctrl[6]=np.clip(gripper_0_255,0,255)
-        if spray_on:spray(self.m,self.d,self.coverage,True,self._events)
-        else:w.settle(self.m,self.d,.28)
+        previous=w.RECORD
+        def detect(m,d):
+            if w.switch_pressed(m,d):self.enabled=True
+        w.RECORD=detect
+        try:
+            if spray_on:spray(self.m,self.d,self.coverage,True,self._events,enabled=self.enabled)
+            else:w.settle(self.m,self.d,.28)
+        finally:
+            w.RECORD=previous
         return self.observe()
     def close(self):
         if self.renderer:self.renderer.close()

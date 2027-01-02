@@ -13,7 +13,7 @@ def grip_contact(m,d):
                 if n.startswith('left_pad'):sides.add('left')
     return len(sides)==2 and d.body('nozzle').xpos[2]>NUMBERS['grasp_height'][1]
 
-def spray(m,d,coverage,rule,events,duration=.28):
+def spray(m,d,coverage,rule,events,duration=.28,enabled=False):
     """Integrate dwell at physical sample centers in 15-degree half-cone.
     The model is geometric coverage, not a fluid dynamics solver.
     """
@@ -23,7 +23,7 @@ def spray(m,d,coverage,rule,events,duration=.28):
     dirt=[i for i in range(m.ngeom) if m.geom(i).name.startswith('dirt_')]
     for _ in range(round(duration/m.opt.timestep)):
         w.step(m,d)
-        if not grip_contact(m,d):continue
+        if not enabled or not grip_contact(m,d):continue
         origin=d.site('jet_origin').xpos.copy()
         axis=d.site('jet_direction').xpos-origin;axis/=np.linalg.norm(axis)
         for i in dirt:

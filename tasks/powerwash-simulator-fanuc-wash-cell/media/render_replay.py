@@ -14,8 +14,8 @@ def run(path,output):
     frames=rec['frames']
     try:
         with mj.Renderer(m,height=720,width=1280) as main,mj.Renderer(m,height=202,width=360) as wrist:
-            # 20 Hz recorded; 5 Hz source sampling played at 10 fps = 2x.
-            for f in frames[::4]+[frames[-1]]:
+            # 20 Hz recorded; 5 Hz source sampling played at 10 fps = 2x. Hold final actual recorded frame for 2 s.
+            for f in frames[::4]+[frames[-1]]*21:
                 d.qpos[:]=f['qpos'];d.qvel[:]=f['qvel'];d.ctrl[:]=f['ctrl'];d.time=f['time'];mj.mj_forward(m,d)
                 for s in f['cleaned']:m.geom_rgba[m.geom(s).id,3]=0
                 main.update_scene(d,camera='overview',scene_option=opt)
@@ -26,8 +26,10 @@ def run(path,output):
                 dr.rectangle((0,0,1280,72),fill='#14282e')
                 dr.text((20,8),'FANUC CRX-5iA  |  OCCLUSION-AWARE WASH CELL',font=bold,fill='white')
                 dr.text((20,39),f"PLAN {rec['plan'].upper()}  |  SEED {rec['seed']}  |  {f['time']:05.2f} s  |  2× replay  |  {f['action'].upper()}",font=font,fill='#9ce1d4')
-                dr.rectangle((20,90,283,155),fill='#14282e');dr.text((30,98),f"Cleaned: {len(f['cleaned'])}/54",font=bold,fill='white')
+                dr.rectangle((20,90,380,210),fill='#14282e');dr.text((30,98),f"CLEAN ALL SIX REGIONS  |  {len(f['cleaned'])}/54",font=font,fill='white')
                 dr.text((30,127),f"Nozzle held: {'yes' if f['held'] else 'no'}",font=font,fill='white')
+                dr.text((30,155),f"Washer enabled: {'yes' if f['washer_enabled'] else 'no'}",font=font,fill='white')
+                dr.text((30,180),f"Score {len(f['cleaned'])/54*100:.1f}%  |  {'LEVEL COMPLETE' if len(f['cleaned'])==54 else 'LEVEL INCOMPLETE' if f is frames[-1] else 'IN PROGRESS'}",font=font,fill='#9ce1d4')
                 process.stdin.write(im.tobytes())
     finally:
         process.stdin.close()

@@ -7,4 +7,6 @@
 | env/brushed_steel.png | Original deterministic procedural brushed-metal texture made for task | Apache-2.0 | No external imagery |
 | media | Original simulator renderings of this environment using the listed models | Apache-2.0 for original task content; upstream models retain individual licenses | Replays with score and camera inset |
 
-Run `bash env/setup_models.sh` from this folder to fetch both model directories at the pinned commit. Their native license files remain in the downloaded tree. Downloads and recordings are ignored by Git. No material was extracted from the game. The complete 64-trial recording archive is available at [immutable evidence commit](https://github.com/AnasBedr/Game2Sim/tree/281613dc5e30a441b4449e6ae356c62a704ad256); download [ZIP](https://github.com/AnasBedr/Game2Sim/archive/281613dc5e30a441b4449e6ae356c62a704ad256.zip). Original recorded simulator state is compressed with XZ and checked against the manifest; the archive has no game assets or meshes.
+Run `bash env/setup_models.sh` from this folder to fetch all four pinned model directories at the pinned commit. Their native license files remain in the downloaded tree. Downloads and recordings are ignored by Git. No material was extracted from the game.
+
+Complete seed-by-robot simulator trajectory archive: [recordings at pinned evidence commit](https://github.com/AnasBedr/Game2Sim/tree/59b85673321fdc809d163d06144f3d97d8ff3263/recordings/fanuc), [manifest and SHA-256 hashes](https://github.com/AnasBedr/Game2Sim/blob/59b85673321fdc809d163d06144f3d97d8ff3263/manifest.json).

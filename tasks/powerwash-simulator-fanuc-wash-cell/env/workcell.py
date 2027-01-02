@@ -7,6 +7,9 @@ from scipy.spatial.transform import Rotation
 from PIL import Image
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'downloads'/'menagerie'
+ROBOT='ur10e' if ROOT.name.endswith('-ur10e') else 'ur5e' if ROOT.name.endswith('-ur5e') else 'fanuc'
+ARM_FOLDER={'fanuc':'fanuc_crx5ia','ur5e':'universal_robots_ur5e','ur10e':'universal_robots_ur10e'}[ROBOT]
+ARM_XML={'fanuc':'crx5ia.xml','ur5e':'ur5e.xml','ur10e':'ur10e.xml'}[ROBOT]
 
 def add(parent,tag,**attrs):
     return ET.SubElement(parent,tag,{k:str(v) for k,v in attrs.items()})
@@ -20,10 +23,10 @@ def layout(seed):
 
 def model_xml(seed=0, visual=True):
     L=layout(seed)
-    r=ET.parse(ASSETS/'fanuc_crx5ia/crx5ia.xml').getroot()
+    r=ET.parse(ASSETS/ARM_FOLDER/ARM_XML).getroot()
     g=ET.parse(ASSETS/'robotiq_2f85/2f85.xml').getroot()
     # Keep the upstream articulated geometry and actuators; namespace gripper defaults/assets.
-    for section,folder,root in [('arm','fanuc_crx5ia',r),('grip','robotiq_2f85',g)]:
+    for section,folder,root in [('arm',ARM_FOLDER,r),('grip','robotiq_2f85',g)]:
         for e in root.iter('mesh'):
             if 'file' in e.attrib:
                 path=ASSETS/folder/'assets'/e.get('file')
@@ -35,9 +38,19 @@ def model_xml(seed=0, visual=True):
         if e.tag=='material' and 'name' in e.attrib:e.set('name','g_'+e.get('name'))
     r.find('default').append(g.find('default/default'))
     for e in g.find('asset'):r.find('asset').append(e)
-    flange=r.find(".//body[@name='J6_link']")
     mount=g.find('worldbody/body')
-    mount.set('pos','0.152 0 0');mount.set('quat','0.70710678 0 0.70710678 0')
+    if ROBOT=='fanuc':
+        flange=r.find(".//body[@name='J6_link']")
+        mount.set('pos','0.152 0 0');mount.set('quat','0.70710678 0 0.70710678 0')
+    else:
+        flange=r.find(".//body[@name='wrist_3_link']")
+        attach=flange.find("site[@name='attachment_site']")
+        mount.set('pos',attach.get('pos'));mount.set('quat',attach.get('quat'))
+        # UR and Robotiq both have a body named base.
+        mount.find("body[@name='base']").set('name','gripper_base')
+        for elt in g.iter():
+            for key in ('body1','body2'):
+                if elt.get(key)=='base':elt.set(key,'gripper_base')
     flange.append(mount)
     for section in ('contact','actuator','equality','tendon'):
         dst=r.find(section)
@@ -86,6 +99,11 @@ def model_xml(seed=0, visual=True):
                 for j,dz in enumerate([-.012,0,.012]):
                     color=f'{rng.uniform(.25,.40):.3f} {rng.uniform(.17,.25):.3f} .10 1'
                     add(world,'geom',name=f'dirt_{side}_{row}_{i}_{j}',type='ellipsoid',pos=f'.888 {y+dy} {z+dz}',size='.0015 .008 .008',rgba=color,contype=0,conaffinity=0,group=2)
+    # A real spring-loaded washer-enable button; it must be depressed by the robot.
+    box('control_housing','.37 -.41 .28','.045 .036 .019',mat='darksteel')
+    switch=add(world,'body',name='washer_switch',pos='.37 -.41 .319')
+    add(switch,'joint',name='washer_switch_travel',type='slide',axis='0 0 -1',range='0 .015',stiffness=110,damping=2,springref=0)
+    add(switch,'geom',name='washer_switch_cap',type='cylinder',size='.024 .009',mass='.03',rgba='.96 .65 .06 1',friction='.8 .01 .001')
     # Stand and a freestanding tool with flat gripping faces, no attachment to the robot.
     box('tool_tray','.47 -.26 .267','.09 .10 .007',mat='darksteel')
     for i,y in enumerate([-.355,-.165]):
@@ -127,7 +145,12 @@ def model_xml(seed=0, visual=True):
 
 def build(seed=0,visual=True):
     m=mj.MjModel.from_xml_string(model_xml(seed,visual));d=mj.MjData(m)
-    d.qpos[:6]=[0,-.35,.7,0,.35,0]
+    if ROBOT=='fanuc':
+        d.qpos[:6]=[0,-.35,.7,0,.35,0]
+    else:
+        d.qpos[:6]=[-1.5708,-1.5708,1.5708,-1.5708,-1.5708,0]
+        mj.mj_forward(m,d)
+        d.qpos[:6]=ik(m,d,np.array([.36,-.23,.55]),np.diag([1,-1,-1]))
     d.ctrl[:6]=d.qpos[:6]
     mj.mj_forward(m,d)
     return m,d
@@ -148,7 +171,10 @@ def ik(m,d,target,rotation):
         tmp.qpos[:6]=q;mj.mj_forward(m,tmp)
         R=tmp.site_xmat[sid].reshape(3,3)
         return np.r_[4*(tmp.site_xpos[sid]-target), Rotation.from_matrix(rotation@R.T).as_rotvec()]
-    guesses=[d.qpos[:6],np.array([-.3,.5,.8,0,-.7,0]),np.array([-.4,1.1,1.1,0,-.6,1.57])]
+    if ROBOT=='fanuc':
+        guesses=[d.qpos[:6],np.array([-.3,.5,.8,0,-.7,0]),np.array([-.4,1.1,1.1,0,-.6,1.57])]
+    else:
+        guesses=[d.qpos[:6],np.array([-1.57,-1.57,1.57,-1.57,-1.57,0]),np.array([0,-1.57,1.57,-1.57,1.57,0]),np.array([0,-1.57,-1.57,-1.57,-1.57,0]),np.array([1.57,-1.57,1.57,-1.57,-1.57,1.57])]
     sols=[least_squares(f,np.clip(q,lo+1e-6,hi-1e-6),bounds=(lo,hi),max_nfev=150) for q in guesses]
     best=min(sols,key=lambda x:np.linalg.norm(x.fun)+.001*np.linalg.norm(x.x-d.qpos[:6]))
     if np.linalg.norm(best.fun)>0.01:raise RuntimeError(f'IK residual {best.fun}')
@@ -169,3 +195,15 @@ def render(m,d,path,camera):
         opt=mj.MjvOption();opt.geomgroup[3]=0;opt.sitegroup[:]=0
         renderer.update_scene(d,camera=camera,scene_option=opt)
         Image.fromarray(renderer.render()).save(path)
+
+def switch_pressed(m,d):
+    """Require measurable switch displacement AND simultaneous robot contact."""
+    travel=float(d.joint('washer_switch_travel').qpos[0])
+    if travel<.009:return False
+    cap=m.geom('washer_switch_cap').id
+    excluded={0,m.body('nozzle').id,m.body('washer_switch').id}
+    return any(
+        (c.geom1==cap and m.geom_bodyid[c.geom2] not in excluded) or
+        (c.geom2==cap and m.geom_bodyid[c.geom1] not in excluded)
+        for c in d.contact
+    )

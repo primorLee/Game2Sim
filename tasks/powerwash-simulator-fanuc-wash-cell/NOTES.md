@@ -1,11 +1,9 @@
 # Work notes
 
-First-corner preview available. The user chose FANUC. A real-model fixed base is a scope adaptation, not yet confirmed by the maintainer. All benchmark-specific sizes, angles, times and scoring are identified in RULES.md.
+This revision addresses the January 2 PR #100 review. The FANUC, UR5e and UR10e use the same physical workcell, original game-inspired adaptation, target grid, four trial conditions and 16 seeded layouts. Each real arm uses its native geometry, joints and actuators, with the pinned Robotiq 2F-85 gripper. The only robot-specific changes are flange mounting, initial configuration and IK start guesses.
 
-The initial physical feasibility study used the published FANUC + Robotiq models in MuJoCo. Physical lift measured 0.1401–0.1408 m over 16 layouts. Direct cross-fixture transfer caused the nozzle to drop; retracting to x=0.29 m before lateral movement resolved it. Using the same aim controller from the initial side leaves the far-side spray obstructed. A geometric ablation permits rays through the obstruction to isolate that mechanism. These are simulated results, not claims about actual hardware.
+Earlier FANUC development: direct cross-fixture transfer caused a dropped nozzle; retracting to x=0.29 m before lateral relocation resolved it. The deliberate losing reference does not relocate to the far side. The tested geometric ablation changes only the line-of-sight gate. The added switch is a contact-actuated mechanism, not a direct toggle or grasping/placing operation.
 
-Remaining before ready-for-review submission: obtain required first-corner and fixed-base scope review, ensure hosted checks execute and contributor verifies work record/AI disclosure. Do not present prototype replay as a real-machine or original-game comparison.
+No original-game data or assets were extracted; no original-game execution or real hardware test was conducted. No claim of exact original-level recreation, fluid simulation, pressure equivalence, or learned-policy evaluation is made. The reporter must verify the contribution record and authorize publication before checking the relevant boxes.
 
-Additional numerical sensitivity check: on seed 0, halving the physics step from 2 ms to 1 ms gave the same completion and cell counts for all four conditions (54, 27, 54, 0), with zero monitored fixture contacts. Compared seed-0 original preview replay frames with official-run telemetry: all 690 winning and 576 losing frames were identical.
-
-Full 20 Hz simulator evidence published separately: [64 recorded trials](https://github.com/AnasBedr/Game2Sim/tree/281613dc5e30a441b4449e6ae356c62a704ad256), immutable commit `281613dc5e30a441b4449e6ae356c62a704ad256`.
+All 64 official trials for this robot returned the required outcome (16 wins, 16 losses, 16 rule-off wins, 16 shortcut failures); no reported fixture contacts or timeouts. Each 20 Hz recording for the 48 enabled conditions contains one physical-contact washer-enable event. The full 49-file public evidence archive is [here](https://github.com/AnasBedr/Game2Sim/tree/59b85673321fdc809d163d06144f3d97d8ff3263).

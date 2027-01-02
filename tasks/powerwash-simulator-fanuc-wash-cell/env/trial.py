@@ -17,10 +17,13 @@ def run(plan,seed,rules_off=()):
     from env.detect import grip_contact,spray
     from policies import plans
     game=Game(rules_off);m,d=w.build(seed);L=w.layout(seed)
-    frames=[];raw=[];coverage=np.zeros(m.ngeom);violations=set();action=['settle']
+    frames=[];raw=[];coverage=np.zeros(m.ngeom);violations=set();action=['settle']; selected=[False]
     output=pathlib.Path(__file__).resolve().parents[1]/'recordings'
     # Record physical state, with the rendering disabled during trials.
     def record(m,d):
+        if not selected[0] and w.switch_pressed(m,d):
+            selected[0]=True;game.seconds=float(d.time)
+            game.happen('washer_enabled',travel_m=round(float(d.joint('washer_switch_travel').qpos[0]),5),physical_contact=True)
         for c in d.contact:
             a,b=int(c.geom1),int(c.geom2)
             for g,h in [(a,b),(b,a)]:
@@ -31,7 +34,7 @@ def run(plan,seed,rules_off=()):
             frames.append({'time':round(d.time,4),'qpos':d.qpos.tolist(),'qvel':d.qvel.tolist(),'ctrl':d.ctrl.tolist(),
                 'body_pos':d.xpos.tolist(),'body_quat':d.xquat.tolist(),'camera_pos':d.cam_xpos.tolist(),'camera_mat':d.cam_xmat.tolist(),
                 'contacts':[[int(c.geom1),int(c.geom2),float(c.dist)] for c in d.contact],
-                'cleaned':[m.geom(i).name for i in np.flatnonzero(coverage>=.14)],'held':bool(grip_contact(m,d)),'action':action[0]})
+                'cleaned':[m.geom(i).name for i in np.flatnonzero(coverage>=.14)],'held':bool(grip_contact(m,d)),'action':action[0],'washer_enabled':selected[0]})
     name=getattr(plan,'__name__','custom') if callable(plan) else plan
     w.RECORD=record
     try:
@@ -44,7 +47,7 @@ def run(plan,seed,rules_off=()):
             if act=='grasp':
                 d.ctrl[6]=target;w.settle(m,d,t)
             elif act in ('spray','spray_unheld'):
-                spray(m,d,coverage,'line_of_sight' not in game.off,raw,t)
+                spray(m,d,coverage,'line_of_sight' not in game.off,raw,t,enabled=selected[0])
                 for e in raw:
                     game.seconds=e['time']
                     game.happen('cell_clean',cell=e['cell'],direct=e['direct'],held=e['held'])

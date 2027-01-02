@@ -8,6 +8,11 @@ def sequence(L,reposition):
     """Yield physical, time-bounded actions; no object state is directly set."""
     x,y=L['tool_x'],L['tool_y'];ys,zs=L['ys'],L['zs']
     R=np.diag([1,-1,-1])
+    yield 'switch_approach',np.array([.37,-.41,.46]),R,3.
+    yield 'grasp',195,None,1.
+    yield 'press_switch',np.array([.37,-.41,.315]),R,2.
+    yield 'switch_retract',np.array([.37,-.41,.46]),R,2.
+    yield 'grasp',0,None,1.
     yield 'approach',np.array([x,y,.48]),R,3.
     yield 'descend',np.array([x,y,.339]),R,2.
     yield 'grasp',195,None,1.
