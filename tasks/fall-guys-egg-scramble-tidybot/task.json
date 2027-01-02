@@ -1,0 +1,19 @@
+{
+  "id": "fall-guys-egg-scramble-tidybot",
+  "game": "Fall Guys",
+  "part": "Collect regular 1-pt white eggs and 5-pt golden eggs from the central pit into the recessed Blue team nest while competing in real time against an autonomous physical Rival Red Raider",
+  "ability": "Awareness of others",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115],
+  "plans": {
+    "win": "counter_rival_scramble",
+    "lose": "ignore_rival_scramble",
+    "shortcut": "fling_eggs_into_nest"
+  },
+  "tested_rule": "rival_raider",
+  "why_no_rule_off": "",
+  "prohibited_events": ["egg_thrown", "egg_shoved_on_floor"],
+  "on_github": {"python": "3.12", "setup": ["pip install --no-cache-dir -r env/requirements.txt"]}
+}

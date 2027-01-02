@@ -36,8 +36,8 @@ For the next person or assistant who works on `fall-guys-egg-scramble`.
 
 ## Open
 
-- Robot 2 counterpart (`tasks/fall-guys-egg-scramble-ur5e-allegro`, Wheeled UR5e + Wonik Allegro 16-DOF dexterous hand) added and verified; a third distinct robot model is queued as the next commit to this PR.
-- See [`tasks/fall-guys-egg-scramble-ur5e-allegro/NOTES.md`](../fall-guys-egg-scramble-ur5e-allegro/NOTES.md#self-audit-10-questions-per-skillsgame2simreferencesreviewmd) for the complete 10-question self-audit (`Level 5 of 5. Pictures 2 of 5. Close to the game: 67%`), 15-row game comparison table, and visual improvement roadmap covering both robots.
+- All 3 distinct robot models are now added and strictly verified in this PR: Robot 1 (`tasks/fall-guys-egg-scramble`, Franka Emika Panda), Robot 2 (`tasks/fall-guys-egg-scramble-ur5e-allegro`, Universal Robots UR5e + Wonik Allegro 16-DOF dexterous hand), and Robot 3 (`tasks/fall-guys-egg-scramble-tidybot`, Stanford TidyBot holonomic base + Kinova Gen3 7-DOF arm + Robotiq 2F-85 gripper).
+- See [`tasks/fall-guys-egg-scramble-tidybot/NOTES.md`](../fall-guys-egg-scramble-tidybot/NOTES.md#self-audit-10-questions-per-skillsgame2simreferencesreviewmd) for the complete 10-question self-audit (`Level 5 of 5. Pictures 2 of 5. Close to the game: 67%`), 15-row game comparison table, and visual improvement roadmap covering all three robots.
 
 ## Failed, and why
 

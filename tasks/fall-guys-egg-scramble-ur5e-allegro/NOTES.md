@@ -36,7 +36,7 @@ For the next person or assistant who works on `fall-guys-egg-scramble-ur5e-alleg
 ## Self-audit (10 questions per `skills/game2sim/references/review.md`)
 
 Level 5 of 5. Pictures 2 of 5. Close to the game: 67% (8 lines kept, 4 changed, 3 missing).
-Robots: (1) Franka Emika Panda 7-DOF arm + 2-finger parallel-jaw gripper on a wheeled base (`tasks/fall-guys-egg-scramble`, all 80 trials played and strictly verified); (2) Universal Robots UR5e 6-DOF arm + Wonik Allegro Right 16-DOF 4-finger dexterous hand on a wheeled base (`tasks/fall-guys-egg-scramble-ur5e-allegro`, all 80 trials played and strictly verified); a third distinct robot model is queued as the next commit to this PR.
+Robots: (1) Franka Emika Panda 7-DOF arm + 2-finger parallel-jaw gripper on a wheeled base (`tasks/fall-guys-egg-scramble`, all 80 trials played and strictly verified); (2) Universal Robots UR5e 6-DOF arm + Wonik Allegro Right 16-DOF 4-finger dexterous hand on a wheeled base (`tasks/fall-guys-egg-scramble-ur5e-allegro`, all 80 trials played and strictly verified); (3) Stanford TidyBot holonomic wheeled base + Kinova Gen3 7-DOF arm + Robotiq 2F-85 2-finger parallel gripper (`tasks/fall-guys-egg-scramble-tidybot`, all 80 trials played and strictly verified).
 What is good: Both robot variants play the complete head-to-head Egg Scramble round under pure MuJoCo 4.2.0 contact physics with zero welds or teleportation, share identical layouts/rules/policies, render all policy views and videos from one live MuJoCo EGL renderer, and cleanly separate awareness-of-others (`win` 16/16 vs `lose` 0/16 vs `lose_rule_off` 16/16 vs `shortcut` 0/16).
 What to change first:
 1. Solid flat-color rigid meshes on eggs, bumper pylons, Rival Red Raider, and rover chassis (`closeup.png`, `robot1_work.png`, `robot2_work.png`) — add procedural surface micro-textures and subtle edge wear/roughness variation to pass Question 6.
@@ -79,10 +79,9 @@ What to change first:
 | 10. Does the model see the same? | Yes | `model_view.png` (`env/agent.py` lines 163–164, `env/sim.py` `render_camera()`) uses the exact same live MuJoCo 4.2.0 EGL renderer for both policy observations and videos, and `wrist_cam` clearly frames the Golden Egg crown right below the hand. |
 
 Faults found:
-- Fewer than three robot models currently play the level (2 models implemented and verified: Franka Panda + UR5e+Allegro; Robot 3 queued as the next commit to this PR).
 - Solid flat-color surfaces on eggs/pylons/rovers, aliased floor shadow edges, and an open skybox void outside the stadium walls (Questions 6, 7, 9 above).
-- Previously counted grasping and placing as kinds of action in Robot 1's v1 README; fixed in both READMEs and the PR form to report only non-pick-and-place action kinds (`driving / dynamic Rival-avoidance` and `pressing`).
-- All other checked faults are clean: zero welds/gluing/teleportation, named real `mujoco_menagerie` robots, single live MuJoCo EGL renderer, real `0.58–3.22 m` procedural seed variation (`scan_layouts.py` 216/216 clean), full 20 Hz `qpos`/`qvel` state recordings for every seed and robot, and fresh code hashes passing `check_task.py --strict`.
+- Previously counted grasping and placing as kinds of action in Robot 1's v1 README; fixed in all three READMEs and the PR form to report only non-pick-and-place actions (`driving`, `dynamic Rival-avoidance yielding`, and `pressing`).
+- All other checked faults are clean: 3 distinct real `mujoco_menagerie` robot models across 2 hand types, zero welds/gluing/teleportation, single live MuJoCo EGL renderer, real `0.58–3.22 m` procedural seed variation (`scan_layouts.py` 216/216 clean), full 20 Hz `qpos`/`qvel` state recordings for every seed and robot, and fresh code hashes passing `check_task.py --strict`.
 
 Missing in the table of `RULES.md`:
 - `RULES.md` "Kept, changed, left out" summarizes the level into 8 consolidated rows (`3` kept, `3` changed, `2` left out) and omits explicit separate rows for the foam bumper pylons, LED scoreboard arches, and 3-team-to-2-team qualification shift (all documented in `RULES.md` narrative sections and itemized in the 15-row table above).
