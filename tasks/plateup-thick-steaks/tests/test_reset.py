@@ -491,6 +491,14 @@ class Model(unittest.TestCase):
         self.assertEqual(tools.call("hand", forward=3, height=1), "out of reach")
         self.assertIn("outside", tools.call("drive", x=5, y=0, yaw=0))
 
+    def test_a_model_washes_a_dish(self):
+        tools = self.tools()
+        self.assertEqual(tools.state()["dirty_dishes"], [2, 3])
+        self.assertIn("not possible", tools.call("wash", dish=0))
+        self.assertIn("do not fit", tools.call("wash", dish=4))
+        self.assertEqual(tools.call("wash", dish=3), "done")
+        self.assertEqual(tools.state()["dirty_dishes"], [2])
+
     def test_bad_calls_move_nothing(self):
         tools, nan, far = self.tools(), float("nan"), float("inf")
         for tool, given in (("drive", {"x": nan, "y": 0, "yaw": 0}), ("drive", {"x": 0, "y": 0, "yaw": far}), ("hand", {"forward": nan, "height": 1}), ("hand", {"forward": 0.5, "height": 1, "lean": nan}),
