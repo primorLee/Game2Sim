@@ -15,7 +15,7 @@ A contribution is one part of a video game, such as one level, rebuilt as a robo
 - **Computer.** A laptop is enough for MuJoCo and other simulators that run on the CPU. Isaac Lab needs an NVIDIA RTX graphics card to take pictures, and trials without pictures can run on the CPU, as those of [`repo-arctic-station`](tasks/repo-arctic-station) do. If you have such a card, we recommend Isaac Sim. You can also use the simulator you know, as long as a reviewer can install it for free.
 - **Training.** You do not have to train a policy. Scripted plans are enough.
 - **The game.** You have to know how it plays, from your own copy or from recordings.
-- **An assistant.** The Skill is written for Claude Code, Codex, and similar tools. Let it work by itself, and give it a video of the level to rebuild. This works better than a long prompt. You can also follow the pages by hand.
+- **An assistant.** The Skill is written for Claude Code, Codex, and similar tools. Let it work by itself, and give it a video of the level to rebuild, above all if you use Codex. This works better than a long prompt. In Claude Code, we recommend [ultracode mode](README.md#use-the-game2sim-skill). You can also follow the pages by hand.
 - **Questions.** Look at the [questions and answers](https://game2sim.com/qa/) first, and ask the rest in the [discussions](https://github.com/primorLee/Game2Sim/discussions). For private matters, write to [lwz2077950009@outlook.com](mailto:lwz2077950009@outlook.com).
 
 ## 1. Claim one part of a game
@@ -64,7 +64,7 @@ State the units, and keep the score of the game apart from any score you add. Le
 The newest version of this list applies to every task that is not merged yet. We look at two things first: how close the level is to the game, and how real the pictures look. [Ten questions](skills/game2sim/references/review.md#the-ten-questions) measure both. A task that stays close to its game is rarely a bad one, because the games themselves are good.
 
 - **Level.** Somebody who knows the game recognizes the level without reading the title. Keep its areas, its obstacles, its goals, and the way it gives and takes points, and show the score on the screen. Build a complete level if you can, from its start to its end. Follow its structure, and [make everything that is seen yourself](skills/game2sim/references/scene.md#assets), without files from the game.
-- **Length.** In every trial, the winning plan completes at least five scored sub-goals and uses at least three kinds of action. A scored sub-goal is an event that the rules of the game score or that brings the level closer to its end, such as a delivered item, a served dish, or an opened door. Each time it happens counts. Kinds of action are, for example, driving, pushing, pulling, opening, pressing, pouring, cutting, wiping, climbing, and handing over. Grasping something and putting it down do not count. The README names both numbers. A task of basic manipulation may be shorter, and it earns half the [points](AUTHORSHIP.md#points).
+- **Length.** In every trial, the winning plan completes at least five scored sub-goals and uses at least three kinds of action. A scored sub-goal is an event that the rules of the game score or that brings the level closer to its end, such as a delivered item, a served dish, or an opened door. Each time it happens counts. Kinds of action are, for example, driving, pushing, pulling, opening, pressing, pouring, cutting, wiping, climbing, and handing over. Simple grasping and placing do not count. The README names both numbers. A task of basic manipulation may be shorter, and it earns half the [points](AUTHORSHIP.md#points).
 - **Seeds.** At least 16, declared in `task.json`.
 - **Three robots.** At least three robots of different models play the level, such as a Franka Panda, a TianJi Marvin, and a UR5e. Each of them plays every trial without the others, with the same rules and the same seeds. The same arm on another base or with another hand is still one model. Every robot gets [a task folder of its own](skills/game2sim/references/robot.md#three-robots).
 - **Robots that exist.** Each one exists and has a model name: a robot arm, a wheeled robot, or a humanoid, with a gripper or a dexterous hand. Franka Panda, Stretch 3, TIAGo, and Unitree G1 are examples. We do not accept a gantry or a robot of your own design. [Step 2 of the Skill](skills/game2sim/references/robot.md#use-a-robot-that-exists) says where to find models.
@@ -125,7 +125,15 @@ Basic manipulation has no losing plan, so say in `task.json`, under `why_no_rule
 
 Open a draft pull request from your fork to `main` as soon as your environment can be reset on another computer, and link the proposal. The automatic check stays red until the folder is complete, and that is fine for a draft.
 
-The folders of all robots go into the same pull request. Answer every line of its form. Before a person looks at a task, an AI reads this form together with your pictures, videos, and code, and answers the [ten questions](skills/game2sim/references/review.md#the-ten-questions). Do the same check yourself first. Tell your assistant: "Use the Game2Sim Skill to check my task."
+The folders of all robots go into the same pull request. Answer every line of its form. Once the pull request is no longer a draft, an automatic comment names the lines that still need an answer. Before a person looks at a task, an AI reads this form together with your pictures, videos, and code, and answers the [ten questions](skills/game2sim/references/review.md#the-ten-questions).
+
+Do the same check yourself first. Get the newest rules and the newest Skill into your branch:
+
+```bash
+git pull --no-rebase --no-edit https://github.com/primorLee/Game2Sim.git main
+```
+
+Then tell your assistant: "Use the Game2Sim Skill to check my task."
 
 When `check_task.py` reports no problem, mark the pull request as ready for review. This is the moment that counts if another team builds the same part. If a check does not pass, you can still ask for a review, as long as the README names the check and gives the reason. Files over 10 MB go into [a dataset](#large-files), not into the pull request.
 
