@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from env.layout import Z
 from env.optics import render as sample_light
+from env.plots import indicate
 from env.scene import build
 
 NAVY = "#11292b"
@@ -27,6 +28,38 @@ def font(size):
         except OSError:
             pass
     return ImageFont.load_default(size)
+
+
+def visit_marks(image, model, state, events, seconds):
+    """Anchor the visit receipt to each bed in the row camera, not to the policy pixels."""
+    visit = next(e for e in events if e["event"] == "visit")
+    age = seconds - visit["t"]
+    if not 0 <= age < 2.8:
+        return
+    cam = state.cam("row")
+    focal = image.height / (2 * np.tan(np.deg2rad(model.cam("row").fovy[0]) / 2))
+    draw = ImageDraw.Draw(image)
+    for i in range(5):
+        target = state.body(f"bed{i}").xpos + [0, 0, 0.018]
+        x, y, z = cam.xmat.reshape(3, 3).T @ (target - cam.xpos)
+        cx = image.width / 2 - x * focal / z
+        cy = image.height / 2 + y * focal / z + 38 - 13 * min(1, age / 0.4)
+        lost = i in visit["exposed"]
+        color = "#a03421" if lost else "#0c593c"
+        outline = "#ffddab" if lost else LIME
+        draw.polygon(
+            [(cx - 8, cy - 15), (cx + 8, cy - 15), (cx, cy - 24)], fill=outline
+        )
+        draw.rounded_rectangle(
+            (cx - 38, cy - 16, cx + 38, cy + 16),
+            radius=12,
+            fill=color,
+            outline=outline,
+            width=2,
+        )
+        draw.text(
+            (cx, cy), "-1" if lost else "SAFE", font=font(18), fill="white", anchor="mm"
+        )
 
 
 def panel(image, small, plan, seed, sample, events):
@@ -156,6 +189,14 @@ def render(plan, seed, preview):
         try:
             for i, tick in enumerate(ticks):
                 d.qpos[:] = poses[i]
+
+                shown = [e for e in events if e["t"] <= tick / 100]
+                indicate(
+                    model,
+                    units[i],
+                    {e["plot"] for e in shown if e["event"] == "harvest"},
+                    {e["plot"] for e in shown if e["event"] == "delivery"},
+                )
                 mj.mj_forward(model, d)
                 row.update_scene(d, camera="row")
                 robot.update_scene(d, camera="robot")
@@ -167,6 +208,7 @@ def render(plan, seed, preview):
                     (tick / 100, scores[i], actions[i], units[i], data["beds"][:, 2]),
                     events,
                 )
+                visit_marks(frame, model, d, events, tick / 100)
                 writer.send(frame.tobytes())
                 if i in indices:
                     n = indices.index(i)

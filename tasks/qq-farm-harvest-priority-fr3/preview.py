@@ -1,10 +1,10 @@
 """Render recorded poses from the first actual pickup on evaluation seed 6."""
 
 import argparse
-import numpy as np
 from pathlib import Path
 
 import mujoco as mj
+import numpy as np
 from PIL import Image
 
 from env.layout import OFFSET, X, Z, layout
@@ -34,6 +34,13 @@ def main():
     y = s.beds[2][0]
     target = (X, y - OFFSET, Z + 0.101)
     with np.load("dataset/win-6.npz", allow_pickle=False) as data:
+        import json
+
+        from env.plots import indicate
+
+        events = json.loads(str(data["events"]))
+        ticks = data["tick"]
+        yields = data["units"]
         poses = data["qpos"]
         high = poses[:, m.jnt_qposadr[m.body("crop2").jntadr[0]] + 2] > Z + 0.16
         lifted = int(np.flatnonzero(high & data["bilateral"][:, 2])[0])
@@ -50,6 +57,13 @@ def main():
         ]:
             # Vine and start show reset. The four work views share one sample.
             d.qpos[:] = poses[0 if name in ("vine", "start", "greenhouse") else lifted]
+            at = 0 if name in ("vine", "start", "greenhouse") else lifted
+            picked = {
+                e["plot"]
+                for e in events
+                if e["event"] == "harvest" and e["t"] <= ticks[at] / 100
+            }
+            indicate(m, yields[at], picked, set())
             mj.mj_forward(m, d)
             r.update_scene(d, camera=camera)
             frame = render(r, args.samples)

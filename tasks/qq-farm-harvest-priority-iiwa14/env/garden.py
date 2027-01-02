@@ -183,6 +183,9 @@ def decorate(root, beds):
         fruit.find("geom").set("rgba", "0 0 0 0")
         plants.fruit(fruit, price)
     nursery(world, plants, detail, rng)
+    from env.plots import install
+
+    install(world, assets, detail)
 
 
 def nursery(world, plants, detail, rng):

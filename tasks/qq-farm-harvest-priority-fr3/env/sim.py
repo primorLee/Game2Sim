@@ -132,6 +132,11 @@ class Sim:
             self.renderer = mj.Renderer(self.camera_model, 360, 640)
         self.camera_data.qpos[:] = self.d.qpos
         mj.mj_forward(self.camera_model, self.camera_data)
+        from env.plots import indicate
+
+        indicate(
+            self.camera_model, self.game.units, self.game.picked, self.game.delivered
+        )
         self.renderer.update_scene(self.camera_data, camera="robot")
         return render(self.renderer)
 
