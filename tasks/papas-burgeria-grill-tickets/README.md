@@ -10,8 +10,9 @@
 - Others who helped: none
 - Ability: Time pressure
 - Decision being tested: scheduling grill time across tickets (`interleaved_grill` cooks all three patties in parallel while staging bottom buns; `serial_tickets` finishes one ticket end-to-end before starting the next)
-- Sub-goals and action kinds: 6 scored sub-goals per trial (3 cooked patties + 3 validly served tickets) and 5 action kinds (`drive`, `grasp`, `place`, `flip`, `press`)
+- Sub-goals and action kinds: 6 scored sub-goals per trial (3 cooked patties + 3 validly served tickets) and 3 action kinds without grasping and placing (`drive`, `flip`, `press`)
 - Changes to the rules of the game: fixed 3-ticket shift with per-face cook times scaled to the robot cycle, binary cooked/raw/burned acceptance gate, and a 224 s shift deadline calibrated on dev seeds 16-23; see [RULES.md](RULES.md)
+- Robot folders in this PR: `papas-burgeria-grill-tickets` (Hello Robot Stretch 3, wheeled + parallel gripper), [papas-burgeria-grill-tickets-google-robot](../papas-burgeria-grill-tickets-google-robot/README.md) (Google Robot, wheeled + 2-finger gripper), and [papas-burgeria-grill-tickets-panda-allegro](../papas-burgeria-grill-tickets-panda-allegro/README.md) (Franka Emika Panda + Wonik Allegro Hand, wheeled pedestal + 16-DoF dexterous hand)
 
 ## Environment
 
