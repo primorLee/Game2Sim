@@ -1,6 +1,6 @@
-"""Renders a video from a recording of tools/record.py: the view of a player who stands behind and beside the robot
-and watches what its hand works on, with the robot's own head camera as a small picture in the corner, a close view
-of the inspection pad from above while a passport lies there, and the date, the bulletin, the shift clock, credits,
+"""Renders a video from a recording of tools/record.py: the view of a player who stands in the booth behind the robot
+and sees the desk and the window with the entrants, with the robot's own head camera as a small picture in the corner, a close view
+of the inspection pad from above while a passport lies there and the hand is away, and the date, the bulletin, the shift clock, credits,
 citations, the passport in the booth, the action, the plan, the seed, and the speed factor on the screen.
 
     MUJOCO_GL=egl python tools/render.py recordings/win-0.npz videos/win-0.mp4
@@ -41,11 +41,9 @@ LONGEST_S = 290.0          # of video, below 5 minutes with the two seconds of t
 BEFORE, AFTER = 1.5, 1.5   # s of the trial at 1x before and after a key event
 KEY = {"stamped", "handed_back", "processed_correctly", "citation", "dropped", "stamped_both", "unstamped_accepted",
        "shift_complete", "shift_failed", "booth_closed", "own_time_limit"}
-# the view that follows the work: it looks at the point REACH in front of the base, at WORK_Z, from DISTANCE away,
-# from behind the robot and SIDE degrees to one side. MuJoCo's azimuth is the direction the camera looks in,
-# so azimuth = yaw puts the camera behind the robot
-WORK_Z = 0.95
-DISTANCE, ELEVATION, SIDE = 1.9, -30.0, 35.0
+# the view that follows the work: where the eye stands, and the height at which it looks
+WORK_Z = 1.20
+EYE_X, EYE_SIDE, EYE_Z = -1.02, 0.75, 1.92
 SMOOTH_S = 0.8              # s of the trial: time constant of the low pass on where the camera looks and from where
 PAD_VIEW = (320, 180)       # the close view of the pad, shown while a passport lies on it
 BOLD = ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf")
@@ -71,38 +69,24 @@ def timeline(t0, t1, key_times, fast):
 
 
 class Follow:
-    """A free camera that follows the work of the robot, smoothed over time so that it does not jerk."""
+    """A free camera at the height of a standing person, in the booth behind the robot and to its left. It looks at the
+    work and at the window, and slides along with the robot, smoothed over time so that it does not jerk."""
 
     def __init__(self):
         self.cam = mujoco.MjvCamera()
         self.cam.type = mujoco.mjtCamera.mjCAMERA_FREE
-        self.cam.distance, self.cam.elevation = DISTANCE, ELEVATION
-        self.lookat, self.azimuth, self.side = None, None, 1.0
-
-    def _margin(self, lookat, azimuth):
-        """How far the camera would be from the nearest wall, in m."""
-        a, e = math.radians(azimuth), math.radians(ELEVATION)
-        x = lookat[0] - DISTANCE * math.cos(e) * math.cos(a)
-        y = lookat[1] - DISTANCE * math.cos(e) * math.sin(a)
-        x0, x1, y0, y1 = L.ROOM
-        return min(x - x0, x1 - x, y - y0, y1 - y)
+        self.y = None
 
     def update(self, base, dt):
-        x, y, yaw = base
-        work = np.array([x + L.REACH * math.cos(yaw), y + L.REACH * math.sin(yaw), WORK_Z])
-        behind = math.degrees(yaw)
-        # stay on one side, and change side only when the other one is clearly further from the walls
-        if self._margin(work, behind - SIDE * self.side) > self._margin(work, behind + SIDE * self.side) + 0.3:
-            self.side = -self.side
-        want = behind + SIDE * self.side
-        if self.lookat is None:
-            self.lookat, self.azimuth = work, want
-        else:
-            k = 1.0 - math.exp(-dt / SMOOTH_S)
-            self.lookat = self.lookat + (work - self.lookat) * k
-            self.azimuth += ((want - self.azimuth + 180) % 360 - 180) * k
-        self.cam.lookat[:] = self.lookat
-        self.cam.azimuth = self.azimuth
+        y = float(base[1])
+        self.y = y if self.y is None else self.y + (y - self.y) * (1.0 - math.exp(-dt / SMOOTH_S))
+        eye = np.array([EYE_X, min(self.y + EYE_SIDE, L.ROOM[3] - 0.1), EYE_Z])
+        at = np.array([L.TARGET_X + 0.12, self.y - 0.03, WORK_Z])
+        d = at - eye
+        self.cam.lookat[:] = at
+        self.cam.distance = float(np.linalg.norm(d))
+        self.cam.azimuth = math.degrees(math.atan2(d[1], d[0]))
+        self.cam.elevation = math.degrees(math.asin(d[2] / self.cam.distance))
         return self.cam
 
 
@@ -110,7 +94,7 @@ def pad_camera():
     cam = mujoco.MjvCamera()
     cam.type = mujoco.mjtCamera.mjCAMERA_FREE
     cam.lookat[:] = (L.PAD[0], L.PAD[1], L.COUNTER_Z)
-    cam.distance, cam.elevation, cam.azimuth = 0.42, -70.0, 180.0
+    cam.distance, cam.elevation, cam.azimuth = 0.15, -72.0, 90.0
     return cam
 
 
@@ -127,6 +111,7 @@ def main(src, dst, view="track", stills=()):
     lay = L.plan(meta["seed"])
     model = W.model(lay, look=True)
     data = mujoco.MjData(model)
+    model.vis.global_.fovy = 60        # of the free cameras
     main_r, pip_r = mujoco.Renderer(model, H_, W_), mujoco.Renderer(model, PIP[1], PIP[0])
     pad_r = mujoco.Renderer(model, PAD_VIEW[1], PAD_VIEW[0])
     pad_cam = pad_camera()
@@ -169,6 +154,10 @@ def main(src, dst, view="track", stills=()):
         frame.paste(Image.fromarray(pip_r.render()), (W_ - PIP[0] - 16, H_ - PIP[1] - 16))
         on_pad = [o for o, p in zip(objects, rec["obj_pos"][i]) if o.startswith("passport")
                   and abs(p[0] - L.PAD[0]) < L.PAD[2] + 0.03 and abs(p[1] - L.PAD[1]) < L.PAD[3] + 0.03 and p[2] < L.COUNTER_Z + 0.2]
+        # the hand would fill this close view, so it shows the page only while the hand is away
+        hand = data.xpos[model.body(R.HAND).id]
+        if math.hypot(hand[0] - L.PAD[0], hand[1] - L.PAD[1]) < 0.20:
+            on_pad = []
         gx, gy = W_ - PAD_VIEW[0] - 16, 156
         if on_pad:
             pad_r.update_scene(data, camera=pad_cam, scene_option=opt)

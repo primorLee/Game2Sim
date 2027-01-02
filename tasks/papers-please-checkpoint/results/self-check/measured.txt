@@ -1,0 +1,67 @@
+$ python results/self-check/probe.py
+stamp bar, pulled at with 1.0 N for 1.5 s: out 1 mm
+stamp bar, pulled at with 2.0 N for 1.5 s: out 4 mm
+stamp bar, pulled at with 4.0 N for 1.5 s: out 170 mm
+stamp bar, pushed back with 5 N: out -0 mm
+entrant 0, pushed with 200 N for 1 s: moved 0.31 m, stands 0.00 m from the place again after 3 s
+rulebook, lifted with 12 N for 0.25 s: 109 mm high, then falls and lies 0.00 mm from its first height
+rulebook, pushed with 14 N for 0.5 s: 723 mm
+passport in the tray, its end lifted with 0.35 N: bends 8 degrees at a hinge
+and flat again after 1.5 s: 1.3 degrees
+18 rays from the booth through the window hit first: {'glass': 16, 'window bar': 2}
+
+$ python results/self-check/armgap.py ../papers-please-checkpoint
+arm/link0                              median   0.0  95%   0.0  most   0.0
+arm/link1                              median   0.0  95%   0.0  most   0.0
+arm/link2                              median   0.0  95%   0.0  most   0.1
+arm/link3                              median   0.0  95%   0.0  most   0.2
+arm/link4                              median   0.0  95%   0.0  most   0.1
+arm/link5                              median   0.0  95%   1.6  most   3.7
+arm/link6                              median   0.0  95%   0.0  most   0.4
+arm/link7                              median   0.0  95%   0.0  most   0.0
+arm/hand                               median   0.0  95%   0.0  most   0.0
+arm/left_finger                        median   0.0  95%   0.0  most   0.3
+arm/right_finger                       median   0.0  95%   0.0  most   0.3
+
+$ python results/self-check/armgap.py ../papers-please-checkpoint-ur5e
+arm/wrist_1_link                       median   0.0  95%   5.0  most   8.5
+arm/wrist_2_link                       median   0.0  95%   5.1  most   8.5
+arm/wrist_3_link                       median   0.0  95%   1.4  most   3.1
+arm/grip/base_mount                    median   0.0  95%   0.0  most   0.0
+arm/grip/base                          median   0.0  95%   0.0  most   0.0
+arm/grip/right_driver                  median   0.0  95%   0.0  most   0.0
+arm/grip/right_coupler                 median   0.0  95%   0.0  most   0.0
+arm/grip/right_spring_link             median   0.0  95%   0.0  most   0.0
+arm/grip/right_follower                median   0.0  95%   0.0  most   0.0
+arm/grip/right_pad                     median   0.0  95%   0.0  most   0.0
+arm/grip/right_silicone_pad            median   0.0  95%   0.0  most   0.0
+arm/grip/left_driver                   median   0.0  95%   0.0  most   0.0
+arm/grip/left_coupler                  median   0.0  95%   0.0  most   0.2
+arm/grip/left_spring_link              median   0.0  95%   0.0  most   0.0
+arm/grip/left_follower                 median   0.0  95%   0.0  most   0.0
+arm/grip/left_pad                      median   0.0  95%   0.0  most   0.0
+arm/grip/left_silicone_pad             median   0.0  95%   0.0  most   0.0
+
+$ python results/self-check/armgap.py ../papers-please-checkpoint-gen3
+arm/base_link                          median   0.0  95%   0.0  most   0.0
+arm/shoulder_link                      median   0.0  95%   0.0  most   0.0
+arm/half_arm_1_link                    median   0.0  95%   0.0  most   0.0
+arm/half_arm_2_link                    median   0.0  95%   0.0  most   0.0
+arm/forearm_link                       median   0.0  95%   0.0  most   0.0
+arm/spherical_wrist_1_link             median   0.0  95%   0.0  most   0.0
+arm/spherical_wrist_2_link             median   0.0  95%   0.0  most   0.0
+arm/bracelet_link                      median   0.0  95%   0.0  most   0.0
+arm/grip/base_mount                    median   0.0  95%   0.0  most   0.0
+arm/grip/base                          median   0.0  95%   0.0  most   0.0
+arm/grip/right_driver                  median   0.0  95%   0.0  most   0.0
+arm/grip/right_coupler                 median   0.0  95%   0.0  most   0.0
+arm/grip/right_spring_link             median   0.0  95%   0.0  most   0.0
+arm/grip/right_follower                median   0.0  95%   0.0  most   0.0
+arm/grip/right_pad                     median   0.0  95%   0.0  most   0.0
+arm/grip/right_silicone_pad            median   0.0  95%   0.0  most   0.0
+arm/grip/left_driver                   median   0.0  95%   0.0  most   0.0
+arm/grip/left_coupler                  median   0.0  95%   0.0  most   0.0
+arm/grip/left_spring_link              median   0.0  95%   0.0  most   0.0
+arm/grip/left_follower                 median   0.0  95%   0.0  most   0.0
+arm/grip/left_pad                      median   0.0  95%   0.0  most   0.0
+arm/grip/left_silicone_pad             median   0.0  95%   0.0  most   0.0

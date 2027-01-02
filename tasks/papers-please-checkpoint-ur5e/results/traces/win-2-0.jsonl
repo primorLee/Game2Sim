@@ -1,61 +1,74 @@
 {"t": 0.01, "event": "arrived", "entrant": 0, "score": 0}
-{"t": 6.96, "event": "picked_up", "thing": "passport0", "score": 0}
-{"t": 12.0, "event": "put_down", "thing": "passport0", "at": [0.151, 0.2, 0.923], "score": 0}
-{"t": 21.5, "event": "picked_up", "thing": "stamp_approve", "score": 0}
-{"t": 26.46, "event": "stamped", "entrant": 0, "stamp": "approve", "score": 0}
-{"t": 32.87, "event": "put_down", "thing": "stamp_approve", "at": [0.148, -0.104, 0.902], "score": 0}
-{"t": 42.29, "event": "picked_up", "thing": "passport0", "score": 0}
-{"t": 48.26, "event": "put_down", "thing": "passport0", "at": [0.15, -0.58, 0.927], "score": 0}
-{"t": 49.08, "event": "handed_back", "entrant": 0, "score": 0}
-{"t": 49.08, "event": "processed_correctly", "entrant": 0, "stamp": "approve", "credits": 5, "score": 1}
-{"t": 50.08, "event": "arrived", "entrant": 1, "score": 1}
-{"t": 61.39, "event": "picked_up", "thing": "passport1", "score": 1}
-{"t": 66.43, "event": "put_down", "thing": "passport1", "at": [0.15, 0.2, 0.923], "score": 1}
-{"t": 76.44, "event": "picked_up", "thing": "stamp_deny", "score": 1}
-{"t": 81.92, "event": "stamped", "entrant": 1, "stamp": "deny", "score": 1}
-{"t": 88.85, "event": "put_down", "thing": "stamp_deny", "at": [0.146, -0.297, 0.902], "score": 1}
-{"t": 98.79, "event": "picked_up", "thing": "passport1", "score": 1}
-{"t": 104.76, "event": "put_down", "thing": "passport1", "at": [0.15, -0.58, 0.927], "score": 1}
-{"t": 105.58, "event": "handed_back", "entrant": 1, "score": 1}
-{"t": 105.58, "event": "processed_correctly", "entrant": 1, "stamp": "deny", "credits": 10, "score": 2}
-{"t": 106.58, "event": "arrived", "entrant": 2, "score": 2}
-{"t": 117.94, "event": "picked_up", "thing": "passport2", "score": 2}
-{"t": 122.98, "event": "put_down", "thing": "passport2", "at": [0.151, 0.2, 0.923], "score": 2}
-{"t": 132.47, "event": "picked_up", "thing": "stamp_approve", "score": 2}
-{"t": 137.43, "event": "stamped", "entrant": 2, "stamp": "approve", "score": 2}
-{"t": 143.84, "event": "put_down", "thing": "stamp_approve", "at": [0.148, -0.104, 0.902], "score": 2}
-{"t": 153.25, "event": "picked_up", "thing": "passport2", "score": 2}
-{"t": 159.22, "event": "put_down", "thing": "passport2", "at": [0.15, -0.58, 0.927], "score": 2}
-{"t": 160.04, "event": "handed_back", "entrant": 2, "score": 2}
-{"t": 160.04, "event": "processed_correctly", "entrant": 2, "stamp": "approve", "credits": 15, "score": 3}
-{"t": 161.04, "event": "arrived", "entrant": 3, "score": 3}
-{"t": 172.35, "event": "picked_up", "thing": "passport3", "score": 3}
-{"t": 177.39, "event": "put_down", "thing": "passport3", "at": [0.15, 0.2, 0.923], "score": 3}
-{"t": 187.4, "event": "picked_up", "thing": "stamp_deny", "score": 3}
-{"t": 192.88, "event": "stamped", "entrant": 3, "stamp": "deny", "score": 3}
-{"t": 199.81, "event": "put_down", "thing": "stamp_deny", "at": [0.146, -0.297, 0.901], "score": 3}
-{"t": 209.74, "event": "picked_up", "thing": "passport3", "score": 3}
-{"t": 215.71, "event": "put_down", "thing": "passport3", "at": [0.15, -0.58, 0.927], "score": 3}
-{"t": 216.53, "event": "handed_back", "entrant": 3, "score": 3}
-{"t": 216.53, "event": "processed_correctly", "entrant": 3, "stamp": "deny", "credits": 20, "score": 4}
-{"t": 217.53, "event": "arrived", "entrant": 4, "score": 4}
-{"t": 228.9, "event": "picked_up", "thing": "passport4", "score": 4}
-{"t": 233.94, "event": "put_down", "thing": "passport4", "at": [0.151, 0.2, 0.923], "score": 4}
-{"t": 243.95, "event": "picked_up", "thing": "stamp_deny", "score": 4}
-{"t": 249.43, "event": "stamped", "entrant": 4, "stamp": "deny", "score": 4}
-{"t": 256.36, "event": "put_down", "thing": "stamp_deny", "at": [0.146, -0.297, 0.901], "score": 4}
-{"t": 266.3, "event": "picked_up", "thing": "passport4", "score": 4}
-{"t": 272.27, "event": "put_down", "thing": "passport4", "at": [0.15, -0.58, 0.927], "score": 4}
-{"t": 273.09, "event": "handed_back", "entrant": 4, "score": 4}
-{"t": 273.09, "event": "processed_correctly", "entrant": 4, "stamp": "deny", "credits": 25, "score": 5}
-{"t": 274.09, "event": "arrived", "entrant": 5, "score": 5}
-{"t": 285.43, "event": "picked_up", "thing": "passport5", "score": 5}
-{"t": 290.47, "event": "put_down", "thing": "passport5", "at": [0.15, 0.2, 0.923], "score": 5}
-{"t": 300.48, "event": "picked_up", "thing": "stamp_deny", "score": 5}
-{"t": 305.96, "event": "stamped", "entrant": 5, "stamp": "deny", "score": 5}
-{"t": 312.89, "event": "put_down", "thing": "stamp_deny", "at": [0.146, -0.297, 0.901], "score": 5}
-{"t": 322.83, "event": "picked_up", "thing": "passport5", "score": 5}
-{"t": 328.8, "event": "put_down", "thing": "passport5", "at": [0.15, -0.58, 0.927], "score": 5}
-{"t": 329.62, "event": "handed_back", "entrant": 5, "score": 5}
-{"t": 329.62, "event": "processed_correctly", "entrant": 5, "stamp": "deny", "credits": 30, "score": 6}
-{"t": 329.62, "event": "shift_complete", "credits": 30, "citations": 0, "score": 6}
+{"t": 7.52, "event": "stamp_bar_open", "score": 0}
+{"t": 18.49, "event": "picked_up", "thing": "passport0", "score": 0}
+{"t": 23.39, "event": "put_down", "thing": "passport0", "at": [0.151, 0.2, 0.914], "score": 0}
+{"t": 32.89, "event": "picked_up", "thing": "stamp_approve", "score": 0}
+{"t": 37.61, "event": "put_down", "thing": "stamp_approve", "at": [0.149, 0.2, 0.918], "score": 0}
+{"t": 37.98, "event": "stamped", "entrant": 0, "stamp": "approve", "score": 0}
+{"t": 39.04, "event": "picked_up", "thing": "stamp_approve", "score": 0}
+{"t": 44.27, "event": "put_down", "thing": "stamp_approve", "at": [0.148, -0.104, 0.91], "score": 0}
+{"t": 53.55, "event": "picked_up", "thing": "passport0", "score": 0}
+{"t": 59.48, "event": "put_down", "thing": "passport0", "at": [0.15, -0.58, 0.918], "score": 0}
+{"t": 60.32, "event": "handed_back", "entrant": 0, "score": 0}
+{"t": 60.32, "event": "processed_correctly", "entrant": 0, "stamp": "approve", "credits": 5, "score": 1}
+{"t": 61.32, "event": "arrived", "entrant": 1, "score": 1}
+{"t": 72.47, "event": "picked_up", "thing": "passport1", "score": 1}
+{"t": 77.37, "event": "put_down", "thing": "passport1", "at": [0.15, 0.2, 0.914], "score": 1}
+{"t": 87.38, "event": "picked_up", "thing": "stamp_deny", "score": 1}
+{"t": 92.62, "event": "put_down", "thing": "stamp_deny", "at": [0.149, 0.2, 0.918], "score": 1}
+{"t": 92.99, "event": "stamped", "entrant": 1, "stamp": "deny", "score": 1}
+{"t": 94.05, "event": "picked_up", "thing": "stamp_deny", "score": 1}
+{"t": 99.8, "event": "put_down", "thing": "stamp_deny", "at": [0.146, -0.297, 0.91], "score": 1}
+{"t": 109.6, "event": "picked_up", "thing": "passport1", "score": 1}
+{"t": 115.53, "event": "put_down", "thing": "passport1", "at": [0.15, -0.58, 0.918], "score": 1}
+{"t": 116.36, "event": "handed_back", "entrant": 1, "score": 1}
+{"t": 116.36, "event": "processed_correctly", "entrant": 1, "stamp": "deny", "credits": 10, "score": 2}
+{"t": 117.36, "event": "arrived", "entrant": 2, "score": 2}
+{"t": 128.57, "event": "picked_up", "thing": "passport2", "score": 2}
+{"t": 133.47, "event": "put_down", "thing": "passport2", "at": [0.151, 0.2, 0.914], "score": 2}
+{"t": 142.97, "event": "picked_up", "thing": "stamp_approve", "score": 2}
+{"t": 147.69, "event": "put_down", "thing": "stamp_approve", "at": [0.149, 0.2, 0.918], "score": 2}
+{"t": 148.06, "event": "stamped", "entrant": 2, "stamp": "approve", "score": 2}
+{"t": 149.12, "event": "picked_up", "thing": "stamp_approve", "score": 2}
+{"t": 154.35, "event": "put_down", "thing": "stamp_approve", "at": [0.148, -0.104, 0.91], "score": 2}
+{"t": 163.63, "event": "picked_up", "thing": "passport2", "score": 2}
+{"t": 169.56, "event": "put_down", "thing": "passport2", "at": [0.15, -0.58, 0.918], "score": 2}
+{"t": 170.4, "event": "handed_back", "entrant": 2, "score": 2}
+{"t": 170.4, "event": "processed_correctly", "entrant": 2, "stamp": "approve", "credits": 15, "score": 3}
+{"t": 171.4, "event": "arrived", "entrant": 3, "score": 3}
+{"t": 182.56, "event": "picked_up", "thing": "passport3", "score": 3}
+{"t": 187.46, "event": "put_down", "thing": "passport3", "at": [0.15, 0.2, 0.914], "score": 3}
+{"t": 197.46, "event": "picked_up", "thing": "stamp_deny", "score": 3}
+{"t": 202.7, "event": "put_down", "thing": "stamp_deny", "at": [0.149, 0.2, 0.918], "score": 3}
+{"t": 203.07, "event": "stamped", "entrant": 3, "stamp": "deny", "score": 3}
+{"t": 204.13, "event": "picked_up", "thing": "stamp_deny", "score": 3}
+{"t": 209.88, "event": "put_down", "thing": "stamp_deny", "at": [0.146, -0.297, 0.91], "score": 3}
+{"t": 219.68, "event": "picked_up", "thing": "passport3", "score": 3}
+{"t": 225.61, "event": "put_down", "thing": "passport3", "at": [0.15, -0.58, 0.918], "score": 3}
+{"t": 226.45, "event": "handed_back", "entrant": 3, "score": 3}
+{"t": 226.45, "event": "processed_correctly", "entrant": 3, "stamp": "deny", "credits": 20, "score": 4}
+{"t": 227.45, "event": "arrived", "entrant": 4, "score": 4}
+{"t": 238.67, "event": "picked_up", "thing": "passport4", "score": 4}
+{"t": 243.57, "event": "put_down", "thing": "passport4", "at": [0.151, 0.2, 0.914], "score": 4}
+{"t": 253.57, "event": "picked_up", "thing": "stamp_deny", "score": 4}
+{"t": 258.81, "event": "put_down", "thing": "stamp_deny", "at": [0.149, 0.2, 0.918], "score": 4}
+{"t": 259.18, "event": "stamped", "entrant": 4, "stamp": "deny", "score": 4}
+{"t": 260.24, "event": "picked_up", "thing": "stamp_deny", "score": 4}
+{"t": 265.99, "event": "put_down", "thing": "stamp_deny", "at": [0.146, -0.297, 0.91], "score": 4}
+{"t": 275.79, "event": "picked_up", "thing": "passport4", "score": 4}
+{"t": 281.72, "event": "put_down", "thing": "passport4", "at": [0.15, -0.58, 0.918], "score": 4}
+{"t": 282.56, "event": "handed_back", "entrant": 4, "score": 4}
+{"t": 282.56, "event": "processed_correctly", "entrant": 4, "stamp": "deny", "credits": 25, "score": 5}
+{"t": 283.56, "event": "arrived", "entrant": 5, "score": 5}
+{"t": 294.76, "event": "picked_up", "thing": "passport5", "score": 5}
+{"t": 299.66, "event": "put_down", "thing": "passport5", "at": [0.15, 0.2, 0.914], "score": 5}
+{"t": 309.67, "event": "picked_up", "thing": "stamp_deny", "score": 5}
+{"t": 314.91, "event": "put_down", "thing": "stamp_deny", "at": [0.149, 0.2, 0.918], "score": 5}
+{"t": 315.28, "event": "stamped", "entrant": 5, "stamp": "deny", "score": 5}
+{"t": 316.34, "event": "picked_up", "thing": "stamp_deny", "score": 5}
+{"t": 322.09, "event": "put_down", "thing": "stamp_deny", "at": [0.146, -0.297, 0.91], "score": 5}
+{"t": 331.89, "event": "picked_up", "thing": "passport5", "score": 5}
+{"t": 337.82, "event": "put_down", "thing": "passport5", "at": [0.15, -0.58, 0.918], "score": 5}
+{"t": 338.65, "event": "handed_back", "entrant": 5, "score": 5}
+{"t": 338.65, "event": "processed_correctly", "entrant": 5, "stamp": "deny", "credits": 30, "score": 6}
+{"t": 338.65, "event": "shift_complete", "credits": 30, "citations": 0, "score": 6}

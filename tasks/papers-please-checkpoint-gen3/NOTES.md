@@ -15,9 +15,9 @@ Written by the assistant on 1 January 2027 and posted as proposal #179. No perso
 
 | Measure | Value | Compared with |
 |---|---|---|
-| Grip width | 85 mm open (Panda 80 mm) | passport 64 mm wide across the fingers, stamp handle 32 mm |
-| Payload | Gen3 4 kg (Panda 3 kg) | passport 0.08 kg, stamp 0.15 kg |
-| Height of the passport | 28 mm | fingers close 12 mm below its top |
+| Grip width | 85 mm open (Panda 80 mm) | passport 70 mm wide across the fingers, stamp handle 32 mm, tab of the stamp bar 16 mm |
+| Payload | Gen3 4 kg (Panda 3 kg) | passport 0.05 kg, stamp 0.15 kg |
+| Height of the passport | 10 mm | the tips of the fingers stop 2.5 mm over the desk and hold 7.5 mm of its edge |
 | Drive speed along the desk | 0.8 m/s at most, 0.5 m/s^2 (own, below the Ridgeback's 1.1 m/s) | 1.13 m from the inbound to the return tray |
 | One entrant from tray to tray, winning plan | about 50 s of simulated time | the shift clock of 480 s |
 | Whole winning shift | about 300 to 330 s of simulated time | 480 s |
@@ -31,7 +31,7 @@ Written by the assistant on 1 January 2027 and posted as proposal #179. No perso
 ## Open
 
 - Open the pages that RULES.md cites, or play, and check the rules marked *source*.
-- Let a model play through `agent/tools.py`, and give `pick` a grasp from the picture in place of the true pose.
+- Give `pick` a grasp from the picture in place of the true pose.
 - More rules of the day and more documents (entry permits, ID cards), so that the rule that decides changes from seed to seed.
 
 ## Failed, and why
@@ -51,3 +51,17 @@ Since 2 January 2027, CONTRIBUTING.md asks for three robot models. The robot now
 - `env/robot.py` imports numpy only where the simulator runs, so that the tests of `check.yml`, which run without numpy, can import `env/world.py`.
 - All three tables have the same outcomes in every condition. The UR5e is about 4 s slower per shift than the Panda and the Gen3, from its carrying pose. The winning plan also completed the new seeds 100 to 115 with each robot. No time factor. Recordings and videos of the three robots were first uploaded as tag `v2` of the dataset; tag `v1` holds those of the Panda alone, from the code before the move to `env/robot.py`.
 - Later on 2 January 2027 the licenses in `env/assets.json` of the UR5e and Gen3 folders were corrected (BSD-3-Clause for the arm, BSD-2-Clause for the 2F-85), which changes the code hash. Their trials were played again and came out the same to the last digit. The recordings and videos of all three robots are tag `v3` of the dataset.
+
+## The self-check of 3 January 2027
+
+What the [self-check](../papers-please-checkpoint/results/self-check.md) found, and what was changed for it. All trials, recordings, and videos were made again, tag `v4` of the dataset.
+
+- The passport was a stiff block of 28 mm. Now it is a booklet of 10 mm that bends, made of five strips with sprung hinges.
+- The look had no contact: glass, window bars, roof, lamp, shelf, rims of the trays, people, and the mast of the robot. Now every visible shape has contact or lies within 1 cm on one that has. The large links of the UR5e touch with their visible shells, because the capsules of Menagerie lie up to 26 mm deeper.
+- The calendar stuck out of the wall like a shelf, so nobody could read it. It stands on the desk now.
+- The people outside were pawns that never moved. Now they walk with motors of limited force.
+- A stamp counted when any part of it touched any passport, also when nobody held it. Now it has to be held upright and pressed with 5 N.
+- The stamp marks were only in the videos. Now every camera sees them from the moment of the stamp.
+- The near plane of the cameras lay at 0.3 m, so the robot saw through its own arm. The camera stands at the left rear corner of the base now.
+- New: the stamp bar, as in the game. Pulling it out is the third kind of action.
+- 30 strips of parked passports made a trial seven times slower. The sleep of MuJoCo (`<flag sleep="enable"/>`) rests what does not move and brought it back to about one minute.
