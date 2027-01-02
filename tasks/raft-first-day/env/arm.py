@@ -15,9 +15,9 @@ READY = {
     "down": (0.0, 0.390, 3.142, -1.098, 0.0, -1.653, 1.571),  # the hand points straight down, 0.48 m in front and 0.72 m high
 }
 LIKED = (0.0, 0.9, 3.142, -1.9, 0.0, 0.4, 1.571)  # the arm keeps close to this one while it works: bent in one plane, with the elbow up. Joint 2 never goes through 0, where the elbow could flip to the side
-AHEAD = {"level": 0.62, "high": 0.70, "down": 0.55}  # m, how far in front of the middle of the base it works in each of these postures
+AHEAD = {"level": 0.62, "high": 0.70, "down": 0.55, "cup": 0.66}  # m, how far in front of the middle of the base it works in each of these postures, and takes the cup from under the spout
 TILT = math.radians(40)  # the hand points this much down when it holds a level tool or cup
-LIFT, FALL = 0.8, (-0.65, 0, -1)  # the share of its full speed at which the arm lifts the hammer, and the way it comes down. Straight down would be half as fast
+LIFT, BLOW, FALL = 0.8, 1.5, (-0.65, 0, -1)  # the share of its full speed at which the arm lifts the hammer, the m/s at which it comes down, and the way it takes. Straight down would be half as fast
 
 
 @functools.lru_cache(1)
@@ -38,6 +38,7 @@ class Arm:
         self.send, self.step_s = send, step_s
         self.fastest, self.lag = np.array(FASTEST), np.array(LAG)
         self.at, self.rest = np.array(READY["folded"]), np.array(LIKED)  # where it should be now, and the posture that it likes
+        self.pace = 1.0  # the share of its full speed for the next blow
         self.send(dict(zip(ARM, self.at)))
 
     def go(self, joints):
@@ -56,7 +57,7 @@ class Arm:
         self.go(self.at)
 
     def wind_up(self, joints, tool, way, far):
-        """Where a blow begins that ends in this posture and goes along `way`, in the eyes of the base. The fastest joint turns by `far` seconds at its full speed. `tool` is the place that hits, as the hand sees it."""
+        """Where a blow begins that ends in this posture and goes along `way`, in the eyes of the base, `far` seconds long. `tool` is the place that hits, as the hand sees it."""
         import mujoco
 
         model, data, q, v, low, high = _body()
@@ -67,12 +68,14 @@ class Arm:
         mujoco.mj_jac(model, data, move, None, data.site_xpos[site] + data.site_xmat[site].reshape(3, 3) @ tool, model.site_bodyid[site])
         J, strong = move[:, v], np.diag(self.fastest ** 2)
         turn = strong @ J.T @ np.linalg.solve(J @ strong @ J.T + 1e-4 * np.eye(3), np.asarray(way))
-        return np.clip(joints - far * turn / max(abs(turn) / self.fastest), low, high)
+        turn = turn / max(abs(turn) / self.fastest)
+        self.pace = min(1.0, BLOW / -(J @ turn)[2])
+        return np.clip(joints - far * self.pace * turn, low, high)
 
     def swing(self, joints, met, over, start_s=0.2):
-        """Like to(), but at full speed at the end. It stops when something is met, or when it has gone this much further than the whole way."""
+        """Like to(), but at the speed of a blow at the end. It stops when something is met, or when it has gone this much further than the whole way."""
         start, way = self.at, joints - self.at
-        top, share, speed = min(self.fastest / np.maximum(1e-9, abs(way))), 0.0, 0.0
+        top, share, speed = self.pace * min(self.fastest / np.maximum(1e-9, abs(way))), 0.0, 0.0
         while share < 1 + over and not met():
             speed = min(top, speed + top * self.step_s / start_s)
             share = min(1 + over, share + 0.97 * speed * self.step_s)
@@ -86,14 +89,15 @@ class Arm:
         self.rest = LIKED + turns * 2 * math.pi
         yield from self.to(goal + turns * 2 * math.pi, pace)
 
-    def solve(self, point, axes, base, start=None, rounds=60):
+    def solve(self, point, axes, base, rounds=60):
         """The joints that bring the hand to a point of the room. The columns of `axes` are where it points, where its left finger is, and where its camera is."""
         import mujoco
+
         model, data, q, v, low, high = _body()
         c, s = math.cos(base[2]), math.sin(base[2])
         home = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])  # as the robot sees it
         goal, want = home @ (np.asarray(point) - (base[0], base[1], 0)), home @ axes
-        joints, site = self.at if start is None else start, model.site("tip").id
+        joints, site = self.at, model.site("tip").id
         move, spin = np.zeros((3, model.nv)), np.zeros((3, model.nv))
         for _ in range(rounds):
             data.qpos[q] = joints
@@ -119,6 +123,7 @@ class Arm:
     def hand(self, base):
         """Where the hand is in the room, and its axes, if the motors have followed."""
         import mujoco
+
         model, data, q, *_ = _body()
         data.qpos[q] = self.at
         mujoco.mj_kinematics(model, data)

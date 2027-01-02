@@ -21,7 +21,7 @@ CANTEEN_Z = 0.64  # the rim of its funnel
 GRILL_Z, BENCH_Z = 0.50, 0.35
 ARMOUR = (0.5, 1.48)  # the middle of a fitted armor plate: along the outer edge, and out from the middle of the raft
 PLATE, NAIL_Y, NAIL = (0.06, 0.25, 0.003), 0.19, 0.045  # half the size of an armor plate, where its two nails are, and how deep they go in
-NAIL_N = 40  # N, how hard the wood holds a nail. To press it in with the hammer, a hand would need a grip of 10 Nm
+NAIL_N = 45  # N, how hard the wood holds a nail. To press it in with the hammer, the grip would have to hold 12 Nm
 CUP_R, CUP_H = 0.045, 0.10
 BARREL_R, BARREL_H, BARREL_X = 0.15, 0.40, 2.20  # and how far from the middle of the raft it drifts by
 CIRCLE = 3.4  # m, the way of the shark around the raft
@@ -139,6 +139,7 @@ def build(plan, look=False):
     legs(grill, "grill", 0.19, 0.19, GRILL_Z - 0.02)
 
     table = stand("grill", "table", *TABLE)
+    spec.add_exclude(bodyname1="table", bodyname2="tile purifier")  # two of its legs stand over there, and it has to sink with its own foundation
     box(table, "table top", [0, 0, TABLE_Z - 0.015], [0.17, 0.31, 0.015])
     legs(table, "table", 0.16, 0.30, TABLE_Z - 0.03)
     table.add_geom(name="canteen", type=ROUND, pos=[0, side * CANTEEN_Y, TABLE_Z + 0.07], size=[0.055, 0.07, 0], rgba=[0.2, 0.5, 0.35, 1], group=hidden)

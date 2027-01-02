@@ -1,8 +1,9 @@
 """The detectors on their own, fed with motions whose result is known."""
 
+import math
 import unittest
 
-from env.detect import Coverage, Held, Hits, Strikes, inside, seen
+from env.detect import Coverage, Held, Hits, Strikes, inside, lies_in, seen, to_water
 
 G = 9.81
 
@@ -82,6 +83,22 @@ class Detectors(unittest.TestCase):
     def test_inside(self):
         self.assertTrue(inside((1, 1), (0, 0), (2, 2)))
         self.assertFalse(inside((1, 3), (0, 0), (2, 2)))
+
+    def test_a_plate_lies_in_its_slot_either_way_round(self):
+        slot, far, turn = (0.5, 1.48, math.pi / 2), 0.07, math.radians(12)
+        for heading in (math.pi / 2, -math.pi / 2, math.pi / 2 + 0.2, 5 * math.pi / 2):
+            self.assertTrue(lies_in((0.45, 1.5, heading), slot, far, turn), heading)
+        self.assertFalse(lies_in((0.5, 1.48, math.pi / 2 + 0.25), slot, far, turn))
+        self.assertFalse(lies_in((0.5, 1.48, 0.0), slot, far, turn))
+        self.assertFalse(lies_in((0.42, 1.48, math.pi / 2), slot, far, turn))
+
+    def test_open_water_is_around_the_deck_and_where_a_part_is_gone(self):
+        self.assertAlmostEqual(to_water((0, 0), 1.6), 1.6)
+        self.assertAlmostEqual(to_water((1.5, 0), 1.6), 0.1)
+        self.assertLess(to_water((1.7, 0), 1.6), 0)
+        gone = [((0, 0), (1.6, 1.6))]
+        self.assertAlmostEqual(to_water((-0.3, 0.5), 1.6, gone), 0.3)
+        self.assertEqual(to_water((0.5, 0.5), 1.6, gone), 0)
 
 
 if __name__ == "__main__":

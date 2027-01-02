@@ -40,10 +40,11 @@ class Barrel:
     """The current takes it past the raft, until the hook has pulled it to the edge. Then it stays there."""
 
     def __init__(self, model, data, plan):
-        self.data, self.plan, self.begins = data, plan, plan["barrel_s"] - (UPSTREAM - HOOK_Y) / plan["barrel_speed"]
+        self.data, self.begins = data, plan["barrel_s"] - (UPSTREAM - HOOK_Y) / plan["barrel_speed"]
         self._q = [model.joint(f"barrel {axis}").qposadr[0] for axis in ("x", "y", "turn")]
         self._v = [model.joint(f"barrel {axis}").dofadr[0] for axis in ("x", "y", "turn")]
         self._drive = [model.actuator(f"barrel {axis}").id for axis in ("x", "y")]
+        self.ask = plan["barrel_speed"] * (1 + model.dof_damping[self._v[1]] / model.actuator_gainprm[self._drive[1], 0])  # the joint brakes a little
         self.caught = False
 
     def place(self):
@@ -59,8 +60,15 @@ class Barrel:
             return True
         if y < -UPSTREAM:
             self.data.qpos[self._q], self.data.qvel[self._v] = 0, 0
-        self.data.ctrl[self._drive[1]] = 0 if self.caught or seconds < self.begins else -self.plan["barrel_speed"]
+        self.data.ctrl[self._drive[1]] = 0 if self.caught or seconds < self.begins else -self.ask
         return False
+
+
+def to_the_end(me, moves):
+    """A plan, and then a robot that stands still, because its motors would go on with the last speed."""
+    yield from moves
+    while True:
+        yield from me.wait(1.0)
 
 
 def run(plan, seed, rules_off=(), watch=None, robot=None):
@@ -68,6 +76,7 @@ def run(plan, seed, rules_off=(), watch=None, robot=None):
     import mujoco
     import numpy as np
 
+    from env.eyes import Eyes
     from env.scene import build
 
     if robot is None:
@@ -80,8 +89,9 @@ def run(plan, seed, rules_off=(), watch=None, robot=None):
     barrel = Barrel(model, data, start)
     game.barrel = barrel.place()
     me = robot(model, data, start, game)
+    me.eyes = Eyes(start, data, game)
     mujoco.mj_forward(model, data)
-    moves = (plan if callable(plan) else getattr(plans, plan))(me)
+    moves = to_the_end(me, (plan if callable(plan) else getattr(plans, plan))(me))
 
     body = {name: model.body(name).id for name in (*THINGS, "potato", "shark")}
     fin = model.body("shark").mocapid[0]
@@ -103,64 +113,67 @@ def run(plan, seed, rules_off=(), watch=None, robot=None):
         data.qvel[v:v + 6] = 0
 
     each, gone = round(CONTROL_S / model.opt.timestep), set()
-    while not game.over and game.seconds < LONGEST_S:
-        next(moves, None)
-        mujoco.mj_step(model, data, nstep=each)
-        game.tick(CONTROL_S)
-        touching = set((whose[data.contact.geom[:, 0]] * whose[data.contact.geom[:, 1]]).tolist())
+    try:
+        while not game.over and game.seconds < LONGEST_S:
+            next(moves)
+            mujoco.mj_step(model, data, nstep=each)
+            game.tick(CONTROL_S)
+            touching = set((whose[data.contact.geom[:, 0]] * whose[data.contact.geom[:, 1]]).tolist())
 
-        # water
-        bottom = data.xpos[body["cup"]]
-        for event, facts in game.water.step(CONTROL_S, bottom.tolist(), (bottom + CUP_H * data.xmat[body["cup"]].reshape(3, 3)[:, 2]).tolist(), game.lost):
-            game.happen(event, **facts)
+            # water
+            bottom = data.xpos[body["cup"]]
+            for event, facts in game.water.step(CONTROL_S, bottom.tolist(), (bottom + CUP_H * data.xmat[body["cup"]].reshape(3, 3)[:, 2]).tolist(), game.lost):
+                game.happen(event, **facts)
 
-        # armor
-        for n in (1, 2):
-            x, y, z = data.xpos[body[f"plate {n}"]]
-            turn = data.xmat[body[f"plate {n}"]].reshape(3, 3)
-            place = (*drawn(start, x, y), start["mirror"] * (math.atan2(turn[1, 0], turn[0, 0]) - turned(start, 0)))
-            flat = abs(z - PLATE[2]) < 0.012 and turn[2, 2] > math.cos(math.radians(8))
-            for tile in TILES:
-                change = lies[n, tile].step(CONTROL_S, flat and tile not in game.lost and lies_in(place, slots[tile], 0.07, math.radians(12)))
+            # armor
+            for n in (1, 2):
+                x, y, z = data.xpos[body[f"plate {n}"]]
+                turn = data.xmat[body[f"plate {n}"]].reshape(3, 3)
+                place = (*drawn(start, x, y), start["mirror"] * (math.atan2(turn[1, 0], turn[0, 0]) - turned(start, 0)))
+                flat = abs(z - PLATE[2]) < 0.012 and turn[2, 2] > math.cos(math.radians(8))
+                for tile in TILES:
+                    change = lies[n, tile].step(CONTROL_S, flat and tile not in game.lost and lies_in(place, slots[tile], 0.07, math.radians(12)))
+                    if change:
+                        game.happen("plate laid" if change == "began" else "plate moved", tile=tile, plate=n)
+            for (n, mark), joint in list(nails.items()):
+                if data.qpos[joint] >= 0.9 * NAIL:
+                    del nails[n, mark]
+                    game.happen("nail in", plate=n, nail=mark)
+
+            # food
+            if barrel.step(game.seconds, HOOK * BARREL in touching):
+                game.happen("barrel in")
+                put_potato(TABLE[0], TABLE[1] + TRAY_Y, TABLE_Z + 0.036)
+            game.barrel = barrel.place()
+            if game.potato in ("raw", "cooked"):
+                x, y = drawn(start, *data.xpos[body["potato"]][:2])
+                z = data.xpos[body["potato"]][2]
+                still = np.linalg.norm(data.qvel[v:v + 3]) < 0.05 and ROBOT * POTATO not in touching
+                change = on_grill.step(CONTROL_S, still and max(abs(x - GRILL[0]), abs(y - GRILL[1])) < 0.2 and 0 < z - GRILL_Z < 0.06)
                 if change:
-                    game.happen("plate laid" if change == "began" else "plate moved", tile=tile, plate=n)
-        for (n, mark), joint in list(nails.items()):
-            if data.qpos[joint] >= 0.9 * NAIL:
-                del nails[n, mark]
-                game.happen("nail in", plate=n, nail=mark)
+                    game.happen("potato on grill" if change == "began" else "potato off grill")
+                if on_dish.step(CONTROL_S, still and math.dist((x, y), (TABLE[0], TABLE[1] + DISH_Y)) < 0.07 and 0 < z - TABLE_Z < 0.06) == "began":
+                    game.happen("potato on dish", potato=game.potato)
+                    if game.potato == "eaten":
+                        put_potato(-0.3, 0.0, DEEP + 0.03)
 
-        # food
-        if barrel.step(game.seconds, HOOK * BARREL in touching):
-            game.happen("barrel in")
-            put_potato(TABLE[0], TABLE[1] + TRAY_Y, TABLE_Z + 0.036)
-        game.barrel = barrel.place()
-        if game.potato in ("raw", "cooked"):
-            x, y = drawn(start, *data.xpos[body["potato"]][:2])
-            z = data.xpos[body["potato"]][2]
-            still = np.linalg.norm(data.qvel[v:v + 3]) < 0.05 and ROBOT * POTATO not in touching
-            change = on_grill.step(CONTROL_S, still and max(abs(x - GRILL[0]), abs(y - GRILL[1])) < 0.2 and 0 < z - GRILL_Z < 0.06)
-            if change:
-                game.happen("potato on grill" if change == "began" else "potato off grill")
-            if on_dish.step(CONTROL_S, still and math.dist((x, y), (TABLE[0], TABLE[1] + DISH_Y)) < 0.07 and 0 < z - TABLE_Z < 0.06) == "began":
-                game.happen("potato on dish", potato=game.potato)
-                if game.potato == "eaten":
-                    put_potato(-0.3, 0.0, DEEP + 0.03)
-
-        # the sea
-        for tile in game.lost:
-            data.eq_active[hold[tile]] = 0
-        for name in THINGS:
-            if name not in gone and data.xpos[body[name]][2] < SUNK:
-                gone.add(name)
-                game.happen("sank", thing=name)
-        if to_water(me.pose()[:2], TILE, [hole(start, tile) for tile in game.lost]) < game.number["edge"]:
-            game.happen("overboard")
-        game.shark.step(CONTROL_S, game)
-        heading = turned(start, game.shark.heading + game.shark.shake) / 2
-        data.mocap_pos[fin] = [*at(start, game.shark.x, game.shark.y), SEA - (0.10 if game.shark.biting else 0.15)]
-        data.mocap_quat[fin] = [math.cos(heading), 0, 0, math.sin(heading)]
-        if watch:
-            watch(model, data, game, me, game.water)
+            # the sea
+            for tile in game.lost:
+                data.eq_active[hold[tile]] = 0
+            for name in THINGS:
+                if name not in gone and data.xpos[body[name]][2] < SUNK:
+                    gone.add(name)
+                    game.happen("sank", thing=name)
+            if to_water(me.pose()[:2], TILE, [hole(start, tile) for tile in game.lost]) < game.number["edge"]:
+                game.happen("overboard")
+            game.shark.step(CONTROL_S, game)
+            heading = turned(start, game.shark.heading + game.shark.shake) / 2
+            data.mocap_pos[fin] = [*at(start, game.shark.x, game.shark.y), SEA - (0.10 if game.shark.biting else 0.15)]
+            data.mocap_quat[fin] = [math.cos(heading), 0, 0, math.sin(heading)]
+            if watch:
+                watch(model, data, game, me, game.water)
+    finally:  # a plan that raises an error closes the renderer too
+        me.eyes.close()
     return {
         "completed": game.completed, "timed_out": game.timed_out, "seconds": game.seconds,
         "source_score": game.score, "start": start, "events": game.events,

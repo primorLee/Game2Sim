@@ -43,8 +43,9 @@ def next_work(me, plates, nails):
     lay = [(n, tile) for n, tile in plates.items() if tile in bare and tile not in game.laid and f"plate {n}" not in game.sunk]
     nail = [tile for tile in bare if tile in game.laid] if nails and "hammer" not in game.sunk else []
     water_on, food_on = there("purifier") and "cup" not in game.sunk, there("grill")
-    ready = water_on and food_on and water.cup >= game.number["full"] and water.kind == "fresh" and not water.tank and game.thirst < 100 - game.number["cup"]
-    empty = water_on and water.left is None and not water.tank and water.basin < game.number["full"] and (water.cup < 0.1 or water.kind == "salt")
+    fresh = water.cup >= game.number["full"] and water.kind == "fresh"
+    ready = water_on and food_on and fresh and not water.tank and game.thirst < 100 - game.number["cup"]
+    empty = water_on and not fresh and water.left is None and not water.tank
     barrel_in = (game.barrel[1] - HOOK_Y) / me.plan["barrel_speed"]  # s until it passes the hook
     hungry_in = game.hunger / 100 * game.number["hunger"]
 
@@ -78,6 +79,8 @@ def next_work(me, plates, nails):
         if not late:
             works.append(("drink", T["drink"] + T["brew"], [("take_cup",), ("pour", "canteen"), *brew]))
         works.append(("drink", T["drink"], [("take_cup",), ("pour", "canteen"), ("set_cup",)]))
+    elif water_on and water.tank and not water.standing:  # the cup has been pushed out from under the spout
+        works.append(("drink", T["drink"], [("take_cup",), ("set_cup",)]))
     if food_on and left.get("barrel", math.inf) < 15:
         works.append(("barrel", left["barrel"] + 2 * T["barrel"], [("take_hook",), ("catch_barrel",), ("put_hook",)]))
     for name, seconds, steps in works:
@@ -109,3 +112,41 @@ def nearest(me):
 def loose(me):
     """The shortcut: like `protect`, but nobody nails the plates down."""
     return day(me, ("purifier", "grill"), nails=False)
+
+
+def by_tools(me):
+    """An example for a model: it plays through env/tools.py and knows only what a model is told."""
+    from env.tools import play
+
+    armor, laid = ("purifier", "grill"), []
+
+    def decide(seen):
+        screen, things, hand = seen.screen, seen.things, seen.self["in the hand"] or ""
+        cup, bare = things["cup"], [tile for tile in laid if tile not in screen["armored"]]
+        if screen["the shark bites"] == seen.self["foundation"]:
+            return "leave", {"foundation": screen["the shark bites"]}
+        if hand == "cup":
+            if cup["full"] > 0.5:
+                return "pour", {"into": "canteen" if cup["water"] == "fresh" else "purifier"}
+            return ("set_cup", {}) if things["purifier works"] or things["clean water waits"] else ("scoop", {})
+        if hand == "hammer":
+            return ("nail", {"foundation": bare[0]}) if bare else ("put_hammer", {})
+        if hand.startswith("plate"):
+            laid.append(armor[int(hand[-1]) - 1])
+            return "lay_plate", {"foundation": laid[-1]}
+        if hand == "hook":
+            return ("put_hook", {}) if things["potato"] else ("catch_barrel", {})
+        if hand == "potato":
+            return ("serve_potato" if things["potato"] == "cooked" else "grill_potato"), {}
+        if things["potato"] == "cooked" or things["potato"] == "raw" and not things["potato is on the grill"]:
+            return "take_potato", {}
+        if not things["potato"] and -0.5 < things["barrel"][1] < 0.3:
+            return "take_hook", {}
+        soon = not things["potato"] and -0.5 < things["barrel"][1] < 1.1  # no time for a round with the cup before the barrel comes
+        if not soon and (cup["full"] > 0.5 and screen["thirst"] < 80 or not (cup["full"] > 0.5 or things["purifier works"] or things["clean water waits"])):
+            return "take_cup", {}
+        if len(laid) < 2:
+            return "take_plate", {"number": len(laid) + 1}
+        return ("take_hammer", {}) if bare else ("wait", {"seconds": 1})
+
+    return play(me, decide)

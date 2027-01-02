@@ -2,20 +2,84 @@
 
 import unittest
 from importlib.util import find_spec
+from pathlib import Path
 
-SIMULATOR = "TODO"  # the name you import, such as mujoco or isaaclab
+SIMULATOR = "mujoco"
+ROBOT = Path(__file__).parent.parent / "downloads/mujoco_menagerie"
 
 
-@unittest.skipUnless(find_spec(SIMULATOR.partition(".")[0]), f"needs {SIMULATOR}")
+@unittest.skipUnless(find_spec(SIMULATOR), f"needs {SIMULATOR}")
+@unittest.skipUnless(ROBOT.exists(), "needs the model of the robot, see ASSETS.md")
 class Reset(unittest.TestCase):
     def test_the_same_seed_gives_the_same_start(self):
-        from env.trial import run  # imported here, so that this file loads without the simulator
+        from env.scene import layout
 
-        # Until the winning plan is written, play "nothing" here. The starts are compared as text, because == between two arrays gives one answer per number.
-        first, second = (str(run("win", 0)["start"]) for _ in range(2))
-        self.assertEqual(first, second)
+        self.assertEqual(str(layout(0)), str(layout(0)))
+        self.assertNotEqual(str(layout(0)), str(layout(1)))
 
-    # TODO let the level stand for a minute with the plan `nothing`. Nothing may move, break, or score.
+    def test_nothing_moves_or_scores_while_the_robot_stands_still(self):
+        from env.trial import THINGS, run  # imported here, so that this file loads without the simulator
+
+        places = {}
+
+        def watch(model, data, game, robot, water):
+            if 1.0 < game.seconds < 1.03 or 60.0 < game.seconds < 60.03:
+                for name in THINGS:
+                    places.setdefault(name, []).append(data.body(name).xpos.copy())
+
+        result = run("nothing", 0, watch=watch)
+        self.assertEqual(result["source_score"], 0)
+        self.assertEqual([event["event"] for event in result["events"]], ["died of thirst"])
+        for name, seen in places.items():
+            self.assertLess(abs(seen[0] - seen[-1]).max(), 0.003, name)
+
+    def test_a_foundation_sinks_when_it_is_lost_and_the_others_stay(self):
+        from env.scene import layout
+        from env.trial import run
+
+        heights = {}
+
+        def watch(model, data, game, robot, water):
+            heights.update({tile: float(data.body(f"tile {tile}").xpos[2]) for tile in ("purifier", "grill", "bench", "spare")}, lost=set(game.lost))
+            if game.seconds > 196:
+                game.over = True
+
+        first = layout(3)["bites"][0]
+
+        def stays(me):  # in the middle of a foundation that is not the first to go
+            yield from me.leave(me.place())
+            yield from me.leave(first)
+
+        run(stays, 3, ["thirst"], watch)
+        self.assertEqual(heights.pop("lost"), {first})
+        self.assertLess(heights.pop(first), -1.0)
+        for tile, height in heights.items():
+            self.assertAlmostEqual(height, 0.0, places=2, msg=tile)
+
+    def test_a_barrel_passes_the_hook_at_its_time(self):
+        from env.scene import HOOK_Y, layout
+        from env.trial import run
+
+        passed = []
+
+        def watch(model, data, game, robot, water):
+            if not passed and game.barrel[1] < HOOK_Y:
+                passed.append(game.seconds)
+                game.over = True
+
+        run("nothing", 0, ["thirst", "shark"], watch)
+        self.assertAlmostEqual(passed[0], layout(0)["barrel_s"], delta=0.5)
+
+    def test_the_look_changes_nothing_that_can_be_touched(self):
+        from env.scene import build, layout
+
+        def touched(model):
+            return [(model.geom_type[g], *model.geom_pos[g].round(9), *model.geom_size[g].round(9), model.body(model.geom_bodyid[g]).name) for g in range(model.ngeom) if model.geom_contype[g] or model.geom_conaffinity[g]]
+
+        plain, dressed = build(layout(0)), build(layout(0), look=True)
+        self.assertEqual(touched(plain), touched(dressed))
+        for body in range(plain.nbody):
+            self.assertEqual(plain.body_mass[body], dressed.body(plain.body(body).name).mass[0], plain.body(body).name)
 
 
 if __name__ == "__main__":

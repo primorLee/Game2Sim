@@ -22,14 +22,15 @@ def places(plan):
 
 class Water:
     """`cup`, `basin`, `tank`, and `canteen` are amounts. The basin holds what is poured in, and the tank what is clean and waits for the cup.
-    `kind` and `canteen_kind` are "salt" or "fresh". `stream` is None or (kind, from, to), and `cleaned` goes from 0 to 1 while the purifier works."""
+    `kind` and `canteen_kind` are "salt" or "fresh". `stream` is None or (kind, from, to), `cleaned` goes from 0 to 1 while the purifier works,
+    and `standing` says whether the cup stands upright under the spout."""
 
     def __init__(self, places, number):
         self.places, self.number = places, number
         self.cup = self.basin = self.tank = self.canteen = self.spilled = 0.0
         self._salt = self._canteen_salt = 0.0  # how much of it is sea water
         self.left = None  # the seconds that the purifier still needs, or None while it does not work
-        self.tilt, self.stream = 0.0, None
+        self.tilt, self.standing, self.stream = 0.0, True, None
         self._shown = self._still = 0.0
         self._full = False
 
@@ -44,11 +45,6 @@ class Water:
     @property
     def cleaned(self):
         return 0.0 if self.left is None else 1 - self.left / self.number["purify"]
-
-    def stands(self, bottom):
-        """Whether the cup stands upright under the spout."""
-        x, y, z = self.places["stand"]
-        return math.cos(self.tilt) > UPRIGHT and math.dist(bottom[:2], (x, y)) < NEAR and abs(bottom[2] - z) < 0.02
 
     def _show(self, kind, start, end):
         self.stream, self._shown = (kind, tuple(round(v, 3) for v in start), tuple(round(v, 3) for v in end)), SEEN_S
@@ -78,6 +74,8 @@ class Water:
         self.tilt = math.atan2(side, up)
         lip = [m + CUP_R * d / side for m, d in zip(mouth, (up * ax, up * ay, up * up - 1))] if side > 1e-6 else list(mouth)
         holds = max(0.0, 1 - CUP_R * side / (CUP_H * up)) if up > 0 else 0.0
+        x, y, z = self.places["stand"]
+        self.standing = math.cos(self.tilt) > UPRIGHT and math.dist(bottom[:2], (x, y)) < NEAR and abs(bottom[2] - z) < 0.02
         self._shown -= dt
         if self._shown <= 0:
             self.stream = None
@@ -99,10 +97,9 @@ class Water:
             if self.left <= 1e-9:
                 self.left, self.tank, self.basin = None, self.basin, 0.0
                 told.append(("water is clean", {"amount": round(self.tank, 2)}))
-        elif self.tank > 0 and self.stands(bottom):
+        elif self.tank > 0 and self.standing:
             more = min(self.tank, dt / RUN_S)
             self.tank, self.cup = self.tank - more, min(1.0, self.cup + more)
-            x, y, z = self.places["stand"]
             self._show("fresh", (x, y, z + 0.19), (x, y, bottom[2] + 0.01 + 0.09 * self.cup))
             if self.tank == 0:
                 told.append(("cup of fresh water", {"amount": round(self.cup, 2)}))

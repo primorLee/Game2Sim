@@ -19,7 +19,7 @@ from env.tidybot import ARM, CLOSED, GRIPPER, OPEN, PADS
 CONTROL_S = 0.02
 SPEED, TURN = 0.5, 1.5  # m/s and rad/s
 BRAKE, SPIN_UP = 0.8, 2.5  # m/s^2 and rad/s^2
-ROOM, CLOSE, SHORE = 0.30, 0.25, 0.35  # m, from the middle of the base to furniture on the way, to the furniture it works at, and to open water
+ROOM, CLOSE, SHORE = 0.30, 0.238, 0.35  # m, from the middle of the base to furniture on the way, to the furniture it works at, and to open water
 NAIL_IN = 0.96 * NAIL
 HAMMER_FACE = np.array([0.22, 0, -0.05])  # the place that hits, seen from the hammer
 OVER = np.array([0, 0, 1.0])
@@ -132,7 +132,7 @@ class Robot:
 
     # moves only send goals to the motors. play() runs them side by side and lets the time pass
     def play(self, *moves):
-        moves = list(moves)
+        moves, self._left = list(moves), 0.0  # a drive that was broken off is over
         while moves:
             self._steered = False
             moves = [move for move in moves if next(move, self) is not self]
@@ -189,20 +189,32 @@ class Robot:
         self.set(dict(zip(("joint_x", "joint_y", "joint_th"), map(float, self._v))))
         self._steered = True
 
-    def _way(self, a, b):
-        """The shortest way between two points of the drawing, around the furniture and the missing foundations."""
-        side, edge = self.plan["bench"], TILE - SHORE + 0.005
+    def _boxes(self):
+        """What the base has to drive around, in the drawing: the furniture and the missing foundations."""
+        side, more = self.plan["bench"], SHORE - ROOM
         boxes = [(PURIFIER[0] + STAND_X - 0.12, PURIFIER[0] + 0.17, PURIFIER[1] - 0.17, PURIFIER[1] + 0.17), (TABLE[0] - 0.17, TABLE[0] + 0.17, TABLE[1] - 0.31, TABLE[1] + 0.31),
-                 (GRILL[0] - 0.2, GRILL[0] + 0.2, GRILL[1] - 0.2, GRILL[1] + 0.2), (HOOK_X + 0.16, 1.6, HOOK_Y - 0.03, HOOK_Y + 0.03),
+                 (GRILL[0] - 0.2, GRILL[0] + 0.2, GRILL[1] - 0.2, GRILL[1] + 0.2), (HOOK_X + 0.16, TILE, HOOK_Y - 0.03, HOOK_Y + 0.03),
                  (BENCH_X - 0.19, BENCH_X + 0.19, *sorted((side * (BENCH_Y - 0.28), side * (BENCH_Y + 0.28)))), (BENCH_X - 0.07, BENCH_X + 0.12, *sorted((side * (HAMMER_Y - 0.04), side * (HAMMER_Y + 0.04))))]
-        for tile in self.game.lost:
-            x, y = corner(self.plan, tile)
-            more = SHORE - ROOM
-            boxes.append((min(0, x * TILE) - more, max(0, x * TILE) + more, min(0, y * TILE) - more, max(0, y * TILE) + more))
-        points = [tuple(a), tuple(b)]
+        return boxes + [(x0 - more, x1 + more, y0 - more, y1 + more) for (x0, x1), (y0, y1) in map(self._hole, self.game.lost)]
+
+    def _hole(self, tile):
+        """A foundation in the drawing, as its range in x and its range in y."""
+        return [sorted((0.0, side * TILE)) for side in corner(self.plan, tile)]
+
+    def _shore(self, x, y, tiles=None):
+        """How far a place of the drawing is from the closest foundation that is missing, or from the closest of these."""
+        return min((math.dist((x, y), [max(low, min(high, v)) for v, (low, high) in zip((x, y), self._hole(tile))]) for tile in (self.game.lost if tiles is None else tiles)), default=math.inf)
+
+    def _free(self, x, y):
+        """Whether the base can stand at a place of the drawing."""
+        return max(abs(x), abs(y)) < TILE - SHORE + 0.02 and self._shore(x, y) > SHORE - 0.02 and not any(crosses((x, y), (x, y), box, CLOSE) for box in self._boxes())
+
+    def _way(self, a, b):
+        """The shortest way between two points of the drawing."""
+        boxes, edge, points = self._boxes(), TILE - SHORE + 0.005, [tuple(a), tuple(b)]
         for x0, x1, y0, y1 in boxes:
             points += [(x, y) for x in (x0 - ROOM - 0.04, x1 + ROOM + 0.04) for y in (y0 - ROOM - 0.04, y1 + ROOM + 0.04) if abs(x) <= edge and abs(y) <= edge]
-        free = lambda p, q: not any(crosses(p, q, box, CLOSE - 0.012 if any(crosses(end, end, box, ROOM) for end in (a, b) if end in (p, q)) else ROOM) for box in boxes)
+        free = lambda p, q: not any(crosses(p, q, box, CLOSE if any(crosses(end, end, box, ROOM) for end in (a, b) if end in (p, q)) else ROOM) for box in boxes)
         best, queue = {}, [(0.0, 0, [0])]
         while queue:
             length, here, way = heapq.heappop(queue)
@@ -217,17 +229,19 @@ class Robot:
         return [tuple(b)]  # it is stuck, so it tries the straight line
 
     def drive(self, x, y, heading, limit_s=20):
-        """To a pose in the drawing. It can turn on the way. It never goes to the edge of the raft or to a missing foundation."""
-        x, y = (max(SHORE - TILE, min(TILE - SHORE, v)) for v in (x, y))
-        if self._shore(x, y) < SHORE - 0.02:
-            return
-        way, here = [np.array(at(self.plan, *point)) for point in self._way(self.pose()[:2], (x, y))], self.base()
+        """To a pose in the drawing. It turns on the way. Where it cannot stand, it does not go."""
+        here, lost, way = self.base(), None, []
         turn, middle = wrap(turned(self.plan, heading) - here[2]), wrap(math.atan2(-here[1], -here[0]) - here[2])
         if abs(turn) > 2.4 and turn * middle < 0:  # what it holds swings over the middle of the raft, and not over the furniture at the edge
             turn -= math.copysign(2 * math.pi, turn)
-        end = np.array([*way[-1], here[2] + turn])
+        end = np.array([*at(self.plan, x, y), here[2] + turn])
         for _ in range(round(limit_s / CONTROL_S)):
             self._here = self.base()  # where it stays if somebody stops it now
+            if lost != len(self.game.lost):  # a foundation has just sunk, so it looks for the way again
+                lost = len(self.game.lost)
+                if not self._free(x, y):
+                    break
+                way = [np.array(at(self.plan, *point)) for point in self._way(self.pose()[:2], (x, y))]
             self._left = math.dist(self._here[:2], way[0]) + sum(math.dist(p, q) for p, q in zip(way, way[1:]))
             if self._left < 0.01 and abs(end[2] - self._here[2]) < 0.015:
                 self._here = end
@@ -238,15 +252,10 @@ class Robot:
             yield
         self._left = 0.0
 
-    def to(self, point, heading, ahead):
-        """Drives to where a point of the room is this far in front of the base."""
-        x, y = point[0] - ahead * math.cos(heading), point[1] - ahead * math.sin(heading)
-        return self.drive(*drawn(self.plan, x, y), self.plan["mirror"] * (heading - turned(self.plan, 0)))
-
-    def _shore(self, x, y):
-        """How far a place of the drawing is from the closest foundation that is missing."""
-        holes = [[sorted((0.0, side * TILE)) for side in corner(self.plan, tile)] for tile in self.game.lost]
-        return min((math.dist((x, y), [max(low, min(high, v)) for v, (low, high) in zip((x, y), hole)]) for hole in holes), default=math.inf)
+    def _stand(self, point, heading, ahead):
+        """Where the base has a point of the room this far in front of it, in the drawing."""
+        x, y = drawn(self.plan, point[0] - ahead * math.cos(heading), point[1] - ahead * math.sin(heading))
+        return x, y, self.plan["mirror"] * (heading - turned(self.plan, 0))
 
     def _toward(self, x, y, ahead):
         """The direction in which to reach for a place of the drawing: straight on, or at an angle where the base would stand too close to a missing foundation."""
@@ -309,24 +318,24 @@ class Robot:
             yield
 
     def _take(self, name, down, ready, lift, heading=None):
-        """Drives to a thing, takes it, and lifts it. The base looks the same way as the hand, or to `heading`. Tries three times."""
+        """Drives to a thing, takes it, and moves it by `lift`. The base looks the same way as the hand, or to `heading`. Tries three times."""
         yield from self._clear()
         for _ in range(3):
-            if name in self.game.sunk:
-                return
             point, turn = self._grip(name)
             if name == "potato":
                 turn = self._lies(name, heading)
-            axes = aim(turn, down if point[2] > 0.15 else 1.4)  # it has fallen down
+            axes, stand = aim(turn, down if point[2] > 0.15 else 1.4), self._stand(point, turn if heading is None else heading, AHEAD.get(name, AHEAD[ready]))  # steeper if it has fallen down
+            if name in self.game.sunk or not self._free(*stand[:2]):
+                return
             self.set({GRIPPER: OPEN})
-            yield from self.play(self.to(point, turn if heading is None else heading, AHEAD[ready]),
+            yield from self.play(self.drive(*stand),
                                  self._then(self._ready(ready), self._when_near(0.2, self.trace((point - 0.09 * axes[:, 0], axes, 0.7), (point, axes, 0.4)))))
             yield from self.play(self._shut(name))
-            yield from self.play(self.trace((point + lift * OVER, axes, 0.4)))
+            yield from self.play(self.trace((point + lift, axes, 0.5)))
             if self.holding == name:
                 return
             self.set({GRIPPER: OPEN})
-            yield from self.play(self.trace((point + lift * OVER - 0.05 * axes[:, 0], axes, 0.4)))
+            yield from self.play(self.trace((point + lift - 0.05 * axes[:, 0], axes, 0.4)))
 
     def _clear(self, high=0.5):
         """Lifts a low hand above the tables before the base turns."""
@@ -343,7 +352,7 @@ class Robot:
         """Drives to where a thing belongs, puts it there, lets go, and draws the hand back."""
         grip, heading = point + axes @ self.model.site(f"{name} grip").pos, math.atan2(axes[1, 0], axes[0, 0])
         yield from self._clear()
-        yield from self.play(self.to(grip, heading, AHEAD[ready]), self._then(self._ready(ready), self._when_near(0.1, self._bring(name, point, axes, before))))
+        yield from self.play(self.drive(*self._stand(grip, heading, AHEAD.get(name, AHEAD[ready]))), self._then(self._ready(ready), self._when_near(0.1, self._bring(name, point, axes, before))))
         yield from self.wait(0.1)
         yield from self._let_go()
 
@@ -355,9 +364,7 @@ class Robot:
 
     # water
     def take_cup(self):
-        yield from self._take("cup", TILT, "level", 0.06)
-        x, y, heading = self.base()  # it backs off, out from under the spout
-        yield from self.play(self.to((x, y), heading, 0.10))
+        yield from self._take("cup", TILT, "level", 0.06 * OVER - 0.12 * aim(turned(self.plan, 0))[:, 0])  # out from under the spout
 
     def _cup(self, mouth, heading, tilt=0.0):
         """Where the hand has to be so that the middle of the mouth of the cup is at a point, and it leans this much to the front."""
@@ -380,7 +387,7 @@ class Robot:
         """Rolls the cup over the basin of the purifier or the funnel of the canteen. Its lower lip stays over the middle."""
         (x, y), rim = {"purifier": (PURIFIER, BASIN_Z), "canteen": ((TABLE[0], TABLE[1] + CANTEEN_Y), CANTEEN_Z)}[where]
         heading, target = self._toward(x, y, AHEAD["high"]), np.array([*at(self.plan, x, y), rim + 0.03])
-        yield from self.play(self.to(target, heading, AHEAD["high"]), self._ready("high"))
+        yield from self.play(self.drive(*self._stand(target, heading, AHEAD["high"])), self._ready("high"))
         place, turn = self._held("cup")
 
         def rolled(angle):
@@ -407,7 +414,7 @@ class Robot:
 
     # armor
     def take_plate(self, number):
-        yield from self._take(f"plate {number}", math.pi / 2, "down", 0.12)
+        yield from self._take(f"plate {number}", math.pi / 2, "down", 0.12 * OVER)
 
     def lay_plate(self, tile):
         """Puts the plate in the hand where the armor of a foundation belongs."""
@@ -416,7 +423,7 @@ class Robot:
             yield from self._put(name, np.array([*at(self.plan, x, y), PLATE[2]]), aim(turned(self.plan, sea)), "down", 0.05 * OVER)
 
     def take_hammer(self):
-        yield from self._take("hammer", TILT, "level", 0.10)
+        yield from self._take("hammer", TILT, "level", 0.10 * OVER)
 
     def nail(self, tile):
         """Drives in both nails of the plate on a foundation, blow by blow. If it loses the hammer, it takes it again."""
@@ -445,7 +452,7 @@ class Robot:
         while depth.qpos[0] < NAIL_IN and self._has("hammer") and self.blows[nail] < 12:
             up, down = self._swing(head.xpos, heading, self.base())
             yield from self.play(self.arm.to(up, LIFT))
-            start, over = depth.qpos[0], max(-0.05, min(0.1, 0.35 * (TILT - self._bent("hammer"))))
+            start, over = depth.qpos[0], max(-0.05, min(0.05, 0.35 * (TILT - self._bent("hammer"))))
             yield from self.play(self.arm.swing(down, lambda: depth.qpos[0] > start + 0.0005 and depth.qvel[0] < 0.05, over))
             self.blows[nail] += 1
 
@@ -462,7 +469,7 @@ class Robot:
 
     # food
     def take_hook(self):
-        yield from self._take("hook", TILT, "level", 0.12)
+        yield from self._take("hook", TILT, "level", 0.12 * OVER)
 
     def _barrel(self):
         """Where the barrel is in the drawing."""
@@ -506,7 +513,7 @@ class Robot:
         """The hand points straight down, and nobody cares how the potato lies."""
         heading, point = self._toward(x, y, AHEAD["down"]), np.array([*at(self.plan, x, y), z + 0.029])
         yield from self._clear()
-        yield from self.play(self.to(point, heading, AHEAD["down"]), self._then(self._ready("down"), self._when_near(0.1, self._lower(point, aim(heading, math.pi / 2)))))
+        yield from self.play(self.drive(*self._stand(point, heading, AHEAD["down"])), self._then(self._ready("down"), self._when_near(0.1, self._lower(point, aim(heading, math.pi / 2)))))
         yield from self.wait(0.1)
         yield from self._let_go()
 
@@ -516,7 +523,7 @@ class Robot:
 
     def take_potato(self):
         x, y = drawn(self.plan, *self._grip("potato")[0][:2])
-        yield from self._take("potato", math.pi / 2, "down", 0.10, self._toward(x, y, AHEAD["down"]))
+        yield from self._take("potato", math.pi / 2, "down", 0.10 * OVER, self._toward(x, y, AHEAD["down"]))
 
     def grill_potato(self):
         yield from self._put_potato(*GRILL, GRILL_Z)
@@ -534,11 +541,10 @@ class Robot:
         yield from self.play(self._ready("level"))
 
     def leave(self, tile):
-        """Drives off a foundation if it is on it, to one that is there, and to one with armor if there is a choice."""
-        if self.place() != tile:
-            return
-        x, y = corner(self.plan, tile)
-        ways = [name for name in TILES if name not in self.game.lost and name != tile and 0 in (corner(self.plan, name)[0] - x, corner(self.plan, name)[1] - y)]
-        if ways:
-            to = min(ways, key=lambda name: (name not in self.game.armoured, math.dist(self.pose()[:2], [0.5 * side for side in corner(self.plan, name)])))
-            yield from self.play(self.drive(*(0.5 * side for side in corner(self.plan, to)), self.pose()[2]), self._ready("level"))
+        """Gets away from a foundation that may be gone soon, to one that is there, and to one with armor if there is a choice."""
+        here, (x, y) = self.pose(), corner(self.plan, tile)
+        beside = {name: corner(self.plan, name) for name in TILES if name not in self.game.lost and sum(a != b for a, b in zip(corner(self.plan, name), (x, y))) == 1}
+        if beside and self._shore(*here[:2], [tile]) < SHORE:
+            to = min(beside, key=lambda name: (name not in self.game.armoured, math.dist(here[:2], [0.5 * side for side in beside[name]])))
+            yield from self._clear()
+            yield from self.play(self.drive(*(0.5 * side for side in beside[to]), here[2]), self._ready("level"))
