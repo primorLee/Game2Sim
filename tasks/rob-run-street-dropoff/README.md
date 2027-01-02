@@ -53,9 +53,9 @@ The same commands work for `tasks/rob-run-street-dropoff-ur5e` and `tasks/rob-ru
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `win` | 16/16 | 0 | 392.30 | 5 |  |
-| Losing plan | `lose` | 0/16 | 0 | 34.97 | 0 |  |
-| Losing plan, tested rule off | `lose` | 16/16 | 0 | 393.17 | 5 |  |
+| Winning plan | `win` | 16/16 | 0 | 381.26 | 5 |  |
+| Losing plan | `lose` | 0/16 | 0 | 33.27 | 0 |  |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 380.28 | 5 |  |
 | Shortcut | `shortcut` | 0/16 | 16 | 1200 | 0 |  |
 <!-- /results -->
 

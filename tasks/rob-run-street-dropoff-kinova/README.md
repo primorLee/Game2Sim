@@ -53,9 +53,9 @@ The same commands work for `tasks/rob-run-street-dropoff-kinova-ur5e` and `tasks
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `win` | 16/16 | 0 | 392.30 | 5 |  |
-| Losing plan | `lose` | 0/16 | 0 | 34.97 | 0 |  |
-| Losing plan, tested rule off | `lose` | 16/16 | 0 | 393.17 | 5 |  |
+| Winning plan | `win` | 16/16 | 0 | 378.76 | 5 |  |
+| Losing plan | `lose` | 0/16 | 0 | 33.54 | 0 |  |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 377.45 | 5 |  |
 | Shortcut | `shortcut` | 0/16 | 16 | 1200 | 0 |  |
 <!-- /results -->
 
