@@ -59,7 +59,7 @@ def grasp_for(at, goal, across, now):
 
 
 class RobotFailed(RuntimeError):
-    """The robot could not finish a movement. Such a trial has no result: it is neither won nor lost."""
+    """The robot could not finish a movement. Such a trial ends with the event "robot_failed". It is not won, and it is counted apart from the rounds that were lost by the rules."""
 
 
 class Robot:

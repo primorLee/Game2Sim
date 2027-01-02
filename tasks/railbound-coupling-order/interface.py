@@ -17,7 +17,7 @@ import mujoco
 import numpy as np
 
 from env import layout as lay
-from env.robot import CONTROL_S
+from env.robot import CONTROL_S, RobotFailed
 from env.rules import NUMBERS, Game
 from env.track import COLUMNS
 from env.world import World
@@ -146,6 +146,9 @@ class Session:
                     next(self.task[1])
                 except StopIteration:
                     self.said, self.task, done = f"{self.task[0]}: the movement is complete", None, True
+                except RobotFailed as fault:
+                    self.said, self.task, done = f"{self.task[0]}: failed, {fault}", None, True
+                    self.game.end("robot_failed", reason=str(fault))
             self.level.step()
             if done:
                 break

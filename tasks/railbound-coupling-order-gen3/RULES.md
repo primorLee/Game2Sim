@@ -81,6 +81,7 @@ The other seeds are not levels of the game. They are drawn at random after the s
 - **The round is won** with `train_complete`.
 - **The round is lost** with `wrong_coupling_order`, `cars_collided`, `car_derailed`, `car_stranded`, `too_many_pieces`, `loose_piece`, `car_touched`, `car_pushed`, or `track_touched_while_running`.
 - **Timeout** after 240 s of simulated time (`round_too_long`).
+- **The robot failed** (`robot_failed`): a movement took more than four times as long as it should, because the arm could not get there. This is no rule of the game. Such a trial is not won, it stays in the count, and the results name it apart.
 
 ## What a seed decides
 

@@ -77,6 +77,8 @@ class Interface(unittest.TestCase):
             place = play.point("above", *pixel(play, (x, y, z)))
             self.assertIsNotNone(place, (x, y, z))
             self.assertLess(math.dist(place[:2], (x, y)), 0.010, (x, y, z))
+        play.start("rest")  # a robot on wheels has to be at the table before its hand sees it
+        play.wait(40)
         self.assertIsNotNone(play.point("hand", 640, 360))
 
     def test_nothing_is_given_away(self):

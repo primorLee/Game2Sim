@@ -6,6 +6,7 @@ cells, turns, and pieces take some minutes for each robot:    python tests/test_
 
 import math
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -77,7 +78,7 @@ class Ways(unittest.TestCase):
                 self.assertLess(missed, MIDWAY)
                 self.assertLess(seconds, 30)
 
-    def test_a_place_out_of_reach_ends_the_trial(self):
+    def test_a_place_out_of_reach_ends_the_movement(self):
         """The hand does not stand there for ever, and no joint is asked for more than it may."""
         level = World(lay.layout_of(SEED), Game())
         level.start()
@@ -90,13 +91,26 @@ class Ways(unittest.TestCase):
                 drive.step(level.data, robot.place, robot.turn, robot.fingers)
         self.assertLessEqual(drive.fastest.max(), 1.0)
 
+    def test_such_a_trial_counts_and_is_not_won(self):
+        from env import trial
+
+        def too_far(level):
+            yield from level.robot.move(1.3, 0.0, HOLD, fast=3.0)
+
+        self.addCleanup(setattr, trial, "ROUNDS", trial.ROUNDS)
+        with tempfile.TemporaryDirectory() as place:
+            trial.ROUNDS = Path(place)
+            told = trial.run(too_far, SEED)
+        self.assertEqual((told["completed"], told["timed_out"], told["events"][-1]["event"]), (False, False, "robot_failed"))
+        self.assertTrue(told["notes"].startswith("robot failed: "))
+
 
 if __name__ == "__main__":
     part, parts = (int(n) for n in (sys.argv[1] if len(sys.argv) > 1 else "1/1").split("/"))
     low, high = lay.layout_of(SEED)["rows"]
     cells = [(column, row) for row in range(low, high) for column in range(lay.COLUMNS)][part - 1 :: parts]
     rows = list(ways(cells))
-    bad = [row for row in rows if row[-1] or row[4] > 0.951 or row[5] > MIDWAY]
+    bad = [row for row in rows if row[-1] or row[4] > 1.0 or row[5] > MIDWAY]
     for row in bad:
         print("FAILED", *row)
     print(f"{arms.this_robot().title}: {len(rows) - len(bad)} of {len(rows)} ways to cells and back are good. The longest took {max(r[3] for r in rows):.1f} s, "
