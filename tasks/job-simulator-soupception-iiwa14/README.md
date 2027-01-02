@@ -2,7 +2,7 @@
 
 Make a can of soup, set it aside, refill the empty pot and cook the first can into a second one. Each refill takes two operations. Press the tap with the pitcher underneath, then guide the full pitcher along its rack until it tips into the pot. Returning the first can alone is also a valid recipe.
 
-[![KUKA LBR iiwa 14 in the task](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/8622e9069e3a55d06f97d0e08fcd2dd6bbec0278/v4/soupception/iiwa14/at-work.jpg)](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/8622e9069e3a55d06f97d0e08fcd2dd6bbec0278/v4/soupception/iiwa14/win.mp4)
+[![KUKA LBR iiwa 14 in the task](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/9ec1950b24f4d82aecaa1978ced7359c5e02eafa/v5/soupception/iiwa14/at-work.jpg)](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/9ec1950b24f4d82aecaa1978ced7359c5e02eafa/v5/soupception/iiwa14/win.mp4)
 
 ## Task
 
@@ -18,7 +18,7 @@ The source achievement is binary. Ten benchmark marks are worth ten points each.
 
 One fixed KUKA LBR iiwa 14 uses a Panda parallel gripper in MuJoCo 3.3.7. Each model plays the full task separately. The base cannot tip or travel. The arms carry loose objects through friction and contact. No grasp welds or target snaps are used. The food and cans can slip. The slider, dial, plunger and tipping pitcher have physical joints. Only a completed recipe exchanges bodies. The water surface and stream visualize a state variable.
 
-The stove stays visible when changing modes. A rack guides the pitcher. Rigid toy food and cans stand in for ingredients. Cooking replaces the consumed objects at the recipe event. The streams, bubbles, surface and steam visualize state, with no fluid or thermal solver. Background props are visual only.
+The stove stays visible when changing modes. A rack guides the pitcher. Rigid toy food and cans stand in for ingredients. Cooking replaces the consumed objects at the recipe event. The dose uses seven ballistic samples at the lower lip and a catch test at the pot rim. A boil or stream is a visual cue. There is no fluid mass, slosh or thermal solver. A plate-edge graze no longer counts as staging. The can must stay upright, released and supported within the plate for 150 ms. Background props are visual only.
 
 [Franka Emika Panda](../job-simulator-soupception/) · **KUKA LBR iiwa 14** · [Kinova Gen3](../job-simulator-soupception-gen3/)
 
@@ -64,6 +64,8 @@ Use `--replay --only lose`, `--replay --only lose_rule_off` or `--replay --only 
 
 ## Results
 
+[Seven-item review](../job-simulator-soupception/results/self-check.md) · [Independent attempts and per-mark results](../job-simulator-soupception/results/models/README.md)
+
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
@@ -73,7 +75,7 @@ Use `--replay --only lose`, `--replay --only lose_rule_off` or `--replay --only 
 | Shortcut | `shortcut` | 0/16 | 0 | 83.14 | 0 | 80 |
 <!-- /results -->
 
-- Videos: [Full win](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/8622e9069e3a55d06f97d0e08fcd2dd6bbec0278/v4/soupception/iiwa14/win.mp4) · [Inline replay](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/8622e9069e3a55d06f97d0e08fcd2dd6bbec0278/v4/soupception/iiwa14/win.gif) · [Panda matched loss](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/8622e9069e3a55d06f97d0e08fcd2dd6bbec0278/v4/soupception/panda/lose.mp4) · [Panda can alone](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/8622e9069e3a55d06f97d0e08fcd2dd6bbec0278/v4/soupception/panda/can_only.mp4)
+- Videos: [Full win](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/9ec1950b24f4d82aecaa1978ced7359c5e02eafa/v5/soupception/iiwa14/win.mp4) · [Inline replay](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/9ec1950b24f4d82aecaa1978ced7359c5e02eafa/v5/soupception/iiwa14/win.gif) · [Panda matched loss](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/9ec1950b24f4d82aecaa1978ced7359c5e02eafa/v5/soupception/panda/lose.mp4) · [Panda can alone](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/9ec1950b24f4d82aecaa1978ced7359c5e02eafa/v5/soupception/panda/can_only.mp4)
 
 The same two pours made too early leave the second batch dry. Turning off water consumption rescues that plan. The suspended can fails unless containment is relaxed. Extra runs cover the recovered can alone and an idle timeout.
 

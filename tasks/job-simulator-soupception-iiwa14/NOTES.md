@@ -35,18 +35,18 @@ OK (8,) 13 0.1  (action shape, display length, time after one step)
 
 ## Done
 
-Simulation revision `703ae827216c91269ff83e4d9362d95a60eea19e`, runner fingerprint `5e8fcc5f8e`. A fresh archive replay reproduced all 64 formal trials. The installed environment used CPython 3.13.7 on Linux x86-64 and MuJoCo 3.3.7. The public records were checked against their event traces.
+Simulation revision `9199ad09a5ebadba1c85ee3efc0c2954d0d07b00`, runner fingerprint `9657bcbc54`. A fresh archive replay reproduced all 64 formal trials. The installed environment used CPython 3.13.7 on Linux x86-64 and MuJoCo 3.3.7. The public records were checked against their event traces.
 
 [Seed-zero win](results/traces/win-0-0.jsonl) · [Matched loss](results/traces/lose-0-0.jsonl) · [Extra controls](results/diagnostics.csv) · [100 layouts](results/layouts.csv)
 
 The seed-zero win passes these milestones in simulator time. Repeated event names are shown at first occurrence.
 
-`pot_selected` 3.74 s → `heat_on` 9.52 s → `pitcher_filled` 14.15 s → `dispense` 20.53 s → `initial_fill` 20.53 s → `pot_tomato` 31.98 s → `pot_mushroom` 39.76 s → `heating` 39.76 s → `soup_made` 40.96 s → `can_removed` 46.47 s → `can_staged` 48.87 s → `refill` 61.71 s → `pot_corn` 72.96 s → `pot_soup` 80.79 s → `nested_soup_made` 81.99 s → `success` 81.99 s
+`pot_selected` 3.74 s → `heat_on` 9.52 s → `pitcher_filled` 14.15 s → `dispense` 20.6 s → `initial_fill` 20.6 s → `pot_tomato` 31.98 s → `pot_mushroom` 39.76 s → `heating` 39.76 s → `soup_made` 40.96 s → `can_removed` 46.47 s → `can_staged` 49.01 s → `refill` 61.78 s → `pot_corn` 72.96 s → `pot_soup` 80.79 s → `nested_soup_made` 81.99 s → `success` 81.99 s
 
 For an independent check of this model’s 16 published wins, run from the task directory in the README environment. The checksum file covers all models. The filter selects only this folder’s winning records.
 
 ```bash
-ROOT=https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/8622e9069e3a55d06f97d0e08fcd2dd6bbec0278/v4/soupception
+ROOT=https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/9ec1950b24f4d82aecaa1978ced7359c5e02eafa/v5/soupception
 MODEL=iiwa14
 SAMPLE=$(mktemp -d)
 mkdir -p "$SAMPLE/$MODEL/records"
@@ -60,7 +60,7 @@ python audit.py --archive "$SAMPLE/$MODEL/records"
 MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 python render.py "$SAMPLE/$MODEL/records/win-0.npz" "$SAMPLE/win.mp4"
 ```
 
-Rendering needs Mesa EGL or a GPU EGL context and FFmpeg with libx264 on PATH. You can also set `FFMPEG` to the encoder path. [Complete replay](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/8622e9069e3a55d06f97d0e08fcd2dd6bbec0278/v4/soupception/iiwa14/win.mp4).
+Rendering needs Mesa EGL or a GPU EGL context and FFmpeg with libx264 on PATH. You can also set `FFMPEG` to the encoder path. [Complete replay](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/9ec1950b24f4d82aecaa1978ced7359c5e02eafa/v5/soupception/iiwa14/win.mp4).
 
 ## Failed, and why
 
@@ -70,4 +70,4 @@ In the first can-only test, Panda missed the can on four layouts and Gen3 on thr
 
 ## Open
 
-The stove stays visible when changing modes. A rack guides the pitcher. Rigid toy food and cans stand in for ingredients. Cooking replaces the consumed objects at the recipe event. The streams, bubbles, surface and steam visualize state, with no fluid or thermal solver. The available sources establish the activity and ordering. Geometry, material parameters and timings are engineering choices. A visual policy and a hardware run remain untested.
+The stove stays visible when changing modes. A rack guides the pitcher. Rigid toy food and cans stand in for ingredients. Cooking replaces the consumed objects at the recipe event. The dose uses seven ballistic samples at the lower lip and a catch test at the pot rim. A boil or stream is a visual cue. There is no fluid mass, slosh or thermal solver. A plate-edge graze no longer counts as staging. The can must stay upright, released and supported within the plate for 150 ms. The available sources establish the activity and ordering. Geometry, material parameters and timings are engineering choices. A visual policy and a hardware run remain untested.
