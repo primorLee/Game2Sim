@@ -1,0 +1,50 @@
+{
+  "id": "railbound-coupling-order-gen3",
+  "game": "Railbound",
+  "part": "level 1-13A, and boards after its rules, on which three numbered cars have to reach the engine in order, with straight pieces, curves, and switches",
+  "ability": "Basic manipulation",
+  "robot": {
+    "base": "wheeled",
+    "hand": "gripper",
+    "robots": 1
+  },
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [
+    113,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314
+  ],
+  "plans": {
+    "win": "win",
+    "lose": "lose",
+    "shortcut": "swap_cars"
+  },
+  "tested_rule": "coupling_order",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "car_touched",
+    "car_pushed",
+    "track_touched_while_running"
+  ],
+  "on_github": {
+    "python": "3.12",
+    "setup": [
+      "pip install -r env/requirements.txt",
+      "python env/get_robot.py"
+    ]
+  }
+}
