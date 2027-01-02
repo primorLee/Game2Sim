@@ -129,9 +129,10 @@ def caption(image, film, plan, now, row, speed, lesson=()):
 
     # the two papers. Nobody but the viewer gets this: a policy is never told what is wrong, see World.read() and interface.py
     draw.text((1280, HIGH - 17), ONLY_VIEWERS, font=small, fill=GRAY, anchor="mm")
-    shown = turn
+    shown, late = turn, False
     if lesson and past and past[-1]["event"] in ("citation", "day_over"):
         shown = max([e["traveller"] for e in past if e["event"] == "citation"], default=turn) - 1
+        late = past[-1]["event"] == "day_over" and any(e["event"] == "citation" for e in past)  # then it is not the last traveller of the day, and the title says so
     shown = min(shown, len(plan["travellers"]) - 1)
     mine = [e for e in past if e.get("traveller") == shown + 1]
     here = any(e["event"] == "papers_arrive" for e in mine)
@@ -140,7 +141,7 @@ def caption(image, film, plan, now, row, speed, lesson=()):
     traveller = plan["travellers"][shown]
     passport, paper_2, today = traveller["passport"], traveller["paper"], TODAY.isoformat()
     wrong = wrong_with_passport(passport, today) + wrong_with_paper(passport, paper_2, today)
-    for x, title, paper, seen in ((652, f"PASSPORT of traveller {shown + 1}", passport, here), (1290, TITLES[paper_2["kind"]] if open_ or gone else "SECOND PAPER", paper_2, open_ or gone)):
+    for x, title, paper, seen in ((652, f"PASSPORT of traveller {shown + 1}{', the last mistake' if late else ''}", passport, here), (1290, TITLES[paper_2["kind"]] if open_ or gone else "SECOND PAPER", paper_2, open_ or gone)):
         draw.rounded_rectangle((x, BAND + 14, x + 616, HIGH - 34), radius=10, outline=(90, 96, 106), width=2)
         draw.text((x + 18, BAND + 22), title + (", nobody looked at it" if seen and paper is paper_2 and not open_ else ""), font=small, fill=GRAY)
         if not seen:
@@ -155,7 +156,8 @@ def caption(image, film, plan, now, row, speed, lesson=()):
             draw.text((x + 18, BAND + 62 + step * k), {"expires": "valid on" if kind == "ticket" else "valid until", "number": "passport no."}.get(name, name), font=small, fill=GRAY)
             draw.text((x + 168, BAND + 54 + step * k), text, font=big, fill=RED if fault else WHITE)
         if paper is passport:
-            draw.text((x + 598, BAND + 22), f"today is {today}" + (", a citizen" if passport["country"] == HOME else ""), font=small, fill=GRAY, anchor="ra")
+            about_it = [*([] if late else [f"today is {today}"]), *(["a citizen"] if passport["country"] == HOME else [])]  # with the longer title, there is no room for the date
+            draw.text((x + 598, BAND + 22), ", ".join(about_it), font=small, fill=GRAY, anchor="ra")
     return image
 
 
