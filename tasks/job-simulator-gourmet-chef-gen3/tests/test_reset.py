@@ -50,8 +50,9 @@ class Reset(unittest.TestCase):
         self.assertTrue(sk.pick("patty"))
         sk.tuck()
         sk.go(stands["stove:griddle"])
-        hz = L.half_height("patty")
-        z = L.COUNTER_Z + L.GRIDDLE_T + 0.005 + 2 * hz - min(0.016, hz)
+        tcp, _ = task.sim.tcp()
+        below = tcp[2] - (task.sim.food_pos("patty")[2] - L.half_height("patty"))   # how far the foot of the patty hangs below the finger point, as it sits in this hand
+        z = L.COUNTER_Z + L.GRIDDLE_T + 0.005 + below
         yaw = task.sim.base_pose()[2] + 1.5708
         sk.move_hand([L.GRIDDLE[0], L.GRIDDLE[1], z], yaw, speed=0.06)
         sk.wait(40)

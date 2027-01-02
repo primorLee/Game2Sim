@@ -25,7 +25,7 @@ HAND = "arm/grip/base"                     # the body whose frame points along t
 LEFT, RIGHT = "arm/grip/left_pad", "arm/grip/right_pad"
 PAD_BODIES = ["arm/grip/left_pad", "arm/grip/right_pad", "arm/grip/left_silicone_pad", "arm/grip/right_silicone_pad"]
 TCP = (0.0, 0.0, 0.1405)                   # the point between the finger pads, 9 mm above their tips, as on the Panda
-HOME = (-0.3609, -1.8309, 1.453, -1.193, -1.5708, -0.3609)   # the carrying pose (own choice): the finger point where the Panda has it, 0.53 m ahead of the middle of the base and 1.07 m up
+HOME = (-0.7325, -2.1337, 1.3423, -0.7794, -1.5709, -0.7325)   # the carrying pose (own choice): the finger point 0.35 m ahead of the middle of the base and 1.15 m up, so that the head camera sees the food in front of the base past the arm
 
 GRIP_OPEN, GRIP_CLOSED = 0.0, 255.0        # commands of the gripper actuator: 0 is open, 85 mm
 
