@@ -972,14 +972,20 @@ class DayZScavengeEnv:
                 ix, iy = self.infected_xy()
                 rx_i, ry_i = rx - ix, ry - iy
                 d_inf = math.hypot(rx_i, ry_i)
-                if d_inf < 1.12 and d_inf > 1e-4:
+                r_inf = 1.42 if loaded else 1.12
+                if d_inf < r_inf and d_inf > 1e-4:
                     nx_i, ny_i = rx_i / d_inf, ry_i / d_inf
-                    rep = (1.12 - d_inf) * 2.6
+                    rep = (r_inf - d_inf) * (2.2 if loaded else 2.6)
                     tx_i, ty_i = -ny_i, nx_i
                     if tx_i * dx + ty_i * dy < 0.0:
                         tx_i, ty_i = -tx_i, -ty_i
-                    vx += rep * (nx_i + 0.45 * tx_i)
-                    vy += rep * (ny_i + 0.45 * ty_i)
+                    vx += rep * (nx_i + 0.55 * tx_i)
+                    vy += rep * (ny_i + 0.55 * ty_i)
+                    if loaded:
+                        v_mag = math.hypot(vx, vy)
+                        if v_mag > cruise:
+                            vx *= cruise / v_mag
+                            vy *= cruise / v_mag
 
                 w_lim = BASE_MAX_YAW_LOADED if loaded else BASE_MAX_YAW_FREE
                 vw = float(np.clip(2.5 * yaw_err, -w_lim, w_lim))
