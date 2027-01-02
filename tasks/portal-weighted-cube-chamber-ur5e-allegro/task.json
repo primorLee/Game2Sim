@@ -1,0 +1,27 @@
+{
+  "id": "portal-weighted-cube-chamber-ur5e-allegro",
+  "game": "Portal",
+  "part": "Aperture Science Weighted Storage & Companion Cube dual-button chamberlock puzzle with mechanically linked glass security gate, hinged release lever, pedestal dropper, and sweeping emancipation crusher bar",
+  "ability": "Understanding mechanisms",
+  "robot": {"base": "wheeled", "hand": "dexterous", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115],
+  "plans": {
+    "win": "win",
+    "lose": "lose",
+    "shortcut": "shortcut"
+  },
+  "tested_rule": "hazard_bar_enforcement",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "single_cube_relay_attempt",
+    "arm_button_nudge_attempt",
+    "cube_thrown",
+    "cube_shoved_on_floor"
+  ],
+  "on_github": {
+    "python": "3.12",
+    "setup": ["pip install --no-cache-dir -r env/requirements.txt"]
+  }
+}
