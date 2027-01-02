@@ -1,4 +1,4 @@
-"""Open-sided greenhouse set. All dimensions here are visual only."""
+"""Open-sided greenhouse with contact on its frame and glazing."""
 
 import xml.etree.ElementTree as ET
 from math import hypot
@@ -24,7 +24,7 @@ def decorate(world, assets, detail):
         return geom
 
     # Concrete slabs and a linear drain along the open edge of the aisle.
-    world.find("geom[@name='floor']").set("rgba", "0 0 0 0")
+    world.remove(world.find("geom[@name='floor']"))
     detail(world, (0.07, 0, -0.01), (1.75, 2.55, 0.009), ".22 .235 .215")
     for i in range(-3, 4):
         for j in range(-5, 5):

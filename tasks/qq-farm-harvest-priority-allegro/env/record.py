@@ -38,6 +38,8 @@ def save(sim, plan, seed, off):
         units=units,
         lift_ticks=grip,
         bilateral=held,
+        joint_names=[m.joint(i).name for i in range(m.njnt)],
+        qpos_addresses=m.jnt_qposadr,
         geom_names=[m.geom(i).name for i in range(m.ngeom)],
         events=json.dumps(sim.game.events),
         camera_pos=m.cam_pos,

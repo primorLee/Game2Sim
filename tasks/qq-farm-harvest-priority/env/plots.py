@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 from math import cos, pi, sin
 from pathlib import Path
 
+from env.compliance import bend
 from env.scene import vec
 
 
@@ -65,9 +66,12 @@ def install(world, assets, detail):
         )
     for j in range(-4, 5):
         y = j * 0.33
+        flower = bend(
+            world, f"sunflower{j}", (1.189, y, 0.49), (0, 1, 0), 0.075, 0.9, 0.02
+        )
         h = 0.996 + 0.063 * cos(j * 3.1)
         detail(
-            world,
+            flower,
             (1.189, y, 0.5 * h + 0.245),
             (0.005, 0.5 * h - 0.245),
             ".19 .43 .12",
@@ -76,7 +80,7 @@ def install(world, assets, detail):
         for k in range(12):
             a = k * pi / 6
             detail(
-                world,
+                flower,
                 (1.176, y + 0.038 * cos(a), h + 0.038 * sin(a)),
                 (0.007, 0.014, 0.035),
                 ".98 .68 .095" if k % 2 else ".97 .50 .04",
@@ -84,7 +88,7 @@ def install(world, assets, detail):
                 zaxis=vec((-0.28, cos(a), sin(a))),
             )
         detail(
-            world, (1.164, y, h), (0.016, 0.034, 0.034), ".37 .175 .055", "ellipsoid"
+            flower, (1.164, y, h), (0.016, 0.034, 0.034), ".37 .175 .055", "ellipsoid"
         )
 
 

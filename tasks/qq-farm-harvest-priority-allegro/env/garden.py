@@ -5,6 +5,7 @@ from pathlib import Path
 from random import Random
 
 from env import botany, hardware, structure
+from env.compliance import EXTERNAL
 from env.scene import vec
 
 SURFACES = Path(__file__).resolve().parents[1] / "surfaces"
@@ -120,11 +121,12 @@ def finishes(assets):
         )
 
 
-def decorate(root, beds):
+def decorate(root, beds, visual):
     rng = Random(803)
     world, assets = root.find("worldbody"), root.find("asset")
-    daylight(root, world, assets)
-    finishes(assets)
+    if visual:
+        daylight(root, world, assets)
+        finishes(assets)
 
     def detail(parent, pos, size, color, kind="box", **options):
         if color in ("cedar", "loam", "paver", "aluminum"):
@@ -139,13 +141,13 @@ def decorate(root, beds):
             pos=vec(pos),
             size=vec(size),
             contype="0",
-            conaffinity="0",
+            conaffinity=str(EXTERNAL),
             mass="0",
             **style,
             **options,
         )
 
-    plants = botany.Botany(assets, detail, rng)
+    plants = botany.Botany(assets, detail, rng, visual)
     structure.decorate(world, assets, detail)
     hardware.decorate(world, beds, detail)
     for i, (_, dx, price) in enumerate(beds):
@@ -186,6 +188,13 @@ def decorate(root, beds):
     from env.plots import install
 
     install(world, assets, detail)
+    if not visual:
+        for geom in world.iter("geom"):
+            if geom.get("group") == "2" or geom.get("material") in ("loam", "polymer"):
+                geom.attrib.pop("material", None)
+        for i in range(5):
+            for tag in ("texture", "material"):
+                assets.remove(assets.find(f"{tag}[@name='plot{i}']"))
 
 
 def nursery(world, plants, detail, rng):

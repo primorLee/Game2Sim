@@ -2,6 +2,7 @@
 
 import xml.etree.ElementTree as ET
 
+from env.compliance import EXTERNAL
 from env.layout import OFFSET, START, X, Z
 
 
@@ -34,6 +35,11 @@ def dispatch(world, box, vec):
             ".39 .46 .45",
             name=f"guide{side}",
         )
+    # The guided carriage and world fixtures cannot move into each other.
+    # Keep both touchable by hand, key, guard and fruit.
+    for geom in world.findall("geom"):
+        if geom.get("name") in ("bezel", "post", "guide-1", "guide1"):
+            geom.attrib.update(contype="0", conaffinity=str(EXTERNAL))
     shield = ET.SubElement(world, "body", name="shield", pos=vec((x, y, Z + 0.230)))
     ET.SubElement(
         shield,

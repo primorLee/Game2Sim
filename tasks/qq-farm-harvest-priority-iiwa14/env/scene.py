@@ -128,7 +128,11 @@ def build(beds, visual=False):
                 bed, (sign * 0.145, OFFSET, 0.024), (0.005, 0.072, 0.024), ".16 .42 .39"
             )
         crop = ET.SubElement(
-            world, "body", name=f"crop{i}", pos=vec((X + dx, y - OFFSET, Z + 0.114))
+            world,
+            "body",
+            name=f"crop{i}",
+            sleep="never",
+            pos=vec((X + dx, y - OFFSET, Z + 0.114)),
         )
         ET.SubElement(crop, "freejoint")
         ET.SubElement(
@@ -141,24 +145,12 @@ def build(beds, visual=False):
             solref=".008 1",
             solimp=".91 .97 .002",
         )
-        box(
-            crop,
-            (0, 0, 0),
-            (0.027, 0.026, 0.028),
-            ".92 .12 .03" if value == 2 else ".98 .63 .05",
-            mass=".086",
-            name=f"fruit{i}",
-            solref=".005 1",
-            friction="1 .003 .0001",
-        )
+        from env.compliance import tomato
+
+        tomato(crop, i)
     from env.dispatch import dispatch
 
-    dispatch(world, box, vec)
-    if visual:
-        from env.garden import decorate
-
-        decorate(root, beds)
-    else:
+    if not visual:
         # Skip expensive decorative meshes in headless trials.
         for parent in arm.iter("body"):
             for geom in parent.findall("geom"):
@@ -170,6 +162,11 @@ def build(beds, visual=False):
         for mesh in assets.findall("mesh"):
             if mesh.get("name", Path(mesh.get("file")).stem) not in used:
                 assets.remove(mesh)
+    from env.garden import decorate
+
+    ET.SubElement(root.find("option"), "flag", sleep="enable")
+    decorate(root, beds, visual)
+    dispatch(world, box, vec)
     model = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
     if visual:
         from env.garden import materials

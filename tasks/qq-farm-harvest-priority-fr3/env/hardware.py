@@ -1,4 +1,4 @@
-"""Non-contact hardware for the guided Panda and the paired growing stations."""
+"""Contact hardware for the guided Panda and the paired growing stations."""
 
 from math import cos, pi, sin
 
@@ -67,8 +67,10 @@ def _wheel(cart, detail, side, y):
 
 
 def _cart(cart, detail):
-    # Retain the original inertial and collision box under a radiused housing.
-    cart.find("geom[@name='base']").set("rgba", "0 0 0 0")
+    # Retain the 72 kg mass. Contact follows the radiused housing.
+    cart.find("geom[@name='base']").attrib.update(
+        rgba="0 0 0 0", contype="0", conaffinity="0"
+    )
     for top, bottom, x, y, color in [
         (0, -0.054, 0.206, 0.231, ENAMEL),
         (-0.054, -0.064, 0.205, 0.23, "aluminum"),
@@ -211,7 +213,9 @@ def _station(bed, price, detail):
                 RESIN,
             )
     for k in range(-6, 7):
-        detail(bed, (0.021 * k, OFFSET, 0.0006), (0.002, 0.069, 0.0006), RESIN)
+        # Shallow moulded ridges share the tray floor contact surface.
+        ridge = detail(bed, (0.021 * k, OFFSET, 0.0006), (0.002, 0.069, 0.0006), RESIN)
+        ridge.attrib.update(contype="0", conaffinity="0")
 
     # High-contrast brass value pips stay visible after a harvest.
     detail(bed, (-0.16, -OFFSET, -0.06), (0.003, 0.047, 0.025), "aluminum")

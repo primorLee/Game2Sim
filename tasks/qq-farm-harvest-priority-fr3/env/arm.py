@@ -29,6 +29,9 @@ def install(root, directory):
         assets.append(item)
     root.find("default").extend(source.find("default"))
     arm = source.find("worldbody/body")
+    # The mounting flange is carried in the 72 kg trolley budget.
+    for geom in arm.findall(".//body[@name='fr3_link0']/geom[@class='arm_visual']"):
+        geom.set("mass", "0")
     flange = arm.find(".//site[@name='attachment_site']/..")
     hand.set("pos", flange.find("site[@name='attachment_site']").get("pos"))
     flange.append(hand)

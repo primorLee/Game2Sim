@@ -5,6 +5,7 @@ import numpy as np
 
 from env import motion, scene
 from env.allegro import CLOSE, OPEN, Fingers
+from env.compliance import LOBES
 from env.detect import Detector, inside
 from env.layout import START, Z
 from env.rules import Game
@@ -28,7 +29,10 @@ class Sim:
         self.frames = []
         self.sensors = [Detector() for _ in beds]
         self.fingers = Fingers(m)
-        self.fruit = {m.geom(f"fruit{i}").id: i for i in range(5)}
+        self.fruit = {
+            m.geom(f"{part}{i}").id: i for i in range(5) for part in ("fruit", *LOBES)
+        }
+        self.centres = [m.body(f"crop{i}").jntadr[0] for i in range(5)]
         self.trays = [m.geom(f"tray{i}").id for i in range(5)]
         self.stems = [m.equality(f"stem{i}").id for i in range(5)]
         self.renderer = None
@@ -88,12 +92,14 @@ class Sim:
             if b in self.fruit:
                 contacts[self.fruit[b]].add(a)
         for i, (y, _, _) in enumerate(self.beds):
-            x, cy, z = d.qpos[24 + 7 * i : 27 + 7 * i]
+            joint = self.centres[i]
+            p, v = self.m.jnt_qposadr[joint], self.m.jnt_dofadr[joint]
+            x, cy, z = d.qpos[p : p + 3]
             touching = {bodies[k] for k in contacts[i]}
             grip = self.fingers.grips(touching)
             valid = inside(x, cy, z, y)
             free = not (touching & self.fingers.all)
-            slow = valid and np.linalg.norm(d.qvel[24 + i * 6 : 30 + i * 6]) < 0.04
+            slow = valid and np.linalg.norm(d.qvel[v : v + 6]) < 0.04
             lift, rest = self.sensors[i].sample(
                 grip and not d.eq_active[self.stems[i]],
                 z > Z + 0.151,
@@ -130,7 +136,7 @@ class Sim:
         if self.renderer is None:
             self.camera_model = self.m if self.visual else scene.build(self.beds, True)
             self.camera_data = mj.MjData(self.camera_model)
-            self.renderer = mj.Renderer(self.camera_model, 360, 640)
+            self.renderer = mj.Renderer(self.camera_model, 360, 640, max_geom=5000)
         self.camera_data.qpos[:] = self.d.qpos
         mj.mj_forward(self.camera_model, self.camera_data)
         from env.plots import indicate

@@ -41,7 +41,7 @@ def poses(m):
             ("ready", -OFFSET, 0.253),
             ("pick", -OFFSET, 0.114),
             ("over", OFFSET, 0.253),
-            ("drop", OFFSET, 0.025),
+            ("drop", OFFSET, 0.029),
         ]
     }
 

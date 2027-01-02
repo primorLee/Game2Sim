@@ -3,6 +3,7 @@
 import xml.etree.ElementTree as ET
 from math import cos, dist, pi, sin
 
+from env.compliance import EXTERNAL, bend
 from env.layout import OFFSET
 from env.scene import vec
 
@@ -131,8 +132,13 @@ def _calyx():
 
 
 class Botany:
-    def __init__(self, assets, detail, rng):
+    def __init__(self, assets, detail, rng, visual):
+        self.visual = visual
+        self.count = 0
+        self.sizes = (26, 37, 46, 58, 75, 95, 118, 142, 169)
         self.detail, self.rng = detail, rng
+        if not visual:
+            return
         for name in ("lamina", *[f"skin{i}" for i in range(5)]):
             ET.SubElement(
                 assets,
@@ -164,11 +170,12 @@ class Botany:
             _tomato(i).register(assets, f"tomato{i}", 0.028)
         _calyx().register(assets, "calyx", 0.028)
         frond = _frond()
-        self.sizes = (26, 37, 46, 58, 75, 95, 118, 142, 169)
         for mm in self.sizes:
             frond.register(assets, f"leaf{mm}", mm / 1000)
 
     def _mesh(self, parent, pos, name, material, angle=0, pitch=0):
+        if not self.visual:
+            return
         c, s = cos(angle), sin(angle)
         ET.SubElement(
             parent,
@@ -194,6 +201,25 @@ class Botany:
     def _leaf(self, parent, pos, length, angle, pitch, tone):
         mm = min(self.sizes, key=lambda n: abs(n - length * 1000))
         self._mesh(parent, pos, f"leaf{mm}", tone, angle, pitch)
+        size = mm / 1000
+        c, s = cos(angle), sin(angle)
+        mid = (
+            pos[0] + size * 0.50 * c * cos(pitch),
+            pos[1] + size * 0.50 * s * cos(pitch),
+            pos[2] + size * 0.50 * sin(pitch),
+        )
+        ET.SubElement(
+            parent,
+            "geom",
+            type="ellipsoid",
+            pos=vec(mid),
+            size=vec((size * 0.52, size * 0.29, size * 0.09)),
+            xyaxes=vec((c * cos(pitch), s * cos(pitch), sin(pitch), -s, c, 0)),
+            mass="0",
+            rgba="0 0 0 0",
+            contype="0",
+            conaffinity=str(EXTERNAL),
+        )
 
     def plant(self, parent, x, y, z, r, count):
         rng = self.rng
@@ -201,6 +227,16 @@ class Botany:
         height = r * rng.uniform(1.10, 1.57) if count > 6 else r * 0.58
         drift = r * rng.uniform(-0.23, 0.23)
         end = x + drift, y + drift / 2, z + height
+        self.count += 1
+        parent = bend(
+            parent,
+            f"plant{self.count}",
+            (x, y, z),
+            (cos(angle), sin(angle), 0),
+            0.04 if count > 6 else 0.004,
+            0.14,
+            0.008,
+        )
         self._stem(parent, (x, y, z), end, r * 0.036)
         for i in range(count):
             t = i / (count - 1)
@@ -216,31 +252,37 @@ class Botany:
         """Offset the shoot away from the approach path of the wrist."""
         y = -OFFSET
         drift = self.rng.uniform(-0.015, 0.015)
-        root = (self.rng.uniform(0.076, 0.099), y + drift, 0)
-        fork = (self.rng.uniform(0.086, 0.102), y + drift * 0.6, 0.126)
-        crown = (0.109, y + drift, self.rng.uniform(0.202, 0.251))
-        self._stem(bed, root, fork, 0.005)
+        root = (self.rng.uniform(0.106, 0.120), y + drift, 0)
+        fork = (self.rng.uniform(0.117, 0.122), y, 0.126)
+        crown = (0.131, y + drift, self.rng.uniform(0.202, 0.251))
+        truss = bend(
+            bed, "truss" + bed.get("name")[-1], fork, (0, 1, 0), 0.003, 0.018, 0.00065
+        )
+        bed = bend(
+            bed, "shoot" + bed.get("name")[-1], root, (0, 1, 0), 0.023, 0.18, 0.006
+        )
+        self._stem(bed, (*root[:2], 0.0051), fork, 0.005)
         self._stem(bed, fork, crown, 0.0038)
         last = fork
         for i in range(1, 7):
             t = i / 6
             p = (
                 dx + (fork[0] - dx) * (1 - t),
-                y + drift * 0.6 * (1 - t),
-                0.126 + 0.023 * t + 0.020 * sin(pi * t),
+                y,
+                0.126 + 0.023 * t - 0.027 * sin(pi * t) ** 4 - 0.0015 * t**12,
             )
-            self._stem(bed, last, p, 0.0028, ".39 .52 .135")
+            self._stem(truss, last, p, 0.0015, ".39 .52 .135")
             last = p
         for i in range(11):
             a, b = (root, fork) if i < 5 else (fork, crown)
             t = (i + 3) / 8 if i < 5 else (i - 5) / 5
             pos = tuple(lo + (hi - lo) * t for lo, hi in zip(a, b))
-            angle = (-1 if i % 2 else 1) * self.rng.uniform(0.88, 2.03)
+            angle = (-1 if i % 2 else 1) * self.rng.uniform(0.88, 1.64)
             tone = "shade" if i < 3 else "mature" if i < 8 else "spring"
             self._leaf(
                 bed,
                 pos,
-                0.096 - 0.029 * t**3,
+                0.073 if i < 3 else 0.096 - 0.029 * t**3,
                 angle,
                 self.rng.uniform(-0.28, 0.11) + 0.069 * i,
                 tone,
@@ -253,11 +295,11 @@ class Botany:
                 bed,
                 tuple(0.67 * a + 0.33 * b for a, b in zip(root, fork)),
                 0.073,
-                k * 2.03,
+                k * 1.64,
                 -0.18,
                 "mature",
             )
-        tip = (0.071, y + side * 0.054, 0.173)
+        tip = (0.125, y + side * 0.054, 0.173)
         self._stem(
             bed, tuple(0.6 * a + 0.4 * b for a, b in zip(fork, crown)), tip, 0.0016
         )
@@ -298,7 +340,8 @@ class Botany:
             angle,
         )
         self._mesh(parent, (0, 0, 0), "calyx", "mature", angle)
-        self._stem(parent, (0, 0, 0.021), (0, 0, 0.035), 0.0029)
+        self._stem(parent, (0, 0, 0.021), (0, 0, 0.030), 0.002)
+        parent.findall("geom")[-1].set("conaffinity", "1")
 
 
 def materials(model):
