@@ -1,4 +1,4 @@
-# Rules of Balatro, balatro-joker-order
+# Rules of Balatro, balatro-joker-order-ur5e
 
 The player lays down up to five cards that form a poker hand. The hand gives chips and a mult, the cards that score add chips, and Jokers change the mult one after the other. Chips times mult is the score, and it has to reach the blind. In this part one hand is left, three Jokers still have to go into their slots, and the blind is set so that the order of the Jokers decides. The round ends when the hand is played, when a discarded card is laid down, or when the clock runs out.
 
@@ -70,6 +70,13 @@ Lay a card into a Joker slot or a Joker on a place for playing. It is `refused` 
 | Shortcut | The order of the tray, and the discarded fourth card of the rank for four of a kind | The round ends when it is laid down | 120 seeds by the rules, 16 in the simulation |
 
 Example, seed 0: three threes with + 12, + 4, and × 3 give (30 + 9) × (3 + 12 + 4) × 3 = 39 × 57 = 2,223 chips for a blind of 2,000. With + 12, × 3, and + 4 they give 39 × ((3 + 12) × 3 + 4) = 39 × 49 = 1,911.
+
+## The robot of this folder
+
+Three robots of different models play this level, each in a folder of its own and each on the same seeds with the same rules: [`balatro-joker-order`](../balatro-joker-order) with a Franka Emika Panda, [`balatro-joker-order-ur5e`](../balatro-joker-order-ur5e) with a Universal Robots UR5e, and [`balatro-joker-order-gen3`](../balatro-joker-order-gen3) with a Kinova Gen3, all on the same wheeled base. This folder has a Universal Robots UR5e with a Robotiq 2F-85 gripper. The folders differ only in `env/robot.py`, `env/assets.json`, `task.json`, and the pages that name the robot.
+
+- Time factor: 1. No time of the level was scaled for this robot. The base drives with the same limits, and the clock of 600 s is the same
+- What had to change in the scene: Nothing in the scene. The column on the base is the same as for the Panda, 0.30 m high and 0.15 m ahead of the middle of the base, and the arm sits on it turned by half a turn, so that it works forward. The 2F-85 opens fully (85 mm) above a card and to let go of it. Its actuator is that of Menagerie, unchanged, and only its pads are made stiffer and rougher. It aims with the middle of its pads as they hold a card, 138 mm from its base.
 
 ## Not found, or sources disagree
 

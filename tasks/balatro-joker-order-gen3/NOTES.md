@@ -15,11 +15,11 @@ Written by the assistant on 1 January 2027 and posted as proposal #195. No perso
 
 | Measure | Value | Compared with |
 |---|---|---|
-| Where a card lies after it was placed, from the middle of its place | 0.3 mm on average, 0.5 mm at most, 96 cards of the winning plan | 12 mm of the detector |
-| Aim error that the winning plan bears | 6 and 10 mm: 8 of 8. 14 and 18 mm: 0 of 8 | |
-| Grip width | 80 mm open | card of 60 mm |
-| Payload | Panda 3 kg | card of 0.08 kg |
-| One card from the side table to its place | about 29 s | the clock of 600 s |
+| Where a card lies after it was placed (measured with the Panda), from the middle of its place | 0.3 mm on average, 0.5 mm at most, 96 cards of the winning plan | 12 mm of the detector |
+| Aim error that the winning plan bears (measured with the Panda) | 6 and 10 mm: 8 of 8. 14 and 18 mm: 0 of 8 | |
+| Grip width | 85 mm open (2F-85) | card of 60 mm |
+| Payload | Gen3 4 kg | card of 0.08 kg |
+| One card from the side table to its place (measured with the Panda) | about 29 s | the clock of 600 s |
 
 ## Done
 

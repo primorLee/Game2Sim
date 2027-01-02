@@ -71,6 +71,13 @@ Lay a card into a Joker slot or a Joker on a place for playing. It is `refused` 
 
 Example, seed 0: three threes with + 12, + 4, and × 3 give (30 + 9) × (3 + 12 + 4) × 3 = 39 × 57 = 2,223 chips for a blind of 2,000. With + 12, × 3, and + 4 they give 39 × ((3 + 12) × 3 + 4) = 39 × 49 = 1,911.
 
+## The robot of this folder
+
+Three robots of different models play this level, each in a folder of its own and each on the same seeds with the same rules: [`balatro-joker-order`](../balatro-joker-order) with a Franka Emika Panda, [`balatro-joker-order-ur5e`](../balatro-joker-order-ur5e) with a Universal Robots UR5e, and [`balatro-joker-order-gen3`](../balatro-joker-order-gen3) with a Kinova Gen3, all on the same wheeled base. This folder has a Franka Emika Panda with the Franka Hand. The folders differ only in `env/robot.py`, `env/assets.json`, `task.json`, and the pages that name the robot.
+
+- Time factor: 1. No time of the level was scaled for this robot. The base drives with the same limits, and the clock of 600 s is the same
+- What had to change in the scene: Nothing in the scene had to change for this robot, which the level was built with.
+
 ## Not found, or sources disagree
 
 The order from left to right rests on a discussion thread and not on an official page. The order in which cards score and Jokers act on single cards does not matter here, because these five Jokers act only after all cards. We did not look for a second source of the numbers.
