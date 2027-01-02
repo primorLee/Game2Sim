@@ -9,14 +9,16 @@ import math
 from pathlib import Path
 
 from env import layout as L
+from env import robot as R
 
 HERE = Path(__file__).resolve().parent
-PANDA = HERE.parent / "downloads" / "mujoco_menagerie" / "franka_emika_panda"
+MENAGERIE = HERE.parent / "downloads" / "mujoco_menagerie"
+ARM = MENAGERIE / R.ARM_FILE[0] / R.ARM_FILE[1]      # the arm of env/robot.py
 
 BASE = (0.48, 0.395, 0.148)     # half sizes of the Clearpath Ridgeback body, 0.96 x 0.79 x 0.296 m (data sheet)
 BASE_Z = 0.15                   # centre height of the body
-PEDESTAL = 0.30                 # a column of 0.30 m on the base carries the arm, so that it works at bench height
-ARM_MOUNT = (0.15, 0.0, 0.30 + PEDESTAL)   # where link0 of the Panda sits on the base (own choice)
+PEDESTAL = R.COLUMN              # a column on the base carries the arm, so that it works at the height of the work: how high, env/robot.py says
+ARM_MOUNT = (R.MOUNT_X, 0.0, 0.30 + PEDESTAL)   # where the root of the arm sits on the base: how far forward, env/robot.py says
 CHANNEL = 0.009                 # half width of the channel of a pipe, drawn on top of a tile
 PIPE_RGBA = "0.12 0.12 0.13 1"
 FLOOZ_RGBA = "0.35 0.85 0.15 0"  # made visible by tools/render.py where the recording says it is filled
@@ -215,21 +217,20 @@ def robot_body():
   <geom type="box" pos="{_f((-0.25, 0.16, 1.52))}" size="0.12 0.16 0.012" rgba="0.15 0.15 0.15 1" contype="0" conaffinity="0" group="1"/>
   <geom type="box" pos="{_f((-0.12, 0.32, 1.55))}" size="0.03 0.05 0.025" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" group="1"/>
   <camera name="robot_head" pos="{_f((-0.08, 0.32, 1.55))}" xyaxes="-0.305 -0.952 0 0.472 -0.151 0.868" fovy="70"/>
-  <frame pos="{_f((mx, my, mz))}"><attach model="panda" body="link0" prefix="arm/"/></frame>
+  <frame name="arm_mount" pos="{_f((mx, my, mz))}" quat="{R.MOUNT_QUAT}"/>
 </body>'''
 
 
 def build(layout, look=False):
     """The MJCF text of one layout."""
-    if not (PANDA / "panda.xml").exists():
-        raise FileNotFoundError("the Panda model is missing. Run python env/fetch_assets.py in the task folder first")
+    if not ARM.exists():
+        raise FileNotFoundError(f"the model of the {R.SHORT} is missing. Run python env/fetch_assets.py in the task folder first")
     return f'''<mujoco model="pipe-mania-flooz">
 <compiler angle="radian" autolimits="true"/>
 <option timestep="0.002" cone="elliptic" impratio="10" integrator="implicitfast"/>
 <size memory="64M"/>
 <visual><global offwidth="1920" offheight="1080"/><quality shadowsize="4096"/><headlight ambient="0.3 0.3 0.3" diffuse="0.3 0.3 0.3"/></visual>
 <asset>
-  <model name="panda" file="{PANDA / 'panda.xml'}"/>
   {materials(look)}
   <material name="m_lamp" rgba="1 0.97 0.9 1" emission="2"/>
   <texture name="sky" type="skybox" builtin="gradient" rgb1="0.75 0.82 0.9" rgb2="0.5 0.55 0.6" width="256" height="256"/>
@@ -257,3 +258,23 @@ def build(layout, look=False):
   <velocity name="drive_yaw" joint="base_yaw" kv="1500" forcerange="-300 300"/>
 </actuator>
 </mujoco>'''
+
+
+def model(layout, look=False):
+    """The compiled MuJoCo model of one layout: the scene of build(), the arm of env/robot.py on its column, and what env/robot.py adds to it."""
+    import mujoco
+
+    spec = mujoco.MjSpec.from_string(build(layout, look=look))
+    attach(spec, spec.frame("arm_mount"), ARM, R.ARM_ROOT, "arm/")
+    R.attach(spec)
+    return spec.compile()
+
+
+def attach(spec, where, path, root, prefix):
+    """Attaches a body of a Menagerie file at a frame or a site. The scene keeps its own options of the simulation."""
+    import mujoco
+
+    child = mujoco.MjSpec.from_file(str(path))
+    for key in ("timestep", "integrator", "cone", "impratio"):
+        setattr(child.option, key, getattr(spec.option, key))
+    where.attach_body(child.body(root), prefix, "")

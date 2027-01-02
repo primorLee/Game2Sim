@@ -33,10 +33,11 @@ def fetch(url, path, sha256):
 
 def main():
     manifest = json.loads((HERE / "assets.json").read_text(encoding="utf-8"))
-    base = f"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/{manifest['commit']}/{manifest['folder']}/"
-    where = TASK / "downloads" / "mujoco_menagerie" / manifest["folder"]
-    new = sum(fetch(base + name, where / name, sha) for name, sha in manifest["files"].items())
-    print(f"Franka Panda from MuJoCo Menagerie at {manifest['commit'][:10]}: {len(manifest['files'])} files, {new} downloaded")
+    for folder, files in manifest["folders"].items():
+        base = f"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/{manifest['commit']}/{folder}/"
+        where = TASK / "downloads" / "mujoco_menagerie" / folder
+        new = sum(fetch(base + name, where / name, sha) for name, sha in files.items())
+        print(f"{folder} from MuJoCo Menagerie at {manifest['commit'][:10]}: {len(files)} files, {new} downloaded")
     if "--look" in sys.argv[1:]:
         for name, (url, sha) in manifest.get("textures", {}).items():
             fetch(url, TASK / "downloads" / "textures" / name, sha)

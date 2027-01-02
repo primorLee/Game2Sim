@@ -42,7 +42,7 @@ def record_one(plan, seed, off):
     from env import layout as L
     from env import world as W
 
-    model = mujoco.MjModel.from_xml_string(W.build(L.plan(seed)))
+    model = W.model(L.plan(seed))
     BODIES[:] = [model.body(b).name for b in range(model.nbody)]
     watched.clear()
     lay = L.plan(seed)

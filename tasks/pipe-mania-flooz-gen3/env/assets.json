@@ -1,0 +1,32 @@
+{
+ "source": "https://github.com/google-deepmind/mujoco_menagerie",
+ "commit": "75baad4273c9baa79bbafd158a96098831a96b3a",
+ "folders": {
+  "kinova_gen3": {
+   "LICENSE": "50ee431dbfbfcc53d976d3a5a2918e2fff4236f7f3c492d405e98a3f72106736",
+   "assets/base_link.stl": "3e38517e653d58f4160cfdcee34c9dea983d8b3ecb8f2c147444f58235335260",
+   "assets/bracelet_no_vision_link.stl": "5b2ec7dafbf6a3c9a2cac717d18132a8a1efd9fcb8f2c40d9c12c8ece7323ec8",
+   "assets/bracelet_with_vision_link.stl": "8bb05e420a88532b4eee3948a0047fb8e7f341c3e5cc971d54e97e2aaffcf878",
+   "assets/forearm_link.stl": "a00d96d2c7ec37e9fe4c5fb6d3fa2b4386dfd48fea5ac25632f4cb83b3505105",
+   "assets/half_arm_1_link.stl": "8df461a71780d8e2d09104a507584424279d85173adf14867e359f7e58b3bba7",
+   "assets/half_arm_2_link.stl": "8a9f38de21648804b3ab7076ec73726031f2ade7c95eb2541d070553e025407b",
+   "assets/shoulder_link.stl": "a98e232e5197f09e9cd520e7a450c21bcec74bc49e2a19ce7cf86c5dc25f2e18",
+   "assets/spherical_wrist_1_link.stl": "0b97a5e3b2de535344f8e8d4176d77f0cdb3455b235f35430fa0413208856e66",
+   "assets/spherical_wrist_2_link.stl": "12271fb7d0ee78fb5642424cf5078be20f0476061e74203db964b674031ce879",
+   "gen3.xml": "79153ac32eb26640f714e2c918a14cf2d96dfa402ea8449bed775ce1c5e43517"
+  },
+  "robotiq_2f85": {
+   "2f85.xml": "d48aca5f9151798ffd38111ce4e8b2081f3ec2d4f525161b33643451580010de",
+   "LICENSE": "3d5edd18d1e22a17666e9bb84270171ed5ac90b192d24e0177fd171708ea2316",
+   "assets/base.stl": "1c7b9f2bd92d705fc4e897c94e905973a3c05f406845e942229433deb7041453",
+   "assets/base_mount.stl": "87971dfdd6e5311b5a723e7b73c4701ebf5c2364df671500f30dfc1c53c8e61a",
+   "assets/coupler.stl": "d5ee95e62f8415bf5b6e503c831a958f5fc1990bf9b2865329ec38a28932727c",
+   "assets/driver.stl": "bbd6e868b1778bead60d2516c7ede581d7ad4e431744b1828757d6ea5129c112",
+   "assets/follower.stl": "633793332c081641ce200df27a40643cc293b29956e3cb5cb29cb811c33ef1c7",
+   "assets/pad.stl": "4af1fa8d9bb285abecbf5dfc88e74cb30f059a7a074c2030dc35e9ee4316019d",
+   "assets/silicone_pad.stl": "ca20c0fa61e6d3ce7b04bed25360e048e31dfd88ace04187aa6d9e8f4ca3fd0f",
+   "assets/spring_link.stl": "4fb74a8a0d76c0e471cf19fd48bc676fd5b19123798e7a39eb6aa56869354283"
+  }
+ },
+ "license": "BSD-3-Clause for the arm and BSD-2-Clause for the Robotiq 2F-85 (LICENSE in each folder)"
+}

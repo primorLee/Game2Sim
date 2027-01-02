@@ -1,0 +1,15 @@
+{
+  "id": "pipe-mania-flooz-gen3",
+  "game": "Pipe Mania",
+  "part": "One level: lay a pipeline of physical pipe tiles on a 5 x 5 socket board, from a fixed start piece to a fixed end piece, taking the tiles in queue order from a dispenser, before the flooz that starts after a countdown catches up",
+  "ability": "Thinking ahead",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "plans": {"win": "win", "lose": "lose", "shortcut": "shortcut"},
+  "tested_rule": "flooz_countdown",
+  "why_no_rule_off": "",
+  "prohibited_events": ["moved_fixed_piece"],
+  "on_github": {"python": "3.12", "setup": ["pip install -r env/requirements.txt", "python env/fetch_assets.py"]}
+}

@@ -10,12 +10,12 @@ import math
 import numpy as np
 
 from env import layout as L
-from env.sim import CONTROL_S, DRIVE_A, DRIVE_V, GRIP_CLOSED, GRIP_OPEN, HOME, TURN_A, TURN_V, wrap
+from env.sim import CONTROL_S, DRIVE_A, DRIVE_V, GRIP_CLOSED, GRIP_LOOSE, GRIP_OPEN, HOME, TURN_A, TURN_V, wrap
 
 ABOVE = 0.10          # m above the top of the tile, before the hand goes down
 GRASP_DOWN = 0.012    # m below the top of the tile, where the finger pads close. Its middle
 LIFT = 0.12           # m above the bench, for carrying
-RELEASE = 0.070 / 0.080 * GRIP_OPEN   # the gripper command that opens the fingers to 70 mm
+RELEASE = GRIP_LOOSE   # the gripper command that opens the fingers to 70 mm (env/robot.py)
 PRESS_DEPTH = 0.012   # m below the top of a button cap where the closed fingers push it to
 
 
