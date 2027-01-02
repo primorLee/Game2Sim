@@ -5,6 +5,7 @@ import json
 from math import pi
 from pathlib import Path
 from pxr import Gf, PhysxSchema as P, Usd, UsdGeom as G, UsdPhysics as U, UsdShade
+from .mount import BASE_X, FLOOR, solids
 from .rules import PRESS, TOP, TRAVEL, FOOD, HEIGHT, SLOTS
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
@@ -120,7 +121,7 @@ def panda(stage, pad):
                 collision(cp)
                 U.MeshCollisionAPI.Apply(cp).CreateApproximationAttr("convexHull")
         if name == "link0":
-            connect(U.FixedJoint.Define(stage, ROOT + "/base"), None, path, (0.0, 0.0, 0.0))
+            connect(U.FixedJoint.Define(stage, ROOT + "/base"), None, path, (BASE_X, 0.0, 0.0))
             continue
         parent = ROOT + "/" + b["parent"]
         if "joint" not in b:
@@ -179,9 +180,10 @@ def make(start, friction=1.1, dt=0.002):
     portion = material(stage, "Metal", 1.0)
     support = material(stage, "Board", 0.64)
     panda(stage, pad)
-    box(stage, "/World/plinth", (0.0, 0.0, -0.3875), (0.205, 0.205, 0.775), support)
+    for label, xyz, size in solids():
+        box(stage, "/World/plinth_" + label, xyz, size, support)
     box(stage, "/World/table", (0.565, 0.0, -0.025), (0.870, 1.36, 0.05), support)
-    box(stage, "/World/floor", (0.4, -0.45, -0.825), (3.0, 3.6, 0.1), support)
+    box(stage, "/World/floor", (0.4, -0.45, FLOOR - 0.05), (3.0, 3.6, 0.1), support)
     for x in (0.356, 0.944):
         for y in (-0.592, 0.592):
             box(
