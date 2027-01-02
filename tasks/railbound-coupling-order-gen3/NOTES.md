@@ -71,6 +71,7 @@ Not tried: pieces that lie as badly as the rules still allow, to slow down one c
 
 ## Failed, and why
 
+- **The hand pushed the lever before it held it.** It came over the board at a height of 95 mm, and the lever is 115 mm high, so a finger pushed it by 10 to 14 degrees from the side. The cars start at 28. No round was lost by this, but a test that pulls the lever only halfway failed with the UR5e. Now the hand comes from above, and the lever stands still until it is grasped.
 - **The arm of the TidyBot shook the track loose.** Its targets jumped every 20 ms, and the Gen3 is light enough to follow each jump. A straight piece hung level at first and 32 degrees askew after one way across the board, so 3 pieces of 20 missed their cell. Now every target runs to its new value within about 30 ms, as in the controller of a real arm, for all three robots. On the same way, the piece turns by 2.7 degrees. It still turns by about 0.2 degrees in each second, also in a hand that stands still, because the contacts of the simulation are soft.
 - **Joints were asked for too much speed.** Near its own foot, joint 7 of the Gen3 would have needed twice its limit, came late, and the piece landed beside its cell. Now the hand goes slower wherever a joint comes near its limit.
 - **Level 1-15 was our first choice** for a level of the game, and it has no plan that loses. See above.

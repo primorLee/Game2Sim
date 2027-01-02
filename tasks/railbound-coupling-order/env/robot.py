@@ -163,11 +163,11 @@ class Robot:
 
         yield from self.follow(path, math.hypot(abs(last - first) * max(near, far), far - near, z - begin[2]), turn, fast)
 
-    def over(self, x, y, turn=None):
-        """Goes to a place above everything on the table."""
+    def over(self, x, y, turn=None, high=SAFE):
+        """Goes to a place above everything on the board. The lever stands higher, so for it `high` is more."""
         yield from self.arrive()
-        yield from self.move(self.place[0], self.place[1], max(SAFE, self.place[2]), fast=0.4)
-        yield from self.round_about(x, y, SAFE, turn)
+        yield from self.move(self.place[0], self.place[1], max(high, self.place[2]), fast=0.4)
+        yield from self.round_about(x, y, high, turn)
 
     def take(self, x, y, z, turn, wide):
         self.doing = "grasping"
@@ -262,7 +262,8 @@ class Robot:
         self.doing, (x, y) = "pulling", lay.LEVER
         high = scene.LEVER_LONG - 0.012
         self.fingers = 0.016
-        yield from self.over(x, y, 0.0)
+        yield from self.over(x, y, 0.0, scene.LEVER_UP + scene.LEVER_LONG + 0.020)
+        yield from self.wait(SETTLE)  # as in take(): otherwise a finger pushes the lever aside on its way down
         yield from self.move(x, y, scene.LEVER_UP + high, fast=0.25)
         self.fingers = CLOSED
         yield from self.wait(0.3)

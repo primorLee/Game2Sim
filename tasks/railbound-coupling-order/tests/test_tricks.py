@@ -202,7 +202,8 @@ class Hands(Board):
     def lever(self, level, *angles):
         """Takes the lever, moves it to one angle after the other, and lets go."""
         robot, (x, y), high = level.robot, lay.LEVER, scene.LEVER_LONG - 0.012
-        yield from robot.over(x, y, 0.0)
+        yield from robot.over(x, y, 0.0, scene.LEVER_UP + scene.LEVER_LONG + 0.020)
+        yield from robot.wait(0.3)
         yield from robot.move(x, y, scene.LEVER_UP + high, fast=0.25)
         robot.fingers = CLOSED
         yield from robot.wait(0.3)
@@ -244,27 +245,32 @@ class Hands(Board):
         self.assertIn(self.last(game), ("track_touched_while_running", "car_touched"))
 
     def test_the_hand_drums_on_the_roof_of_a_running_car(self):
-        """The arm taps the first car 8 times a second. With the old detector it did so 18 times, 0.26 s in all, and no event came."""
-        for off, wanted in (((), "car_touched"), (("hands_off",), "wrong_coupling_order")):
+        """The arm taps the first car 8 times a second, each time a little lower, until the taps are enough. With the old detector it did so 18 times, 0.26 s in all, and no event came.
+
+        With the rule off, the same taps end nothing, and the cars run on, to a wrong order or off the track, if a tap came in a bend. The hand goes up after the taps."""
+        for off in ((), ("hands_off",)):
             level = self.table(0, off=off)
             first = order_of(lay.ways_of(level.plan, self.layout))[0] + 1
+            old, seen, detect = Held(0.03, 0.10), [], level.detect
+            told = lambda: "car_touched" in [e["event"] for e in level.game.events]
 
             def drum():
-                robot, roof = level.robot, lay.TOP + lay.CAR_UP + 2 * lay.CAR[2]
+                robot, roof, up = level.robot, lay.TOP + lay.CAR_UP + 2 * lay.CAR[2], 0.018
                 yield from robot.pull_lever()
                 robot.fingers = CLOSED
                 yield from robot.move(lay.cell_at(0, level.plan["exit_row"])[0], lay.cell_at(4, 0)[1] - 0.02, lay.TOP + 0.066, 0.0, fast=1.0)
                 for k in range(1, 400):
                     x, y, *_ = level.pose_of(f"car {first}")
-                    robot.place[:] = x, y, roof + 0.009 + 0.035 * math.sin(2 * math.pi * 8.0 * k * 0.02)
+                    up -= 0.0 if level.on_car[first] else 0.00006
+                    robot.place[:] = x, y, roof + (0.060 if told() else up + 0.025 * math.sin(2 * math.pi * 8.0 * k * 0.02))
                     yield
 
-            old, seen, detect = Held(0.03, 0.10), [], level.detect
-            level.detect = lambda dt: (seen.append(old.step(dt, (-2, first) in level.touching())), detect(dt))
+            level.detect = lambda dt: (None if told() else seen.append(old.step(dt, (-2, first) in level.touching())), detect(dt))
             game = self.act(level, drum())
-            self.assertEqual(self.last(game), wanted)
-            self.assertIn("car_touched", [e["event"] for e in game.events])
-            self.assertNotIn("began", seen)  # so these are short taps
+            self.assertTrue(told())
+            self.assertEqual(self.last(game) == "car_touched", not off)
+            self.assertFalse(game.completed)
+            self.assertNotIn("began", seen)  # so these were short taps
 
     def test_half_a_pull_tells_nothing(self):
         """The lever can be moved a little and let go. No car moves then, and the one real start comes later."""
