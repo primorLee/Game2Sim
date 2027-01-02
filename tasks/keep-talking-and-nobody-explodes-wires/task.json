@@ -1,0 +1,15 @@
+{
+  "id": "keep-talking-and-nobody-explodes-wires",
+  "game": "Keep Talking and Nobody Explodes",
+  "part": "Defuse one bomb with five Wires modules: read the serial number on the rear of the casing, and pull out the one lead per module that the rules of the Bomb Defusal Manual name",
+  "ability": "Understanding mechanisms",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "plans": {"win": "win", "lose": "lose", "shortcut": "shortcut"},
+  "tested_rule": "serial_clause",
+  "why_no_rule_off": "",
+  "prohibited_events": ["wrong_wire_cut"],
+  "on_github": {"python": "3.12", "setup": ["pip install -r env/requirements.txt", "python env/fetch_assets.py"]}
+}
