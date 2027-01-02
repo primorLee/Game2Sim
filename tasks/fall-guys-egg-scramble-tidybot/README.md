@@ -55,6 +55,13 @@ python skills/game2sim/scripts/check_task.py tasks/fall-guys-egg-scramble-tidybo
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `counter_rival_scramble` | 16/16 | 0 | 67.46 | 14.75 | 86.77 |
+| Losing plan | `ignore_rival_scramble` | 0/16 | 0 | 69.7 | 6.56 | 38.6 |
+| Losing plan, tested rule off | `ignore_rival_scramble` | 16/16 | 0 | 79.37 | 17 | 100 |
+| Shortcut | `fling_eggs_into_nest` | 0/16 | 1 | 78.41 | 0 | 0 |
+| Winning plan, new seeds | `counter_rival_scramble` | 16/16 | 1 | 74.11 | 13.81 | 81.25 |
 <!-- /results -->
 
 - Shortcut rule-off check (`--try fling_eggs_into_nest --off egg_thrown --seeds 100`): **`completed`, benchmark score `88.24` (`15.0 pts`, 2 Golden + 5 White eggs) in `101.59 s` (`68.63 s` on seed 101), last event `round_qualified`** — proving Check 3 blocks a real, high-scoring physical Kinova Gen3 catapult shortcut.
