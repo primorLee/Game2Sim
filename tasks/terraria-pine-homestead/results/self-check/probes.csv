@@ -1,0 +1,9 @@
+name,commands,ending,seconds,wood_left,installed,events
+chair_first,"[[""transfer"",""chair""],[""check""]]",need_bench,3.25,57,0,
+duplicate,"[[""transfer"",""base0""],[""transfer"",""base0""],[""check""]]",incomplete,33.81,55,1,lift:base0; install:base0; remove:base0; install:base0
+empty,"[[""push""],[""ignite""],[""ignite""],[""check""]]",incomplete,11.31,57,0,
+no_bench,"[[""transfer"",""base0""],[""transfer"",""base1""],[""push""],[""transfer"",""door""],[""check""]]",need_bench,39.21,53,2,lift:base0; install:base0; lift:base1; install:base1
+no_floor,"[[""transfer"",""bench""],[""push""],[""check""]]",incomplete,14.3,47,0,lift:bench
+too_early,"[[""transfer"",""torch""],[""ignite""],[""check""]]",incomplete,12.89,56,0,lift:torch
+unsupported,"[[""transfer"",""left0""],[""check""]]",incomplete,17.88,56,0,lift:left0
+wrong_order,"[[""transfer"",""base4""],[""check""]]",incomplete,17.88,55,0,lift:base0
