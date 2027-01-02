@@ -87,3 +87,7 @@ Five attackers, one per lane, plain grey walkers drawn by code. They sense nothi
 
 - The walking time of a basic zombie (4.7 s per cell) comes only from a community table (S8). The firing interval is given as 1.425 s by S4; other pages round it to 1.5 s. We use 1.425 s
 - Whether the first sun of a day level falls at a fixed period or at random intervals around 10 s: S6 says "approximately". We use exactly 10 s
+
+## Robots
+
+Three robots of different models play this level, each in its own task folder, without the others, with the same rules, seeds, and plans: the Panda in [`plants-vs-zombies-lawn`](../plants-vs-zombies-lawn), the UR5e in [`plants-vs-zombies-lawn-ur5e`](../plants-vs-zombies-lawn-ur5e), and the Gen3 in [`plants-vs-zombies-lawn-gen3`](../plants-vs-zombies-lawn-gen3). No time is scaled for any of them (factor 1). Nothing in the scene changed for them. The column on the base that carries the arm belongs to the robot, see `env/robot.py`: the Panda on 0.30 m, 0.15 m ahead of the middle of the base, the UR5e on 0.45 m, 0.30 m ahead of the middle of the base, and the Gen3 on 0.65 m, 0.30 m ahead of the middle of the base.

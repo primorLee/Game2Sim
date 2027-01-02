@@ -20,9 +20,9 @@ Written by an assistant on 1 January 2027 and posted as proposal #180. No person
 | Time of the winning plan | 262 s on all 16 seeds | own limit of 420 s |
 | Difference of the planting times from the timing model in `env/layout.py` | below 0.4 s on seeds 0 to 15 | the margin of at least 8 s |
 | Cell tolerance of the detector | 0.10 m in x and y, upright within about 18 degrees | pot of 0.11 m |
-| Grip width | 80 mm open | carrier bar of 16 mm |
-| Payload | Panda 3 kg | pot of 0.45 kg |
-| Height of the bench and of the planters | 0.90 m | arm on a column of 0.30 m on the base |
+| Grip width | 85 mm open | carrier bar of 16 mm |
+| Payload | Gen3 4 kg | pot of 0.45 kg |
+| Height of the bench and of the planters | 0.90 m | arm on a column of 0.65 m on the base |
 
 ## Done
 
@@ -43,3 +43,15 @@ Written by an assistant on 1 January 2027 and posted as proposal #180. No person
 
 - The task was built in two sessions. The first one wrote the scene, rules, skills, and plans, and ran out of time before trials and pages. The second one ran the trials, wrote the tests for this task (the first ones were still those of the scaffold it was copied from), the recorder and renderer, and the pages.
 - The fixed camera `player` of the scene stands behind a tree south of the lawn. The videos use a free camera of `tools/render.py` instead; the scene was not changed, so that the trials stay the same.
+- Failed first: with the point of the 2F-85 in the middle of its pads, the bar sat between the upper halves of the pads, the adaptive fingers closed around it and let the pot swing loose, and the UR5e lost a pot on seed 9 (15 of 16 wins). With the point 8 mm above the finger tips, as on the Panda, both pads press flat on the bar with about 45 N, and all 16 win.
+
+## Three robots
+
+Added on 2 January 2027, when the repository came to ask for three robot models. The robot now stands in `env/robot.py`: the files of Menagerie, the mount on the base, the joints, the carrying pose, the point between the pads, the gripper commands, and the tuning of the pads. The folders of the Panda, the UR5e, and the Gen3 differ only there, in `env/assets.json`, in `task.json`, and in the pages. `diff -rq` of the folders without `downloads/` and `results/` shows nothing else.
+
+- The carrying pose of each arm was solved by inverse kinematics for the same point of the hand as the Panda's.
+- The 2F-85 of Menagerie opens to 85 mm. Its opening was measured in the simulator (pad frames 98 mm apart when open and 15 mm when closed, so 13.3 mm is subtracted).
+- Each arm has a column of its own on the base, so that every point of the work lies in its reach (checked by inverse kinematics to within 1 mm): the Panda on 0.30 m, 0.15 m ahead of the middle of the base, the UR5e on 0.45 m, 0.30 m ahead of the middle of the base, and the Gen3 on 0.65 m, 0.30 m ahead of the middle of the base. This is part of the robot, not of the scene.
+- Times are not scaled: all three robots use the same skills and speeds.
+- Failed next: on the column of the Panda, 0.30 m high, the UR5e could not reach the point where a pot is carried, 1.36 m up, and missed it by about 6 cm. The arm stopped hard at its limit, the pot slipped in the 2F-85, and it was set down off the grid on 5 trials of 64. The Gen3 missed the same point by 3 to 4 cm. With the columns of `env/robot.py` every point of the work lies within 1 mm of the reach of each arm, and every trial ends the same way as with the Panda. The UR5e is a little slower: its planting times differ from the timing model of `env/layout.py` by up to 1.9 s, those of the Panda and the Gen3 by up to 0.4 s.
+- Tried and not kept: less damping in the joint servos of the Gen3, as in `triple-town-last-piece-gen3`. Here the grip on the bar then bounced and the winning plan lost seed 0, so the Gen3 keeps the servos of Menagerie.
