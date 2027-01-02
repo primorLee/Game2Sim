@@ -31,7 +31,7 @@ The picture opens the film of the winning plan. The [film of the losing plan](ht
 - Authors: the Game2Sim core team, contact [@primorLee](https://github.com/primorLee)
 - Ability: understanding mechanisms. A robot has to see that these goods move, and look for them again. One that also knows their rhythm can wait where a thing will rest next
 - Decision being tested: when and where to reach for a thing that moves by itself. The losing plan reaches for the place where it was when the game began
-- Length: in every one of the 16 trials, the winning plan completes at least 11 scored sub-goals (a thing that a press takes, a dock that is done, and the round itself). It uses five kinds of action: driving, pushing the cart, grasping, placing, and pressing a button
+- Length: in every one of the 16 trials, the winning plan completes at least 11 scored sub-goals (a thing that a press takes, a dock that is done, and the round itself). Besides grasping and placing, it uses three kinds of action: driving, pushing the cart, and pressing a button
 - Changes to the rules of the game: no monsters, no shop, and goods that move from the start. In the game a broom wakes up after a hard knock, and a book after a knock or a while in the hand. We found nothing there about crystal balls or flasks that move by themselves. Prices, damage, and goals follow level 7 of the game. The school is one fixed castle of our own, see [RULES.md](RULES.md)
 
 ## Environment

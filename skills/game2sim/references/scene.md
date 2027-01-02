@@ -4,6 +4,7 @@ Build the scene twice. First from plain boxes, until the three checks pass. Then
 
 ## The layout
 
+- **Follow the level of the game.** Take the list from step 1. Every area is there, connected as in the game, with the same obstacles on the way. Choose the sizes anew, so that the robot fits. If the level is always the same in the game, keep its structure for every seed, and let the seed change where things lie and which jobs come.
 - **Build it from code.** Every random choice comes from the seed, so the same seed gives the same scene on every machine.
 - **Give the generator a small place to work in**, such as a grid of rooms with doorways, a shelf with slots, or a street with lots. Let it fail with a clear message when a layout does not fit, and try the next random draw.
 - **Place an object only where the robot can get it.** For each spot, look for a free place to stand from which the whole reach works, with the height of the object included.
@@ -30,9 +31,19 @@ Give every object two shapes: one for the cameras and one for contact. You can t
 - Let a script lift, carry, turn, and put back every object, and look at it after the release. Things that tip over or roll away need a flat foot.
 - Put the objects down at the start with no gap and no overlap, let the scene stand for a few seconds, and check that nothing has moved.
 
+## The renderer
+
+The renderer is the program that draws the pictures. **Use one renderer for everything:** what the model sees, the pictures in your proposal, and the videos. Take one that draws live, while the trial runs, like the renderer of your simulator.
+
+- **We recommend Isaac Sim.** Its light and materials look real. It needs an NVIDIA RTX graphics card.
+- **The renderer of MuJoCo is fine too,** if the scene has real textures and light. Since version 4.0, MuJoCo also installs [Filament](https://mujoco.readthedocs.io/en/latest/python.html#filament-rendering), which draws more realistic light and materials. If the scene still looks artificial after one round of changes, move it to Isaac Sim.
+- **Do not render the scene again in Blender.** Blender takes too long for each picture, so a model cannot play or train with it, and the video would show something that the model never sees. You can still make 3D models in Blender.
+
 ## The look
 
 Finish one spot first: one table, one corner, one machine. Look at it through the robot's own cameras, show it, and wait for a yes. Then do the rest in the same way.
+
+If you have a video of the level, draw the spot from the same view as a picture of the video, and put both next to each other. Write down the three things that differ most, change them, and compare again.
 
 When a picture looks artificial, look for the reason in this order.
 
@@ -47,7 +58,7 @@ A scene that must be dark still needs enough light for the cameras. Check with t
 
 - Make them in code, or take them from sources that allow sharing. [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://docs.ambientcg.com/license/) give their files away under CC0.
 - Write each one into `ASSETS.md` on the day you add it, with source, author, and license.
-- Take nothing from the game: no models, textures, sounds, maps, or text. Do not rebuild its characters or its artwork either. You may build a kitchen, but design it yourself.
+- Take no files from the game: no models, textures, sounds, maps, or text. Follow the structure of the level, and make everything that is seen yourself. Leave out its characters, its logos, and its artwork. A kitchen with the same stations in the same order is fine, and a copy of the painted sign above its door is not.
 - Keep single files below 10 MB in the repository. Larger ones go into a public dataset, as the [contribution guide](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md#large-files) shows. List them in `ASSETS.md` with a command that downloads a fixed version into `downloads/` in the task folder. The Game2Sim repository ignores this folder. In another project, name it in a `.gitignore`. The checker then counts neither the size nor the contents of these files.
 
 ## Done when
