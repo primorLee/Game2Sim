@@ -9,7 +9,7 @@ import math
 from env import layout as L
 from env.rules import COLS, ROWS
 
-NEAR = 0.010                    # m: how far the middle of a piece may be from the middle of its cell
+NEAR = 0.010                    # m: how far the middle of a piece may be from the middle of its cell, in any direction. Less than MOVED, so a laid piece is not moved at once
 SQUARE = math.radians(10)       # and how far the piece may be turned from the grid
 FLAT = 0.004                    # m: how far its foot may be from the board
 MOVED = 0.014                   # m: a piece on the board counts as moved once it is this far from the middle of its cell
@@ -43,7 +43,7 @@ def cell_of(pos, yaw):
         return None
     c, r = (pos[0] - L.BOARD_X0) / L.CELL - 0.5, (pos[1] - L.BOARD_Y0) / L.CELL - 0.5
     cell = (int(round(c)), int(round(r)))
-    if not (0 <= cell[0] < COLS and 0 <= cell[1] < ROWS) or max(abs(c - cell[0]), abs(r - cell[1])) * L.CELL > NEAR:
+    if not (0 <= cell[0] < COLS and 0 <= cell[1] < ROWS) or math.hypot(c - cell[0], r - cell[1]) * L.CELL > NEAR:
         return None
     return cell
 

@@ -27,6 +27,7 @@ class Detectors(unittest.TestCase):
     def test_a_piece_between_cells_turned_raised_or_outside_is_on_no_cell(self):
         x, y = L.middle((2, 2))
         self.assertIsNone(D.cell_of((x + 0.015, y, Z), 0.0))
+        self.assertIsNone(D.cell_of((x + 0.008, y + 0.008, Z), 0.0))     # 11 mm off, across the corner
         self.assertIsNone(D.cell_of((x, y, Z), math.radians(20)))
         self.assertIsNone(D.cell_of((x, y, Z + 0.02), 0.0))
         self.assertIsNone(D.cell_of((*L.middle((-1, 2)), Z), 0.0))
@@ -36,6 +37,9 @@ class Detectors(unittest.TestCase):
         x, y = L.middle((4, 1))
         self.assertFalse(D.moved((x + 0.008, y, Z), (4, 1)))       # a small push is no move
         self.assertTrue(D.moved((x + 0.02, y, Z), (4, 1)))
+        far = (x + 0.007, y + 0.007, Z)                                 # the farthest a laid piece can be, 9.9 mm
+        self.assertEqual(D.cell_of(far, 0.0), (4, 1))
+        self.assertFalse(D.moved(far, (4, 1)))
         self.assertTrue(D.moved((x, y, Z + 0.03), (4, 1)))
 
     def test_button(self):
