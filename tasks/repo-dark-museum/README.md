@@ -31,7 +31,7 @@ The picture opens the film of the winning plan. The [film of the losing plan](ht
 - Authors: the Game2Sim core team, contact [@primorLee](https://github.com/primorLee)
 - Ability: understanding mechanisms. The lamps on the posts show whether a beam is on, off, or about to come on. Which of the red ones go out again can only be learned by watching them
 - Decision being tested: when to pass a beam, and when to take another way. The losing plan drives through as if the beams were only light
-- Length: in every one of the 16 trials, the winning plan completes at least 10 scored sub-goals (a thing that a press takes, a dock that is done, and the round itself). It uses five kinds of action: driving, pushing the cart, grasping, placing, and pressing a button
+- Length: in every one of the 16 trials, the winning plan completes at least 10 scored sub-goals (a thing that a press takes, a dock that is done, and the round itself). Besides grasping and placing, it uses three kinds of action: driving, pushing the cart, and pressing a button
 - Changes to the rules of the game: one creature of our own in place of its monsters, no shop, and laser beams with our own numbers. Goods, prices, damage, and goals follow level 9 of the game. The museum is one fixed building of our own, see [RULES.md](RULES.md)
 
 ## Environment
