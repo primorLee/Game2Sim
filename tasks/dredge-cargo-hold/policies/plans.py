@@ -11,10 +11,12 @@ def nothing(world):
 def _run_pack(world, large_first: bool):
     order = LARGE_FIRST_ORDER if large_first else SMALL_FIRST_ORDER
     slots = world.layout["win_slots"] if large_first else world.layout["lose_slots"]
+    yield from world.open_hatch()
     for name in order:
         tx, ty, hold_side = slots[name]
         yield from world.pick_item(name, side="south")
         yield from world.place_in_hold(name, tx, ty, side=hold_side)
+    yield from world.close_hatch()
     yield from world.press_latch()
 
 

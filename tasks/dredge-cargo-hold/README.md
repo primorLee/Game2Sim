@@ -1,24 +1,24 @@
 # DREDGE — Pack the 6x2 Trawler Cargo Hold
 
-Hello Robot Stretch 3 loads six oddly shaped maritime items (`2x2`, `3x1`, `2x1`, and three `1x1` pieces) from a harbor dock table into a moored trawler's `6x2` cargo hold so every piece lies flat inside a single layer, then presses the brass hatch latch.
+Hello Robot Stretch 3 opens a real-gravity hinged cargo hatch, loads six oddly shaped maritime items (`2x2`, `3x1`, `2x1`, and three `1x1` pieces) from a harbor dock table into a moored trawler's `6x2` cargo hold so every piece lies flat inside a single layer, closes the hatch, and presses the brass hatch latch. Sibling robot folders in PR `#186` run the exact same scene, rules, and seeds on Google Robot (`dredge-cargo-hold-google-robot`) and Franka Emika Panda + Wonik Allegro Hand (`dredge-cargo-hold-panda-allegro`).
 
 ## Task
 
 - Task ID: `dredge-cargo-hold`
-- Proposal: pending (Round 1 batch 2)
+- Proposal: #186 (PR updating existing submission with hinged hatch + 2 sibling robots)
 - Authors: `hlguo1` (task design, rules, simulation verification, and review)
 - Others who helped: none
 - Ability: Thinking ahead
 - Decision being tested: packing order in a tight grid (`pack_large_first` seats the `2x2`, `3x1`, and `2x1` pieces first so all 12 cells tile flat; `pack_small_first` places the three `1x1` pieces awkwardly first so the `2x2` `crab_pot` physically stacks above the rim)
-- Sub-goals and action kinds: 7 scored sub-goals per trial (6x `item_packed`, `hatch_latched`) and 4 action kinds (`drive`, `grasp`, `place`, `press_latch`)
-- Changes to the rules of the game: `6x2` single-layer hold (`cell_m = 0.15 m`) instead of the game's `5x3` starter grid, physical top handle cleats on items, spring-loaded brass hatch latch (`12 mm` press), and a `120.0 s` time limit measured from dev seeds `16-23`; see [RULES.md](RULES.md)
+- Sub-goals and action kinds: 8 scored sub-goals per trial (`hatch_opened`, 6x `item_packed`, `hatch_latched`) and 4 non-grasp/place action kinds (`drive`, `open_hatch`, `close_hatch`, `press_latch`)
+- Changes to the rules of the game: `6x2` single-layer hold (`cell_m = 0.15 m`) instead of the game's `5x3` starter grid, physical top handle cleats on items, vaulted real-gravity hinged cargo hatch (`>= 70°` open, `<= 12°` closed before latching), spring-loaded brass hatch latch (`12 mm` press), and a `185.0 s` time limit measured from dev seeds `16-23`; see [RULES.md](RULES.md)
 
 ## Environment
 
 - Simulator and version: MuJoCo 4.2.0 (CPU, `timestep=0.002`), Python 3.12, `numpy==2.6.0` (see [env/requirements.txt](env/requirements.txt)). Runs on CPU without a GPU; headless video rendering uses OSMesa and `ffmpeg`.
 - Robot: 1 **Hello Robot Stretch 3** (`google-deepmind/mujoco_menagerie` @ `75baad4273c9baa79bbafd158a96098831a96b3a`, Apache-2.0, fetched and SHA-256 verified by [env/get_robot.py](env/get_robot.py)). Unit-gain PD keeps the upstream `±70 N` lift and `±56 N` telescoping arm force limits; planar base actuators (`base_x`, `base_y`, `base_yaw`) replace casters and wheel velocity joints.
-- What the policy sees: reference scripts read reset geometry. Model-facing policies use `Session` in [env/trial.py](env/trial.py), receiving `overview_rgb`, upright `head_rgb` (`d435i_camera_rgb` rotated 90° CCW), `wrist_rgb` (`d405_rgb`), joint states, and `hud` (clock, `packed_items`, `stacked_items`, `hatch_latched`, scores, outcome). Both robot cameras render the exact same scene and lighting as the videos.
-- What the policy controls: `drive_to(x, y, yaw)`, `pick(name, side)`, `place_in_hold(name, tx, ty, side)`, `press_latch()`, and `wait(seconds)` via `Session.act()`. Actuator targets run at 100 Hz with slewed velocity limits (`1.15 m/s` base, `0.65 m/s` lift, `0.80 m/s` reach, `3.0 rad/s` yaw).
+- What the policy sees: reference scripts read reset geometry. Model-facing policies use `Session` in [env/trial.py](env/trial.py), receiving `overview_rgb`, upright `head_rgb` (`d435i_camera_rgb` rotated 90° CCW), `wrist_rgb` (`d405_rgb`), joint states (`hatch_hinge`, `latch_slide`), and `hud` (clock, `hatch_opened`, `hatch_deg`, `packed_items`, `stacked_items`, `hatch_latched`, scores, outcome). Both robot cameras render the exact same scene and lighting as the videos.
+- What the policy controls: `drive_to(x, y, yaw)`, `open_hatch()`, `close_hatch()`, `pick(name, side)`, `place_in_hold(name, tx, ty, side)`, `press_latch()`, and `wait(seconds)` via `Session.act()`. Actuator targets run at 100 Hz with slewed velocity limits (`1.15 m/s` base, `0.65 m/s` lift, `0.80 m/s` reach, `3.0 rad/s` yaw).
 - Start and seeds: each seed randomly mirrors the `6x2` packing grid along X and/or Y (`flip_x`, `flip_y`), shuffles dock item order, and jitters dock items, slot centers, hatch latch position, and robot start pose. Seeds `0-15` are reported; `16-23` calibrated `time_limit`; `100-115` are held-out test seeds; `0-159` were scanned geometrically in [results/layouts.csv](results/layouts.csv).
 - Your own policy: add a generator function to [policies/plans.py](policies/plans.py) taking `world` and run `run_trials.py tasks/dredge-cargo-hold --try <name>`, or connect an image-based agent via `Session`:
 

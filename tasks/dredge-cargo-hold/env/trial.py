@@ -71,6 +71,8 @@ class Session:
             "wrist_rgb": w.render("d405_rgb", width=width, height=height),
             "hud": {
                 "seconds": round(w.game.seconds, 2),
+                "hatch_opened": w.game.hatch_opened,
+                "hatch_deg": round(w.hatch_deg(), 1),
                 "packed_items": list(w.game.packed_items),
                 "stacked_items": list(w.game.stacked_items),
                 "hatch_latched": w.game.hatch_latched,
@@ -85,6 +87,7 @@ class Session:
                 "joint_lift": round(w.joint("joint_lift"), 4),
                 "arm_ext": round(w.arm_ext(), 4),
                 "joint_gripper_slide": round(w.joint("joint_gripper_slide"), 4),
+                "hatch_hinge": round(w.joint("hatch_hinge"), 4),
                 "latch_slide": round(w.joint("latch_slide"), 4),
             },
         }
@@ -93,6 +96,10 @@ class Session:
         w = self.world
         if tool == "drive_to":
             gen = w.drive_to(*args, **kwargs)
+        elif tool == "open_hatch":
+            gen = w.open_hatch()
+        elif tool == "close_hatch":
+            gen = w.close_hatch()
         elif tool == "pick":
             gen = w.pick_item(*args, **kwargs)
         elif tool == "place_in_hold":

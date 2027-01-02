@@ -9,10 +9,12 @@ NUMBERS: Dict[str, Tuple[Optional[float], float, str, str]] = {
     "hold_cols": (5, 6, "cells", "own choice, 6x2 single-layer hold fits 2x2 + 3x1 + 2x1 + 3x(1x1) = 12 cells tightly"),
     "hold_rows": (3, 2, "cells", "own choice, two-row hold lets Stretch 3 reach south and north rows cleanly"),
     "cell_m": (None, 0.15, "m", "own choice, sized to fit multi-part maritime crates and Stretch 3 gripper clearance"),
+    "hatch_open_deg": (None, 70.0, "deg", "own choice, hinged cargo hatch angle confirming hold is open for packing"),
+    "hatch_closed_deg": (None, 12.0, "deg", "own choice, hinged cargo hatch must be shut within 12 deg before latching"),
     "latch_press_m": (None, 0.012, "m", "own choice, downward spring travel on the brass hatch latch"),
     "flat_z_tol_m": (None, 0.018, "m", "own choice, items resting >18 mm above flat deck height count as stacked over rim"),
     "settle_s": (None, 0.20, "s", "own choice, settling dwell after releasing an item in the cargo hold"),
-    "time_limit": (None, 120.0, "s", "measured from dev seeds 16-23 (1.5x slowest win 78.88 s, rounded up)"),
+    "time_limit": (None, 185.0, "s", "measured from dev seeds 16-23 (1.5x slowest win 123.21 s = 184.82 s, rounded up)"),
 }
 
 RULES: Dict[str, str] = {
@@ -30,6 +32,7 @@ class Game:
         self.off = off_set
         self.number = {name: here for name, (_, here, _, _) in NUMBERS.items()}
         self.seconds = 0.0
+        self.hatch_opened = False
         self.packed_items: List[str] = []
         self.stacked_items: List[str] = []
         self.hatch_latched = False
@@ -40,13 +43,13 @@ class Game:
 
     @property
     def score(self) -> int:
-        """Game score: packed items (0..6) plus valid hatch latch (1), total 0..7."""
-        return len(self.packed_items) + (1 if self.hatch_latched else 0)
+        """Game score: hatch opened (1) + packed items (0..6) + valid hatch latch (1), total 0..8."""
+        return (1 if self.hatch_opened else 0) + len(self.packed_items) + (1 if self.hatch_latched else 0)
 
     @property
     def benchmark_score(self) -> float:
-        """Finer score: equal weight across all 7 sub-goals (0 to 100)."""
-        return round(100.0 * self.score / 7.0, 2)
+        """Finer score: equal weight across all 8 sub-goals (0 to 100)."""
+        return round(100.0 * self.score / 8.0, 2)
 
     def tell(self, event: str, **facts) -> None:
         entry = {"t": round(self.seconds, 3), "event": event}
@@ -56,6 +59,12 @@ class Game:
 
     def happen(self, event: str, **facts) -> None:
         if self.over:
+            return
+
+        if event == "hatch_opened":
+            if not self.hatch_opened:
+                self.hatch_opened = True
+                self.tell("hatch_opened", angle_deg=round(float(facts.get("angle_deg", 0.0)), 1))
             return
 
         if event == "item_packed":
@@ -68,7 +77,16 @@ class Game:
         if event == "latch_pressed":
             packed = set(facts.get("packed", self.packed_items))
             stacked = sorted(set(facts.get("stacked", ())))
+            hatch_deg = float(facts.get("hatch_deg", 0.0))
             self.stacked_items = stacked
+            if hatch_deg > self.number["hatch_closed_deg"]:
+                self.tell(
+                    "hatch_left_open",
+                    angle_deg=round(hatch_deg, 1),
+                    limit_deg=self.number["hatch_closed_deg"],
+                )
+                self.over = True
+                return
             missing = sorted(set(CATCH_ITEMS) - packed)
             if missing and ("all_catch_required" not in self.off):
                 self.tell("incomplete_cargo_latched", missing=missing, packed=sorted(packed))
@@ -85,6 +103,7 @@ class Game:
                 "hatch_latched",
                 packed_count=len(packed),
                 stacked=stacked,
+                hatch_deg=round(hatch_deg, 1),
                 rule_bypassed=bool(missing or stacked),
             )
             return

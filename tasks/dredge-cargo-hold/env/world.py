@@ -271,6 +271,27 @@ def _scene_fragment(layout: dict) -> Tuple[str, str, str]:
           size="{hhx + 0.03:.4f} 0.004 0.012" material="mat_brass" contype="0" conaffinity="0" group="2"/>
     {"".join(grid_geoms)}
 
+    <!-- Real-gravity vaulted hinged trawler cargo hatch cover (hinged on coaming_w, swings west) -->
+    <body name="hatch_cover" pos="{-hhx - 0.032:.4f} {HOLD_Y:.4f} {HOLD_Z + 0.072:.4f}">
+      <joint name="hatch_hinge" type="hinge" axis="0 -1 0" range="0.0 1.88" damping="0.8" frictionloss="0.10" armature="0.02"/>
+      <!-- Top slatted timber panel: x_local in [0.024, 0.964], underside at world z=0.680 m (clears stacked crab_pot 0.664 m) -->
+      <geom name="hatch_top" type="box" pos="0.494 0.0 0.056" size="0.470 {hhy + 0.016:.4f} 0.008" mass="0.22" material="mat_deck" friction="1.0 0.005 0.001"/>
+      <geom name="hatch_cheek_s" type="box" pos="0.494 {-hhy - 0.008:.4f} 0.028" size="0.470 0.008 0.020" mass="0.025" material="mat_hull"/>
+      <geom name="hatch_cheek_n" type="box" pos="0.494 {hhy + 0.008:.4f} 0.028" size="0.470 0.008 0.020" mass="0.025" material="mat_hull"/>
+      <geom name="hatch_cheek_e" type="box" pos="0.956 0.0 0.028" size="0.008 {hhy + 0.008:.4f} 0.020" mass="0.015" material="mat_hull"/>
+      <!-- Visual plank seams, iron hinge straps, and brass knuckles -->
+      <geom name="hatch_slat_0" type="box" pos="0.494 -0.10 0.0655" size="0.460 0.012 0.002" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0" mass="0" group="2"/>
+      <geom name="hatch_slat_1" type="box" pos="0.494 0.00 0.0655" size="0.460 0.012 0.002" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0" mass="0" group="2"/>
+      <geom name="hatch_slat_2" type="box" pos="0.494 0.10 0.0655" size="0.460 0.012 0.002" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0" mass="0" group="2"/>
+      <geom name="hatch_strap_w" type="box" pos="0.10 0.0 0.066" size="0.022 {hhy + 0.014:.4f} 0.003" rgba="0.18 0.20 0.22 1" contype="0" conaffinity="0" mass="0" group="2"/>
+      <geom name="hatch_strap_e" type="box" pos="0.88 0.0 0.066" size="0.022 {hhy + 0.014:.4f} 0.003" rgba="0.18 0.20 0.22 1" contype="0" conaffinity="0" mass="0" group="2"/>
+      <geom name="hatch_knuckle_s" type="cylinder" pos="0.0 -0.11 0.0" euler="1.5708 0 0" size="0.014 0.026" material="mat_brass" contype="0" conaffinity="0" mass="0" group="2"/>
+      <geom name="hatch_knuckle_n" type="cylinder" pos="0.0 0.11 0.0" euler="1.5708 0 0" size="0.014 0.026" material="mat_brass" contype="0" conaffinity="0" mass="0" group="2"/>
+      <!-- Protruding south brass handle peg (world y=0.475 m when closed, clear of coaming_s at 0.520 m) -->
+      <geom name="hatch_peg_arm" type="box" pos="0.26 {-hhy - 0.032:.4f} 0.015" size="0.016 0.024 0.010" rgba="0.20 0.22 0.24 1" contype="0" conaffinity="0" mass="0" group="2"/>
+      <geom name="hatch_peg" type="box" pos="0.26 {-hhy - 0.055:.4f} 0.015" size="0.022 0.028 0.016" mass="0.015" material="mat_brass" friction="1.1 0.005 0.001"/>
+    </body>
+
     <!-- Spring-loaded brass cargo hatch latch (east end of trawler coaming) -->
     <body name="latch_base" pos="{lbx:.4f} {lby:.4f} 0.0">
       <geom name="latch_pedestal" type="box" pos="0 0 {(HOLD_Z + 0.026) * 0.5:.4f}" size="0.056 0.056 {(HOLD_Z + 0.026) * 0.5:.4f}" material="mat_hull" contype="0" conaffinity="0" group="2"/>
@@ -292,7 +313,10 @@ def _scene_fragment(layout: dict) -> Tuple[str, str, str]:
     {"".join(item_bodies)}
     """
 
-    contact_xml = '<exclude body1="latch_base" body2="latch_plunger"/>'
+    contact_xml = (
+        '<exclude body1="latch_base" body2="latch_plunger"/>'
+        '<exclude body1="hatch_cover" body2="latch_base"/>'
+    )
     return assets_xml, worldbody_xml, contact_xml
 
 
@@ -397,6 +421,7 @@ class HarborWorld:
         self._init_cmd_from_qpos()
         mujoco.mj_forward(self.model, self.data)
 
+        self.hatch_held = Held(start_s=0.10, end_s=0.08)
         self.latch_held = Held(start_s=0.06, end_s=0.08)
         self.item_held = {n: Held(start_s=self.game.number["settle_s"], end_s=0.10) for n in self.item_names}
         self._last_record_t = -1.0
@@ -409,7 +434,7 @@ class HarborWorld:
             "joint_wrist_yaw", "joint_wrist_pitch", "joint_wrist_roll",
             "joint_gripper_slide", "joint_gripper_finger_left_open", "joint_gripper_finger_right_open",
             "joint_head_pan", "joint_head_tilt",
-            "latch_slide",
+            "hatch_hinge", "latch_slide",
         )
         self.j_ids = {n: mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, n) for n in names}
         self.q_adr = {k: int(self.model.jnt_qposadr[v]) for k, v in self.j_ids.items()}
@@ -465,6 +490,9 @@ class HarborWorld:
     def item_pos(self, name: str) -> Tuple[float, float, float]:
         p = self.data.xpos[self.item_bodies[name]]
         return float(p[0]), float(p[1]), float(p[2])
+
+    def hatch_deg(self) -> float:
+        return math.degrees(self.joint("hatch_hinge"))
 
     def start_state(self) -> dict:
         return {
@@ -530,6 +558,9 @@ class HarborWorld:
     def _run_detectors(self) -> None:
         if self.game.over:
             return
+        deg = self.hatch_deg()
+        if self.hatch_held.step(self.dt, deg >= self.game.number["hatch_open_deg"]) == "began":
+            self.game.happen("hatch_opened", angle_deg=deg)
         for name in self.item_names:
             px, py, pz = self.item_pos(name)
             in_hold = self._released(name) and inside_xy((px, py), (0.0, HOLD_Y), HOLD_HALF) and pz >= HOLD_Z - 0.02
@@ -539,7 +570,7 @@ class HarborWorld:
         latch_ev = self.latch_held.step(self.dt, self.joint("latch_slide") <= -self.game.number["latch_press_m"])
         if latch_ev == "began":
             packed, stacked = self._hold_status()
-            self.game.happen("latch_pressed", packed=packed, stacked=stacked)
+            self.game.happen("latch_pressed", packed=packed, stacked=stacked, hatch_deg=deg)
 
     def _stand_for(self, tx: float, ty: float, side: str) -> Tuple[float, float, float, float]:
         if side == "north":  # station north of robot (reaches +Y)
@@ -608,7 +639,7 @@ class HarborWorld:
         # Route around the west end of the trawler hull whenever crossing y = HOLD_Y.
         crossing_hold = (cy - HOLD_Y) * (y - HOLD_Y) < 0.0
         if crossing_hold and (min(cx, x) < 1.15):
-            wx = -1.04
+            wx = -1.22
             yield from self._move_until(
                 wx, cy, self.ctrl_cmd[2], CARRY_Z, 0.0, finger,
                 tol_xy=0.08, tol_yaw=0.20, tol_z=0.02, tol_reach=0.02, tol_finger=0.04, hold_steps=1,
@@ -622,6 +653,47 @@ class HarborWorld:
             x, y, yaw, CARRY_Z, 0.0, finger,
             tol_xy=0.018, tol_yaw=0.03, tol_z=0.02, tol_reach=0.02, tol_finger=0.04, hold_steps=2,
         )
+
+    def _hatch_peg_target(self, deg: float) -> Tuple[float, float]:
+        hx0, hz0 = -HOLD_HALF[0] - 0.032, HOLD_Z + 0.072
+        rad = math.radians(deg)
+        lx, lz = 0.26, 0.015
+        wx = hx0 + lx * math.cos(rad) - lz * math.sin(rad)
+        wz = hz0 + lx * math.sin(rad) + lz * math.cos(rad)
+        return wx, wz
+
+    def open_hatch(self) -> Generator[None, None, None]:
+        """Swings the real-gravity hinged cargo hatch open (>90 deg) by pushing up along its south brass peg."""
+        self.active_action = "open_hatch"
+        py = HOLD_Y - HOLD_HALF[1] - 0.055
+        wx0, wz0 = self._hatch_peg_target(0.0)
+        sx0, sy, yaw, reach = self._stand_for(wx0, py, "north")
+        yield from self.drive_to(sx0, sy, yaw)
+        self.active_action = "open_hatch"
+        yield from self._move_until(sx0, sy, yaw, wz0 - 0.068, reach, FINGER_PLUNGER, tol_xy=0.014, tol_yaw=0.025, tol_z=0.012, hold_steps=2)
+        for deg in (25.0, 50.0, 75.0, 95.0, 108.0):
+            wx, wz = self._hatch_peg_target(deg)
+            sx, _, _, _ = self._stand_for(wx, py, "north")
+            yield from self._move_until(sx, sy, yaw, wz - 0.028, reach, FINGER_PLUNGER, tol_xy=0.022, tol_yaw=0.04, tol_z=0.020, hold_steps=1, max_steps=300)
+        yield from self.wait_s(0.25, label="open_hatch")
+        wx_end, _ = self._hatch_peg_target(108.0)
+        sx_end, _, _, _ = self._stand_for(wx_end, py, "north")
+        yield from self._move_until(sx_end, sy, yaw, CARRY_Z, 0.0, FINGER_OPEN, tol_xy=0.04, tol_yaw=0.06, tol_z=0.03, tol_reach=0.02, hold_steps=2)
+
+    def close_hatch(self) -> Generator[None, None, None]:
+        """Nudges the open hatch east past vertical so real gravity closes it smoothly onto coaming."""
+        self.active_action = "close_hatch"
+        py = HOLD_Y - HOLD_HALF[1] - 0.055
+        wx_open, wz_open = self._hatch_peg_target(108.0)
+        sx_w, sy, yaw, reach = self._stand_for(wx_open - 0.075, py, "north")
+        yield from self.drive_to(sx_w, sy, yaw)
+        self.active_action = "close_hatch"
+        yield from self._move_until(sx_w, sy, yaw, wz_open - 0.012, reach, FINGER_PLUNGER, tol_xy=0.018, tol_yaw=0.03, tol_z=0.015, hold_steps=2)
+        wx_push, _ = self._hatch_peg_target(62.0)
+        sx_e, _, _, _ = self._stand_for(wx_push, py, "north")
+        yield from self._move_until(sx_e, sy, yaw, wz_open - 0.012, reach, FINGER_PLUNGER, tol_xy=0.025, tol_yaw=0.04, tol_z=0.020, hold_steps=1, max_steps=320)
+        yield from self._move_until(sx_e, sy, yaw, CARRY_Z, 0.0, FINGER_OPEN, tol_xy=0.04, tol_yaw=0.06, tol_z=0.03, tol_reach=0.02, hold_steps=2)
+        yield from self.wait_s(0.55, label="close_hatch")
 
     def pick_item(self, name: str, side: str = "south") -> Generator[None, None, None]:
         self.active_action = f"grasp:{name}"
@@ -663,12 +735,12 @@ class HarborWorld:
             if contact_steps >= 4 or cur_z <= drop_z + 0.006:
                 break
         cur_z = self.joint("joint_lift") + WRIST_BASE_Z
-        for _ in range(28):
+        for _ in range(36):
             if self.game.over:
                 return
-            self.step_ctrl(sx, sy, yaw, cur_z, reach, 0.030)
+            self.step_ctrl(sx, sy, yaw, cur_z, reach, 0.036)
             yield
-        yield from self._move_until(sx, sy, yaw, CARRY_Z, reach, FINGER_OPEN, tol_finger=0.02, hold_steps=2)
+        yield from self._move_until(sx, sy, yaw, CARRY_Z, reach, 0.036, tol_finger=0.02, hold_steps=2)
         yield from self._move_until(sx, sy, yaw, CARRY_Z, 0.0, FINGER_OPEN, tol_finger=0.02, hold_steps=2)
 
     def press_latch(self) -> Generator[None, None, None]:
@@ -712,8 +784,10 @@ class HarborWorld:
                 for k in ("base_x", "base_y", "base_yaw", "joint_lift")
             ] + [round(self.arm_ext(), 4)] + [
                 round(self.joint(k), 4)
-                for k in ("joint_gripper_slide", "latch_slide")
+                for k in ("joint_gripper_slide", "hatch_hinge", "latch_slide")
             ],
+            "hatch_opened": self.game.hatch_opened,
+            "hatch_deg": round(self.hatch_deg(), 1),
             "packed_items": list(self.game.packed_items),
             "stacked_items": list(self.game.stacked_items),
             "hatch_latched": self.game.hatch_latched,

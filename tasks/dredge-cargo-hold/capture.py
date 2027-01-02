@@ -60,11 +60,13 @@ def _compose_frame(
         status = "RUNNING"
         badge_color = (58, 120, 200, 255)
 
+    left_s = max(0.0, limit - world.game.seconds)
+    hatch_str = "OPEN" if world.hatch_deg() >= 45.0 else "CLOSED"
     hud_left = (
-        f"Plan: {plan_label}   Seed: {seed}   "
+        f"Plan: {plan_label}   Score: {world.game.score}/8   "
         f"Hold: {packed_n}/6   "
-        f"Stacked: {stacked_n}   "
-        f"Time: {world.game.seconds:5.1f}s/{limit:.0f}s   "
+        f"Hatch: {hatch_str}   "
+        f"Time left: {left_s:5.1f}s   "
         f"{speed_x}x"
     )
     draw.text((14, 12), hud_left, fill=(246, 244, 238, 255), font=font_lg)
@@ -74,7 +76,8 @@ def _compose_frame(
     draw.rectangle([0, 686, 1280, 720], fill=(18, 26, 32, 214))
     rule_str = "OFF" if "single_layer_hold" in world.game.off else "ON"
     footer = (
-        f"Sub-goals: {world.game.score}/7 ({world.game.benchmark_score:.1f})    |    "
+        f"Sub-goals: {world.game.score}/8 ({world.game.benchmark_score:.1f})    |    "
+        f"Stacked: {stacked_n}    |    "
         f"Single-layer rule: {rule_str}    |    "
         f"Action: {world.active_action}"
     )
@@ -163,7 +166,7 @@ def capture(
             records.append(snap)
         if r_main is None:
             return
-        key_action = w.active_action.startswith(("press_latch", "place:crab_pot"))
+        key_action = w.active_action.startswith(("open_hatch", "close_hatch", "press_latch", "place:crab_pot"))
         if w.game.events and w.game.events[-1]["t"] > (event_times[-1] if event_times else -1.0):
             event_times.append(w.game.events[-1]["t"])
         slow = key_action or any(abs(w.game.seconds - t_ev) <= 0.8 for t_ev in event_times[-3:])
