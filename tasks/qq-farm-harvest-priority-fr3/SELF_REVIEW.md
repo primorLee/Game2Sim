@@ -11,8 +11,8 @@ We knew the game before looking at the images. This is a single harvest and visi
 | 5. Source scoring | No for an exact match. The films show the unit loss at 14.10 s and finish with retained value and the cost of the visit. The relative prices and 32-point target are experiment settings. |
 | 6. Materials | Yes. [Bench](media/preview/bench.jpg) shows timber, metal, tray mouldings, soil and leaves. |
 | 7. Light | Yes. Daylight through the [glazing](media/preview/greenhouse.jpg) and area-sampled shadows. Fine leaves still alias in motion. |
-| 8. Shapes | Yes with reservations. The [vine](media/preview/vine.jpg) supports fruit with calyx and stem. Tomato outlines are similar and rigid contact boxes approximate the surface. |
-| 9. Surroundings | Yes. Beds, irrigation, rails and fields are visible [along the aisle](media/preview/aisle.jpg). |
+| 8. Shapes | Yes with reservations. The [vine](media/preview/vine.jpg) supports fruit with calyx and stem. Five profiles vary the lobes and skin highlights. The rigid contact boxes still approximate each surface. |
+| 9. Surroundings | Yes. A picket fence, sunflowers, numbered beds, irrigation and fields are visible [along the aisle](media/preview/aisle.jpg). |
 | 10. Policy view | Yes. The same MuJoCo geometry and lights draw the [reset camera](media/preview/robot.png) and the video inset. The most distant crops are small. |
 
 Self-assessment is 3/5 for the encounter and 5/5 for the pictures. The main limits are the abstract visitor and the absence of plant deformation. The contact task handles firm individual fruit. Flexible leaves are scenery only.

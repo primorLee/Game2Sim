@@ -16,6 +16,12 @@ The iiwa servo uses position gains of 4500, 4500, 3500, 3500, 2000, 2000 and 200
 
 The optional Panda configuration replaces the stock parallel jaws with the 16-joint right Wonik Allegro Hand V3. The [Panda and Allegro combination](https://tml.stanford.edu/safe-pbds/) has been used on hardware. This simulation uses the Menagerie link geometry and joint limits. The 60 g adapter, position gains (14 N m/rad, 0.10 N m s/rad), 0.42 N m actuator bound, joint armature and pad friction are simulation choices. No hardware match is claimed. Independent joint targets bring the thumb against the index and middle fingers. Credit requires opposed contacts, and any digit or the palm touching prevents release. All configurations use the same rule code, seeds, object poses and reference decisions. Each runs alone.
 
+## Reading a plot
+
+Each numbered bed starts with five amber lights. A harvest turns the remaining lights blue. They turn green when the fruit reaches storage. A red light marks a unit the visitor took, even after the other four go into storage. At 14.10 s the film also marks each affected bed with `-1` and each protected bed with `SAFE`. Compare the color of the two harvested beds before the second delivery.
+
+The five fruit meshes vary in profile, lobes and surface markings. The lamp colors come from simulated events. They appear in the robot camera without the film annotations. [Older farm views](https://t.cj.sina.com.cn/articles/view/5970362599/163dc80e701900yyr0) and [a later harvest view](https://www.gamersky.com/handbook/202511/2046774.shtml) informed the plot boundaries and harvest markers. Run `python plot_labels.py` to redraw the original signs.
+
 ## Task
 
 - Task ID: `qq-farm-harvest-priority-iiwa14`. [Proposal #60](https://github.com/primorLee/Game2Sim/issues/60).
