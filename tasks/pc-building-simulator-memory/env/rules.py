@@ -1,83 +1,141 @@
-"""A physical service sequence followed by a capacity-sensitive boot check."""
+"""Contact, geometry and elapsed-time evidence only. The plan name is never consulted."""
 
-from env.clock import Round
+from .layout import fits
 
 
-class Game(Round):
-    tested_rule = "capacity"
+class Rules:
+    def __init__(self, kind, start, off=()):
+        self.kind = kind
+        self.card = start
+        self.off = set(off)
+        self.events = []
+        self.tick = 0
+        self.flags = set()
+        self.lifted = set()
+        self.credit = {}
+        self.stable = {}
+        self.end = "playing"
+        self.gears = 0
+        self.fired = False
+        self.smelt = {}
+        self.ready = 0
+        self.output = 0
+        self.belts = 0
+        self.down = set()
+        self.drive_start = {}
 
-    def __init__(self, scene, off=()):
-        super().__init__(scene, off)
-        self.released = self.removed = self.returned = False
-        self.installed = None
-        self.tested = False
-        self.latched = False
+    def event(self, what, **fields):
+        self.events.append(dict(t=round(self.tick / 100, 2), event=what, **fields))
 
-    def display(self):
-        return {
-            "required_gb": self.scene["order_gb"],
-            "latch_open": self.released and not self.latched,
-            "extracted": self.removed,
-            "returned": self.returned,
-            "seated": self.installed is not None,
-            "tested": self.tested,
-            "progress": self.progress(),
-        }
+    def finish(self, end):
+        self.end = end
+        self.event(end, score=self.score())
+
+    def score(self):
+        if self.kind == "bench":
+            return int(self.end == "complete")
+        if self.kind == "plant":
+            return self.belts
+        return len(self.credit)
 
     def progress(self):
-        return 20 * sum(
-            (
-                self.released,
-                self.removed,
-                self.returned,
-                self.installed is not None,
-                self.outcome == "complete",
+        if self.kind == "bench":
+            return 20 * (
+                int("pull" in self.flags)
+                + int(0 in self.lifted)
+                + len(self.credit)
+                + self.score()
             )
+        if self.kind == "plant":
+            return round(
+                100
+                * (self.plates_made() + int(self.gears > 0) + int(self.belts == 2))
+                / 6,
+                4,
+            )
+        return 20 * len(self.credit)
+
+    def plates_made(self):
+        return sum(t <= self.tick for t in self.smelt.values())
+
+    def flags_ready(self):
+        return {"pull", "push"} <= self.flags and (
+            self.kind in ("bench", "plant") or "press" in self.flags
         )
 
-    def source_score(self):
-        return int(self.outcome == "complete")
+    def mechanism(self, key):
+        if key not in self.flags:
+            self.flags.add(key)
+            self.event(key)
 
-    def release(self):
-        if not self.released:
-            self.released = True
-            self.event("retainer_open")
+    def button(self, key):
+        self.event("stroke", key=key)
+        if self.kind in ("study", "warehouse"):
+            if "push" not in self.flags:
+                self.mechanism("press")
+        elif self.kind == "bench":
+            new = self.credit.get(1)
+            passed = (
+                self.flags_ready()
+                and self.credit.get(0) == 0
+                and new in (1, 2)
+                and (new == self.card["good"] or "capacity" in self.off)
+            )
+            self.finish("complete" if passed else "failed_post")
+        elif self.flags_ready() and self.tick >= self.ready and not self.fired:
+            stock = self.plates_made() - 2 * self.gears
+            if key == "press" and stock >= 2:
+                self.gears += 1
+                self.ready = self.tick + 50
+                self.event("mill", gears=self.gears, plates=stock - 2)
+            elif (
+                key == "assemble"
+                and self.gears
+                and (stock >= 1 or "plate_cost" in self.off)
+            ):
+                self.fired = True
+                self.ready = self.tick + 50
+                self.event(
+                    "issue_pair", plates=stock - int("plate_cost" not in self.off)
+                )
 
-    def extract(self):
-        if not self.released:
-            self.event("locked_extraction")
-            self.end("invalid_order")
-        elif not self.removed:
-            self.removed = True
-            self.event("failed_module_extracted")
+    def register(self, i, j):
+        if i not in self.lifted or not self.flags_ready():
+            return False
+        if self.kind == "study":
+            return "fit" in self.off or fits(i, j)
+        if self.kind == "bench":
+            return (j == 0) == (i == 0)
+        if self.kind == "warehouse":
+            return self.drive_start.get(i) is True
+        return True
 
-    def placement(self, returned, installed):
-        returned = self.removed and returned
-        if returned != self.returned:
-            self.event("returned" if returned else "return_revoked")
-            self.returned = returned
-        value = installed if self.returned else None
-        if value != self.installed:
-            self.installed = value
-            if value is None:
-                self.event("seat_revoked")
-            else:
-                self.event("seated", module=value)
+    def settle(self, placed):
+        self.stable = {k: self.stable.get(k, 0) + 1 for k in placed}
+        new = {}
+        for (i, j), n in self.stable.items():
+            if n >= 8 and j not in new and self.register(i, j):
+                new[j] = i
+                if self.credit.get(j) != i:
+                    self.event("seated", item=i, bay=j)
+                if self.kind == "plant" and i not in self.smelt:
+                    self.smelt[i] = self.tick + 320
+                    self.event("smelt", item=i, due=self.tick + 320)
+        for j, i in self.credit.items():
+            if new.get(j) != i:
+                self.event("removed", item=i, bay=j)
+        self.credit = new
+        if len(new) == 5:
+            self.finish("complete")
 
-    def test(self, pressed):
-        if not pressed and "press" not in self.off:
+    def timeout(self):
+        if self.end != "playing":
             return
-        if not pressed:
-            self.event("power_without_press")
-        self.tested = True
-        if self.installed is None or not self.returned or not self.latched:
-            self.event("missing_component")
-            self.end("failed_test")
-            return
-        module = self.scene["spares"][self.installed]
-        self.event("power_test", gb=module["gb"], mhz=module["mhz"])
-        if module["gb"] < self.scene["order_gb"] and "capacity" not in self.off:
-            self.event("capacity_shortfall")
-            self.end("failed_test")
-        else:
-            self.end("complete")
+        if (
+            self.kind == "warehouse"
+            and self.tick >= 7800
+            and "deadline" not in self.off
+        ):
+            self.finish("deadline")
+        elif self.tick >= 16000:
+            self.finish("administrative_timeout")
