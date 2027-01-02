@@ -1,0 +1,21 @@
+# Assets
+
+Every external file, vendored robot model, rendered image, and published release recording used by `portal-weighted-cube-chamber-tidybot`. No models, textures, maps, audio, or code from Valve's *Portal* are used; all chamber textures, Aperture-style panel decals, and hazard graphics are procedurally generated in code (`env/scene.py`) with Pillow.
+
+| File or folder | What it is | Made by | Source | License | Changes |
+|---|---|---|---|---|---|
+| `env/tidybot/tidybot.xml` | Stanford TidyBot (native holonomic mobile base + Kinova Gen3 7-DOF arm + Robotiq 2F-85 2-finger parallel gripper) MJCF model | Google DeepMind MuJoCo Menagerie / Stanford TidyBot | [mujoco_menagerie (`75baad4`)](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/stanford_tidybot) | MIT (`env/tidybot/LICENSE_TIDYBOT`) | Namespaced asset/class/body/joint/tendon/actuator names (`tb_*`), mounted inside planar `robot_base` in `env/scene.py`, added `grip_site` between the silicone pads, and calibrated Robotiq 2F-85 actuator force within datasheet range (`20–235 N`, ~`80–110 N`). |
+| `env/tidybot/tidybot_assets.zip` | Compressed `.stl` visual/collision meshes (21 files, flat-prefixed `tb_*`) for Stanford TidyBot base, Kinova Gen3 arm, and Robotiq 2F-85 gripper | Google DeepMind MuJoCo Menagerie / Stanford TidyBot | [mujoco_menagerie (`75baad4`)](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/stanford_tidybot/assets) | MIT (`env/tidybot/LICENSE_TIDYBOT`) | Prefixed mesh filenames (`tb_*`) and zipped into one archive (~2.90 MB) unpacked into MuJoCo's in-memory VFS at model load time. |
+| `env/tidybot/LICENSE_TIDYBOT` | Upstream MIT license for MuJoCo Menagerie Stanford TidyBot assets | Google DeepMind / Stanford TidyBot | [mujoco_menagerie TidyBot LICENSE](https://github.com/google-deepmind/mujoco_menagerie/blob/75baad4273c9baa79bbafd158a96098831a96b3a/stanford_tidybot/LICENSE) | MIT | Unmodified copy. |
+| `results/preview.png` | 1280×720 main-camera (`main_cam`) mid-trial preview of seed 100 (Stanford TidyBot) | Task authors (`@yisuanwang`) | Rendered from `env/sim.py` (MuJoCo 4.2.0) | Apache-2.0 | None. |
+| `results/wrist.png` | 640×480 Kinova Gen3 wrist-camera (`wrist_cam`) close-up of Robotiq 2F-85 pads approaching Companion Cube B | Task authors (`@yisuanwang`) | Rendered from `env/sim.py` (MuJoCo 4.2.0) | Apache-2.0 | None. |
+| `win_tidybot.mp4` (external release) | 720p H.264 full winning trial video (seed 100, Stanford TidyBot) with `wrist_cam` PiP and live HUD | Task authors (`@yisuanwang`) | [Release `portal-weighted-cube-chamber-v3`](https://github.com/yisuanwang/Game2Sim/releases/download/portal-weighted-cube-chamber-v3/win_tidybot.mp4) | Apache-2.0 | Hosted in immutable GitHub Release to keep repository lightweight. |
+| `recordings_tidybot.zip` (external release) | 20 Hz `.jsonl.gz` full-state recordings for all 16 declared winning seeds (`100..115`) plus `lose-seed-100` | Task authors (`@yisuanwang`) | [Release `portal-weighted-cube-chamber-v3`](https://github.com/yisuanwang/Game2Sim/releases/download/portal-weighted-cube-chamber-v3/recordings_tidybot.zip) | Apache-2.0 | Hosted in immutable GitHub Release. |
+| `tidybot_at_work.png` (external release) | 1280×720 close-up of Stanford TidyBot (Kinova Gen3 + Robotiq 2F-85) grasping Companion Cube B over Super Button 2 (seed 100) | Task authors (`@yisuanwang`) | [Release `portal-weighted-cube-chamber-v3`](https://github.com/yisuanwang/Game2Sim/releases/download/portal-weighted-cube-chamber-v3/tidybot_at_work.png) | Apache-2.0 | Hosted in immutable GitHub Release. |
+
+**How to get them.** Nothing to download to run simulations or replay trials: the vendored MIT-licensed Stanford TidyBot meshes (`env/tidybot/tidybot_assets.zip`, ~2.90 MB) are committed directly inside `env/tidybot/`, and all chamber textures are generated procedurally in memory by `env/scene.py`. To download the optional videos and 20 Hz replay recordings from the immutable GitHub Release:
+
+```bash
+curl -fL -o win_tidybot.mp4 https://github.com/yisuanwang/Game2Sim/releases/download/portal-weighted-cube-chamber-v3/win_tidybot.mp4
+curl -fL -o recordings_tidybot.zip https://github.com/yisuanwang/Game2Sim/releases/download/portal-weighted-cube-chamber-v3/recordings_tidybot.zip
+```
