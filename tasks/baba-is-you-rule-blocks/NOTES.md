@@ -40,4 +40,11 @@
   - `lose` (`skull_defeat_enforcement` OFF): `8/8` clean pass (`56.36–61.09 s`, faster than `win`).
 - **Unit tests:** `33/33` passing in MuJoCo `4.2.0` venv; `25/25` pure-stdlib passing (`8` MuJoCo tests cleanly skipped) under `python3 -S`.
 - **Layout audit:** `scan_layouts.py --seeds 0-215` -> `216/216` layouts, `0` problems.
-- **Next:** Commit core code, run full 80-trial verification (`100..115` × 4 + unseen `200..215` × `win`), exact 12/12 replay (`100..102`), render 720p `win.mp4`/`lose.mp4` + 20 Hz `recordings.zip` with 24-frame/8-frame visual QA, publish release `baba-is-you-rule-blocks-v1`, open Proposal Issue, and run final `check_task.py --strict`.
+- **Full 80-trial verification (`results/trials.csv`, core commit `4c1d4bb`, code hash `3ece6aa1a6`):**
+  - `win` (`100..115`): `16/16` (`63.10 s` mean, `6/6` source, `100/100` benchmark, all `flag_victory_reached`).
+  - `lose` (`100..115`): `0/16` (`29.28 s` mean, `4/6` source, `35/100` benchmark, all `skull_defeat_contact`).
+  - `lose_rule_off` (`100..115`, `skull_defeat_enforcement` OFF): `16/16` (`58.89 s` mean, faster than `win`, `6/6` source, `100/100` benchmark).
+  - `shortcut` (`100..115`): `0/16` (`105.0 s` timeout, `0/6` source, `0/100` benchmark, all 16 flagged `unpowered_flag_delivery_attempt`; completes in `10.94 s` when `rule_logic_enforcement` is OFF).
+  - Unseen `win` (`200..215`): `16/16` (`63.05 s` mean, `6/6` source, `100/100` benchmark).
+- **Exact replay & idle baseline:** `12/12` bit-for-bit identical on seeds `100..102`; `--try nothing --seeds 100` scored `0/6 (0/100)` with `chamber_time_expired` at `105.0 s`.
+- **Checks & submission:** `check_task.py --strict` reported `3/3 PASS` ("The folder is ready for a review."), Proposal Issue `#199` opened, and immutable GitHub Release `baba-is-you-rule-blocks-v1` prepared (`win.mp4`, `lose.mp4`, `recordings.zip`).

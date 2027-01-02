@@ -13,7 +13,7 @@ A wheeled **Franka Emika Panda** solves a physical *Baba Is You* Word-Block Rule
 ## Task
 
 - **Task ID:** `baba-is-you-rule-blocks`
-- **Proposal:** pending proposal issue link
+- **Proposal:** [primorLee/Game2Sim#199](https://github.com/primorLee/Game2Sim/issues/199)
 - **Authors, three at most, and what each one did:** `@yisuanwang` — task design, *Baba Is You* Rule-Block Chamber MJCF & procedural Pillow textures, pure-contact physics & spring-loaded rule-slot/door/hazard/flag mechanisms, rule & detector suite, reference policies, 33 unit tests, 216-layout audit, 80-trial verification, and release media/recordings.
 - **Others who helped:** None.
 - **Ability:** `Understanding mechanisms`
@@ -47,6 +47,13 @@ python skills/game2sim/scripts/check_task.py tasks/baba-is-you-rule-blocks --str
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 63.1 | 6 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 29.28 | 4 | 35 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 58.89 | 6 | 100 |
+| Shortcut | `shortcut` | 0/16 | 16 | 105 | 0 | 0 |
+| Winning plan, new seeds | `win` | 16/16 | 0 | 63.05 | 6 | 100 |
 <!-- /results -->
 
 - **Videos:**

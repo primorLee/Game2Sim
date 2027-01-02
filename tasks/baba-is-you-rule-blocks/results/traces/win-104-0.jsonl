@@ -1,0 +1,31 @@
+{"t": 3.23, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "pickup_block_stop"}
+{"t": 3.94, "event": "object_picked_up", "score": 0.0, "benchmark_score": 0.0, "object": "block_stop", "word": "STOP"}
+{"t": 4.44, "event": "wall_stop_broken", "score": 1.0, "benchmark_score": 15.0, "block": "block_stop", "depression_mm": 1.22}
+{"t": 4.87, "event": "barrier_wall_opened", "score": 2.0, "benchmark_score": 30.0, "slide_m": 0.84}
+{"t": 8.19, "event": "drive_arrived", "score": 2.0, "benchmark_score": 30.0, "destination": "stop_park"}
+{"t": 9.04, "event": "object_released", "score": 2.0, "benchmark_score": 30.0, "object": "block_stop", "word": "STOP"}
+{"t": 9.55, "event": "block_parked", "score": 2.0, "benchmark_score": 30.0, "block": "block_stop"}
+{"t": 15.18, "event": "drive_arrived", "score": 2.0, "benchmark_score": 30.0, "destination": "pickup_block_open"}
+{"t": 16.31, "event": "object_picked_up", "score": 2.0, "benchmark_score": 30.0, "object": "block_open", "word": "OPEN"}
+{"t": 23.42, "event": "drive_arrived", "score": 2.0, "benchmark_score": 30.0, "destination": "place_slot_door"}
+{"t": 24.27, "event": "object_released", "score": 2.0, "benchmark_score": 30.0, "object": "block_open", "word": "OPEN"}
+{"t": 24.52, "event": "door_open_activated", "score": 3.0, "benchmark_score": 45.0, "block": "block_open", "depression_mm": 25.29}
+{"t": 24.95, "event": "vault_door_opened", "score": 4.0, "benchmark_score": 60.0, "slide_m": 0.84}
+{"t": 28.82, "event": "drive_arrived", "score": 4.0, "benchmark_score": 60.0, "destination": "stage_skull_east"}
+{"t": 28.82, "event": "skull_wait_started", "score": 4.0, "benchmark_score": 60.0, "direction": "east"}
+{"t": 33.35, "event": "drive_arrived", "score": 4.0, "benchmark_score": 60.0, "destination": "cross_skull_east"}
+{"t": 33.35, "event": "skull_aisle_cleared", "score": 4.0, "benchmark_score": 60.0, "direction": "east"}
+{"t": 36.2, "event": "drive_arrived", "score": 4.0, "benchmark_score": 60.0, "destination": "pickup_block_win"}
+{"t": 37.32, "event": "object_picked_up", "score": 4.0, "benchmark_score": 60.0, "object": "block_win", "word": "WIN"}
+{"t": 41.7, "event": "drive_arrived", "score": 4.0, "benchmark_score": 60.0, "destination": "stage_skull_west"}
+{"t": 41.7, "event": "skull_wait_started", "score": 4.0, "benchmark_score": 60.0, "direction": "west"}
+{"t": 47.29, "event": "drive_arrived", "score": 4.0, "benchmark_score": 60.0, "destination": "cross_skull_west"}
+{"t": 47.29, "event": "skull_aisle_cleared", "score": 4.0, "benchmark_score": 60.0, "direction": "west"}
+{"t": 50.45, "event": "drive_arrived", "score": 4.0, "benchmark_score": 60.0, "destination": "place_slot_flag"}
+{"t": 51.3, "event": "object_released", "score": 4.0, "benchmark_score": 60.0, "object": "block_win", "word": "WIN"}
+{"t": 51.55, "event": "flag_win_activated", "score": 5.0, "benchmark_score": 80.0, "block": "block_win", "depression_mm": 25.26}
+{"t": 55.32, "event": "drive_arrived", "score": 5.0, "benchmark_score": 80.0, "destination": "pickup_baba_token"}
+{"t": 56.44, "event": "object_picked_up", "score": 5.0, "benchmark_score": 80.0, "object": "baba_token", "word": "BABA"}
+{"t": 62.38, "event": "drive_arrived", "score": 5.0, "benchmark_score": 80.0, "destination": "flag_pad"}
+{"t": 63.23, "event": "object_released", "score": 5.0, "benchmark_score": 80.0, "object": "baba_token", "word": "BABA"}
+{"t": 63.42, "event": "flag_victory_reached", "score": 6.0, "benchmark_score": 100.0, "reason": "Baba Token delivered onto the activated Golden Victory Flag Pad with WALL IS STOP broken and FLAG IS WIN physically compressed.", "baba_z_m": 0.048}
