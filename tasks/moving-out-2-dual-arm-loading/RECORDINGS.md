@@ -1,29 +1,24 @@
-# Mobile loading bay recordings, version 1
+# Bay 04 state recordings v2 · Franka Panda
 
-Game2Sim • Moving Out 2 • Two mobile movers sharing a timed truck loading bay
+[Download the archive](https://github.com/ZZongzheng0918/Game2Sim/releases/download/moving-out-2-loading-v2/recordings-panda.zip) for `tasks/moving-out-2-dual-arm-loading`. Both mobile robots use Franka Panda and a parallel Panda Hand.
+Use the [recorded version 3799a5e](https://github.com/ZZongzheng0918/Game2Sim/tree/3799a5ebd9f9369dbacec65db3b2342bd4c117ab/tasks/moving-out-2-dual-arm-loading) with MuJoCo 3.4.0 and a 2 ms step. The reviewed task adds results and documentation to this code. Run `python fetch_models.py` in the task before playback.
 
-Produced by @ZZongzheng0918 from original MuJoCo simulations. Apache-2.0.
+Produced by @ZZongzheng0918 from original simulations. Apache-2.0.
 No game content, robot meshes, camera pixels or executables are included.
-
-The task is `tasks/moving-out-2-dual-arm-loading`. Run the matching code at
-[379d3af](https://github.com/ZZongzheng0918/Game2Sim/tree/379d3af67365fcd03e8a8bb9b803858c65e2b582/tasks/moving-out-2-dual-arm-loading).
-The results were generated in MuJoCo 3.4.0 with a 2 ms timestep.
-Place these files under `recordings/` in that task. Verify the files using
-`sha256sum -c SHA256SUMS` in the extracted directory.
+Extract into a separate folder and run `sha256sum -c SHA256SUMS` there.
+Regenerating trials overwrites files of the same name in `recordings/`.
 
 ## Coverage
 
-- All 16 declared seeds and all 8 extra layouts, one full trial per seed.
-- For 6101 all four conditions are included. The serial loss is `lose-6101-on.npz`.
-  In `lose-6101-deadline.npz` only the deadline is disabled.
-- The development collision run `simultaneous-5400-on.npz` accompanies the video.
-  It does not contribute a row to the trial table.
+- Full wins on all 16 declared seeds (6101–6116) and all 8 additional seeds (6201–6208).
+- All four conditions on 6101, including serial `lose-6101-on.npz`, serial without the deadline `lose-6101-deadline.npz` and `shortcut-6101-on.npz`.
+- The development run `simultaneous-5400-on.npz` supplies the separate collision excerpt in the loss video. It contributes no trial row.
 
 ## File format
 
 Use `numpy.load(path, allow_pickle=False)`. Each NPZ contains the initial state,
 20 Hz samples and the exact final tick. `meta` is JSON stored as a Unicode scalar.
-It includes the item, body and camera order, the owner of each collision geom,
+It includes the arm model, item, body and camera order, the owner of each collision geom,
 the event stream, deadline, counters and final summary. Time equals `k * meta["dt"]`.
 All numeric data use SI units. +Y points into the truck and +Z points up.
 
@@ -45,6 +40,6 @@ All numeric data use SI units. +Y points into the truck and +Z points up.
 - `credit` is the delivered set. Sum this row and multiply by 20 for the
   percentage score. `event_count` indexes the event stream through this sample.
 
-The task README documents how to render both filmed trials and how to run
+The task notes document how to render the trials and how to run
 and check all conditions. The recordings contain simulator state and are
 privileged diagnostic evidence. They are never passed to camera policies.
