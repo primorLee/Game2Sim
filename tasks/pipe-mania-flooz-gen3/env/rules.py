@@ -152,25 +152,30 @@ class Game:
         if event == "placed_in_cell":
             cell = tuple(facts["cell"])
             facts["cell"] = list(cell)
+            told = False
             if facts.get("turned"):
                 self.tell(event, **facts)
+                told = True
                 if "no_turning" in self.off:
                     self.tell("turned_piece", tile=tile, rule_off="no_turning")
                 else:
                     self.tell("turned_piece", tile=tile)
                     self.end("level_failed", why="a piece was turned, and pieces cannot be turned")
                     return
-                facts = None
             if tile == "end":
                 self.end_cell = cell
             elif tile == "start":
                 self.start_cell = cell
             elif cell in self.board or cell in (self.start_cell, self.end_cell):
-                facts["on_top"] = True     # the game would replace the piece there. Not needed by the plans
+                if told:                   # the game would replace the piece there. Not needed by the plans
+                    self.tell("placed_on_top", tile=tile, cell=list(cell))
+                else:
+                    facts["on_top"] = True
             else:
                 self.board[cell] = tile
-        if facts is not None:
-            self.tell(event, **facts)
+            if told:
+                return
+        self.tell(event, **facts)
 
     # --- the flooz ---
     def _begin(self):

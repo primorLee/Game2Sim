@@ -114,6 +114,16 @@ class Rules(unittest.TestCase):
         self.assertIn("turned_piece", names(g))
         self.assertTrue(g.over)
 
+    def test_with_no_turning_off_a_turned_tile_on_a_taken_cell_is_no_crash(self):
+        g = Game(self.level, off=["no_turning"])
+        a, b = self.level["queue"][0], self.level["queue"][1]
+        g.happen("picked_up", tile=a["id"])
+        g.happen("placed_in_cell", tile=a["id"], cell=list(self.route[0]), turned=True)
+        g.happen("picked_up", tile=b["id"])
+        g.happen("placed_in_cell", tile=b["id"], cell=list(self.route[0]), turned=True)
+        self.assertIn("placed_on_top", names(g))
+        self.assertFalse(g.over)
+
     def test_a_filled_piece_cannot_be_lifted(self):
         g = Game(self.level)
         lay(g, self.level, self.route)
