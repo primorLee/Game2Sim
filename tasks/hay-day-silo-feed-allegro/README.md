@@ -22,6 +22,14 @@ This folder runs the Panda with Allegro V3. The two Panda hands count as one arm
 
 The optional Panda configuration replaces the stock parallel jaws with the 16-joint right Wonik Allegro Hand V3. The [Panda and Allegro combination](https://tml.stanford.edu/safe-pbds/) has been used on hardware. This simulation uses the Menagerie link geometry and joint limits. The 60 g adapter, position gains (14 N m/rad, 0.10 N m s/rad), 0.42 N m actuator bound, joint armature and pad friction are simulation choices. No hardware match is claimed. Independent joint targets bring the thumb against the index and middle fingers. Credit requires opposed contacts, and any digit or the palm touching prevents release. All configurations use the same rule code, seeds, object poses and reference decisions. Each runs alone.
 
+## Reading the mill
+
+The wheat and corn badges identify the drums. The sign below them gives the recipe for one chicken feed order. On the work panel, the **upper row** and needle show occupied silo space. The **lower row** lights one bag per queued order. The same indicators appear in the robot camera. The video adds a matching row of bags next to the score, worth 25 points each.
+
+At the fourth intake both plans fill all four spaces with two orders already queued. Check the crops in the upper row. Only the mix with corn lets the next press spend ingredients. The batch enters the queue at that press. The bag symbol represents an order, while the gripper carries a sealed metal tin. Production and collection are outside this trial.
+
+[A feed mill view](https://www.gutefrage.net/frage/wofuer-ist-der-fleischeimer-bei-hayday) informed the separate order slots. Run `python mill_art.py` to redraw the original recipe, bag and drum graphics.
+
 ## Task
 
 - Five distinct crop admissions and four queue admissions give nine progress events. The three actions are pushing the scale cover, pulling the switch guard and pressing the order button. [Rules, assumptions and references](RULES.md) explain why queued batches and finished goods differ.
