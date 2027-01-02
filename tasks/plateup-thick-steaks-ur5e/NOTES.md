@@ -15,7 +15,7 @@ A UR5e with a Robotiq 2F-85 gripper on the wheeled base of the Stanford TidyBot.
 | Fingers | 15 cm/s, the highest speed in the manual |
 | Torque of the arm | at most 150 N m in the shoulder and the elbow and 28 N m in the wrist, the limits of the published model |
 | Lean of a dish in one serve | at most 2.4 degrees |
-| One wash | about 30 s. The arm needs 1 s to come to rest after a motion |
+| One wash | 31 to 35 s. The arm needs 1 s to come to rest after a motion |
 
 @@SEEDS@@
 

@@ -36,7 +36,7 @@ class Round:
 
 
 def script(game):
-    """Takes both orders, then cooks for one table after the other. Every steak is plated when it is done as ordered, and served at once."""
+    """Takes both orders, then cooks for one table after the other. Washes up while both hobs are in use. Every steak is plated when it is done as ordered, and served at once."""
     wanted, to_cook = {}, []
     while not game.answer["over"]:
         seen = game.answer
@@ -55,6 +55,8 @@ def script(game):
             steak = len(wanted)
             wanted[steak] = to_cook.pop(0)
             game.call(tool="cook", steak=steak)
+        elif seen["dirty_dishes"] and not seen["free_hobs"]:
+            game.call(tool="wash", dish=seen["dirty_dishes"][0])
         else:
             game.call(tool="wait", seconds=2)
 

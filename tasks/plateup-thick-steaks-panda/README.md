@@ -81,13 +81,21 @@ cd tasks/plateup-thick-steaks-panda
 python -m env.tools 5000
 ```
 
-This starts a round and reads one call per line, such as `{"tool": "take_order", "table": 0}`, `{"tool": "cook", "steak": 0}`, or `{"tool": "wait", "seconds": 5}`. After every call it answers with one line of JSON: what happened in words, the time, the score, what the game shows over each table, how far each steak is cooked, which steaks are on a hob, in a dish, or eaten, which dishes are dirty, how many hobs are free, where the robot itself is, the new events, and the path of a picture from the camera of the robot. It does not tell an order that nobody has taken or why a skill failed, and it gives no list of places. But a skill ends with the robot right in front of the thing it handled, so the pose of the robot, rounded to 1 cm, shows where that was. Neither the answers nor the help tell how long a steak cooks or that a table waits a shorter time after its first dish: say it to the model from [RULES.md](RULES.md), or let it find out, and report which. `{"tool": "help"}` names the goal, explains the answers, and lists the tools. With `drive`, `hand`, and `grip` a model can also move the robot itself. The skills `cook`, `plate`, `serve`, `take_back`, and `wash` find the steaks, the dishes, and the brush by their exact positions. What the hand still holds after a failed skill or a move by hand is set down before the next skill, if a counter or a table is below it.
+This starts a round and reads one call per line, such as `{"tool": "take_order", "table": 0}`, `{"tool": "cook", "steak": 0}`, or `{"tool": "wait", "seconds": 5}`. After every call it answers with one line of JSON: what happened in words, the time, the score, what the game shows over each table, how far each steak is cooked, which steaks are on a hob, in a dish, or eaten, which dishes are clean and which are dirty, how many hobs are free, where the robot itself is, the new events, and the path of a picture from the camera of the robot. It does not tell an order that nobody has taken or why a skill failed, and it gives no list of places. But a skill ends with the robot right in front of the thing it handled, so the pose of the robot, rounded to 1 cm, shows where that was. Neither the answers nor the help tell how long a steak cooks or how long a table waits. `{"tool": "help"}` names the goal, explains the answers, and lists the tools. With `drive`, `hand`, and `grip` a model can also move the robot itself. The skills `cook`, `plate`, `serve`, `take_back`, and `wash` find the steaks, the dishes, and the brush by their exact positions. What the hand still holds after a failed skill or a move by hand goes back to its place on the counter before the next skill.
 
 The clock runs only while a tool works, so time to think is not counted. Steaks count from 0 and start raw on the counter. The picture needs OpenGL. When the round or the input ends, the recording is in `recordings/model-5000.npz`, and `python tools/video.py model-5000 out.mp4` makes a video of it.
 
-Play one round at a time in a folder, because the names of the picture and of the recording stay the same.
+For whoever runs the round: the times stand in [RULES.md](RULES.md), above all that a table waits a shorter time after its first dish. Say them to the model or let it find out, and report which. Play one round at a time in a folder, because the names of the picture and of the recording stay the same.
 
-@@MODEL@@
+A script that reads only these answers plays a whole round with `python tools/play_round.py 5000`: completed, 20 coins, 434 s. A model, Claude Sonnet 5.6, has played one round with each of the three robots, one call at a time, and completed all three:
+
+| Robot | Seed | Ended | Coins | Length | Calls |
+|---|---|---|---|---|---|
+| [Stanford TidyBot](../plateup-thick-steaks) | 5024 | completed | 20 | 405 s | 23 |
+| Franka Panda | 5025 | completed | 20 | 384 s | 20 |
+| [UR5e](../plateup-thick-steaks-ur5e) | 5026 | completed | 20 | 432 s | 21 |
+
+Every player was a new one. It read this section up to here, and in it that a table waits a shorter time after its first dish, but not how long. It also had the help, the answers, and the pictures, and nothing else of the task. All three missed the names of the stages of a steak and of two phases of a table, and two of them a list of the dishes. Now the help and the answers have them. Every call and every answer of the round is in `rounds/`, and `python tools/play_round.py 5025 rounds/5025.jsonl` makes the calls again. With the code of the table it ends as recorded, to the hundredth of a second. What a player was told is our own report. Three rounds are too few to give a rate.
 
 ### Pictures and videos
 

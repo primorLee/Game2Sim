@@ -29,7 +29,7 @@ Other ways, on the same seeds:
 | Way | Completed | Length | What it means |
 |---|---|---|---|
 | The cooking order of the losing plan, but both dishes of a table are held back until they are done | 16 of 16 | 375 to 464 s | Allowed in the game. The losing plan loses because it also serves at once, as the winning plan does |
-| All four steaks cooked to medium before any order is taken, parked in dishes, and cooked on where needed | 16 of 16 | 366 to 517 s | Allowed in the game, and not clearly faster than the winning plan |
+| All four steaks cooked to medium before any order is taken, parked in dishes, and cooked on where needed | 16 of 16 | 366 to 517 s | Allowed in the game if the steaks are parked on a counter, because a steak on a plate does not cook on there, and not clearly faster than the winning plan |
 | Raw steaks thrown at the tables, `right dish` off | 0 of 16 | 497 s | No throw was served, and 78 were reported. The script is clumsy and got stuck on 15 seeds, so this says little about a better throw |
 | Pushing a dish to a table | not played | | The counter and the tables do not touch |
 
@@ -41,20 +41,18 @@ A third review found that a dish standing on a steak was reported as thrown. Loo
 
 ## Rounds played by a model
 
-Claude Sonnet 5.6 through `python -m env.tools`, a new player for every round, with the section "A model as the player" of the README, the help, the answers, and the pictures. One round was played with the times from `RULES.md` in addition. Nobody corrected a player, and no round was left out. The calls and answers are in `rounds/`, without the pictures, and `tools/play_round.py` makes the calls again.
+Claude Sonnet 5.6 through `tools/play.py`, a new player for every robot, with the section "A model as the player" of the README, the help, the answers, and the pictures. Nobody corrected a player, and no round was left out. The calls and answers are in `rounds/` of each folder, without the pictures, and `tools/play_round.py` makes the calls again.
 
-| Seed | Times | Tools at | Ended | Cooking |
-|---|---|---|---|---|
-| 5020 | no | bb6b12d | completed, 20 coins, 340.67 s | Both steaks of a table together, both in dishes before the first was served |
-| 5021 | yes | bb6b12d | completed, 20 coins, 360.34 s | The same |
-| 5022 | no | bb6b12d | lost at 512.85 s with 10 coins, patience for the first dish of the second table | One steak at a time, and by its own report two steaks taken off 0.2 s and 2 s too early |
-| 5022 | no | ce60352 | completed, 20 coins, 360.28 s | Both steaks of a table together, served one right after the other |
-| 5023 | no | ce60352 | completed, 20 coins, 401.17 s | The same |
+| Robot | Seed | Ended | Cooking |
+|---|---|---|---|
+| TidyBot | 5024 | completed, 20 coins, 404.70 s | Both steaks of a table together, both in dishes before the first was served |
+| Panda | 5025 | completed, 20 coins, 384.42 s | The same |
+| UR5e | 5026 | completed, 20 coins, 432.31 s | The same, with the second steak of the last table 70 s after the first |
 
-- The player who lost believed in one hob. The other one was not in its first picture, and no answer named the number. Now the answers count the free hobs, and the help names the goal and says what the lists and the patience mean. Whether that made the difference on seed 5022 is not shown by one round.
-- The same players found that the heading of the robot counted past a full turn, and that a table with everything showed a full patience. Both are repaired.
-- No player chose the order of the losing plan. Four of the five put a steak on before they knew an order, which the game allows.
-- They played with the skills. One player called `drive` once, and nobody used `hand` or `grip`.
+- The tools were those of 81b04e8. After the rounds the help got the stages of a steak, all phases of a table, and the rule for used dishes, and the answers got `clean_dishes`.
+- All three played with the skills. Nobody used `drive`, `hand`, or `grip`.
+- No player chose the order of the losing plan. Two of the three put a steak on before they knew an order, which the game allows.
+- Before washing was part of the task, the same model played five rounds with the TidyBot and completed four. The player who lost believed in one hob, and since then the answers count the free hobs.
 
 ## The robot
 
@@ -75,9 +73,10 @@ The gripper closes at 15 cm/s and presses twice as hard as the published model. 
 
 ## Washing
 
-- Two of the four dishes start dirty, and the winning plan washes them while the first steaks cook. One wash takes about 26 s, of which 10.64 s are scrubbing. By the rules alone the same plans win and lose as without it, on seeds 0 to 63.
+- Two of the four dishes start dirty, and the winning plan washes them while the first steaks cook. One wash takes 26 to 30 s, of which 10.64 s are scrubbing. By the rules alone the same plans win and lose as without it, on seeds 0 to 63.
 - A steak was knocked out of its dish when the fingers closed without a limit of speed, and the palm shoved a dish away when the hand was too low on its handle. Both were real, not faults of the detector. Now the command of the gripper moves as fast as the real fingers, the hand takes the handle higher, and a thing that was not lifted is set down before the hand opens.
-- A seventh review, by a fresh AI assistant, read the code of the washing and of the other two robots. Repaired after it: a dish could be used for a second guest without washing, a brush that the robot only pushed would have washed, and so would one that moved 0.5 mm now and then, a dish lying upside down could be washed from below, and a skill that failed left the brush in the hand for the next one to drop. Each has a test, except the dish upside down.
+- A seventh review, by a fresh AI assistant, read the code of the washing and of the other two robots. Repaired after it: a dish could be used for a second guest without washing, a brush that the robot only pushed would have washed, and so would one that moved 0.5 mm now and then, a dish lying upside down could be washed from below, and a skill that failed left the brush in the hand for the next one to drop. Each has a test.
+- An eighth review read these repairs. Repaired after it: a dish whose way to the table was blocked fell when the next skill began, a thing held in front of the counter was let go over the floor, and a hand that leaned far turned back so fast that it threw what it held. Now what the hand still holds goes back to its place on the counter, slowly, and if the way there is blocked, the hand keeps it.
 
 ## Open
 

@@ -324,11 +324,10 @@ class World:
         """Carries the dish of a steak to the place on the counter where the dish stood at the start."""
         with self._busy("take_back"):
             dish = self._dish_of(steak)
-            x, y = self.level.dishes[dish]
             self._lift(dish)
-            at = (x - HANDLE + GRASP, y)
+            at, z = self._home(f"dish{dish}")
             self._stand(*at, 0.0)
-            self._hand(at, TOP + HANDLE_Z + DROP)
+            self._hand(at, z + DROP)
             self._release()
 
     @property
@@ -349,9 +348,14 @@ class World:
         at, up = self.place(name), self.d.xmat[self._body[name]][[2, 5, 8]]
         return [s for s in range(len(self.level.steaks)) if lies_in(self.place(f"steak{s}"), at, up, DISH_R, high)]
 
+    def clean_dishes(self):
+        """The empty dishes on the counter that are fit for a guest."""
+        return [i for i in range(len(self._dish)) if self.place(f"dish{i}")[0] > 0 and abs(self.place(f"dish{i}")[2] - TOP) < 0.01 and i not in self.game.dirty | self.game.used and not self._lying_in(i)]
+
     def clean_dish(self):
-        """The dish that plate() takes: an empty one on the counter, the last one that became empty first."""
-        return next((i for i in self._dishes if self.place(f"dish{i}")[0] > 0 and abs(self.place(f"dish{i}")[2] - TOP) < 0.01 and i not in self.game.dirty | self.game.used and not self._lying_in(i)), None)
+        """The one that plate() takes: the last one that became empty first."""
+        clean = self.clean_dishes()
+        return next((i for i in self._dishes if i in clean), None)
 
     def free_seat(self, table, dish):
         """The next guest of a table without another dish in front, or None."""
@@ -430,46 +434,42 @@ class World:
         """From above down to a height."""
         self._lead([np.array([*at, HIGH]), np.array([*at, z])], seconds)
 
-    def _up(self):
+    def _up(self, seconds=0.9):
         x, y, _ = self.d.site_xpos[self.robot.site]
-        self._lead([np.array([x, y, HIGH])], 0.9)
+        self._lead([np.array([x, y, HIGH])], seconds)
 
     def _tuck(self):
         """Draws the hand in for the way between the counter and the tables."""
         self._lead([self.robot.local(*CARRY)], 0.9)
 
     def draw_in(self):
-        """Brings the hand back from wherever it is: it sets down what it still holds, goes up, if it can, and then in."""
-        if self.robot.grip:
-            self._lower()
+        """Brings the hand back from wherever it is. What it still holds goes back to its place on the counter. If the way there is blocked,
+        the hand keeps it."""
+        touched, support, _, _ = self._touching()
+        held = sorted(touched - support) if self.robot.grip else []
+        if self.robot.grip and not held:
             self.robot.grip = 0.0
             self.robot.wait(0.5)
         try:
-            self._up()
+            self._up(1.5)
         except Stuck:
             pass  # too far out to go straight up
         self._tuck()
+        if held:
+            at, z = self._home(held[0])
+            self._face(at)
+            self._hand(at, z + DROP)
+            self._release()
+            self._tuck()
 
-    def _lower(self):
-        """Lowers what the hand holds until something holds it up. Without a counter or a table below, it stays where it is."""
-        robot, x, y = self.robot, *self.d.site_xpos[self.robot.site][:2]
-        if not self._touching()[0] or not self._above_a_top(x, y):
-            return
-        z = self.d.site_xpos[robot.site][2]
-        while z > TOP + STEAK_Z:
-            touched, support, _, _ = self._touching()
-            if touched <= support:
-                return
-            z -= 0.002
-            there = robot.reach(np.array([x, y, z]), downward(robot.goal[2], LEAN), robot.target)
-            if there is None:
-                return
-            robot.target = there
-            robot.wait(0.02)
-
-    def _above_a_top(self, x, y):
-        counter = over((x, y), (WORK_X, 0.0), (DEEP / 2, math.inf))
-        return counter or any(over((x, y), (TABLE_X, at), (DEEP / 2, TABLE_LONG / 2)) for at in self.level.tables)
+    def _home(self, name):
+        """Where the fingers hold a thing that stands at its place on the counter: the point and the height."""
+        if name == "brush":
+            return self.level.brush, TOP + BRUSH_GRIP
+        if name.startswith("dish"):
+            x, y = self.level.dishes[int(name[4:])]
+            return (x - HANDLE + GRASP, y), TOP + HANDLE_Z
+        return self.level.steaks[int(name[5:])][:2], TOP + STEAK_Z
 
     def _lead(self, points, seconds):
         if not self.robot.move_hand(points, downward(self.robot.goal[2], LEAN), seconds):

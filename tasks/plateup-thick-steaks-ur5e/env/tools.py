@@ -18,14 +18,17 @@ RECORDINGS = Path(__file__).resolve().parents[1] / "recordings"
 LONGEST_WAIT_S = 600.0
 GOAL = ("Every guest gets a steak that is done as ordered, before a table runs out of patience. If one table does, the round is lost. A table pays "
         "5 coins for each steak once all its guests have theirs, and nothing more for speed")
-ANSWERS = ("on_hobs, in_dishes, and eaten list steaks by their number, and free_hobs counts the hobs without a steak. dirty_dishes lists the dishes that stand dirty in the sink. Nobody eats from them, and plate does not take them. patience falls from 1 to 0, with a clock of its own in each phase: order, food "
-           "until the first dish is on the table, delivery until the last one is. It is null at a table that has everything. Steaks cook on while a "
-           "tool works, and a steak that leaves its hob stays as far as it is")
+ANSWERS = ("steaks tells how far each of the four steaks is cooked: raw, rare, medium, well done, and in the end burnt, which nobody orders. Steaks cook on while a tool works, "
+           "and a steak that leaves its hob stays as far as it is. on_hobs, in_dishes, and eaten list steaks by their number, and free_hobs counts the hobs without a steak. "
+           "There are four dishes, 0 to 3. clean_dishes lists those that plate can take, and it takes one of them by itself. dirty_dishes lists those that stand dirty in the sink, and "
+           "nobody eats from them. A dish from which a guest has eaten is in neither list and is not used again. The phases of a table are thinking, order, food, delivery, and done. "
+           "patience falls from 1 to 0, with a clock of its own in each phase: order until you take the order, food until the first dish is on the table, delivery until the last one "
+           "is. In these three the round is lost at 0. In thinking nothing is lost, and the table is then ready to order. In done it is null")
 HELP = {
     "look": "does nothing but answer",
     "take_order": "table: goes to a table and presses its button. It works once the phase of the table is order",
     "cook": "steak: takes a steak from the counter, or out of its dish, and lays it on a free hob. If the dish stands on a table, it first comes back to the counter",
-    "plate": "steak: takes a steak from a hob or from the counter and lays it into a clean dish",
+    "plate": "steak: takes a steak from a hob or from the counter and lays it into one of the clean dishes",
     "wash": "dish: takes the brush, scrubs a dirty dish in the sink until it is clean, and puts the brush back",
     "serve": "steak, table: carries the dish with this steak to the next guest of a table. It can also take a dish that no guest wanted to another guest",
     "take_back": "steak: carries the dish with this steak from a table back to its place on the counter",
@@ -70,7 +73,7 @@ class Tools:
             "seconds": round(game.seconds, 2), "score": game.score, "over": game.over or game.timed_out, "completed": game.completed,
             "tables": [{**seen, "patience": None if seen["phase"] == "done" else round(seen["patience"], 3)} for seen in tables],
             "steaks": [world.done(steak) for steak in range(len(world.level.steaks))], "on_hobs": list(world.on_hob), "free_hobs": world.hobs - len(world.on_hob),
-            "dirty_dishes": world.dirty,
+            "clean_dishes": world.clean_dishes(), "dirty_dishes": world.dirty,
             "in_dishes": sorted(set(world.plated) - game.eaten), "eaten": sorted(game.eaten),
             "base": [round(float(n), 2) for n in (x, y, math.remainder(yaw, 2 * math.pi))],
             "hand": [round(float((tip[0] - x) * math.cos(yaw) + (tip[1] - y) * math.sin(yaw)), 2), round(float(tip[2]), 2)],
@@ -140,7 +143,9 @@ class Tools:
         self._skill("plate", steak)
 
     def _wash(self, dish):
-        if one_of(dish, len(self.world.level.dishes), "dish") not in self.world.dirty:
+        if one_of(dish, len(self.world.level.dishes), "dish") in self.world.game.used:
+            raise Refused(f"a guest has eaten from dish {dish}, and it is not needed again")
+        if dish not in self.world.dirty:
             raise Refused(f"dish {dish} is clean")
         if not self.world.in_sink(dish):
             raise Refused(f"dish {dish} is not in the sink")

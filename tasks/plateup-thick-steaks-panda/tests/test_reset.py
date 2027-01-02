@@ -518,7 +518,7 @@ class Model(unittest.TestCase):
             said = [tools.call("look"), tools.call("wait", seconds=11), tools.call("plate", steak=0)]
             told.append(json.dumps([said, tools.state()]))
         self.assertEqual(*told)
-        self.assertEqual(set(tools.state()), {"seconds", "score", "over", "completed", "tables", "steaks", "on_hobs", "free_hobs", "in_dishes", "eaten", "dirty_dishes", "base", "hand", "happened"})
+        self.assertEqual(set(tools.state()), {"seconds", "score", "over", "completed", "tables", "steaks", "on_hobs", "free_hobs", "in_dishes", "eaten", "clean_dishes", "dirty_dishes", "base", "hand", "happened"})
 
     def test_a_skill_that_fails_does_not_say_why(self):
         tools = self.tools()
@@ -534,26 +534,89 @@ class Model(unittest.TestCase):
         self.assertEqual(tools.call("hand", forward=3, height=1), "out of reach")
         self.assertIn("outside", tools.call("drive", x=5, y=0, yaw=0))
 
-    def test_what_the_hand_still_holds_is_set_down_before_the_next_skill(self):
+    def test_what_the_hand_still_holds_goes_back_before_the_next_skill(self):
+        from env import scene, world as skills
+
+        def lift(world, name):
+            if name.startswith("dish"):
+                world._lift(int(name[4:]))
+            else:
+                world._grab(world.place(name)[:2], scene.TOP + (scene.BRUSH_GRIP if name == "brush" else skills.STEAK_Z))
+            self.assertGreater(world.place(name)[2], scene.TOP + 0.05)
+
         tools = self.tools()
         world = tools.world
-        for name, height in (("brush", "BRUSH_GRIP"), ("steak0", None)):
-            from env import scene, world as skills
-
-            world._grab(world.place(name)[:2], scene.TOP + (getattr(scene, height) if height else skills.STEAK_Z))
-            self.assertGreater(world.place(name)[2], scene.TOP + 0.05)
+        for name, lean in (("brush", None), ("brush", 60), ("steak0", None), ("steak0", 60), ("dish0", None)):
+            before = world.place(name)
+            lift(world, name)
+            if lean:
+                self.assertEqual(tools.call("hand", forward=0.6, height=0.95, lean=lean), "done")
             tools._astray = True
-            tools.call("take_order", table=0) if world.seen(0)["phase"] == "order" else tools._skill("wait", 1)
-            self.assertLess(world.place(name)[2], scene.TOP + 0.05)
+            tools._skill("wait", 1)
+            self.assertLess(abs(world.place(name) - before).max(), 0.03, (name, lean))
+        # away from the counter and the tables too
+        lift(world, "steak0")
+        self.assertEqual(tools.call("drive", x=0, y=0, yaw=1.57), "done")
+        tools._skill("wait", 1)
+        self.assertLess(world.place("steak0")[2], scene.TOP + 0.05)
         self.assertNotIn("thrown", [event["event"] for event in world.game.events])
+
+    def test_a_dish_on_a_blocked_way_is_not_dropped(self):
+        tools = self.tools()
+        world = tools.world
+        world.plate(0)
+        dish, drive = world.plated[0], world.robot.drive
+        before = world.place(f"dish{dish}")
+        world.robot.drive = lambda x, y, yaw: abs(yaw) < 1 and drive(x, y, yaw)  # no way to the tables
+        self.assertIn("did not work", tools.call("serve", steak=0, table=0))
+        self.assertGreater(world.place(f"dish{dish}")[2], before[2] + 0.05)
+        world.robot.drive = lambda *_: False  # and none back to the counter: the hand keeps the dish
+        self.assertIn("did not work", tools.call("wash", dish=2))
+        self.assertGreater(world.place(f"dish{dish}")[2], before[2] + 0.05)
+        world.robot.drive = drive
+        self.assertEqual(tools.call("wash", dish=2), "done")
+        self.assertLess(abs(world.place(f"dish{dish}") - before).max(), 0.03)
+        self.assertEqual(world.plated, {0: dish})
+        self.assertNotIn("thrown", [event["event"] for event in world.game.events])
+
+    def test_a_used_dish_is_not_called_clean(self):
+        tools = self.tools()
+        tools.world.game.used.add(0)
+        self.assertIn("a guest has eaten from dish 0", tools.call("wash", dish=0))
+
+    def test_a_dish_upside_down_is_not_washed(self):
+        import mujoco
+        from env.scene import FLOOR, TOP
+
+        world = self.tools().world
+        seen = []
+        world._scrub.step = lambda seconds, dish, off: seen.append(dish) or []
+        dish, brush = (world.m.joint(int(world.m.body(name).jntadr[0])).qposadr[0] for name in ("dish2", "brush"))
+        bristles = world.d.geom("bristles").xpos[2] - world.place("brush")[2]
+        for turned, height in (((1, 0, 0, 0), TOP), ((0, 1, 0, 0), TOP + 0.1)):
+            world.d.qpos[dish + 2], world.d.qpos[dish + 3:dish + 7] = height, turned
+            mujoco.mj_forward(world.m, world.d)
+            x, y, _ = world.place("dish2")
+            for lower in range(80):  # the brush comes down until the bristles touch the floor of the dish
+                world.d.qpos[brush:brush + 3] = x, y, height + FLOOR - bristles + 0.04 - 0.001 * lower
+                mujoco.mj_forward(world.m, world.d)
+                pairs = [{world.m.geom(g).name for g in pair} for pair in world.d.contact.geom.tolist()]
+                if {"bristles", "dish2"} in pairs:
+                    break
+            else:
+                self.fail("the bristles never touched the dish")
+            world._watch_brush(True)
+        self.assertEqual(seen, [2, None])
 
     def test_a_model_washes_a_dish(self):
         tools = self.tools()
         self.assertEqual(tools.state()["dirty_dishes"], [2, 3])
+        self.assertEqual(tools.state()["clean_dishes"], [0, 1])
         self.assertIn("not possible", tools.call("wash", dish=0))
         self.assertIn("do not fit", tools.call("wash", dish=4))
         self.assertEqual(tools.call("wash", dish=3), "done")
         self.assertEqual(tools.state()["dirty_dishes"], [2])
+        self.assertEqual(tools.state()["clean_dishes"], [0, 1, 3])
 
     def test_bad_calls_move_nothing(self):
         tools, nan, far = self.tools(), float("nan"), float("inf")

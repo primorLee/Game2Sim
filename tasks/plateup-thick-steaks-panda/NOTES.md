@@ -15,7 +15,7 @@ A Franka Panda on the wheeled base of the Stanford TidyBot. This folder is a cop
 | Fingers | 5 cm/s, the speed in the manual |
 | Torque of the arm | at most 87 N m in joints 1 to 4 and 12 N m in joints 5 to 7, the limits of the published model |
 | Lean of a dish in one serve | at most 0.7 degrees |
-| One wash | about 26 s |
+| One wash | 26 to 30 s |
 
 @@SEEDS@@
 
