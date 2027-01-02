@@ -1,0 +1,50 @@
+{
+  "id": "unpacking-desk-fit",
+  "game": "Unpacking",
+  "part": "Reserve scarce desk space for five different footprints",
+  "ability": "Understanding mechanisms",
+  "robot": {
+    "base": "fixed",
+    "hand": "gripper",
+    "robots": 1,
+    "model": "Franka Panda"
+  },
+  "simulator": "MuJoCo 3.4.0 CPU / Franka Panda",
+  "trial": "env.trial:run",
+  "seeds": [
+    4201,
+    4202,
+    4203,
+    4204,
+    4205,
+    4206,
+    4207,
+    4208,
+    4209,
+    4210,
+    4211,
+    4212,
+    4213,
+    4214,
+    4215,
+    4216
+  ],
+  "plans": {
+    "win": "reserve",
+    "lose": "first_free",
+    "shortcut": "hover_last"
+  },
+  "tested_rule": "fit",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "credit_while_held"
+  ],
+  "on_github": {
+    "python": "3.11",
+    "setup": [
+      "python -m pip install -r env/requirements.txt"
+    ]
+  },
+  "arm": "panda",
+  "scenario": "study"
+}
