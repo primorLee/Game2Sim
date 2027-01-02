@@ -89,6 +89,44 @@ class Explained(unittest.TestCase):
                     for line in stop[1]:
                         self.assertLess(font.getlength(line), film.SMALL[0] - 24, line)
 
+    def test_the_film_stops_before_a_hand_touches_a_car(self):
+        import film
+
+        plan, _, record = played(1, False)
+        events = [e for e in record["events"] if e["event"] in ("piece_laid", "car_linked")]
+        placed = events[-1]["t"]
+        record["events"] = [*events, {**events[-1], "t": placed + 3.0, "event": "car_touched", "car": 2}]
+        record["about"]["plan"] = "swap_cars"
+        start, before, last = film.stops_of(record, plan)
+        self.assertTrue(placed < before[0] < placed + 3.0 == last[0])
+        self.assertIn("for car 2,", before[1][1])
+        self.assertEqual((before[2:], last[3]), ((False, False), True))
+
+    @unittest.skipUnless(find_spec("PIL"), "needs Pillow")
+    def test_no_words_of_the_display_lie_over_each_other(self):
+        """With 14 pieces left, as at the start of level 1-13A."""
+        from PIL import Image, ImageDraw
+
+        import film
+
+        record, drawn = {"about": {"plan": "win", "seed": 113, "rules_off": []}, "events": [], "t": [0.0]}, []
+        real = ImageDraw.ImageDraw.text
+
+        def text(self, at, words, **how):
+            drawn.append((words, self.textbbox(at, words, **{k: v for k, v in how.items() if k in ("font", "anchor")})))
+            real(self, at, words, **how)
+
+        with mock.patch.object(ImageDraw.ImageDraw, "text", text):
+            film.caption(Image.new("RGB", (film.WIDE, film.HIGH)), record, lay.layout_of(113), 0.0, 0, 1.0)
+        sign = film.boxes([])[1]
+        inside = [(words, box) for words, box in drawn if sign[1] <= box[1] and box[3] <= sign[3] and box[0] >= sign[0]]
+        self.assertIn("14", [words for words, _ in inside])
+        self.assertEqual(len(inside), 9)
+        for k, (words, a) in enumerate(inside):
+            self.assertLess(a[2], sign[2] - 4, words)
+            for other, b in inside[:k]:
+                self.assertFalse(a[0] < b[2] + 6 and b[0] < a[2] + 6 and a[1] < b[3] and b[1] < a[3], (words, other))
+
     @unittest.skipUnless(find_spec("PIL"), "needs Pillow")
     def test_score_and_picture_come_from_the_same_row(self):
         import numpy as np

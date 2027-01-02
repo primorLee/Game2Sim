@@ -19,8 +19,8 @@ try:
     from env.recording import load
 
     HERE = Path(__file__).resolve().parent.parent
-    ROUNDS = {plan: next((path for path in (HERE / "results" / "rounds" / f"{plan}-113.npz", HERE / "recordings" / f"{plan}-113.npz") if path.is_file()), None) for plan in ("win", "lose")}
-    READY = arms.downloaded(arms.this_robot()) and all(ROUNDS.values())
+    ROUNDS = {plan: next((path for path in (HERE / "results" / "rounds" / f"{plan}-113.npz", HERE / "recordings" / f"{plan}-113.npz") if path.is_file()), None) for plan in ("win", "lose", "swap_cars")}
+    READY = arms.downloaded(arms.this_robot()) and ROUNDS["win"] and ROUNDS["lose"]
 except ImportError:
     READY = False
 
@@ -105,6 +105,27 @@ class Sight(unittest.TestCase):
             for second in np.append(np.arange(0.0, last, 0.25), last):  # whatever box could stand there, with the longest text of this round
                 self.look(film, eyes, float(second), stops[0][1], smallest)
             print(f"{plan}: {len(smallest) // 3} moments with running cars, the smallest number is {min(smallest):.0f} pixels wide, the smallest at the end {min(smallest[-3:]):.0f}")
+
+    def test_the_numbers_are_in_sight_before_a_hand_touches_a_car(self):
+        """The shortcut stops before the touch. Then nothing stands before the three roofs, and the tags beside them lie in the picture, on no car and under no box."""
+        if not ROUNDS["swap_cars"]:
+            self.skipTest("the shortcut was not recorded here")
+        film, eyes, stops = self.film("swap_cars")
+        self.go = math.inf
+        self.assertEqual(len(stops), 3)
+        for second, lines, *_ in stops[:2]:
+            row = video.row_at(film, second)
+            self.look(film, eyes, second, lines, [])
+            place, _ = video.looks(eyes[row])
+            cars = {k: self.data.body(f"car {k}") for k in range(1, lay.CARS + 1)}
+            seen = {k: video.on_screen(eyes[row], corners(car.xpos, lay.CAR, car.xmat)) for k, car in cars.items()}
+            for k, car in cars.items():
+                roof = car.xpos + (0, 0, lay.CAR[2])
+                self.open(place, [roof], car.id, f"number {k}")
+                x, y = video.on_screen(eyes[row], [roof])[0] + (video.TAG[0], 0)
+                tag = x - video.TAG[1], y - video.TAG[1], x + video.TAG[1], y + video.TAG[1]
+                for other in [*video.boxes(lines), *((*box.min(0), *box.max(0)) for box in seen.values())]:
+                    self.assertFalse(tag[0] < other[2] and other[0] < tag[2] and tag[1] < other[3] and other[1] < tag[3], f"the tag of car {k}, second {second:.1f}: {tag}, {other}")
 
     def test_the_eye_moves_gently(self):
         for plan in ("win", "lose"):

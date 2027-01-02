@@ -11,7 +11,7 @@ cars and the engine stay in sight from the start to the end. The small picture c
 the robot builds, and from the one above the board once the cars run. The plan, the seed, the clock, the score, and the speed are written on top. All
 other boxes stand on the right, over the empty part of the table: how long the way of each car is on the track that lies there, the words of a stop,
 and the small picture. tests/test_sight.py checks that no box covers a car, the engine, the board, or the hand. The film stops before the lever is
-pulled, draws the three ways into the picture from above, and tells who will be first. It stops once more where a round is lost. All of this is
+pulled, draws the three ways into the picture from above, and tells who will be first. It stops once more where a round is lost, and before a hand touches a car. All of this is
 painted over the picture, and not in the scene. Each picture fills the whole canvas and is made smaller afterwards, because MuJoCo on a Mac opens a new window when the size changes. On a
 computer without a graphics card, G2S_SOFTWARE=1 draws on the processor.
 """
@@ -39,6 +39,8 @@ FIELD = 45.0  # degrees from the lower to the upper edge
 DARK = (15, 15, 20)
 COLORS = {1: (255, 95, 85), 2: (95, 165, 255), 3: (255, 200, 60)}  # as the cars, but brighter
 STOP_S = 7.0
+BEFORE_TOUCH = 0.5  # the film stops here on the way from the last piece to the car that is touched, before the fingers are around this car
+TAG = (62, 20)  # a stop before the start shows the number of each car once more, so many pixels beside it, and half as large as this. On the roofs it is only 12 to 16 pixels wide from so far away
 GOALS = 2 * lay.CARS + 2
 
 
@@ -114,6 +116,9 @@ def stops_of(film, plan):
             right = order == sorted(order)
             out.append((before, ["The shortest way is there first. On this", f"track the cars arrive as {order[0]}, {order[1]}, {order[2]}.", "That is the right order." if right else f"Car 1 has to be first, and it is car {order[0]}."], True, False))
     last = film["events"][-1]
+    if last["event"] == "car_touched" and go is None:
+        placed = max((e["t"] for e in film["events"] if e["event"] == "piece_laid"), default=0.0)
+        out.append((placed + BEFORE_TOUCH * (last["t"] - placed), ["The track is done. Now the robot reaches", f"for car {last['car']}, to carry it to another place.", "But no hand may touch a car."], False, False))
     if last["event"] == "wrong_coupling_order":
         out.append((last["t"], [f"Car {last['car']} is at the engine first." if last["wanted"] == 1 else f"Now car {last['car']} arrives.", f"Car {last['wanted']} belongs there. The round is lost."], False, True))
     elif last["event"] != "train_complete":
@@ -165,6 +170,19 @@ def boxes(lines):
     return [(0, 0, WIDE, BAR), (SIDE, low - GAP - 120, SIDE + SMALL[0], low - GAP), (SIDE, top, SIDE + SMALL[0], words - GAP), *([(SIDE, words, SIDE + SMALL[0], words + 22 + 46 * len(lines))] if lines else []), (SIDE - 2, low - 2, SIDE + SMALL[0] + 1, low + SMALL[1] + 1)]
 
 
+def tags(image, places):
+    """Writes the number of each car beside it, in its color. `places` holds the middle of each roof in pixels."""
+    from PIL import ImageDraw, ImageFont
+
+    draw = ImageDraw.Draw(image)
+    for car, (x, y) in places:
+        middle, half = x + TAG[0], TAG[1]
+        draw.line((x, y, middle, y), fill=DARK, width=7)
+        draw.line((x, y, middle, y), fill=COLORS[car], width=3)
+        draw.rounded_rectangle((middle - half, y - half, middle + half, y + half), 7, fill=COLORS[car], outline=DARK, width=2)
+        draw.text((middle, y), str(car), font=ImageFont.load_default(32), fill=DARK, anchor="mm")
+
+
 def pixel(view, camera, place):
     """Where a camera of the level sees a place in the state that was drawn last, in parts of the picture from the upper left corner."""
     camera = view.model.camera(camera).id
@@ -194,10 +212,10 @@ def caption(image, film, plan, now, row, speed, stop=None, above=False):
     draw.text((x + 20, y + 16), f"LEVEL {plan['level']}" if plan["level"] else f"BOARD {about['seed']}", font=big, fill="white")
     draw.text((x + 20, y + 70), "Couple", font=small, fill="white")
     for car in COLORS:
-        draw.rectangle((x + 76 + 52 * car, y + 68, x + 116 + 52 * car, y + 102), fill=COLORS[car])
-        draw.text((x + 96 + 52 * car, y + 85), str(car), font=small, fill=DARK, anchor="mm")
-    draw.text((x + 292, y + 70), "in order", font=small, fill="white")
-    draw.text((x + 468, y + 60), str(left), font=ImageFont.load_default(84), fill="white" if left >= 0 else COLORS[1], anchor="rm")
+        draw.rectangle((x + 76 + 46 * car, y + 68, x + 114 + 46 * car, y + 102), fill=COLORS[car])
+        draw.text((x + 95 + 46 * car, y + 85), str(car), font=small, fill=DARK, anchor="mm")
+    draw.text((x + 262, y + 70), "in order", font=small, fill="white")
+    draw.text((x + 468, y + 60), str(left), font=ImageFont.load_default(76), fill="white" if left >= 0 else COLORS[1], anchor="rm")
     draw.text((x + 484, y + 24), "pieces of track left", font=small, fill="white")
     draw.text((x + 484, y + 62), f"{max(0, math.ceil(NUMBERS['longest_round'][1] - shown))} s left", font=small, fill=(200, 210, 240))
     # the way of each car on the track that lies there
@@ -216,9 +234,9 @@ def caption(image, film, plan, now, row, speed, stop=None, above=False):
     return image
 
 
-def frames(film, plan, draw_level, lines_of, speed, seconds, hold_s=3.0, begin=0.0):
+def frames(film, plan, draw_level, lines_of, speed, seconds, hold_s=3.0, begin=0.0, roofs_of=None):
     """Yields the finished pictures. `draw_level(row, camera)` gives a picture of one row of the recording that fills the whole canvas, and
-    `lines_of(now)` the way of each car in the picture from above, in parts of this picture."""
+    `lines_of(now)` the way of each car in the picture from above, in parts of this picture. `roofs_of(row)` gives each car and the pixels of its roof."""
     from PIL import Image, ImageDraw
 
     last = float(film["t"][-1])
@@ -242,6 +260,8 @@ def frames(film, plan, draw_level, lines_of, speed, seconds, hold_s=3.0, begin=0
                     line = [(x * SMALL[0], y * SMALL[1]) for x, y in line]
                     draw.line(line, fill=DARK, width=7, joint="curve")
                     draw.line(line, fill=COLORS[car], width=4, joint="curve")
+            elif roofs_of and not above:
+                tags(held, roofs_of(row))
             held.paste(marked, (SIDE, HIGH - SMALL[1] - GAP))
             held = np.asarray(caption(held, film, plan, float(now), row, speed, stop, above or stop[2]))
             for _ in range(round(STOP_S * RATE)):
@@ -257,7 +277,7 @@ def main():
     asked.add_argument("--speed", type=float, default=1.0)
     asked.add_argument("--seconds", type=float, help="how many seconds of the round")
     asked.add_argument("--begin", type=float, default=0.0, help="leave out the round before this second")
-    asked.add_argument("--still", type=float, nargs="+", default=[], help="write a picture of each of these seconds in place of a video")
+    asked.add_argument("--still", type=float, nargs="+", default=[], help="write a picture of each of these seconds in place of a video. A number that is too large means the end")
     asked.add_argument("--stop", type=int, nargs="+", default=[], help="write a picture of each of these stops, counted from 0, in place of a video")
     asked = asked.parse_args()
 
@@ -283,13 +303,14 @@ def main():
     with View(plan, WIDE, HIGH) as view:
         cars = np.stack([film["qpos"][:, at : at + 3] for at in (view.model.joint(f"car {k}").qposadr[0] for k in range(1, lay.CARS + 1))], 1)
         eyes = eyes_of(film, cars, lay.cell_at(0, plan["exit_row"])[0])
+        roofs_of = lambda row: list(enumerate(on_screen(eyes[row], cars[row] + (0, 0, lay.CAR[2])).tolist(), 1))
         if asked.still or asked.stop:
             from PIL import Image
 
             stops = stops_of(film, plan)
-            wanted = [(second, False, f"{second:g}") for second in asked.still] + [(stops[k][0], True, f"stop{k}") for k in asked.stop]
+            wanted = [(min(second, float(film["t"][-1])), False, f"{second:g}" if second < film["t"][-1] else "end") for second in asked.still] + [(stops[k][0], True, f"stop{k}") for k in asked.stop]
             for second, stopped, name in wanted:
-                shown = frames(film, plan, draw_level, lines_of, asked.speed, None, begin=second)
+                shown = frames(film, plan, draw_level, lines_of, asked.speed, None, begin=second, roofs_of=roofs_of)
                 skip = 0 if stopped else sum(round(STOP_S * RATE) for stop in stops if abs(stop[0] - second) < 2e-3)
                 picture = [next(shown) for _ in range(1 + skip)][-1]
                 Image.fromarray(picture).save(asked.out if len(wanted) == 1 else asked.out.with_name(f"{asked.out.stem}-{name}{asked.out.suffix}"))
@@ -297,7 +318,7 @@ def main():
         import imageio.v2 as imageio
 
         with imageio.get_writer(asked.out, fps=RATE, codec="libx264", quality=None, output_params=["-crf", "27", "-preset", "slow"], macro_block_size=2) as video:
-            for at, picture in enumerate(frames(film, plan, draw_level, lines_of, asked.speed, asked.seconds, begin=asked.begin)):
+            for at, picture in enumerate(frames(film, plan, draw_level, lines_of, asked.speed, asked.seconds, begin=asked.begin, roofs_of=roofs_of)):
                 video.append_data(picture)
                 if at % 300 == 0:
                     print(f"{at / RATE:.0f} s of the video are done", flush=True)

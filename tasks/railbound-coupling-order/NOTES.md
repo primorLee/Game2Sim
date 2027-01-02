@@ -87,6 +87,7 @@ Not tried: pieces that lie as badly as the rules still allow, to slow down one c
 - The fingers came down on the house of a piece and pressed on it, because the arm lagged by 1 cm to the side. It now stops 3 cm above, waits, and goes down slowly.
 - The arm hid the tray from the camera above, so a model could not point at pieces. The hand now rests behind the board, and `rest` lifts it there.
 - In the first drawing of the films, the small picture lay over the engine and the station, so nobody could see which car came first. All boxes now stand on the right, over the empty table, and the eye comes nearer before the start and follows the last car. `tests/test_sight.py` works out for both films that the engine and the three numbers are in sight at every stop and four times a second from the start on, with no box over them and nothing in front of them.
+- From where the camera of the videos stands while the robot builds, the numbers on the roofs are only 12 to 16 pixels wide, and the sun washed out number 1. The sun is weaker now, the plates are gray and no longer shine, and the stops before the start show the number of each car once more on a tag beside it.
 - MuJoCo 4.2.0 opens another unseen window on a Mac when the size of the picture changes, and keeps the old one. Another task of ours piled up thousands. So a `View` has one size for its whole life, and `look/windows.py` counts.
 
 ## The tables

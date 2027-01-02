@@ -1,4 +1,4 @@
-"""Dresses the level as a hobby room: a model railway on a wooden table, with a window, a shelf, a chair, and tools. Only pictures use it.
+"""Dresses the level as a hobby room: a model railway on a wooden table, with a window with a photo behind it, a shelf, a chair, and tools. Only pictures use it.
 
 dress() builds the bodies and joints of env/scene.py once more, throws away every shape that only contact needs, and hangs the seen
 shapes onto the same bodies. Nothing in the dressed model has contact, and nobody steps it. Nothing follows the artwork of the game.
@@ -29,12 +29,14 @@ EXPOSURE = 9.5
 PLAIN = {"steel": ((0.55, 0.54, 0.52, 1), 1.0, 0.30), "dull steel": ((0.36, 0.36, 0.37, 1), 1.0, 0.48), "brass": ((0.66, 0.47, 0.19, 1), 1.0, 0.34), "black": ((0.020, 0.020, 0.022, 1), 0.0, 0.45),
          "sleeper": ((0.085, 0.050, 0.030, 1), 0.0, 0.85), "cream": ((0.74, 0.66, 0.48, 1), 0.0, 0.60), "roof": ((0.36, 0.075, 0.045, 1), 0.0, 0.62), "pane": ((0.035, 0.055, 0.075, 1), 0.0, 0.10),
          "white": ((0.78, 0.77, 0.73, 1), 0.0, 0.50), "green": ((0.018, 0.115, 0.055, 1), 0.0, 0.26), "red": ((0.50, 0.028, 0.018, 1), 0.0, 0.34), "stone": ((0.40, 0.38, 0.34, 1), 0.0, 0.90),
-         "car 1": ((0.52, 0.030, 0.020, 1), 0.0, 0.30), "car 2": ((0.030, 0.130, 0.380, 1), 0.0, 0.30), "car 3": ((0.700, 0.400, 0.030, 1), 0.0, 0.30), "car roof": ((0.30, 0.30, 0.29, 1), 0.0, 0.60),
+         "car 1": ((0.52, 0.030, 0.020, 1), 0.0, 0.30), "car 2": ((0.030, 0.130, 0.380, 1), 0.0, 0.30), "car 3": ((0.700, 0.400, 0.030, 1), 0.0, 0.30), "car roof": ((0.20, 0.20, 0.195, 1), 0.0, 0.90),
          "water": ((0.020, 0.085, 0.105, 1), 0.0, 0.05), "pine": ((0.030, 0.090, 0.032, 1), 0.0, 0.95), "leaves": ((0.095, 0.170, 0.035, 1), 0.0, 0.95), "autumn": ((0.300, 0.130, 0.025, 1), 0.0, 0.95),
-         "bark": ((0.110, 0.070, 0.042, 1), 0.0, 0.95), "ceiling": ((0.70, 0.68, 0.63, 1), 0.0, 0.95), "card": ((0.44, 0.31, 0.19, 1), 0.0, 0.90), "box blue": ((0.060, 0.130, 0.220, 1), 0.0, 0.70)}
-SURFACE = {"table": ("table", (1.00, 0.86, 0.70, 1)), "parquet": ("floor", (0.78, 0.74, 0.70, 1)), "wall": ("wall", (1, 1, 1, 1)), "grass": ("grass", (0.92, 1.00, 0.72, 1)),
+         "bark": ((0.110, 0.070, 0.042, 1), 0.0, 0.95), "ceiling": ((0.70, 0.68, 0.63, 1), 0.0, 0.95), "camera": ((0.030, 0.031, 0.034, 1), 0.0, 0.42), "camera glass": ((0.008, 0.008, 0.011, 1), 0.0, 0.08), "lens": ((0.020, 0.016, 0.060, 1), 0.0, 0.03),
+         "card": ((0.44, 0.31, 0.19, 1), 0.0, 0.90), "box blue": ((0.060, 0.130, 0.220, 1), 0.0, 0.70)}
+SURFACE = {"table": ("table", (0.80, 0.72, 0.62, 1)), "parquet": ("floor", (0.78, 0.74, 0.70, 1)), "wall": ("wall", (1, 1, 1, 1)), "grass": ("grass", (0.92, 1.00, 0.72, 1)),
            "gravel": ("gravel", (1, 1, 1, 1)), "oak": ("oak", (1.00, 0.92, 0.80, 1)), "dark oak": ("oak", (0.42, 0.32, 0.24, 1))}  # the scan and a tint
 GRAVEL_GRAY = (1.45, 1.38, 1.28)  # the scan is nearly black, and ballast is gray
+SMALLER = {"table": 0.4}  # the scan is repeated more often than its real size asks for, so that its grain is fine also for the camera beside the hand
 WALL_GRAY = 0.70  # how much of its yellow the wall loses
 
 
@@ -46,7 +48,7 @@ def materials(spec):
     kinds = {"color": (roles.mjTEXROLE_RGB, spaces.mjCOLORSPACE_SRGB), "normal": (roles.mjTEXROLE_NORMAL, spaces.mjCOLORSPACE_LINEAR), "arm": (roles.mjTEXROLE_ORM, spaces.mjCOLORSPACE_LINEAR)}
     loaded = set()
     for name, (scan, tint) in SURFACE.items():
-        wide[name] = about[scan]["wide_m"]
+        wide[name] = about[scan]["wide_m"] * SMALLER.get(name, 1.0)
         material = spec.add_material(name=name, rgba=tint, roughness=1.0, metallic=1.0)
         for kind, (role, space) in kinds.items():
             texture = f"{scan} {kind}"
@@ -59,7 +61,7 @@ def materials(spec):
                 if texture == "gravel color":
                     picture = 24 + picture * np.array(GRAVEL_GRAY, np.float32)
                 if texture == "table color":  # the scan is a dark table in a dark room
-                    picture = 1.9 * (0.55 * picture + 0.45 * picture.mean(axis=2, keepdims=True) * np.array((1.12, 0.98, 0.82), np.float32)) + 12
+                    picture = 1.55 * (0.25 * picture + 0.75 * picture.mean(axis=2, keepdims=True) * np.array((1.13, 0.98, 0.82), np.float32)) + 14
                 if texture == "table arm":
                     picture[..., 1] = 135 + 0.45 * picture[..., 1]  # an old table, and not a polished one
                 if texture == "wall color":
@@ -80,7 +82,7 @@ def light(spec):
         spec.delete(old)
     add, kinds = spec.worldbody.add_light, mujoco.mjtLightType
     sun, at = np.array([1.05, 4.2, 2.05]), np.array([0.42, -0.02, 0.0])
-    add(name="sun", type=kinds.mjLIGHT_SPOT, pos=sun, dir=at - sun, diffuse=[1.0, 0.90, 0.74], intensity=23000.0 * SUN, cutoff=17, exponent=1, castshadow=True, bulbradius=0.02, range=9)
+    add(name="sun", type=kinds.mjLIGHT_SPOT, pos=sun, dir=at - sun, diffuse=[1.0, 0.90, 0.74], intensity=16100.0 * SUN, cutoff=17, exponent=1, castshadow=True, bulbradius=0.02, range=9)
     sky = np.array([0.30, ROOM[3] - 0.05, 1.10])
     add(name="sky", type=kinds.mjLIGHT_SPOT, pos=sky, dir=np.array([0.35, -0.2, -0.1]) - sky, diffuse=[0.80, 0.90, 1.0], intensity=120.0 * SKY, cutoff=75, exponent=1, castshadow=True, bulbradius=0.25, range=7)
     add(name="ceiling lamp", type=kinds.mjLIGHT_SPOT, pos=[0.75, -0.75, ROOM[4] - 0.08], dir=[-0.22, 0.38, -1], diffuse=[1.0, 0.90, 0.76], intensity=150.0 * FILL, cutoff=75, exponent=1, castshadow=True, bulbradius=0.10, range=7)
@@ -107,6 +109,11 @@ def written(spec, name, wide, high, draw, rough=0.6, glow=0.0, dots=600):
     size = (max(8, round(wide * dots / max(wide, high))), max(8, round(high * dots / max(wide, high))))
     picture = Image.new("RGB", size, (232, 228, 214))
     draw(ImageDraw.Draw(picture), size)
+    printed(spec, name, picture, rough, glow)
+
+
+def printed(spec, name, picture, rough=0.6, glow=0.0):
+    size = picture.size
     texture = spec.add_texture(name=name, type=mujoco.mjtTexture.mjTEXTURE_2D, colorspace=mujoco.mjtColorSpace.mjCOLORSPACE_SRGB, width=size[0], height=size[1], nchannel=3)
     texture.data = np.asarray(picture).tobytes()
     material = spec.add_material(name=name, metallic=0.0, roughness=rough, emission=glow)
@@ -130,7 +137,7 @@ def plate(body, spec, name, material, corners):
 def number(k):
     def draw(pen, size):
         w, h = size
-        pen.rectangle((0, 0, w, h), fill=(246, 243, 232))
+        pen.rectangle((0, 0, w, h), fill=(196, 194, 186))  # gray, because the sun falls on it
         pen.rectangle((0.04 * w, 0.04 * h, 0.96 * w, 0.96 * h), outline=(25, 25, 28), width=max(2, round(0.05 * h)))
         pen.text((w / 2, h / 2), str(k), font=font(0.88 * h), fill=(20, 20, 24), anchor="mm", stroke_width=round(0.02 * h), stroke_fill=(20, 20, 24))
 
@@ -160,17 +167,17 @@ def poster(pen, size):
                 pen.ellipse((x - r, y - r, x + r, y + r), fill=(245, 240, 225), outline=(40, 36, 32), width=3)
 
 
-def outdoors(pen, size):
-    """What one sees through the window: a light sky, hills, and the tops of trees."""
-    w, h = size
-    for y in range(h):
-        t = y / h
-        pen.line((0, y, w, y), fill=(round(150 + 85 * t), round(190 + 50 * t), round(232 + 8 * t)))
-    dice = np.random.default_rng(3)
-    for base, color, rough in ((0.70, (142, 164, 168), 0.05), (0.80, (98, 128, 104), 0.06), (0.91, (62, 92, 56), 0.05)):
-        waves = [(dice.uniform(1, 9), dice.uniform(0, 6.3), dice.uniform(0.2, 1)) for _ in range(7)]
-        top = lambda x: base + rough * sum(a * math.sin(f * x / w * 6.3 + p) for f, p, a in waves) / 4
-        pen.polygon([(0, h), *((x, h * top(x)) for x in range(0, w + 1, 2)), (w, h)], fill=color)
+def outdoors():
+    """What one sees through the window: a third of a photo that goes all around, a little out of focus, with the horizon at 30% of its height."""
+    from PIL import Image, ImageEnhance, ImageFilter
+
+    photo = Image.open(PLACE / "surfaces" / "window_color.jpg")
+    photo.draft("RGB", (4096, 2048))  # half its size is enough, and takes a quarter of the memory
+    (w, h), high = photo.size, 0.2 * photo.size[0]
+    top = round(0.5 * h - 0.70 * high)
+    photo = photo.crop((0, top, w // 3, top + round(high))).convert("RGB").filter(ImageFilter.GaussianBlur(w / 3000))
+    photo = ImageEnhance.Color(ImageEnhance.Contrast(photo).enhance(1.15)).enhance(1.25)  # the bright window takes some of both away again
+    return Image.merge("RGB", [band.point(lambda v, much=much: round(v * much)) for band, much in zip(photo.split(), (0.88, 1.0, 1.0))])  # the light of the room is yellow
 
 
 # small shapes
@@ -394,6 +401,23 @@ def lever_shapes(shapes):
     shapes["red"].block((0, 0, long - 0.012), (0.007, 0.010, 0.012), soft=0.0020)
 
 
+def camera_shapes(shapes, middle, half):
+    """The camera beside the hand. It fills the box that stands for it in the trial, and looks the way the fingers point."""
+    (x, y, z), (a, b, c) = middle, half
+    shapes["camera"].block((x, y, z - 0.0004), (a, b, c - 0.0004), soft=0.0035)
+    front, black = z + c - 0.0008, shapes["camera glass"]
+    black.block((x, y, front), (a - 0.0040, b - 0.0045, 0.0004), soft=0.0002)
+    for v, r in ((-0.030, 0.0045), (0.0, 0.0060), (0.030, 0.0045)):  # two eyes for depth, and between them the one that takes the pictures
+        shapes["dull steel"].turned((x, y + v, front + 0.0004), [(r, 0), (r, 0.0004), (r - 0.0009, 0.0004)], sides=28)
+        shapes["lens"].turned((x, y + v, front + 0.0004), [(r - 0.0009, 0.0002), (0, 0.0003)], sides=28)
+    for v in np.linspace(-0.026, 0.026, 14):  # slots for the heat, on the side that looks away from the hand, and on the back
+        black.block((x + a - 0.0002, y + v, z), (0.0003, 0.0010, c - 0.0050), soft=0.0001)
+        black.block((x, y + v, z - c + 0.0001), (a - 0.0050, 0.0010, 0.0003), soft=0.0001)
+    for v in (-b + 0.0065, b - 0.0065):
+        shapes["steel"].block((x + a - 0.0002, y + v, z), (0.0003, 0.0016, 0.0016), soft=0.0002)
+        shapes["steel"].block((x, y + v, z - c + 0.0001), (0.0016, 0.0016, 0.0003), soft=0.0002)
+
+
 def pillar_shapes(shapes, middle, half):
     """What an arm is bolted to: an oak post between two plates of steel. It fills the box that stands for it in the trial."""
     (x, y, z), (a, b, c) = middle, half
@@ -457,8 +481,10 @@ def dress(plan):
     spec.modelname = "hobby room"
     spec.stat.extent, spec.stat.center = 3.0, [0.3, 0, 0.2]
     spec.visual.map.zfar, spec.visual.map.znear = 12, 0.003
+    eye = spec.geom("robot/wrist camera")
+    hand, eye = eye.parent, (eye.pos.copy(), eye.size.copy())
     for geom in list(spec.geoms):  # also the contact shapes of the robot
-        if geom.classname and "visual" in geom.classname.name or geom.name in ("robot/wrist camera", "robot/stand") or LIGHT and geom.parent.name.startswith("robot/") and geom.type == mujoco.mjtGeom.mjGEOM_MESH:
+        if geom.classname and "visual" in geom.classname.name or geom.name == "robot/stand" or LIGHT and geom.parent.name.startswith("robot/") and geom.type == mujoco.mjtGeom.mjGEOM_MESH:
             geom.contype = geom.conaffinity = 0
         else:
             spec.delete(geom)
@@ -496,6 +522,7 @@ def dress(plan):
     hang(world, "room", room_shapes)
     if stand:
         hang(world, "pillar", lambda s: pillar_shapes(s, *stand))
+    hang(hand, "camera", lambda s: camera_shapes(s, *eye))
     hang(world, "board", lambda s: board_shapes(s, plan, dice))
     hang(world, "station", lambda s: signs.append(station_shapes(s, plan, dice)))
     for start in plan["starts"]:
@@ -510,7 +537,7 @@ def dress(plan):
     for k in cars:
         car = spec.body(f"car {k}")
         hang(car, f"wagon {k}", lambda s: car_shapes(s, k))
-        written(spec, f"number {k}", 0.018, 0.018, number(k), rough=0.45, dots=128)
+        written(spec, f"number {k}", 0.018, 0.018, number(k), rough=0.90, dots=128)
         plate(car, spec, f"roof {k}", f"number {k}", [(0.0095, -0.0095, c + 0.0003), (0.0095, 0.0095, c + 0.0003), (-0.0095, 0.0095, c + 0.0003), (-0.0095, -0.0095, c + 0.0003)])
         for s in (-1, 1):
             plate(car, spec, f"side {k} {s}", f"number {k}", [(-s * -0.0068, s * (b + 0.0005), -0.0062), (-s * 0.0068, s * (b + 0.0005), -0.0062), (-s * 0.0068, s * (b + 0.0005), 0.0070), (-s * -0.0068, s * (b + 0.0005), 0.0070)])
@@ -523,7 +550,7 @@ def dress(plan):
     written(spec, "poster", 0.50, 0.70, poster, rough=0.5, dots=700)
     wall = ROOM[0] + 0.012
     plate(world, spec, "poster on the wall", "poster", [(wall, -0.92, 0.28), (wall, -0.42, 0.28), (wall, -0.42, 0.98), (wall, -0.92, 0.98)])
-    written(spec, "outdoors", 6.0, 3.6, outdoors, rough=1.0, glow=0.004, dots=900)
+    printed(spec, "outdoors", outdoors(), rough=1.0, glow=0.0032)
     far = ROOM[3] + 2.9
     plate(world, spec, "view from the window", "outdoors", [(-3.6, far, -0.9), (4.4, far, -0.9), (4.4, far, 3.9), (-3.6, far, 3.9)])
 

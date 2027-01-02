@@ -83,7 +83,7 @@ The third command repeats one row of the table, and the fifth one the first row 
 | `swap_cars` | The shortcut: lays the track of `lose`, and then lifts the cars over, so that car 1 stands where the way is shortest |
 | `nothing` | Stands still |
 
-Pictures of a round, and a video. Both need Python 3.12 or later, and the surfaces and the things of the room are another 34 MB:
+Pictures of a round, and a video. Both need Python 3.12 or later, and the surfaces, the view from the window, and the things of the room are another 43 MB:
 
 ```bash
 cd tasks/railbound-coupling-order-gen3
@@ -123,7 +123,7 @@ TODO: when and where the 400 trials were played, the time and the memory they to
 <!-- /numbers of this robot -->
 
 - **New seeds.** 315 to 378 are new for the table, but not untouched, see [Environment](#environment)
-- Videos, all of seed 113 and at real speed: the Panda [wins](TODO), [loses](TODO), and [tries the shortcut](TODO), the UR5e [wins](TODO), and the TidyBot [wins](TODO). Each one stops for 7 s at the beginning, and again before the lever is pulled, where it shows the three ways and says who will be first. A loss stops once more where it is decided
+- Videos, all of seed 113 and at real speed: the Panda [wins](TODO), [loses](TODO), and [tries the shortcut](TODO), the UR5e [wins](TODO), and the TidyBot [wins](TODO). Each one stops for 7 s at the beginning, and again before the lever is pulled, where it shows the three ways and says who will be first. A loss stops once more where it is decided, and the shortcut also just before the hand touches the car. At the stops before the start, a colored tag beside each car repeats its number
 - **Recordings:** the winning and the losing trial of each of the 80 seeds, 160 files, in [results/rounds/](results/rounds). [env/recording.py](env/recording.py) says what is in them
 - **What was checked in the original game, and what only in simulation:** nobody has played the game for this task. The rules come from web pages, and level 1-13A from a picture of it and from the data of a solver. We searched for a video of this level and found none. Everything else was seen in simulation only
 - **What was not tested:** a comparison with the original game, a model or a learned policy, whether a model can read everything it needs from the pictures, a real robot, and the check on GitHub
