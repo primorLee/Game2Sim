@@ -1,0 +1,24 @@
+# Says under a pull request which lines of its form have no answer yet, see .github/form.py.
+# This kind of run may write a comment. So it takes the code of main and never that of the pull request, of which it reads only the text.
+name: Form
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, ready_for_review]
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: form-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  form:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 .github/form.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
