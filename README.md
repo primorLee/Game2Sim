@@ -34,7 +34,7 @@ We invite researchers and developers to build tasks for Game2Sim. **If your task
 The [catalog](CATALOG.md) has 53 games to choose from. The [progress board](https://game2sim.com/progress/) shows which of them are still free, who is building what, how far each task is, and the points.
 
 1. **Claim.** Pick a game, or bring your own. Write down the rules of one part of it and choose three robots of different models, which are the first two steps of the [Skill](skills/game2sim/SKILL.md). Then [propose this part](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md), so that others see what you build. Several teams may build the same part, and the first to finish it gets it.
-2. **Build.** The other steps of the Skill lead you and your AI assistant to a tested task. A laptop is enough for many simulators, and you do not have to train a policy.
+2. **Build.** Give your AI assistant a video of the level, and let it rebuild the level. The other steps of the Skill lead it to a tested task. A laptop is enough for many simulators, and you do not have to train a policy.
 3. **Review.** Open a pull request and fill in its form. GitHub plays your trials again by itself, an AI answers [ten questions](skills/game2sim/references/review.md#the-ten-questions) about the level and its pictures, and a reviewer decides. We aim to give a first answer within three days. The [review criteria](REVIEW.md) say how.
 4. **Merge.** The task joins the repository with your names on it, and you join the authors of the next version of the paper.
 
@@ -61,11 +61,11 @@ git clone --single-branch https://github.com/primorLee/Game2Sim.git
 cd Game2Sim
 ```
 
-If you want to contribute a task, clone your own fork, as the [contribution guide](CONTRIBUTING.md) shows. Then say what you want to build:
+If you want to contribute a task, clone your own fork, as the [contribution guide](CONTRIBUTING.md) shows. Then say what you want to build, and give it a video of the level if you can:
 
-> Use the Game2Sim Skill to turn **the timed loading of furniture** in **Moving Out 2** into a robot task in **Isaac Lab**.
+> Use the Game2Sim Skill to turn **the timed loading of furniture** in **Moving Out 2** into a robot task in **Isaac Lab**. Rebuild the level in **this video**.
 
-It takes you through eight steps: the rules, the robot, the physical actions, an original scene, the scoring, the plans that should win and lose, the tests, and the pull request. It stops three times to ask you. Then it helps you grow one level into many, with new layouts from random seeds and new levels with their own difficulties.
+You do not need a longer prompt, because it studies the level by itself. It takes you through eight steps: the rules, the robot, the physical actions, an original scene, the scoring, the plans that should win and lose, the tests, and the pull request. It stops three times to ask you. Then it helps you grow one level into many, with new layouts from random seeds and new levels with their own difficulties.
 
 To use it in another project, copy the folder `skills/game2sim` to `.claude/skills/` for Claude Code or to `.agents/skills/` for Codex.
 

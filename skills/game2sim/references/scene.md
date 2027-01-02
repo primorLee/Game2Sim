@@ -43,6 +43,8 @@ The renderer is the program that draws the pictures. **Use one renderer for ever
 
 Finish one spot first: one table, one corner, one machine. Look at it through the robot's own cameras, show it, and wait for a yes. Then do the rest in the same way.
 
+If you have a video of the level, draw the spot from the same view as a picture of the video, and put both next to each other. Write down the three things that differ most, change them, and compare again.
+
 When a picture looks artificial, look for the reason in this order.
 
 1. **Light.** Turn the ambient light off. Keep only lights that have a visible source: lamps, windows, screens, fire.
