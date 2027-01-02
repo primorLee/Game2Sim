@@ -13,7 +13,14 @@ FILES = Path(__file__).resolve().parent / "tidybot"
 SHOULDER, UPPER, FORE, TIP = .6198, .42076, .31436, .28746  # m: height of the shoulder, its distance to the elbow, on to the wrist, on to between the finger pads
 LIMITS = (2.24, 2.57, 2.09)  # rad to both sides, of the shoulder, the elbow and the wrist
 JOINTS = tuple(f"joint_{k}" for k in range(1, 8))
-FINGERS = "fingers_actuator"  # 0 is open, 255 is closed
+MOTORS = JOINTS  # the motor of each joint has its name
+FINGERS = "fingers_actuator"
+PADS = r"(left|right)_pad\d"  # the shapes that may touch what the hand takes
+
+
+def fingers(close):
+    """What the motor of the gripper is told. 0 is open, and 255 is closed."""
+    return 255 if close else 0
 
 
 def joints(far, high, pitch):
@@ -35,6 +42,11 @@ def joints(far, high, pitch):
     return 0.0, upper, math.pi, -bend, 0.0, wrist, math.pi / 2
 
 
+def Follow():
+    """This arm needs no memory of its last place, see above. The arms of the other robots do."""
+    return joints
+
+
 def parts():
     """The pieces of the published model that belong into the scene. Its base is called `base` here, and its gripper `gripper`."""
     text = (FILES / "tidybot.xml").read_text(encoding="utf-8")
@@ -52,6 +64,12 @@ def parts():
     actuators = "".join(line for line in cut("actuator").splitlines(True) if not re.search(r'name="(x|y|yaw)"', line))
     meshes = "".join(line for line in cut("asset").splitlines(True) if "<material" not in line)
     return {"defaults": defaults, "meshes": meshes, "body": body, "contact": cut("contact"), "tendon": cut("tendon"), "equality": cut("equality"), "actuators": actuators}
+
+
+def build(scene, files):
+    """The simulator model from the text of the scene, which has the robot in it already."""
+    import mujoco
+    return mujoco.MjModel.from_xml_string(scene, files)
 
 
 MATERIALS = {"bot_black": ".11 .11 .10 1", "bot_gray": ".63 .65 .65 1", "bot_dark_gray": ".35 .38 .37 1", "bot_arm": ".75 .75 .75 1",

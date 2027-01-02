@@ -46,6 +46,9 @@ class Quick(Skills):
             self.game.happen("served", self.hand)
             self.step()
 
+    def slid(self):
+        self.game.opened_fridge()
+
     def push(self):
         s = self.nearest(self.x())
         if s in self.on_stove:

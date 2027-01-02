@@ -15,7 +15,9 @@ import imageio.v2 as imageio
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from env.layout import layout
 from env.record import FOLDER
+from env.rules import Game
 from pilot.demo import CREAM, GOLD, GREEN, INK, OUT, RED, Film, Trial, joined
 
 SPEED, FPS, HOLD_S = 12, 30, 5
@@ -84,7 +86,7 @@ if __name__ == "__main__":
                     draw.text((x + 16, y + 9), str(seed), fill="white", font=font[16], anchor="mm")
                     if ended[k]:
                         good = row["completed"] == "1"
-                        color, text = GREEN if good else RED, f"{float(row['source_score']):.0f} of 120"
+                        color, text = GREEN if good else RED, f"{float(row['source_score']):.0f} of {Game(layout(seed)['dishes']).target}"
                         draw.rectangle((x, y, x + CELL[0] - 1, y + CELL[1] - 8), outline=color, width=3)
                         wide = draw.textlength(text, font[16]) + 14
                         draw.rectangle((x + CELL[0] - wide, y + CELL[1] - 29, x + CELL[0] - 1, y + CELL[1] - 8), fill=color)

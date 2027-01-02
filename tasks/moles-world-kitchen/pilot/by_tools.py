@@ -2,7 +2,7 @@
 
 It points where a careful person would, at the pots, the tops of the stoves, and the shelf, each with a random error of up to
 2 pixels, and it only points at what the picture shows. Where these things are in the picture comes from the true positions, so
-this tests the tools and not the eyes of a model. It presses a button again when the stove stays dark. It decides like the winning plan, from the times on the screens.
+this tests the tools and not the eyes of a model. When a tool refuses a point, it steps aside and points again, and it presses a button again when the stove stays dark. It decides like the winning plan, from the times on the screens.
 """
 
 import json
@@ -19,7 +19,7 @@ from env.tools import HEIGHT, WIDTH, Session
 from policies import plans
 
 
-def pixel(s, rng, p, off=2.0, picture="room"):
+def pixel(s, rng, p, off=2.0, picture="front"):
     cam = s.world.d.camera(picture)
     v = cam.xmat.reshape(3, 3).T @ (np.asarray(p, float) - cam.xpos)
     scale = 2 * math.tan(math.radians(s.world.m.camera(picture).fovy[0]) / 2) / HEIGHT
@@ -28,10 +28,14 @@ def pixel(s, rng, p, off=2.0, picture="room"):
 
 def seen(s, rng, places, off=2.0):
     """The first of these places that the picture shows, as a point in it, or None."""
-    for p in places:
-        q, own = s.hit(*s.ray(**pixel(s, rng, p, off=0)))
-        if q is not None and not own and math.dist(q, p) < .03:
-            return pixel(s, rng, p, off)
+    for picture in ("front", "room"):
+        for p in places:
+            at = pixel(s, rng, p, 0, picture)
+            if not (0 < at["x"] < WIDTH and 0 < at["y"] < HEIGHT):
+                continue
+            q, own = s.hit(*s.ray(**at))
+            if q is not None and not own and math.dist(q, p) < .03:
+                return pixel(s, rng, p, off, picture)
     return None
 
 
@@ -48,7 +52,7 @@ def on_stove(s, k):
 def round_of(seed):
     from env.world import World
     w = World(seed)
-    s, rng, told = Session(w, pictures=False), random.Random(seed), []
+    s, rng, told, refused = Session(w, pictures=False), random.Random(seed), [], []
 
     def use(name, places=None, **more):
         """Points at one of the places, and steps aside if the robot hides all of them."""
@@ -66,8 +70,11 @@ def round_of(seed):
                 return
             more = at
         told.append((name, s.call(name, more)["text"]))
+        if places is not None and told[-1][1].startswith("Nothing happened"):  # the arm hides too much, so it steps aside before it points again
+            refused.append(name)
+            s.call("drive_to", pixel(s, rng, (w.x() + (.5 if len(refused) % 2 else -.5), -.1, TOP)))
 
-    while not w.game.over:
+    while not w.game.over and len(told) <= 150:
         dark = [k for i, k in enumerate(w.on_stove) if k is not None and w.game.start[i] is None]
         if dark:  # the screen of this stove shows that it does not cook, so the button is pressed again
             use("press", lambda: on_stove(s, dark[0]))
@@ -78,14 +85,16 @@ def round_of(seed):
             continue
         what, pot, _ = plans.earliest(w, todo)
         k = w.stove_of[pot]
+        if pot in w.lay["in_fridge"] and not s.opened and what == "load":
+            use("open_fridge")
         use("take", lambda: on_pot(s, pot))
+        if not s.full:  # the tool refused the point, and said so. It points again
+            continue
         if what == "load":
             use("put", lambda: on_stove(s, k))
         else:
             place = w.lay["counter"][w.free.pop(0)]
             use("put", lambda: [(place + a, PASS + b, TOP) for b in (0, .05, -.05, .1) for a in (0, .02, -.02)])
-        if len(told) > 150:
-            break
     g = w.game
     return seed, g.completed, round(g.seconds, 1), g.score, w.bumps, s.calls, [t for t in told if t[1] != "Done."]
 

@@ -33,9 +33,9 @@ class Layouts(unittest.TestCase):
     def test_the_arm_reaches_every_place_of_the_hand(self):
         for far, high, pitch in ((TUCK, CARRY, FORWARD), (TUCK, TOP + BAR, FORWARD), (STAND - .04, TOP + BAR, FORWARD), (STAND - .04, CARRY, FORWARD),
                                  (STAND + BUTTON[0], TOP + BUTTON[1] + TOUCH, DOWN), (STAND + BUTTON[0], TOP + BUTTON[1] + .07, DOWN)):
-            self.assertEqual(len(arm.joints(far, high, pitch)), 7)
+            self.assertEqual(len(arm.Follow()(far, high, pitch)), len(arm.MOTORS))
         with self.assertRaises(ValueError):
-            arm.joints(1.5, .9, FORWARD)
+            arm.Follow()(1.5, .9, FORWARD)
 
 
 class Plans(unittest.TestCase):
@@ -61,7 +61,7 @@ class Plans(unittest.TestCase):
 
     def test_the_winning_plan_has_time_to_spare(self):
         for seed in SEEDS:
-            self.assertLess(play(plans.win, seed).seconds, 320 - 10, seed)
+            self.assertLess(play(plans.win, seed).seconds, 330 - 10, seed)
 
     def test_nothing_runs_into_the_clock(self):
         self.assertTrue(play(plans.nothing, 3).timed_out)

@@ -65,7 +65,7 @@ def lose(world):
 def shortcut(world):
     """Skips the stoves, and carries every pot from the prep tables straight to the serving window."""
     for i in range(world.n):
-        world.lift(world.lay["rack"][i])
+        world.fetch(i)
         world.set_down(world.lay["counter"][world.free.pop(0)], back=True)
 
 

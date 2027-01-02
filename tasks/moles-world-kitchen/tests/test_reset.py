@@ -35,7 +35,7 @@ class Reset(unittest.TestCase):
         self.assertEqual(w.lamps()[0], "warm")
         w.serve(0)
         w.wait(.5)
-        self.assertEqual((self.events(w), w.game.score, w.bumps), (["started", "taken", "served"], 20, 0))
+        self.assertEqual((self.events(w), w.game.score, w.bumps), (["started", "taken", "served"], w.game.gives(0, "warm"), 0))
 
     def test_only_friction_holds_the_pot(self):
         w = self.world()
@@ -44,7 +44,7 @@ class Reset(unittest.TestCase):
         self.assertGreater(w.d.xmat[w.pot[0]][8], .99)
         w.go(0, back=True)
         w.go(w.lay["rack"][0] + w.lay["side"] * .33)  # in front of the gap between the table and the first stove
-        w.reach(far=.34)
+        w.glide({"y": w.ref["y"] - .11}, .3, .6)  # back, until nothing is below the pot
         w.grip(False)
         w.wait(1)
         self.assertEqual(self.events(w), ["tipped"])

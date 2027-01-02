@@ -1,5 +1,7 @@
 """What the robot needs for one pot, next to what the real one can do: python -m pilot.measure"""
 
+import re
+
 import mujoco
 import numpy as np
 
@@ -8,10 +10,11 @@ from env.world import World
 
 
 def main():
-    grip, torque, speed = [], np.zeros(7), np.zeros(7)
+    n = len(arm.JOINTS)
+    grip, torque, speed = [], np.zeros(n), np.zeros(n)
     w = World(3)
-    act, dof = [w.m.actuator(n).id for n in arm.JOINTS], [w.m.joint(n).dofadr[0] for n in arm.JOINTS]
-    left = {w.m.geom(f"left_pad{k}").id for k in (1, 2)}
+    act, dof = [w.m.actuator(n).id for n in arm.MOTORS], [w.m.joint(n).dofadr[0] for n in arm.JOINTS]
+    left = {g for g in range(w.m.ngeom) if re.fullmatch(arm.PADS, w.m.geom(g).name) and "left" in w.m.geom(g).name}
 
     def watch(w):
         torque[:] = np.maximum(torque, abs(w.d.actuator_force[act]))
@@ -33,9 +36,10 @@ def main():
     w.wait(2)
     w.serve(0)
     need = w.m.body_mass[w.pot[0]] * 9.81
-    print(f"pot {need / 9.81:.2f} kg, {need:.1f} N. Grip {np.median(grip):.0f} N a side, and friction 0.6 on two sides holds {1.2 * np.median(grip) / need:.1f} times the weight")
+    print(f"pot {need / 9.81:.2f} kg, {need:.1f} N. Grip {np.median(grip):.0f} N a side")
     print("with the drives to them: take {:.1f} s, put {:.1f} s, press {:.1f} s".format(*np.diff(times)))
-    print("largest joint torque Nm", torque.round(1), "limits 105 x 4, 52 x 3")
+    print("largest joint torque Nm", torque.round(1), "limits", w.m.actuator_forcerange[act, 1].round(0))
+    print("robot kg", round(float(w.m.body_subtreemass[w.m.body("base").id]), 1), " friction of the pads", sorted({float(w.m.geom_friction[g, 0]) for g in left}))
     print("fastest joint rad/s", speed.round(2), " unwanted touches", w.bumps)
 
 

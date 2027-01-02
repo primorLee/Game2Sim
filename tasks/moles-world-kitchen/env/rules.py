@@ -13,9 +13,12 @@ NUMBERS = {
     "roast": (120.0, 120.0 / SCALE, "s of cooking", "source: recipe table. Divided by 4"),
     "mushroom": (300.0, 300.0 / SCALE, "s of cooking", "source: recipe table. Divided by 4"),
     "keep_warm": (5, 5, "cooking times", "source: recipe table, the same in every row"),
-    "warm_portions": (20, 20, "portions", "source: guide of June 2021"),
-    "cold_portions": (15, 15, "portions", "source: guide of June 2021"),
-    "opening_seconds": (None, 320.0, "s", "own choice: the game has no such clock. Too short to cook one pot at a time"),
+    "bun_portions": (8, 8, "portions of a warm dish", "source: profit table"),
+    "egg_portions": (10, 10, "portions of a warm dish", "source: profit table"),
+    "roast_portions": (15, 15, "portions of a warm dish", "source: profit table"),
+    "mushroom_portions": (40, 40, "portions of a warm dish", "source: profit table"),
+    "cold_share": (0.75, 0.75, "of these portions", "source: guide of June 2021, where 20 portions become 15. Rounded down to whole portions"),
+    "opening_seconds": (None, 330.0, "s", "own choice: the game has no such clock. Too short to cook one pot at a time"),
 }
 DISHES = ("bun", "egg", "mushroom", "roast")
 # rules that can be switched off for the second check, each with one line on what it does
@@ -40,8 +43,8 @@ class Game:
         self.served = [None] * n  # what stands in the serving window: raw, warm, cold, or spoiled
         self.spoiled = set()  # pots that tipped over
         self.seconds, self.score = 0.0, 0
-        self.target = n * self.number["warm_portions"]
-        self.over = self.completed = self.timed_out = False
+        self.target = sum(self.gives(i, "warm") for i in range(n))
+        self.over = self.completed = self.timed_out = self.fridge_open = False
         self.events = []
 
     def tell(self, event, **facts):
@@ -49,10 +52,21 @@ class Game:
         self.events.append({"t": round(self.seconds, 3), "event": event, **facts, "score": self.score})
 
     def done(self):
-        """The benchmark score: the share of the portions, out of 100."""
-        return 100 * self.score / self.target
+        """The benchmark score: the share of the dishes that were handed over with all their portions, out of 100."""
+        return 100 * sum(what is not None and self.gives(i, what) == self.gives(i, "warm") for i, what in enumerate(self.served)) / len(self.served)
+
+    def gives(self, pot, state):
+        """The portions of a pot in this state."""
+        full = self.number[f"{self.dishes[pot]}_portions"]
+        if state == "warm" or state == "cold" and "cold_dish" in self.off or state == "raw" and "raw_dish" in self.off:
+            return full
+        return int(full * self.number["cold_share"]) if state == "cold" else 0
 
     # --- what a pot is now --------------------------------------------------
+    def share(self, pot):
+        """How far the clock of a stove went round: a whole turn is the time from the button until the dish is cold."""
+        return min((self.seconds - self.start[pot]) / (self.cold_at(pot) - self.start[pot]), 1)
+
     def state(self, pot):
         if self.taken[pot]:
             return self.taken[pot]
@@ -88,8 +102,7 @@ class Game:
             if self.served[pot]:
                 return  # it is handed over already
             self.served[pot] = what = "spoiled" if pot in self.spoiled else self.taken[pot] or "raw"
-            full = what == "warm" or what == "cold" and "cold_dish" in self.off or what == "raw" and "raw_dish" in self.off
-            self.score += self.number["warm_portions"] if full else self.number["cold_portions"] if what == "cold" else 0
+            self.score += self.gives(pot, what)
             facts["state"] = what
             if what in ("raw", "spoiled"):
                 event = f"served_{what}"
@@ -103,6 +116,12 @@ class Game:
                 why = [f"{cold} of {len(self.served)} dishes had gone cold on the stove"] * bool(cold)
                 why += [f"{n} {word}" for word in ("raw", "spoiled") if (n := self.served.count(word))]
                 self.tell("too_few_portions", why=", ".join(why))
+
+    def opened_fridge(self):
+        """The door of the fridge is open. This earns nothing, but the pot in it cannot be reached before."""
+        if not self.over and not self.fridge_open:
+            self.fridge_open = True
+            self.tell("fridge_opened")
 
     def tick(self, dt):
         """Call once per step."""

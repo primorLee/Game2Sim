@@ -41,8 +41,8 @@ class Tools(unittest.TestCase):
     def test_the_middle_of_a_stove_is_measured(self):
         for x in self.world.lay["stoves"]:
             for off in (0, .15, -.2):
-                self.assertAlmostEqual(self.session.stove("room", (x + off, 0, .8)), x, delta=.011)
-        self.assertIsNone(self.session.stove("room", (self.world.lay["rack"][1], .1, .8)), "a table is no stove")
+                self.assertAlmostEqual(self.session.stove((x + off, 0, .8)), x, delta=.011)
+        self.assertIsNone(self.session.stove((self.world.lay["rack"][1], .1, .8)), "a table is no stove")
 
     def test_one_pot_from_the_table_to_the_window(self):
         from env.layout import PASS, TOP
@@ -55,6 +55,21 @@ class Tools(unittest.TestCase):
         self.assertEqual(s.call("take", self.at(on_pot(s, 0)))["text"], "Done.")
         told = s.call("put", self.at([(w.lay["counter"][0], PASS, TOP)]))
         self.assertEqual((told["text"], [e["event"] for e in w.game.events], w.bumps), ("Done.", ["started", "taken", "served"], 0))
+
+    def test_the_pot_in_the_fridge_needs_the_door(self):
+        from pilot.by_tools import on_pot, pixel
+        s, w = self.session, self.world
+        pot = w.lay["in_fridge"][0]
+        x, y, z = on_pot(s, pot)[0]
+        shut = pixel(s, random.Random(0), (x, y, z), off=0)
+        before = w.game.seconds
+        self.assertIn("open the fridge", s.call("take", shut)["text"])
+        self.assertEqual(w.game.seconds, before)
+        self.assertEqual(s.call("open_fridge")["text"], "Done.")
+        self.assertIn("already", s.call("open_fridge")["text"])
+        self.assertEqual(s.call("take", self.at(on_pot(s, pot)))["text"], "Done.")
+        self.assertGreater(w.d.xpos[w.pot[pot]][2], .85)
+        self.assertEqual(([e["event"] for e in w.game.events], w.bumps), (["fridge_opened"], 0))
 
     def test_the_gripper_holds_one_pot(self):
         from pilot.by_tools import on_pot
@@ -82,7 +97,7 @@ class Tools(unittest.TestCase):
     def test_the_words_hold_the_numbers_of_the_rules(self):
         from env.tools import instructions
         words = instructions(self.world)
-        for part in ("320 seconds", "bun 7.5 s", "mushroom 75 s", "5 times", "20 portions", "120 portions"):
+        for part in ("330 seconds", "bun 7.5 s", "mushroom 75 s", "5 times", "bun 8, egg 10, mushroom 40, roast 15", "75%", f"{self.world.game.target} portions"):
             self.assertIn(part, words)
 
 
