@@ -5,7 +5,7 @@ A wheeled robot with one manipulator runs a small restaurant alone. It takes the
 ## Task
 
 - Task ID: `plateup-thick-steaks-ur5e`
-- Proposal: TODO link to the issue
+- Proposal: [#235](https://github.com/primorLee/Game2Sim/issues/235)
 - Authors, three at most, and what each one did: Ruslan Rakhimov ([rakhimovv](https://github.com/rakhimovv)) set the goal and the limits of the task
 - Others who helped: none
 - Ability: Time pressure
@@ -122,8 +122,8 @@ python tools/video.py win-5000 win.mp4
 
 A winning round takes 440 to 495 s and a losing one 299 to 363 s. Every losing round ends because a table that has its first dish waits in vain for the second. Nothing was thrown, and no plan stopped. What the plans did on the seeds for building is in [NOTES.md](NOTES.md#done).
 
-- Videos: TODO links to one trial that wins and one that loses
-- Recordings of one trial for every seed: TODO link
+- Videos: [a win](https://huggingface.co/datasets/rusrakhimov/game2sim-plateup-thick-steaks/resolve/v1/videos/win-ur5e.mp4) with this robot and [a loss](https://huggingface.co/datasets/rusrakhimov/game2sim-plateup-thick-steaks/resolve/v1/videos/lose.mp4) with the TidyBot, both on seed 0
+- Recordings of all 64 trials, one for every seed and condition: [recordings-ur5e](https://huggingface.co/datasets/rusrakhimov/game2sim-plateup-thick-steaks/tree/v1/recordings-ur5e)
 - What was checked in the original game, and what only in simulation: the short patience after the first dish and the speed of the starter hob were measured in recordings of other players. The times of the thick steak come from the wiki alone. Nobody played this part in the original game
 - Two other ways also win, and the game allows both: holding the first dish of a table back until its partner is done, and cooking ahead of the orders. They are `hold_back` and `cook_ahead` in `policies/plans.py`, and `--try hold_back` plays one. So the losing plan loses by its cooking order together with the habit of serving at once, which both plans share
 - What was not tested: a learned policy, a model that moves the robot itself instead of using the skills, a real robot, and a comparison with a round in the original game
