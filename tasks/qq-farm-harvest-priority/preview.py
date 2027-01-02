@@ -2,6 +2,7 @@
 
 import argparse
 from pathlib import Path
+from shutil import copyfile
 
 import mujoco as mj
 import numpy as np
@@ -20,6 +21,12 @@ def view(target, distance, azimuth, elevation):
     cam.azimuth = azimuth
     cam.elevation = elevation
     return cam
+
+
+def sync_reset_views(out):
+    """Keep the original public URLs in sync with the two reset views."""
+    copyfile(out / "greenhouse.jpg", out.parent / "greenhouse.jpg")
+    copyfile(out / "robot.png", out.parent / "start.png")
 
 
 def main():
@@ -81,6 +88,7 @@ def main():
     finally:
         if robot.renderer is not None:
             robot.renderer.close()
+    sync_reset_views(out)
 
 
 if __name__ == "__main__":

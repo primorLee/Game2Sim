@@ -78,7 +78,12 @@ def panel(image, small, plan, seed, sample, events):
 
     d.rectangle((0, 0, 1280, 57), NAVY)
     label((22, 29), "QQ FARM   /   HARVEST PRIORITY", 20, LIME)
-    strategy = "Premium first" if plan == "win" else "Row order"
+    strategy = {
+        "win": "Premium first",
+        "lose": "Row order",
+        "astra": "GPT-6.3 Astra",
+        "sol": "GPT-6.2 Sol",
+    }[plan]
     label((410, 29), strategy, 21)
     label((840, 29), f"SEED  {seed}      1x      {seconds:05.2f} s")
     label((1140, 29), f"{score} / 32", 26, LIME)
@@ -145,22 +150,33 @@ def panel(image, small, plan, seed, sample, events):
 
 def render(plan, seed, preview):
     Path("recordings").mkdir(exist_ok=True)
-    src = Path("dataset") / f"{plan}-{seed}.npz"
+    player = plan in ("astra", "sol")
+    src = Path("results/models" if player else "dataset") / f"{plan}-{seed}.npz"
     if not src.is_file():
         src = Path("recordings") / src.name
     if not src.is_file():
         raise FileNotFoundError(f"Replay {plan} seed {seed} first")
     data = np.load(src, allow_pickle=False)
-    if data["qpos"].shape[1] != 61 or data["qpos"][0, -35] < Z + 0.09:
-        raise ValueError(
-            "This recording predates the suspended fruit. Use the original renderer at 6cf29fe."
-        )
     events = json.loads(str(data["events"]))
     model = build(data["beds"], True)
+    first = model.jnt_qposadr[model.body("crop0").jntadr[0]]
+    if (
+        data["qpos"].shape[1] != model.nq
+        or data["qpos"][0, first + 2] < Z + 0.09
+        or not np.array_equal(
+            data["joint_names"], [model.joint(k).name for k in range(model.njnt)]
+        )
+        or not np.array_equal(data["qpos_addresses"], model.jnt_qposadr)
+    ):
+        raise ValueError(
+            "Recording uses a different plant model. Replay this seed first."
+        )
     d = mj.MjData(model)
     Path("media").mkdir(exist_ok=True)
     output = Path("recordings/preview.mp4") if preview else Path(f"media/{plan}.mp4")
-    if seed != 6 and not preview:
+    if player and not preview:
+        output = Path("results/models") / f"{plan}.mp4"
+    elif seed != 6 and not preview:
         output = Path("recordings") / f"{plan}-{seed}.mp4"
     writer = ffmpeg.write_frames(
         str(output),
@@ -170,7 +186,7 @@ def render(plan, seed, preview):
         quality=None,
         output_params=[
             "-crf",
-            "22",
+            "26" if player else "22",
             "-preset",
             "veryfast",
             "-threads",
@@ -185,7 +201,10 @@ def render(plan, seed, preview):
     ticks, poses, scores, actions, units = [
         data[k] for k in ("tick", "qpos", "score", "action", "units")
     ]
-    with mj.Renderer(model, 720, 1280) as row, mj.Renderer(model, 180, 320) as robot:
+    with (
+        mj.Renderer(model, 720, 1280, max_geom=5000) as row,
+        mj.Renderer(model, 180, 320, max_geom=5000) as robot,
+    ):
         try:
             for i, tick in enumerate(ticks):
                 d.qpos[:] = poses[i]
@@ -229,7 +248,7 @@ def render(plan, seed, preview):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("plan", choices=["win", "lose"])
+    parser.add_argument("plan", choices=["win", "lose", "astra", "sol"])
     parser.add_argument("--seed", type=int, default=6)
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args()

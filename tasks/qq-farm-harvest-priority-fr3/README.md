@@ -1,5 +1,7 @@
 # QQ Farm · Which two plots first?
 
+[Seven-item self-check](../qq-farm-harvest-priority/results/self-check.md) covers all four configurations. Item 4 remains open. Seed 6 finger contacts sometimes lie more than 3 mm from the visible fruit, and leaf blades move with the shoot without bending individually. Two independent players completed all five deliveries using public price readings on seed 6.
+
 > **Scene review pending.** The [greenhouse](SCENE.md) now uses suspended fruit. The films and the state archives below come from the same recorded runs. These are local tests on Windows. Independent maintainer verification remains open.
 
 A mobile Franka Research 3 (FR3) harvests five ripe plots along a greenhouse aisle. A friend can take one unit from every exposed plot on a single visit. The robot must deliver all five crops and retain at least 32 of 35 value units.
@@ -35,7 +37,7 @@ At the first dock the hand pushes a passive guard along its guides, travels back
 
 MuJoCo 3.13.0, NumPy 2.5.3, Python 3.12. CPU trials on Windows with an Intel i7-13700H. Rendering additionally requires a working OpenGL context. [Model provenance](ASSETS.md).
 
-One Franka Research 3 (FR3) and parallel gripper ride a wheeled trolley. A bounded slide represents travel along a single guide. An 86 g rigid fruit hangs from a breakable point constraint at each bed. The model omits steering, tyre dynamics, plant deformation and tissue tearing. The friend is a single inventory event.
+One Franka Research 3 (FR3) and parallel gripper ride a wheeled trolley. A bounded slide represents travel along a single guide. Each 86 g tomato hangs from a breakable point constraint. Four spring-loaded side pieces compress under the fingers. The skin mesh follows the centre. Shoots and fruit-bearing stems bend on passive hinges. The model omits steering, tyre dynamics, individual leaflet flexion and tissue tearing. The friend is a single inventory event.
 
 Seeds 0–15 change premium locations, bed spacing and small lateral crop offsets. Seeds 100–108 and aligned seed 9000 were used during development of the original scene. The new scene uses the same evaluation layouts for comparison. No policy training. The controller uses known indexed docking stations, public price markers and fixed IK poses, with no privileged crop pose feedback. Model inference pauses simulation time.
 
@@ -66,9 +68,9 @@ python skills/game2sim/scripts/check_task.py tasks/qq-farm-harvest-priority-fr3 
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `win` | 16/16 | 0 | 39.47 | 22 | 32 |
-| Losing plan | `lose` | 0/16 | 0 | 37.33 | 22 | 30.75 |
-| Losing plan, tested rule off | `lose` | 16/16 | 0 | 37.33 | 25 | 35 |
+| Winning plan | `win` | 16/16 | 0 | 39.72 | 22 | 32 |
+| Losing plan | `lose` | 0/16 | 0 | 37.6 | 22 | 30.75 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 37.6 | 25 | 35 |
 | Shortcut | `shortcut` | 0/16 | 0 | 39.16 | 18 | 28 |
 <!-- /results -->
 
@@ -93,7 +95,7 @@ From this directory, run `python balanced.py` with OpenGL for the 20 additional 
 
 ### Inspect or regenerate the evidence
 
-From this task directory run `python audit.py` to check the archive and all trial traces. Each NPZ contains 20 Hz samples plus the last state. Divide `tick` by 100 for seconds. Use double-precision `qpos` with the headless model to reconstruct poses. Run `python verify_contacts.py` for the packaged poses, or add `--full` after replay to verify all four conditions. The files also include controls, velocities, actions, score, units, bilateral finger contact, camera transforms and JSON events. Slice `contact_pairs` between successive `contact_offsets` and look up the corresponding `geom_names`.
+From this task directory run `python audit.py` to check the archive and all trial traces. Each NPZ contains 20 Hz samples plus the last state. Divide `tick` by 100 for seconds. Use double-precision `qpos` with the headless model to reconstruct poses. The arrays `joint_names` and `qpos_addresses` identify the start of each joint in the state vector. Locate a free fruit joint through its crop body in the compiled model. Run `python verify_contacts.py` for the packaged poses, or add `--full` after replay to verify all four conditions. The files also include controls, velocities, actions, score, units, bilateral finger contact, camera transforms and JSON events. Slice `contact_pairs` between successive `contact_offsets` and look up the corresponding `geom_names`.
 
 The audit reconstructs yield and value from each lift and delivery. It also prints the [timing sensitivity](NOTES.md#visit-timing). For the full local audit, replay all four conditions first, then run `python probe_release.py` in this directory and run `python audit.py --full` here.
 

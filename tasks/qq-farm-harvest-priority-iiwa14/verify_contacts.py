@@ -25,6 +25,12 @@ def check(full):
         d = mj.MjData(m)
         with np.load(path, allow_pickle=False) as f:
             poses = f["qpos"]
+            if poses.shape[1] != m.nq or f["qvel"].shape != (len(poses), m.nv):
+                raise ValueError(f"{path} uses an incompatible joint layout")
+            np.testing.assert_array_equal(
+                f["joint_names"], [m.joint(k).name for k in range(m.njnt)]
+            )
+            np.testing.assert_array_equal(f["qpos_addresses"], m.jnt_qposadr)
             if poses.dtype != np.float64:
                 raise ValueError(f"{path} needs full precision")
             np.testing.assert_array_equal(

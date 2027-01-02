@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
+from env.compliance import LOBES
 from env.layout import layout
 
 
@@ -67,8 +68,10 @@ def check_file(path, row):
         ]
         assert json.loads(str(f["events"])) == events
         # The passive slide must travel under contact before the press.
+        columns = dict(zip(f["joint_names"], f["qpos_addresses"]))
+        shield = columns["shield"]
         stroke = np.flatnonzero(f["action"] == "push")
-        assert f["qpos"][0, -1] == 0 and f["qpos"][stroke, -1].max() >= 0.112
+        assert f["qpos"][0, shield] == 0 and f["qpos"][stroke, shield].max() >= 0.112
         assert any(
             "guard_handle"
             in f["geom_names"][f["contact_pairs"][offsets[i] : offsets[i + 1]]]
@@ -78,7 +81,9 @@ def check_file(path, row):
         # Match dispatch travel to actual spring-key contact before driving.
         assert events[0]["event"] == "dispatch" and events[0]["travel_mm"] >= 6
         assert events[0]["t"] < next(e["t"] for e in events if e["event"] == "dock")
-        before = np.flatnonzero((ticks <= 176) & (f["qpos"][:, -2] > 0.006))
+        before = np.flatnonzero(
+            (ticks <= 176) & (f["qpos"][:, columns["dispatch"]] > 0.006)
+        )
         assert len(before) and any(
             "start_key"
             in f["geom_names"][f["contact_pairs"][offsets[i] : offsets[i + 1]]]
@@ -101,7 +106,10 @@ def check_file(path, row):
             final = int(np.argmax(f["bilateral"][-1]))
             pairs = f["contact_pairs"][f["contact_offsets"][-2] :]
             names = f["geom_names"][pairs]
-            assert any(set(pair) == {f"tray{final}", f"fruit{final}"} for pair in names)
+            parts = {f"{part}{final}" for part in ("fruit", *LOBES)}
+            assert any(
+                f"tray{final}" in pair and parts.intersection(pair) for pair in names
+            )
         return events
 
 

@@ -13,6 +13,7 @@
 | recordings/ | Joint states and contacts | Local simulation output, Apache 2.0 | Replay archives |
 | media/ | Footage and stills | Rendered from this task, Apache 2.0 | Labels and robot camera inset |
 | dataset/ | Seed-by-seed recordings | Simulation output, Apache 2.0 | Compressed NumPy arrays |
+| results/ | Trial logs, diagnostics and player evidence where included | Original scripts and MuJoCo output, Apache 2.0 | Tables, images, compressed recordings and encoded video |
 | surfaces/brown_mud_03.png | Soil | [Brown Mud 03](https://polyhaven.com/a/brown_mud_03) by Rob Tuytel, CC0 | 1K diffuse map with a warmer material tint |
 | surfaces/concrete_floor_02.png | Slabs and foundation | [Concrete Floor 02](https://polyhaven.com/a/concrete_floor_02) by Rob Tuytel, CC0 | 1K diffuse map with lower contrast |
 | surfaces/wood_table_001.png | Benches and planters | [Wood Table 001](https://polyhaven.com/a/wood_table_001) by Dimitrios Savva and Rico Cilliers, CC0 | 1K diffuse map projected onto wood faces |

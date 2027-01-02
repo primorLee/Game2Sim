@@ -1,12 +1,12 @@
 # Notes
 
-The [suspended-fruit scene](SCENE.md) is awaiting scene review. Local runs at `08f0a7c` used the same 16 layouts and the same 14.10 s visit as the previous version. All 64 runs produced five detachments, each followed by a credited lift. The 16 release-off probes and the ten paired camera checks were regenerated separately. Those earlier trajectories contained 50,083 samples in total across the four main conditions.
+The [suspended-fruit scene](SCENE.md) is awaiting scene review. At code revision `61878e7`, all 64 local trials on 16 layouts recorded five detachments and five harvests. The 16 release-off probes and ten pairs of camera and sweep trials were run separately. The visit remains at 14.10 s. These checks are local while awaiting scene approval.
 
 ## Brief
 
 [Issue #60](https://github.com/primorLee/Game2Sim/issues/60) defines a single-aisle harvest under one simulated friend visit. The contributor chose this scope. One side-by-side tray per bed lets the carriage move empty. This removes the need to model a loaded moving bin.
 
-## Measurements of the parallel gripper baseline
+## Historical measurements of the parallel gripper baseline
 
 | Quantity | Value | Interpretation |
 |---|---|---|
@@ -38,7 +38,7 @@ Every visit after 12.93 s and up to and including 19.28 s finds exactly two prot
 - In the pilot the shortcut held a fruit about 5 mm above the tray. The permissive detector disabled floor and rest checks along with release. All policies now lower 6 mm further, wait 0.58 rather than 0.28 s and use a supported, low-speed dwell. Only the requirement to lose finger contact is optional. All five deliveries can receive credit early in that diagnostic setting.
 - The first recording implementation missed up to 40 ms when a policy returned between samples. Save a final sample on early return. This did not change a score. All 64 trials were regenerated after the revision.
 - A deposited crop could retain credit if a finger touched it again inside the compartment. The detector now requires continuous eligibility after the initial dwell. All 64 trials were rerun. The reported outcomes and archived trajectories were unchanged.
-- The five crop contacts use boxes. The lobed visual surface and leaves are decorative. The empty trolley uses a single slide along the aisle and visual wheels with no rolling dynamics. Only trays, soil, crop bodies, floor, trolley and robot collision geometry constrain manipulation. The outer plant benches and glass are scenery.
+- The original single fruit box has been replaced with a 38 g centre and four 12 g sliding side pieces. Spring stiffness (25 kN/m), damping (45 N s/m) and local joint armature (0.055 kg) are simulation choices. An early design shook loose under finger pressure. Added armature stabilised the 2 ms integration. A high truss snagged the Allegro hand, so the truss now bends independently and approaches the calyx from below. The parallel hands pressed a long stalk against the tray. A shorter stalk and revised drop poses improved the release diagnostic. The housing, benches, glazing, signs and casework use their visible primitives for contact. The guided wheels do not roll. The greenhouse lamps indicate plot state through colour.
 - No trial used a network, actual friend, learned policy or assets from the original game. Runs on one Windows machine do not establish cross-platform reproducibility.
 
 ## Limitations

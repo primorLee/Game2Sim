@@ -1,13 +1,15 @@
 """Check the five lights on each bed through harvest, delivery and reset."""
 
 import unittest
+from importlib.util import find_spec
 from types import SimpleNamespace
 
-from env.plots import indicate
 
-
+@unittest.skipUnless(find_spec("mujoco"), "scene module requires MuJoCo")
 class PlotSignals(unittest.TestCase):
     def test_visit_and_reset(self):
+        from env.plots import indicate
+
         lamps = {
             f"yield{i}_{j}": SimpleNamespace(rgba=[0] * 4)
             for i in range(5)

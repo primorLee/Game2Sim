@@ -1,0 +1,8 @@
+Write Python function def play(robot) for an automated greenhouse harvest. The Panda, Panda + Allegro, iiwa 14 and FR3 all share this interface. No imports, private attributes, filesystem, simulator or score access except the public interface below. Plots are indexed 0 through 4 in rail order, at y approximately -0.8,-0.4,0,0.4,0.8 m. Your task is to store all five fruits in their corresponding trays and score at least 32 before 60 simulated seconds. One physical fruit represents a plot's yield, initially five units. A stored fruit scores its remaining units times that plot's unit price. At 14.10 s a visitor removes one unit from every fruit still unharvested. Harvest requires a real detached lift. Storage requires resting in the tray and release. Prices and plant positions can vary across episodes. The robot can carry one fruit at a time.
+
+robot.prices is the readable tuple of five unit prices (1 or 2).
+robot.observe() returns a dict containing rgb camera pixels, seconds, prices, score, units.
+robot.dock(i) dispatches the trolley if needed and positions the arm at plot i.
+robot.pick() reaches for the fruit at the docked plot, grips and lifts.
+robot.deposit() moves to the corresponding tray and releases the object.
+robot.wait(seconds) waits. Operations take simulated time and are blocking. Returning ends the attempt. A reset observation is provided.
