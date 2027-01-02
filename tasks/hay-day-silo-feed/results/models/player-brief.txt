@@ -1,0 +1,8 @@
+Play the feed mill with a robot, by writing Python function def play(robot). The interface is identical on the Panda, Panda + Allegro, iiwa14, and FR3. The evaluator runs it once per robot. No imports, access to simulator internals, time manipulation or file operations. Slots are 0..4. Four queued chicken-feed orders complete this task. Score 25 per order. Each order uses two units of wheat (W) and one of corn (C). There are initially two units of one crop in the silo. The silo holds four units total. Each unopened tin supplies two indivisible units of its marked crop. All available resources are these and the silo stock. No discard or selling. If neither another intake nor making feed is possible, the station stalls. Returning stops the trial. The watchdog is 120 simulated seconds.
+
+robot.labels() returns printed crop codes in initial slot order as a string. Each slot can be used once. The slot centers, in meters, are (0.31,-0.225),(0.45,-0.225),(0.59,-0.225),(0.365,-0.08),(0.515,-0.08). The scale is at (0.46,0.17) and switch at (0.33,0.195).
+robot.display() returns (wheat_units, corn_units, orders_queued).
+robot.take(slot) picks a tin. On first use this opens the scale shutter and switch guard.
+robot.place() sets the tin on the intake scale and releases it. Intake credits it only if the whole tin fits.
+robot.press() operates the mill switch once. An accepted order consumes ingredients immediately. It cannot start if the recipe is unavailable.
+robot.wait(seconds) waits. These actions block until done. robot.picture("station") or robot.picture("wrist") returns camera RGB. The sample reset images and values illustrate one round. Slot contents and initial stock can change across rounds.
