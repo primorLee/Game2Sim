@@ -39,9 +39,9 @@ On the desk of this level. A speed or a torque is the highest share of its limit
 |---|---|---|---|
 | Panda | 92 % | 54 % | none |
 | UR5e | 50 % | 24 % | none |
-| TidyBot with the Gen3 | measured again, because its arm got the turning mass of its motors last | | |
+| TidyBot with the Gen3 | 93 % | 56 % | none |
 
-This comes from 20 days for each robot, which were played before the table with the same code: seeds 1 to 3 with the winning and the losing plan, seed 1 with the tested rule off, with the shortcut with and without its rule, and with the tools for a model, and seeds 1 to 5 with two players that guess or look at half of the papers. On these days of the Panda and the UR5e, every press of the horn, every stamp, every push of the drawer, and every lift of the plans came off at the first try.
+This comes from 20 days for each robot, which were played before the table with the same code: seeds 1 to 3 with the winning and the losing plan, seed 1 with the tested rule off, with the shortcut with and without its rule, and with the tools for a model, and seeds 1 to 5 with two players that guess or look at half of the papers. The TidyBot played its 20 days twice, and these numbers are from the second time, with the turning mass of its motors. On these days of the Panda and the UR5e, and on the three winning ones of the TidyBot, every press of the horn, every stamp, every push of the drawer, and every lift of the plans came off at the first try.
 
 ## Done
 
