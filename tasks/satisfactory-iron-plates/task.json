@@ -1,0 +1,43 @@
+{
+  "id": "satisfactory-iron-plates",
+  "game": "Satisfactory",
+  "part": "Produce four iron plates on a shared 5 MW circuit",
+  "ability": "Long-horizon planning",
+  "robot": {
+    "base": "fixed",
+    "model": "Franka Emika Panda",
+    "hand": "gripper",
+    "robots": 1
+  },
+  "simulator": "NVIDIA Isaac Sim 6.1.0 (PhysX)",
+  "trial": "env.trial:run",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "plans": {
+    "win": "win",
+    "lose": "lose",
+    "shortcut": "shortcut"
+  },
+  "tested_rule": "power_limit",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "held_credited"
+  ],
+  "on_github": null
+}
