@@ -2,61 +2,51 @@
 
 ## The brief
 
-Soupception is a free-play achievement. One recipe creates a can, and the next must contain that same can. Both plans press the tap twice. Only one press schedule leaves the second pot full. [Proposal #162](https://github.com/primorLee/Game2Sim/issues/162) covers the scope. [RULES.md](RULES.md) separates the source mechanic from the benchmark choices.
+Make a can of soup, set it aside, refill the empty pot and cook the first can into a second one. Each refill takes two operations. Press the tap with the pitcher underneath, then guide the full pitcher along its rack until it tips into the pot. Returning the first can alone is also a valid recipe. [Proposal #162](https://github.com/primorLee/Game2Sim/issues/162).
 
 ## Measurements of the robot
 
-The seven arm servos use the Menagerie limits of 87 Nm on joints 1–4 and 12 Nm on joints 5–7. The native Panda hand uses its coupled finger tendon. All food pieces and cans weigh 60 g each. They have a 34 mm grip width. The selector and burner are passive, with 64 mm and 1.24 rad of travel. Both fingers must touch each control beyond 55 mm or 1.04 rad for 30 ms. The tap needs over 6 mm of travel for 30 ms. The farthest crank waypoint is about 630 mm horizontally from the base. The pot is a fixed collider, and cooking exchanges the contents for a new rigid can. The gripper opens to 80 mm. Servo timing is specified in [Robot variants](RULES.md#robot-variants). Fixed bases require no navigation, turning clearance or floor pickups.
+The seven arm servos use the Menagerie limits of 87 Nm on joints 1–4 and 12 Nm on joints 5–7. The native Panda hand uses its coupled finger tendon. All food pieces and cans weigh 60 g each. They have a 34 mm grip width. The selector and burner are passive, with 64 mm and 1.24 rad of travel. Both fingers must touch each control beyond 55 mm or 1.04 rad for 30 ms. The tap needs over 6 mm of travel for 30 ms. The farthest crank waypoint is about 630 mm horizontally from the base. The pot is a fixed collider, and cooking exchanges the contents for a new rigid can. The gripper opens to 80 mm. Servo timing is specified in [Robot variants](RULES.md#robot-variants). Fixed bases require no navigation, turning clearance or floor pickups. The tap also requires the empty carrier position within 9 mm of home. A pour requires both fingers beyond 122 mm travel and 1.40 rad tilt for three consecutive 100 Hz samples.
 
-| Measurement | Seed-zero winning plan and layout constraints |
-|---|---|
-| Grip | Lowest median two-pad friction estimate over measured carries 2.192 N, compared with a maximum payload weight of 0.589 N (3.72×). |
-| Push | The spring contributes 1.92 N at 6 mm travel (320 N/m), before gravity and damping. No base push. |
-| Reach | 572.6 mm to the furthest part station. The pot pickup is 75 mm high. Approach at 178 mm. Table grasps at 45 mm. |
-| Grip width | 34 mm grip width. Maximum width 40 mm. The fixed base never uses a doorway. |
-| Speed | Peak sampled joint speed 1.526 rad/s during unloaded approach or retraction and 0.848 rad/s during transport. |
-| Timing | Close for 0.55 s, lift for at least 1 s, place for at least 0.60 s, release over 0.45 s and press for at least 0.45 s. |
-
-These measurements are from the working scene. They do not establish physical payload ratings. The command `python grip.py` samples the seed-zero win at 500 Hz. Friction estimates are Coulomb upper bounds from solved contact forces. Short reductions in grip force are possible. A median cannot guarantee a minimum. The saved 20 Hz states can miss faster motion.
+The command `python grip.py` samples the seed-zero plan at 500 Hz. Friction estimates are diagnostics from simulation. No physical payload rating is inferred. The contact distance is signed and includes solver compliance. The state archive samples at 20 Hz and cannot rule out contacts between frames.
 
 ```text
-Franka Emika Panda
-Task job-simulator-soupception
-Simulation commit ed869085bb7dc8e8cad4231b0f93042bb530cff6
-Runner fingerprint 67bea1f936
-
+Sampled trajectory checks , 20 Hz plus the terminal frame
 Verified 64 recordings and matching traces.
-Peak joint speed (rad/s) 1.5902300997356207
-Least peak switch travel (mm) 8.337734832698736
+Peak joint speed (rad/s) 1.59012518128341
+Least peak switch travel (mm) 8.337734832698734
 Deepest sampled contact (mm) -0.9810463525354862
 
-Passed 33 additional checks
+Seed 0 probe at 500 Hz
+Item | steps | median weaker jaw N | median friction bound N | weight N | peak rad/s | min bound N | one-sided frames
+tomato 525 0.8274 2.1916 0.5886 0.8484 0.2916 1
+mushroom 525 0.8299 2.1935 0.5886 0.5167 0.291 1
+soup 1200 0.8392 2.1949 0.5886 0.8173 0.2563 1
+corn 525 0.8299 2.1916 0.5886 0.5851 0.2902 2
 
-Omits one operation in the seed-zero plan. Each line gives the operation, remaining raw score and stop reason. All failed.
+Omitted operations (raw marks)
 pull 2 release blocked above target
 turn 3 release blocked above target
 press 2 release blocked above target
 
-Seed 0 force probe at 500 Hz
-Item | steps | median weaker jaw N | median friction bound N | weight N | peak rad/s | min bound N | one-sided frames
-tomato 525 0.8274 2.1916 0.5886 0.8484 0.2916 1
-mushroom 525 0.8299 2.1935 0.5886 0.5167 0.291 1
-soup 1200 0.8393 2.1949 0.5886 0.8173 2.0364 0
-corn 525 0.8299 2.1916 0.5886 0.5851 0.2902 2
+Passed 49 additional checks
+OK (8,) 13 0.1  (action shape, display length, time after one step)
 ```
 
 ## Done
 
-Simulator revision `ed869085bb7dc8e8cad4231b0f93042bb530cff6`, fingerprint `67bea1f936`. The replay compared every numeric result for all four conditions and all 16 seeds. It ran locally from a fresh export of the checked-in code and results on Linux x86-64, Python 3.13.7 and MuJoCo 3.3.7. The clock stops during policy computation. A seed-zero win took about 5.28 s wall time on a Ryzen 9 8945HX with other jobs running. Simulated time was 59.8 s.
+Simulation revision `703ae827216c91269ff83e4d9362d95a60eea19e`, runner fingerprint `aaec43a6c8`. A fresh archive replay reproduced all 64 formal trials. The installed environment used CPython 3.13.7 on Linux x86-64 and MuJoCo 3.3.7. The public records were checked against their event traces.
 
 [Seed-zero win](results/traces/win-0-0.jsonl) · [Matched loss](results/traces/lose-0-0.jsonl) · [Extra controls](results/diagnostics.csv) · [100 layouts](results/layouts.csv)
 
-`pot_selected` 3.75 s → `heat_on` 9.47 s → `dispense` 14.1 s → `initial_fill` 14.1 s → `pot_tomato` 22.09 s → `pot_mushroom` 29.46 s → `heating` 29.46 s → `soup_made` 30.66 s → `can_removed` 36.17 s → `can_staged` 38.56 s → `dispense` 42.83 s → `refill` 42.83 s → `pot_corn` 50.99 s → `pot_soup` 58.6 s → `heating` 58.6 s → `nested_soup_made` 59.8 s → `success` 59.8 s.
+The seed-zero win passes these milestones in simulator time. Repeated event names are shown at first occurrence.
+
+`pot_selected` 3.75 s → `heat_on` 9.47 s → `pitcher_filled` 14.1 s → `dispense` 20.48 s → `initial_fill` 20.48 s → `pot_tomato` 31.64 s → `pot_mushroom` 39.01 s → `heating` 39.01 s → `soup_made` 40.21 s → `can_removed` 45.72 s → `can_staged` 48.11 s → `refill` 60.95 s → `pot_corn` 72.1 s → `pot_soup` 79.72 s → `nested_soup_made` 80.92 s → `success` 80.92 s
 
 For an independent check of this model’s 16 published wins, run from the task directory in the README environment. The checksum file covers all models. The filter selects only this folder’s winning records.
 
 ```bash
-ROOT=https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/8ef3fb77f58dc753aeebf7e760aad9352df07bbb/v2/soupception
+ROOT=https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/8622e9069e3a55d06f97d0e08fcd2dd6bbec0278/v4/soupception
 MODEL=panda
 SAMPLE=$(mktemp -d)
 mkdir -p "$SAMPLE/$MODEL/records"
@@ -70,14 +60,14 @@ python audit.py --archive "$SAMPLE/$MODEL/records"
 MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 python render.py "$SAMPLE/$MODEL/records/win-0.npz" "$SAMPLE/win.mp4"
 ```
 
-Rendering also needs Mesa EGL and FFmpeg with libx264 on PATH, or set `FFMPEG` to its absolute path. [Watch the complete recorded trial](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/8ef3fb77f58dc753aeebf7e760aad9352df07bbb/v2/soupception/panda/win.mp4). Playback switches to real time around key events. The final frame is held for 1.2 s. The model’s RGB views use the same MuJoCo scene. The player overlay is drawn separately.
+Rendering needs Mesa EGL or a GPU EGL context and FFmpeg with libx264 on PATH. You can also set `FFMPEG` to the encoder path. [Complete replay](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/8622e9069e3a55d06f97d0e08fcd2dd6bbec0278/v4/soupception/panda/win.mp4).
 
 ## Failed, and why
 
-With two early presses the second dose is wasted. Disabling water consumption lets the same plan win with 90 points, since there is no refill to score. A suspended can fails until containment is relaxed. `python omissions.py` removes one operation at a time from seed zero. The raw scores and stop reasons are above. `python diagnostics.py` repeats the extra controls. All official trials repeated locally.
+The same two pours made too early leave the second batch dry. Turning off water consumption rescues that plan. The suspended can fails unless containment is relaxed. Extra runs cover the recovered can alone and an idle timeout.
 
-An early crank alignment lost contact before heat came on. The first cook then failed and a later release was blocked. Changing the lever orientation made the end of travel reachable. A previous faucet crossed the carrying path. Its collision capsules now follow the lowered spout. The recipe is a discrete game event.
+In the first can-only test, Panda missed the can on four layouts and Gen3 on three. The open hand caught the tap on the path from the pitcher to the plate. A separate contact audit found brushes on ordinary routes as well. The revised path moves inboard before crossing the counter. The water and recipe rules are unchanged by this path fix.
 
 ## Open
 
-A sliding mode switch replaces appliance transformation. The pot stays visible. The educational food pieces are rigid and the reservoir is discrete. The input can becomes another sealed can via the recipe rule. No fluid or food deformation is claimed. The measured pass rates are for privileged scripts. Original game playback, real hardware, a learned policy and independent review are outstanding.
+The stove stays visible when changing modes. A rack guides the pitcher. Rigid toy food and cans stand in for ingredients. Cooking replaces the consumed objects at the recipe event. The streams, bubbles, surface and steam visualize state, with no fluid or thermal solver. The available sources establish the activity and ordering. Geometry, material parameters and timings are engineering choices. A visual policy and a hardware run remain untested.
