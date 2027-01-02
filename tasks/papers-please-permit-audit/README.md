@@ -29,8 +29,8 @@ The passport hides the second paper completely, and every other second paper is 
 ## Environment
 
 - Simulator and version, hardware, dependencies: MuJoCo 4.2.0 and NumPy 2.4.6, with Python 3.11 or later. One processor core and about 70 MB of memory for a trial. No graphics card. Pictures and videos need Python 3.12 or later, because the renderer of MuJoCo does
-- Robot: @ROBOT@. Speeds, torques, and grips stay within the data sheets, see [NOTES.md](NOTES.md#limits-of-the-robots)
-- The other robots that play this level: @OTHERS@. The scene, the rules, the seeds, the plans, and the decision are the same files
+- Robot: one Franka Emika Panda with its own parallel gripper, from MuJoCo Menagerie. It is bolted to a column in the gap of the desk. Speeds, torques, and grips stay within the data sheets, see [NOTES.md](NOTES.md#limits-of-the-robots)
+- The other robots that play this level: a UR5e, [`papers-please-permit-audit-ur5e`](../papers-please-permit-audit-ur5e) and a TidyBot with a Gen3, [`papers-please-permit-audit-gen3`](../papers-please-permit-audit-gen3). The scene, the rules, the seeds, the plans, and the decision are the same files
 - What the policy sees: a model gets two pictures, one from a camera under the ceiling that looks straight down and one from a camera at the wrist, and what the screen of the game shows: the time of the day, the credits, the credits it needs, and the citations. It also gets the place of its own hand. `look()` does not tell what is printed on a paper, whether the fingers hold something, or whether a stamp came down in the right place. `point()` tells which place on the desk a chosen pixel shows. **Our own plans get the text of a paper from the program and not from a picture.** They get it only while rays from one of the two cameras meet every printed part of that paper and its letters are at least 8 pixels high. The place of the papers comes from the simulator too
 - Renderer: the Filament renderer of MuJoCo, live, for the pictures of the policy and for the videos. Both use [look/booth.py](look/booth.py)
 - What the policy controls: a model starts tools, which are `call_next`, `look_at`, `pick_up`, `put_down`, `stamp`, `push_drawer`, and `rest`. Below them, a policy sets the place and the heading of the hand and the opening of the fingers, 50 times a second, and [env/arms.py](env/arms.py) turns them into joint targets within the limits of the robot. The physics runs in steps of 2 ms
@@ -68,7 +68,7 @@ From the root of the repository:
 
 ```bash
 pip install -r tasks/papers-please-permit-audit/env/requirements.txt
-python tasks/papers-please-permit-audit/env/get_robot.py  # @MB@ MB, no account
+python tasks/papers-please-permit-audit/env/get_robot.py  # 33 MB, no account
 python skills/game2sim/scripts/run_trials.py tasks/papers-please-permit-audit --try nothing  # one day on which nobody acts, to see that it works
 python skills/game2sim/scripts/run_trials.py tasks/papers-please-permit-audit --replay --only win --seeds 300
 python skills/game2sim/scripts/run_trials.py tasks/papers-please-permit-audit --replay
