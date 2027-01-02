@@ -8,7 +8,7 @@ Two crew robots do four ship tasks by hand, while one of two other robots is the
 
 - Task ID: `among-us-reactor-meltdown`
 - Proposal: [#188](https://github.com/primorLee/Game2Sim/issues/188)
-- Authors, three at most, and what each one did: Liangqi Yuan (Purdue University, [@liangqiyuan](https://github.com/liangqiyuan)) chose the game, decided the design, and directed the work
+- Authors, three at most, and what each one did: Liangqi Yuan (Purdue University, [@liangqiyuan](https://github.com/liangqiyuan)) chose the game, decided the design, directed the work, and reviewed the result
 - Others who helped: nobody
 - Ability: Cooperation
 - Decision being tested: whether the two robots do the tasks side by side, or share out the rooms to save time
@@ -92,8 +92,8 @@ Pictures need a graphics card. The first one in a trial takes about 20 s, becaus
 
 ## Work record
 
-- Human hours: TODO
-- What an AI assistant did, and who verified it: Claude Code (Claude Opus 5.6) proposed the design, wrote the code, the surfaces of the ship, and these documents, and ran the tests, under the direction of Liangqi Yuan. TODO: who checked it, and how
+- Human hours: about 3.5, all by Liangqi Yuan on 1 January 2027. This is the time from the first idea to this version, so it includes waiting for the assistant
+- What an AI assistant did, and who verified it: Liangqi Yuan gave the direction and the requirements, and reviewed the design, the rules, and both videos. Claude Code (Claude Opus 5.6) worked out the rules in detail, wrote the code and these documents, and made the scene and the videos. It also checked the code, with the tests and the trials
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed-and-why)
 - Help from the core team: none so far
 - Known limits:

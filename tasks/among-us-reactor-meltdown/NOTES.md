@@ -4,7 +4,7 @@ For the next person or assistant who works on this folder.
 
 ## The brief
 
-The proposal is [#188](https://github.com/primorLee/Game2Sim/issues/188). The first version had only the reactor with its two scanners. Liangqi Yuan turned it down, because it was too simple and could have come from any game. The second one adds the impostor and four tasks, so staying together and splitting up are both right at some time. That one was agreed.
+The proposal is [#188](https://github.com/primorLee/Game2Sim/issues/188). The impostor and the four tasks make staying together right, and the reactor makes splitting up right.
 
 ## Measurements of the robot
 
@@ -47,8 +47,6 @@ The winning plan took 158 s on average and 220 s at most. It saved the reactor w
 
 - The results table: `run_trials.py`, then `check_task.py --write`
 - The recordings of all seeds, uploaded to a dataset
-- Human hours, and who checked the work of the assistant, in the README
-- Opening the three pages that are named at the end of `RULES.md`
 - A comparison with the original game
 - The factor of 2.5 between the times of the game and ours is a guess
 

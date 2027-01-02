@@ -10,25 +10,25 @@ The tested rule is `impostor`. When the trials switch it off, the impostor does 
 
 | Rule | When this happens | This changes | Number in the game | Source | Number here | Why it differs |
 |---|---|---|---|---|---|---|
-| `impostor` | The impostor is close to a crew robot, and no third robot sees that robot | The crew robot is switched off, and the crew has lost | The range is short, medium, or long. The host chooses | **source** for the kill: [Wikipedia][wiki]. **own choice** for the numbers | Closer than 1.2 m for 1 s | All robots are equally fast, and one that follows another stays about 1.1 m behind. With 0.95 m, nobody who walks was ever caught |
-| `quiet` | The round starts | The impostor catches nobody for a while | A cooldown that the host sets | **own choice** | 15 s | The crew needs time to leave the mess hall |
-| `seen` | Another robot is near enough, with no wall in between | It counts as a witness | Walls block the view. The host sets how far players see | **source** for the walls: [Wikipedia][wiki]. **own choice** for the distance | 6 m | It covers the hall with the two scanners |
+| `impostor` | The impostor is close to a crew robot, and no third robot sees that robot | The crew robot is switched off, and the crew has lost | The range is short, medium, or long. The host chooses | **source**: [Kill][kill], [Options][options]. **own choice** for our numbers | Closer than 1.2 m for 1 s | All robots are equally fast, and one that follows another stays about 1.1 m behind. With 0.95 m, nobody who walks was ever caught |
+| `quiet` | The round starts | The impostor catches nobody for a while | A cooldown of 10 to 60 s, which the host sets | **source**: [Kill][kill], [Options][options]. **own choice** for our number | 15 s | The crew needs time to leave the mess hall |
+| `seen` | Another robot is near enough, with no wall in between | It counts as a witness | Walls block the view. The host sets how far players see | **source** for the walls: [Vision][vision]. **own choice** for the distance | 6 m | It covers the hall with the two scanners |
 | `sabotage` | The impostor sabotages the reactor | The countdown starts | Whenever it likes, with a cooldown | **own choice** | Once, 45 to 70 s after the start, drawn from the seed | One alarm is enough to force the decision |
-| `countdown` | The time is up | The reactor melts down, and the crew has lost | 30 s on The Skeld | **source**: [Among Us Wiki][reactor] | 75 s | Times 2.5 |
-| `two_hands` | Both hand scanners are held at the same time | The reactor is saved | 2 scanners, 2 players | **source**: [Among Us Wiki][reactor] | 2 | |
-| `card` | The card is pulled through the whole reader | The task is done | Too fast and too slow are refused | **source**: [PC Gamer][card]. No page gives the limits | 0.06 to 0.18 m/s over 18 cm | **own choice**, around the 0.12 m/s of the plan |
-| `buttons` | The buttons are pressed in order | The task is done. A wrong one starts it over | 10 numbers in ascending order | **source**: [Sportskeeda][tasks] | 3 buttons | Ten would only repeat the same action |
+| `countdown` | The time is up | The reactor melts down, and the crew has lost | 30 s on The Skeld | **source**: [Reactor Meltdown][reactor] | 75 s | Times 2.5 |
+| `two_hands` | Both hand scanners are held at the same time | The reactor is saved | 2 scanners, 2 players | **source**: [Reactor Meltdown][reactor] | 2 | |
+| `card` | The card is pulled through the whole reader | The task is done | Too fast and too slow are refused | **source**: [Swipe Card][card]. No page gives the limits | 0.06 to 0.18 m/s over 18 cm | **own choice**, around the 0.12 m/s of the plan |
+| `buttons` | The buttons are pressed in order | The task is done. A wrong one starts it over | 10 numbers in ascending order | **source**: [Unlock Manifolds][buttons] | 3 buttons | Ten would only repeat the same action |
 | `breaker` | The lever is pulled down by more than 45° | The task is done | The game has several tasks with power, and none is exactly this one | **own choice** | 45° | It stands for the work in Electrical |
-| `garbage` | The lever is held down | The task is done | Hold the lever until the chute is empty | **source**: [Sportskeeda][tasks]. No page gives the time | 3 s | **own choice** |
-| `win` | All tasks are done and the reactor is saved | The crew has won | All tasks of the crew are done | **source**: [Wikipedia][wiki] | 4 tasks | The reactor also counts, because the alarm comes in every round |
+| `garbage` | The lever is held down | The task is done | Hold the lever until the chute is empty | **source**: [Empty Garbage][garbage]. No page gives the time | 3 s | **own choice** |
+| `win` | All tasks are done and the reactor is saved | The crew has won | All tasks of the crew are done | **source**: [official page][official] | 4 tasks | The reactor also counts, because the alarm comes in every round |
 
 ## Kept, changed, left out
 
 | Mechanic of the game | Kept, changed, or left out | Reason |
 |---|---|---|
-| Staying in a group is safe, and being alone is not | Kept | It is half of the decision. A [guide][group] gives the same advice |
+| Staying in a group is safe, and being alone is not | Kept | It is half of the decision |
 | Two people at two scanners | Kept | It is the other half |
-| No talking while working | Kept. The two crew robots exchange no message | [PC Gamer][tips]: there is no talking while completing tasks |
+| No talking while working | Kept. The two crew robots exchange no message | Living players can only use the [chat][chat] in the lobby and in meetings |
 | Nobody knows who the impostor is | Kept. A policy is not told, and the seed decides it | |
 | The impostor pretends to work | Changed. Both others walk around and stand still for a while | They do no task by hand |
 | Killing | Changed. The robot is switched off | Combat is left out |
@@ -71,11 +71,14 @@ None of these plans was played in the original game.
 
 - The limits of the card reader and the time for the garbage lever. We chose them.
 - The distance of a kill in meters, and how fast a crewmate is in robot terms. So the factor of 2.5 is not measured.
-- Pages that nobody has opened for this table yet: the Among Us Wiki, the PC Gamer page on the card, and the Sportskeeda list. What they say was read from search results, so please check these rows first.
+- The sources are the official page of the game and the Among Us Wiki. They were read through a web search on 1 January 2027. Liangqi Yuan also opened the page on the reactor.
 
-[wiki]: https://en.wikipedia.org/wiki/Among_Us
+[official]: https://www.innersloth.com/games/among-us/
 [reactor]: https://among-us.fandom.com/wiki/Reactor_Meltdown
-[card]: https://www.pcgamer.com/the-card-swiping-task-in-among-us-is-satans-mini-game
-[tasks]: https://www.sportskeeda.com/esports/among-us-list-tasks-the-skeld-map
-[tips]: https://www.pcgamer.com/among-us-imposter-crewmate-tips-guide-emergency-meeting/
-[group]: https://www.gamepressure.com/among-us/crewmate-tips/z3da95
+[kill]: https://among-us.fandom.com/wiki/Kill
+[options]: https://among-us.fandom.com/wiki/Options
+[vision]: https://among-us.fandom.com/wiki/Vision
+[card]: https://among-us.fandom.com/wiki/Swipe_Card
+[buttons]: https://among-us.fandom.com/wiki/Unlock_Manifolds
+[garbage]: https://among-us.fandom.com/wiki/Empty_Garbage
+[chat]: https://among-us.fandom.com/wiki/Chat
