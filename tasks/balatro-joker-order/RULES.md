@@ -2,7 +2,7 @@
 
 The player lays down up to five cards that form a poker hand. The hand gives chips and a mult, the cards that score add chips, and Jokers change the mult one after the other. Chips times mult is the score, and it has to reach the blind. In this part one hand is left, three Jokers still have to go into their slots, and the blind is set so that the order of the Jokers decides. The round ends when the hand is played, when a discarded card is laid down, or when the clock runs out.
 
-The sources were found and quoted by a web search of an AI assistant (Codex) on 1 January 2027. Most are pages of one fan site, and two are a fan wiki and a discussion thread. Nothing was checked by playing the game.
+The sources were found and quoted by a web search of an AI assistant (Codex) on 1 January 2027. Most are pages of one fan site, and two are a fan wiki and a discussion thread. Henry Shen has checked these sources and the task before submission; nothing was checked by playing the game.
 
 ## Rules
 
