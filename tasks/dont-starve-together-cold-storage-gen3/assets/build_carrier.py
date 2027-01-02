@@ -232,7 +232,7 @@ def mobile():
             box(cx+a, cy+side*.082,(.284+MOUNT-.035)/2,.009,.006,MOUNT-.323,"black",.001)
             box(cx+side*.082,cy+a,(.284+MOUNT-.035)/2,.006,.009,MOUNT-.323,"black",.001)
         box(cx+side*.082,cy,(.284+MOUNT-.035)/2,.004,.054,.084,"gold",.001)
-    box(cx,cy,MOUNT-.022,.195,.195,.024,"gun",.005)
+    box(cx,cy,MOUNT-.0225,.195,.195,.025,"gun",.005)
     post(cx,cy,MOUNT-.010,.095,.010,"nail",40)
     for sx in (-1,1):
         for sy in (-1,1):
