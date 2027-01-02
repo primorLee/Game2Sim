@@ -361,8 +361,11 @@ class Robot:
         self.release()
 
     def arm_stow(self, seconds=0.6):
-        """Raise the hand to a neutral pose above the base (Cartesian), then fold to home."""
-        yield from self.move_tip_to(self.stow_target(), r_down(0.0), seconds=0.6, steps=6, settle=0.08)
+        """Lift the hand straight up clear of the table, move it above the base, then fold to home."""
+        p, _ = self.tip_pose()
+        up = np.array([p[0], p[1], max(p[2] + 0.20, 0.62)])
+        yield from self.move_tip_to(up, r_down(0.0), seconds=0.30, steps=3, settle=0.05, refine=False)
+        yield from self.move_tip_to(self.stow_target(), r_down(0.0), seconds=0.5, steps=5, settle=0.06)
         yield from self.move_arm_to(HOME_Q, seconds=0.5, settle=0.10)
 
     # ---------- grasp and place ----------
