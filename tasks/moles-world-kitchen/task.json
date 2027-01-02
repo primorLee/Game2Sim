@@ -1,0 +1,15 @@
+{
+  "id": "moles-world-kitchen",
+  "game": "Mole's World",
+  "part": "Cook six pots on three stoves and carry each one off before it goes cold",
+  "ability": "Time pressure",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [3, 7, 19, 38, 42, 48, 50, 52, 55, 56, 60, 61, 76, 82, 83, 86],
+  "plans": {"win": "win", "lose": "lose", "shortcut": "shortcut"},
+  "tested_rule": "cold_dish",
+  "why_no_rule_off": "",
+  "prohibited_events": ["served_raw", "served_spoiled"],
+  "on_github": {"python": "3.11", "setup": ["pip install -r env/requirements.txt"]}
+}
