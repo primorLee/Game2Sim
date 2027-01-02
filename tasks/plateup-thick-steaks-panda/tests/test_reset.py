@@ -582,6 +582,7 @@ class Model(unittest.TestCase):
     def test_a_used_dish_is_not_called_clean(self):
         tools = self.tools()
         tools.world.game.used.add(0)
+        self.assertEqual(tools.state()["clean_dishes"], [1])
         self.assertIn("a guest has eaten from dish 0", tools.call("wash", dish=0))
 
     def test_a_dish_upside_down_is_not_washed(self):

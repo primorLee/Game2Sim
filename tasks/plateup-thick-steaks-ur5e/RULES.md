@@ -62,11 +62,12 @@ One line for every thing, goal, and mechanic of the game that touches this part.
 | Groups come one after the other during a day | Changed, own choice | Two groups come at once, so the decision is there from the first steak |
 | Guests order rare steaks too | Left out | After a rare steak the partner can still be cooked in time, so the decision would not matter |
 | A hob within two tiles of a table cuts its patience for the first dish by 20 % | Left out | The hobs stand farther away |
+| A spoiled steak is thrown away and a new one is fetched | Left out | There are only the four steaks of the round, so a burnt one loses it |
 | Mess on the floor | Left out | Not needed in one short service |
 | Buying, cards, and the days of a run | Left out | This is one short service |
 | Eating time | Left out | The round ends with the last dish |
 
-That is 11 kept, 5 changed, and 5 left out.
+That is 11 kept, 5 changed, and 6 left out.
 
 ## Scoring, start, and end
 
