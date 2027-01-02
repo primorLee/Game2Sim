@@ -105,7 +105,7 @@ def look_at_plans(task, problems, remarks):
         problems.append(f"task.json names no plan for {', '.join(missing)}")
     if len(set(plans.values())) < len(plans):
         problems.append("task.json names one plan twice, and each condition needs its own")
-    if not task["seeds"]:
+    if not task.get("seeds"):
         problems.append("task.json lists no seeds")
     if not (plans.get("lose") and task.get("tested_rule")) and not task.get("why_no_rule_off"):
         problems.append("task.json names no tested_rule and gives no reason under why_no_rule_off")
@@ -137,7 +137,8 @@ def look_at_rows(folder, task, rows, problems, remarks):
         remarks.append("some trials have no benchmark_score. The third check compares those by the score of the game, and the mean leaves them out. Return it for every trial")
     listed, new = trials.split(task, rows)
     groups = trials.by_condition(listed)
-    due = {(seed, trial) for seed in task["seeds"] for trial in range(1 + max((int(r["trial"]) for r in listed), default=0))}
+    seeds = task.get("seeds") or []
+    due = {(seed, trial) for seed in seeds for trial in range(1 + max((int(r["trial"]) for r in listed), default=0))}
     for condition in wanted:
         missing = sorted(due - {trials.key(r) for r in groups.get(condition, []) if not trials.crashed(r)})
         if missing:

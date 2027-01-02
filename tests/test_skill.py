@@ -137,6 +137,17 @@ class Scripts(unittest.TestCase):
         for what in ("names no plan for lose", "names one plan twice", "names no tested_rule", "3 traces are missing", "tests/ holds no file"):
             self.assertIn(what, said)
 
+    def test_a_missing_seeds_field_is_reported_without_a_traceback(self):
+        self.play()
+        card = self.toy / "task.json"
+        data = json.loads(card.read_text(encoding="utf-8"))
+        del data["seeds"]
+        card.write_text(json.dumps(data), encoding="utf-8")
+        code, said = self.check()
+        self.assertNotEqual(code, 0)
+        self.assertIn("task.json lists no seeds", said)
+        self.assertNotIn("Traceback", said)
+
     def test_seeds_that_change_nothing_are_found(self):
         self.swap("env/trial.py", "place.World(seed)", "place.World(0)")
         self.play()

@@ -216,8 +216,9 @@ def by_condition(rows):
 
 def split(task, rows):
     """The trials on the seeds of task.json, which the checks use, and those on other seeds, such as new layouts."""
-    listed = [row for row in rows if int(row["seed"]) in task["seeds"]]
-    return listed, [row for row in rows if int(row["seed"]) not in task["seeds"]]
+    seeds = task.get("seeds") or []
+    listed = [row for row in rows if int(row["seed"]) in seeds]
+    return listed, [row for row in rows if int(row["seed"]) not in seeds]
 
 
 def mean(values):
