@@ -56,6 +56,20 @@ It gets what a player could see. The main camera takes the view of the game.
 
 Write down the units, the limits, and the rate. For a learned policy, this is usually the movement of the base and the hand, or joint targets, about ten times per second. For a robot-use agent that calls tools, offer a few actions that take time and can fail, such as driving to a point it picked in the picture or closing the gripper there. An action reports what a person would notice, and the agent has to look for itself whether it worked.
 
+## Three robots
+
+The Game2Sim repository asks for [at least three robots of different models](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md#what-a-task-needs) in every task, such as a Franka Panda, a TianJi Marvin, and a UR5e. With three, a level shows whether a policy has learned the task or only one body. The same arm on another base or with another hand is still one model.
+
+If the robots are also of different types, such as one with a gripper and one with a dexterous hand, the task can earn [extra points](https://github.com/primorLee/Game2Sim/blob/main/AUTHORSHIP.md#points).
+
+1. **Choose all three now, and measure them.** The widest one sets the doors, the shortest reach sets the shelves, and the weakest grip sets the weights. Then the scene does not have to change for the other two.
+2. **Build the level with the first robot,** up to the finished look. Keep the code of the robot and its skills apart from the scene, the rules, and the detectors.
+3. **Copy the task folder** for each of the other two, without `results/`, and name the copy after its robot, such as `<task-id>-ur5e`. Every script, and the tests on GitHub, then work for it as they are.
+4. **Exchange only the robot.** In the copy, change `id` and `robot` in `task.json`, the model of the robot, its skills, such as drive, grasp, and place, and the pages that name it. Keep the scene, the rules, the seeds, the score, and the decision that tells the winning plan from the losing one.
+5. **Commit the copies, and play all trials.** If a robot is slower or faster, scale all its times by one factor. Write this factor into its `RULES.md`, and anything in the scene that had to change.
+
+If the level needs several robots at the same time, exchange all of them.
+
 ## Several robots
 
 - Keep the roles of the game. Give each robot its own role or tool, and forbid swapping them. Write down whether one policy drives all of them.
@@ -66,5 +80,6 @@ Write down the units, the limits, and the rate. For a learned policy, this is us
 
 - [ ] The table of measurements in `NOTES.md` is filled in.
 - [ ] The robot can reach, hold, and carry every kind of object in an empty scene.
+- [ ] The other two robots are chosen and measured too.
 - [ ] What it sees and what it controls is written in `README.md`.
 - [ ] The one-page brief is ready and stands in `NOTES.md`. **Show it and wait for a yes.**
