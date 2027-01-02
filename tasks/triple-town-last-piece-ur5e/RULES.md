@@ -1,4 +1,4 @@
-# Rules of Triple Town, triple-town-last-piece
+# Rules of Triple Town, triple-town-last-piece-ur5e
 
 Pieces are laid one after the other on a board of 6 by 6 cells. Three or more connected equal pieces merge into one piece of the next kind, and it appears where the last of them was laid. If it completes another group there, it merges on. In this part, a few pieces already lie on the board and five more are dealt in a fixed order: a bush, a tree, and three grasses, the last of which completes the group of grass. The round asks for one hut. No dealt piece builds it alone. It takes three merges: the new bush has to come next to two bushes, and the tree that comes from them next to two trees. The round ends when a hut is built, when all five pieces are laid without one, when a piece is laid that was not dealt, when a piece on the board is moved, or when the clock runs out.
 
@@ -44,9 +44,9 @@ The sources were found, opened, and quoted by a web search of an AI assistant (C
 
 - Score of the game: `source_score`, points for laid and for built pieces
 - Benchmark score: `benchmark_score`, our own, from 0 to 100: 100 for a hut, else 8 for each dealt piece laid and 20 for each merge, at most 90
-- Start of a level: six pieces lie on the board, five on the tray, three on the supply shelf, and the robot stands in the middle of the room. Nothing counts before the start button is pressed, but the clock runs
+- Start of a level: six pieces lie on the board, five on the tray, three on the supply shelf, and the robot stands in the middle of the room. Nothing counts before the start button is pressed, but the clock runs. A piece that already stands in a free cell when the button is pressed counts as laid then, dealt or not, with no need to lift it again
 - The level is completed when: a hut is built
-- The level is lost when: all five pieces are laid and no hut was built, a piece is laid that was not dealt, or a piece on the board is moved
+- The level is lost when: all five pieces are laid and no hut was built, a piece is laid that was not dealt, or a piece on the board is moved. The round ends as a timeout when the clock reaches 600 s
 - Time limit: 600 s, which we added
 
 ## Other characters

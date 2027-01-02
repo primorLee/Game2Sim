@@ -44,9 +44,9 @@ The sources were found, opened, and quoted by a web search of an AI assistant (C
 
 - Score of the game: `source_score`, points for laid and for built pieces
 - Benchmark score: `benchmark_score`, our own, from 0 to 100: 100 for a hut, else 8 for each dealt piece laid and 20 for each merge, at most 90
-- Start of a level: six pieces lie on the board, five on the tray, three on the supply shelf, and the robot stands in the middle of the room. Nothing counts before the start button is pressed, but the clock runs
+- Start of a level: six pieces lie on the board, five on the tray, three on the supply shelf, and the robot stands in the middle of the room. Nothing counts before the start button is pressed, but the clock runs. A piece that already stands in a free cell when the button is pressed counts as laid then, dealt or not, with no need to lift it again
 - The level is completed when: a hut is built
-- The level is lost when: all five pieces are laid and no hut was built, a piece is laid that was not dealt, or a piece on the board is moved
+- The level is lost when: all five pieces are laid and no hut was built, a piece is laid that was not dealt, or a piece on the board is moved. The round ends as a timeout when the clock reaches 600 s
 - Time limit: 600 s, which we added
 
 ## Other characters

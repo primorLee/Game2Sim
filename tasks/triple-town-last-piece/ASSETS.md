@@ -16,4 +16,8 @@ The base of the robot is drawn as a box of the size of a Clearpath Ridgeback, 0.
 python env/fetch_assets.py     # run in the task folder. Downloads the robot of env/robot.py at the fixed commit and checks every file against its SHA-256 in env/assets.json
 ```
 
-The textures need no download. Rendering makes them. The videos and the recordings of every seed are in a Hugging Face dataset, see the README.
+The textures need no download. Rendering makes them. The videos, the pictures, and the recordings of every seed of all three robots are in the Hugging Face dataset [HanyueShen/triple-town-last-piece](https://huggingface.co/datasets/HanyueShen/triple-town-last-piece), tag `v2`, under Apache-2.0 like the task. The recordings of the Panda are in `recordings/`, those of the UR5e and the Gen3 in `ur5e/recordings/` and `gen3/recordings/`:
+
+```bash
+hf download HanyueShen/triple-town-last-piece --repo-type dataset --revision v2 --local-dir hf-triple-town
+```
