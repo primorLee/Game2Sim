@@ -1,0 +1,33 @@
+{"t": 0.0, "event": "reset", "score": 0}
+{"t": 3.76, "event": "lead_connected", "score": 1}
+{"t": 7.28, "event": "grip_change", "score": 1, "object": "battery"}
+{"t": 12.38, "event": "near_without_contact", "score": 1, "dock": 0}
+{"t": 12.4, "event": "grip_change", "score": 1, "object": ""}
+{"t": 12.54, "event": "battery_connection", "score": 2, "dock": 0}
+{"t": 16.23, "event": "grip_change", "score": 2, "object": "bulb1"}
+{"t": 20.5, "event": "grip_change", "score": 2, "object": ""}
+{"t": 20.64, "event": "socket_seated", "score": 3, "socket": 1}
+{"t": 23.72, "event": "grip_change", "score": 3, "object": "bulb2"}
+{"t": 27.99, "event": "grip_change", "score": 3, "object": ""}
+{"t": 28.13, "event": "socket_seated", "score": 4, "socket": 2}
+{"t": 31.13, "event": "grip_change", "score": 4, "object": "bulb3"}
+{"t": 35.41, "event": "grip_change", "score": 4, "object": ""}
+{"t": 35.53, "event": "socket_seated", "score": 5, "socket": 3}
+{"t": 38.47, "event": "grip_change", "score": 5, "object": "bulb4"}
+{"t": 42.75, "event": "grip_change", "score": 5, "object": ""}
+{"t": 42.88, "event": "socket_seated", "score": 6, "socket": 4}
+{"t": 45.77, "event": "grip_change", "score": 6, "object": "bulb5"}
+{"t": 50.05, "event": "grip_change", "score": 6, "object": ""}
+{"t": 50.18, "event": "socket_seated", "score": 7, "socket": 5}
+{"t": 54.3, "event": "switch_closed", "score": 7}
+{"t": 54.3, "event": "lights_dimmed", "score": 7, "demand": 8, "capacity": 5}
+{"t": 54.3, "event": "lamp_on", "score": 8, "lamp": 1}
+{"t": 54.3, "event": "lamp_on", "score": 8, "lamp": 2}
+{"t": 54.3, "event": "lamp_on", "score": 8, "lamp": 3}
+{"t": 54.3, "event": "lamp_on", "score": 8, "lamp": 4}
+{"t": 54.3, "event": "lamp_on", "score": 8, "lamp": 5}
+{"t": 60.06, "event": "isolator_closed", "score": 8}
+{"t": 60.06, "event": "load_restored", "score": 8, "demand": 5}
+{"t": 66.3, "event": "sunset", "score": 9}
+{"t": 66.3, "event": "night_watch", "score": 9}
+{"t": 71.3, "event": "success", "score": 10, "reason": "five lamps stayed on after dusk"}

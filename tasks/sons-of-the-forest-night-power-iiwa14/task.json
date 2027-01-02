@@ -1,0 +1,49 @@
+{
+  "id": "sons-of-the-forest-night-power-iiwa14",
+  "game": "Sons of the Forest",
+  "part": "Keep five camp lamps on after sunset",
+  "ability": "Understanding mechanisms",
+  "robot": {
+    "base": "fixed",
+    "hand": "gripper",
+    "model": "KUKA LBR iiwa 14",
+    "robots": 1
+  },
+  "simulator": "MuJoCo 3.3.7",
+  "trial": "env.trial:run",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "plans": {
+    "win": "win",
+    "lose": "lose",
+    "shortcut": "shortcut"
+  },
+  "tested_rule": "sunset",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "part_lost",
+    "unseated_test"
+  ],
+  "on_github": {
+    "python": "3.13",
+    "setup": [
+      "pip install -r env/requirements.txt"
+    ]
+  }
+}
