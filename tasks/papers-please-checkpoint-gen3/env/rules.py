@@ -17,6 +17,7 @@ NUMBERS = {
     "shift_s": (None, 480.0, "s", "own choice: the booth closes after 480 s of simulated time"),
     "next_after_s": (None, 1.0, "s", "own choice: the next entrant slides the passport in 1 s after the last one left"),
     "entrants": (None, 6, "entrants", "own choice: six entrants per shift"),
+    "day_costs": (30, 30, "credits", "after the game: rent 20, food 5, and heat 5 are paid from the day's wages at the end of a day (from the game as we know it, not checked in a source)"),
 }
 # rules that can be switched off, each with one line on what it does
 RULES = {
@@ -26,6 +27,7 @@ RULES = {
     "needs_stamp": "a passport handed back without a stamp is a citation. Off: it counts as the right decision",
     "penalty_fails_shift": "own: the first citation that costs credits ends the shift as failed. Off: the shift goes on",
     "booth_closes": "own: the shift ends when shift_s has passed. Off: no clock",
+    "day_costs": "the wages of the shift have to cover the day's costs (rent, food, heat), or the shift fails. Off: any wages complete it",
 }
 SCORED = ("processed_correctly",)   # one scored sub-goal per entrant processed correctly
 
@@ -135,6 +137,10 @@ class Game:
                 self.end("shift_failed", why="a citation with a penalty: the third wrong decision of the shift")
                 return
         if len(self.done) >= len(self.entrants):
+            if self.credits < self.number["day_costs"] and "day_costs" not in self.off:
+                self.end("costs_not_covered", why="the wages of the shift do not cover the day's costs", credits=self.credits,
+                         costs=self.number["day_costs"], citations=self.citations)
+                return
             self.end("shift_complete", completed=True, credits=self.credits, citations=self.citations)
 
     def _why(self, e, given, right):

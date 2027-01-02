@@ -134,3 +134,13 @@ def lose(task):
 def shortcut(task):
     """Presses both stamps on every passport, so that one of them is always right, and reads nothing."""
     shift(task, lambda hud, doc: ["approve", "deny"])
+
+
+def deny_all(task):
+    """Tried as a shortcut, not in the table: deny every entrant without reading anything."""
+    shift(task, lambda hud, doc: ["deny"])
+
+
+def by_expiry_only(task):
+    """Tried as a shortcut, not in the table: deny expired passports, ignore the bulletin."""
+    shift(task, lambda hud, doc: ["deny"] if expired(doc["expires"], hud["date"]) else ["approve"])

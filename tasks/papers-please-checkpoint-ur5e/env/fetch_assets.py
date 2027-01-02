@@ -1,6 +1,6 @@
 """Downloads what the task needs and does not hold: the robot of env/robot.py from MuJoCo Menagerie, and, with --look, textures.
 
-    python env/fetch_assets.py            the robot, needed for every trial (34 MB)
+    python env/fetch_assets.py            the arm and the 2F-85, needed for every trial
     python env/fetch_assets.py --look     also the CC0 textures for the videos (about 10 MB)
 
 Files go into downloads/, which git ignores. Each file is checked against its SHA-256 in env/assets.json,

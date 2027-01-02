@@ -37,6 +37,17 @@ class Rules(unittest.TestCase):
             self.assertEqual(g.reason, "shift_failed")
             self.assertEqual(g.citations, 3)
 
+    def test_deny_all_and_expiry_only_do_not_cover_the_day(self):
+        """Denying everybody, or ignoring the bulletin, costs only warnings, but the wages fall short of the day's costs."""
+        deny_all = lambda hud, doc: ["deny"]
+        expiry_only = lambda hud, doc: ["deny"] if expired(doc["expires"], hud["date"]) else ["approve"]
+        for seed in range(16):
+            for decide in (deny_all, expiry_only):
+                g = shift(seed, decide)
+                self.assertFalse(g.completed, seed)
+                self.assertEqual(g.reason, "costs_not_covered", seed)
+                self.assertTrue(shift(seed, decide, off=("day_costs",)).completed, seed)
+
     def test_lose_completes_without_the_expiry_rule(self):
         for seed in range(16):
             self.assertTrue(shift(seed, by_nationality_only, off=("expired_denied",)).completed)
