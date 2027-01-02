@@ -106,6 +106,8 @@ def face_at(up, round_):
     px += bump(0.031, 0.027, 0.022, 0.009, 0.006) + bump(-0.031, 0.027, 0.022, 0.009, 0.006)  # the brows
     px -= bump(0.031, 0.008, 0.015, 0.011, 0.010) + bump(-0.031, 0.008, 0.015, 0.011, 0.010)  # the sockets of the eyes
     px += bump(0.038, -0.022, 0.018, 0.018, 0.005) + bump(-0.038, -0.022, 0.018, 0.018, 0.005)  # the cheeks
+    px += bump(0, -0.0405, 0.020, 0.0045, 0.0050) + bump(0, -0.0530, 0.017, 0.0055, 0.0060) + bump(0, -0.082, 0.018, 0.015, 0.006)  # the lips and the chin
+    px -= bump(0, -0.0465, 0.022, 0.0022, 0.0030) + bump(0, -0.0670, 0.016, 0.0060, 0.0030)  # where the mouth closes, and the dent below it
     return px, py, pz
 
 
@@ -148,7 +150,7 @@ def figure(shapes, arms, number):
     _, kind, _, _, glasses = LOOKS[number]
     coat, scarf, skin, dark = shapes["coat"], shapes["scarf"], shapes["skin"], shapes["dark"]
     size = 1.0 + 0.05 * math.sin(2.1 * number)  # how broad
-    body = [(0.46, 0.235, 0.175, 0.0), (0.75, 0.222, 0.165, 0.0), (1.02, 0.205, 0.150, 0.0), (1.22, 0.210, 0.148, 0.0), (1.37, 0.218, 0.130, -0.004), (1.445, 0.180, 0.108, -0.010), (1.49, 0.095, 0.080, -0.006), (1.53, 0.070, 0.070, 0.0)]
+    body = [(0.46, 0.235, 0.175, 0.0), (0.75, 0.222, 0.165, 0.0), (1.02, 0.205, 0.150, 0.0), (1.22, 0.206, 0.146, 0.0), (1.33, 0.212, 0.132, -0.004), (1.400, 0.214, 0.114, -0.008), (1.440, 0.178, 0.100, -0.010), (1.470, 0.122, 0.088, -0.008), (1.53, 0.070, 0.070, 0.0)]
     coat.skin(rings(finer([(z, size * w, size * d, f) for z, w, d, f in body]), 48, 0.045, number), closed=True)
     x = lambda z: float(np.interp(z, [b[0] for b in body], [size * b[2] for b in body]))
     edge = [(x(z) + 0.004, 0.012, z) for z in np.linspace(0.47, 1.40, 24)]
@@ -159,13 +161,26 @@ def figure(shapes, arms, number):
         coat.tube([(-0.05, side * 0.088, 1.50), (0.040, side * 0.098, 1.475), (0.115, side * 0.070, 1.40), (0.140, side * 0.030, 1.30)], [(0.030, 0.010), (0.042, 0.010), (0.040, 0.009), (0.012, 0.006)])
         dark.tube([(0, side * 0.095, 0.55), (0.005, side * 0.095, 0.30), (0, side * 0.095, 0.10)], [0.080, 0.066, 0.056])  # trousers and boots
         dark.tube([(-0.075, side * 0.10, 0.05), (-0.03, side * 0.10, 0.055), (0.06, side * 0.10, 0.045), (0.15, side * 0.105, 0.035), (0.175, side * 0.105, 0.03)], [(0.030, 0.045), (0.050, 0.055), (0.052, 0.045), (0.045, 0.034), (0.010, 0.010)])
-    # the head, and a scarf wound twice up to the nose
+    # the head, and a scarf wound twice up to the chin
     grid = [[(px, py, HEAD + pz) for px, py, pz in (face_at(up, t) for t in np.linspace(0, 2 * math.pi, 64, endpoint=False))] for up in np.linspace(-1.5, 1.5, 48)]
     skin.skin(grid, closed=True)
-    for high, r, thick in ((1.515, 0.098, 0.030), (1.552, 0.100, 0.028)):
+    for high, r, thick in ((1.492, 0.100, 0.022), (1.528, 0.098, 0.020)):
         turn = [((r + 0.012 * math.cos(t)) * math.cos(t) - 0.004, 0.92 * r * math.sin(t), high + 0.010 * math.cos(t + high * 40)) for t in np.linspace(math.pi, 3 * math.pi, 41)]
-        scarf.tube(turn, [(0.020 + 0.003 * math.sin(3 * t), thick + 0.004 * math.sin(5 * t)) for t in np.linspace(math.pi, 3 * math.pi, 41)], 12)
-    scarf.tube([(0.112, 0.045, 1.52), (0.150, 0.055, 1.42), (0.163, 0.060, 1.30), (0.160, 0.060, 1.16)], [(0.030, 0.016), (0.042, 0.012), (0.046, 0.010), (0.046, 0.007)], 12)
+        scarf.tube(turn, [(0.027 + 0.003 * math.sin(3 * t), thick + 0.004 * math.sin(5 * t)) for t in np.linspace(math.pi, 3 * math.pi, 41)], 12)
+    scarf.tube([(0.108, 0.045, 1.50), (0.148, 0.055, 1.41), (0.163, 0.060, 1.30), (0.160, 0.060, 1.16)], [(0.030, 0.016), (0.042, 0.012), (0.046, 0.010), (0.046, 0.007)], 12)
+    if kind == "cap":  # short hair from the temples to the neck, a little wider than the head there and hidden inside it in front
+        rows = []
+        for up in np.linspace(-0.40, 0.55, 10):
+            behind = [max(0.0, min(1.0, (t_ - 1.50 + 0.5 * min(0.0, up)) / 0.16)) for t_ in (min(t, 2 * math.pi - t) for t in np.linspace(0, 2 * math.pi, 64, endpoint=False))]
+            rows.append([(px * k, py * k, HEAD + pz) for (px, py, pz), k in ((face_at(up, t), 0.95 + 0.085 * b * min(1.0, 5 * (up + 0.40))) for t, b in zip(np.linspace(0, 2 * math.pi, 64, endpoint=False), behind))])
+        dark.skin(rows, closed=True)
+    line = [np.array(face_at(math.asin(-0.0465 / 0.118), math.asin(y / 0.076 / 0.92))) + (0.0002, 0, HEAD - 0.0015 * (y / 0.02) ** 2) for y in np.linspace(-0.021, 0.021, 13)]
+    dark.tube(line, [0.0004 + 0.0009 * math.cos(1.5 * y) for y in np.linspace(-1, 1, 13)], 8)  # the closed mouth
+    for side in (-1, 1):
+        nostril = np.array(face_at(math.asin(-0.0285 / 0.118), side * 0.085)) + (0, 0, HEAD)
+        dark.tube([nostril - (0.002, 0, 0), nostril + (0.0006, 0, 0)], [(0.0030, 0.0018), (0.0026, 0.0015)], 10)
+        if kind == "cap":  # the ears, below the cap
+            skin.tube([(-0.012, side * 0.074, HEAD + 0.022), (-0.014, side * 0.086, HEAD + 0.012), (-0.010, side * 0.086, HEAD - 0.010), (0.000, side * 0.075, HEAD - 0.026)], [(0.006, 0.010), (0.008, 0.014), (0.007, 0.012), (0.004, 0.007)], 12)
     for side in (-1, 1):  # eyes below heavy lids
         at = np.array(face_at(math.asin(0.008 / 0.118), side * 0.42)) + (0, 0, HEAD)
         at[0] -= 0.008
@@ -183,12 +198,12 @@ def figure(shapes, arms, number):
     if glasses:
         shapes["wire"].tube([(0.103, y, HEAD + 0.010 + 0.004 * math.cos(y * 150)) for y in np.linspace(-0.010, 0.010, 7)], [0.0014] * 7, 8)
     head_cover(shapes, kind)
-    for (cloth, glove), ways in zip(arms, ((((0.0, 0.205, 1.395), (0.0, 0.244, 1.30), (0.015, 0.268, 1.10), (0.055, 0.266, 0.93), (0.075, 0.260, 0.86)), (0.085, 0.257, 0.83), (0.105, 0.250, 0.74)),
-                                           (((0.0, 0.205, 1.395), (0.0, 0.244, 1.30), (0.020, 0.262, 1.12), (0.130, 0.205, 1.035), (0.215, 0.165, 1.015)), (0.235, 0.150, 1.01), (0.300, 0.090, 0.992)))):
+    for (cloth, glove), ways in zip(arms, ((((-0.006, 0.168, 1.398), (-0.004, 0.222, 1.345), (0.012, 0.248, 1.12), (0.052, 0.252, 0.93), (0.075, 0.250, 0.86)), (0.085, 0.257, 0.83), (0.105, 0.250, 0.74)),
+                                           (((-0.006, 0.168, 1.398), (-0.004, 0.222, 1.345), (0.018, 0.246, 1.12), (0.130, 0.198, 1.035), (0.215, 0.165, 1.015)), (0.235, 0.150, 1.01), (0.300, 0.090, 0.992)))):
         for side in (-1, 1):
             flip = lambda p: (p[0], side * p[1], p[2])
             path = finer(ways[0], 4)
-            cloth.tube([flip(p) for p in path], [float(r) for r in np.interp(np.linspace(0, 1, len(path)), [0, 0.07, 0.25, 0.6, 1], [0.008, 0.050, 0.066, 0.056, 0.050])], 18)
+            cloth.tube([flip(p) for p in path], [float(r) for r in np.interp(np.linspace(0, 1, len(path)), [0, 0.07, 0.25, 0.6, 1], [0.040, 0.058, 0.058, 0.050, 0.046])], 18)
             a, b = np.array(flip(ways[1])), np.array(flip(ways[2]))
             glove.tube([a - 0.3 * (b - a), a, a + 0.35 * (b - a), a + 0.75 * (b - a), b, b + 0.06 * (b - a)], [0.034, 0.036, (0.046, 0.028), (0.044, 0.024), (0.030, 0.018), (0.004, 0.004)], 14)
             thumb = a + 0.2 * (b - a)
