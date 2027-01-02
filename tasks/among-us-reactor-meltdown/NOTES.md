@@ -60,3 +60,4 @@ In 48 rounds of the winning plan, the slowest took 220 s, the reactor was saved 
 - **Robots blocked each other at doors,** and one round took 262 s. Green and yellow now leave the doors to the crew and stand aside. Letting the follower back up made it worse: 7 touches in 24 rounds instead of none.
 - **With the impostor rule off,** the impostor stood beside its victim and blocked the way to the reactor. It now goes away when nothing happens.
 - **Furniture** stopped a robot, because it only kept away from walls. Now it keeps away from both.
+- **The pair waited for each other for ever,** if the alarm found red exactly in a door. Blue thought that both had arrived, and red did not. We found this with TIAGo, and repaired it in both folders before the final table.
