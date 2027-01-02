@@ -16,9 +16,11 @@ The base is original procedural geometry in env/mobile.py. The nominal wheel rad
 
 ## Optional evidence
 
-[Full win recordings](https://github.com/AetherNoah/Game2Sim/tree/6c0250576e8c4c302bde145574e4bc03a163367b/evidence/terraria-pine-homestead-gen3) and [films](https://github.com/AetherNoah/Game2Sim/tree/13cbb3d5e037282ec75d9ea05dc71090be1ef426/media/terraria-pine-homestead-gen3) are hosted separately on the author's GitHub fork. They are not needed to run the simulator. Download a seed by replacing 0 with the wanted seed in the following commands.
+[Full win recordings](https://github.com/AetherNoah/Game2Sim/tree/93de0da934927a59ea81089874bd1d11c7159395/evidence/terraria-pine-homestead-gen3) and [films](https://github.com/AetherNoah/Game2Sim/tree/13cbb3d5e037282ec75d9ea05dc71090be1ef426/media/terraria-pine-homestead-gen3) are hosted separately on the author's GitHub fork. They are not needed to run the simulator. Download a seed by replacing 0 with the wanted seed in the following commands.
 
 ```sh
 python -c "from pathlib import Path; Path('recordings').mkdir(exist_ok=True)"
-curl -fL https://raw.githubusercontent.com/AetherNoah/Game2Sim/6c0250576e8c4c302bde145574e4bc03a163367b/evidence/terraria-pine-homestead-gen3/win-0.npz -o recordings/win-0.npz
+curl -fL https://raw.githubusercontent.com/AetherNoah/Game2Sim/93de0da934927a59ea81089874bd1d11c7159395/evidence/terraria-pine-homestead-gen3/win-0.npz -o recordings/win-0.npz
 ```
+
+The simulator records at 50 Hz plus event frames. Seeds 0–3 retain the original double-precision archives. For seeds 4–15 the download retains 25 Hz plus every event boundary and the last frame. It stores joint positions, velocities and controls as float32. Contacts, progress and event counts follow the retained frames. Timestamps, start data and event details are preserved. Replaying with PINE_RECORDINGS set writes the original 50 Hz data locally.

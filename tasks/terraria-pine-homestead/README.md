@@ -22,27 +22,32 @@ From this folder with Python 3.10
 ```sh
 python -m pip install -r env/requirements.txt
 python -m unittest discover -s tests -t .
+python ../../skills/game2sim/scripts/run_trials.py . --try nothing
 python ../../skills/game2sim/scripts/run_trials.py . --replay --only win --seeds 0
 python ../../skills/game2sim/scripts/check_task.py . --strict
 python -c "import os; os.environ['PINE_RECORDINGS']='recordings'; from env.trial import run; run('reuse', 0)"
 python film.py win
 ```
 
-For the full matrix, omit --only and --seeds. Set PINE_RECORDINGS to an output folder to write the full NPZ telemetry including contacts, velocities and controls. The linked archive includes a full-precision winning trajectory for every seed. To reproduce a full-precision film supply the full archive with python film.py win --source path/to/win-0.npz. The simulator API is env.trial.Trial(seed), read('wrist') for RGB and tool(*command) for each action from policies.plans.sequence('reuse'). Close the renderer after use.
+The 16 seeds (0–15) select 16 distinct permutations of the stock positions. Each arm uses the same starts. The four measured conditions give 64 rows per arm. For the full matrix, omit --only and --seeds from the replay command.
 
-[Full recordings by seed](https://github.com/AetherNoah/Game2Sim/tree/6c0250576e8c4c302bde145574e4bc03a163367b/evidence/terraria-pine-homestead) · [Development notes](NOTES.md)
+The extra Replay probe `nothing` holds the reset targets without issuing any task command. Seed 0 reached the 490 s timeout with zero installations, score 0 and all 57 wood remaining. The only event was timeout. It is separate from the `shortcut` plan, which requests an immediate inspection. Unknown plan names raise an error.
+
+Set PINE_RECORDINGS to an output folder to write the full NPZ telemetry including contacts, velocities and controls. The linked archive includes a full winning episode for every seed. See ASSETS.md for sampling rates. Render a saved episode with `python film.py win --source path/to/win-0.npz`. The simulator API is env.trial.Trial(seed), read('wrist') for RGB and tool(*command) for each action from policies.plans.sequence('reuse'). Close the renderer after use.
+
+[Full recordings by seed](https://github.com/AetherNoah/Game2Sim/tree/93de0da934927a59ea81089874bd1d11c7159395/evidence/terraria-pine-homestead) · [Development notes](NOTES.md)
 
 ## Results
 
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `reuse` | 4/4 | 0 | 360.71 | 1 | 24 |
-| Losing plan | `extra_table` | 0/4 | 0 | 326.38 | 0 | 22 |
-| Losing plan, tested rule off | `extra_table` | 4/4 | 0 | 369 | 1 | 25 |
-| Shortcut | `shortcut` | 0/4 | 0 | 1.95 | 0 | 0 |
+| Winning plan | `reuse` | 16/16 | 0 | 361.02 | 1 | 24 |
+| Losing plan | `extra_table` | 0/16 | 0 | 326.69 | 0 | 22 |
+| Losing plan, tested rule off | `extra_table` | 16/16 | 0 | 369.31 | 1 | 25 |
+| Shortcut | `shortcut` | 0/16 | 0 | 1.95 | 0 | 0 |
 <!-- /results -->
 
 ## Work record
 
-AetherNoah directed this iteration. Codex implemented and tested the simulation and prepared the recordings. The original crafting theme is adapted to a miniature physical assembly task. The revised scope starts with milled stock and ends at a lit cabin. It omits harvesting, NPCs and the game client. The trial table names [the measured code](https://github.com/AetherNoah/Game2Sim/commit/aa3ea4c4ace74f822291982aec47987710e486e5).
+AetherNoah directed this iteration. Codex implemented and tested the simulation and prepared the recordings. The original crafting theme is adapted to a miniature physical assembly task. The revised scope starts with milled stock and ends at a lit cabin. It omits harvesting, NPCs and the game client. The trial table records the commit active at the start of each trial. All rows match the task code at [the final measurement revision](https://github.com/AetherNoah/Game2Sim/commit/d6b05232a7d5e89753e8cd890e1786eb59cf58ae).

@@ -1,0 +1,188 @@
+{"t": 0.0, "event": "command", "tool": "transfer", "item": "base0"}
+{"t": 1.18, "event": "drive", "item": "base0", "loaded": false, "target": -1.1}
+{"t": 5.0, "event": "dock", "item": "base0", "loaded": false, "base": [0.00023751722043082723, -1.09995870772142, -0.00010490439695491388], "cargo": [0.63, -1.1, 0.12772435527767498]}
+{"t": 7.18, "event": "lift", "item": "base0", "wood": 55, "gel": 1}
+{"t": 7.89, "event": "drive", "item": "base0", "loaded": true, "target": 0.0}
+{"t": 11.71, "event": "dock", "item": "base0", "loaded": true, "base": [0.00037006451283848465, -4.128828769414453e-05, -0.00010522013782149801], "cargo": [0.6302614397927468, -2.6836136694907965e-05, 0.23538180890999544]}
+{"t": 14.82, "event": "install", "item": "base0"}
+{"t": 15.93, "event": "command", "tool": "transfer", "item": "base1"}
+{"t": 17.11, "event": "drive", "item": "base1", "loaded": false, "target": -1.1}
+{"t": 20.93, "event": "dock", "item": "base1", "loaded": false, "base": [0.0004906241612394339, -1.0999585732130384, -0.0001048835432358247], "cargo": [0.630005693156495, -1.0999997982375358, 0.09579464434124867]}
+{"t": 23.08, "event": "lift", "item": "base1", "wood": 53, "gel": 1}
+{"t": 23.82, "event": "drive", "item": "base1", "loaded": true, "target": 0.0}
+{"t": 27.64, "event": "dock", "item": "base1", "loaded": true, "base": [0.0007921217618664436, -4.117531579721607e-05, -0.0001052129426818029], "cargo": [0.6305339900855111, -0.00011612976889972682, 0.2354287985193771]}
+{"t": 30.76, "event": "install", "item": "base1"}
+{"t": 31.86, "event": "command", "tool": "transfer", "item": "base2"}
+{"t": 33.04, "event": "drive", "item": "base2", "loaded": false, "target": -1.1}
+{"t": 36.86, "event": "dock", "item": "base2", "loaded": false, "base": [0.0008914752175523717, -1.0999585426663219, -0.00010487105241932893], "cargo": [0.6300162812398276, -1.1000062644028372, 0.06385766715898461]}
+{"t": 38.98, "event": "lift", "item": "base2", "wood": 51, "gel": 1}
+{"t": 39.75, "event": "drive", "item": "base2", "loaded": true, "target": 0.0}
+{"t": 43.57, "event": "dock", "item": "base2", "loaded": true, "base": [0.0012324891575292423, -4.11497537974385e-05, -0.00010520154084854948], "cargo": [0.6307004792292172, -0.00013646982643738569, 0.23549307748764983]}
+{"t": 46.7, "event": "install", "item": "base2"}
+{"t": 47.79, "event": "command", "tool": "transfer", "item": "base3"}
+{"t": 48.97, "event": "drive", "item": "base3", "loaded": false, "target": -1.1}
+{"t": 52.79, "event": "dock", "item": "base3", "loaded": false, "base": [0.0014248912450310258, -1.0999586002803896, -0.00010485834415899718], "cargo": [0.6300257426316852, -1.1000184607731118, 0.03191314471086714]}
+{"t": 54.89, "event": "lift", "item": "base3", "wood": 49, "gel": 1}
+{"t": 55.68, "event": "drive", "item": "base3", "loaded": true, "target": 0.0}
+{"t": 59.5, "event": "dock", "item": "base3", "loaded": true, "base": [0.0016962023716751776, -4.119818425591226e-05, -0.00010518635666571613], "cargo": [0.6307711637542393, -9.816767548228611e-05, 0.23556507294334467]}
+{"t": 62.62, "event": "install", "item": "base3"}
+{"t": 63.72, "event": "command", "tool": "transfer", "item": "base4"}
+{"t": 64.9, "event": "drive", "item": "base4", "loaded": false, "target": -1.1}
+{"t": 68.72, "event": "dock", "item": "base4", "loaded": false, "base": [0.0020524537229275053, -1.0999587176920973, -0.00010484550108558928], "cargo": [0.6300290373702535, -1.1000189066239785, -3.92748398443392e-05]}
+{"t": 70.8, "event": "lift", "item": "base4", "wood": 47, "gel": 1}
+{"t": 71.61, "event": "drive", "item": "base4", "loaded": true, "target": 0.0}
+{"t": 75.43, "event": "dock", "item": "base4", "loaded": true, "base": [0.0021805410235748914, -4.129670406769369e-05, -0.00010516847785077382], "cargo": [0.6307772173863128, -2.0429550528908302e-05, 0.23565359512425144]}
+{"t": 78.55, "event": "install", "item": "base4"}
+{"t": 79.65, "event": "command", "tool": "transfer", "item": "bench"}
+{"t": 82.9, "event": "lift", "item": "bench", "wood": 37, "gel": 1}
+{"t": 89.1, "event": "command", "tool": "push", "item": null}
+{"t": 92.15, "event": "remove", "item": "base1"}
+{"t": 92.26, "event": "remove", "item": "base2"}
+{"t": 92.38, "event": "install", "item": "base2"}
+{"t": 92.41, "event": "install", "item": "base1"}
+{"t": 92.85, "event": "push"}
+{"t": 92.85, "event": "install", "item": "bench"}
+{"t": 93.16, "event": "command", "tool": "transfer", "item": "table"}
+{"t": 96.42, "event": "lift", "item": "table", "wood": 29, "gel": 1}
+{"t": 100.4, "event": "install", "item": "table"}
+{"t": 101.45, "event": "command", "tool": "transfer", "item": "rear0"}
+{"t": 102.63, "event": "drive", "item": "rear0", "loaded": false, "target": -1.1}
+{"t": 106.45, "event": "dock", "item": "rear0", "loaded": false, "base": [0.002616673373705593, -1.0999586610564187, -9.77430166041426e-05], "cargo": [0.311, -0.6920000000000002, 0.10779464434135748]}
+{"t": 108.61, "event": "lift", "item": "rear0", "wood": 27, "gel": 1}
+{"t": 109.34, "event": "drive", "item": "rear0", "loaded": true, "target": 0.0}
+{"t": 113.16, "event": "dock", "item": "rear0", "loaded": true, "base": [0.0028081544138321216, -4.124986280724447e-05, -9.79746133436789e-05], "cargo": [0.3112406068556049, 0.4073079506534481, 0.23521202861958623]}
+{"t": 116.29, "event": "install", "item": "rear0"}
+{"t": 117.38, "event": "command", "tool": "transfer", "item": "rear1"}
+{"t": 118.56, "event": "drive", "item": "rear1", "loaded": false, "target": -1.1}
+{"t": 122.38, "event": "dock", "item": "rear1", "loaded": false, "base": [0.002896787422600026, -1.0999585791924367, -9.773061640816977e-05], "cargo": [0.3110009853617449, -0.6919952835750818, 0.07185766716041807]}
+{"t": 124.5, "event": "lift", "item": "rear1", "wood": 25, "gel": 1}
+{"t": 125.27, "event": "drive", "item": "rear1", "loaded": true, "target": 0.0}
+{"t": 129.09, "event": "dock", "item": "rear1", "loaded": true, "base": [0.003243814260940438, -4.114172445273319e-05, -9.796672900599212e-05], "cargo": [0.31147284259285973, 0.407371880460267, 0.2355290785210541]}
+{"t": 132.23, "event": "install", "item": "rear1"}
+{"t": 133.31, "event": "command", "tool": "transfer", "item": "rear2"}
+{"t": 134.49, "event": "drive", "item": "rear2", "loaded": false, "target": -1.1}
+{"t": 138.31, "event": "dock", "item": "rear2", "loaded": false, "base": [0.0031547932887886288, -1.0999584924760497, -9.772136751448652e-05], "cargo": [0.3110171388731442, -0.6919901983393417, 0.03591314470106505]}
+{"t": 140.4, "event": "lift", "item": "rear2", "wood": 23, "gel": 1}
+{"t": 141.2, "event": "drive", "item": "rear2", "loaded": true, "target": 0.0}
+{"t": 145.02, "event": "dock", "item": "rear2", "loaded": true, "base": [0.003670955790418442, -4.1028446000236364e-05, -9.795920729259726e-05], "cargo": [0.31170705480337035, 0.4074274931359462, 0.23580067840682822]}
+{"t": 148.15, "event": "install", "item": "rear2"}
+{"t": 149.24, "event": "command", "tool": "transfer", "item": "rear3"}
+{"t": 150.42, "event": "drive", "item": "rear3", "loaded": false, "target": -1.1}
+{"t": 154.24, "event": "dock", "item": "rear3", "loaded": false, "base": [0.0034186262835723884, -1.0999584018054935, -9.771153597802378e-05], "cargo": [0.3110446428057352, -0.6919821801044516, -3.927483984433741e-05]}
+{"t": 156.31, "event": "lift", "item": "rear3", "wood": 21, "gel": 1}
+{"t": 157.13, "event": "drive", "item": "rear3", "loaded": true, "target": 0.0}
+{"t": 160.95, "event": "dock", "item": "rear3", "loaded": true, "base": [0.004114372026943693, -4.0906910767365846e-05, -9.795154122360781e-05], "cargo": [0.31194431781726256, 0.40750703253773546, 0.2361838467303374]}
+{"t": 164.08, "event": "install", "item": "rear3"}
+{"t": 165.17, "event": "command", "tool": "transfer", "item": "chair"}
+{"t": 168.41, "event": "lift", "item": "chair", "wood": 17, "gel": 1}
+{"t": 172.44, "event": "install", "item": "chair"}
+{"t": 173.46, "event": "command", "tool": "transfer", "item": "door"}
+{"t": 176.72, "event": "lift", "item": "door", "wood": 11, "gel": 1}
+{"t": 180.1, "event": "remove", "item": "rear0"}
+{"t": 180.1, "event": "remove", "item": "rear1"}
+{"t": 180.1, "event": "remove", "item": "rear2"}
+{"t": 180.1, "event": "remove", "item": "rear3"}
+{"t": 180.27, "event": "install", "item": "rear0"}
+{"t": 180.28, "event": "install", "item": "rear1"}
+{"t": 180.28, "event": "install", "item": "rear2"}
+{"t": 180.28, "event": "install", "item": "rear3"}
+{"t": 180.68, "event": "install", "item": "door"}
+{"t": 180.84, "event": "remove", "item": "rear3"}
+{"t": 180.89, "event": "remove", "item": "rear1"}
+{"t": 180.89, "event": "remove", "item": "rear2"}
+{"t": 180.9, "event": "remove", "item": "rear0"}
+{"t": 181.06, "event": "install", "item": "rear0"}
+{"t": 181.06, "event": "install", "item": "rear1"}
+{"t": 181.13, "event": "install", "item": "rear2"}
+{"t": 181.13, "event": "install", "item": "rear3"}
+{"t": 181.75, "event": "command", "tool": "transfer", "item": "torch"}
+{"t": 185.09, "event": "lift", "item": "torch", "wood": 10, "gel": 0}
+{"t": 188.96, "event": "install", "item": "torch"}
+{"t": 190.04, "event": "command", "tool": "ignite", "item": null}
+{"t": 191.59, "event": "ignite", "travel_mm": 2.987}
+{"t": 191.94, "event": "remove", "item": "torch"}
+{"t": 192.08, "event": "install", "item": "torch"}
+{"t": 192.69, "event": "command", "tool": "transfer", "item": "left0"}
+{"t": 193.87, "event": "drive", "item": "left0", "loaded": false, "target": -1.1}
+{"t": 197.69, "event": "dock", "item": "left0", "loaded": false, "base": [0.004680795161584979, -1.099958717985163, -0.0001047181245515154], "cargo": [0.608, -1.308, 0.10779464434135747]}
+{"t": 199.85, "event": "lift", "item": "left0", "wood": 9, "gel": 0}
+{"t": 200.58, "event": "drive", "item": "left0", "loaded": true, "target": 0.0}
+{"t": 204.4, "event": "dock", "item": "left0", "loaded": true, "base": [0.004818916216453535, -4.128113657604257e-05, -0.00010491781062109443], "cargo": [0.6084015244812878, -0.20801769777201795, 0.23549501364514208]}
+{"t": 207.13, "event": "remove", "item": "bench"}
+{"t": 207.7, "event": "install", "item": "left0"}
+{"t": 207.93, "event": "install", "item": "bench"}
+{"t": 208.62, "event": "command", "tool": "transfer", "item": "right0"}
+{"t": 209.8, "event": "drive", "item": "right0", "loaded": false, "target": -1.1}
+{"t": 213.62, "event": "dock", "item": "right0", "loaded": false, "base": [0.0049340662805187775, -1.0999586169185862, -0.00010447665884909345], "cargo": [0.608, -0.8920000000000001, 0.10779464434135747]}
+{"t": 215.78, "event": "lift", "item": "right0", "wood": 8, "gel": 0}
+{"t": 216.51, "event": "drive", "item": "right0", "loaded": true, "target": 0.0}
+{"t": 220.33, "event": "dock", "item": "right0", "loaded": true, "base": [0.005190533698412344, -4.1198022435100206e-05, -0.0001046824833265287], "cargo": [0.6085070963279043, 0.20789829491494366, 0.23550055384940088]}
+{"t": 223.5, "event": "install", "item": "right0"}
+{"t": 224.55, "event": "command", "tool": "transfer", "item": "left1"}
+{"t": 225.73, "event": "drive", "item": "left1", "loaded": false, "target": -1.1}
+{"t": 229.55, "event": "dock", "item": "left1", "loaded": false, "base": [0.005511107436759895, -1.0999587512533198, -0.00010469503600068595], "cargo": [0.608001940236772, -1.308000637157478, 0.07185766716057304]}
+{"t": 231.67, "event": "lift", "item": "left1", "wood": 7, "gel": 0}
+{"t": 232.44, "event": "drive", "item": "left1", "loaded": true, "target": 0.0}
+{"t": 236.26, "event": "dock", "item": "left1", "loaded": true, "base": [0.0056136456562473295, -4.130616585195617e-05, -0.00010489463346750609], "cargo": [0.6085316403206118, -0.2079945819335222, 0.23555290143333718]}
+{"t": 239.43, "event": "install", "item": "left1"}
+{"t": 240.48, "event": "command", "tool": "transfer", "item": "right1"}
+{"t": 241.66, "event": "drive", "item": "right1", "loaded": false, "target": -1.1}
+{"t": 245.48, "event": "dock", "item": "right1", "loaded": false, "base": [0.00575735758302325, -1.0999586474284304, -0.00010445627201991116], "cargo": [0.6080011016355286, -0.8920101454179021, 0.07185766715217422]}
+{"t": 247.6, "event": "lift", "item": "right1", "wood": 6, "gel": 0}
+{"t": 248.37, "event": "drive", "item": "right1", "loaded": true, "target": 0.0}
+{"t": 252.19, "event": "dock", "item": "right1", "loaded": true, "base": [0.0059723637078648115, -4.1226843421391364e-05, -0.00010465937804756977], "cargo": [0.6086328228118199, 0.2079166167332763, 0.23556181155831613]}
+{"t": 255.36, "event": "install", "item": "right1"}
+{"t": 256.41, "event": "command", "tool": "transfer", "item": "left2"}
+{"t": 257.59, "event": "drive", "item": "left2", "loaded": false, "target": -1.1}
+{"t": 261.41, "event": "dock", "item": "left2", "loaded": false, "base": [0.006296027414406134, -1.0999587635741872, -0.00010467504582169608], "cargo": [0.6080053960156518, -1.307996893648717, 0.03591314471399615]}
+{"t": 263.51, "event": "lift", "item": "left2", "wood": 5, "gel": 0}
+{"t": 264.3, "event": "drive", "item": "left2", "loaded": true, "target": 0.0}
+{"t": 268.12, "event": "dock", "item": "left2", "loaded": true, "base": [0.0063924003620367004, -4.131223923820479e-05, -0.00010487270890759874], "cargo": [0.6087243124855783, -0.20798441432417986, 0.2356151668189154]}
+{"t": 271.29, "event": "install", "item": "left2"}
+{"t": 272.34, "event": "command", "tool": "transfer", "item": "right2"}
+{"t": 273.52, "event": "drive", "item": "right2", "loaded": false, "target": -1.1}
+{"t": 277.34, "event": "dock", "item": "right2", "loaded": false, "base": [0.006544187906620494, -1.0999586601653666, -0.00010443601573511928], "cargo": [0.6080044357272804, -0.8920134300486388, 0.035913144709410844]}
+{"t": 279.44, "event": "lift", "item": "right2", "wood": 4, "gel": 0}
+{"t": 280.23, "event": "drive", "item": "right2", "loaded": true, "target": 0.0}
+{"t": 284.05, "event": "dock", "item": "right2", "loaded": true, "base": [0.0067391893984607935, -4.124204772852008e-05, -0.0001046372806115448], "cargo": [0.6088153859174711, 0.20792252643053097, 0.23562897298171015]}
+{"t": 287.22, "event": "install", "item": "right2"}
+{"t": 288.27, "event": "command", "tool": "transfer", "item": "left3"}
+{"t": 289.45, "event": "drive", "item": "left3", "loaded": false, "target": -1.1}
+{"t": 293.27, "event": "dock", "item": "left3", "loaded": false, "base": [0.007058408682685965, -1.0999587668033306, -0.00010465515579259121], "cargo": [0.608009226466772, -1.3079937911745565, -3.927483984433837e-05]}
+{"t": 295.35, "event": "lift", "item": "left3", "wood": 3, "gel": 0}
+{"t": 296.16, "event": "drive", "item": "left3", "loaded": true, "target": 0.0}
+{"t": 299.98, "event": "dock", "item": "left3", "loaded": true, "base": [0.007164159548323542, -4.1308827476724746e-05, -0.00010485139355372145], "cargo": [0.6089643193846864, -0.20797947014254714, 0.235686743136156]}
+{"t": 303.16, "event": "install", "item": "left3"}
+{"t": 304.2, "event": "command", "tool": "transfer", "item": "right3"}
+{"t": 305.38, "event": "drive", "item": "right3", "loaded": false, "target": -1.1}
+{"t": 309.2, "event": "dock", "item": "right3", "loaded": false, "base": [0.007313206028848571, -1.0999586623461932, -0.00010441564697870574], "cargo": [0.6080086143607644, -0.8920115959692662, -3.927483984433999e-05]}
+{"t": 311.28, "event": "lift", "item": "right3", "wood": 2, "gel": 0}
+{"t": 312.09, "event": "drive", "item": "right3", "loaded": true, "target": 0.0}
+{"t": 315.91, "event": "dock", "item": "right3", "loaded": true, "base": [0.00750005368010813, -4.1250250891867814e-05, -0.00010461566273883564], "cargo": [0.609042600025283, 0.20792123541549296, 0.23570660260123827]}
+{"t": 319.09, "event": "install", "item": "right3"}
+{"t": 320.13, "event": "command", "tool": "transfer", "item": "roof0"}
+{"t": 321.31, "event": "drive", "item": "roof0", "loaded": false, "target": -1.1}
+{"t": 325.13, "event": "dock", "item": "roof0", "loaded": false, "base": [0.007604799272229432, -1.099958674729992, -0.00010198400828327049], "cargo": [0.4569897496528421, -0.6459989390410298, 0.06985766715074064]}
+{"t": 327.25, "event": "lift", "item": "roof0", "wood": -1, "gel": 0}
+{"t": 328.02, "event": "drive", "item": "roof0", "loaded": true, "target": 0.0}
+{"t": 331.84, "event": "dock", "item": "roof0", "loaded": true, "base": [0.007831826493582366, -4.116936789590132e-05, -0.00010225956835011881], "cargo": [0.4572441132133364, 0.4539741409122937, 0.2355626654289054]}
+{"t": 334.87, "event": "remove", "item": "rear3"}
+{"t": 334.99, "event": "install", "item": "rear3"}
+{"t": 334.99, "event": "install", "item": "roof0"}
+{"t": 336.06, "event": "command", "tool": "transfer", "item": "roof1"}
+{"t": 337.24, "event": "drive", "item": "roof1", "loaded": false, "target": -1.1}
+{"t": 341.06, "event": "dock", "item": "roof1", "loaded": false, "base": [0.007765888540059134, -1.0999584545122858, -0.00010197659528914743], "cargo": [0.45702930700530386, -0.645981743891472, 0.03491314470521438]}
+{"t": 343.16, "event": "lift", "item": "roof1", "wood": -5, "gel": 0}
+{"t": 343.95, "event": "drive", "item": "roof1", "loaded": true, "target": 0.0}
+{"t": 347.77, "event": "dock", "item": "roof1", "loaded": true, "base": [0.008264381001729807, -4.098376097271923e-05, -0.0001022563452786454], "cargo": [0.4576265698935644, 0.45403327500404783, 0.23556134113745245]}
+{"t": 350.91, "event": "install", "item": "roof1"}
+{"t": 351.99, "event": "command", "tool": "transfer", "item": "roof2"}
+{"t": 353.17, "event": "drive", "item": "roof2", "loaded": false, "target": -1.1}
+{"t": 356.99, "event": "dock", "item": "roof2", "loaded": false, "base": [0.007943321736339505, -1.0999583754375477, -0.00010196897751107797], "cargo": [0.45706694948405513, -0.6459642508353954, -3.927483984433481e-05]}
+{"t": 359.07, "event": "lift", "item": "roof2", "wood": -8, "gel": 0}
+{"t": 359.88, "event": "drive", "item": "roof2", "loaded": true, "target": 0.0}
+{"t": 363.7, "event": "dock", "item": "roof2", "loaded": true, "base": [0.008532172720255488, -4.091832538543691e-05, -0.00010225282423708079], "cargo": [0.4577592378757747, 0.45409764324131136, 0.2355444089912887]}
+{"t": 366.84, "event": "install", "item": "roof2"}
+{"t": 367.92, "event": "command", "tool": "check", "item": null}
+{"t": 369.87, "event": "inspect", "missing": []}
+{"t": 369.87, "event": "built", "wood": -8}

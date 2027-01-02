@@ -29,3 +29,5 @@ Start with 57 wood and one gel. A part costs wood only on the first confirmed tw
 Transport twenty timbers separately over the 1.10 m lane. The other four required items are picked from the local fixtures. Rear and furniture operations require the bench push. Settlement requires support for 120 ms without a finger contact, less than 10 mm horizontal and 4 mm vertical error, low speed and near-upright alignment. A displaced part loses credit. The torch striker needs more than 2.8 mm travel with a finger contact.
 
 Inspection awards 1 for all 24 required installations plus push and ignition. Other outcomes score 0. The benchmark score counts every installed part including the optional table. A failed budget check, missing workbench, failed inspection or 490 s timeout ends the attempt. Seed changes permute furniture. Rule-off controls and shortcut runs use the same starts.
+
+Seeds 0–15 cover sixteen distinct stock layouts. The independent Replay probe `nothing` leaves the gripper and base at their reset targets and lets physics advance to timeout. It cannot trigger inspection or earn credit.
