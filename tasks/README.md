@@ -1,6 +1,6 @@
 # Tasks
 
-All levels of Game2Sim live here. Every accepted task has its own folder, named after its game and the part it covers, such as `powerwash-simulator-panel`.
+All levels of Game2Sim live here. Every accepted task has its own folder, named after its game and the part it covers, such as `powerwash-simulator-panel`. Every other robot of a task has one too, such as `powerwash-simulator-panel-ur5e`.
 
 | Task | From | What it tests | Robot | Simulator | Films |
 |---|---|---|---|---|---|
