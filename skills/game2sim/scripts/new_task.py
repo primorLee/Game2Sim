@@ -40,6 +40,8 @@ def main():
     asked = parser.parse_args()
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", asked.task_id):
         sys.exit("Use lowercase letters, digits, and single hyphens, such as powerwash-simulator-panel.")
+    if asked.into.exists() and not asked.into.is_dir():
+        sys.exit(f"{asked.into} is not a folder.")
     folder = asked.into / asked.task_id
     if folder.exists():
         sys.exit(f"{folder} is already there. Go on in it, or choose another ID.")
