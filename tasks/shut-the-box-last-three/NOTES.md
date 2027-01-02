@@ -6,7 +6,7 @@
 
 ## Measurements
 
-Linux, Intel Xeon Platinum 8362, Python 3.11.4, CPU physics, NVIDIA EGL for the films. The table uses commit `f0bdc2e`, digest `d850af7931`. Motion values below are sampled in the loaded simulation. They are not hardware ratings.
+Linux, Intel Xeon Platinum 8362, Python 3.11.4, CPU physics, NVIDIA EGL for the films. The table uses commit `4f8b21c`, digest `91f23608c0`. Motion values below are sampled in the loaded simulation. They are not hardware ratings.
 
 | Quantity | Measurement or setting |
 |---|---|
@@ -19,9 +19,10 @@ Linux, Intel Xeon Platinum 8362, Python 3.11.4, CPU physics, NVIDIA EGL for the 
 ## What failed and what was tested
 
 - The original submission used one arm and a single qualifying action. Its earlier measurements do not describe this board. An early worker launch also used the system Python without MuJoCo. The final jobs use an explicit virtual environment.
-- The first CI run failed on Python 3.9 because the layout check used a newer standard-library iterator. A portable adjacent-lane check fixed it. All 240 rerun state files matched byte for byte.
+- The first CI run failed on Python 3.9 because the layout check used a newer standard-library iterator. A portable adjacent-lane check fixed it. At that stage all 240 rerun state files matched byte for byte. The later contact changes required fresh state files.
 - In development, a single sweep could jam against the face. Raising it too far missed the hinge stroke on UR5e. Two waypoints keep the finger near the moving edge. Brief separation and renewed contact on the falling tile made a continuous-contact test reject real flips. The detector now requires repeated contact through the sweep, a contact beyond the upright threshold and a stable released rack.
 - Tests disable each of press, flip and pull in turn. Each missing stroke leaves penalty 45 and reports a distinct failure. The idle plan on seed 17 reached 120 s with zero closed points. The shortcut completed seed 100 in 60.58 s only after disabling exact-sum checking.
-- All 80 archived event lists were compared with their JSONL traces. Full wins have eight presses, nine flips, eight pulls and eight legal sets. The 16 ordinary losses ended with no legal move and the 16 shortcuts with a wrong sum. No formal run crashed or timed out. The second checkout reproduced all 80 rows and traces with Python 3.12.16. One CPU replay of win 100 took 3.01 s after setup.
+- All 80 archived event lists were compared with their JSONL traces. Full wins have eight presses, nine flips, eight pulls and eight legal sets. The 16 ordinary losses ended with no legal move and the 16 shortcuts with a wrong sum. No formal run crashed or timed out. The second checkout reproduced all 80 rows and traces with Python 3.12.16. One CPU replay of win 100 took 3.65 s after setup.
 - A camera-enabled wrapper received 16 RGB observation pairs on win 100 and reproduced the serialized event list. Movie checks used 24 frames per exported file. The wrist can obscure the finger in the overhead picture, so separate side views show the three contacts.
 - Rule predictions and physical endpoints agree in all 128 supplemental runs. Seed 361 alone separated the pair. There is no fair shared continuation where leaving 9 alone wins exclusively. No attempt was made to optimize either policy over arbitrary rolls or validate this on hardware.
+- The [full scene audit](../shut-the-box-last-three/results/self-check.md#4-the-things-are-real) covers the UR5e fixed flange and the Allegro fingertip. The UR5e states remained identical. The iiwa states changed while the game outcomes stayed the same. Six model attempts failed outside the formal table. See [model results](../shut-the-box-last-three/results/models/README.md).
