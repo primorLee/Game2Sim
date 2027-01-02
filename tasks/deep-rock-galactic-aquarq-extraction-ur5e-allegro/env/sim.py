@@ -867,10 +867,14 @@ class AquarqExtractionEnv:
         self.set_action_label(f"deposit:{ch['name']}", speed_hint=1)
         R_dep = _hand_down_mat(float(ch["stand_yaw"]))
 
+        # Compensate slight lateral crystal seating inside the 4-finger grip so each crystal drops dead-center in its chute
         p_cur = self.data.site_xpos[self.grip_sid].copy()
+        ap_cur = self.aquarq_pos(aq_name)
+        off_x = float(np.clip(ap_cur[0] - p_cur[0], -0.05, 0.05))
+        off_y = float(np.clip(ap_cur[1] - p_cur[1], -0.05, 0.05))
         p_high = np.array([p_cur[0], p_cur[1], max(0.80, float(p_cur[2]))], dtype=float)
-        p_over = np.array([cx, cy, 0.80], dtype=float)
-        p_seat = np.array([cx, cy, 0.455], dtype=float)
+        p_over = np.array([cx - off_x, cy - off_y, 0.80], dtype=float)
+        p_seat = np.array([cx - off_x, cy - off_y, 0.54], dtype=float)
 
         q_cur = self._arm_q_cmd.copy()
         q_cur = self.solve_ik(p_high, R_dep, q_cur, Q_CARRY, steps=55)
@@ -881,21 +885,21 @@ class AquarqExtractionEnv:
             pt = p_high + frac * (p_over - p_high)
             q_cur = self.solve_ik(pt, R_dep, q_cur, Q_CARRY, steps=55)
             self.move_arm_smooth(q_cur, Q_AL_CLOSE, 0.15)
-        for frac in (0.33, 0.67, 1.0):
+        for frac in (0.5, 1.0):
             if self.game.over:
                 break
             pt = p_over + frac * (p_seat - p_over)
             q_cur = self.solve_ik(pt, R_dep, q_cur, Q_HOME, steps=55)
-            self.move_arm_smooth(q_cur, Q_AL_CLOSE, 0.14)
+            self.move_arm_smooth(q_cur, Q_AL_CLOSE, 0.16)
 
-        # Open all 4 fingers cleanly and lift straight up
+        # Open all 4 fingers cleanly above the collar and lift straight up
         self.move_arm_smooth(q_cur, Q_AL_OPEN, 0.20)
         q_ret = self.solve_ik(p_over, R_dep, q_cur, Q_HOME, steps=55)
         self.move_arm_smooth(q_ret, Q_AL_OPEN, 0.22)
         self.move_arm_smooth(Q_HOME, Q_AL_OPEN, 0.18)
 
         t0 = self.game.seconds
-        while not self.game.over and aq_name not in self.game.deposited_aquarqs and (self.game.seconds - t0) < 0.50:
+        while not self.game.over and aq_name not in self.game.deposited_aquarqs and (self.game.seconds - t0) < 0.65:
             self.step_control((0.0, 0.0, 0.0), Q_HOME, Q_AL_OPEN)
         return aq_name in self.game.deposited_aquarqs
 
@@ -908,7 +912,7 @@ class AquarqExtractionEnv:
             tuple(btn["stand"]),
             target_yaw=float(btn["stand_yaw"]),
             dest_name="minehead_launch_button",
-            tol_m=0.035,
+            tol_m=0.020,
             speed_hint=1,
             direct=direct,
         )
@@ -917,16 +921,16 @@ class AquarqExtractionEnv:
 
         self.set_action_label("press:launch_button", speed_hint=1)
         bp = self.data.site_xpos[self.button_sid].copy()
-        R_push = _hand_down_mat(float(btn["stand_yaw"]))
-        lat_off = R_push[:, 1] * 0.015
+        # Rotate wrist -90 deg around Z so UR5e wrist_2_link clears the Minehead hull & console bezel completely
+        R_push = _hand_down_mat(float(btn["stand_yaw"]) - math.pi / 2.0)
 
-        q_above = self.solve_ik(bp + lat_off + np.array([0.0, 0.0, 0.11]), R_push, Q_HOME, Q_HOME, steps=65)
+        q_above = self.solve_ik(bp + np.array([0.0, 0.0, 0.11]), R_push, Q_HOME, Q_HOME, steps=70)
         self.move_arm_smooth(q_above, Q_AL_FIST, 0.28)
-        q_touch = self.solve_ik(bp + lat_off + np.array([0.0, 0.0, 0.015]), R_push, q_above, Q_HOME, steps=60)
+        q_touch = self.solve_ik(bp + np.array([0.0, 0.0, 0.020]), R_push, q_above, Q_HOME, steps=65)
         self.move_arm_smooth(q_touch, Q_AL_FIST, 0.18)
-        q_press = self.solve_ik(bp + lat_off + np.array([0.0, 0.0, -0.090]), R_push, q_touch, Q_HOME, steps=65)
+        q_press = self.solve_ik(bp + np.array([0.0, 0.0, -0.055]), R_push, q_touch, Q_HOME, steps=70)
         self.move_arm_smooth(q_press, Q_AL_FIST, 0.22)
-        self.move_arm_smooth(q_press, Q_AL_FIST, 0.22)
+        self.move_arm_smooth(q_press, Q_AL_FIST, 0.24)
         if not self.game.over:
             self.move_arm_smooth(q_above, Q_AL_OPEN, 0.20)
             self.move_arm_smooth(Q_HOME, Q_AL_OPEN, 0.18)
@@ -948,7 +952,7 @@ class AquarqExtractionEnv:
         # Natural forward pitch: rotate wrist_3 so 3 fingers cradle Aquarq from behind,
         # wind shoulder back smoothly, then whip forward-upward while releasing fingers mid-arc.
         lift0, elb0 = -2.50, 2.05
-        lift1, elb1 = -0.45, 0.55
+        lift1, elb1 = -0.42, 0.52
         w1_0 = math.pi - (lift0 + elb0)
         w1_1 = math.pi - (lift1 + elb1)
         q_wind = np.array([3.28, lift0, elb0, w1_0, -math.pi / 2.0, -1.571], dtype=float)
@@ -958,13 +962,13 @@ class AquarqExtractionEnv:
         if self.game.over:
             return False
 
-        n_whip = 20
+        n_whip = 18
         for k in range(1, n_whip + 1):
             if self.game.over:
                 break
             frac = k / n_whip
             q_cmd = q_wind + frac * (q_whip - q_wind)
-            h_cmd = Q_AL_OPEN if k >= 12 else Q_AL_CLOSE
+            h_cmd = Q_AL_OPEN if k >= 11 else Q_AL_CLOSE
             self.step_control((0.0, 0.0, 0.0), q_cmd, h_cmd)
 
         self.wait_seconds(1.45, label="hurl:ballistic_flight")
