@@ -1,0 +1,48 @@
+{
+  "id": "untitled-goose-game-picnic-google-robot",
+  "game": "Untitled Goose Game",
+  "part": "Open the garden gate, lure the gardener with the hose, and carry five picnic items to the blanket",
+  "ability": "Awareness of others",
+  "robot": {
+    "base": "wheeled",
+    "hand": "gripper",
+    "robots": 1
+  },
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "plans": {
+    "win": "lure_and_steal",
+    "lose": "ignore_gardener",
+    "shortcut": "pass_over_hedge"
+  },
+  "tested_rule": "gardener_notice",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "over_hedge_pass"
+  ],
+  "on_github": {
+    "python": "3.12",
+    "setup": [
+      "pip install -r env/requirements.txt",
+      "python env/get_robot.py"
+    ]
+  }
+}
