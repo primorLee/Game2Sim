@@ -64,6 +64,8 @@ Use `--replay --only lose`, `--replay --only lose_rule_off` or `--replay --only 
 
 ## Results
 
+[Seven-item review](../sons-of-the-forest-night-power/results/self-check.md) · [Independent attempts and per-mark results](../sons-of-the-forest-night-power/results/models/README.md)
+
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
