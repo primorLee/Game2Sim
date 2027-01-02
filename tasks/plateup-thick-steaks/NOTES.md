@@ -18,7 +18,16 @@ Seeds 5000 to 5015, which are for building only, code a7e219b:
 | Shortcut: raw steaks | 0 of 16 | 0 | 497 s | patience for the first dish |
 | Shortcut, `right dish` off | 16 of 16 | 20 | 156 to 161 s | all guests served |
 
-No dish or steak was dropped in these 80 trials. A scan of seeds 0 to 159 found no layout with a problem.
+Other ways, on the same seeds:
+
+| Way | Completed | Length | What it means |
+|---|---|---|---|
+| The cooking order of the losing plan, but both dishes of a table are held back until they are done | 16 of 16 | 375 to 464 s | Allowed in the game. The losing plan loses because it also serves at once, as the winning plan does |
+| All four steaks cooked to medium before any order is taken, parked in dishes, and cooked on where needed | 16 of 16 | 366 to 517 s | Allowed in the game, and not clearly faster than the winning plan |
+| Raw steaks thrown at the tables, `right dish` off | 0 of 16 | 497 s | Every seed has throws, all reported. The script is clumsy and got stuck on 15 seeds, so this says little about a better throw |
+| Pushing a dish to a table | not played | | The counter and the tables do not touch |
+
+No dish or steak was dropped in the 80 trials of the first table. A scan of seeds 0 to 159 found no layout with a problem.
 
 ## The robot
 
