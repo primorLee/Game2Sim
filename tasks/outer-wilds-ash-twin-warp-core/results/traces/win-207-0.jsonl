@@ -1,0 +1,26 @@
+{"t": 2.62, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "pickup_stone_a"}
+{"t": 3.73, "event": "stone_picked_up", "score": 0.0, "benchmark_score": 0.0, "stone": "stone_a", "variant": "sandstone_cyan"}
+{"t": 9.21, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "place_socket_1"}
+{"t": 10.04, "event": "stone_dropped", "score": 0.0, "benchmark_score": 0.0, "stone": "stone_a"}
+{"t": 10.29, "event": "projection_stone_1_seated", "score": 1.0, "benchmark_score": 15.0, "stone": "stone_a", "depression_mm": 24.44}
+{"t": 14.42, "event": "drive_arrived", "score": 1.0, "benchmark_score": 15.0, "destination": "pickup_stone_b"}
+{"t": 15.53, "event": "stone_picked_up", "score": 1.0, "benchmark_score": 15.0, "stone": "stone_b", "variant": "obsidian_gold"}
+{"t": 20.73, "event": "drive_arrived", "score": 1.0, "benchmark_score": 15.0, "destination": "place_socket_2"}
+{"t": 21.56, "event": "stone_dropped", "score": 1.0, "benchmark_score": 15.0, "stone": "stone_b"}
+{"t": 21.81, "event": "projection_stone_2_seated", "score": 2.0, "benchmark_score": 30.0, "stone": "stone_b", "depression_mm": 24.07}
+{"t": 25.35, "event": "drive_arrived", "score": 2.0, "benchmark_score": 30.0, "destination": "orb_lever"}
+{"t": 26.85, "event": "orb_lever_engaged", "score": 3.0, "benchmark_score": 45.0, "angle_deg": 57.8}
+{"t": 26.85, "event": "containment_shutter_unlocked", "score": 3.0, "benchmark_score": 45.0, "reason": "Ash Twin security interlock aligned; armored containment shutter sliding open."}
+{"t": 27.28, "event": "containment_shutter_opened", "score": 4.0, "benchmark_score": 60.0, "slide_m": 0.243}
+{"t": 31.74, "event": "drive_arrived", "score": 4.0, "benchmark_score": 60.0, "destination": "approach_chamber"}
+{"t": 33.19, "event": "drive_arrived", "score": 4.0, "benchmark_score": 60.0, "destination": "core_chamber"}
+{"t": 33.98, "event": "warp_core_picked_up", "score": 4.0, "benchmark_score": 60.0}
+{"t": 35.07, "event": "warp_core_extracted", "score": 5.0, "benchmark_score": 80.0, "core_z_m": 0.399}
+{"t": 36.53, "event": "drive_arrived", "score": 5.0, "benchmark_score": 80.0, "destination": "clear_chamber"}
+{"t": 41.09, "event": "drive_arrived", "score": 5.0, "benchmark_score": 80.0, "destination": "stage_east"}
+{"t": 41.09, "event": "thermal_wait_started", "score": 5.0, "benchmark_score": 80.0, "direction": "east"}
+{"t": 47.99, "event": "drive_arrived", "score": 5.0, "benchmark_score": 80.0, "destination": "cross_east"}
+{"t": 47.99, "event": "thermal_corridor_cleared", "score": 5.0, "benchmark_score": 80.0, "direction": "east"}
+{"t": 50.21, "event": "drive_arrived", "score": 5.0, "benchmark_score": 80.0, "destination": "vessel_socket"}
+{"t": 51.48, "event": "warp_core_released", "score": 5.0, "benchmark_score": 80.0}
+{"t": 51.72, "event": "vessel_warp_core_seated", "score": 6.0, "benchmark_score": 100.0, "reason": "Intact Advanced Warp Core seated upright in the Vessel Warp Socket before the Supernova countdown expired; Vessel warp initiated.", "tilt_deg": 0.2, "socket_z_m": 0.16}

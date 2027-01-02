@@ -1,0 +1,28 @@
+{
+  "id": "outer-wilds-ash-twin-warp-core-ur5e-allegro",
+  "game": "Outer Wilds",
+  "part": "Ash Twin Project Warp Core extraction under supernova time pressure: seating two Nomai Projection Stones into spring-loaded sockets, swinging the hinged Orb-Track Lever to slide open the armored containment shutter, extracting the fragile Advanced Warp Core, timing transit across the sweeping sand-column/solar-flare thermal pulse, and seating the core upright in the Vessel Warp Socket",
+  "ability": "Time pressure",
+  "robot": {"base": "wheeled", "hand": "dexterous", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115],
+  "plans": {
+    "win": "win",
+    "lose": "lose",
+    "shortcut": "shortcut"
+  },
+  "tested_rule": "thermal_pulse_enforcement",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "premature_lever_bypass_attempt",
+    "shutter_reach_through_attempt",
+    "arm_socket_nudge_attempt",
+    "object_thrown",
+    "stone_shoved_on_floor"
+  ],
+  "on_github": {
+    "python": "3.12",
+    "setup": ["pip install --no-cache-dir -r env/requirements.txt"]
+  }
+}
