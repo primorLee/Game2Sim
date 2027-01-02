@@ -4,7 +4,7 @@
 
 - Rules as code with tests, and the three plans by the rules alone. That there are two hobs is kept by the scene, not by the rules.
 - Both plans serve a finished dish before they put the next steak on. With the other habit, hob first, the result is the same: win 64 of 64, lose 0 of 64, at three paces of the hands. By the rules alone only the orders differ between seeds, and that gives 9 different rounds.
-- The final trials on seeds 0 to 15, which were not used for building: all three checks pass, see the README. They were played twice. After the first time the room got its fourth wall, because the camera of the robot looked past the end of the kitchen into the dark.
+- The final trials on seeds 0 to 15, which were not used for building: all three checks pass, see the README. They were played again after every later change of the code, the last time for the new look of the guests and steaks. After the first time the room got its fourth wall, because the camera of the robot looked past the end of the kitchen into the dark.
 - The timer and the speed of the hob measured in recordings of the original, see `RULES.md`.
 - The kitchen from plain boxes (`env/scene.py`), the detectors, and `env/trial.py`. Nothing is glued, and no position is written after the reset.
 - All four conditions in this kitchen, see the table below.

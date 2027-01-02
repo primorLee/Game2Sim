@@ -122,8 +122,8 @@ python tools/video.py win-5000 win.mp4
 
 A winning round takes 394 to 449 s and a losing one 279 to 340 s. Every losing round ends because a table that has its first dish waits in vain for the second. Nothing was thrown, and no plan stopped. What the plans did on the seeds for building is in [NOTES.md](NOTES.md#done).
 
-- Videos: [a win](https://huggingface.co/datasets/rusrakhimov/game2sim-plateup-thick-steaks/resolve/v1/videos/win.mp4) with this robot and [a loss](https://huggingface.co/datasets/rusrakhimov/game2sim-plateup-thick-steaks/resolve/v1/videos/lose.mp4), both on seed 0
-- Recordings of all 64 trials, one for every seed and condition: [recordings](https://huggingface.co/datasets/rusrakhimov/game2sim-plateup-thick-steaks/tree/v1/recordings)
+- Videos: [a win](https://huggingface.co/datasets/rusrakhimov/game2sim-plateup-thick-steaks/resolve/v2/videos/win.mp4) with this robot and [a loss](https://huggingface.co/datasets/rusrakhimov/game2sim-plateup-thick-steaks/resolve/v2/videos/lose.mp4), both on seed 0
+- Recordings of all 64 trials, one for every seed and condition: [recordings](https://huggingface.co/datasets/rusrakhimov/game2sim-plateup-thick-steaks/tree/v2/recordings)
 - What was checked in the original game, and what only in simulation: the short patience after the first dish and the speed of the starter hob were measured in recordings of other players. The times of the thick steak come from the wiki alone. Nobody played this part in the original game
 - Two other ways also win, and the game allows both: holding the first dish of a table back until its partner is done, and cooking ahead of the orders. They are `hold_back` and `cook_ahead` in `policies/plans.py`, and `--try hold_back` plays one. So the losing plan loses by its cooking order together with the habit of serving at once, which both plans share
 - What was not tested: a learned policy, a model that moves the robot itself instead of using the skills, a real robot, and a comparison with a round in the original game
@@ -132,7 +132,7 @@ A winning round takes 394 to 449 s and a losing one 279 to 340 s. Every losing r
 ## Work record
 
 - Human hours: not recorded
-- What an AI assistant did, and who verified it: an AI assistant wrote the code, the tests, and the texts, measured in the recordings, and played the trials. Other AI assistants reviewed the rules, the detectors, and the tests in two rounds, the finished look and the videos in two more, the tools for a model in a fifth, a fresh one reviewed the whole task in a sixth, and three more reviewed the washing, the other two robots, the repairs, and these pages. No person has verified it yet
+- What an AI assistant did, and who verified it: an AI assistant wrote the code, the tests, and the texts, measured in the recordings, and played the trials. Other AI assistants reviewed the rules, the detectors, and the tests in two rounds, the finished look and the videos in two more, the tools for a model in a fifth, a fresh one reviewed the whole task in a sixth, three more reviewed the washing, the other two robots, the repairs, and these pages, and one more the code of the new look of the guests and steaks. No person has verified it yet
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed)
 - Help from the core team: none
 - Known limits: the right cooking order is the same on every seed. Seeds change the orders, the tables, and the places on the counter, and by the rules alone that gives 9 different rounds
