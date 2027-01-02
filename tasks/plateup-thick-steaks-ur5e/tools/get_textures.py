@@ -2,7 +2,7 @@
 
     python tools/get_textures.py
 
-Downloads five surfaces from Poly Haven (CC0), makes them smaller, and draws the meat itself. Needs pillow and numpy.
+Downloads five surfaces from Poly Haven (CC0), makes them smaller, and draws the meat, the skin of the faces, and the hair itself. Needs pillow and numpy.
 """
 
 import io

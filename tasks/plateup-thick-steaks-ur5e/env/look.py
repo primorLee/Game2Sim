@@ -6,6 +6,7 @@ shapes in their place, so the physics is the same with and without it. Lengths i
 
 import math
 import xml.etree.ElementTree as ET
+from itertools import chain
 from pathlib import Path
 
 from env.level import COUNTER_LONG, COUNTER_X, DEEP, SEAT, TABLE_LONG, TABLE_X, TOP, WORK_X
@@ -51,7 +52,7 @@ LAMP_CD, BACK, EXPOSURE = "42000", "5500", "2.2"  # for the renderer Filament: c
 EAST, WEST, SOUTH, NORTH, HIGH = 1.57, -2.1, -2.3, 2.1, 2.3  # the inner sides of the walls and their height. The south wall has only its inner side, so the cameras of the videos look in through it
 LAMPS = [(EAST - 0.3, y, -1) for y in (-0.9, 0.0, 0.9)] + [(WEST + 0.3, y, 1) for y in (-0.8, 0.8)]  # x, y, and the side to which it shines
 LAMP_Z = 1.85
-GUESTS = (  # two for each table: wool, skin, hair, its cut, iris, and the face: width of the head, of the jaw, size of the nose, of the lips, height of the brows, age
+GUESTS = (  # two for each table: wool, skin, hair, its cut, iris, and the face: width of the head, of the jaw, size of the nose, of the lips, brows (0: low and heavy, 1: high and thin, with thicker lashes), age
     ("red wool", "light", "brown hair", "long", "blue iris", (0.97, 0.94, 0.85, 1.1, 1.0, 0.0)),
     ("blue wool", "dark", "black hair", "short", "brown iris", (1.0, 1.06, 1.15, 1.35, 0.0, 0.2)),
     ("mustard wool", "tan", "black hair", "bun", "brown iris", (0.98, 0.95, 0.9, 1.15, 1.0, 0.0)),
@@ -158,7 +159,7 @@ class Shape:
 
     def skin(self, rows, spots):
         """A smooth surface over a net of points, whose neighbors share their corners. Where the first and the last of a row are the same
-        point, the surface closes there. `spots` are the places on the picture. Seen from the side where the rows go up and the points to the left."""
+        point, the surface closes there. `spots` are the places on the picture. Seen from outside, the rows go up and the points of a row to the right."""
         start, high, wide = len(self.points), len(rows), len(rows[0])
         closed = math.dist(rows[high // 2][0], rows[high // 2][-1]) < 1e-9
         for i, row in enumerate(rows):
@@ -221,7 +222,8 @@ class Shape:
         if root.find(f"asset/mesh[@name='{name}']") is None:
             mesh = ET.SubElement(root.find("asset"), "mesh", name=name, inertia="shell")
             for key, rows in (("vertex", self.points), ("normal", self.normals), ("texcoord", self.spots), ("face", self.faces)):
-                mesh.set(key, " ".join(text(row) for row in rows))
+                numbers = tuple(chain.from_iterable(rows))
+                mesh.set(key, " ".join(["%.6g"] * len(numbers)) % numbers)  # in one go, which is faster than text() for each row
         drawn = ET.SubElement(body, "geom", type="mesh", mesh=name, material=self.material, mass="0", contype="0", conaffinity="0", group="2")
         if called:
             drawn.set("name", called)
@@ -613,6 +615,7 @@ def add_head(at, head, cut, face, hair, white, iris, pupil):
         for shape, radius, half in ((iris, r + 0.0003, 0.47), (pupil, r + 0.0005, 0.2)):
             rings = [[put((middle[0] + radius * math.cos(w), middle[1] + radius * math.sin(w) * math.cos(t), middle[2] + radius * math.sin(w) * math.sin(t))) for t in (2 * math.pi * k / 24 for k in range(25))] for w in (half, half * 0.6, half * 0.3, 0.001)]
             shape.skin(rings, [[(0, 0)] * 25] * 4)
+
         def lid(b, w, radius):
             return put((middle[0] + radius * math.cos(b) * math.cos(w), middle[1] + radius * math.sin(b), middle[2] + radius * math.cos(b) * math.sin(w)))
 
@@ -669,8 +672,8 @@ def add_hand(shape, x, y, side):
 
 def add_guest(root, world, i, y, side):
     """A guest on a chair, of our own design, with the hands on the edge of the table."""
-    wear, shade, hair, cut, iris, face = GUESTS[(2 * i + (side + 1) // 2) % len(GUESTS)]
-    wool, skin, front, top, white, ring_, pupil, wood, legs, dark = (Shape(name) for name in (wear, f"{shade} skin", f"{shade} face", hair, "eyeball", iris, "pupil", "oak", "trousers", "dark paint"))
+    wear, shade, hair, cut, iris, features = GUESTS[(2 * i + (side + 1) // 2) % len(GUESTS)]
+    wool, skin, face, top, white, irises, pupils, wood, legs, dark = (Shape(name) for name in (wear, f"{shade} skin", f"{shade} face", hair, "eyeball", iris, "pupil", "oak", "trousers", "dark paint"))
     x, y = TABLE_X - 0.55, y + side * SEAT
 
     for a in (-0.16, 0.16):  # the chair
@@ -688,7 +691,7 @@ def add_guest(root, world, i, y, side):
                                         (0.85, 0.106, 0.157, -0.01), (0.9, 0.097, 0.163, -0.012), (0.935, 0.083, 0.15, -0.014), (0.96, 0.07, 0.118, -0.014), (0.98, 0.06, 0.08, -0.014), (0.995, 0.054, 0.058, -0.013),
                                         (1.008, 0.0535, 0.0545, -0.012), (1.02, 0.054, 0.0545, -0.012), (1.026, 0.0515, 0.052, -0.012), (1.024, 0.047, 0.048, -0.012), (1.0, 0.043, 0.044, -0.012))])
     skin.limb([(x - 0.016, y, 0.96, 0.045), (x - 0.014, y, 1.02, 0.043), (x - 0.01, y, 1.09, 0.045)], 28)
-    add_head((x + 0.004, y, 1.137), Head(face), cut, front, top, white, ring_, pupil)
+    add_head((x + 0.004, y, 1.137), Head(features), cut, face, top, white, irises, pupils)
     for a in (-1, 1):
         wool.limb([(x - 0.012, y + a * 0.112, 0.902, 0.046), (x - 0.006, y + a * 0.146, 0.883, 0.05), (x + 0.04, y + a * 0.18, 0.825, 0.043), (x + 0.1, y + a * 0.175, 0.793, 0.0385), (x + 0.2, y + a * 0.135, 0.79, 0.032), (x + 0.252, y + a * 0.107, 0.788, 0.0265)])
         wool.limb([(x + 0.245, y + a * 0.11, 0.788, 0.0285), (x + 0.266, y + a * 0.1, 0.787, 0.0275)], 20, 3)  # the cuff
@@ -696,7 +699,7 @@ def add_guest(root, world, i, y, side):
         legs.limb([(x - 0.02, y + a * 0.075, 0.525, 0.072), (x + 0.16, y + a * 0.08, 0.525, 0.066), (x + 0.3, y + a * 0.08, 0.5, 0.058)])
         legs.limb([(x + 0.215, y + a * 0.08, 0.48, 0.056), (x + 0.2, y + a * 0.08, 0.28, 0.046), (x + 0.19, y + a * 0.08, 0.09, 0.04)])
         dark.limb([(x + 0.17, y + a * 0.08, 0.04, 0.038), (x + 0.235, y + a * 0.08, 0.034, 0.033)])
-    for shape, name in ((wool, "wool"), (skin, "skin"), (front, "skin_face"), (top, "hair"), (white, "eyes"), (ring_, "irises"), (pupil, "pupils"), (wood, "chair"), (legs, "legs"), (dark, "shoes")):
+    for shape, name in ((wool, "wool"), (skin, "skin"), (face, "skin_face"), (top, "hair"), (white, "eyes"), (irises, "irises"), (pupils, "pupils"), (wood, "chair"), (legs, "legs"), (dark, "shoes")):
         shape.into(root, world, f"look_{name}{i}{side}")
     return {geom.get("name") for geom in world.findall("geom") if geom.get("name", "").startswith(f"guest{i}{side}_")}
 
