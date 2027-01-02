@@ -78,7 +78,7 @@ def play(run, task, job, version):
         return {name: str(value) for name, value in row.items()}, trace
     except (Exception, SystemExit) as wrong:  # a simulator or a parser of the command line may want to end the process
         traceback.print_exc()
-        row["notes"] = f"error: {type(wrong).__name__}: {wrong}"
+        row["notes"] = " ".join(f"error: {type(wrong).__name__}: {wrong}".split())  # in one line
         return {name: str(value) for name, value in row.items()}, ""
 
 
@@ -176,7 +176,8 @@ def main():
             row, trace = play(run, task, ("try", asked.tried, (asked.off,) if asked.off else (), seed, 0), version)
             broken += trials.crashed(row)
             last = json.loads(trace.splitlines()[-1])["event"] if trace else "none"
-            print(f"  {asked.tried:14} seed {seed:<4} {outcome(row)}, {row['seconds'] or '?'} s, last event: {last}", flush=True)
+            ending = row["notes"] if trials.crashed(row) else f"{row['seconds']} s, last event: {last}"
+            print(f"  {asked.tried:14} seed {seed:<4} {outcome(row)}, {ending}", flush=True)
         sys.exit(1 if broken else 0)
 
     wanted = trials.conditions_of(task)
