@@ -1,4 +1,4 @@
-# Rules of Hardspace: Shipbreaker, hardspace-shipbreaker-salvage
+# Rules of Hardspace: Shipbreaker, hardspace-shipbreaker-salvage-gen3
 
 In Hardspace: Shipbreaker the player cuts apart a ship in orbit and sends every piece to one of three receptacles: the Furnace for material that is melted, the Processor for material that is shredded and reclaimed, and the Barge for intact components. A piece in the wrong place earns nothing. Some components are dangerous: a fuel tank explodes when fire reaches it. This part is the end of the job on one section: the section is already cut, and its loose parts have to be sorted before the shift ends. What makes it hard is that the fuel tank is made of aluminium like the interior panels that go into the Furnace, and it must go to the Barge instead. A round ends when all parts are in a receptacle, when the tank explodes, or when the shift is over.
 
