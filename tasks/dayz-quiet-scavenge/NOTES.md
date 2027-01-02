@@ -48,6 +48,19 @@ Measured before freezing evaluation seeds `100..115` and unseen seeds `200..215`
 
 - No open engineering defects. Original-game playtesting, VLM/RL policy benchmarking, and real-hardware deployment remain untested (documented in `README.md`).
 
+## Ten-question self-audit (`skills/game2sim/references/review.md`)
+
+1. **Would a player recognize it?** Yes (with minor stylized-asset caveats) — `scene.png`, `closeup.png`, and `results/preview.png` depict an overcast Eastern-European Chernarus village hamlet with weathered plaster cottages, corrugated iron eaves, timber fences, pine forest perimeter, stone well, gravel street, a patrolling Infected with vision cone, survival loot (canned beans, water canteen, bandage roll, crowbar), and a treeline wooden stash crate without relying on text signs.
+2. **Is it complete?** Yes — plays a complete quiet village scavenging run from `Dusk 19:40` (`t = 0.0 s`) through opening both hinged doors, extracting all 4 supplies across the stealth corridor, and packing them upright in the Extraction Stash Crate (or losing via Infected overrun / `240.0 s` dusk expiry), verified across all 80 trials (`results/trials.csv`).
+3. **Is everything there that matters?** Yes — core *DayZ* quiet-scavenge loop is intact: patrolling Infected vision cone + proximity noise alert + aggro chase + 100 HP overrun, fence/cottage line-of-sight cover, hinged cottage doors, 4 survival loot categories on interior shelves, wooden treeline stash crate, and dusk twilight deadline (`env/rules.py`, `RULES.md`).
+4. **Does the robot do the real work?** Yes — the wheeled Franka Emika Panda drives through the village stealth corridors, times patrol gaps behind cover, grasps and swings open both physical hinged doors (`door_1`, `door_2`), picks up all 4 supplies with pure parallel-jaw contact friction, and carries and seats each upright in the wooden crate (`win.mp4`, `env/sim.py`).
+5. **Does it count like the game?** Yes — survival/extraction points (`+25` per packed supply + `+20` stealth-extraction bonus = `120` max, `0` on overrun/timeout) and live HP (`100 -> 50 -> 0`) are logged in `results/traces/` and displayed on the video HUD (`win.mp4`, `lose.mp4`).
+6. **Are the materials real?** Yes — all large surfaces (cottages, roofs, timber fences, doors, crates, well, gravel street, pine forest) use Poly Haven CC0 1K diffuse textures or procedural multi-band ground/foliage textures (`env/textures/`, `env/scene.py`, `ASSETS.md`).
+7. **Is the light real?** Yes — overcast Chernarus dusk sky lighting with directional key/fill lights and soft shadows keeping interior cottage shelves, door handles, supplies, and stash crate clearly legible (`scene.png`, `closeup.png`).
+8. **Are the shapes real?** Yes — real Menagerie Franka Emika Panda meshes (`env/panda/`), multi-part cottages with windows/dado rails/eaves/hinged doors/brass latches, distinct multi-geom supplies, slatted stash crate, stone well, and 4-tier spruce trees (`closeup.png`, `robot1_work.png`).
+9. **Is the place finished?** Yes — bounded village hamlet surrounded by timber fences, hedges, 4-tier pine treeline, seamless outer forest skirt (`floor_skirt_v`), and exterior props with no empty void (`scene.png`).
+10. **Does the model see the same?** Yes — both `main_cam` and `wrist_cam` render through the exact same MuJoCo 4.2.0 renderer (`env/sim.py:render_camera`, `model_view.png`, `results/wrist.png`).
+
 ## Failed, and why
 
 1. **Layout stand-pose & door-swing overlap on early dev scan**: Initial `crate_half_y = 0.22 m` and `door_stand` violated `ROBOT_CLEARANCE_LOADED (0.48 m)` and door swing radius against the mobile base corner. Fixed by tightening crate depth (`half_y = 0.17 m`), setting `slot["stand"] = crate_y + 0.66`, moving `hinge_pos` to `(cx - 0.38, cy - 0.07)` with `DOOR_LEAF_LEN = 0.52 m`, and placing `door_stand = (cx + 0.14, cy - 0.80)` -> 0/220 layout problems.

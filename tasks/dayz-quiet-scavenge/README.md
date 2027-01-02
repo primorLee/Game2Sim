@@ -9,13 +9,18 @@ A mobile Franka Emika Panda manipulator must quietly scavenge four essential sur
 ## Task
 
 - Task ID: `dayz-quiet-scavenge`
+- Companion robot folders (same scene, rules, scoring, and seeds played by three distinct robot models):
+  - Robot 1 (this folder): [`dayz-quiet-scavenge`](../dayz-quiet-scavenge/) — wheeled **Franka Emika Panda** 7-DOF arm + parallel-jaw gripper (`wheeled`, `gripper`, `1`)
+  - Robot 2: [`dayz-quiet-scavenge-ur5e-allegro`](../dayz-quiet-scavenge-ur5e-allegro/) — wheeled **Universal Robots UR5e** 6-DOF arm + **Wonik Allegro** 16-DOF 4-finger dexterous hand (`wheeled`, `dexterous`, `1`)
+  - Robot 3: [`dayz-quiet-scavenge-tidybot`](../dayz-quiet-scavenge-tidybot/) — **Stanford TidyBot** (holonomic mobile base + **Kinova Gen3** 7-DOF arm + **Robotiq 2F-85** 2-finger parallel gripper; `wheeled`, `gripper`, `1`)
 - Proposal: [#151](https://github.com/primorLee/Game2Sim/issues/151)
 - Authors, three at most, and what each one did:
   - Junhao Chen — game rule extraction, MuJoCo 4.2.0 scene & pure-physics robot controller, procedural layout generator & invariant scanner, plans, unit tests, trial verification, and video rendering
 - Others who helped: None
 - Ability: Awareness of others
 - Decision being tested: Choosing the longer rear fence/hedge stealth corridor and timing crossings around the patrolling Infected's vision cone (`win`) instead of cutting straight across the shorter Central Village Gravel Street (`lose`).
-- Changes to the rules of the game: Keeps the patrolling Infected's forward vision cone (`±52 deg`), proximity alert, chase, `100 HP` survivor health, and dusk scavenging window (scaled by `0.20x` from ~20 min `1200 s` to `240.0 s`); replaces key-press door opening and inventory loot menus with four physical robot actions (`drive`, `open_door`, `grasp`, `pack`); leaves out firearms, melee combat, bleeding/hunger meters, and multiplayer PvP. See [RULES.md](RULES.md).
+- Scored sub-goals and non-grasp/place action kinds: **6 physical sub-goals** (`2` hinged cottage doors swung open past `55 deg` + `4` survival supplies packed upright inside the Extraction Stash Crate = `120` pts max). Excluding grasping and placing, the winning plan performs **3 distinct non-grasp/place action kinds**: (1) **stealth mobile driving / navigation** (`drive`) through rear fence/hedge corridors and cottage approaches, (2) **patrol-window cover waiting / timing** (`wait_cover` / `wait_*_crossing`) behind solid timber fences while the Infected passes, and (3) **hinged door opening** (`open_door`) by pulling physical wooden cottage doors along their hinge arc.
+- Changes to the rules of the game: Keeps the patrolling Infected's forward vision cone (`±52 deg`), proximity alert, chase, `100 HP` survivor health, and dusk scavenging window (scaled by `0.20x` from ~20 min `1200 s` to `240.0 s`); replaces key-press door opening and inventory loot menus with physical robot driving, cover timing, hinged door pulling, grasping, and crate packing; leaves out firearms, melee combat, bleeding/hunger meters, and multiplayer PvP. See [RULES.md](RULES.md).
 
 ## Environment
 
@@ -68,7 +73,7 @@ python skills/game2sim/scripts/check_task.py tasks/dayz-quiet-scavenge --strict
 | Winning plan, new seeds | `win` | 16/16 | 0 | 189.14 | 120 | 100 |
 <!-- /results -->
 
-- Videos: [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/dayz-quiet-scavenge-v1/win.mp4) · [Losing trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/dayz-quiet-scavenge-v1/lose.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/dayz-quiet-scavenge-v1/recordings.zip)
+- Videos & media: [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/dayz-quiet-scavenge-v1/win.mp4) · [Losing trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/dayz-quiet-scavenge-v1/lose.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/dayz-quiet-scavenge-v1/recordings.zip) · [v2 multi-robot gallery & companion videos](https://github.com/yisuanwang/Game2Sim/releases/tag/v2-dayz-quiet-scavenge) (`scene.png`, `closeup.png`, `robot1_work.png`, `model_view.png`, `win_ur5e_allegro.mp4`, `win_tidybot.mp4`)
 - What was checked in the original game, and what only in simulation:
   - Checked in simulation only: all 80 trials (64 declared across seeds `100..115` + 16 unseen `win` trials across seeds `200..215`), deterministic replay, shortcut rule-off ablation (`stash_packing_enforcement`), 220-seed layout invariant scan, and 5 s idle stability check.
   - Not tested: playing the winning/losing plans inside the original *DayZ* client, training or evaluating a learned/VLM policy, or deploying onto a physical Franka Panda rover.
