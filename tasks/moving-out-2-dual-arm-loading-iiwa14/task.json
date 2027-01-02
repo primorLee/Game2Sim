@@ -1,0 +1,49 @@
+{
+  "id": "moving-out-2-dual-arm-loading-iiwa14",
+  "game": "Moving Out 2",
+  "part": "Two mobile movers sharing a timed truck loading bay",
+  "ability": "Time pressure",
+  "robot": {
+    "base": "mobile",
+    "hand": "gripper",
+    "robots": 2,
+    "model": "iiwa14"
+  },
+  "simulator": "MuJoCo 3.4.0",
+  "trial": "env.trial:run",
+  "seeds": [
+    6101,
+    6102,
+    6103,
+    6104,
+    6105,
+    6106,
+    6107,
+    6108,
+    6109,
+    6110,
+    6111,
+    6112,
+    6113,
+    6114,
+    6115,
+    6116
+  ],
+  "plans": {
+    "win": "win",
+    "lose": "lose",
+    "shortcut": "shortcut"
+  },
+  "tested_rule": "deadline",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "invalid_credit"
+  ],
+  "on_github": {
+    "python": "3.12",
+    "setup": [
+      "python -m pip install -r env/requirements.txt",
+      "python fetch_models.py"
+    ]
+  }
+}

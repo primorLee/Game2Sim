@@ -1,0 +1,103 @@
+{"t": 0.0, "event": "reset", "seed": 6116, "disabled": ["deadline"]}
+{"t": 0.0, "event": "command", "item": "cabinet", "phase": "settle"}
+{"t": 0.32, "event": "command", "item": "cabinet", "phase": "lower"}
+{"t": 1.48, "event": "command", "item": "cabinet", "phase": "grasp"}
+{"t": 1.684, "event": "contact", "item": "cabinet"}
+{"t": 1.84, "event": "command", "item": "cabinet", "phase": "lift"}
+{"t": 3.04, "event": "command", "item": "cabinet", "phase": "drive"}
+{"t": 11.338, "event": "cabinet_drive", "ticks": 4150, "both": 4150, "mean_N": [12.017, 12.018], "tilt_deg": 0.063, "min_bottom_m": 0.6938}
+{"t": 11.34, "event": "command", "item": "cabinet", "phase": "land"}
+{"t": 12.56, "event": "command", "item": "cabinet", "phase": "release"}
+{"t": 12.75, "event": "clear", "item": "cabinet"}
+{"t": 12.752, "event": "contact", "item": "cabinet"}
+{"t": 12.756, "event": "clear", "item": "cabinet"}
+{"t": 12.94, "event": "command", "item": "cabinet", "phase": "clear"}
+{"t": 14.22, "event": "command", "item": "cabinet", "phase": "line_up"}
+{"t": 15.42, "event": "command", "item": "cabinet", "phase": "brace"}
+{"t": 16.84, "event": "command", "item": "cabinet", "phase": "push"}
+{"t": 17.346, "event": "contact", "item": "cabinet"}
+{"t": 17.718, "event": "clear", "item": "cabinet"}
+{"t": 17.72, "event": "contact", "item": "cabinet"}
+{"t": 17.866, "event": "clear", "item": "cabinet"}
+{"t": 17.868, "event": "contact", "item": "cabinet"}
+{"t": 17.914, "event": "clear", "item": "cabinet"}
+{"t": 17.916, "event": "contact", "item": "cabinet"}
+{"t": 17.998, "event": "entered", "item": "cabinet"}
+{"t": 18.088, "event": "clear", "item": "cabinet"}
+{"t": 18.09, "event": "contact", "item": "cabinet"}
+{"t": 18.162, "event": "clear", "item": "cabinet"}
+{"t": 18.164, "event": "contact", "item": "cabinet"}
+{"t": 18.188, "event": "clear", "item": "cabinet"}
+{"t": 18.19, "event": "contact", "item": "cabinet"}
+{"t": 18.376, "event": "clear", "item": "cabinet"}
+{"t": 18.378, "event": "contact", "item": "cabinet"}
+{"t": 19.32, "event": "command", "item": "cabinet", "phase": "withdraw"}
+{"t": 19.32, "event": "cabinet_push", "advance_m": 0.2361, "impulse_Ns": [11.65, 11.615], "both": 891, "ticks": 1240, "supported": 1144, "center_z_mm": [624.915, 625.084]}
+{"t": 19.452, "event": "clear", "item": "cabinet"}
+{"t": 19.702, "event": "credit", "item": "cabinet"}
+{"t": 20.04, "event": "command", "item": "cabinet", "phase": "raise"}
+{"t": 21.3, "event": "command", "item": "cabinet", "phase": "tuck"}
+{"t": 22.76, "event": "command", "item": "L1", "phase": "return"}
+{"t": 31.68, "event": "command", "item": "L1", "phase": "align"}
+{"t": 33.06, "event": "command", "item": "L1", "phase": "lower"}
+{"t": 34.64, "event": "command", "item": "L1", "phase": "grasp"}
+{"t": 34.844, "event": "contact", "item": "L1"}
+{"t": 35.0, "event": "command", "item": "L1", "phase": "lift"}
+{"t": 36.64, "event": "command", "item": "L1", "phase": "drive"}
+{"t": 43.146, "event": "entered", "item": "L1"}
+{"t": 44.94, "event": "command", "item": "L1", "phase": "land"}
+{"t": 46.54, "event": "command", "item": "L1", "phase": "release"}
+{"t": 46.726, "event": "clear", "item": "L1"}
+{"t": 46.728, "event": "contact", "item": "L1"}
+{"t": 46.732, "event": "clear", "item": "L1"}
+{"t": 46.92, "event": "command", "item": "L1", "phase": "clear"}
+{"t": 46.996, "event": "credit", "item": "L1"}
+{"t": 48.46, "event": "command", "item": "L1", "phase": "tuck"}
+{"t": 49.92, "event": "command", "item": "L2", "phase": "return"}
+{"t": 58.82, "event": "command", "item": "L2", "phase": "align"}
+{"t": 60.2, "event": "command", "item": "L2", "phase": "lower"}
+{"t": 61.78, "event": "command", "item": "L2", "phase": "grasp"}
+{"t": 61.984, "event": "contact", "item": "L2"}
+{"t": 62.14, "event": "command", "item": "L2", "phase": "lift"}
+{"t": 63.78, "event": "command", "item": "L2", "phase": "drive"}
+{"t": 70.888, "event": "entered", "item": "L2"}
+{"t": 71.9, "event": "command", "item": "L2", "phase": "land"}
+{"t": 73.5, "event": "command", "item": "L2", "phase": "release"}
+{"t": 73.686, "event": "clear", "item": "L2"}
+{"t": 73.688, "event": "contact", "item": "L2"}
+{"t": 73.692, "event": "clear", "item": "L2"}
+{"t": 73.88, "event": "command", "item": "L2", "phase": "clear"}
+{"t": 73.956, "event": "credit", "item": "L2"}
+{"t": 75.42, "event": "command", "item": "L2", "phase": "tuck"}
+{"t": 76.88, "event": "command", "item": "R1", "phase": "return"}
+{"t": 85.92, "event": "command", "item": "R1", "phase": "align"}
+{"t": 87.3, "event": "command", "item": "R1", "phase": "lower"}
+{"t": 88.88, "event": "command", "item": "R1", "phase": "grasp"}
+{"t": 89.084, "event": "contact", "item": "R1"}
+{"t": 89.24, "event": "command", "item": "R1", "phase": "lift"}
+{"t": 90.88, "event": "command", "item": "R1", "phase": "drive"}
+{"t": 97.508, "event": "entered", "item": "R1"}
+{"t": 98.88, "event": "command", "item": "R1", "phase": "land"}
+{"t": 100.48, "event": "command", "item": "R1", "phase": "release"}
+{"t": 100.666, "event": "clear", "item": "R1"}
+{"t": 100.668, "event": "contact", "item": "R1"}
+{"t": 100.672, "event": "clear", "item": "R1"}
+{"t": 100.86, "event": "command", "item": "R1", "phase": "clear"}
+{"t": 100.936, "event": "credit", "item": "R1"}
+{"t": 102.4, "event": "command", "item": "R1", "phase": "tuck"}
+{"t": 103.86, "event": "command", "item": "R2", "phase": "return"}
+{"t": 112.3, "event": "command", "item": "R2", "phase": "align"}
+{"t": 113.68, "event": "command", "item": "R2", "phase": "lower"}
+{"t": 115.26, "event": "command", "item": "R2", "phase": "grasp"}
+{"t": 115.464, "event": "contact", "item": "R2"}
+{"t": 115.62, "event": "command", "item": "R2", "phase": "lift"}
+{"t": 117.26, "event": "command", "item": "R2", "phase": "drive"}
+{"t": 124.47, "event": "entered", "item": "R2"}
+{"t": 124.94, "event": "command", "item": "R2", "phase": "land"}
+{"t": 126.54, "event": "command", "item": "R2", "phase": "release"}
+{"t": 126.728, "event": "clear", "item": "R2"}
+{"t": 126.73, "event": "contact", "item": "R2"}
+{"t": 126.732, "event": "clear", "item": "R2"}
+{"t": 126.92, "event": "command", "item": "R2", "phase": "clear"}
+{"t": 126.996, "event": "credit", "item": "R2"}
+{"t": 126.996, "event": "complete"}
