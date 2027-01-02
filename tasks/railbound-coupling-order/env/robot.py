@@ -24,6 +24,7 @@ OPEN, CLOSED = 255.0, 0.0
 FINGERS_FAST = 0.10  # m/s, each finger
 HOLD = lay.TOP + 0.0125  # height of the fingertips at a house while the piece lies on the board
 HOLD_CAR = lay.TOP + 0.018
+CAR_SIDES = (0.0, math.pi)  # headings of the hand against a car, at which the fingers find its two long sides
 JOINT_FAST = np.array([2.17, 2.17, 2.17, 2.17, 2.61, 2.61, 2.61])  # rad/s, the limits of the data sheet
 
 
@@ -201,12 +202,38 @@ class Robot:
         yield from self.move(*REST, 0.0)
 
     def move_car(self, number, goal):
-        """Takes a car by its sides and sets it down at (x, y, angle, height of the ground)."""
+        """Takes a car by its sides and sets it down at (x, y, angle, height of the ground).
+
+        The fingers fit a car in two headings only, and joint 7 does not reach every turn with them. Then the car goes to an empty place of the tray first,
+        at an angle from which the hand can take it again for the rest of the turn.
+        """
         x, y, z, angle = self.world.pose_of(f"car {number}")
-        first, last = grasp_for((x, y, angle), goal, (0.0, math.pi), self.turn)[2:]
+        way = grasp_for((x, y, angle), goal, CAR_SIDES, self.turn)
+        if way is None:
+            yield from self.move_car(number, self.stop_over(number, goal))
+            x, y, z, angle = self.world.pose_of(f"car {number}")
+            way = grasp_for((x, y, angle), goal, CAR_SIDES, self.turn)
+        first, last = way[2:]
         up = HOLD_CAR - lay.TOP - lay.CAR_UP - lay.CAR[2]  # above the middle of the car
         yield from self.take(x, y, z + up, first, 0.017)
         yield from self.put(f"car {number}", goal[:3], goal[0], goal[1], goal[3] + lay.CAR_UP + lay.CAR[2] + up, last, 0.017)
+
+    def stop_over(self, number, goal):
+        """The empty place of the tray, and the angle there, over which a car gets to its goal soonest. Both grasps still have to work if the car lies 3 degrees off."""
+        x, y, _, angle = self.world.pose_of(f"car {number}")
+        others = [*(f"piece {k}" for k in self.world.pieces), *(f"car {k}" for k in self.world.cars if k != number)]
+        lie, options = [self.world.pose_of(name)[:2] for name in others], []
+        for slot in lay.TRAY:
+            if any(math.dist(slot, place) < 0.06 for place in lie):
+                continue
+            for quarter in range(4):
+                spot = (*slot, quarter * math.pi / 2)
+                ways = [(grasp_for((x, y, angle + off), spot, CAR_SIDES, self.turn), grasp_for((*slot, spot[2] + off), goal, CAR_SIDES, 0.0)) for off in (0.0, -0.05, 0.05)]
+                if all(one and two for one, two in ways):
+                    options.append(((ways[0][0][0] + ways[0][1][0]) / TURN + (math.dist((x, y), slot) + math.dist(slot, goal[:2])) / FAST, spot))
+        if not options:
+            raise ValueError("no way to turn this car, also not over the tray")
+        return (*min(options)[1], lay.BED)
 
     def pull_lever(self):
         """Takes the grip of the lever and pulls it along its circle toward the robot."""
