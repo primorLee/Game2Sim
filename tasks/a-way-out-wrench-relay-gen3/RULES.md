@@ -1,10 +1,10 @@
-# Workshop wrench relay
+# Wrench relay from workshop to cell
 
-The goal is to transfer one tool to a partner on the far side of the workshop partition. The benchmark starts after the receiver has already moved to the other side.
+Move the same loose wrench through the vent, return it through the bars between two empty-hand checks, then hand it to the partner in the clear cell. The receiver starts beyond the workshop detector. The two arms exchange roles twice.
 
 ## Rules
 
-The Wrench Relay sections of [Shacknews, Chapter 1](https://www.shacknews.com/article/103871/a-way-out---chapter-1-escape) and [Prima Games, Chapter 1](https://primagames.com/NEWS/A-WAY-OUT-CHAPTER-1-ESCAPE) describe the workshop, one player's empty-handed exit, the bin in front of a vent and the partners' exchange of the tool. These sources support the sequence. They give no physical dimensions, timing thresholds or numerical score for this exchange. The quantities below are benchmark choices.
+The Wrench Relay sections of [Shacknews, Chapter 1](https://www.shacknews.com/article/103871/a-way-out---chapter-1-escape) and [Prima Games, Chapter 1](https://primagames.com/NEWS/A-WAY-OUT-CHAPTER-1-ESCAPE) describe the workshop, one player's empty-handed exit, the bin in front of a vent and the partners' exchange of the tool. Both guides describe the pat-down and return pass. Shacknews also describes the pass into a cell free of guards. Both describe the final hiding place. We represent three locations in sequence on the same two-port divider. They give no physical dimensions, timing thresholds or numerical score for this exchange. The quantities below are benchmark choices.
 
 | Event | Evidence in the game | Simulation rule and reason |
 |---|---|---|
@@ -12,43 +12,56 @@ The Wrench Relay sections of [Shacknews, Chapter 1](https://www.shacknews.com/ar
 | Open the grille | Prima describes opening the vent after moving the bin | Slide the 65 g cover along its 260 mm track. More than 235 mm of travel with both fingers on the handle for 30 ms is required. The cover must remain clear. The same preparation is required when testing the scanner with its alarm off. |
 | Lift the tool | The player inside takes the wrench | Both sender fingers contact a single free body, with its origin above 65 mm and at least 150 mm to the sender's side for eight 100 Hz samples. This separates a lift from nudging the handle. |
 | Present at the divider | The workshop has a detector and a vent | The centre enters a 48 mm band across the divider. Either port centre is 162 mm off the midline. The lateral tolerance is 102 mm and the vertical interval is 45–206 mm, bounded by physical posts, a sill and a lintel. A valid presentation follows a lift. The bin and grille must both be clear. |
-| Trigger the scanner | The players transfer the metal tool through the vent | Entering the amber opening triggers the alarm immediately. This is a rule on tool-centre position. There is no electromagnetic sensor model. Disabling `scanner` removes only this alarm. |
+| Trigger the scanner | The players transfer the metal tool through the vent | On the first crossing, entering the detector opening triggers an alarm. Later the same opening represents the bars. This is a rule on tool-centre position. There is no electromagnetic sensor model. Disabling `scanner` removes only this alarm. |
 | Hand over | The player gives the wrench to a partner | Both pairs of fingers must contact the unsupported tool in the opening for 12 consecutive samples at 100 Hz. Its origin must be above 76 mm and it must not rest on the sill. A 100 ms unattended sill rest invalidates a direct exchange. These thresholds distinguish deliberate overlap from a brush and from sequential pickup. |
-| Pull clear | The receiver leaves with the tool | For eight consecutive samples only the receiver grips the tool, its origin is over 155 mm into the receiving side and over 66 mm high. |
-| Deliver | The tool has reached the far side in the partner's possession | A tray makes completion observable. The wrench must be released, supported by the tray, upright within a vertical dot product above 0.995, centred within 22 mm, and within 2 mm of tray height for 20 samples at 100 Hz. |
+| Pull clear | The receiver leaves with the tool | After each transfer the new holder grips with both fingers for eight consecutive samples, clear of the other fingers, over 155 mm into the receiving side and over 66 mm high. |
+| Pass inspection | The partner without the tool is checked first | While B holds the wrench clear, A must present an empty hand over the inspection mark for 250 ms. The centre must be within 35 mm on each horizontal axis and 30 mm vertically of the target, 190 mm high. Re-entering the divider too early fails. |
+| Return through the bars | The waiting partner passes the wrench back | B offers through the barred route. A takes it with the same 120 ms shared support and 80 ms extraction requirements. Then B must clear the other inspection point empty while A holds the tool. |
+| Choose the clear cell | One cell is under inspection | The green route is revealed after the return carry. Entering before the second check or using the red route triggers the search alarm. A passes to B under the same physical requirements. |
+| Deliver | Hide the wrench after the cell transfer | A tray makes completion observable. The wrench must be released, supported by the tray, upright within a vertical dot product above 0.995, centred within 22 mm, and within 2 mm of tray height for 20 samples at 100 Hz. |
 
 ## Kept, changed, left out
 
-| In the workshop exchange | In the two work areas | Result |
+| In Wrench Relay | In the two work areas | Result |
 |---|---|---|
-| Locate a wrench in the workshop | Pick the loose tool from the sender's bench | Kept |
-| One partner walks through the detector empty-handed | The receiver starts on that side | Left out |
-| Walk to the supply room and find the vent | Two fixed workspaces share a divider | Changed |
-| A bin blocks access | Push a guided bin away from the vent | Kept |
-| Kick the cover open | The sender slides a handled metal grille aside | Changed |
-| Keep the wrench out of the metal detector | The striped opening triggers an immediate alarm | Kept |
-| Coordinate the two sides of a vent | Both arms must reach a common opening | Kept |
-| Pass the wrench through the opening | Both hands hold one unsupported tool during transfer | Kept |
-| Receiver takes the wrench away | Receiver alone carries the wrench clear | Kept |
-| Get the wrench out of the workshop | A released delivery on a marked tray ends this segment | Changed |
-| Avoid attention from guards | No characters, dialogue or distractions | Left out |
-| Subsequent window exchanges and cell inspection | The later checkpoints are outside the workshop | Left out |
+| Find the wrench in the workshop | Pick up the free tool on A’s bench | Kept |
+| One partner exits empty-handed through the detector | B starts beyond the detector | Left out |
+| Reach the supply room | Two work areas share a wall | Changed |
+| Move the bin blocking the vent | B pushes the bin along its guide | Kept |
+| Kick the vent open | A slides the metal cover by its handle | Changed |
+| Keep metal out of the detector | Entering the detector with the wrench ends the run | Kept |
+| Pass the wrench through the vent | A and B support opposite grips of one tool | Kept |
+| Carry it away on the far side | B extracts it alone | Kept |
+| Keep the tool with the partner waiting at the bars | B holds it while A is checked | Kept |
+| Pass the pat-down empty-handed | A presents an unladen gripper over a marked region | Changed |
+| Give the tool back through the bars | B offers and A takes the wrench | Kept |
+| The other partner can now pass inspection | B presents an empty gripper while A holds the tool | Changed |
+| Distract the guards by talking | No dialogue or characters | Left out |
+| Find a cell without guards during the search | Choose the free side after the checkpoint | Kept |
+| Pass to the partner in that cell | A and B exchange the wrench for a third time | Kept |
+| Hide it behind the toilet | B releases it on the marked target tray | Changed |
 
-The scope ends with delivery past the workshop detector. This is one exchange in Wrench Relay. It does not include the subsequent route back to the cells. The source specifies a handover but gives no numerical time for it. Disabling `handoff` permits a sequential pickup and still requires a receiver-only carry and a released delivery.
+The guides establish the order of the handovers. The same wall represents the workshop, checkpoint and cell block in succession. The lamps and hand symbols identify the current role of each port and inspection point. The physical overlap thresholds, inspection zones and colour code are benchmark choices. There is no walk between locations or simulated guard behaviour.
 
 ## Scoring, start, and end
 
-The score for the source objective is a binary proxy, 1 only on successful delivery and 0 otherwise. The six distinct marks are `bin_clear`, `sender_lift`, `presented`, `shared_grip`, `receiver_carry` and `delivered`. Benchmark score is 100 times the number of earned marks divided by six, rounded to two decimals. No mark repeats. In the diagnostic allowing sequential pickup, a successful run without a shared grip earns 83.33.
+Each completed milestone earns one mark, at most once. The benchmark score is 100 times the mark count divided by twelve, rounded to two decimals. The source objective uses a binary proxy, 1 for a secured wrench and 0 otherwise. The original chapter has no published score for these actions.
 
-The sender starts above the wrench. The receiver starts beside the obstruction. The grille starts closed. The tray is empty. The bin and tray belong to the receiver side. The initial wrench centre and tray vary by up to 6 mm along the transfer axis and by 90 and 84 mm across it, respectively. Each seed pair holds both positions fixed. The two scripts make one different decision, which opening to use.
+| Stage | New marks in order | Running total |
+|---|---|---|
+| Workshop | `bin_clear`, `sender_lift`, `presented`, `shared_grip`, `receiver_carry` | 5 |
+| Checkpoint | `first_clear`, `bars_grip`, `return_carry`, `second_clear` | 9 |
+| Cell | `cell_grip`, `cell_carry`, `delivered` | 12 |
 
-The alarm ends a run immediately. Crossing outside the port bands (`outside_port`), falling more than 50 mm below the surface (`tool_lost`), or parking the tool at the destination without a qualifying handover (`no_handoff`) fails. A plan returning before completion also fails. A separate watchdog times out at 120 simulated seconds.
+A starts above the wrench. B starts beside the bin. The grille starts closed and the tray is empty. Tool and tray positions vary by up to 6 mm in the transfer direction and by 90 and 84 mm transversely. Each consecutive pair of seeds holds both positions fixed and swaps the workshop routes. The free cell alternates between pairs, independently of the first opening. It is shown only after the second extraction.
+
+The two main plans differ only in their choice of the first opening. Disabling `scanner` removes just that initial metal alarm. Crossing outside the openings, dropping the tool more than 50 mm below the surface, attempting a blocked transfer, or finishing the plan without delivery fails. An incomplete trial times out at 120 simulated seconds. Partial credit is retained after failure.
 
 ## Why the shortcut matters
 
-In the shortcut, the sender releases the wrench onto the sill and retracts. The receiver picks it up later and physically deposits it on the same tray. It can satisfy the final pose test. The absence of a shared hold is the reason it fails. The extra experiment switches off only `handoff` to confirm this.
+A releases the wrench on the sill and withdraws. B takes it later. With the rule on, the first extraction fails after three marks (25 points). Disabling only `handoff` permits that initial sequential pickup. The later two direct transfers, both inspections and the final release are still mandatory. A successful relaxed run has eleven marks (91.67 points). Two other controls skip the first check or deliberately enter the occupied cell. The second can fail even after both earlier transfers have succeeded.
 
-The source game was not run for this contribution. The controls establish what this simulation measures. The assignment of a numerical score and the direct grip requirement are open to review.
+The source game was not run for this contribution. Physical tolerances and point values were chosen for the benchmark.
 
 ## Robot variants
 
