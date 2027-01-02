@@ -363,8 +363,7 @@ class Robot:
         p, _ = self.tip_pose()
         up = np.array([p[0], p[1], max(p[2] + 0.20, 0.62)])
         yield from self.move_tip_to(up, r_down(0.0), seconds=0.30, steps=3, settle=0.05, refine=False)
-        yield from self.move_tip_to(self.stow_target(), r_down(0.0), seconds=0.5, steps=5, settle=0.06)
-        yield from self.move_arm_to(HOME_Q, seconds=0.5, settle=0.10)
+        yield from self.move_arm_to(HOME_Q, seconds=0.8, settle=0.10)
 
     # ---------- grasp and place ----------
     def grasp(self, crate, settle_close=2.6):
