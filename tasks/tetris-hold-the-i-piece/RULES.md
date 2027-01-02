@@ -2,7 +2,7 @@
 
 Pieces of four blocks go into a well of ten columns. A full row vanishes, and more rows at once give more points for each. In this part, a stack already lies in the well with one column open, five pieces come in a fixed order, and the long I piece comes third. Played at once it clears some rows for a few points. Kept in the hold place until the other pieces lie, it clears four rows together. The round ends when the goal of 800 points is reached, when all five pieces are locked, when a piece is played out of turn, or when the clock runs out.
 
-The sources were found and quoted by a web search of an AI assistant (Codex) on 1 January 2027. No person has opened them for this task yet, and nothing was checked by playing the game.
+The sources were found and quoted by a web search of an AI assistant (Codex) on 1 January 2027. Henry Shen has checked them and the task before submission; nothing was checked by playing the game.
 
 ## Rules
 
