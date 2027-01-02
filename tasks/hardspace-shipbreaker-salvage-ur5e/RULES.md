@@ -43,7 +43,7 @@ The numbers are in `env/rules.py` (`NUMBERS`) and `env/layout.py` (`PARTS`).
 | Depressurising rooms, reactors, coolant, electricity | left out | not needed for this decision |
 | Oxygen, fuel, suit damage, debt, upgrades | left out | the player's own resources, not the salvage |
 | Scanner that names the material of a piece | kept, as `hud()["scanner"]` | the player sees the material and value of what is targeted |
-| Size of the pieces | changed | small models of 60 to 80 mm that fit the hand of the Panda (own choice) |
+| Size of the pieces | changed | small models of 60 to 80 mm that fit the hand of the Panda and the 2F-85 (own choice) |
 
 ## Scoring, start, and end
 
@@ -78,3 +78,7 @@ None.
 - The credit values of the pieces and the quota are our own.
 - S6 says a wrong piece in the Barge can stay undestroyed. We treat every wrong receptacle alike.
 - Steel to the Furnace, or plastics to the Processor: not found, so the task has no plastic parts and the steel hull plate goes to the Processor (S2).
+
+## Robots
+
+The three folders of this level, for the Panda, the UR5e, and the Gen3, play the same rules, with the same numbers and the same seeds. No time is scaled for any robot. In the scene, only the column under the arm changes: 0.30 m high and 0.15 m ahead of the middle of the base for the Panda, 0.30 m, 0.22 m ahead and 0.15 m to the right for the UR5e, 0.45 m, 0.30 m ahead and 0.15 m to the right for the Gen3 (see `env/robot.py`).
