@@ -19,6 +19,7 @@
   - Idle baseline (`--try nothing --seeds 100`): `0/6 (0/100)`, `lockdown_time_expired` at `150.0 s`.
   - Exact replay (`--replay --only win --seeds 100`): **All 1 trials came out the same.**
   - Strict verification (`check_task.py --strict`): **3/3 PASS ("The folder is ready for a review.")**.
+- Added companion Robot 3 folder [`../half-life-2-route-kanal-battery-gate-tidybot/`](../half-life-2-route-kanal-battery-gate-tidybot/) (**Stanford TidyBot** — native holonomic base + **Kinova Gen3** 7-DOF arm + **Robotiq 2F-85** parallel gripper) in the same PR on the exact same scene, rules, seeds, and single live **MuJoCo 4.2.0** renderer without altering Robot 2's code hash (`8ba29cc059`).
 
 ## Attempts that failed, and what fixed them
 

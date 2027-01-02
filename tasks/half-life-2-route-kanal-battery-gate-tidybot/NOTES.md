@@ -9,6 +9,16 @@
 - Verified single live renderer (**MuJoCo 4.2.0** EGL) for both `env/agent.py` model camera observations (`main_cam` + Kinova Gen3 built-in `wrist_cam`) and all preview renders/videos.
 - Calibrated Stanford TidyBot manipulation skills strictly on dev seeds `0..15` (**16/16** `win` in `104.1–109.6 s`, mean `106.91 s`, `0` prohibited; **0/16** `lose` in `70.2–74.4 s`, all caught by `manhack_blade_strike`; **16/16** `lose` rule-off in `100.6–105.1 s`, mean `102.65 s` faster than `win`; **0/16** `shortcut`, `16/16` `forcefield_bypass_attempt`) — zero tuning on declared (`100..115`) or unseen (`200..215`) seeds, and zero rule changes.
 - Verified all 38 unit tests (`tests/test_rules.py`, `tests/test_detect.py`, `tests/test_layout.py`, `tests/test_agent.py`, `tests/test_reset.py`): `38/38` pass with MuJoCo 4.2.0 (`0` skipped) and `31/31` pure-stdlib tests pass (`7` MuJoCo tests cleanly skipped) under `python3 -S`.
+- Audited 216 procedural layouts (`seeds 0-215`): **0 problems** (`results/layouts.csv`).
+- Verified all **80 benchmark trials** in `results/trials.csv` against clean core commit `540d91d` (code hash `8dacbb3aed`):
+  - `win` (`100..115`): **16/16** (`104.62–109.99 s`, mean `107.67 s`, seed 100 `108.87 s`, `0` prohibited, `6/6` source, `100/100` benchmark).
+  - `lose` (`100..115`): **0/16** (`70.62–74.44 s`, mean `72.66 s`, seed 100 `74.29 s`, `4/6` source, `40/100` benchmark, all `16/16` ended by `manhack_blade_strike`).
+  - `lose_rule_off` (`100..115`, `manhack_hazard_enforcement` OFF): **16/16** (`101.55–106.24 s`, mean `103.76 s`, seed 100 `105.09 s`, `3.91 s` faster than `win`, `0` prohibited, `6/6` source, `100/100` benchmark).
+  - `shortcut` (`100..115`): **0/16** (`150.0 s` timeout, `0/6` source, `0/100` benchmark, `16/16` flagged `forcefield_bypass_attempt`; completes in `19.05 s`, `>5.7x` faster than `win`, when `combine_interlock_enforcement` is OFF).
+  - `win` unseen held-out (`200..215`): **16/16** (`104.43–109.69 s`, mean `106.61 s`, `0` prohibited, `6/6` source, `100/100` benchmark).
+  - Idle baseline (`--try nothing --seeds 100`): `0/6 (0/100)`, `lockdown_time_expired` at `150.0 s`.
+  - Exact replay (`--replay --only win --seeds 100`): **All 1 trials came out the same.** (~13 s on 1 CPU core).
+  - Strict verification (`check_task.py --strict`): **3/3 PASS ("The folder is ready for a review.")**.
 
 ## Attempts that failed, and what fixed them
 
