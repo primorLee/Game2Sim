@@ -350,7 +350,7 @@ class Robot:
         yield from self.wait(0.6)
         above = np.array([bx, by, bz + 0.14])
         yield from self.move_tip_to(above, rg, seconds=0.8, steps=8, settle=0.10)
-        press_at = np.array([bx, by, bz + (-0.008)])
+        press_at = np.array([bx, by, bz + (-0.002)])
         yield from self.move_tip_to(press_at, rg, seconds=0.5, steps=8, settle=0.10)
         yield from self.wait(0.2)
         yield from self.move_tip_to(above, rg, seconds=0.4, steps=4, settle=0.05, refine=False)
