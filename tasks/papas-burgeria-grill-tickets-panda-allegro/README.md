@@ -45,6 +45,13 @@ python3 -S -m unittest discover -s tests -t .
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `interleaved_grill` | 16/16 | 0 | 202.83 | 3 | 100 |
+| Losing plan | `serial_tickets` | 0/16 | 16 | 243 | 2 | 83.33 |
+| Losing plan, tested rule off | `serial_tickets` | 16/16 | 0 | 282.51 | 3 | 100 |
+| Shortcut | `serve_raw_patty` | 0/16 | 0 | 147.94 | 0 | 0 |
+| Winning plan, new seeds | `interleaved_grill` | 16/16 | 0 | 202.91 | 3 | 100 |
 <!-- /results -->
 
 - Preview images: [whole scene](results/media/preview/1_whole_scene.png) · [handled items](results/media/preview/2_handled_items.png) · [robot at work](results/media/preview/3_robot_at_work.png) · [head camera (`head_camera`)](results/media/preview/4_robot_camera.png) · [wrist camera (`wrist_camera`)](results/media/preview/5_wrist_camera.png)
