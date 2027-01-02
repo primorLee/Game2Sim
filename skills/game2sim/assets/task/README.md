@@ -16,7 +16,7 @@ TODO: one paragraph. What the robot does, what makes it hard, and what a high sc
 
 - Simulator and version, hardware, dependencies: TODO
 - Robot: @BASE@ base, @HAND@, @ROBOTS@ in total. TODO model, and the reason if it differs from the catalog
-- The other robot that plays this level: TODO model, and its task folder
+- The other robots that play this level: TODO models, and their task folders
 - What the policy sees: TODO
 - Renderer: TODO what draws the pictures for the policy and the videos
 - What the policy controls: TODO, with units and rate

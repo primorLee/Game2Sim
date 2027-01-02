@@ -64,16 +64,16 @@ Look for each of them, one by one. When a person finds a new kind of fault, add 
 | Fault | Where it shows |
 |---|---|
 | Only the title names the game, or a sign in the scene. Without it, nobody would know which one it is | Question 1 |
-| An arm on a table picks up a few blocks and puts them down, although the game is about something else. This is what an assistant tends to build when nobody guides it | Question 4, and the kinds of action in the README |
+| An arm on a table picks up a few blocks and puts them down, although the game is about something else. This is what an assistant tends to build when it gets only the name of the level | Question 4, and the kinds of action in the README |
 | The robot does not exist: a gantry, a hand that floats, or arms without a model name. A named arm on a plain wheeled base is fine if the README says so | The pictures, and the robot file in `env/` |
-| Only one robot plays the level, or the two have the same kind of base and the same kind of hand. [Two kinds](robot.md#the-second-robot) are a must | `robot` in the `task.json` of both folders, and both results tables |
+| Fewer than [three robots of different models](robot.md#three-robots) play the level. The same arm on another base or with another hand is still one model | The README and the results table of each folder |
 | The gripper does not touch what it carries, or the thing is fastened to it | The video at each grasp. In the code, a weld, an attachment, or a position that is set during a trial |
 | The robot uses a tool without holding it | The video at each use |
 | Something counts that nobody can see, such as warmth or a fill level. A number on the screen is fine if the model gets it too | The events of the trace next to the video |
 | Something soft, such as cloth or dough, is a stiff body | If the level has something soft: `env/` uses neither deformables nor flex |
 | The video was drawn by another program than the pictures for the model, or by Blender | The line about the renderer in the form, and the code that writes each of them |
 | Plain boxes, flat colors, jagged shadows, an empty window, things without labels, wrong proportions, or a scene that is too dark | Questions 6 to 9 |
-| One grasp is counted as three kinds of action: lower, pinch, and lift. Grasping and placing are two kinds | The README |
+| Simple grasping or placing, or a part of it, such as lowering the arm or lifting, is counted as a kind of action. None of these counts | The README |
 | The seeds change almost nothing, such as a few millimeters | `describe(seed)`, or the starts in the traces |
 | The trials were played with older code | `check_task.py` |
 | The recordings hold only a list of events | One of the uploaded files |
@@ -85,7 +85,7 @@ Keep it to one page, in this order:
 
 ```
 Level 3 of 5. Pictures 4 of 5. Close to the game: 63% (10 lines kept, 5 changed, 5 missing).
-Robots: the model, the base, and the hand of both, and whether each one played all trials.
+Robots: the model, the base, and the hand of each, and whether it played all trials.
 What is good: one to three sentences.
 What to change first: at most three points, the most important one first. For each, what you see, where, and what it takes for a yes.
 

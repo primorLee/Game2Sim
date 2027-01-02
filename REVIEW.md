@@ -15,7 +15,7 @@ Say in the [discussions](https://github.com/primorLee/Game2Sim/discussions) whic
 - replayed at least one trial that wins and one that loses on your own computer, and wrote down the commit, the machine, and the results,
 - opened the source of every rule,
 - counted the scored sub-goals and the kinds of action,
-- watched the videos of both robots, opened one of the recordings, and said whether the scene looks as real as [a task needs](CONTRIBUTING.md#what-a-task-needs),
+- watched the videos of all robots, opened one of the recordings, and said whether the scene looks as real as [a task needs](CONTRIBUTING.md#what-a-task-needs),
 - came to a decision of your own, with reasons. An AI assistant may help, if you say what it did.
 
 **Do not review** your own tasks, tasks of your team or lab, or tasks of the same game as yours. Two people do not review each other's tasks.
@@ -47,8 +47,8 @@ If `on_github` in `task.json` is `null`, a reviewer plays the trials:
 - Inspect the shortcut. Check that `prohibited_events` in `task.json` lists everything that `RULES.md` forbids, because the checker looks for nothing else. If the shortcut ties with the winning plan, read its trace for a forbidden action. Play it once with the rule that stops it switched off, because a clumsy script proves nothing.
 - Confirm that the winning and losing plans use the same low-level skills and differ in one decision. Switch the tested rule off and replay the losing plan with the same seeds. When rules cannot be separated, test each part on its own.
 - If the task offers many layouts, scan them again, and play a few seeds that the authors did not report.
-- Count the scored sub-goals and the kinds of action of the winning plan in its traces. [A task needs](CONTRIBUTING.md#what-a-task-needs) at least five sub-goals and three kinds in every trial, and at least 16 seeds.
-- Check that [two robots of different kinds](CONTRIBUTING.md#what-a-task-needs) play the level with all trials, that both exist, and that only the robot and its skills differ between the two task folders.
+- Count the scored sub-goals and the kinds of action of the winning plan in its traces. [A task needs](CONTRIBUTING.md#what-a-task-needs) at least five sub-goals and three kinds in every trial, and at least 16 seeds. Simple grasping and placing do not count as kinds.
+- Check that [three robots of different models](CONTRIBUTING.md#what-a-task-needs) play the level with all trials, that all of them exist, and that only the robot and its skills differ between their task folders.
 - Watch the videos, check that the scene looks as real as [a task needs](CONTRIBUTING.md#what-a-task-needs), and open one of the uploaded recordings. Check that a model can play the task in the way the README describes, and that [one renderer](skills/game2sim/references/scene.md#the-renderer) draws its pictures and the videos.
 - For basic manipulation, require the winning plan and the shortcut check. Record why the other checks do not apply. Such a task may be shorter, and it earns half the points.
 
@@ -62,7 +62,7 @@ Merge only after both reviews pass and the origin of every asset is documented. 
 
 - **Simulation reproduced.** GitHub or an independent reviewer repeated the reported simulation results. Report which checks ran, including negative results. This label says nothing about the original game.
 - **Same outcome in the game.** Both plans were also played in the original game, and each ended there as it did in simulation. In simulation, the winning plan completes every trial and the losing plan none. If evidence is missing or inconsistent, say what is missing.
-- **Accepted.** Both reviews passed, and the task is merged. This gives its authors their points for the paper, so check before the merge that the README names them, three at most, and says what each one did. If the task is [excellent](AUTHORSHIP.md#points), a maintainer says why and writes its points into a comment such as `Points: @name 8` before the merge, and the progress board counts them.
+- **Accepted.** Both reviews passed, and the task is merged. This gives its authors their points for the paper, so check before the merge that the README names them, three at most, and says what each one did. If the task earns [extra points](AUTHORSHIP.md#points), a maintainer says why and writes its points into a comment such as `Points: @name 8` before the merge, and the progress board counts them.
 
 ## Paste into the pull request
 
