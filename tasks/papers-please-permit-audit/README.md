@@ -152,7 +152,7 @@ These numbers come from the rules alone, on 4000 days, with the times of the Pan
 | Forgets three of them | 70.7 to 74.4 % | 38.0 to 73.3 % |
 | Gets ten right, and then wastes the rest of the day | 100 % | 100 % |
 
-With the times of the TidyBot, every one of these numbers stays within half a point. The numbers for a day that runs until 18:00 are in [RULES.md](RULES.md#plans).
+With the times of the TidyBot, every one of these numbers stays within one point. The numbers for a day that runs until 18:00 are in [RULES.md](RULES.md#plans).
 
 **Three ways to draw the line were tried, and the third one is used.** Each of them has three bad passports among the first twelve travellers.
 
@@ -184,7 +184,7 @@ With the times of the TidyBot, every one of these numbers stays within half a po
 
 - Videos: four are drawn from the recordings of the three tables, all of seed 310: a win and a loss with the Panda, and a win each with the UR5e and the TidyBot. They are not public yet
 - Recordings: every winning day in the tables of the three robots was recorded, one for each seed, and the recordings are not public yet. [env/recording.py](env/recording.py) says what is in them. The seed and the version of the layout give back the day, and the joint positions of a row give back every pose in it. Of the contacts, a recording keeps which things touch, and no points or forces
-- What was checked in the original game, and what only in simulation: nothing was checked in a copy of the game. Day 4 was watched in a recording of the game, picture by picture, see [RULES.md](RULES.md#sources). Everything else was seen in simulation only
+- What was checked in the original game, and what only in simulation: @ChenYX24 has played the game. For this task, the rules were taken from a recording of the game and from pages, not from memory: an AI assistant watched day 4 in the recording, picture by picture, and read the pages, see [RULES.md](RULES.md#sources). Everything else was seen in simulation only
 - Checks that do not pass or do not apply, and why: the script of the Skill says that no videos are linked, because they are not public yet
 - What was not tested: a model or a learned policy, a real robot, and the check on GitHub
 

@@ -2,7 +2,7 @@
 
 An inspector sits in a booth at a border. The horn calls one traveller after the other. Each hands in papers, and the inspector lets them in with a green stamp or turns them away with a red one. This folder holds **day 4 of the story, 26 November 1982**, from 6:00 to 18:00. It is the first day on which one paper is not enough: foreigners need an entry permit, citizens an ID card, and both have to agree with the passport. The day is hard because the clock runs, and looking twice costs travellers, while not looking costs citations. It ends with the clock, and then the pay has to cover rent, food, and heat.
 
-**Nobody on this team has played the game for this task.** The day was watched in a recording of the game, and the numbers that it does not show come from pages. [Sources](#sources) says what was opened by whom.
+@ChenYX24 has played the game. **For this task, the rules were taken from a recording of the game and from pages, not from memory:** an AI assistant looked at pictures of the recording, and the numbers that it does not show come from pages. [Sources](#sources) says what was opened by whom.
 
 ## Rules
 
