@@ -17,8 +17,8 @@ The rows marked "measured with the Panda" were not measured again with this robo
 
 | Measure | Value | Compared with |
 |---|---|---|
-| Where a card lies after it was placed (measured with the Panda), from the middle of its place | 0.3 mm on average, 0.5 mm at most, 96 cards of the winning plan | 12 mm of the detector |
-| Aim error that the winning plan bears (measured with the Panda) | 6 and 10 mm: 8 of 8. 14 and 18 mm: 0 of 8 | |
+| Where a card lies after it was placed (measured with the Panda) (measured with the Panda) (measured with the Panda), from the middle of its place | 0.3 mm on average, 0.5 mm at most, 96 cards of the winning plan | 12 mm of the detector |
+| Aim error that the winning plan bears (measured with the Panda) (measured with the Panda) (measured with the Panda) | 6 and 10 mm: 8 of 8. 14 and 18 mm: 0 of 8 | |
 | Grip width | 85 mm open (2F-85) | card of 60 mm |
 | Payload | UR5e 5 kg | card of 0.08 kg |
 | One card from the side table to its place (measured with the Panda) | about 29 s | the clock of 600 s |

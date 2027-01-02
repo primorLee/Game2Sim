@@ -71,7 +71,7 @@ MUJOCO_GL=egl python tools/render.py recordings/win-0.npz videos/win-0.mp4
 ## Work record
 
 - Human hours: not recorded
-- What an AI assistant did, and who verified it: This is prepared with the assistance of Claude Code and Codex. Claude Code (Opus 5.6) implemented the task; Codex found rule sources and reviewed the code. The folders for the UR5e and the Gen3 were made and played by Claude Code (Opus 5.5). Henry Shen verified the task and the AI-assisted work before submission.
+- What an AI assistant did, and who verified it: This is prepared with the assistance of Claude Code and Codex. Claude Code (Opus 5.6) implemented the task; Codex found rule sources and reviewed the code. The folders for the UR5e and the Gen3 were made and played by Claude Code (Opus 5.5).5).5). Henry Shen verified the task and the AI-assisted work before submission.
 - Attempts that failed, and what fixed them: see NOTES.md
 - Help from the core team: none
 - Known limits: the rules were checked against their sources by Henry Shen before submission; they were not checked by playing the game. The multiplying Joker belongs on the right on every seed, so a policy with this fixed habit wins. Three equal cards are always in the hand and always the cards to play. The losing plan is close to the blind on some seeds and far from it on others. No model has played the tools. One level only
