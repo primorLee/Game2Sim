@@ -35,3 +35,9 @@ An early carton rim caught a jaw. Widening the box prevented this. The first UR5
 10. Observation: [main](results/media/station.png) and [wrist](results/media/wrist.png) use the same MuJoCo cameras as the film. Text labels and the picture-in-picture layout belong only to the presentation layer.
 
 Human review, checking the new scene against the proposal and verifying the release on Linux remain open.
+
+## UR5e placement error, seed 4209
+
+[Before and after on all 64 paired trials](results/development/tracking.csv) gives the signed sketchbook centre offset along y, in millimetres, from the last recorded 20 Hz pose. Poses are rounded to 0.01 mm. The gate is applied to unrounded physics states. Match by condition, seed and start hash. Both controllers used the same horizontal seating limit of 6 mm. The controller adjustment affects every nominal transfer, with no branch on the seed.
+
+The initial [reserve trace](results/development/initial-win-4209-0.jsonl) and [relaxed first-free trace](results/development/initial-lose_rule_off-4209-0.jsonl) both lack the fourth object's seat. Compare the revised [reserve](results/traces/win-4209-0.jsonl) and [relaxed first-free](results/traces/lose_rule_off-4209-0.jsonl) traces. The older data are diagnostic only and do not count in the final scores.
