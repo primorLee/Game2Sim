@@ -15,6 +15,7 @@ class Recorder:
         self.states = []
         self.contacts = []
         self.meta = dict(
+            robot=json.loads((ROOT / "task.json").read_text())["robot"],
             plan=plan,
             seed=seed,
             rules_off=list(off),

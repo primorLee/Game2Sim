@@ -13,6 +13,11 @@ def ingredients(a):
         a.hide(name + "_base")
         a.hide(name + "_grip")
         b = a.w.find(f'.//body[@name="{name}"]')
+        # Hard toy food pieces, each on a molded foot. The foot meets the
+        # counter or pot floor at the same height as its collision base.
+        if i < 3:
+            a.cyl((0, 0, 0.002), 0.020, 0.002, ("9e2b1d", "b9916f", "b48422")[i], b)
+            a.ring((0, 0, 0.003), 0.019, 0.0008, "f8db90", b, n=14)
         if i == 0:
             a.oval((0, 0, 0.029), (0.020, 0.020, 0.030), "ce3018", b)
             for j in range(6):
@@ -276,6 +281,7 @@ def dress(root, plate):
     a.mat("cast", "30383b", 0.21)
     a.mat("enamel", "155455", 0.40)
     a.mat("heater", "f2540e", 0.23, emission=".58")
+    a.mat("pilot", "6ae3b3", emission=".65")
     room(a)
     cooker(a, plate)
     ingredients(a)
@@ -283,7 +289,7 @@ def dress(root, plate):
         "window",
         (0.85, -0.55, 1.57),
         (0.23, 0.12, 0.0),
-        (0.56, 0.495, 0.43),
+        (0.34, 0.30, 0.26),
         (0.34, 0.33, 0.32),
         True,
         False,
@@ -295,8 +301,16 @@ def dress(root, plate):
         "fill",
         (0.85, 0.82, 1.12),
         (0.14, 0.0, 0.0),
-        (0.21, 0.235, 0.275),
-        (0.11, 0.12, 0.14),
+        (0.28, 0.31, 0.33),
+        (0.24, 0.24, 0.25),
+        sun=True,
+    )
+    a.light(
+        "bounce",
+        (0.93, -0.3, 0.65),
+        (0.34, 0.1, 0.04),
+        (0.11, 0.095, 0.075),
+        (0.04, 0.038, 0.033),
         sun=True,
     )
     a.light("counter", (0.68, 0.21, 0.96), (0.2, 0, 0), (0.07, 0.065, 0.06), cutoff="82")
@@ -308,16 +322,70 @@ def dress(root, plate):
         attenuation=".8 .1 .4",
         cutoff="80",
     )
-    a.camera("scene", (1.47, -0.73, 0.88), (0.075, 0.023, 0.156), 46)
+    a.camera("scene", (1.61, -0.68, 1.08), (0.122, 0.023, 0.34), 51)
     a.camera("player", (1.29, -0.14, 0.81), (0.257, 0.00, 0.092), 46)
     a.camera("parts", (0.91, -0.16, 0.39), (0.378, 0.03, 0.044), 45)
     a.camera("robot", (0.594, -0.035, 1.081), (0.354, 0.01, 0.0), 44, (-1, 0, 0))
     a.camera("action", (1.0, 0.475, 0.39), (0.426, 0.025, 0.104), 41)
+    from env.controls import trim
+
+    trim(a)
+    # Two marked stops on the appliance selector. A lit pot and a hot ring
+    # let the RGB channel report selection and heating independently.
+    for i in (-1, 1):
+        a.block((0.412 + i * 0.032, -0.253, 0.007), (0.027, 0.012, 0.007), "enamel")
+        a.block(
+            (0.412 + i * 0.032, -0.253, 0.0141),
+            (0.012, 0.008, 0.0006),
+            "tin" if i == 1 else "cast",
+            name="griddle" if i == 1 else "stockpot",
+        )
+        for j in (-1, 1):
+            if i < 0:
+                a.line(
+                    (0.38, -0.253 + 0.009 * j, 0.015),
+                    (0.38, -0.253 + 0.013 * j, 0.015),
+                    0.0016,
+                    "tin",
+                )
+            else:
+                a.line(
+                    (0.432, -0.253 + j * 0.003, 0.015),
+                    (0.455, -0.253 + j * 0.003, 0.015),
+                    0.001,
+                    "cast",
+                )
+    a.cyl((0.559, 0.159, 0.015), 0.01, 0.001, "heater")
+    a.cyl((0.559, 0.159, 0.0165), 0.006, 0.001, "cast")
+    # Enamel order card. The two rows show vegetables -> can and can -> can.
+    a.block((0.375, 0.539, 0.121), (0.009, 0.128, 0.12), "enamel")
+    a.block((0.385, 0.539, 0.121), (0.002, 0.118, 0.11), "f7e7b9")
+    a.block((0.388, 0.539, 0.214), (0.001, 0.117, 0.015), "b63f27")
+    for row, z in enumerate((0.155, 0.065)):
+        for index, c in enumerate((["c83b1a", "b77740"], ["e3aa27", "b1261a"])[row]):
+            y = 0.46 + index * 0.047
+            if row == 1 and index == 1:
+                a.block((0.39, y, z), (0.002, 0.017, 0.026), c)
+                a.block((0.393, y, z), (0.001, 0.017, 0.009), "f3dcb4")
+            else:
+                a.oval((0.392, y, z), (0.003, 0.018, 0.017), c)
+                a.line((0.392, y, z + 0.014), (0.392, y - 0.005, z + 0.022), 0.0025, "336345")
+        a.line((0.391, 0.535, z), (0.391, 0.575, z), 0.003, "1c5955")
+        for sign in (-1, 1):
+            a.line((0.391, 0.575, z), (0.391, 0.564, z + 0.01 * sign), 0.003, "1c5955")
+        a.block((0.391, 0.61, z), (0.002, 0.019, 0.029), "bf301b" if row == 0 else "0f786f")
+        a.block((0.394, 0.61, z), (0.001, 0.019, 0.009), "f1dfbd")
+    for y in (0.446, 0.632):
+        a.cyl((0.395, y, 0.213), 0.007, 0.003, "tin", euler="0 1.5708 0")
     return a.files
 
 
 def update(m, view):
-    water, _batch, stream, cooking = view
+    water, _batch, stream, cooking, selected, hot = view
+    for label, on in (("stockpot", selected), ("griddle", not selected)):
+        m.geom(label).matid[0] = m.mat("pilot" if on else "cast").id
+    m.mat("heater").emission[0] = 0.85 if hot else 0.0
+    m.mat("heater").rgba[:3] = (1, 0.22, 0.05) if hot else (0.16, 0.18, 0.21)
     m.geom("stream").rgba[3] = 0.64 if stream else 0.0
     m.geom("water").rgba[3] = 0.58 if water else 0.0
     for j in range(12):

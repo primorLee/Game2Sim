@@ -26,6 +26,7 @@ class Game:
         self.reason = ""
         self.pour_until = -1.0
         self.completed = self.timed_out = self.over = False
+        self.pot_selected = self.heat_on = False
         self.happen("reset")
 
     @property
@@ -60,17 +61,25 @@ class Game:
             self.batch,
             int(self.seconds < self.pour_until),
             int(bool(self.pending)),
+            int(self.pot_selected),
+            int(self.heat_on),
         ]
 
-    def tick(self, seconds, inside, raised, on_plate, overhead, press):
+    def tick(self, seconds, inside, raised, on_plate, overhead, press, pot_selected, heat_on):
         if self.over:
             return
         self.seconds = round(seconds, 6)
+        if self.pot_selected != pot_selected:
+            self.pot_selected = pot_selected
+            self.happen("pot_selected" if pot_selected else "pot_selected_off")
+        if self.heat_on != heat_on:
+            self.heat_on = heat_on
+            self.happen("heat_on" if heat_on else "heat_on_lost")
         if seconds >= NUMBERS["watchdog_s"]:
             self.timed_out = True
             self.finish("watchdog")
             return
-        if press:
+        if press and self.pot_selected:
             self.pour_until = self.seconds + 0.75
             self.happen("dispense", already_full=self.water)
             if not self.water:
@@ -94,7 +103,11 @@ class Game:
             contents.discard(3)
         for i in sorted(contents):
             self.mark("pot_" + PARTS[i])
-        recipe = tuple(sorted(contents)) if self.water and len(contents) >= 2 else ()
+        recipe = (
+            tuple(sorted(contents))
+            if self.heat_on and self.pot_selected and self.water and len(contents) >= 2
+            else ()
+        )
         if recipe != self.pending:
             self.pending = recipe
             self.since = self.seconds

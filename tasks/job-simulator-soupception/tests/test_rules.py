@@ -4,7 +4,7 @@ from env.rules import Game
 
 
 def advance(game, t, items=(), press=False, raised=False, plate=False, hover=False):
-    return game.tick(t, items, raised, plate, hover, press)
+    return game.tick(t, items, raised, plate, hover, press, True, True)
 
 
 class CookingTests(unittest.TestCase):
@@ -17,6 +17,16 @@ class CookingTests(unittest.TestCase):
         self.assertIsNone(advance(g, 4.19, [0, 1]))
         self.assertEqual(advance(g, 4.2, [0, 1]), ((0, 1), 3))
         return g
+
+    def test_selector_and_burner_are_independent(self):
+        g = Game()
+        g.tick(1, [], False, False, False, True, False, True)
+        self.assertFalse(g.water)
+        g.tick(2, [], False, False, False, True, True, False)
+        self.assertTrue(g.water)
+        for t in (3, 9):
+            self.assertIsNone(g.tick(t, [0, 1], False, False, False, False, True, False))
+        self.assertEqual(g.batch, 0)
 
     def test_nested_recipe(self):
         g = self.first()

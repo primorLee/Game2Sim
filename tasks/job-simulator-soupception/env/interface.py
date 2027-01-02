@@ -20,6 +20,9 @@ class Environment:
             velocity=arm.d.qvel[:9].copy(),
             seconds=arm.game.seconds,
             score=arm.game.score,
+            goal="Make soup, then cook the first can into a second soup.",
+            display=tuple(arm.game.view()),
+            remaining=max(0.0, 180.0 - arm.game.seconds),
             done=arm.game.over,
         )
 

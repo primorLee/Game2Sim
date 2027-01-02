@@ -48,7 +48,7 @@ def build(seed, plan="interactive", rules_off=(), record=True):
                     self.game.seconds = round(self.d.time, 6)
                     self.held = self.detector.held
                     self.game.happen("grip_change", object=self.held)
-                swap = self.game.tick(self.d.time, *inputs)
+                swap = self.game.tick(self.d.time, *inputs, *self.detector.controls.engaged)
                 if swap:
                     transform(self.d, *swap)
                     self.active.difference_update(swap[0])

@@ -12,6 +12,9 @@ class Detector:
         self.floor = m.geom("floor").id
         self.plate = m.geom("plate").id
         self.cap = m.body("button").id
+        from env.controls import Controls
+
+        self.controls = Controls(m)
         self.bygeom = m.geom_bodyid.tolist()
         self.jaws = [m.body(n + "_finger").id for n in ("left", "right")]
         self.timer = [0] * len(PARTS)
@@ -31,6 +34,7 @@ class Detector:
                     touched[j].add(self.bygeom[b])
                 if self.bygeom[b] == jaw:
                     touched[j].add(self.bygeom[a])
+        self.controls.read(d, touched)
         fingers = touched[0] | touched[1]
         self.held = ",".join(
             name for name, idx in zip(PARTS, self.bodies) if idx in touched[0] & touched[1]

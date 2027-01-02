@@ -66,6 +66,9 @@ def model(seed, visual=False):
             size=str(radius),
             rgba="0 0 0 0",
         )
+    from env.controls import install
+
+    install(w)
     button(w, TAP)
     files = {}
     if visual:
