@@ -1,0 +1,15 @@
+{
+  "id": "moving-day",
+  "game": "It Takes Two",
+  "part": "Move five tables through a doorway and unfold a quilt together (original scenario)",
+  "ability": "Cooperation",
+  "robot": {"base": "humanoid", "hand": "fixture", "robots": 2},
+  "simulator": "MuJoCo 3.3.7",
+  "trial": "env.trial:run",
+  "seeds": [0, 1, 2, 5],
+  "plans": {"win": "parallel", "lose": "tables_only", "shortcut": "cut_through_wall"},
+  "tested_rule": "require_bedding",
+  "why_no_rule_off": "",
+  "prohibited_events": ["through_a_wall"],
+  "on_github": null
+}
