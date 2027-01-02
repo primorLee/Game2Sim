@@ -1,0 +1,44 @@
+{
+  "id": "chariot-twin-hoist",
+  "game": "Chariot",
+  "part": "Share the lift on two unequal lines to catch six falling gems and set down a suspended cart",
+  "ability": "Cooperation",
+  "robot": {
+    "base": "wheeled",
+    "model": "Clearpath Ridgeback with Franka Panda and Franka Hand",
+    "hand": "gripper",
+    "robots": 2
+  },
+  "simulator": "Isaac Sim 4.5.0 / PhysX CPU TGS, 2 ms",
+  "trial": "env.trial:run",
+  "seeds": [
+    52000,
+    52001,
+    52002,
+    52003,
+    52004,
+    52005,
+    52006,
+    52007,
+    52008,
+    52009,
+    52010,
+    52011,
+    52012,
+    52013,
+    52014,
+    52015
+  ],
+  "plans": {
+    "win": "win",
+    "lose": "lose",
+    "shortcut": "shortcut"
+  },
+  "tested_rule": "unequal_lines",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "direct_transfer",
+    "forced_gate"
+  ],
+  "on_github": null
+}
