@@ -1,0 +1,49 @@
+{
+  "id": "triple-town-last-piece-ur5e",
+  "game": "Triple Town",
+  "part": "One short round on a 6 by 6 board: five dealt pieces, groups of three merge where the last piece was laid, and the goal is one hut, which only a chain of three merges builds",
+  "ability": "Thinking ahead",
+  "robot": {
+    "base": "wheeled",
+    "hand": "gripper",
+    "robots": 1
+  },
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "plans": {
+    "win": "win",
+    "lose": "lose",
+    "shortcut": "shortcut"
+  },
+  "tested_rule": "merge_at_last",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "undealt_piece_laid",
+    "laid_piece_moved"
+  ],
+  "on_github": {
+    "python": "3.12",
+    "setup": [
+      "pip install -r env/requirements.txt",
+      "python env/fetch_assets.py"
+    ]
+  }
+}
