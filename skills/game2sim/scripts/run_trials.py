@@ -34,6 +34,7 @@ import os
 import re
 import sys
 import traceback
+from contextlib import ExitStack
 from pathlib import Path
 
 import trials
@@ -100,7 +101,8 @@ def hold(path):
 
             fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except (BlockingIOError, PermissionError):
-        sys.exit(f"Another run is writing {path.stem}.csv. Runs side by side need --part.")
+        file.close()
+        sys.exit(f"Another run is writing {path.stem}.csv. Runs side by side need --part. Wait for all runs to finish before --merge.")
     except OSError:
         print("note     this file system has no locks, so make sure that no second run writes the same table")
     return file
@@ -157,13 +159,18 @@ def main():
     version = {"commit": (trials.commit_of(folder) or "no-git") + ("-changed" if loose else ""), "code": trials.code_of(folder, task)}
     current = lambda row: row.get("code") == version["code"]
     if asked.merge:
-        parts = sorted(results.glob("trials.part-*.csv"))
-        rows = {}
-        for row in sorted((row for path in [table, *parts] for row in trials.read_rows(path)), key=current):
-            trials.add(rows, row)  # rows of the present code come last, so an old share does not replace them
-        trials.write_rows(table, rows.values())
-        for path in parts:
-            path.unlink()
+        results.mkdir(parents=True, exist_ok=True)
+        with ExitStack() as locks:
+            locks.enter_context(hold(table.with_suffix(".lock")))
+            parts = sorted(results.glob("trials.part-*.csv"))
+            for path in parts:  # keep each share from changing between reading it and removing it
+                locks.enter_context(hold(path.with_suffix(".lock")))
+            rows = {}
+            for row in sorted((row for path in [table, *parts] for row in trials.read_rows(path)), key=current):
+                trials.add(rows, row)  # rows of the present code come last, so an old share does not replace them
+            trials.write_rows(table, rows.values())
+            for path in parts:
+                path.unlink()
         print(f"{len(parts)} shares, {len(rows)} trials in {table.name}\n\n{trials.summary(task, list(rows.values()))}")
         return
 
