@@ -92,7 +92,7 @@ class World:
         self._watch()
         self._ticks += 1
         if self.rows is not None and self._ticks % round(WATCH_S / CONTROL_S) == 0:
-            self.rows.append((np.r_[self.d.time, self.d.qpos].astype(np.float32), self._stages(), self.game.score, DOING.index(self.doing)))
+            self.rows.append((np.r_[self.d.time, self.d.qpos].astype(np.float32), self.d.ctrl.astype(np.float32), *self._contacts, self._stages(), self.game.score, DOING.index(self.doing)))
         if self.game.over:
             raise Over
         if self.game.seconds >= self.longest_s:
@@ -121,6 +121,7 @@ class World:
     def _watch(self):
         game, d, level = self.game, self.d, self.level
         robot, support, hot, pressed = self._touching()
+        self._contacts = [name in robot for name in self.things] + [i in pressed for i in range(self.tables)], [name in support for name in self.things]
         for i, held in enumerate(self._pressed):
             held.step(CONTROL_S, i in pressed and d.joint(f"button{i}").qpos[0] > 0.7 * TRAVEL)
             if held.on and game.phase[i] == "order":
@@ -343,11 +344,20 @@ class World:
         return Busy(self, doing)
 
     def save(self, name):
-        """The whole trial, 20 times a second, for videos and for finding faults. Git ignores this folder."""
+        """The whole trial, 20 times a second, for videos and for finding faults. Git ignores this folder.
+
+        rows: the time and all joints, those of steaks and dishes are their poses. names: what stands in which column. control: what the motors
+        get. touching: what the robot touches, in the order of `things`. resting: which steaks and dishes, in the same order, touch anything
+        else, without a dish and the steak in it. stages: how far each steak is cooked, a number of `cooked`. score: that of the game. doing: a
+        number of `actions`. events: the trace, as JSON."""
         if self.rows:
             RECORDINGS.mkdir(exist_ok=True)
-            rows, stages, score, doing = (np.array(part) for part in zip(*self.rows))
-            np.savez_compressed(RECORDINGS / f"{name}.npz", rows=rows, stages=stages.astype(np.uint8), score=score, doing=doing.astype(np.uint8), actions=DOING,
+            rows, control, touching, resting, stages, score, doing = (np.array(part) for part in zip(*self.rows))
+            names = ["time"] + [f"{self.m.joint(j).name or self.m.body(self.m.jnt_bodyid[j]).name}.{k}" for j in range(self.m.njnt)
+                                for k in range({0: 7, 1: 4}.get(int(self.m.jnt_type[j]), 1))]
+            np.savez_compressed(RECORDINGS / f"{name}.npz", rows=rows, names=names, control=control, motors=[self.m.actuator(i).name for i in range(self.m.nu)],
+                                touching=touching, resting=resting, things=self.things + [f"button{i}" for i in range(self.tables)],
+                                stages=stages.astype(np.uint8), cooked=list(COLOR), score=score, doing=doing.astype(np.uint8), actions=DOING,
                                 events=json.dumps(self.game.events))
 
 

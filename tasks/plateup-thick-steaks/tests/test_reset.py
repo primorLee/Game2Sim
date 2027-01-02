@@ -169,6 +169,34 @@ class Kitchen(unittest.TestCase):
         self.assertIsNone(world.free_seat(0, world.plated[2]))
         self.assertIsNotNone(world.free_seat(1, world.plated[2]))
 
+    def test_the_recording_says_what_was_touched_and_what_the_motors_got(self):
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+
+        import numpy as np
+        from env.world import World
+
+        world = World(0)
+        world.wait(1)
+        world.cook(0)
+        with tempfile.TemporaryDirectory() as folder, mock.patch("env.world.RECORDINGS", Path(folder)):
+            world.save("cook")
+            with np.load(Path(folder) / "cook.npz") as saved:
+                kept = {name: saved[name] for name in saved}
+        things, count = kept["things"].tolist(), len(kept["rows"])
+        self.assertEqual(kept["rows"].shape, (count, len(kept["names"])))
+        self.assertEqual(kept["control"].shape, (count, len(kept["motors"])))
+        self.assertEqual(kept["touching"].shape, (count, len(things)))
+        steak, height = things.index("steak0"), kept["rows"][:, kept["names"].tolist().index("steak0.2")]
+        lifted = height > height[0] + 0.1
+        self.assertTrue(lifted.any())
+        self.assertTrue(kept["touching"][lifted, steak].all())
+        self.assertFalse(kept["resting"][lifted, steak].any())
+        self.assertFalse(kept["touching"][0].any())
+        self.assertTrue(kept["resting"][0].all())
+        self.assertFalse(np.delete(kept["touching"], steak, axis=1).any())
+
     def test_dropping_a_dish_from_a_height_is_a_throw(self):
         world = self.world(off=(*OFF, "right dish"))
         world.wait(11)
