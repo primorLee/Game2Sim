@@ -106,4 +106,11 @@ def model(order):
     from env.decor import decorate
 
     decorate(p)
+    # Use the two visible mounting meshes for contact. The stock shoulder
+    # capsule extends inside the fixed flange at their common bearing.
+    for geom in w.findall("./body[@name='base']/geom"):
+        geom.attrib.update(contype="1", conaffinity="1")
+    if p.find("contact") is None:
+        ET.SubElement(p, "contact")
+    ET.SubElement(p.find("contact"), "exclude", body1="base", body2="shoulder_link")
     return mj.MjModel.from_xml_string(ET.tostring(p, encoding="unicode"))

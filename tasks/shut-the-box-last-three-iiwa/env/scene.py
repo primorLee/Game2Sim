@@ -100,6 +100,8 @@ def model(order):
             size=".035 .021 .006",
             mass=".035",
             priority="1",
+            # Limit compliance under the narrow Allegro fingertip.
+            solimp=".99 .999 .001",
             friction=".3 .003 .0001",
             solref=".004 1",
         )
