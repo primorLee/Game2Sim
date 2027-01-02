@@ -44,7 +44,6 @@ All but the 8 rounds were played before that repair. It only matters when the al
 ## Open
 
 - The recordings of the winning plan on seeds 0 to 15 exist, and still have to be uploaded to a dataset
-- A third robot of another model
 - A comparison with the original game
 
 ## Failed, and why

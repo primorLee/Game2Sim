@@ -26,18 +26,40 @@ The tested rule is `impostor`. When the trials switch it off, the impostor does 
 
 ## Kept, changed, left out
 
-| Mechanic of the game | Kept, changed, or left out | Reason |
+14 lines are kept, 7 are changed, and 9 are left out.
+
+| Area, thing, or mechanic of the game | Kept, changed, or left out | Reason |
 |---|---|---|
-| Staying in a group is safe, and being alone is not | Kept | It is half of the decision |
-| Two people at two scanners | Kept | It is the other half |
-| No talking while working | Kept. The two crew robots exchange no message | Living players can only use the [chat][chat] in the lobby and in meetings |
+| Everybody starts together in the cafeteria | Kept, as the mess hall | |
+| The reactor, with one hand scanner on the upper wall and one on the lower wall, which two players hold at the same time | Kept | It is half of the decision |
+| Sabotage of the reactor, with an alarm, red light, and a countdown | Kept | |
+| The meltdown ends the round | Kept | |
+| Swipe Card: the card goes through the reader, and too fast or too slow is refused | Kept | |
+| Unlock Manifolds: numbers are pressed in order, and a wrong one starts it over | Kept, with 3 numbers and not 10 | Ten would only repeat the same action |
+| Empty Garbage: the lever is held until the chute is empty | Kept | |
+| The crew wins when all tasks are done | Kept | |
+| A bar shows how many tasks are done | Kept, as the list on the screen | |
 | Nobody knows who the impostor is | Kept. A policy is not told, and the seed decides it | |
-| The impostor pretends to work | Changed. Both others walk around and stand still for a while | They do no task by hand |
-| Killing | Changed. The robot is switched off | Combat is left out |
-| Tasks on a small screen | Changed. Card, buttons, and levers are real and moved by hand | This is the work of the robot |
+| Walls block the view | Kept | |
+| The impostor has to wait before it can strike | Kept | |
+| No talking while working | Kept. The two crew robots exchange no message | Living players can only use the [chat][chat] in the lobby and in meetings |
+| Crew members have different colors | Kept | |
 | The map | Changed. Two rooms and two halls of our own | The Skeld is much larger, and its artwork belongs to its makers |
+| The work in Electrical | Changed. One breaker is pulled down, and no wires are connected | It is one clear movement of the arm |
+| Tasks on a small screen | Changed. Card, buttons, and levers are real and moved by hand | This is the work of the robot |
 | Who does which task | Changed. In the game everybody has a list of their own. Here the crew shares four tasks | Otherwise there is no reason to share out the rooms |
-| Meetings, votes, reports, vents, lights, doors, oxygen, cooldowns, ghosts | Left out | They need speech or a button, and not hands |
+| The impostor pretends to work | Changed. Both others walk around and stand still for a while | They do no task by hand |
+| The impostor kills somebody whom it meets alone | Changed. The robot is switched off | Combat is left out. It is the other half of the decision |
+| The round goes on after the first victim | Changed. It ends, and the crew has lost | One robot alone cannot save the reactor |
+| The other rooms, such as MedBay, Security, Weapons, Navigation, Shields, and the engines | Left out | Four tasks fill one round |
+| Meetings and votes, which can also win the round | Left out | They need speech, and not hands |
+| Reports of a victim | Left out | The round ends with the first one |
+| Vents | Left out | A robot on wheels does not fit |
+| Sabotage of the lights | Left out | One alarm is enough to force the decision |
+| Sabotage of the oxygen | Left out | One alarm is enough to force the decision |
+| Doors that the impostor closes | Left out | One alarm is enough to force the decision |
+| Security cameras and the admin map | Left out | A robot would only stand still |
+| Ghosts | Left out | The round ends with the first victim |
 
 ## Scoring, start, and end
 
