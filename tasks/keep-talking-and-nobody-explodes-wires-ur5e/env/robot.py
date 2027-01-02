@@ -6,8 +6,6 @@ far the hand opens, and how stiff the grip is. The task folders of the other rob
 in this file, in env/assets.json, in task.json, and in the pages that name the robot (see RULES.md).
 """
 
-import numpy as np
-
 NAME = "Universal Robots UR5e with a Robotiq 2F-85 gripper"
 SHORT = "UR5e"
 FOLDERS = ["universal_robots_ur5e", "robotiq_2f85"]   # the folders of MuJoCo Menagerie that env/fetch_assets.py downloads
@@ -26,14 +24,13 @@ FINGER_START = [0.0, 0.0]                  # open, at the start of a trial
 HAND = "arm/grip/base"                     # the body whose frame points along the fingers (z) and their opening (y)
 LEFT, RIGHT = "arm/grip/left_pad", "arm/grip/right_pad"
 PAD_BODIES = ["arm/grip/left_pad", "arm/grip/right_pad", "arm/grip/left_silicone_pad", "arm/grip/right_silicone_pad"]
-TCP = np.array([0.0, 0.0, 0.1245])         # a point on the pads, 13 mm above their lower edge, so that the pads stay above the models of the pieces
-HOME = np.array([-0.3604, -1.8429, 1.505, -1.2329, -1.5708, -0.3604])   # the carrying pose (own choice): the same point as the Panda, 0.53 m ahead and 1.07 m up
+TCP = (0.0, 0.0, 0.1400)         # a point on the pads, 9 mm from their tips, as for the Panda
+HOME = (-0.3604, -1.8429, 1.505, -1.2329, -1.5708, -0.3604)   # the carrying pose (own choice): the same point as the Panda, 0.53 m ahead and 1.07 m up
 WRIST_FROM = -3.0                          # rad: the last joint turns by a full turn either way, so any start is fine
 
 GRIP_OPEN, GRIP_CLOSED = 0.0, 255.0        # commands of the gripper actuator: 0 is open, 85 mm
 GRIP_WIDE = 82.0                           # 60 mm: how far the hand opens above a peg before it goes down, clear of the pegs beside it
 GRIP_LOOSE = 165.0                         # 32 mm: each finger 9 mm off the peg, to let go and stay clear of the pegs beside it
-GRIP_FORCE_N = 20.0                        # the gripping force of the real 2F-85 ranges from 20 to 235 N (Robotiq data sheet). Own choice: the smallest
 
 
 def attach(spec):
@@ -55,6 +52,8 @@ def tune(model, grip_u, finger_bodies):
 
 def gap(sim):
     """How far the finger pads stand apart, in m, along the direction in which they open."""
+    import numpy as np
+
     d = sim.data
     y = d.xmat[sim.hand].reshape(3, 3)[:, 1]
     return float(abs(np.dot(d.xpos[sim.left] - d.xpos[sim.right], y))) - PAD_OFFSET
