@@ -10,11 +10,12 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-from env.detect import Dish, Flight, Held, Hob, lies_in, over
+from env.arm import CARRY, FINGERS, GRASP, LEAN
+from env.detect import Dish, Flight, Held, Hob, Scrub, lies_in, over
 from env.level import GUESTS, SEAT, TABLE_LONG, TABLE_X, TOP, WORK_X, DEEP, make
-from env.robot import CARRY, CONTROL_S, LEAN, Robot, downward
+from env.robot import CONTROL_S, Robot, downward
 from env.rules import Game
-from env.scene import BUTTON_X, DISH_R, FLOOR, GRIDDLE, HANDLE, RIM, STEAK, TRAVEL, build
+from env.scene import BRUSH_GRIP, BUTTON_X, DISH_R, FLOOR, GRIDDLE, HANDLE, RIM, SINK_LONG, SINK_X, SPOTS, STEAK, TRAVEL, build
 
 WATCH_S = 0.05  # how often the recording is written
 COLOR = {"raw": (0.75, 0.15, 0.15), "rare": (0.62, 0.28, 0.2), "medium": (0.5, 0.3, 0.17), "well done": (0.33, 0.2, 0.1), "burnt": (0.06, 0.05, 0.05)}
@@ -24,17 +25,27 @@ STEAK_Z, HANDLE_Z = 0.02, 0.042  # height of the fingers over what the steak or 
 DROP = 0.005  # the hand opens this much above the place
 TRIES = 3
 PILE = 0.15  # a steak up to this high over the floor of a dish belongs to it, so a pile of steaks is seen as one
-DOING = ("nothing", "take_order", "cook", "plate", "serve", "drive", "hand", "grip", "take_back")
+DOING = ("nothing", "take_order", "cook", "plate", "serve", "drive", "hand", "grip", "take_back", "wash")
+SCRUB_R, SCRUB_S, PRESS = 0.03, 1.9, 0.008  # the brush goes round a dish in circles: their radius, the time of one, and how deep the bristles bend
 RECORDINGS = Path(__file__).resolve().parents[1] / "recordings"
 
 
-def paint(model, stages):
-    """The color of a steak shows how far it is cooked. `stages` holds the place of each steak in COLOR."""
+def paint(model, stages, dirt=()):
+    """The color of a steak shows how far it is cooked. `stages` holds the place of each steak in COLOR, and
+    `dirt` how much of the dirt is left on each dish, from 1 to 0: its spots vanish one by one."""
     for i, stage in enumerate(stages):
         model.geom_rgba[model.geom(f"steak{i}").id][:3] = list(COLOR.values())[stage]
         seen = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, f"look_steak{i}")
         if seen >= 0:  # the plain kitchen has only the box
             model.geom_matid[seen] = model.material(f"steak {list(COLOR)[stage]}").id
+    for i, left in enumerate(dirt):
+        for k in range(len(SPOTS)):
+            spot = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, f"dirt{i}_{k}")
+            if spot >= 0:
+                model.geom_rgba[spot][3] = 1.0 if left * len(SPOTS) > k else 0.0
+            seen = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, f"look_dirt{i}_{k}")
+            if seen >= 0:
+                model.geom_matid[seen] = model.material("gravy" if left * len(SPOTS) > k else "glaze").id
 
 
 class Over(Exception):
@@ -48,16 +59,19 @@ class Stuck(Exception):
 class World:
     def __init__(self, seed, off=(), longest_s=math.inf, record=True):
         self.level, self.longest_s = make(seed), longest_s
-        self.game = Game(self.level.orders, off)
+        self.game = Game(self.level.orders, off, self.level.dirty)
         self.tables, self.hobs = len(self.level.tables), len(self.level.hobs)
         self.seen, self.done = self.game.seen, self.game.done
         self.m = build(self.level)
         self.robot = Robot(self.m, (0.0, 0.0), self._after_tick)
         self.d = self.robot.d
-        self.things = [f"steak{i}" for i in range(len(self.level.steaks))] + [f"dish{i}" for i in range(len(self.level.dishes))]
+        self.things = [f"steak{i}" for i in range(len(self.level.steaks))] + [f"dish{i}" for i in range(len(self.level.dishes))] + ["brush"]
         self._body = {name: self.m.body(name).id for name in self.things}
         self._speed = {name: self.m.joint(int(self.m.body(name).jntadr[0])).dofadr[0] for name in self.things}
         self._name = {body: name for name, body in self._body.items()}
+        self._name[self.m.body("bristles").id] = "brush"
+        self._scrub, self._floor = Scrub(), {self.m.geom(f"dish{i}").id: i for i in range(len(self.level.dishes))}
+        self._bristles = self.m.geom("bristles").id
         self._mine = set(np.flatnonzero(self.m.body_rootid == self.m.body_rootid[self.m.body("base_link").id]).tolist())
         self._buttons = {self.m.body(f"button{i}").id: i for i in range(self.tables)}
         self._hot = {self.m.geom(f"hob{i}").id: i for i in range(self.hobs)}
@@ -66,10 +80,10 @@ class World:
         self._pressed = [Held(start_s=0.1, end_s=0.2) for _ in range(self.tables)]
         self.on_hob = []
         self.rows, self._ticks, self.doing = [] if record else None, 0, "nothing"
-        self._finger = self.m.joint("right_driver_joint").dofadr[0]
+        self._finger = [self.m.joint(name).dofadr[0] for name in FINGERS]
         self._dishes = sorted(range(len(self.level.dishes)), key=lambda i: abs(self.level.dishes[i][1] - sum(self.level.hobs) / self.hobs))
         self._seats = [0] * self.tables
-        paint(self.m, self._stages())
+        paint(self.m, self._stages(), self._dirt())
 
     @property
     def over(self):
@@ -92,7 +106,7 @@ class World:
         self._watch()
         self._ticks += 1
         if self.rows is not None and self._ticks % round(WATCH_S / CONTROL_S) == 0:
-            self.rows.append((np.r_[self.d.time, self.d.qpos].astype(np.float32), self.d.ctrl.astype(np.float32), *self._contacts, self._stages(), self.game.score, DOING.index(self.doing)))
+            self.rows.append((np.r_[self.d.time, self.d.qpos].astype(np.float32), self.d.ctrl.astype(np.float32), *self._contacts, self._stages(), self._dirt(), self.game.score, DOING.index(self.doing)))
         if self.game.over:
             raise Over
         if self.game.seconds >= self.longest_s:
@@ -156,11 +170,37 @@ class World:
             held = name in robot or any(f"steak{s}" in robot for s in steaks)
             served = dish.step(CONTROL_S, table, math.hypot(*speed) < 0.05, held, steaks, thrown)
             if served:
-                game.happen("served", table=served[0], steak=served[1])
-        paint(self.m, self._stages())
+                game.happen("served", table=served[0], steak=served[1], dish=i)
+        self._watch_brush("brush" in robot)
+        paint(self.m, self._stages(), self._dirt())
 
     def _stages(self):
         return [list(COLOR).index(self.done(i)) for i in range(len(self.level.steaks))]
+
+    def _dirt(self):
+        """How much of the dirt is left on each dish, from 1 to 0."""
+        game = self.game
+        return [1.0 - game.scrubbed.get(i, 0.0) / game.number["washing"] if i in game.dirty else 0.0 for i in range(len(self.level.dishes))]
+
+    def _watch_brush(self, held):
+        under, geoms = None, self.d.contact.geom
+        if held:
+            for a, b in geoms[(geoms == self._bristles).any(axis=1)].tolist():
+                under = self._floor.get(a, self._floor.get(b, under))
+        off = (0.0, 0.0)
+        if under is not None:
+            at, x, y = self.place(f"dish{under}"), sum(SINK_X) / 2, self.level.brush[1]
+            if over(at[:2], (x, y), ((SINK_X[1] - SINK_X[0]) / 2, SINK_LONG)) and not self._lying_in(under):
+                off = (self.place("brush") - at)[:2]
+            else:
+                under = None
+        for event, dish in self._scrub.step(CONTROL_S, under, off):
+            self.game.happen(event, dish=dish)
+
+    @property
+    def dirty(self):
+        """The dishes that are still dirty. A player sees them."""
+        return sorted(self.game.dirty)
 
     # skills
     def wait(self, seconds):
@@ -209,6 +249,43 @@ class World:
             if not self._in_middle(steak, dish):
                 raise Stuck(f"steak {steak} does not lie in the dish")
 
+    def wash(self, dish):
+        """Takes the brush, scrubs a dish in the sink in circles until it is clean, and puts the brush back."""
+        with self._busy("wash"):
+            home = self.level.brush
+            for _ in range(TRIES):
+                self._grab(self.place("brush")[:2], TOP + BRUSH_GRIP)
+                if self.place("brush")[2] > TOP + 0.05:
+                    break
+            else:
+                raise Stuck("the brush could not be lifted")
+            at = self.place(f"dish{dish}")[:2]
+            self._face(at)
+            height = TOP + FLOOR + BRUSH_GRIP - PRESS
+            self._hand((at[0] + SCRUB_R, at[1]), height)
+            self._circles(at, height, dish)
+            self._up()
+            self._face(home)
+            self._hand(home, TOP + BRUSH_GRIP + DROP)
+            self._release()
+            if dish in self.dirty:
+                raise Stuck(f"dish {dish} is still dirty")
+
+    def _circles(self, at, height, dish, points=24):
+        robot, stops = self.robot, [self.robot.target.copy()]
+        for k in range(2 * points):  # the second round ends where it began
+            a = 2 * math.pi * (k + 1) / points
+            stops.append(robot.reach(np.array([at[0] + SCRUB_R * math.cos(a), at[1] + SCRUB_R * math.sin(a), height]), downward(robot.goal[2], LEAN), stops[-1]))
+            if stops[-1] is None:
+                raise Stuck("a point was out of reach")
+        ticks, k, end = round(SCRUB_S / points / CONTROL_S), 0, self.game.seconds + 3 * self.game.number["washing"]
+        while dish in self.dirty and self.game.seconds < end:
+            a, b = stops[k], stops[k + 1]
+            for i in range(1, ticks + 1):
+                robot.target = a + (b - a) * i / ticks
+                robot.tick()
+            k = k + 1 if k + 1 < 2 * points else points
+
     def serve(self, steak, table):
         """Takes the dish of a steak by its handle and puts it down in front of a guest."""
         with self._busy("serve"):
@@ -218,7 +295,7 @@ class World:
                 raise Stuck(f"no place is free at table {table}")
             self._lift(dish)
             self._seats[table] += 1
-            at = (SEAT_X, self._seat_y(table, seat))
+            at = (SEAT_X - GRASP, self._seat_y(table, seat))
             self._stand(*at, math.pi)
             self._hand(at, TOP + HANDLE_Z + DROP)
             self._release()
@@ -230,8 +307,9 @@ class World:
             dish = self._dish_of(steak)
             x, y = self.level.dishes[dish]
             self._lift(dish)
-            self._stand(x - HANDLE, y, 0.0)
-            self._hand((x - HANDLE, y), TOP + HANDLE_Z + DROP)
+            at = (x - HANDLE + GRASP, y)
+            self._stand(*at, 0.0)
+            self._hand(at, TOP + HANDLE_Z + DROP)
             self._release()
 
     @property
@@ -254,7 +332,7 @@ class World:
 
     def clean_dish(self):
         """The dish that plate() takes: an empty one on the counter, the last one that became empty first."""
-        return next((i for i in self._dishes if self.place(f"dish{i}")[0] > 0 and abs(self.place(f"dish{i}")[2] - TOP) < 0.01 and not self._lying_in(i)), None)
+        return next((i for i in self._dishes if self.place(f"dish{i}")[0] > 0 and abs(self.place(f"dish{i}")[2] - TOP) < 0.01 and i not in self.game.dirty and not self._lying_in(i)), None)
 
     def free_seat(self, table, dish):
         """The next guest of a table without another dish in front, or None."""
@@ -273,7 +351,7 @@ class World:
         name = f"dish{dish}"
         for _ in range(TRIES):
             turned = self.d.xmat[self._body[name]].reshape(3, 3)
-            self._grab((self.place(name) + turned @ (-HANDLE, 0, 0))[:2], TOP + HANDLE_Z)
+            self._grab((self.place(name) + turned @ (GRASP - HANDLE, 0, 0))[:2], TOP + HANDLE_Z)
             if self.place(name)[2] > TOP + 0.08:
                 return self._tuck()
         raise Stuck(f"{name} could not be lifted")
@@ -299,7 +377,7 @@ class World:
         self.robot.grip = 255.0
         self.robot.wait(0.3)
         for _ in range(100):  # until the fingers have stopped, which takes longer on a thin handle than on a steak
-            if abs(self.d.qvel[self._finger]) < 0.02:
+            if abs(self.d.qvel[self._finger]).max() < 0.02:
                 break
             self.robot.tick()
         self.robot.wait(0.2)
@@ -354,16 +432,16 @@ class World:
 
         rows: the time and all joints, those of steaks and dishes are their poses. names: what stands in which column. control: what the motors
         get. touching: what the robot touches, in the order of `things`. resting: which steaks and dishes, in the same order, are held up by
-        anything but the robot itself, such as a steak by its dish. stages: how far each steak is cooked, a number of `cooked`. score: that of
+        anything but the robot itself, such as a steak by its dish. stages: how far each steak is cooked, a number of `cooked`. dirt: how much is left on each dish. score: that of
         the game. doing: a number of `actions`. events: the trace, as JSON."""
         if self.rows:
             RECORDINGS.mkdir(exist_ok=True)
-            rows, control, touching, resting, stages, score, doing = (np.array(part) for part in zip(*self.rows))
+            rows, control, touching, resting, stages, dirt, score, doing = (np.array(part) for part in zip(*self.rows))
             names = ["time"] + [f"{self.m.joint(j).name or self.m.body(self.m.jnt_bodyid[j]).name}.{k}" for j in range(self.m.njnt)
                                 for k in range({0: 7, 1: 4}.get(int(self.m.jnt_type[j]), 1))]
             np.savez_compressed(RECORDINGS / f"{name}.npz", rows=rows, names=names, control=control, motors=[self.m.actuator(i).name for i in range(self.m.nu)],
                                 touching=touching, resting=resting, things=self.things + [f"button{i}" for i in range(self.tables)],
-                                stages=stages.astype(np.uint8), cooked=list(COLOR), score=score, doing=doing.astype(np.uint8), actions=DOING,
+                                stages=stages.astype(np.uint8), cooked=list(COLOR), dirt=dirt.astype(np.float32), score=score, doing=doing.astype(np.uint8), actions=DOING,
                                 events=json.dumps(self.game.events))
 
 

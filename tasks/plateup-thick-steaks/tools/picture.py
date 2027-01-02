@@ -28,6 +28,7 @@ VIEWS = {  # the point it looks at, distance, direction, and height angle in deg
     "counter": ((1.12, 0, 0.78), 1.9, 20, -32),
     "tables": ((-1.35, 0, 0.8), 2.5, 180, -22),
     "guests": ((-1.5, 0.8, 0.95), 1.15, 205, -14),
+    "sink": ((1.12, None, 0.78), 0.85, 35, -38),
     "hobs": ((1.12, 0.3, 0.78), 0.75, 35, -35),
 }
 WIDE, HIGH = 1280, 720
@@ -45,10 +46,10 @@ class Painter:
         self.renderer.target("picture", self.picture)
         self.scene, self.option, self.camera = mujoco.MjvScene(model, 4000), mujoco.MjvOption(), mujoco.MjvCamera()
 
-    def draw(self, pose, stages, at=None, distance=0, azimuth=0, elevation=0):
+    def draw(self, pose, stages, dirt=(), at=None, distance=0, azimuth=0, elevation=0):
         """Without a point to look at it shows what the camera of the robot sees."""
         self.data.qpos[:] = pose
-        paint(self.model, stages)
+        paint(self.model, stages, dirt)
         mujoco.mj_forward(self.model, self.data)
         self.room.update(self.data)
         if at is None:
@@ -68,9 +69,11 @@ def main(name, seconds, out):
     rows, painter = saved["rows"], Painter(int(name.split("-")[1]))
     k = min(np.searchsorted(rows[:, 0], float(seconds)), len(rows) - 1)
     out.mkdir(parents=True, exist_ok=True)
+    sink = make(int(name.split("-")[1])).brush[1]
     for view, (at, *way) in VIEWS.items():
-        painter.draw(rows[k, 1:], saved["stages"][k], at, *way).save(out / f"{view}.png")
-    painter.draw(rows[k, 1:], saved["stages"][k]).save(out / "robot.png")
+        at = [sink if n is None else n for n in at]
+        painter.draw(rows[k, 1:], saved["stages"][k], saved["dirt"][k], at, *way).save(out / f"{view}.png")
+    painter.draw(rows[k, 1:], saved["stages"][k], saved["dirt"][k]).save(out / "robot.png")
 
 
 if __name__ == "__main__":

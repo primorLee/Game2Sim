@@ -19,7 +19,7 @@ from env.level import COUNTER_X, DEEP, TABLE_LONG, TABLE_X, TOP, make
 from env.rules import NUMBERS, STAGES
 
 FPS, FAST, BEFORE_S, AFTER_S, END_S, INSET = 20, 6, 2, 1, 5, (352, 198)  # the last picture stands still for END_S
-MATTERS = ("order taken", "served", "thrown", "not taken", "patience ran out", "the plan stops", "stopped", "completed")
+MATTERS = ("order taken", "served", "washed", "thrown", "not taken", "patience ran out", "the plan stops", "stopped", "completed")
 PLANS = {
     "win": "Plan: both steaks of one table first",
     "lose": "Plan: one steak for each table first",
@@ -97,6 +97,8 @@ def told_by(e, first=False):
     return {
         "order taken": lambda: f"Order of {table}: {' and '.join(e['order'])}",
         "served": lambda: f"Served at {table}: {e['done']}" + (f". The partner now waits {NUMBERS['delivery_patience'][1]:.0f} s at most" if first else ""),
+        "scrubbing": lambda: "Scrubs a dirty dish in the sink",
+        "washed": lambda: "The dish is clean",
         "not taken": lambda: f"Not taken at {table}",
         "thrown": lambda: f"Thrown: {e['thing']}",
         "patience ran out": lambda: f"{table.capitalize()} waited too long for its second dish. The run is lost" if e.get("phase", "delivery") == "delivery" else f"{table.capitalize()} ran out of patience. The run is lost",
@@ -108,7 +110,7 @@ def told_by(e, first=False):
 
 def main(name, out):
     saved = np.load(FOLDER / "recordings" / f"{name}.npz")
-    rows, stages, events = saved["rows"], saved["stages"], json.loads(str(saved["events"]))
+    rows, stages, dirt, events = saved["rows"], saved["stages"], saved["dirt"], json.loads(str(saved["events"]))
     plan, seed, *off = name.split("-")
     off = [rule.removesuffix("_off").replace("_", " ") for rule in off]
     level, painter, shift = make(int(seed)), Painter(int(seed)), rows[0, 0] - 0.05  # the clock of the game starts with the trial
@@ -124,8 +126,8 @@ def main(name, out):
         """Without `now` the clock is that of the row. The last event comes up to one row after the last row."""
         now = float(rows[k, 0] - shift) + 0.05 if now is None else now
         coins = next((e["score"] for e in reversed(events) if e["t"] <= now), 0)
-        picture = painter.draw(rows[k, 1:], stages[k], *VIEWS["room"]).copy()
-        eye = painter.draw(rows[k, 1:], stages[k]).resize(INSET, Image.Resampling.LANCZOS)
+        picture = painter.draw(rows[k, 1:], stages[k], dirt[k], *VIEWS["room"]).copy()
+        eye = painter.draw(rows[k, 1:], stages[k], dirt[k]).resize(INSET, Image.Resampling.LANCZOS)
         draw, (x, y) = ImageDraw.Draw(picture, "RGBA"), (WIDE - INSET[0] - 14, HIGH - INSET[1] - 14)
         draw.rectangle((0, 0, WIDE, 74), fill=PANEL)
         draw.text((16, 8), heading, "white", FONT)

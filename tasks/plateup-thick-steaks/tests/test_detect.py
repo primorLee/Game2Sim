@@ -2,7 +2,7 @@
 
 import unittest
 
-from env.detect import Dish, Flight, Held, Hob, lies_in, over
+from env.detect import Dish, Flight, Held, Hob, lies_in, over, Scrub
 
 DT = 0.01
 
@@ -120,6 +120,33 @@ class Places(unittest.TestCase):
     def test_over(self):
         self.assertTrue(over((1.0, 0.1), (1.05, 0.1), (0.07, 0.05)))
         self.assertFalse(over((1.0, 0.16), (1.05, 0.1), (0.07, 0.05)))
+
+
+class Scrubbing(unittest.TestCase):
+    def told(self, seconds, dish=2, speed=0.1, scrub=None, still_every=None):
+        scrub, told = scrub or Scrub(), []
+        for k in range(round(seconds / 0.01)):
+            told += scrub.step(0.01, dish, (speed * 0.01 * k, 0.0))
+        return told
+
+    def test_a_brush_that_moves_over_a_dish_scrubs_it(self):
+        self.assertEqual(self.told(0.3), [("scrubbing", 2)])
+
+    def test_a_brush_that_rests_does_not(self):
+        self.assertEqual(self.told(2, speed=0.0) + self.told(2, speed=0.02), [])
+
+    def test_a_short_touch_does_not(self):
+        self.assertEqual(self.told(0.08), [])
+
+    def test_it_ends_when_the_brush_leaves(self):
+        scrub = Scrub()
+        self.told(1, scrub=scrub)
+        self.assertEqual(self.told(0.15, dish=None, scrub=scrub), [])
+        self.assertEqual(self.told(0.1, dish=None, scrub=scrub), [("scrubbing stopped", 2)])
+
+    def test_from_one_dish_to_the_other(self):
+        scrub = Scrub()
+        self.assertEqual(self.told(1, scrub=scrub) + self.told(1, dish=3, scrub=scrub), [("scrubbing", 2), ("scrubbing stopped", 2), ("scrubbing", 3)])
 
 
 if __name__ == "__main__":

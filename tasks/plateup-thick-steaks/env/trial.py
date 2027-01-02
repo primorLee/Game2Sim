@@ -19,7 +19,7 @@ def describe(seed):
     if lost.game.completed:
         problems.append("by the rules alone the losing plan completes it")
     return {"objects": len(level.steaks) + len(level.dishes), "way_m": round(way_m(level), 2), "problems": problems,
-            "layout": [level.orders, level.tables, level.steaks, level.hobs, level.dishes]}
+            "layout": [level.orders, level.tables, level.steaks, level.hobs, level.dishes, level.brush]}
 
 
 def run(plan, seed, rules_off=()):
@@ -40,5 +40,5 @@ def run(plan, seed, rules_off=()):
         world.save("-".join([plan if isinstance(plan, str) else plan.__name__, str(seed), *(rule.replace(" ", "_") + "_off" for rule in rules_off)]))
     return {
         "completed": game.completed, "timed_out": game.timed_out, "seconds": round(game.seconds, 2), "source_score": game.score,
-        "benchmark_score": round(100 * (game.orders_taken + game.dishes) / (3 * world.tables), 1), "start": start, "events": game.events, "notes": "",
+        "benchmark_score": round(100 * (game.orders_taken + game.dishes + game.washed) / (3 * world.tables + len(world.level.dirty)), 1), "start": start, "events": game.events, "notes": "",
     }

@@ -142,6 +142,32 @@ class Rules(unittest.TestCase):
             game.happen("served", table=0, steak=0)
             self.assertEqual((game.dishes, game.seen(0)["waiting_for"]), (1, ["well done"]))
 
+    def test_a_dish_is_clean_once_it_was_scrubbed_long_enough(self):
+        game = Game([("medium", "medium")], off=("order patience",), dirty=(2, 3))
+        for dish in (0, 2):
+            game.happen("scrubbing", dish=dish)
+        run(game, HERE["washing"] - 4)
+        game.happen("scrubbing stopped", dish=2)
+        run(game, 30)
+        self.assertEqual((game.dirty, game.washed), ({2, 3}, 0))
+        game.happen("scrubbing", dish=2)
+        run(game, 3.5)
+        self.assertEqual(game.dirty, {2, 3})
+        run(game, 1)
+        self.assertEqual((game.dirty, game.washed), ({3}, 1))
+        run(game, 60)
+        self.assertEqual([event["event"] for event in game.events].count("washed"), 1)
+
+    def test_nobody_eats_from_a_dirty_dish(self):
+        for off, taken in (((), 0), (("clean dish",), 1)):
+            game = seated(off)
+            game.dirty = {2}
+            cooked(game, 0, HERE["medium"])
+            game.happen("served", table=0, steak=0, dish=2)
+            self.assertEqual(game.dishes, taken)
+            game.happen("served", table=0, steak=0, dish=1)
+            self.assertEqual(game.dishes, 1)
+
     def test_the_same_dish_is_not_taken_twice(self):
         game = seated()
         for steak in (0, 1):
@@ -196,6 +222,7 @@ class Plans(unittest.TestCase):
                 with self.subTest(speed=speed, seed=seed):
                     won = self.play("win", seed, speed)
                     self.assertEqual((won.completed, won.orders_taken, won.dishes, won.score), (True, 2, 4, 20))
+                    self.assertEqual(won.washed, 2)
                     lost = self.play("lose", seed, speed)
                     self.assertEqual((lost.completed, lost.events[-1].get("phase")), (False, "delivery"))
                     self.assertTrue(self.play("lose", seed, speed, ["delivery patience"]).completed)

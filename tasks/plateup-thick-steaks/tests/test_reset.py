@@ -76,6 +76,7 @@ class Kitchen(unittest.TestCase):
         kinds = {  # the touched shapes, the drawn ones, how near in m, and for which share of the rays, each way
             "steak": ("steak", ("look_steak",), 0.01, 0.8, 0.95), "dish": (("dish", "rim"), ("look_dish",), 0.01, 0.9, 0.95), "handle": ("handle", ("look_handle",), 0.01, 0.9, 0.95),
             "hob": ("hob", ("look_griddles",), 0.01, 0.9, 0.95), "button": ("button", ("look_button",), 0.01, 0.9, 0.95), "counter": ("counter", ("look_worktop", "look_cabinets"), 0.04, 0.9, 0.95),
+            "sink": ("sink", ("look_sink",), 0.012, 0.9, 0.9), "tap": ("tap", ("look_tap",), 0.015, 0.9, 0.8), "brush": ("brush", ("look_brush",), 0.01, 0.9, 0.95), "bristles": ("bristles", ("look_bristles",), 0.012, 0.8, 0.95),
             "table": ("table", ("look_cloth",), 0.04, 0.9, 0.95), "guest": ("guest", ("look_wool", "look_skin", "look_legs", "look_chair"), 0.04, 0.95, 0.95),
         }
         for kind, (touched, drawn, near, *shares) in kinds.items():
@@ -124,6 +125,28 @@ class Kitchen(unittest.TestCase):
         world.wait(1)
         self.assertEqual(self.names(world, "on hob", "off hob", "served", "thrown", "not taken"), ["on hob", "off hob", "served"])
 
+    def test_the_dirty_dishes_are_washed_with_the_brush(self):
+        world = self.world()
+        before = world.place("dish2")
+        self.assertEqual((world.dirty, world.clean_dish() in world.dirty), ([2, 3], False))
+        for dish in (2, 3):
+            world.wash(dish)
+            self.assertNotIn(dish, world.dirty)
+        self.assertEqual(self.names(world, "washed", "thrown"), ["washed"] * 2)
+        self.assertLess(abs(world.place("dish2") - before).max(), 0.01)
+        self.assertLess(math.dist(world.place("brush")[:2], world.level.brush), 0.02)
+        began, ended = (next(event["t"] for event in world.game.events if event["event"] == name) for name in ("scrubbing", "washed"))
+        self.assertAlmostEqual(ended - began, world.game.number["washing"], delta=0.1)
+
+    def test_a_brush_that_rests_in_a_dish_cleans_nothing(self):
+        import types
+
+        world = self.world()
+        world._circles = types.MethodType(lambda self, at, *_: self.robot.wait(20), world)
+        with self.assertRaises(Exception):
+            world.wash(2)
+        self.assertEqual((world.dirty, self.names(world, "washed")), ([2, 3], []))
+
     def test_a_steak_goes_from_its_dish_back_on_the_hob(self):
         world = self.world()
         world.plate(0)
@@ -165,6 +188,7 @@ class Kitchen(unittest.TestCase):
         self.assertEqual(sorted(event["steak"] for event in world.game.events if event["event"] == "served"), [0, 1])
         for name in ("dish0", "dish1", "dish2", "dish3"):
             self.assertLess(abs(world.place(name)[2] - 0.75), 0.01, name)
+        world.wash(world.dirty[0])
         world.plate(2)
         self.assertIsNone(world.free_seat(0, world.plated[2]))
         self.assertIsNotNone(world.free_seat(1, world.plated[2]))

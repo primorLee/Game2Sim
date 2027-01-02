@@ -17,8 +17,10 @@ NUMBERS = {
     "medium": (18.0, 18.0 * SLOWER / HOB, "s on the hob", "the same pages"),
     "well done": (26.0, 26.0 * SLOWER / HOB, "s on the hob", "the same pages"),
     "burnt": (34.0, 34.0 * SLOWER / HOB, "s on the hob", "the same pages"),
+    "washing": (2.66, 2.66 * SLOWER, "s of scrubbing", WIKI + "appliances/StarterSink, its speed of 0.75 is in the number"),
     "price": (5, 5, "coins for a steak", WIKI + "recipes/Steak"),
     "hobs": (2, 2, "hobs", WIKI + "recipes/Steak, given on day 1"),
+    "dirty dishes": (None, 2, "of the four dishes", "own choice: they are left from guests who sat here before"),
     "tables": (None, 2, "tables of two guests", "own choice: both are taken at once"),
 }
 # rules that can be switched off for the second check, each with one line on what it does
@@ -27,6 +29,7 @@ RULES = {
     "order patience": "a table waits a limited time for somebody to take its order",
     "food patience": "a table waits a limited time for its first dish",
     "right dish": "a guest takes only a steak that is done as ordered",
+    "clean dish": "a guest takes nothing out of a dirty dish",
 }
 STAGES = ("rare", "medium", "well done", "burnt")
 
@@ -34,7 +37,7 @@ STAGES = ("rare", "medium", "well done", "burnt")
 class Game:
     """`orders` holds one tuple for each table, such as ("medium", "well done")."""
 
-    def __init__(self, orders, off=()):
+    def __init__(self, orders, off=(), dirty=()):
         unknown = set(off) - set(RULES)
         if unknown:
             raise ValueError(f"no such rule: {', '.join(sorted(unknown))}")
@@ -46,6 +49,8 @@ class Game:
         self.left = [self.number["thinking"]] * len(orders)  # seconds of the phase that remain
         self.cooked, self.hot = {}, set()  # steak: seconds on a hob so far, and the steaks on a hob now
         self.eaten = set()  # steaks that a guest has taken
+        self.dirty, self.scrubbed, self.scrubbing = set(dirty), {}, set()  # dishes, the seconds that each was scrubbed, and those under the brush now
+        self.washed = 0
         self.seconds, self.score, self.orders_taken, self.dishes = 0.0, 0, 0, 0
         self.over = self.completed = self.timed_out = False
         self.events = []
@@ -70,7 +75,7 @@ class Game:
         self.events.append({"t": round(self.seconds, 3), "event": event, **facts, "score": self.score})
 
     def happen(self, event, **facts):
-        """The detectors call this: order taken, on hob, off hob, served. `served` is a plate with a steak that stands on a table."""
+        """The detectors call this: order taken, on hob, off hob, scrubbing, scrubbing stopped, served. `served` is a plate with a steak that stands on a table."""
         if self.over:
             return
         if event == "order taken":
@@ -86,17 +91,25 @@ class Game:
         elif event == "off hob":
             self.hot.discard(facts["steak"])
             self.tell(event, **facts, done=self.done(facts["steak"]))
+        elif event == "scrubbing":
+            if facts["dish"] in self.dirty:
+                self.scrubbing.add(facts["dish"])
+                self.tell(event, **facts)
+        elif event == "scrubbing stopped":
+            if facts["dish"] in self.scrubbing:
+                self.scrubbing.discard(facts["dish"])
+                self.tell(event, **facts)
         elif event == "served":
             self._serve(**facts)
         else:
             self.tell(event, **facts)
 
-    def _serve(self, table, steak):
+    def _serve(self, table, steak, dish=None):
         if steak in self.eaten:
             return
         done, wanted = self.done(steak), self.waiting[table]
-        if self.phase[table] not in ("food", "delivery") or not wanted or done not in wanted and "right dish" not in self.off:
-            self.tell("not taken", table=table, steak=steak, done=done)
+        if self.phase[table] not in ("food", "delivery") or not wanted or done not in wanted and "right dish" not in self.off or dish in self.dirty and "clean dish" not in self.off:
+            self.tell("not taken", table=table, steak=steak, done=done, dish=dish, dirty=dish in self.dirty)
             return
         wanted.remove(done if done in wanted else wanted[0])
         self.eaten.add(steak)
@@ -106,7 +119,7 @@ class Game:
         else:
             self.phase[table] = "done"
             self.score += self.number["price"] * len(self.orders[table])
-        self.tell("served", table=table, steak=steak, done=done)
+        self.tell("served", table=table, steak=steak, done=done, dish=dish)
         if set(self.phase) == {"done"}:
             self.over = self.completed = True
             self.tell("completed")
@@ -121,6 +134,13 @@ class Game:
             self.cooked[steak] = self.cooked.get(steak, 0.0) + dt
             if self.done(steak) != before:
                 self.tell("cooked", steak=steak, done=self.done(steak))
+        for dish in sorted(self.scrubbing):
+            self.scrubbed[dish] = self.scrubbed.get(dish, 0.0) + dt
+            if self.scrubbed[dish] >= self.number["washing"] - 1e-6:
+                self.scrubbing.discard(dish)
+                self.dirty.discard(dish)
+                self.washed += 1
+                self.tell("washed", dish=dish)
         for table, phase in enumerate(self.phase):
             if phase == "done" or f"{phase} patience" in self.off:
                 continue

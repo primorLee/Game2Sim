@@ -95,6 +95,27 @@ class Dish:
         return what
 
 
+class Scrub:
+    """Which dish is being scrubbed: the brush in the hand of the robot touches its floor and moves over it. A short stop ends nothing."""
+
+    LEAST_M_S = 0.03
+
+    def __init__(self):
+        self.dish, self._there, self._was = None, Held(start_s=0.1, end_s=0.2), None
+
+    def step(self, dt, dish, off):
+        """`dish`: the one in the sink whose floor the held brush touches, or None. `off`: from this dish to the brush. Returns events as (name, dish)."""
+        moves = dish is not None and self._was is not None and self._was[0] == dish and math.dist(off, self._was[1]) / dt > self.LEAST_M_S
+        self._was = None if dish is None else (dish, tuple(off))
+        if self.dish is None or not self._there.on:
+            if dish != self.dish:
+                self.dish, self._there = dish, Held(start_s=0.1, end_s=0.2)
+        if self.dish is None:
+            return []
+        change = self._there.step(dt, moves and dish == self.dish)
+        return [("scrubbing" if change == "began" else "scrubbing stopped", self.dish)] if change else []
+
+
 def lies_in(steak, dish, up, radius, high):
     """Whether the middle of a steak is inside a dish. `up` is the direction in which the dish opens."""
     off = [s - d for s, d in zip(steak, dish)]

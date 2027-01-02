@@ -164,7 +164,8 @@ class Tools:
         return None if self.world.robot.drive(x, y, yaw) else "it did not arrive"
 
     def _hand(self, forward, height, lean=None):
-        from env.robot import LEAN, downward
+        from env.arm import LEAN
+        from env.robot import downward
 
         robot = self.world.robot
         point, turned = robot.local(number(forward), number(height)), downward(robot.base()[2], LEAN if lean is None else number(lean))

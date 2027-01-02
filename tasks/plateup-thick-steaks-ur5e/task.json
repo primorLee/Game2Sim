@@ -1,0 +1,48 @@
+{
+  "id": "plateup-thick-steaks-ur5e",
+  "game": "PlateUp!",
+  "part": "Cook and serve thick steaks for two tables of two before a half-served table runs out of patience",
+  "ability": "Time pressure",
+  "robot": {
+    "base": "wheeled",
+    "hand": "gripper",
+    "robots": 1
+  },
+  "simulator": "MuJoCo 4.1.0",
+  "trial": "env.trial:run",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "plans": {
+    "win": "win",
+    "lose": "lose",
+    "shortcut": "shortcut"
+  },
+  "tested_rule": "delivery patience",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "thrown"
+  ],
+  "on_github": {
+    "python": "3.12",
+    "setup": [
+      "pip install -r env/requirements.txt",
+      "python env/get_robot.py"
+    ]
+  }
+}

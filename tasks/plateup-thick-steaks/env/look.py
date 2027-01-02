@@ -35,10 +35,12 @@ MATERIALS = {  # size of one picture in meters, its files, color over the pictur
     "trousers": (0.15, (None, "plaster_normal", "plaster_orm"), ".06 .065 .09 1", 0),
     **{f"{shade} skin": (1.0, (None, None, None), rgba, 0) for shade, rgba in (("light", ".8 .52 .38 1"), ("tan", ".6 .34 .2 1"), ("dark", ".24 .12 .07 1"))},
     **{f"{shade} hair": (0.2, (None, "plaster_normal", "plaster_orm"), rgba, 0) for shade, rgba in (("black", ".025 .02 .02 1"), ("brown", ".13 .06 .03 1"), ("fair", ".55 .36 .14 1"), ("grey", ".42 .41 .4 1"))},
+    "gravy": (1.0, (None, None, None), ".16 .065 .025 1", 0),
+    "bristle": (0.05, (None, "plaster_normal", "plaster_orm"), ".78 .7 .5 1", 0),
     "rubber": (0.5, (None, "plaster_normal", "plaster_orm"), ".03 .03 .032 1", 0),
     **{f"steak {stage}": (0.12, (f"{stage.replace(' ', '_')}_color", None, None), "1 1 1 1", 0) for stage in ("raw", "rare", "medium", "well done", "burnt")},
 }
-ROUGH = {"lips": 0.6, "glaze": 0.25, "blue glaze": 0.25, "light skin": 0.55, "tan skin": 0.55, "dark skin": 0.5, "steak raw": 0.5, "steak rare": 0.4, "steak medium": 0.5, "steak well done": 0.6, "steak burnt": 0.9}  # the others have a picture of it
+ROUGH = {"lips": 0.6, "gravy": 0.35, "glaze": 0.25, "blue glaze": 0.25, "light skin": 0.55, "tan skin": 0.55, "dark skin": 0.5, "steak raw": 0.5, "steak rare": 0.4, "steak medium": 0.5, "steak well done": 0.6, "steak burnt": 0.9}  # the others have a picture of it
 ROLES = ("rgb", "normal", "orm")
 LAMP_CD, BACK, EXPOSURE = "42000", "5500", "2.2"  # for the renderer Filament: candela of a lamp, the light thrown back, and the exposure in stops
 EAST, WEST, SOUTH, NORTH, HIGH = 1.57, -2.1, -2.3, 2.1, 2.3  # the inner sides of the walls and their height. The south side is open for the camera
@@ -207,6 +209,9 @@ def dress(root, world, level, sizes):
         hide |= add_steak(root, world.find(f"body[@name='steak{i}']"), i, sizes)
     for i in range(len(level.dishes)):
         hide |= add_dish(root, world.find(f"body[@name='dish{i}']"), sizes)
+        if i in level.dirty:
+            hide |= add_dirt(root, world.find(f"body[@name='dish{i}']"), i, sizes)
+    hide |= add_sink(root, world, level, sizes) | add_brush(root, world.find("body[@name='brush']"), sizes)
     for i, y in enumerate(level.tables):
         hide |= add_table(root, world, i, y, sizes)
         for side in (-1, 1):
@@ -321,6 +326,52 @@ def add_dish(root, body, sizes):
     for shape, called in ((glaze, "look_dish"), (line, "look_line"), (handle, "look_handle")):
         shape.into(root, body, called)
     return {geom.get("name") for geom in body.findall("geom") if geom.get("name")}
+
+
+def add_dirt(root, body, i, sizes):
+    """What is left of a meal: flat, uneven spots of gravy. env/world.py gives a spot the color of the dish once it is washed off."""
+    floor = sizes["dish"][2]
+    for k, (x, y, r) in enumerate(sizes["spots"]):
+        spot, count = Shape("gravy"), 28
+        rings = []
+        for near, up in ((1.0, 0.0), (0.9, 0.0006), (0.5, 0.0009), (0.02, 0.001)):
+            rings.append([(x + near * r * (1 + 0.16 * math.sin(3 * t + k) + 0.09 * math.sin(5 * t + 2 * k)) * math.cos(t),
+                           y + near * r * (1 + 0.16 * math.sin(3 * t + k) + 0.09 * math.sin(5 * t + 2 * k)) * math.sin(t), floor + up) for t in (2 * math.pi * j / count for j in range(count))])
+        spot.loft(rings)
+        spot.into(root, body, f"look_dirt{k}", f"look_dirt{i}_{k}")
+    return {geom.get("name") for geom in body.findall("geom") if geom.get("name", "").startswith("dirt")}
+
+
+def add_sink(root, world, level, sizes):
+    """A shallow sink of steel, let into the worktop, with a low edge, a drain, and a tap behind it."""
+    (x0, x1), half, (wide, high), tap = sizes["sink"]
+    steel, brass, dark, y, x = Shape("steel"), Shape("brass"), Shape("dark paint"), level.brush[1], (x0 + x1) / 2
+    steel.box((x, y, TOP + 0.0003), ((x1 - x0) / 2, half, 0.0003), 0.0002)
+    for side in (-1, 1):
+        steel.box((x + side * (x1 - x0) / 2, y, TOP + high), (wide, half + wide, high), 0.003)
+        steel.box((x, y + side * half, TOP + high), ((x1 - x0) / 2, wide, high), 0.003)
+    dark.turned((x1 - 0.035, y, TOP), [(0.018, 0), (0.018, 0.0008), (0, 0.0008)])
+    brass.turned((tap, y, TOP), [(0.024, 0), (0.024, 0.006), (0.014, 0.012), (0.012, 0.014)])
+    brass.limb([(tap, y, TOP + 0.005, 0.012), (tap, y, TOP + 0.1, 0.012), (tap, y, TOP + 0.185, 0.012), (tap - 0.02, y, TOP + 0.2, 0.012), (tap - 0.11, y, TOP + 0.2, 0.012), (tap - 0.13, y, TOP + 0.19, 0.012), (tap - 0.13, y, TOP + 0.17, 0.012)])
+    brass.limb([(tap, y, TOP + 0.05, 0.007), (tap, y + 0.03, TOP + 0.055, 0.006), (tap, y + 0.05, TOP + 0.06, 0.005)])
+    for shape, name in ((steel, "look_sink"), (dark, "look_drain"), (brass, "look_tap")):
+        shape.into(root, world, name)
+    return {geom.get("name") for geom in world.findall("geom") if geom.get("name", "").startswith(("sink", "tap"))}
+
+
+def add_brush(root, body, sizes):
+    """A washing-up brush of wood with an upright handle. The bristles are a body of their own, because they bend."""
+    wood, hair, (radius, half) = Shape("oak"), Shape("bristle"), sizes["bristles"]
+    plain = body.find("geom[@name='brush']")
+    wood.box([float(n) for n in plain.get("pos").split()], [float(n) for n in plain.get("size").split()], 0.005, 2)
+    wood.turned((0, 0, 0), [(0, 0.022), (0.028, 0.022), (0.03, 0.025), (0.03, 0.031), (0.027, 0.035), (0, 0.035)], 40)
+    for ring, count in ((0.0, 1), (0.25, 6), (0.5, 12), (0.75, 18), (0.95, 24)):
+        for k in range(count):
+            a = 2 * math.pi * k / count
+            hair.box((ring * (radius - 0.002) * math.cos(a), ring * (radius - 0.002) * math.sin(a), 0.002), (0.0022, 0.0022, half + 0.002), 0.0006)
+    wood.into(root, body, "look_brush")
+    hair.into(root, body.find("body"), "look_bristles")
+    return {"brush", "brush_head", "bristles"}
 
 
 def add_table(root, world, i, y, sizes):

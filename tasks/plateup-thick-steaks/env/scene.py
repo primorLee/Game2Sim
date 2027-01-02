@@ -1,26 +1,30 @@
-"""The kitchen in MuJoCo, as it is touched, from plain boxes: a counter with two hobs, raw steaks, and dishes, two tables with a button, and the Stanford TidyBot.
+"""The kitchen in MuJoCo, as it is touched, from plain boxes: a counter with two hobs, raw steaks, and dishes, two tables with a button, and the robot of env/arm.py.
 
 Nothing is welded, and no position is written after the reset. Only files that run() imports may import this one.
 """
 
 import math
 import xml.etree.ElementTree as ET
-from pathlib import Path
 
 import mujoco
 
+from env.arm import ARM, BASE, robot
 from env.level import COUNTER_LONG, COUNTER_X, DEEP, SEAT, TABLE_LONG, TABLE_X, TOP, WORK_X
 from env.look import dress
 from env.robot import FORCE
 
-ROBOT = Path(__file__).resolve().parents[1] / "downloads" / "stanford_tidybot" / "tidybot.xml"
-TURN, ARM_NM = 20.0, {"large": 54.0, "small": 34.0}  # N m: the most that the base turns with, and the joints of the manipulator
+TURN = 20.0  # N m, the most that the base turns with
 STEAK, STEAK_KG = (0.055, 0.03, 0.015), 0.21  # half sizes
 GRIDDLE = (0.075, 0.045, 0.01)  # half sizes of the hot plate: one steak lies on it, and no second one beside it
 DISH_R, RIM, FLOOR = 0.09, 0.03, 0.01  # dish: radius, height of the rim, thickness of its floor
 HANDLE = DISH_R + 0.024  # from the middle of the dish to where the fingers hold it
 BUTTON_X, BUTTON_R, BUTTON_UP, TRAVEL = -1.05, 0.03, 0.03, 0.015  # where it stands on the table, its radius, its height, and how far it goes in
+SINK_X, SINK_LONG, LIP = (0.962, 1.24), 0.365, (0.005, 0.006)  # the sink: from where to where, half its length, and half sizes of its low edge
+BRUSH_GRIP, BRISTLES = 0.065, (0.028, 0.01)  # height of the middle of its handle, and radius and half height of the bristles
+TAP_X = 1.43
+SOFT, GIVES = 400.0, 0.012  # N/m and m: the bristles bend under the hand
 EYE = (-0.2, 0.2, 1.4)  # the camera of the robot, on a thin mast at the back of its base
+SPOTS = ((0.0, 0.0, 0.03), (0.04, 0.02, 0.02), (-0.03, 0.045, 0.018), (-0.045, -0.02, 0.022), (0.02, -0.05, 0.02))  # dirt: x, y, radius. Drawn only
 STEP_S = 0.002
 
 
@@ -34,11 +38,11 @@ def box(parent, name, pos, size, rgba, rub="0.6 .01 .0005", **more):
 
 def build(level, plain=False):
     """The model of a layout. It is the same whichever rules are switched off. `plain` leaves out the finished look of env/look.py, which touches nothing."""
-    if not ROBOT.exists():
+    if not (ARM.exists() and BASE.exists()):
         raise FileNotFoundError("the model of the robot is missing. Run: python env/get_robot.py")
-    root = ET.parse(ROBOT).getroot()
+    root = robot()
     compiler = root.find("compiler")
-    compiler.set("meshdir", str(ROBOT.parent / "assets"))
+    compiler.set("meshdir", str(BASE.parent / "assets"))
     turn = (lambda a: a) if compiler.get("angle") == "radian" else math.degrees
     root.find("option").attrib.update(timestep=str(STEP_S), cone="elliptic", impratio="10")
     root.remove(root.find("keyframe"))
@@ -57,16 +61,20 @@ def build(level, plain=False):
         box(steak, f"steak{i}", (0, 0, 0), STEAK, "1 1 1 1", mass=str(STEAK_KG))
     for i, (x, y) in enumerate(level.dishes):
         add_dish(world, i, x, y, turn)
+        if i in level.dirty:
+            for k, (px, py, r) in enumerate(SPOTS):
+                ET.SubElement(world.find(f"body[@name='dish{i}']"), "geom", name=f"dirt{i}_{k}", type="cylinder", pos=text(px, py, FLOOR + 0.0004), size=text(r, 0.0004), mass="0", contype="0", conaffinity="0", rgba=".3 .17 .07 1")
+    add_sink(world, level)
     contact = root.find("contact")
     contact = ET.SubElement(root, "contact") if contact is None else contact
     for i in range(len(level.tables)):  # a pressed button sinks into its table
         ET.SubElement(contact, "exclude", body1="world", body2=f"button{i}")
-    limit_motors(root.find("actuator"), root)
+    limit_motors(root.find("actuator"))
     add_eye(root.find("worldbody/body[@name='base_link']"))
     ET.SubElement(ET.SubElement(root, "custom"), "numeric", name="filament.cg.exposure", data="0.6")  # only the renderer of tools/ reads it
     ET.SubElement(world, "camera", name="view", pos="0 -4.2 3.4", xyaxes="1 0 0 0 .63 .777", fovy="48")
     if not plain:
-        dress(root, world, level, {"griddle": GRIDDLE, "steak": STEAK, "dish": (DISH_R, RIM, FLOOR), "button": (BUTTON_R, BUTTON_UP)})
+        dress(root, world, level, {"griddle": GRIDDLE, "steak": STEAK, "dish": (DISH_R, RIM, FLOOR), "button": (BUTTON_R, BUTTON_UP), "sink": (SINK_X, SINK_LONG, LIP, TAP_X), "bristles": BRISTLES, "spots": SPOTS})
     return mujoco.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
 
 
@@ -123,6 +131,24 @@ def add_dish(world, i, x, y, turn):
     box(dish, f"handle{i}", (-(DISH_R + 0.022), 0, 0.042), (0.024, 0.011, 0.024), ".2 .2 .2 1", ".8 .01 .0005", mass=".03")
 
 
+def add_sink(world, level):
+    """A shallow sink with a low edge, in which the dirty dishes stand, and the brush between them."""
+    x, y = level.brush
+    middle, half = (SINK_X[0] + SINK_X[1]) / 2, (SINK_X[1] - SINK_X[0]) / 2
+    for k, (at, size) in enumerate((((SINK_X[0], y), (LIP[0], SINK_LONG)), ((SINK_X[1], y), (LIP[0], SINK_LONG)),
+                                    ((middle, y - SINK_LONG), (half, LIP[0])), ((middle, y + SINK_LONG), (half, LIP[0])))):
+        box(world, f"sink{k}", (*at, TOP + LIP[1]), (*size, LIP[1]), ".6 .62 .65 1", ".4 .01 .0005")
+    for name, *points in (("tap0", (TAP_X, y, TOP), (TAP_X, y, TOP + 0.2)), ("tap1", (TAP_X, y, TOP + 0.2), (TAP_X - 0.13, y, TOP + 0.2)), ("tap2", (TAP_X - 0.13, y, TOP + 0.2), (TAP_X - 0.13, y, TOP + 0.17))):
+        ET.SubElement(world, "geom", name=name, type="capsule", size="0.012", fromto=text(*points[0], *points[1]), rgba=".6 .62 .65 1", friction=".4 .01 .0005")
+    brush = ET.SubElement(world, "body", name="brush", pos=text(x, y, TOP))
+    ET.SubElement(brush, "freejoint")
+    box(brush, "brush", (0, 0, BRUSH_GRIP), (0.024, 0.011, 0.03), ".8 .6 .3 1", ".8 .01 .0005", mass=".05")
+    ET.SubElement(brush, "geom", name="brush_head", type="cylinder", pos="0 0 .029", size="0.03 .006", mass=".03", rgba=".8 .6 .3 1", friction=".5 .01 .0005")
+    hair = ET.SubElement(brush, "body", name="bristles", pos=text(0, 0, BRISTLES[1]))
+    ET.SubElement(hair, "joint", name="bristles", type="slide", axis="0 0 1", limited="true", range=text(0, GIVES), stiffness=text(SOFT), springref="-0.002", damping="3")
+    ET.SubElement(hair, "geom", name="bristles", type="cylinder", size=text(*BRISTLES), mass=".02", rgba=".9 .9 .8 1", friction=".25 .005 .0001", priority="1")
+
+
 def add_eye(base):
     """The two cameras of the published model look at the floor and at the hand, so a third one looks over the counter. Its mast is only drawn."""
     x, y, z = EYE
@@ -131,11 +157,8 @@ def add_eye(base):
     ET.SubElement(base, "camera", name="robot", pos=text(x + 0.014, y, z), xyaxes="0 -1 0 .6 0 .8", fovy="75")
 
 
-def limit_motors(motors, root):
-    """The published model stays as it is, but for its motors. Those of the base are servos without a limit: they become motors that push with
-    FORCE at most. Those of the manipulator get the peak torque of the manual."""
+def limit_motors(motors):
+    """The published base has servos without a limit. They become motors that push with FORCE at most."""
     for i, (name, most) in enumerate((("joint_x", FORCE), ("joint_y", FORCE), ("joint_th", TURN))):
         motors.remove(motors.find(f"position[@name='{name}']"))
         motors.insert(i, ET.Element("motor", name=name, joint=name, forcerange=text(-most, most)))
-    for size, most in ARM_NM.items():
-        root.find(f".//default[@class='{size}_actuator']/position").set("forcerange", text(-most, most))

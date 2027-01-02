@@ -1,7 +1,7 @@
 """The plans. They share every skill and every habit, and differ in one decision: which steak goes on a free hob next.
 
-A plan calls the skills of the kitchen: take_order(table), cook(steak), plate(steak), serve(steak, table), and wait(seconds). It reads
-kitchen.seen(table), kitchen.done(steak), kitchen.on_hob, and kitchen.hobs, as a player reads the screen.
+A plan calls the skills of the kitchen: take_order(table), cook(steak), plate(steak), serve(steak, table), wash(dish), and wait(seconds). It reads
+kitchen.seen(table), kitchen.done(steak), kitchen.on_hob, kitchen.hobs, and kitchen.dirty, as a player reads the screen.
 """
 
 LONGEST_FIRST = ("well done", "medium", "rare")
@@ -39,6 +39,8 @@ def evening(kitchen, rank):
             steak = len(wanted)
             wanted[steak] = (table, done)
             kitchen.cook(steak)
+        elif kitchen.dirty:  # nothing else can be done now
+            kitchen.wash(kitchen.dirty[0])
         else:
             kitchen.wait(0.5)
 
@@ -60,6 +62,11 @@ def take_orders(kitchen):
         kitchen.take_order(table)
 
 
+def wash_up(kitchen):
+    while kitchen.dirty:
+        kitchen.wash(kitchen.dirty[0])
+
+
 def hold_back(kitchen):
     """Not one of the three plans of the table: the cooking order of the losing plan, but no dish goes out before its partner is done. It wins too."""
     take_orders(kitchen)
@@ -70,6 +77,7 @@ def hold_back(kitchen):
         steaks = range(first, first + kitchen.hobs)
         for steak in steaks:
             kitchen.cook(steak)
+        wash_up(kitchen)
         for steak in sorted(steaks, key=lambda steak: -LONGEST_FIRST.index(jobs[steak][2])):  # the one that is done sooner
             _, table, done = jobs[steak]
             while kitchen.done(steak) != done:
@@ -86,6 +94,7 @@ def cook_ahead(kitchen):
     for first in range(0, 2 * kitchen.tables, kitchen.hobs):
         for steak in range(first, first + kitchen.hobs):
             kitchen.cook(steak)
+        wash_up(kitchen)
         for steak in range(first, first + kitchen.hobs):
             while kitchen.done(steak) != "medium":
                 kitchen.wait(0.5)
@@ -108,6 +117,7 @@ def cook_ahead(kitchen):
 def shortcut(kitchen):
     """Serves raw steaks, so that no time goes into cooking."""
     take_orders(kitchen)
+    wash_up(kitchen)
     for steak in range(2 * kitchen.tables):
         kitchen.plate(steak)
         kitchen.serve(steak, steak // 2)

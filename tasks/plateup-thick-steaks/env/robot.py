@@ -1,4 +1,4 @@
-"""The robot: a base that pushes with limited force, and the arm of the TidyBot with its own position servos.
+"""The robot: a base that pushes with limited force, and the arm of env/arm.py with its own position servos.
 
 What a policy controls: `goal` (x, y, yaw of the base), `speed` (m/s), `target` (seven joint angles), `grip` (0 open, 255 shut). Each
 tick() plays 10 ms.
@@ -9,10 +9,11 @@ import math
 import mujoco
 import numpy as np
 
+from env.arm import CARRY, HOME, JOINTS, LEAN, OPEN, REST, SETTLE_S, motor
+
 CONTROL_S = 0.01
 FORCE = 60.0  # N, the most that the base pushes with
-CARRY, LEAN = (0.42, 0.95), 40  # the fingertips on the way: in front of the middle of the base and their height; their lean in degrees
-HOME = np.array([0.0, 0.262, math.pi, -2.269, 0.0, 0.96, math.pi / 2])  # the joints of the arm in the home pose of the model
+HOME, REST, ARM = np.array(HOME), np.array(REST), len(JOINTS)
 
 
 def wrap(angle):
@@ -32,12 +33,14 @@ class Robot:
         self.scratch, self.site = mujoco.MjData(model), model.site("pinch_site").id
         self.mass = model.body_subtreemass[model.body("base_link").id]
         self.q0, self.v0 = model.joint("joint_x").qposadr[0], model.joint("joint_x").dofadr[0]
-        self.arm_q, self.arm_v = slice(self.q0 + 3, self.q0 + 10), slice(self.v0 + 3, self.v0 + 10)
-        arm = [model.joint(f"joint_{i}").id for i in range(1, 8)]
+        self.arm_q, self.arm_v = slice(self.q0 + 3, self.q0 + 3 + ARM), slice(self.v0 + 3, self.v0 + 3 + ARM)
+        arm = [model.joint(name).id for name in JOINTS]
         self.endless = model.jnt_limited[arm] == 0
         self.bounds = np.where(~self.endless[:, None], model.jnt_range[arm] + np.array([0.005, -0.005]), [-math.inf, math.inf])
-        self.gain = model.actuator_gainprm[3:10, 0]
+        self.gain = model.actuator_gainprm[3:3 + ARM, 0]
         self.d.qpos[self.q0:self.q0 + 3] = (*at, yaw)
+        for name, wide in OPEN.items():
+            self.d.qpos[model.joint(name).qposadr[0]] = wide
         self.target = HOME.copy()
         self.d.qpos[self.arm_q] = self.target
         mujoco.mj_forward(model, self.d)
@@ -81,7 +84,7 @@ class Robot:
             mujoco.mj_jacSite(m, d, jac[:3], jac[3:], self.site)
             J, q = jac[:, self.arm_v], d.qpos[self.arm_q]
             inverse = J.T @ np.linalg.inv(J @ J.T + 0.002 * np.eye(6))
-            rest = 0.3 * (home - q) * (1, 0, 1, 0, 1, 0, 0)  # keeps the elbow in the middle plane
+            rest = 0.3 * (home - q) * REST  # keeps the elbow in the middle plane
             step = inverse @ np.r_[way, now.reshape(3, 3) @ off] + rest - inverse @ (J @ rest)
             d.qpos[self.arm_q] = np.clip(q + np.clip(step, -0.15, 0.15), *self.bounds.T)
         return None
@@ -101,8 +104,8 @@ class Robot:
         force *= min(1, FORCE / max(math.hypot(*force), 1e-9))
         self._turn += np.clip(np.clip(4 * wrap(off[2]), -1.0, 1.0) - self._turn, -0.02, 0.02)
         d.ctrl[:2], d.ctrl[2] = force, 60 * (self._turn - d.qvel[self.v0 + 2])
-        d.ctrl[3:10] = self.target + d.qfrc_bias[self.arm_v] / self.gain
-        d.ctrl[10] = self.grip
+        d.ctrl[3:3 + ARM] = self.target + d.qfrc_bias[self.arm_v] / self.gain
+        d.ctrl[3 + ARM] = motor(self.grip)
         for _ in range(round(CONTROL_S / m.opt.timestep)):
             mujoco.mj_step(m, d)
         self.after_tick()
@@ -143,5 +146,5 @@ class Robot:
             for i in range(1, ticks + 1):
                 self.target = a + (b - a) * i / ticks
                 self.tick()
-        self.wait(0.2)
+        self.wait(SETTLE_S)
         return True
