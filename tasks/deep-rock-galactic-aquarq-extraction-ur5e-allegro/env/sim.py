@@ -867,22 +867,24 @@ class AquarqExtractionEnv:
         self.set_action_label(f"deposit:{ch['name']}", speed_hint=1)
         R_dep = _hand_down_mat(float(ch["stand_yaw"]))
 
-        # Compensate slight lateral crystal seating inside the 4-finger grip so each crystal drops dead-center in its chute
+        # Lift vertically into R_dep orientation first, then measure crystal offset in R_dep so it seats dead-center in chute
         p_cur = self.data.site_xpos[self.grip_sid].copy()
-        ap_cur = self.aquarq_pos(aq_name)
-        off_x = float(np.clip(ap_cur[0] - p_cur[0], -0.05, 0.05))
-        off_y = float(np.clip(ap_cur[1] - p_cur[1], -0.05, 0.05))
         p_high = np.array([p_cur[0], p_cur[1], max(0.80, float(p_cur[2]))], dtype=float)
-        p_over = np.array([cx - off_x, cy - off_y, 0.80], dtype=float)
-        p_seat = np.array([cx - off_x, cy - off_y, 0.54], dtype=float)
-
         q_cur = self._arm_q_cmd.copy()
         q_cur = self.solve_ik(p_high, R_dep, q_cur, Q_CARRY, steps=55)
-        self.move_arm_smooth(q_cur, Q_AL_CLOSE, 0.16)
+        self.move_arm_smooth(q_cur, Q_AL_CLOSE, 0.18)
+
+        p_now = self.data.site_xpos[self.grip_sid].copy()
+        ap_now = self.aquarq_pos(aq_name)
+        off_x = float(np.clip(ap_now[0] - p_now[0], -0.045, 0.045))
+        off_y = float(np.clip(ap_now[1] - p_now[1], -0.045, 0.045))
+        p_over = np.array([cx - off_x, cy - off_y, 0.80], dtype=float)
+        p_seat = np.array([cx - off_x, cy - off_y, 0.51], dtype=float)
+
         for frac in (0.5, 1.0):
             if self.game.over:
                 break
-            pt = p_high + frac * (p_over - p_high)
+            pt = p_now + frac * (p_over - p_now)
             q_cur = self.solve_ik(pt, R_dep, q_cur, Q_CARRY, steps=55)
             self.move_arm_smooth(q_cur, Q_AL_CLOSE, 0.15)
         for frac in (0.5, 1.0):
