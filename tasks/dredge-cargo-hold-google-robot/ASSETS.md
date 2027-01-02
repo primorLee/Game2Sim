@@ -1,0 +1,14 @@
+# Assets
+
+| File | Description | Author | Source | License | Changes |
+|---|---|---|---|---|---|
+| `env/get_robot.py` | Downloads and SHA-256-verifies Google Robot into `downloads/google_robot/` (not committed) | Code in this folder | [google-deepmind/mujoco_menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/google_robot) @ `75baad4273c9baa79bbafd158a96098831a96b3a` | Apache-2.0 | Loaded via `env/google_robot_rig.py` with `base_link pos="0 0 0.0655"`, planar base joints (`act_x/y` `kp=3600/kv=550/±900`, `act_yaw` `kp=900/kv=140/±200`), sharpened arm PD gains preserving native `gravcomp="1"`, raised fingertip friction (`1.4`), `head_camera`/`wrist_camera`, and `offheight="1280"` |
+| `downloads/google_robot/` | Google Robot MJCF + 51 mesh/texture assets (gitignored) | Google DeepMind | [google-deepmind/mujoco_menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/google_robot) @ `75baad4273c9baa79bbafd158a96098831a96b3a` | Apache-2.0 | Modified in memory by `env/google_robot_rig.py` and `env/world.py` |
+| `env/world.py` | Procedural MuJoCo harbor dock & moored trawler cargo hold shared verbatim with `../dredge-cargo-hold` (real-gravity vaulted hinged hatch cover, 6x2 brass-gridded hold, spring-loaded hatch latch, 6 multi-part catch items) | Code in this folder | Original MJCF XML | Apache-2.0 | Integrated Google Robot rig, east-aisle routing (`EAST_AISLE_X = 1.24`), unwrapped yaw tracking |
+| `env/textures/` | 6 Poly Haven CC0 textures shared verbatim with `../dredge-cargo-hold/env/textures/` (`pier_planks`, `quay_stone`, `deck_timber`, `hull_paint`, `coastal_rock`, `burlap_rope`) | Poly Haven authors (see `../dredge-cargo-hold/ASSETS.md`) | Poly Haven | CC0 | Copied verbatim from `dredge-cargo-hold/env/textures/` |
+| `results/media/scene.png` | 1280x720 overview shot of seed 0 mid-pack (`pack_large_first`) | Code in this folder | MuJoCo OSMesa render | Apache-2.0 | None |
+| `results/media/preview/` | 5 live preview PNGs (`1_whole_scene.png`..`5_wrist_camera.png`) | Code in this folder | MuJoCo OSMesa render | Apache-2.0 | None |
+| `results/media/win.mp4` | 1280x720 H.264 video of `pack_large_first` on seed 0 with head-camera PiP and HUD | `capture.py` | MuJoCo OSMesa + `ffmpeg` | Apache-2.0 | None |
+| `results/games/` | 19 gzipped 20 Hz simulation state logs (`win-0..15`, `lose-0`, `shortcut-0`, `shortcut-off-0`) | `capture.py` | MuJoCo physics rollout | Apache-2.0 | None |
+
+**How to get them.** Run `python env/get_robot.py` from this folder to fetch and verify Google Robot. The 6 Poly Haven textures are already committed in `env/textures/`. Regenerate videos and recordings with `MUJOCO_GL=osmesa python capture.py <plan> <seed> --record <jsonl.gz> --video <mp4>`.
