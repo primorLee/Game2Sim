@@ -1,0 +1,11 @@
+{"t": 17.27, "event": "picked_up", "connector": "c0", "score": 0}
+{"t": 49.24, "event": "set_down", "connector": "c0", "at": [-0.971, 3.236, 0.008], "score": 0}
+{"t": 53.56, "event": "pressed", "connector": "c0", "score": 0}
+{"t": 53.56, "event": "linked", "source": "emitter", "target": "c0", "score": 0}
+{"t": 53.56, "event": "connector_lit", "connector": "c0", "colour": "red", "score": 1}
+{"t": 85.18, "event": "picked_up", "connector": "c1", "score": 1}
+{"t": 122.54, "event": "set_down", "connector": "c1", "at": [-0.971, 2.107, 0.008], "score": 1}
+{"t": 126.86, "event": "pressed", "connector": "c1", "score": 1}
+{"t": 126.86, "event": "linked", "source": "c0", "target": "c1", "score": 1}
+{"t": 126.86, "event": "connector_lit", "connector": "c1", "colour": "red", "score": 2}
+{"t": 300.0, "event": "own_time_limit", "why": "the round ended after round_s, an own clock (the game has none)", "score": 2}
