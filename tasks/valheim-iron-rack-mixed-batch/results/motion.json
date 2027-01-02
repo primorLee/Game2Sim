@@ -1,0 +1,345 @@
+{
+  "robot": "stretch",
+  "seed": 0,
+  "seconds": 244.14,
+  "measures": {
+    "Open the drawer_N": {
+      "n": 76,
+      "minimum": 0.734415,
+      "median": 0.819306,
+      "maximum": 6.316958
+    },
+    "Press_N": {
+      "n": 25,
+      "minimum": 1.00511,
+      "median": 2.869164,
+      "maximum": 3.48421
+    },
+    "Push into the firebox_N": {
+      "n": 91,
+      "minimum": 0.018872,
+      "median": 2.576136,
+      "maximum": 28.009326
+    },
+    "aperture_m": {
+      "n": 730,
+      "minimum": 0.069888,
+      "median": 0.06992,
+      "maximum": 0.07941
+    },
+    "base_speed_m_s": {
+      "n": 12207,
+      "minimum": 0.0,
+      "median": 0.000115,
+      "maximum": 0.093984
+    },
+    "cut_compression_fraction": {
+      "n": 822,
+      "minimum": 0.057183,
+      "median": 0.068948,
+      "maximum": 0.076591
+    },
+    "extension_m": {
+      "n": 12207,
+      "minimum": 0.067,
+      "median": 0.361073,
+      "maximum": 0.481475
+    },
+    "grip_margin": {
+      "n": 935,
+      "minimum": 3.816938,
+      "median": 5.637582,
+      "maximum": 15.335529
+    },
+    "loaded_width_m": {
+      "n": 822,
+      "minimum": 0.048556,
+      "median": 0.051749,
+      "maximum": 0.052187
+    },
+    "loaded_x_span_m": {
+      "n": 935,
+      "minimum": 0.402357,
+      "median": 0.402377,
+      "maximum": 0.402386
+    },
+    "normal_N": {
+      "n": 935,
+      "minimum": 3.305416,
+      "median": 5.873738,
+      "maximum": 13.280357
+    },
+    "payload_kg": {
+      "n": 935,
+      "minimum": 0.128,
+      "median": 0.154,
+      "maximum": 0.154
+    },
+    "speed_held_m_s": {
+      "n": 935,
+      "minimum": 0.005171,
+      "median": 0.071454,
+      "maximum": 0.281683
+    },
+    "speed_other_m_s": {
+      "n": 11272,
+      "minimum": 1.1e-05,
+      "median": 0.014208,
+      "maximum": 0.345991
+    },
+    "tip_height_m": {
+      "n": 12207,
+      "minimum": 0.386499,
+      "median": 0.864079,
+      "maximum": 0.875514
+    }
+  },
+  "normal_by_cargo_N": {
+    "B1": {
+      "n": 164,
+      "minimum": 3.700749,
+      "median": 3.807328,
+      "maximum": 4.022011
+    },
+    "B2": {
+      "n": 165,
+      "minimum": 3.305416,
+      "median": 3.418451,
+      "maximum": 3.684414
+    },
+    "L1": {
+      "n": 164,
+      "minimum": 5.731086,
+      "median": 5.821487,
+      "maximum": 6.281845
+    },
+    "L2": {
+      "n": 165,
+      "minimum": 5.875118,
+      "median": 6.002333,
+      "maximum": 6.234095
+    },
+    "L3": {
+      "n": 164,
+      "minimum": 7.173215,
+      "median": 7.297988,
+      "maximum": 7.453169
+    },
+    "wood": {
+      "n": 113,
+      "minimum": 13.123941,
+      "median": 13.193374,
+      "maximum": 13.280357
+    }
+  },
+  "seconds_by_action": {
+    "Approach": {
+      "n": 1,
+      "minimum": 2.7,
+      "median": 2.7,
+      "maximum": 2.7
+    },
+    "Approach the press": {
+      "n": 1,
+      "minimum": 8.12,
+      "median": 8.12,
+      "maximum": 8.12
+    },
+    "Center the fingers": {
+      "n": 1,
+      "minimum": 1.12,
+      "median": 1.12,
+      "maximum": 1.12
+    },
+    "Clear the firebox": {
+      "n": 1,
+      "minimum": 1.46,
+      "median": 1.46,
+      "maximum": 1.46
+    },
+    "Clear the rail": {
+      "n": 1,
+      "minimum": 1.29,
+      "median": 1.29,
+      "maximum": 1.29
+    },
+    "Contact the log": {
+      "n": 1,
+      "minimum": 1.46,
+      "median": 1.46,
+      "maximum": 1.46
+    },
+    "Drawer approach": {
+      "n": 1,
+      "minimum": 2.47,
+      "median": 2.47,
+      "maximum": 2.47
+    },
+    "Hook the rail": {
+      "n": 1,
+      "minimum": 1.29,
+      "median": 1.29,
+      "maximum": 1.29
+    },
+    "Lift clear": {
+      "n": 1,
+      "minimum": 3.1,
+      "median": 3.1,
+      "maximum": 3.1
+    },
+    "Line up the feed": {
+      "n": 1,
+      "minimum": 1.12,
+      "median": 1.12,
+      "maximum": 1.12
+    },
+    "Open the drawer": {
+      "n": 1,
+      "minimum": 2.1,
+      "median": 2.1,
+      "maximum": 2.1
+    },
+    "Press": {
+      "n": 1,
+      "minimum": 1.15,
+      "median": 1.15,
+      "maximum": 1.15
+    },
+    "Push into the firebox": {
+      "n": 1,
+      "minimum": 2.6,
+      "median": 2.6,
+      "maximum": 2.6
+    },
+    "Release the log": {
+      "n": 1,
+      "minimum": 1.12,
+      "median": 1.12,
+      "maximum": 1.12
+    },
+    "Release the press": {
+      "n": 1,
+      "minimum": 1.3,
+      "median": 1.3,
+      "maximum": 1.3
+    },
+    "Watch B1": {
+      "n": 1,
+      "minimum": 11.74,
+      "median": 11.74,
+      "maximum": 11.74
+    },
+    "Watch B2": {
+      "n": 1,
+      "minimum": 10.52,
+      "median": 10.52,
+      "maximum": 10.52
+    },
+    "Watch L1": {
+      "n": 1,
+      "minimum": 35.77,
+      "median": 35.77,
+      "maximum": 35.77
+    },
+    "Watch L2": {
+      "n": 1,
+      "minimum": 11.88,
+      "median": 11.88,
+      "maximum": 11.88
+    },
+    "Watch L3": {
+      "n": 1,
+      "minimum": 13.61,
+      "median": 13.61,
+      "maximum": 13.61
+    },
+    "approach": {
+      "n": 11,
+      "minimum": 1.33,
+      "median": 2.07,
+      "maximum": 6.82
+    },
+    "carry": {
+      "n": 11,
+      "minimum": 1.3,
+      "median": 1.97,
+      "maximum": 2.25
+    },
+    "clear": {
+      "n": 11,
+      "minimum": 0.98,
+      "median": 1.19,
+      "maximum": 1.4
+    },
+    "grip": {
+      "n": 11,
+      "minimum": 0.61,
+      "median": 0.61,
+      "maximum": 0.61
+    },
+    "lift": {
+      "n": 11,
+      "minimum": 1.22,
+      "median": 1.32,
+      "maximum": 1.44
+    },
+    "lower": {
+      "n": 11,
+      "minimum": 2.03,
+      "median": 2.03,
+      "maximum": 2.03
+    },
+    "reach": {
+      "n": 11,
+      "minimum": 1.22,
+      "median": 1.32,
+      "maximum": 1.44
+    },
+    "release": {
+      "n": 11,
+      "minimum": 0.63,
+      "median": 0.63,
+      "maximum": 0.63
+    }
+  },
+  "max_abs_joint_velocities": [
+    0.09398,
+    0.00299,
+    0.09381,
+    0.02429,
+    0.20925,
+    0.18066,
+    1.87986,
+    1.87985,
+    0.34576,
+    0.07065,
+    0.07051,
+    0.07022,
+    0.07001,
+    0.068,
+    0.45425,
+    0.14761,
+    0.14074,
+    1.41264,
+    8.40266,
+    10.39699,
+    1.41041,
+    3.53405,
+    6.04675,
+    0.02511,
+    0.05072,
+    0.00055
+  ],
+  "max_abs_actuator_forces": [
+    19.20729,
+    19.20688,
+    35.84829,
+    6.92851,
+    0.27014,
+    0.92354,
+    0.16846,
+    25.70795,
+    0.00439,
+    0.03062
+  ]
+}
