@@ -5,11 +5,14 @@
     python film.py results/rounds/win-300.npz --out downloads/win.mp4 --seconds 5   # try five seconds first
     python film.py results/rounds/win-300.npz --out downloads/win.mp4
 
-The big picture is the view of a player who stands at the table. The small one comes from the robot's own cameras: from the one beside the hand while
-the robot builds, and from the one above the board once the cars run. The plan, the seed, the clock, the score, and the speed are written on top. On
-the left stands how long the way of each car is on the track that lies there. The film stops before the lever is pulled, draws the three ways into
-the picture from above, and tells who will be first. It stops once more where a round is lost. All of this is painted over the picture, and not in
-the scene. Each picture fills the whole canvas and is made smaller afterwards, because MuJoCo on a Mac opens a new window when the size changes. On a
+The big picture is the view of a player who stands at the end of the station. While the robot builds, it shows the board, the tray, and the hand. Before
+the lever is pulled, it comes nearer, until the board and the station fill the height, and then it follows the last car to the engine. So all three
+cars and the engine stay in sight from the start to the end. The small picture comes from the robot's own cameras: from the one beside the hand while
+the robot builds, and from the one above the board once the cars run. The plan, the seed, the clock, the score, and the speed are written on top. All
+other boxes stand on the right, over the empty part of the table: how long the way of each car is on the track that lies there, the words of a stop,
+and the small picture. tests/test_sight.py checks that no box covers a car, the engine, the board, or the hand. The film stops before the lever is
+pulled, draws the three ways into the picture from above, and tells who will be first. It stops once more where a round is lost. All of this is
+painted over the picture, and not in the scene. Each picture fills the whole canvas and is made smaller afterwards, because MuJoCo on a Mac opens a new window when the size changes. On a
 computer without a graphics card, G2S_SOFTWARE=1 draws on the processor.
 """
 
@@ -24,8 +27,13 @@ from env.track import COLUMNS, after, joins, order_of, ways
 
 WIDE, HIGH, RATE = 1920, 1080, 30
 SMALL = (720, 405)  # the picture of the robot's camera
-LEFT, BAR = 14, 58
-EYE, AT = (1.02, -0.86, 0.62), (0.34, -0.03, 0.05)  # the place of the player's eye, and where it looks, in m
+GAP, BAR = 14, 58
+SIDE = WIDE - GAP - SMALL[0]  # the boxes stand to the right of this
+# the place of the player's eye in m, and how far it looks to the right of +y and down, in degrees: while the robot builds, when the cars start, and when the last car comes into the station
+SHOTS = np.array([(0.832, -1.116, 0.666, -5.5, 31.3), (0.807, -0.789, 0.500, -5.6, 44.2), (0.596, -0.670, 0.300, -3.6, 52.4)])
+NEARER_S, AHEAD_S = 2.5, 0.06  # so long the eye takes to come nearer, and so long before the start the film stops
+ARRIVED = -0.34  # y of the last car from which on the eye comes no nearer
+FIELD = 45.0  # degrees from the lower to the upper edge
 DARK = (15, 15, 20)
 COLORS = {1: (255, 95, 85), 2: (95, 165, 255), 3: (255, 200, 60)}  # as the cars, but brighter
 STOP_S = 7.0
@@ -96,7 +104,7 @@ def stops_of(film, plan):
         out.append((0.0, ["Cars 1, 2, 3 have to couple in this order.", "All start together and run equally fast.", *asks], False, False))
     go = next((e["t"] for e in film["events"] if e["event"] == "dispatched"), None)
     if go is not None:
-        before = max(0.0, go - 0.06)
+        before = max(0.0, go - AHEAD_S)
         ways_cm = lengths_at(film, plan, before)
         if None not in ways_cm:
             order = [k + 1 for k in order_of(ways_cm)]
@@ -108,6 +116,50 @@ def stops_of(film, plan):
     elif last["event"] != "train_complete":
         out.append((last["t"], [f"The round ends: {last['event'].replace('_', ' ')}."], False, True))
     return out
+
+
+def smooth(x):
+    return np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
+
+
+def eyes_of(film, cars, station_x):
+    """The eye in every row, as in SHOTS. `cars` holds x, y, z of each car in each row.
+
+    After the start, the eye goes on as the last car does. It counts where this car will still be later, so it never comes too near too early."""
+    t, go = film["t"], next((e["t"] for e in film["events"] if e["event"] == "dispatched"), None)
+    shots = SHOTS.copy()
+    if go is None:
+        return np.repeat(shots[:1], len(t), 0)
+    shots[2, 0] += station_x - 0.455  # the station stands where the seed wants it
+    last = np.maximum.accumulate(cars[::-1, :, 1].max(1))[::-1]
+    begin = last[row_at(film, go)]
+    far = np.where(t < go, 0.0, np.clip((begin - last) / (begin - ARRIVED), 0, 1))
+    far = np.array([far[row_at(film, now - 1.0) : k + 1].mean() for k, now in enumerate(t)])  # the mean of the last second, so that the eye does not jerk
+    near = smooth((t - (go - AHEAD_S - NEARER_S)) / NEARER_S)
+    return shots[0] + near[:, None] * (shots[1] - shots[0]) + far[:, None] * (shots[2] - shots[1])
+
+
+def looks(eye):
+    """The place of an eye, and where it looks, as a way of 1 m."""
+    pan, tilt = np.radians(eye[3:])
+    return np.array(eye[:3]), np.array([math.sin(pan) * math.cos(tilt), math.cos(pan) * math.cos(tilt), -math.sin(tilt)])
+
+
+def on_screen(eye, places):
+    """Where an eye sees these places, in pixels of the big picture."""
+    (place, ahead), pan = looks(eye), math.radians(eye[3])
+    right = np.array([math.cos(pan), -math.sin(pan), 0.0])
+    away = np.subtract(places, place)
+    far, scale = away @ ahead, HIGH / 2 / math.tan(math.radians(FIELD) / 2)
+    return np.stack([WIDE / 2 + scale * (away @ right) / far, HIGH / 2 - scale * (away @ np.cross(right, ahead)) / far], -1)
+
+
+def boxes(lines):
+    """What is painted over the big picture, as (left, top, right, bottom) in pixels: the bar, the ways, the words, and the small picture."""
+    top = BAR + GAP
+    words = top + 54 + 40 * lay.CARS + GAP
+    low = HIGH - SMALL[1] - GAP
+    return [(0, 0, WIDE, BAR), (SIDE, top, SIDE + SMALL[0], words - GAP), *([(SIDE, words, SIDE + SMALL[0], words + 22 + 46 * len(lines))] if lines else []), (SIDE - 2, low - 2, SIDE + SMALL[0] + 1, low + SMALL[1] + 1)]
 
 
 def pixel(view, camera, place):
@@ -128,24 +180,23 @@ def caption(image, film, plan, now, row, speed, stop=None, above=False):
     past = [e for e in film["events"] if e["t"] <= shown + 1e-3]  # picture, score, and sub-goals come from the same row
     goals, score = (past[-1]["sub_goals"], past[-1]["score"]) if past else (0, 0)
     off = f", rule off: {', '.join(about['rules_off'])}" if about["rules_off"] else ""
-    draw.rectangle((0, 0, WIDE, BAR), fill=(0, 0, 0, 175))
+    lines = stop[1] if stop else ["The train is complete: round won"] if past and past[-1]["event"] == "train_complete" else []
+    bar, table, *words, small_one = boxes(lines)
+    draw.rectangle(bar, fill=(0, 0, 0, 175))
     draw.text((18, 9), f"plan {about['plan']}{off}    seed {about['seed']}    {now:5.1f} s    score {score}    sub-goals {goals}/{GOALS}    {'stopped' if stop else f'speed {speed:g}x'}", font=big, fill="white")
     # the way of each car on the track that lies there
-    top, there = BAR + LEFT, [e["car"] for e in past if e["event"] in ("coupled", "wrong_coupling_order")]
-    draw.rectangle((LEFT, top, LEFT + SMALL[0], top + 54 + 40 * lay.CARS), fill=(0, 0, 0, 165))
-    draw.text((LEFT + 14, top + 8), "Ways to the edge of the board, as the track lies now", font=small, fill=(235, 235, 235))
+    there = [e["car"] for e in past if e["event"] in ("coupled", "wrong_coupling_order")]
+    draw.rectangle(table, fill=(0, 0, 0, 190))
+    draw.text((table[0] + 14, table[1] + 8), "Ways to the edge of the board, as the track lies now", font=small, fill=(235, 235, 235))
     for car, far in enumerate(lengths_at(film, plan, shown), 1):
-        words = f"car {car}    " + ("not linked yet" if far is None else f"{far:.0f} cm") + (f"    arrived as number {there.index(car) + 1}" if car in there else "")
-        draw.text((LEFT + 14, top + 10 + 40 * car), words, font=small, fill=COLORS[car])
-    top += 54 + 40 * lay.CARS + LEFT
-    lines = stop[1] if stop else ["The train is complete: round won"] if past and past[-1]["event"] == "train_complete" else []
-    if lines:
-        draw.rectangle((LEFT, top, LEFT + SMALL[0], top + 22 + 46 * len(lines)), fill=(110, 20, 20, 255) if stop and stop[3] else (20, 50, 90, 255))
+        said = f"car {car}    " + ("not linked yet" if far is None else f"{far:.0f} cm") + (f"    arrived as number {there.index(car) + 1}" if car in there else "")
+        draw.text((table[0] + 14, table[1] + 10 + 40 * car), said, font=small, fill=COLORS[car])
+    for box in words:
+        draw.rectangle(box, fill=(110, 20, 20, 255) if stop and stop[3] else (20, 50, 90, 255))
         for at, line in enumerate(lines):
-            draw.text((LEFT + 14, top + 10 + 46 * at), line, font=big, fill="white")
-    low = HIGH - SMALL[1] - LEFT
-    draw.rectangle((LEFT - 2, low - 2, LEFT + SMALL[0] + 1, low + SMALL[1] + 1), outline=(235, 235, 235), width=2)
-    draw.text((LEFT + 8, HIGH - LEFT - 36), "camera above the board" if above else "camera beside the hand", font=small, fill="white", stroke_width=2, stroke_fill="black")
+            draw.text((box[0] + 14, box[1] + 10 + 46 * at), line, font=big, fill="white")
+    draw.rectangle(small_one, outline=(235, 235, 235), width=2)
+    draw.text((SIDE + 8, HIGH - GAP - 36), "camera above the board" if above else "camera beside the hand", font=small, fill="white", stroke_width=2, stroke_fill="black")
     return image
 
 
@@ -175,11 +226,11 @@ def frames(film, plan, draw_level, lines_of, speed, seconds, hold_s=3.0, begin=0
                     line = [(x * SMALL[0], y * SMALL[1]) for x, y in line]
                     draw.line(line, fill=DARK, width=7, joint="curve")
                     draw.line(line, fill=COLORS[car], width=4, joint="curve")
-            held.paste(marked, (LEFT, HIGH - SMALL[1] - LEFT))
+            held.paste(marked, (SIDE, HIGH - SMALL[1] - GAP))
             held = np.asarray(caption(held, film, plan, float(now), row, speed, stop, above or stop[2]))
             for _ in range(round(STOP_S * RATE)):
                 yield held
-        image.paste(hand, (LEFT, HIGH - SMALL[1] - LEFT))
+        image.paste(hand, (SIDE, HIGH - SMALL[1] - GAP))
         yield np.asarray(caption(image, film, plan, float(now), row, speed, None, above))
 
 
@@ -201,10 +252,12 @@ def main():
     if film["about"]["layout_version"] != lay.VERSION:
         raise SystemExit("this recording was made with another version of the layouts")
     plan = lay.layout_of(film["about"]["seed"])
-    player = from_to(EYE, AT)
 
     def draw_level(row, camera):
-        return view.picture(film["qpos"][row], player if camera == "player" else camera)
+        if camera == "player":
+            place, ahead = looks(eyes[row])
+            camera = from_to(place, place + ahead)
+        return view.picture(film["qpos"][row], camera)
 
     def lines_of(now):
         layout = track_at(film, now)
@@ -212,6 +265,8 @@ def main():
 
     asked.out.parent.mkdir(parents=True, exist_ok=True)
     with View(plan, WIDE, HIGH) as view:
+        cars = np.stack([film["qpos"][:, at : at + 3] for at in (view.model.joint(f"car {k}").qposadr[0] for k in range(1, lay.CARS + 1))], 1)
+        eyes = eyes_of(film, cars, lay.cell_at(0, plan["exit_row"])[0])
         if asked.still or asked.stop:
             from PIL import Image
 
