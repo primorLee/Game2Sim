@@ -2,10 +2,12 @@
 
 A castaway lives through the first day on a raft of four foundations, and a robot does the work. It scoops sea water, pours it into the purifier, and pours the fresh water into the canteen. It pulls in a barrel with a long hook and grills the potato that was in it. And it hammers armor onto the raft, because a shark bites one foundation after another through, with everything that stands on it. There is armor for two of the four. No single move is wrong, but whoever armors the wrong two has no water or no food in the afternoon. The score counts the armored foundations, the cups, the barrel, the meal, and the sunset.
 
+![TidyBot pours fresh water into the canteen, and a shark circles the raft](https://github.com/user-attachments/assets/da4d37e9-5845-4046-bb8e-c6392b575754)
+
 ## Task
 
 - Task ID: `raft-first-day`
-- Proposal: not posted yet
+- Proposal: [#240](https://github.com/primorLee/Game2Sim/issues/240)
 - Authors, three at most, and what each one did: Liangqi Yuan (Purdue University, [@liangqiyuan](https://github.com/liangqiyuan)) chose the game, directed the work, and reviewed the result
 - Others who helped: nobody
 - Ability: Thinking ahead
@@ -94,7 +96,7 @@ Pictures need a graphics card. The first one in a trial takes about 20 s, becaus
 <!-- /results -->
 
 - How they ended: the losing plan died of thirst 8 times and of hunger 8 times, after 366 s on average, because the shark took the purifier or the grill. With a loose plate, the shortcut survived the days in which the shark first took a foundation that is not needed, always with fewer points than the winning plan
-- Videos: not uploaded yet
+- Videos: [a win](https://github.com/user-attachments/assets/8cc47b63-b2dd-418e-a61b-d1b311befbfe) and [a loss](https://github.com/user-attachments/assets/6c645285-ba3d-421f-b96d-80547c36f0c8), both with seed 0. The main picture is what somebody sees who stands beside the raft, and the small one what the robot sees. The quiet parts run faster, and the speed is on the screen
 - What was checked in the original game, and what only in simulation: nothing was played in the original game for this task. All results come from the simulation, with plans that we wrote. No learned policy and no real robot was tested
 - Checks that do not pass or do not apply, and why: none
 

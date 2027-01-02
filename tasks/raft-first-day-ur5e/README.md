@@ -5,7 +5,7 @@ The same level as in [`raft-first-day`](../raft-first-day), played by a UR5e wit
 ## Task
 
 - Task ID: `raft-first-day-ur5e`
-- Proposal: not posted yet
+- Proposal: [#240](https://github.com/primorLee/Game2Sim/issues/240)
 - Authors, three at most, and what each one did: Liangqi Yuan (Purdue University, [@liangqiyuan](https://github.com/liangqiyuan)) chose the game, directed the work, and reviewed the result
 - Others who helped: nobody
 - Ability: Thinking ahead

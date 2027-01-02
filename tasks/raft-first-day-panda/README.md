@@ -5,7 +5,7 @@ The same level as in [`raft-first-day`](../raft-first-day), played by a Franka E
 ## Task
 
 - Task ID: `raft-first-day-panda`
-- Proposal: not posted yet
+- Proposal: [#240](https://github.com/primorLee/Game2Sim/issues/240)
 - Authors, three at most, and what each one did: Liangqi Yuan (Purdue University, [@liangqiyuan](https://github.com/liangqiyuan)) chose the game, directed the work, and reviewed the result
 - Others who helped: nobody
 - Ability: Thinking ahead
