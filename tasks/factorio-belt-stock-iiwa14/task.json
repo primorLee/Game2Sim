@@ -1,0 +1,51 @@
+{
+  "id": "factorio-belt-stock-iiwa14",
+  "game": "Factorio",
+  "part": "Convert a four-ore batch into the first transport belts",
+  "ability": "Long-horizon planning",
+  "robot": {
+    "base": "fixed",
+    "hand": "gripper",
+    "robots": 1,
+    "model": "KUKA LBR iiwa 14"
+  },
+  "simulator": "MuJoCo 3.4.0 CPU / KUKA LBR iiwa 14",
+  "trial": "env.trial:run",
+  "seeds": [
+    8101,
+    8102,
+    8103,
+    8104,
+    8105,
+    8106,
+    8107,
+    8108,
+    8109,
+    8110,
+    8111,
+    8112,
+    8113,
+    8114,
+    8115,
+    8116
+  ],
+  "plans": {
+    "win": "reserve",
+    "lose": "all_gears",
+    "shortcut": "miss_assembly"
+  },
+  "tested_rule": "plate_cost",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "assembly_without_press",
+    "duplicate_feed"
+  ],
+  "on_github": {
+    "python": "3.11",
+    "setup": [
+      "python -m pip install -r env/requirements.txt"
+    ]
+  },
+  "arm": "iiwa14",
+  "scenario": "plant"
+}
