@@ -9,6 +9,7 @@ Needs Python 3.9 or later and nothing else.
 """
 
 import argparse
+import difflib
 import re
 import subprocess
 import sys
@@ -157,6 +158,21 @@ def look_at_rows(folder, task, rows, problems, remarks):
         problems.append(f"the same seed gives different starts on seeds {', '.join(differ)}")
 
 
+def failed_tests(words, folder):
+    """Sorts the failed tests, as unittest prints them: the libraries that are missing on this computer, and the text of the tests that failed for another reason."""
+    missing, others = set(), []
+    own = {name for path in folder.rglob("*.py") for name in (path.stem, path.parent.name)}
+    near = {path.stem for path in [*folder.iterdir(), *folder.glob("tests/*")]} | {"tasks", "examples", "skills"}
+    for block in re.split(r"(?m)^={70}\n", words)[1:]:
+        block = re.split(r"(?m)^-{70}\n(?=Ran \d)", block)[0].strip()
+        named = {name.split(".")[0] for name in re.findall(r"(?:No module named '|PackageNotFoundError: (?:No package metadata was found for )?)([\w.-]+)", block)}
+        foreign = {name for name in named if name not in own and not difflib.get_close_matches(name, near, 1, 0.8)}  # a lost or misspelled file of the task itself is a fault
+        missing |= foreign
+        if not foreign:
+            others.append(block)
+    return sorted(missing), others
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("task", type=Path)
@@ -209,9 +225,14 @@ def main():
         told = ", ".join(line for line in tests.stderr.splitlines() if line.startswith(("Ran ", "OK", "FAILED", "NO TESTS"))) or "they did not finish"
         if "skipped=" in told:
             remarks.append("some tests were skipped, which is right only where the simulator is missing")
-        if tests.returncode or "Ran 0 tests" in told:
-            last = tests.stderr.strip().splitlines()[-15:] or [f"the process ended with exit code {tests.returncode}"]
-            problems.append("the tests fail:\n" + "\n".join("    " + line for line in last))
+        if tests.returncode or "Ran 0 tests" in told and "skipped=" not in told:
+            missing, others = failed_tests(tests.stderr, folder)
+            if missing:
+                remarks.append(f"some tests did not run, because this Python has no {', '.join(missing)}. Run them with the Python that has your simulator. If that is a file of yours, commit it")
+                told = told if others else told.replace("FAILED", "not all could run")
+            if others or not missing:
+                last = (others[-1] if others else tests.stderr).strip().splitlines()[-15:] or [f"the process ended with exit code {tests.returncode}"]
+                problems.append("the tests fail:\n" + "\n".join("    " + line for line in last))
 
     print(f"{folder.name}\n")
     if rows:
