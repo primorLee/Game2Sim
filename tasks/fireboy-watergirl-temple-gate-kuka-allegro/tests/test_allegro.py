@@ -10,6 +10,8 @@ from env.allegro import (
     LINK_MASS,
     LOAD,
     OPEN,
+    PAD_BEVEL,
+    PAD_HALF,
     PADS,
     SLEEVES,
     STIFFNESS,
@@ -78,6 +80,13 @@ class ArmAndHand(unittest.TestCase):
                     )
                 self.assertAlmostEqual((CLOSE[i] - CONTACT[i]) * STIFFNESS, LOAD[i])
                 self.assertLess(abs(LOAD[i]), 0.70)
+
+    def test_outer_fingers_reach_the_visible_octagonal_facet(self):
+        span = 0.025 * math.tan(math.pi / 8)
+        for j in (0, 2):
+            inner = 0.0187 - PAD_HALF[j][1]
+            self.assertGreater(span - inner - PAD_BEVEL, 0.0014)
+            self.assertGreater(inner - PAD_HALF[1][1], 0.002)
 
     def test_flex_is_local_to_one_digit(self):
         for j in range(4):

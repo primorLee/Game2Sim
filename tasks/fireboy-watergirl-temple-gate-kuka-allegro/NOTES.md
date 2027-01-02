@@ -110,7 +110,11 @@ approach the requested gap under the specimen is 3 mm. Servo tracking,
 contact and gravity determine the observed gap.
 
 Each digit retains its native distal box and capsule. A fitted rubber
-sleeve adds an 8 × 12 × 16 mm contact box to `*_link_3`. The coefficient
+sleeve on each `*_link_3` is 8 mm thick and 16 mm tall. The thumb and
+middle pads are 12 mm wide. The index and ring pads span 21 mm so
+each overlaps the flat octagonal facet by 1.46 mm after rounding its
+edges. These dimensions apply to the visible sleeves and their contact
+boxes. The coefficient
 of friction is 2.0 with maximum combination. The rubber material uses a
 normal stiffness of 20,000 N/m and damping of 24 N·s/m per contact.
 A single 6 N static load would compress that spring by 0.30 mm.

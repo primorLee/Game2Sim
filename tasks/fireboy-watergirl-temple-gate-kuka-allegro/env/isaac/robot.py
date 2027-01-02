@@ -10,7 +10,15 @@ from isaaclab.actuators import ImplicitActuatorCfg
 from isaaclab.assets import Articulation, ArticulationCfg
 from pxr import Gf, PhysxSchema, Usd, UsdGeom, UsdPhysics
 
-from env.allegro import DAMPING, LINK_MASS, PAD_HALF, PADS, SLEEVES, STIFFNESS
+from env.allegro import (
+    DAMPING,
+    LINK_MASS,
+    PAD_BEVEL,
+    PAD_HALF,
+    PADS,
+    SLEEVES,
+    STIFFNESS,
+)
 from env.cameras import EYE, HEAD_TURN, LENS_CENTRE, WRIST_MOUNT
 from env.get_assets import kuka_path
 from env.housing import (
@@ -50,14 +58,14 @@ FINGER_PATHS = [
 PAD_PAINT = paint("28282a", rough=0.78)
 
 
-def _sleeve(draw, link, at, rotation, pictures):
+def _sleeve(draw, link, at, rotation, half, pictures):
     # Rigid geometry on the actual moving phalanx. Keep the two upstream
     # primitive colliders and add a small tactile face around the rounded end.
     draw.frame(link + "/rubber", at, rotation)
-    draw.solid(link + "/rubber/face", Box(PAD_HALF, (0, 0, 0)), "rubber")
+    draw.solid(link + "/rubber/face", Box(half, (0, 0, 0)), "rubber")
     if pictures:
         draw.model(
-            link + "/rubber/looks", [Part(rounded_block(PAD_HALF, 0.0014), PAD_PAINT)]
+            link + "/rubber/looks", [Part(rounded_block(half, PAD_BEVEL), PAD_PAINT)]
         )
 
 
@@ -156,10 +164,10 @@ def draw_robot(draw, index, pictures=False):
         more.CreateMaxDepenetrationVelocityAttr(1.0)
         if pictures and body.GetChild("visuals"):
             draw.repaint(str(body.GetPath()) + "/visuals", ARM_PAINTS[index])
-    for finger, (at, rotation) in zip(PADS, SLEEVES):
+    for finger, (at, rotation), half in zip(PADS, SLEEVES, PAD_HALF):
         link = f"{arm}/ee_link/{finger}"
         draw.surface(link, "rubber")
-        _sleeve(draw, link, at, rotation, pictures)
+        _sleeve(draw, link, at, rotation, half, pictures)
     camera = arm + "/ee_link/palm_link/camera_shell"
     draw.frame(camera, LENS_CENTRE, quat_of(WRIST_MOUNT))
     draw.solid(camera + "/case", Box((0.034, 0.0125, 0.011), (0, 0, 0.002)))
@@ -279,7 +287,7 @@ class Robot:
             pose = self.arm.data.body_link_pose_w[0, index].numpy()
             r = matrix_of(pose[3:])
             centre = pose[:3] + r @ at
-            half = np.abs((r @ matrix_of(q))[0]) @ PAD_HALF
+            half = np.abs((r @ matrix_of(q))[0]) @ PAD_HALF[j]
             edges.append(centre[0] + (half if j == 3 else -half))
         return float(min(edges[:3]) - edges[3])
 

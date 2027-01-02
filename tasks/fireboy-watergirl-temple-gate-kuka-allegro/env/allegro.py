@@ -21,7 +21,10 @@ def digits_of(index):
 
 # In the local distal phalanx frame, metres and wxyz. A thin flat
 # contact face over each rounded BioTac tip at the opposed grasp pose.
-PAD_HALF = (0.004, 0.006, 0.008)
+# The outer two pads reach inwards to the flat face of the octagonal
+# quartz. Even after the edge round, 1.45 mm of each face overlaps it.
+PAD_HALF = tuple((0.004, w, 0.008) for w in (0.0105, 0.006, 0.0105, 0.006))
+PAD_BEVEL = 0.0007
 # Normal compliance of the rubber, in N/m and N s/m. A 6 N load on
 # one contact compresses the 8 mm pad by 0.30 mm in the static model.
 PAD_SPRING = 20_000.0

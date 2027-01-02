@@ -6,11 +6,11 @@ nominal grasp independently of the live controller and contact measurements.
 
 import argparse
 import json
-from math import degrees
+from math import degrees, pi, tan
 from pathlib import Path
 
 from analysis.audit import OUT, check
-from env.allegro import CLOSE, CONTACT, DIGITS, OPEN, PAD_HALF, PADS, SLEEVES
+from env.allegro import CLOSE, CONTACT, DIGITS, OPEN, PAD_BEVEL, PAD_HALF, PADS, SLEEVES
 from env.get_assets import kuka_path
 from env.robot import ARM_MOUNT, HAND_TO_GRIP, JOINTS, posture
 from env.rules import value
@@ -121,11 +121,15 @@ def inspect():
     centre = (fk("/kuka/ee_link/palm_link") @ [*HAND_TO_GRIP, 1])[:3]
     check(np.linalg.norm(centre - [0.552, 0, 0.863]) < 1e-5, "independent IK check")
     faces = {}
-    for digit, body, (at, rot) in zip(DIGITS, PADS, SLEEVES):
+    facet = value("gem_waist") / 2 * tan(pi / 8)
+    for digit, body, (at, rot), half in zip(DIGITS, PADS, SLEEVES, PAD_HALF):
         link = "/kuka/ee_link/" + body
         pad = fk(link) @ transform(at, matrix_of(rot))
         xyz = pad[:3, 3] - centre
-        reach = abs(pad[0, :3]) @ PAD_HALF
+        reach = abs(pad[0, :3]) @ half
+        face = half[1] - PAD_BEVEL
+        overlap = min(xyz[1] + face, facet) - max(xyz[1] - face, -facet)
+        check(overlap > 0.0014, "no visible facet contact " + digit)
         edge = abs(xyz[0]) - reach
         check(abs(edge - value("gem_waist") / 2) < 1e-5, "pad clearance " + digit)
         check((xyz[0] < 0) == (digit == "thumb"), "opposition " + digit)
@@ -137,6 +141,7 @@ def inspect():
         faces[digit] = {
             "centre_mm": (1000 * xyz).round(4).tolist(),
             "inner_edge_mm": round(1000 * edge, 4),
+            "flat_overlap_mm": round(1000 * overlap, 4),
         }
     return {
         "entry": str(root.GetPath()),
