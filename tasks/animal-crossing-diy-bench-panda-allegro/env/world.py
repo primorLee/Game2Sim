@@ -28,7 +28,7 @@ from env.layout import (
     make_layout,
 )
 from env.rules import Game
-from env.panda_allegro_rig import ALLEGRO_FIST, ALLEGRO_OPEN, ALLEGRO_PINCH_TIGHT, PANDA_DOWN_SEED, PandaAllegroRig, desired_ee_mat, load_panda_allegro_xml_root
+from env.panda_allegro_rig import ALLEGRO_FIST, ALLEGRO_OPEN, ALLEGRO_PINCH_TIGHT, ALLEGRO_RELEASE, PANDA_DOWN_SEED, PandaAllegroRig, desired_ee_mat, load_panda_allegro_xml_root
 
 STEP_S = 0.002
 SUBSTEPS = 5  # 100 Hz control updates
@@ -43,7 +43,7 @@ DOWN_SEED = PANDA_DOWN_SEED
 GRIP_OPEN_ARR = ALLEGRO_OPEN.copy()
 GRIP_CLOSE_ARR = ALLEGRO_PINCH_TIGHT.copy()
 GRIP_PLUNGER_ARR = ALLEGRO_FIST.copy()
-PLACE_RELEASE_ARR = GRIP_OPEN_ARR
+PLACE_RELEASE_ARR = ALLEGRO_RELEASE.copy()
 PLACE_OPEN_SPEED = 6.0
 CARRY_R = 0.36
 MAX_ARM_V = 2.4
@@ -55,8 +55,9 @@ CARRY_YAW_V = 0.75
 GRASP_Z_OFF = 0.012
 GRASP_MIN_Z = 0.028
 DROP_Z_OFF = 0.050
-# Measured ALLEGRO_PINCH_TIGHT closed-hand offset at GRASP_Z_OFF=0.012 for dt=0.002/0.001 parity.
-PLACE_OFFSET_LOCAL = (0.006, 0.0)
+# Measured ALLEGRO_PINCH_TIGHT closed-hand offset at GRASP_Z_OFF=0.012 with GRASP_DX_LOCAL=0.006 and ALLEGRO_RELEASE.
+PLACE_OFFSET_LOCAL = (0.016, 0.0)
+GRASP_DX_LOCAL = 0.006
 STAND_DIST = 0.50
 CRAFT_PRESS_Z = 0.060
 STRIKE_Z_OFF = 0.025
@@ -673,17 +674,19 @@ class IslandWorld:
         ix, iy, iz = self.item_pos(name)
         grasp_z = max(iz + GRASP_Z_OFF, self._surface_z(side) + GRASP_MIN_Z)
         sx, sy, yaw = self._stand_for(ix, iy, side)
+        gx = ix + GRASP_DX_LOCAL * math.cos(yaw)
+        gy = iy + GRASP_DX_LOCAL * math.sin(yaw)
         yield from self.drive_to(sx, sy, yaw)
         self.active_action = f"grasp:{name}"
-        yield from self._move_ee(sx, sy, yaw, ix, iy, grasp_z + 0.09, GRIP_OPEN_ARR, hold=3, max_steps=140)
-        yield from self._move_ee(sx, sy, yaw, ix, iy, grasp_z, GRIP_OPEN_ARR, hold=4, max_steps=140, max_arm_v=1.4)
+        yield from self._move_ee(sx, sy, yaw, gx, gy, grasp_z + 0.09, GRIP_OPEN_ARR, hold=3, max_steps=140)
+        yield from self._move_ee(sx, sy, yaw, gx, gy, grasp_z, GRIP_OPEN_ARR, hold=4, max_steps=140, max_arm_v=1.4)
         self.active_action = f"close:{name}"
         yield from self._set_grip(GRIP_CLOSE_ARR, CLOSE_STEPS)
         self._carrying = True
         if CARRY_Z - grasp_z > 0.25:
             mid_z = 0.5 * (grasp_z + CARRY_Z)
-            yield from self._move_ee(sx, sy, yaw, ix, iy, mid_z, GRIP_CLOSE_ARR, hold=1, max_steps=180, max_arm_v=CARRY_ARM_V)
-        yield from self._move_ee(sx, sy, yaw, ix, iy, CARRY_Z, GRIP_CLOSE_ARR, hold=2, max_steps=180, max_arm_v=CARRY_ARM_V)
+            yield from self._move_ee(sx, sy, yaw, gx, gy, mid_z, GRIP_CLOSE_ARR, hold=1, max_steps=180, max_arm_v=CARRY_ARM_V)
+        yield from self._move_ee(sx, sy, yaw, gx, gy, CARRY_Z, GRIP_CLOSE_ARR, hold=2, max_steps=180, max_arm_v=CARRY_ARM_V)
         yield from self._retract()
 
     def _place_target(self, tx: float, ty: float, tz: float, side: str, name: str):
@@ -700,7 +703,7 @@ class IslandWorld:
         yield from self._move_ee(sx, sy, yaw, ex, ey, drop_z, GRIP_CLOSE_ARR, hold=3, max_steps=180, max_arm_v=1.0)
         yield from self._set_grip(PLACE_RELEASE_ARR, OPEN_STEPS, max_hand_v=PLACE_OPEN_SPEED)
         self._carrying = False
-        yield from self._move_ee(sx, sy, yaw, ex, ey, CARRY_Z, GRIP_OPEN_ARR, hold=2, max_steps=140)
+        yield from self._move_ee(sx, sy, yaw, ex, ey, CARRY_Z, PLACE_RELEASE_ARR, hold=2, max_steps=140)
         yield from self._retract()
 
     def place_on_bench(self, name: str, tx: float, ty: float):
