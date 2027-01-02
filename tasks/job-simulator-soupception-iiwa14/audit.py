@@ -40,6 +40,9 @@ def check(row, path):
             tuple(sorted((labels[a], labels[b])))
             for _, a, b in f["contacts"][:, :3].astype(int)
         }
+        assert not any(name.startswith("faucet") for pair in pairs for name in pair), (
+            path
+        )
         for knob in ("pull", "knob"):
             for finger in ("left_finger", "right_finger"):
                 assert tuple(sorted((finger, knob))) in pairs

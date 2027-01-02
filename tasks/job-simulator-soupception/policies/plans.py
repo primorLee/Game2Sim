@@ -67,6 +67,8 @@ def refill(robot):
     robot.wait(0.27)
     robot.move(None, 0.48, "release pitcher", 230)
     robot.move((x, y, 0.19), 1.0, "clear pitcher")
+    # Leave the faucet inboard before turning toward any of the loose foods.
+    robot.move((0.39, -0.16, 0.19), 1.15, "clear the spout")
 
 
 def cook(robot, early=False, hover=False, extra=True):
@@ -82,13 +84,13 @@ def cook(robot, early=False, hover=False, extra=True):
     robot.pick(POT, 0.045 + FLOOR)
     robot.place(robot.plate, 0.051, 1.35)
     if not early:
+        robot.move((0.39, 0.16, 0.19), 0.9, "leave the plate")
+        robot.move((0.39, -0.16, 0.19), 1.3, "pass inside the spout")
         refill(robot)
     if extra:
         robot.pick(robot.loose[2])
         robot.place(LEFT, 0.047 + FLOOR)
     else:
-        # Route the open fingers inboard of the tall spout before crossing to the plate.
-        robot.move((0.39, -0.16, 0.19), 1.15, "clear the spout")
         robot.move((0.39, 0.16, 0.19), 1.30, "cross above the counter")
     robot.pick(robot.plate, 0.049)
     if hover:
