@@ -74,7 +74,45 @@ def bonnet(a,opening):
             a.grip(False)
     raise RuntimeError("native bonnet grip/angle not achieved")
 
+def reseat_by_native_push(a,tag):
+    # A genuine guided clip is closed by pushing its outward face.
+    # Panda's old nominal handle-centre target scraped its top/back edge
+    # and sometimes moved the slide in the wrong direction. Approach a
+    # lower horizontal face from positive Y, and unload actual contact
+    # before opening/retracting the fingertips.
+    from env.workshop import FINGERS
+    def retract():
+        raw=[c for c in a.call("getContactPoints",bodyA=a.tool,bodyB=a.mech.ids[tag]) if c[3] in FINGERS and c[4]==0 and c[9]>.1]
+        x,y,z=a.ee()
+        if raw:
+            n=[sum(c[9]*c[7][i] for c in raw) for i in range(3)]
+            nn=sum(w*w for w in n)**.5
+            if nn>1e-8:a.move(x+.012*n[0]/nn,y+.012*n[1]/nn,max(.035,z+.012*n[2]/nn))
+        a.grip(False);a.wait(.10)
+        x,y,z=a.ee();a.move(x,y,min(HOVER,z+.060))
+        x,y,z=a.ee();a.move(x,y,HOVER)
+    for dz in (-.008,-.012,-.004,-.010):
+        if a.mech.q(tag)<=.0065 and a.game.locked[tag]:return
+        q=a.mech.q(tag);x,y,z=retainer_handle_xyz(a.xy,tag,q)
+        a.grip(False);a.move(x,y+.055,HOVER);a.grip(True)
+        a.move(x,y+.055,z+dz)
+        for off in (.045,.038,.033,.029,.025,.022,.019,.016,.013,.010):
+            # Actual native contact safety reflex can open the pusher jaws
+            # and retreat before returning from a move. Do not keep pushing
+            # an articulated clip with the OPEN jaws; retract safely, then
+            # make a fresh physical closed-jaw approach on the next attempt.
+            if max(a.joints()[-2:])>.025:break
+            q=a.mech.q(tag);x,y,z=retainer_handle_xyz(a.xy,tag,q)
+            if q<=.0065 and a.game.locked[tag]:break
+            a.move(x,y+off,z+dz)
+            if max(a.joints()[-2:])>.025 or a.mech.q(tag)>.0365:break
+            a.wait(.10)
+        retract()
+        if a.mech.q(tag)<=.0065 and a.game.locked[tag]:return
+    raise RuntimeError("native face-guided retainer reseat failed: "+tag)
+
 def retainer(a,tag,pull):
+    if not pull:return reseat_by_native_push(a,tag)
     # Read true guided travel, stop early within hard travel limits, and
     # confirm actual state after release/retraction. Detent equilibrium
     # remains physical, not a task command setting q.
@@ -107,18 +145,82 @@ def retainer(a,tag,pull):
 def press(a,tag):
     if tag not in ("submit","prop_release"):raise ValueError("side retainers now require native pull/reseat")
     x,y=a.xy[tag]
-    a.move(x,y,HOVER);a.grip(True);a.move(x,y,.081);a.wait(.2);a.move(x,y,HOVER);a.grip(False)
+    a.move(x,y,HOVER);a.grip(True)
+    # Use the actual captive spring cap travel, in short physical descent
+    # strokes; a sufficiently actuated switch needs no additional pressure
+    # against its lower mechanical hard stop. No reward or order flag read.
+    for depth in (.088,.085,.083,.081):
+        a.move(x,y,depth);a.wait(.2)
+        if a.call("getJointState",a.buttons[tag],0)[0]<=-.009:break
+    a.move(x,y,.116);a.grip(False);a.move(x,y,HOVER)
 def transfer(a,b,tag,z):
-    x,y,h=a.pos(b);u,v=a.xy[tag]
-    # Carry at real clearance above the opened physical hood (~0.407m).
-    # Avoid the unsafe diagonal through the raised bodywork from box to scrap.
+    u,v=a.xy[tag]
     clear=.460
-    a.move(x,y,clear);a.move(x,y,h+.034 if b==a.lid else h);a.grip(True);a.move(x,y,clear)
-    a.move(u,v,clear);a.move(u,v,z+.034 if b==a.lid else z);a.grip(False);a.wait(.12);a.move(u,v,clear)
+    # Actual opposed grip at the measured loose part's native outer frame.
+    # A failed lift is never treated as a carried object: re-observe/regrasp.
+    for xoff,yoff,zoff in ((0.,0.,0.),(.004,0.,-.004),(-.004,0.,.004),(0.,.005,0.)):
+        x,y,h=a.pos(b)
+        if a.near(b,tag,.019) and abs(h-z)<.010:return
+        if abs(x)>.60 or abs(y)>.53:break
+        a.grip(False)
+        a.move(x,y,clear)
+        d=.034 if b==a.lid else 0.
+        target=max(.035,h+d+zoff)
+        if b!=a.lid:
+            # Actual native seed83 showed open fingertips striking a filter
+            # edge when a long uninterrupted descent crossed its top while
+            # the arm was still laterally settling. Align above the visible
+            # cartridge, then physically settle each short final stroke.
+            # This is only the open-hand approach, NOT a slow loaded transit.
+            for dz in (.055,.035,.020,.010,0.):
+                a.move(x+xoff,y+yoff,target+dz);a.wait(.12)
+        else:a.move(x+xoff,y+yoff,target)
+        a.grip(True);a.wait(.18)
+        if b not in a.scratch()[1]:
+            a.grip(False);a.move(x+xoff,y+yoff,clear);continue
+        if b!=a.lid:
+            from env.workshop import FINGERS
+            raw=a.call("getContactPoints",bodyA=a.tool,bodyB=b)
+            norms={j:[c[7] for c in raw if c[3]==j and c[9]>.05] for j in FINGERS}
+            if not any(sum(u*v for u,v in zip(n,m))<-.35 for n in norms[FINGERS[0]] for m in norms[FINGERS[1]]):
+                a.grip(False);a.move(x+xoff,y+yoff,clear);continue
+        if b==a.lid:
+            # The rigid cover verified the intermediate clearance stroke.
+            a.move(x+xoff,y+yoff,min(clear,h+d+.080));a.wait(.12)
+            if b not in a.scratch()[1] or a.pos(b)[2]<h+.03:
+                a.grip(False);a.move(x+xoff,y+yoff,clear);continue
+        # For the light compliant cartridge, a single continuous physical
+        # lift follows the native bounded interpolation to clearance rather
+        # than pausing at the low hood-edge interference position.
+        a.move(x+xoff,y+yoff,clear)
+        if b not in a.scratch()[1] or a.pos(b)[2]<h+.03:
+            a.grip(False);continue
+        a.move(u,v,clear)
+        if b not in a.scratch()[1]:
+            a.grip(False);continue
+        # Physical support is below the part: a small release clearance
+        # allows it to settle under gravity, without pressing into soft leaves.
+        a.move(u,v,z+d+(.010 if b==a.lid else .008))
+        a.grip(False);a.wait(.35);a.move(u,v,clear);a.wait(.18)
+        h=a.pos(b)[2]
+        if a.near(b,tag,.019) and abs(h-z)<.010:return
+    raise RuntimeError("native part transfer failed: "+a.parts[b]["name"]+" to "+tag)
 
 def repair(a,condition_ok):
+    press(a,"submit") # physical offer acceptance at order terminal
+    # Return to the native home approach in Cartesian motion, keeping a
+    # consistent safe starting posture after the new physical terminal action.
+    a.move(0.,-.16,.35)
     bonnet(a,True);retainer(a,"left",True);retainer(a,"right",True)
     transfer(a,a.lid,"park",PAD_TOP+.017)
+    x,y,_=a.pos(a.old)
+    a.move(x,y,.25);a.wait(.4)
+    # Alternate actual camera viewpoints when the front-hinged bonnet
+    # obscures the first native line of sight. No state or goal is written.
+    for dx,dy,z in ((0.,.12,.23),(-.04,.12,.24),(.04,.10,.22)):
+        if a.game.filter_examined:break
+        a.move(x+dx,y+dy,z);a.wait(.4)
+    if not a.game.filter_examined:raise RuntimeError("physical wrist inspection has no observed filter yet")
     transfer(a,a.old,"scrap",PAD_TOP+.024)
     i=next(i for i,v in enumerate(a.conditions) if (v>=80)==condition_ok)
     transfer(a,a.stock[i],"box",PAD_TOP+.024)
@@ -127,11 +229,13 @@ def repair(a,condition_ok):
     return "Service sequence completed; work-order threshold checked."
 def qualifying_spare(a):return repair(a,True)
 def under_condition_spare(a):return repair(a,False)
-def submit_untouched(a):press(a,"submit");return "Tried to submit without servicing."
+def submit_untouched(a):press(a,"submit");press(a,"submit");return "Tried to submit without servicing."
 def nothing(a):a.wait(60);return "Idle."
 
 def premature_assembly(a):
     """Supplemental causal control: install good spare, omit lid and locks."""
+    press(a,"submit")
+    a.move(0.,-.16,.35)
     bonnet(a,True);retainer(a,"left",True);retainer(a,"right",True)
     transfer(a,a.lid,"park",PAD_TOP+.017)
     transfer(a,a.old,"scrap",PAD_TOP+.024)

@@ -1,3 +1,9 @@
+# Development record
+
+Current exact qualified native runtime: `3c7a4a7c64`. Current evidence and source rules are in README.md and RULES.md.
+
+## Historical implementation and earlier revisions (not counted as current results)
+
 # Native KUKA LBR iiwa 14 R820 adaptation
 
 The historical notes below describe the shared fixed-Panda task development, not evidence that the KUKA LBR iiwa 14 R820 variant passed. See NATIVE-ROBOT.md for the distinct measured model, exact runtime and model-specific controller design.

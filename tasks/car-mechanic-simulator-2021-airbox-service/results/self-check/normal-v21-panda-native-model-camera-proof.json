@@ -1,0 +1,155 @@
+{
+  "source_runtime": "62a50ed2db",
+  "seed": 81,
+  "native_record_sha256": "17947f7b61273a77097ac14bc5e585e55e6c2132b7b9b6f3861afe95080298f1",
+  "native_record_uncompressed_sha256": "94b1a295b6cc7331c610b3d63826507d6e455c8167e4c01d24e248dfa9309200",
+  "renderer": "PyBullet TinyRenderer same public observation API",
+  "frames": [
+    {
+      "sim_t": 0.0,
+      "actual_events": [],
+      "view": "overview",
+      "public_api_verbatim_jpeg": true,
+      "sha256": "b819066189d43ae47d86f83c373cba24be9fe45f307340ef2635f8838798ff90",
+      "native_record_line_sha256": "c4eb907dc286e09e3393db4a314a4ca18bc401b500e67fc10f99c3ecfd23ff2a",
+      "native_camera_parameters": [
+        [
+          0,
+          -0.23,
+          1.95
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        45
+      ],
+      "size": [
+        512,
+        320
+      ],
+      "held": [],
+      "visibility_signal": 63.39964599609375,
+      "filename": "normal-v21-panda-native-model-camera-0-overview.jpg"
+    },
+    {
+      "sim_t": 145.25,
+      "actual_events": [],
+      "view": "wrist",
+      "public_api_verbatim_jpeg": true,
+      "sha256": "9f7d371e9f396931595dc766e76a64256e9632c515099f48b7a8d5e673d0cbd0",
+      "native_record_line_sha256": "22d306f375455793b7e83af76362cccd59e8a51a38699067f3cead59d1e1f059",
+      "native_camera_parameters": [
+        [
+          0.15990343689918518,
+          -0.3918999433517456,
+          0.47559916973114014
+        ],
+        [
+          -0.00013202552509028465,
+          -0.18175694346427917,
+          0.27577781677246094
+        ],
+        65
+      ],
+      "size": [
+        512,
+        320
+      ],
+      "held": [],
+      "visibility_signal": 159.88763427734375,
+      "filename": "normal-v21-panda-native-model-camera-1-wrist.jpg"
+    },
+    {
+      "sim_t": 175.25,
+      "actual_events": [],
+      "view": "wrist",
+      "public_api_verbatim_jpeg": true,
+      "sha256": "986dd6b3e7a87f498ddeca291d459c60eb2d1e097f056ba80d72941d3dd0af89",
+      "native_record_line_sha256": "11dbba36faaf134cc0474fc482ded569a2f3e93d1906a2affed3238f9795cf61",
+      "native_camera_parameters": [
+        [
+          0.18395206332206726,
+          -0.3863726854324341,
+          0.5699902772903442
+        ],
+        [
+          0.023944471031427383,
+          -0.1763780415058136,
+          0.3699907958507538
+        ],
+        65
+      ],
+      "size": [
+        512,
+        320
+      ],
+      "held": [
+        "spare1"
+      ],
+      "visibility_signal": 159.31283772786455,
+      "filename": "normal-v21-panda-native-model-camera-2-wrist.jpg"
+    },
+    {
+      "sim_t": 173.25,
+      "actual_events": [],
+      "view": "wrist",
+      "public_api_verbatim_jpeg": true,
+      "sha256": "fc75c0a85feed8bcc9ae803af11f70bfb5239f53280c21bb0f84483868a6a6b2",
+      "native_record_line_sha256": "dbf8f7c7842bed98f29ca9065c4bdbf366cbe5b63681e2a0c865335a97fec27d",
+      "native_camera_parameters": [
+        [
+          0.5661904811859131,
+          -0.2971703112125397,
+          0.5700284242630005
+        ],
+        [
+          0.40617725253105164,
+          -0.08716431260108948,
+          0.3700453042984009
+        ],
+        65
+      ],
+      "size": [
+        512,
+        320
+      ],
+      "held": [
+        "spare1"
+      ],
+      "visibility_signal": 158.50821940104169,
+      "filename": "normal-v21-panda-native-model-camera-3-wrist.jpg"
+    },
+    {
+      "sim_t": 141.2167,
+      "actual_events": [
+        "filter_examined"
+      ],
+      "view": "wrist",
+      "public_api_verbatim_jpeg": true,
+      "sha256": "90450032ffc7c5927a232e869c9bed9c928be63d3217d67bc8d6731c5532f87b",
+      "native_record_line_sha256": "1c006ee0579fbdfa206cb24f85c76d1db81baa37b0b88c41f4c38f7873520bdf",
+      "native_camera_parameters": [
+        [
+          0.0742945745587349,
+          -0.3752012848854065,
+          0.4001510739326477
+        ],
+        [
+          -0.08562496304512024,
+          -0.1651589274406433,
+          0.20013120770454407
+        ],
+        65
+      ],
+      "size": [
+        512,
+        320
+      ],
+      "held": [],
+      "visibility_signal": 154.01953125,
+      "filename": "normal-v21-panda-native-model-camera-4-wrist.jpg"
+    }
+  ]
+}

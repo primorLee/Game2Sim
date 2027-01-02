@@ -1,9 +1,19 @@
 {"t": 0.0, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.35]}
-{"t": 2.625, "event": "command", "tool": "grasp"}
-{"t": 3.625, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.081]}
-{"t": 6.2333, "event": "control_pressed", "control": "submit", "deflection_m": 0.00988, "contact_s": 0.0667}
-{"t": 6.2333, "event": "incomplete_assembly_submission"}
-{"t": 7.5042, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 7.7042, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.35]}
-{"t": 11.2375, "event": "command", "tool": "release"}
-{"t": 12.2375, "event": "trial_end", "completed": false}
+{"t": 2.625, "event": "command", "tool": "grasp", "effort_N": 16.0}
+{"t": 3.625, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.088]}
+{"t": 6.3333, "event": "control_pressed", "control": "submit", "deflection_m": 0.00965, "contact_s": 0.0667}
+{"t": 6.3333, "event": "order_accepted"}
+{"t": 7.2542, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 7.4542, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.116]}
+{"t": 8.825, "event": "command", "tool": "release", "effort_N": 16.0}
+{"t": 9.825, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.35]}
+{"t": 12.2, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.35]}
+{"t": 12.575, "event": "command", "tool": "grasp", "effort_N": 16.0}
+{"t": 13.575, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.088]}
+{"t": 16.3833, "event": "control_pressed", "control": "submit", "deflection_m": 0.00965, "contact_s": 0.0667}
+{"t": 16.3833, "event": "incomplete_assembly_submission"}
+{"t": 17.3042, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 17.5042, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.116]}
+{"t": 18.875, "event": "command", "tool": "release", "effort_N": 16.0}
+{"t": 19.875, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.35]}
+{"t": 22.25, "event": "trial_end", "completed": false}

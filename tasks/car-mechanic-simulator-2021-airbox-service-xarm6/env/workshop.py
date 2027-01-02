@@ -3,8 +3,9 @@ import base64,gzip,io,json,math
 from pathlib import Path
 import pybullet as p
 from env.layout import *
-from env.rules import Game
+from env.rules import Game,OFFER_DEADLINE
 from env.detect import Stable
+from env import compliance,physical_switch
 from env.visuals import *
 from env.mechanisms import Mechanisms,hood_handle_xyz,retainer_handle_xyz,HOOD_OPEN,HOOD_CLOSED,SLIDE_CLOSED,SLIDE_OPEN
 
@@ -30,9 +31,9 @@ class Workshop:
         self.id=p.connect(p.DIRECT);self.xy,self.conditions=coordinates(seed)
         self.seed=seed;self.game=Game(rules_off)
         self.steps=0;self.speed_ticks=0;self.speed_peak=[0.]*(len(ARM_JOINTS)+len(FINGERS));self.speed_when=[0]*(len(ARM_JOINTS)+len(FINGERS));self.speed_beyond=[0]*(len(ARM_JOINTS)+len(FINGERS));self.speed_outliers=[];self.motor_peak=[0.]*(len(ARM_JOINTS)+len(FINGERS));self.motor_beyond=[0]*(len(ARM_JOINTS)+len(FINGERS));self.action="reset";self.record=gzip.open(recording,"wt",encoding="utf-8") if recording else None
-        self.sink=frame_sink;self.last_event=0;self.stable=Stable();self.press=Stable();self.press_held=set()
-        self.parts={};self.buttons={};self.pads={};self.lid_constraint=None
-        self.stock={};self.parked=False;self.old_removed=False;self.fitted=None;self.reinstalled=False
+        self.sink=frame_sink;self.last_event=0;self.stable=Stable();self.press=Stable();self.press_held=set();self.inspection=Stable(4)
+        self.parts={};self.buttons={};self.pads={};self.lid_constraint=None;self.compliant={};self.contact_slow_until=0
+        self.switch_native_audit=physical_switch.Audit();self.stock={};self.parked=False;self.old_removed=False;self.fitted=None;self.reinstalled=False
         self.hood_opened=False;self.hood_closed_after_service=False
         self.world()
         for _ in range(36):self.call("stepSimulation")
@@ -43,8 +44,10 @@ class Workshop:
 
     def call(self,n,*a,**k):
         if n=="stepSimulation" and hasattr(self,"mech"):self.mech.passive()
+        if n=="stepSimulation" and self.compliant:compliance.step(self.call,self.compliant)
         result=getattr(p,n)(*a,physicsClientId=self.id,**k)
         if n=="stepSimulation" and hasattr(self,"mech"):self.mech.record_tick()
+        if n=="stepSimulation" and self.buttons:self.switch_native_audit.record(self.call,self.buttons)
         # Native post-solver measurement at every physics tick, including settling.
         # This is observational only: no joint position/velocity overwrite.
         if n=="stepSimulation" and hasattr(self,"tool"):
@@ -61,7 +64,7 @@ class Workshop:
                 "actual_joint_speed_peak_rad_or_m_s":list(self.speed_peak),
                 "peak_tick_each_joint":list(self.speed_when),
                 "beyond_manufacturer_limits_counts":list(self.speed_beyond),
-                "manufacturer_limits_rad_or_m_s":list(HARDWARE_SPEED),"motor_effort_peak_Nm_or_N":self.motor_peak,"motor_effort_caps_Nm_or_N":list(ARM_TORQUE+(FINGER_FORCE,)*len(FINGERS)),"motor_effort_beyond_counts":self.motor_beyond,"outlier_samples":list(self.speed_outliers),"mechanisms":self.mech.audit()}
+                "manufacturer_limits_rad_or_m_s":list(HARDWARE_SPEED),"motor_effort_peak_Nm_or_N":self.motor_peak,"motor_effort_caps_Nm_or_N":list(ARM_TORQUE+(FINGER_FORCE,)*len(FINGERS)),"motor_effort_beyond_counts":self.motor_beyond,"outlier_samples":list(self.speed_outliers),"mechanisms":self.mech.audit(),"physical_switches":self.switch_native_audit.summary()}
     def close(self):
         if self.record:self.record.close()
         self.call("disconnect")
@@ -95,9 +98,17 @@ class Workshop:
         x,y,z=xyz
         if hasattr(self,"mech") and math.dist(xyz,hood_handle_xyz(self.xy,self.mech.q("hood")))<=.057:
             return True
+        # Keep the native low-speed contact protection at control surfaces.
+        # Do not impose the articulated-wide crawl on transport of a supported
+        # cartridge; that destabilized its physical grip. Jaw command speed
+        # and manufacturer force/velocity audit remain active at every tick.
         return z<=.125 and any(math.hypot(x-a,y-b)<=.060 for a,b in (self.xy[k] for k in ("left","right","submit","prop_release")))
     def motion_waypoint(self,xyz,settle=30):
-        slow=self.button_contact_zone(self.ee()) or self.button_contact_zone(xyz)
+        near=self.button_contact_zone(self.ee()) or self.button_contact_zone(xyz)
+        if near:self.contact_slow_until=max(self.contact_slow_until,self.steps+60)
+        jaw_rate=max(abs(x[1]) for x in self.call("getJointStates",self.tool,FINGERS))
+        if self.steps<self.contact_slow_until+60 and jaw_rate>.040:self.contact_slow_until=max(self.contact_slow_until,self.steps+20)
+        slow=near or self.steps<self.contact_slow_until
         self.set_native_ceiling(CONTACT_NATIVE_MAX if slow else ARM_NATIVE_MAX)
         current=self.joints()[:len(ARM_JOINTS)];target=self.arm(xyz)
         n=max(settle,math.ceil(max(abs(a-b) for a,b in zip(current,target))/ARM_COMMAND_MAX*HZ*1.10)+16)
@@ -107,18 +118,12 @@ class Workshop:
             # motion time rather than changing targets or snapping state.
             n=max(n,math.ceil(max(abs(a-b) for a,b in zip(current,target))/CONTACT_NATIVE_MAX*HZ*1.15)+20)
         self.step(n)
-    def jaws(self,q):
-        for j in FINGERS:self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,force=FINGER_FORCE,maxVelocity=FINGER_COMMAND_MAX,positionGain=.4,velocityGain=1.)
+    def jaws(self,q,effort_N=FINGER_FORCE):
+        for j in FINGERS:self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,force=effort_N,maxVelocity=FINGER_COMMAND_MAX,positionGain=.4,velocityGain=1.)
     def button(self,name,x,y):
         self.solid((x,y,.028),(.035,.035,.028),(.17,.20,.22,1))
         self.solid((x,y,.066),(.023,.023,.010),BLACK)
-        c=self.call("createCollisionShape",p.GEOM_CYLINDER,radius=.016,height=.012)
-        v=self.call("createVisualShape",p.GEOM_CYLINDER,radius=.016,length=.012,rgbaColor=BRASS)
-        b=self.call("createMultiBody",baseMass=0,basePosition=(x,y,.096),linkMasses=[.05],
-            linkCollisionShapeIndices=[c],linkVisualShapeIndices=[v],linkPositions=[(0,0,0)],
-            linkOrientations=[(0,0,0,1)],linkInertialFramePositions=[(0,0,0)],linkInertialFrameOrientations=[(0,0,0,1)],
-            linkParentIndices=[0],linkJointTypes=[p.JOINT_PRISMATIC],linkJointAxis=[(0,0,1)])
-        self.call("setJointMotorControl2",b,0,p.POSITION_CONTROL,targetPosition=0,force=2.2,maxVelocity=.35,positionGain=.28)
+        b=physical_switch.load(self,x,y,BRASS)
         self.buttons[name]=b
     def spawn(self,name,kind,condition,xyz):
         half=(.047,.061,.016) if kind=="lid" else (.030,.027,.023)
@@ -126,10 +131,10 @@ class Workshop:
             c=self.call("createCollisionShapeArray",shapeTypes=[p.GEOM_BOX,p.GEOM_BOX],
                         halfExtents=[half,(.030,.027,.023)],
                         collisionFramePositions=[(0,0,0),(0,0,.034)])
+            b=self.call("createMultiBody",.09,c,part_shape(self.call,kind,condition),xyz)
+            polish_part_visual(self.call,b,kind,condition)
         else:
-            c=self.call("createCollisionShape",p.GEOM_BOX,halfExtents=half)
-        b=self.call("createMultiBody",.09 if kind=="lid" else .06,c,part_shape(self.call,kind,condition),xyz)
-        polish_part_visual(self.call,b,kind,condition)
+            b=compliance.filter_body(self.call,condition,xyz,name)
         self.call("changeDynamics",b,-1,lateralFriction=1.5,spinningFriction=.04,contactStiffness=8000,contactDamping=80,restitution=0)
         self.parts[b]={"name":name,"kind":kind,"condition":condition}
         return b
@@ -263,8 +268,11 @@ class Workshop:
             self.press_held.add(tag)
             q=self.call("getJointState",self.buttons[tag],0)[0]
             self.game.emit("control_pressed",control=tag,deflection_m=round(-q,5),contact_s=round(16*STEP,4))
-            if tag=="prop_release":self.mech.release_from_pin(q)
+            if tag=="prop_release" and self.game.order_accepted:self.mech.release_from_pin(q)
             if tag=="submit":
+                if not self.game.order_accepted:
+                    self.game.accept()
+                    continue
                 seated=[b for b,a in self.parts.items() if a["kind"]=="filter" and self.filter_seated(b)]
                 cond=self.parts[seated[0]]["condition"] if len(seated)==1 else None
                 closed=(self.lid_seated() and self.lid_constraint is not None
@@ -272,6 +280,23 @@ class Workshop:
                         and all(self.mech.q(k)<=SLIDE_CLOSED for k in ("left","right"))
                         and self.old_removed and self.reinstalled and self.fitted is not None and self.hood_closed_after_service)
                 self.game.submit(cond,closed)
+        if not self.game.order_accepted:return raw,held
+        # Real inspection requires the physically exposed, unheld old element and
+        # a current camera line of sight into it. This exposes the actual record;
+        # it does not set a part pose, condition, fixture or score externally.
+        examine=set()
+        if self.game.order_accepted and self.parked and self.hood_opened and not self.old_removed and self.old not in held and self.filter_seated(self.old):
+            eye,target,_=self.camera("wrist")
+            old=self.pos(self.old)
+            top=(old[0],old[1],old[2]+.021)
+            direct=[b-a for a,b in zip(eye,target)]
+            sight=[b-a for a,b in zip(eye,top)]
+            dot=sum(a*b for a,b in zip(direct,sight))/(math.sqrt(sum(x*x for x in direct))*math.sqrt(sum(x*x for x in sight)))
+            if math.dist(self.ee(),old)<=.24 and dot>=math.cos(math.radians(32.5)):
+                hit=self.call("rayTest",eye,top)[0][0]
+                if hit==self.old:examine.add("old")
+        for _ in self.inspection.update(examine):
+            self.game.examine(self.parts[self.old]["condition"],True)
         for tag,verb,q,duration in self.mech.contact_events(raw,self.tool,set(FINGERS)):
             if tag=="hood":
                 if verb=="opened" and not self.hood_opened:
@@ -332,13 +357,15 @@ class Workshop:
             v=[a+(b-a)*k/n for a,b in zip(start,q)]
             self.motion_waypoint(v,30)
         self.motion_waypoint(q,60)
-    def grip(self,closed):
+    def grip(self,closed,effort_N=None):
         if self.game.completed or self.game.timed_out:return
-        self.action={"tool":"grasp" if closed else "release"};self.game.emit("command",**self.action)
+        effort=FINGER_FORCE if effort_N is None else float(effort_N)
+        if not math.isfinite(effort) or not 0.5<=effort<=FINGER_FORCE:raise ValueError("physical grip force outside limit")
+        self.action={"tool":"grasp" if closed else "release","effort_N":effort};self.game.emit("command",**self.action)
         # During a stationary jaw command a conservative native articulated
         # rate ceiling also bounds contact-induced finger transients. Restore
         # ordinary arm speed only outside the fixed contact envelope.
-        self.set_native_ceiling(CONTACT_NATIVE_MAX);self.jaws(CLOSED if closed else OPEN);self.step(240)
+        self.set_native_ceiling(CONTACT_NATIVE_MAX);self.jaws(CLOSED if closed else OPEN,effort);self.step(240)
         if not self.button_contact_zone(self.ee()):self.set_native_ceiling(ARM_NATIVE_MAX)
     def wait(self,s):
         if self.game.completed or self.game.timed_out:return
@@ -372,15 +399,26 @@ class Workshop:
         # work light; low residual diffuse fill is a TinyRenderer approximation.
         _,_,rgba,_,_=self.call("getCameraImage",w,h,v,proj,renderer=p.ER_TINY_RENDERER,shadow=shadow,lightDirection=(-.73,-1.37,1.65),lightAmbientCoeff=.66,lightDiffuseCoeff=.62,lightSpecularCoeff=.28,flags=p.ER_NO_SEGMENTATION_MASK)
         return rgba.tobytes()
+    def public_mechanism_contacts(self):
+        contacts={}
+        raw=self.call("getContactPoints",bodyA=self.tool)
+        for tag,b in self.mech.ids.items():
+            contacts[tag]=sorted({c[3] for c in raw if c[2]==b and c[3] in FINGERS and c[4]==0 and c[9]>.05})
+        return contacts
     def observe(self):
         from PIL import Image
         images={}
         for view in ("overview","wrist"):
             f=io.BytesIO();Image.frombytes("RGBA",(512,320),self.rgb(512,320,view)).convert("RGB").save(f,"JPEG",quality=84)
             images[view]=base64.b64encode(f.getvalue()).decode()
-        return {"images_jpeg_base64":images,"end_effector_xyz_m":[round(x,3) for x in self.ee()],"robot_joint_positions":[round(x,4) for x in self.joints()],
+        _,held,_,_=self.scratch()
+        public_parts={obj["name"]:{ "center_xyz_m":[round(x,5) for x in self.pos(b)],"bilateral_finger_contact":b in held} for b,obj in self.parts.items()}
+        public_handles={ "bonnet":[round(x,5) for x in hood_handle_xyz(self.xy,self.mech.q("hood"))],
+                         **{k:[round(x,5) for x in retainer_handle_xyz(self.xy,k,self.mech.q(k))] for k in ("left","right")}}
+        return {"images_jpeg_base64":images,"visible_physical_parts":public_parts,"native_handle_xyz_m":public_handles,"end_effector_xyz_m":[round(x,3) for x in self.ee()],"robot_joint_positions":[round(x,4) for x in self.joints()],
                 "inventory_condition_pct":{"left_spare":self.conditions[0],"right_spare":self.conditions[1]},
-                "minimum_pct":80,"hood_angle_rad":round(self.mech.q("hood"),4),"retainer_travel_m":{k:round(self.mech.q(k),4) for k in ("left","right")},"clips_locked":self.game.locked,"elapsed_s":round(self.game.t,2),"job_complete":self.game.completed,"score":self.game.score}
+                "normal_order":{"status":"closed" if self.game.completed else "accepted" if self.game.order_accepted else "offered","category":"Engine repair","parts_to_replace":["Air Filter"] if self.game.filter_examined else ["Part not discovered"],"offer_time_left_s":max(0.,round(OFFER_DEADLINE-self.game.t,2)) if not self.game.order_accepted else None,"old_filter_condition_pct":self.parts[self.old]["condition"] if self.game.filter_examined else None,"credits":self.game.credits,"labor_reward":self.game.labor_reward},"minimum_pct":80,"hood_angle_rad":round(self.mech.q("hood"),4),"retainer_travel_m":{k:round(self.mech.q(k),4) for k in ("left","right")},"clips_locked":self.game.locked,
+                "hardware":{"joint_speed_limits":list(HARDWARE_SPEED),"hood_mechanical_range_rad":[0,2.02],"retainer_mechanical_range_m":[0,.038],"hood_prop_engaged":self.mech.prop_constraint is not None,"contacted_mechanisms":self.public_mechanism_contacts()},"elapsed_s":round(self.game.t,2),"physical_switches":{"travel_m":{k:round(self.call("getJointState",v,0)[0],5) for k,v in self.buttons.items()},"native_travel_limits_m":[physical_switch.LOWER,physical_switch.UPPER]},"job_complete":self.game.completed,"score":self.game.score}
     def frame(self,raw=None,held=None,final=False):
         if self.record is None and self.sink is None:return
         if raw is None:raw,held,_,_=self.scratch()
@@ -394,9 +432,9 @@ class Workshop:
                "velocities":{a["name"]:self.call("getBaseVelocity",b) for b,a in self.parts.items()},
                "held":[name(b) for b in sorted(held)],"contacts":[[name(c[1]),name(c[2]),c[3],c[4],c[5],c[7],c[9]] for c in raw if c[1] in self.parts or c[2] in self.parts or c[1]==self.tool or c[2]==self.tool],
                "button_joints":{k:self.call("getJointState",v,0) for k,v in self.buttons.items()},
-               "mechanism_joints":self.mech.states(),
+               "mechanism_joints":self.mech.states(),"compliance_joints":compliance.record(self.call,self.compliant),
                "locked":dict(self.game.locked),"camera":{k:self.camera(k) for k in ("overview","wrist","shop")},
-               "source_score":int(self.game.completed),"benchmark_score":self.game.score,
+               "source_score":int(self.game.completed),"benchmark_score":self.game.score,"normal_order":{"accepted":self.game.order_accepted,"examined":self.game.filter_examined,"credits":self.game.credits},
                "events":self.game.events[self.last_event:]}
         self.last_event=len(self.game.events)
         if self.record:self.record.write(json.dumps(state,separators=(",",":"))+"\n")

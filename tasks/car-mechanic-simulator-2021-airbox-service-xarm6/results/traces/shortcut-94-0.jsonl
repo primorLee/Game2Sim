@@ -1,10 +1,19 @@
 {"t": 0.0, "event": "command", "tool": "move", "target_m": [0.414, -0.287, 0.35]}
-{"t": 2.5833, "event": "command", "tool": "grasp"}
-{"t": 3.5833, "event": "command", "tool": "move", "target_m": [0.414, -0.287, 0.081]}
-{"t": 6.3833, "event": "control_pressed", "control": "submit", "deflection_m": 0.0143, "contact_s": 0.0667}
-{"t": 6.3833, "event": "incomplete_assembly_submission"}
-{"t": 7.7625, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 7.9625, "event": "command", "tool": "move", "target_m": [0.414, -0.287, 0.116]}
-{"t": 10.1208, "event": "command", "tool": "release"}
-{"t": 11.1208, "event": "command", "tool": "move", "target_m": [0.414, -0.287, 0.35]}
-{"t": 13.8125, "event": "trial_end", "completed": false}
+{"t": 2.5833, "event": "command", "tool": "grasp", "effort_N": 16.0}
+{"t": 3.5833, "event": "command", "tool": "move", "target_m": [0.414, -0.287, 0.088]}
+{"t": 5.7833, "event": "control_pressed", "control": "submit", "deflection_m": 0.00811, "contact_s": 0.0667}
+{"t": 5.7833, "event": "order_accepted"}
+{"t": 7.7417, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 7.9417, "event": "command", "tool": "move", "target_m": [0.414, -0.287, 0.116]}
+{"t": 9.7625, "event": "command", "tool": "release", "effort_N": 16.0}
+{"t": 10.7625, "event": "command", "tool": "move", "target_m": [0.414, -0.287, 0.35]}
+{"t": 13.4542, "event": "command", "tool": "move", "target_m": [0.414, -0.287, 0.35]}
+{"t": 13.8292, "event": "command", "tool": "grasp", "effort_N": 16.0}
+{"t": 14.8292, "event": "command", "tool": "move", "target_m": [0.414, -0.287, 0.088]}
+{"t": 17.7, "event": "control_pressed", "control": "submit", "deflection_m": 0.01023, "contact_s": 0.0667}
+{"t": 17.7, "event": "incomplete_assembly_submission"}
+{"t": 18.8292, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 19.0292, "event": "command", "tool": "move", "target_m": [0.414, -0.287, 0.116]}
+{"t": 20.85, "event": "command", "tool": "release", "effort_N": 16.0}
+{"t": 21.85, "event": "command", "tool": "move", "target_m": [0.414, -0.287, 0.35]}
+{"t": 24.5417, "event": "trial_end", "completed": false}

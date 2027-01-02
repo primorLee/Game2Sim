@@ -1,71 +1,71 @@
 {
-  "exact_runtime_codes": {
-    "Franka Emika Panda": "8be217dc3b",
-    "KUKA LBR iiwa 14 R820": "0aee1682bb",
-    "UFACTORY xArm6": "3a2a1318cf"
+  "exact_runtime_by_variant": {
+    "panda": "62a50ed2db",
+    "iiwa": "3c7a4a7c64",
+    "xarm6": "4a1f6b91fc"
   },
-  "common_native_file_sha256": {
-    "env/rules.py": {
-      "Franka Emika Panda": "5d3ee5c15e563f03daef4225c3849af813fec95c00dcc3cb577d216a4088ce2f",
-      "KUKA LBR iiwa 14 R820": "5d3ee5c15e563f03daef4225c3849af813fec95c00dcc3cb577d216a4088ce2f",
-      "UFACTORY xArm6": "5d3ee5c15e563f03daef4225c3849af813fec95c00dcc3cb577d216a4088ce2f"
+  "shared_modules": {
+    "layout.py": {
+      "all_identical": true,
+      "sha256_by_variant": {
+        "panda": "a37aa756742fbbd0621c0d84aa3f6e51468b8f49210d6326ef9bf7bfed4a9247",
+        "iiwa": "a37aa756742fbbd0621c0d84aa3f6e51468b8f49210d6326ef9bf7bfed4a9247",
+        "xarm6": "a37aa756742fbbd0621c0d84aa3f6e51468b8f49210d6326ef9bf7bfed4a9247"
+      }
     },
-    "env/layout.py": {
-      "Franka Emika Panda": "01f566745c39bc1b96c19be825649e82bf7a1d993d81aad1609d9937bcb066bb",
-      "KUKA LBR iiwa 14 R820": "01f566745c39bc1b96c19be825649e82bf7a1d993d81aad1609d9937bcb066bb",
-      "UFACTORY xArm6": "01f566745c39bc1b96c19be825649e82bf7a1d993d81aad1609d9937bcb066bb"
+    "rules.py": {
+      "all_identical": true,
+      "sha256_by_variant": {
+        "panda": "a1a5c46e90dc34a91eaf838d6c7e05e7f605cc86a7de1cb0900989b71013977c",
+        "iiwa": "a1a5c46e90dc34a91eaf838d6c7e05e7f605cc86a7de1cb0900989b71013977c",
+        "xarm6": "a1a5c46e90dc34a91eaf838d6c7e05e7f605cc86a7de1cb0900989b71013977c"
+      }
     },
-    "env/mechanisms.py": {
-      "Franka Emika Panda": "ccf16ca7e72d93602946791af7796bceae83caa61ed0fa2899754d3738c8c18b",
-      "KUKA LBR iiwa 14 R820": "ccf16ca7e72d93602946791af7796bceae83caa61ed0fa2899754d3738c8c18b",
-      "UFACTORY xArm6": "ccf16ca7e72d93602946791af7796bceae83caa61ed0fa2899754d3738c8c18b"
+    "mechanisms.py": {
+      "all_identical": true,
+      "sha256_by_variant": {
+        "panda": "d6771ee83d1e601c64e338216ed41cecf2c118d8cc03e142548971fcc492b48f",
+        "iiwa": "d6771ee83d1e601c64e338216ed41cecf2c118d8cc03e142548971fcc492b48f",
+        "xarm6": "d6771ee83d1e601c64e338216ed41cecf2c118d8cc03e142548971fcc492b48f"
+      }
     },
-    "env/visuals.py": {
-      "Franka Emika Panda": "407b179a91fe81a41067e11697c2c72a9a3a503b34bf4de627fec2560544b32a",
-      "KUKA LBR iiwa 14 R820": "407b179a91fe81a41067e11697c2c72a9a3a503b34bf4de627fec2560544b32a",
-      "UFACTORY xArm6": "407b179a91fe81a41067e11697c2c72a9a3a503b34bf4de627fec2560544b32a"
+    "physical_switch.py": {
+      "all_identical": true,
+      "sha256_by_variant": {
+        "panda": "ef24336a3c5f717ae27fb4fffc2787589daa53b451fb1018c8edbaa86ffac45f",
+        "iiwa": "ef24336a3c5f717ae27fb4fffc2787589daa53b451fb1018c8edbaa86ffac45f",
+        "xarm6": "ef24336a3c5f717ae27fb4fffc2787589daa53b451fb1018c8edbaa86ffac45f"
+      }
     },
-    "env/detect.py": {
-      "Franka Emika Panda": "39a4a340eb85ed3812ba8060f8ac661749ac7e4bdb8f72f36b11bd7a949056dd",
-      "KUKA LBR iiwa 14 R820": "39a4a340eb85ed3812ba8060f8ac661749ac7e4bdb8f72f36b11bd7a949056dd",
-      "UFACTORY xArm6": "39a4a340eb85ed3812ba8060f8ac661749ac7e4bdb8f72f36b11bd7a949056dd"
+    "compliance.py": {
+      "all_identical": true,
+      "sha256_by_variant": {
+        "panda": "a4e63da6e76dd6ec0b66b23aef54f7dcf8da78ed999debc776106d5f9094d2fc",
+        "iiwa": "a4e63da6e76dd6ec0b66b23aef54f7dcf8da78ed999debc776106d5f9094d2fc",
+        "xarm6": "a4e63da6e76dd6ec0b66b23aef54f7dcf8da78ed999debc776106d5f9094d2fc"
+      }
+    },
+    "visuals.py": {
+      "all_identical": true,
+      "sha256_by_variant": {
+        "panda": "ec36162cf6066abe4fc5c55f0052daee40f7f836d0edd855c783fe09838b8967",
+        "iiwa": "ec36162cf6066abe4fc5c55f0052daee40f7f836d0edd855c783fe09838b8967",
+        "xarm6": "ec36162cf6066abe4fc5c55f0052daee40f7f836d0edd855c783fe09838b8967"
+      }
+    },
+    "detect.py": {
+      "all_identical": true,
+      "sha256_by_variant": {
+        "panda": "39a4a340eb85ed3812ba8060f8ac661749ac7e4bdb8f72f36b11bd7a949056dd",
+        "iiwa": "39a4a340eb85ed3812ba8060f8ac661749ac7e4bdb8f72f36b11bd7a949056dd",
+        "xarm6": "39a4a340eb85ed3812ba8060f8ac661749ac7e4bdb8f72f36b11bd7a949056dd"
+      }
     }
   },
-  "identical_task_fields": {
-    "game": "Car Mechanic Simulator 2021",
-    "part": "Open the service bonnet, physically pull both air-filter snap retainers, exchange the worn filter for a qualifying spare, re-engage retainers, close the bonnet and submit the work order",
-    "ability": "Understanding mechanisms",
-    "simulator": "PyBullet 3.2.7 CPU DIRECT",
-    "trial": "env.trial:run",
-    "seeds": [
-      81,
-      82,
-      83,
-      84,
-      85,
-      86,
-      87,
-      88,
-      89,
-      90,
-      91,
-      92,
-      93,
-      94,
-      95,
-      96
-    ],
-    "plans": {
-      "win": "qualifying_spare",
-      "lose": "under_condition_spare",
-      "shortcut": "submit_untouched"
-    },
-    "tested_rule": "job_minimum",
-    "why_no_rule_off": "",
-    "prohibited_events": [
-      "under_condition_submission",
-      "incomplete_assembly_submission"
-    ]
-  },
-  "model_differences": "Three distinct authentic named native fixed arms; model-specific arm mounts, physical adapters, manufacturer-specific rates/effort caps, control paths. Shared authored scene, deterministic layouts and physical passive mechanisms, scoring, rules and decision plans."
+  "scope": "shared game-visible scene modules, not model-specific wrapper/controller",
+  "task_folders": {
+    "panda": "car-mechanic-simulator-2021-airbox-service",
+    "iiwa": "car-mechanic-simulator-2021-airbox-service-iiwa",
+    "xarm6": "car-mechanic-simulator-2021-airbox-service-xarm6"
+  }
 }

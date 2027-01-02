@@ -1,10 +1,19 @@
 {"t": 0.0, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.35]}
-{"t": 2.6917, "event": "command", "tool": "grasp"}
-{"t": 3.6917, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.081]}
-{"t": 5.4667, "event": "control_pressed", "control": "submit", "deflection_m": 0.00891, "contact_s": 0.0667}
-{"t": 5.4667, "event": "incomplete_assembly_submission"}
-{"t": 8.0542, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 8.2542, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.116]}
-{"t": 10.4208, "event": "command", "tool": "release"}
-{"t": 11.4208, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.35]}
-{"t": 14.1167, "event": "trial_end", "completed": false}
+{"t": 2.6917, "event": "command", "tool": "grasp", "effort_N": 16.0}
+{"t": 3.6917, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.088]}
+{"t": 6.3333, "event": "control_pressed", "control": "submit", "deflection_m": 0.01097, "contact_s": 0.0667}
+{"t": 6.3333, "event": "order_accepted"}
+{"t": 7.8917, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 8.0917, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.116]}
+{"t": 9.9167, "event": "command", "tool": "release", "effort_N": 16.0}
+{"t": 10.9167, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.35]}
+{"t": 13.6125, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.35]}
+{"t": 13.9875, "event": "command", "tool": "grasp", "effort_N": 16.0}
+{"t": 14.9875, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.088]}
+{"t": 17.6333, "event": "control_pressed", "control": "submit", "deflection_m": 0.01074, "contact_s": 0.0667}
+{"t": 17.6333, "event": "incomplete_assembly_submission"}
+{"t": 19.075, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 19.275, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.116]}
+{"t": 21.1, "event": "command", "tool": "release", "effort_N": 16.0}
+{"t": 22.1, "event": "command", "tool": "move", "target_m": [0.442, -0.253, 0.35]}
+{"t": 24.7958, "event": "trial_end", "completed": false}

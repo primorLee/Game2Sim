@@ -1,3 +1,9 @@
+# Development record
+
+Current exact qualified native runtime: `62a50ed2db`. Current evidence and source rules are in README.md and RULES.md.
+
+## Historical implementation and earlier revisions (not counted as current results)
+
 # Work record
 
 - Generic Cartesian robot primitives, textures and force-limited motor techniques adapted from our previous Game2Sim Factorio task, not its objective or score. New layer implements physical covered housing, retaining clips, condition labels and replacement/service sequence.
@@ -48,6 +54,6 @@ Final exact V4 audit: 64 official trials, 1,346,943 solver ticks and 112,475 raw
 
 Shared visual-only revision: original scene geometry, collision, gameplay and controller are retained; procedural wall, steel-finish and pegboard textures and native ambient lighting were added. Before/after exact initial physical state was compared separately. Older physical runs are intentionally not counted as this revision's results.
 
-## Expanded full-mechanism verification (current runtime)
+## Historical expanded full-mechanism verification (prior 11-goal runtime)
 
-The historical sections above describe pre-expansion development. Current Panda runtime `8be217dc3b` implements the initially closed revolute bonnet, two native retained-prismatic sliders, the native pin release and physical TEST. Seeds 81–96 all run each of four causal controls, and every winning raw recording contains all eleven scored subgoals and three distinct non-grasp/place physical actions. The independent exact-source 64-run matrix reports 2,284,619 actual measured solver ticks, zero observed manufacturer joint-rate or motor-effort exceedances and zero fixture limit violations. Results, 16 winning and two losing complete native recordings, win/loss videos, six native stills and the strict checker output (15 real-native tests, three comparisons PASS) are referenced by README, with direct hashes. Only simulator verification is claimed.
+The earlier historical sections describe pre-expansion development. Historical Panda runtime `8be217dc3b` implements the initially closed revolute bonnet, two native retained-prismatic sliders, the native pin release and physical TEST. Seeds 81–96 all run each of four causal controls, and every winning raw recording contains all eleven scored subgoals and three distinct non-grasp/place physical actions. The independent exact-source 64-run matrix reports 2,284,619 actual measured solver ticks, zero observed manufacturer joint-rate or motor-effort exceedances and zero fixture limit violations. At that historical revision, the 16 winning and two losing records, videos, six native stills and strict output were reported separately (15 real-native tests and three comparisons PASS). They are not the current complete-order results; the present README and self-check reference only current exact `62a50ed2db` evidence. Only simulator verification is claimed.

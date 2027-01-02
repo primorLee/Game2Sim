@@ -1,9 +1,19 @@
 {"t": 0.0, "event": "command", "tool": "move", "target_m": [0.434, -0.274, 0.35]}
-{"t": 2.5, "event": "command", "tool": "grasp"}
-{"t": 3.5, "event": "command", "tool": "move", "target_m": [0.434, -0.274, 0.081]}
-{"t": 6.1, "event": "control_pressed", "control": "submit", "deflection_m": 0.00983, "contact_s": 0.0667}
-{"t": 6.1, "event": "incomplete_assembly_submission"}
-{"t": 7.3375, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 7.5375, "event": "command", "tool": "move", "target_m": [0.434, -0.274, 0.35]}
-{"t": 11.0542, "event": "command", "tool": "release"}
-{"t": 12.0542, "event": "trial_end", "completed": false}
+{"t": 2.5, "event": "command", "tool": "grasp", "effort_N": 16.0}
+{"t": 3.5, "event": "command", "tool": "move", "target_m": [0.434, -0.274, 0.088]}
+{"t": 6.25, "event": "control_pressed", "control": "submit", "deflection_m": 0.00995, "contact_s": 0.0667}
+{"t": 6.25, "event": "order_accepted"}
+{"t": 7.15, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 7.35, "event": "command", "tool": "move", "target_m": [0.434, -0.274, 0.116]}
+{"t": 8.6958, "event": "command", "tool": "release", "effort_N": 16.0}
+{"t": 9.6958, "event": "command", "tool": "move", "target_m": [0.434, -0.274, 0.35]}
+{"t": 12.0542, "event": "command", "tool": "move", "target_m": [0.434, -0.274, 0.35]}
+{"t": 12.4292, "event": "command", "tool": "grasp", "effort_N": 16.0}
+{"t": 13.4292, "event": "command", "tool": "move", "target_m": [0.434, -0.274, 0.088]}
+{"t": 16.15, "event": "control_pressed", "control": "submit", "deflection_m": 0.00957, "contact_s": 0.0667}
+{"t": 16.15, "event": "incomplete_assembly_submission"}
+{"t": 17.0625, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 17.2625, "event": "command", "tool": "move", "target_m": [0.434, -0.274, 0.116]}
+{"t": 18.6083, "event": "command", "tool": "release", "effort_N": 16.0}
+{"t": 19.6083, "event": "command", "tool": "move", "target_m": [0.434, -0.274, 0.35]}
+{"t": 21.9667, "event": "trial_end", "completed": false}

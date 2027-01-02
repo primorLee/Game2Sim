@@ -44,8 +44,18 @@ def shape(call,primitives):
                 radii=[v[3] for v in primitives],lengths=[v[4] for v in primitives],
                 rgbaColors=[v[5] for v in primitives],visualFrameOrientations=[v[6] for v in primitives])
 
-def visual(call,primitives,xyz=(0,0,0)):
-    return call("createMultiBody",baseMass=0,baseCollisionShapeIndex=-1,
+def visual(call,primitives,xyz=(0,0,0),surface_mark=False):
+    # Real fixed colliders from the exact visual primitive extents and poses.
+    # Only printed two-dimensional stencil markings belong to their substrate.
+    c=-1
+    if not surface_mark:
+        c=call("createCollisionShapeArray",
+               shapeTypes=[v[0] for v in primitives],
+               collisionFramePositions=[v[1] for v in primitives],
+               halfExtents=[v[2] for v in primitives],
+               radii=[v[3] for v in primitives],lengths=[v[4] for v in primitives],
+               collisionFrameOrientations=[v[6] for v in primitives])
+    return call("createMultiBody",baseMass=0,baseCollisionShapeIndex=c,
                 baseVisualShapeIndex=shape(call,primitives),basePosition=xyz)
 
 def stencil(call,text,xyz,scale=.009,hidden=False):
@@ -61,7 +71,7 @@ def stencil(call,text,xyz,scale=.009,hidden=False):
                 if on=="1":
                     bricks.append(box((dx+(col-1)*scale,(2-row)*scale,0),
                                         (.44*scale,.44*scale,.0007),(WHITE[0],WHITE[1],WHITE[2],0.) if hidden else WHITE))
-        visual(call,bricks,xyz)
+        visual(call,bricks,xyz,surface_mark=True)
 
 def polish_material(call,body,name,shape_index=-1,rgba=None,specular=None):
     """Apply a procedural diffuse texture to an existing visual shape only."""
@@ -98,7 +108,8 @@ FONT.update({"0":("111","101","101","101","111"),"4":("101","101","111","001","0
              "5":("111","100","111","001","111"),"7":("111","001","010","010","010")})
 def mesh(call, vertices, faces, color):
     v=call("createVisualShape",p.GEOM_MESH,vertices=vertices,indices=faces,rgbaColor=color)
-    return call("createMultiBody",baseMass=0,baseCollisionShapeIndex=-1,baseVisualShapeIndex=v)
+    c=call("createCollisionShape",p.GEOM_MESH,vertices=vertices,indices=faces,flags=p.GEOM_FORCE_CONCAVE_TRIMESH)
+    return call("createMultiBody",baseMass=0,baseCollisionShapeIndex=c,baseVisualShapeIndex=v)
 
 def body_panel(call, sections, color):
     # Original swept automotive body panels; smooth tapered cross-sections.
@@ -117,12 +128,13 @@ def body_panel(call, sections, color):
     root=Path(__file__).resolve().parent/"materials"/"visual-polish"
     vs=call("createVisualShape",p.GEOM_MESH,fileName=str(root/"hood-same-geometry.obj"),
             meshScale=(1.,1.,1.),rgbaColor=(1.,1.,1.,1.))
-    b=call("createMultiBody",baseMass=0,baseCollisionShapeIndex=-1,baseVisualShapeIndex=vs)
+    c=call("createCollisionShape",p.GEOM_MESH,fileName=str(root/"hood-same-geometry.obj"),meshScale=(1.,1.,1.),flags=p.GEOM_FORCE_CONCAVE_TRIMESH)
+    b=call("createMultiBody",baseMass=0,baseCollisionShapeIndex=c,baseVisualShapeIndex=vs)
     polish_material(call,b,"hood-painted-metal.png",-1,(1.,1.,1.,1.),(.24,.27,.29))
     return b
 
 def duct(call, points, radius, color):
-    # Swept flexible-polymer air tube with original ring geometry.
+    # Swept hard molded intake-polymer pipe with original ring geometry.
     vv=[]; f=[]
     for k,point in enumerate(points):
         prev=points[max(0,k-1)];nxt=points[min(len(points)-1,k+1)]
@@ -195,8 +207,9 @@ def contextual_shop(call,xy,concrete,brushed):
     for side in (-1,1):
         x=.92*side;y=-.43
         orient=p.getQuaternionFromEuler((0,math.pi/2,0))
-        visual(call,[cylinder((x,y,.11),.145,.10,rubber,orient),
-                     cylinder((x+.054*side,y,.11),.090,.015,LIGHT,orient),
+        from env.compliance import tire
+        tire(call,(x,y,.11),side)
+        visual(call,[cylinder((x+.054*side,y,.11),.090,.015,LIGHT,orient),
                      cylinder((x+.066*side,y,.11),.035,.010,trim,orient)])
         for j in range(7):
             a=j*2*math.pi/7
@@ -233,7 +246,7 @@ def contextual_shop(call,xy,concrete,brushed):
         visual(call,[box((.79*side,-.68,.09),(.025,.125,.012),trim),
                      box((.76*side,-.69,.116),(.014,.095,.008),LIGHT)])
     # Molded intake connection takes the non-participating path behind the
-    # fixture. Its flexible tube and clamp rings are visible from wrist camera.
+    # fixture. Its rigid molded pipe and clamp rings are visible from wrist camera.
     x,y=xy["box"]
     pts=[(x+.052,y-.12,.098),(x+.10,y-.16,.10),(x+.18,y-.19,.11),
          (x+.25,y-.20,.13),(x+.33,y-.21,.13),(x+.39,y-.21,.13)]
@@ -281,7 +294,7 @@ def shop(call,xy,conditions,concrete,brushed):
         x,y=xy[tag]
         off=-.12 if tag=="box" else .10
         label=visual(call,[box((x,y+off,.026),(.08,.026,.013),BLACK)])
-        polish_label(call,label,lab)
+        polish_label(call,label,"JOB" if tag=="submit" else lab)
         stencil(call,lab,(x,y+off,.039),.008,hidden=True)
 def part_shape(call,kind,condition):
     # Preserve the tested collision geometry. Only visible surfaces change.

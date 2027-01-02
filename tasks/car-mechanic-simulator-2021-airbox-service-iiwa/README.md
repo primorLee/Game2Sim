@@ -1,59 +1,96 @@
-# Car Mechanic Simulator 2021: Airbox service with two spare-condition choices
+# Car Mechanic Simulator 2021: A complete small Normal Order
 
-The robot must physically open the service bonnet, pull both retainers, remove the enclosing cover and worn filter, choose a suitable spare, restore the cover and retainers, physically press the support-release pin to let the bonnet close, and physically submit the job. Two otherwise identical service plans differ only in the choice of a 92% or 48% spare for an 80% work-order threshold. This tests the dependency sequence and procurement-condition decision, not a real vehicle maintenance procedure.
+Complete a single authored regular engine service order, from the live offer
+through physical wrist-camera diagnosis and qualified repair to actual Finish
+Order and credit payout. This is a complete small Normal Order instance,
+not the first Story Order, a named licensed car, a reproduced source seed,
+or a full commercial game/vehicle. The scene is originally authored.
 
 ## Task
 
-- Task ID: `car-mechanic-simulator-2021-airbox-service-iiwa`.
-- Ability: **Understanding mechanisms; long-horizon.** Each of the 16 exact native winning traces verifies 11 physical scored subgoals and 3 distinct non-grasp/place action kinds: opening the native hinged bonnet, pulling constrained retained sliders, pressing the native TEST/pin.
-- Authors: Xiao Cui (@2018cx), contribution direction. AI-assisted implementation and QA disclosed in the work record; no human review or official acceptance claimed.
-- [Numerical source rules and adaptations](RULES.md) and [provenance](ASSETS.md).
-- Native grasp and placement are not counted. Distinct verified qualifying actions are opening a physical revolute bonnet, pulling retained native sliders through a finite guide against passive detent, and pressing a separate sprung TEST control. Reclosing and reseating are not counted as additional kinds.
+- Ability: **Understanding mechanisms; long-horizon.** Three independent
+  native action kinds excluding grasp/place: opening a hinged bonnet,
+  pulling two guided snap-retainers, and pressing spring controls. Actual
+  retainers, cover fit, removal, installation and restoration are enforced
+  physically. There are thirteen unique scored milestones.
+- Models: Franka Emika Panda + native Panda Hand; KUKA LBR iiwa 14 R820 +
+  native Franka Hand adapter; UFACTORY xArm6 + the same separately sourced
+  native Franka Hand adapter. Each has its own exact source folder.
+- All model variants share the identical seeded scene, object mechanics,
+  inventory conditions, order rules, scoring, and physical geometry.
+- Authors: Xiao Cui (@2018cx); AI-assisted implementation/QA as documented.
+  Real robot assets and manufacturer caps are documented per variant.
+
+- This folder uses **KUKA LBR iiwa 14 R820 + native Franka Hand adapter**, exact runtime `3c7a4a7c64`.
 
 ## Environment
 
-PyBullet 3.2.7 DIRECT (CPU-only); Python 3.11, numpy and Pillow pinned. The same authored rigid engine-bay workshop and four-part fixture used by the Franka Panda variant is operated by the fixed-base **KUKA LBR iiwa 14 R820** with seven native articulated axes, using the real named arm URDF and meshes supplied with the pinned PyBullet package. A physical 30 mm inertial metal flange attaches the real Franka Hand; two native force-limited prismatic fingers grip by friction. The installed model's original geometry, joints, and collision meshes remain active. Native joint motor commands and solver measurements are audited per axis. Arm solver velocity ceiling 1.29 rad/s, finger contact interlock 49 mm/s, commanded finger speed 47 mm/s, capped effort 16 N per finger. The spring and latch detection, numerical thresholds, objects, seeded positions, scoring, and failure conditions are identical to the fixed Panda task. Only model-specific placement, kinematic controller and safe approach parameters differ.
+Regular orders vary in repair complexity, expire before acceptance, expose
+initially unknown faults, require acceptable durability and reassembly, and
+pay credits when finished. This authored small order selects just one air
+filter under engine-related repairs; eligible stock is already available.
+Physical pressing replaces the phone/Finish Order UI. The authored offer expires at 30s if not accepted; the full round
+has an absolute authored 420s simulated deadline from reset. The chosen spare threshold is
+80%; actual seeded stock has 92% and 48%, worn element 12%. Finishing once
+adds 120 authored credits to 100 initial. No duplicate payout.
+See source evidence and structured 17-feature comparison. No exact source
+game footage/asset is reproduced.
 
-Random seeds 81–96 shift fixture, spare, parking, scrap and TEST coordinates and swap the two labeled spare conditions. The reference policy sees position to test feasibility. The simulator clock pauses while the external caller thinks between tools; actions consume simulated time. The policy-facing interface exposes only two camera pictures, measured end-effector XYZ and all 9 real movable-joint positions, the in-game-like spare condition inspection panel, locked states, clock, progress and order outcome. It does not return exact part positions, object IDs or hidden seed.
+A front-hinged service fixture is a physically plausible original adaptation
+(Source support: official CMS2021 DLC includes BMW 2002 Turbo; manufacturer
+history https://www.press.bmwgroup.com/usa/article/attachment/T0102981EN_US/151688#page=9,
+marketed specific real car front hinged reference). All native fixed visible
+3D props have matching primitive or mesh collision. The filter consists of
+a rigid supported cartridge and seven exposed spring-supported compliant
+paper faces; its unchanged outer frame supports friction grasp and the
+compliant material has real bounded deflection. Mounted tires have individual
+native compliant radial sectors. Surface markings are textured flat stencils,
+not physical solids. The JOB and PROP 32mm captive cylindrical switches have genuine native URDF travel from −22 to +2 mm, a limited 2.2N return spring, 0.35m/s physical rate cap, and every-solver-tick native travel/effort receipts. The
+native hold-open state and latch contacts are actual
+constraints, not artificial robot grasp attachment. No state/pose resets
+during qualifying actions.
 
-From the task folder launch `python -m env.trial --serve --seed 81`; JSONL request tools:
-- `{"tool":"observe"}`: returns current public display, including two Base64 JPEGs.
-- `{"tool":"move","x_m":0.1,"y_m":-0.2,"z_m":0.29}`: motor-controlled target, limits ±0.65, ±0.58, z 0.035–0.48 m (command bounds, not a guarantee of IK reachability). The native KUKA inverse-kinematics controller interpolates Cartesian waypoints, deliberately cants the wrist for the physical support pin, and drives bounded joint position motors; all motion and contact occurs during simulation stepping.
-- `{"tool":"grasp"}` or `{"tool":"release"}`: force-limited jaws.
-- `{"tool":"wait","seconds":0.4}` or `{"tool":"quit"}`.
-- The bonnet rotates on a physical hinge. Grasp its actual handle and follow the hinge arc. With the bonnet open, the two retainers at nominal x offsets ±0.157 m from the airbox must be physically pulled along their guides, not pushed as buttons. Re-seat them after cover replacement. Physically press the separate TEST control only after closing the bonnet. The fixed robot and seeded placement coordinates differ only by the stated model mounting pose; see env/layout.py. The lid handle sits about 34 mm above the cover body center.
+## Public player interface
 
-## Run it
-
-```bash
-python -m pip install -r tasks/car-mechanic-simulator-2021-airbox-service-iiwa/env/requirements.txt
-python skills/game2sim/scripts/run_trials.py tasks/car-mechanic-simulator-2021-airbox-service-iiwa --replay --seeds 81
-python skills/game2sim/scripts/check_task.py tasks/car-mechanic-simulator-2021-airbox-service-iiwa
-```
-
-The supported function interface is `env.trial:run(plan, seed, rules_off)`; other policies can add a callable to policies/plans.py.
+Use python -m env.trial --serve --seed 81 for two genuine native camera views,
+measured TCP and movable-joint positions, current visible part geometry and
+bilateral-contact status, measured mechanism travel and handle positions,
+current inventory/condition, order state, credit balance and actual outcome.
+Inputs are JSONL observe/move/grasp/release/wait/quit. Cartesian targets
+bounded in the documented workspace and executed with native IK and
+force-limited joint motors. grip() supports actual bounded normal effort in
+the native interface; the command-line grasp uses the qualified default.
+The optional player-only `tools/public_player.py` adapter exposes the same physical Cartesian target plus a bounded wrist roll offset in [−0.35,+0.35] radians and bounded grip effort; it never sets joint/body poses, score, clock, or scene state. Actual native orientation smoke checks verify these affordances. No reference plan or privileged simulator access is exposed to blind players.
 
 ## Results
 
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `qualifying_spare` | 16/16 | 0 | 209.23 | 1 | 100 |
-| Losing plan | `under_condition_spare` | 0/16 | 0 | 214.85 | 0 | 90.91 |
-| Losing plan, tested rule off | `under_condition_spare` | 16/16 | 0 | 208.88 | 1 | 100 |
-| Shortcut | `submit_untouched` | 0/16 | 0 | 10.51 | 0 | 0 |
+| Winning plan | `qualifying_spare` | 16/16 | 0 | 245.14 | 1 | 100 |
+| Losing plan | `under_condition_spare` | 0/16 | 0 | 250.86 | 0 | 92.31 |
+| Losing plan, tested rule off | `under_condition_spare` | 16/16 | 0 | 244.97 | 1 | 100 |
+| Shortcut | `submit_untouched` | 0/16 | 0 | 23.89 | 0 | 7.69 |
 <!-- /results -->
 
 ## Evidence
 
-64 exact native trials; all 16 winning raw traces independently verified (runtime 0aee1682bb), with 11 goals and 3 qualifying action kinds on each. 2,473,252 measured native solver ticks, zero observed exact R820/Hand joint-rate, configured actuator-effort and fixture-limit exceedances. Official strict all three causal checks and 15 native tests pass.
+64 exact native trials, 16 full 13-goal wins and 2,939,364 genuine solver ticks, all reference/negative-control hardware and native fixture audits passed.
+[Current native win video](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-normal-order-three-robots-20270102/normal-v17-iiwa-win.mp4).
+[All current exact full recordings](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-normal-order-three-robots-20270102/normal-v17-iiwa-recordings.tar.gz), [native strict, rate and per-trial receipts](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-normal-order-three-robots-20270102/normal-v17-iiwa-native-receipts.tar.gz), [SHA-256 manifest](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-normal-order-three-robots-20270102/normal-v17-iiwa-SHA256SUMS).
+Four direct native stills:
+- [Whole workbay](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-normal-order-three-robots-20270102/normal-v17-iiwa-shop.jpg)
+- [Handled object close-up](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-normal-order-three-robots-20270102/normal-v17-iiwa-airbox.jpg)
+- [Robot at work](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-normal-order-three-robots-20270102/normal-v17-iiwa-held-lid.jpg)
+- [Actual native model wrist view at filter examination](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-normal-order-three-robots-20270102/normal-v17-iiwa-native-model-camera-4-wrist.jpg)
+See SOURCE-COMPARISON.md and PHYSICAL-INVENTORY.md for source-scope and native physical geometry; see the combined self-check and separate independent player-run evidence for real model outcomes and their safety measurements.
 
-- [Full actual native recordings](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-three-robot-long-horizon-r820-20270102/iiwa-recordings.tar.gz)
-- [Native winning 720p video](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-three-robot-long-horizon-r820-20270102/iiwa-win.mp4)
-- [Full per-trial native receipts, independent raw-event witnesses, exact R820 manufacturer verification, strict output and decoded media proof](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-three-robot-long-horizon-r820-20270102/iiwa-native-receipts.tar.gz)
-- [SHA-256 manifest](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-three-robot-long-horizon-r820-20270102/iiwa-SHA256SUMS)
+## Run it
 
+Use the current repository official Game2Sim run_trials.py and
+check_task.py against the exact named task folder (Python 3.11,
+PyBullet 3.2.7 pinned). No GPU or private server is required.
 
 ## Work record
 
-AI-assisted implementation and reproducible physical QA. See [development notes](NOTES.md). No hardware trial, source-game complete order equivalence or maintainer acceptance is claimed.
+AI-assisted authored implementation and actual native validation. Formal review remains independent.

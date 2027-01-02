@@ -1,9 +1,19 @@
 {"t": 0.0, "event": "command", "tool": "move", "target_m": [0.432, -0.283, 0.35]}
-{"t": 2.5, "event": "command", "tool": "grasp"}
-{"t": 3.5, "event": "command", "tool": "move", "target_m": [0.432, -0.283, 0.081]}
-{"t": 5.8667, "event": "control_pressed", "control": "submit", "deflection_m": 0.00981, "contact_s": 0.0667}
-{"t": 5.8667, "event": "incomplete_assembly_submission"}
-{"t": 7.1167, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 7.3167, "event": "command", "tool": "move", "target_m": [0.432, -0.283, 0.35]}
-{"t": 10.8083, "event": "command", "tool": "release"}
-{"t": 11.8083, "event": "trial_end", "completed": false}
+{"t": 2.5, "event": "command", "tool": "grasp", "effort_N": 16.0}
+{"t": 3.5, "event": "command", "tool": "move", "target_m": [0.432, -0.283, 0.088]}
+{"t": 6.0833, "event": "control_pressed", "control": "submit", "deflection_m": 0.00951, "contact_s": 0.0667}
+{"t": 6.0833, "event": "order_accepted"}
+{"t": 6.9917, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 7.1917, "event": "command", "tool": "move", "target_m": [0.432, -0.283, 0.116]}
+{"t": 8.5292, "event": "command", "tool": "release", "effort_N": 16.0}
+{"t": 9.5292, "event": "command", "tool": "move", "target_m": [0.432, -0.283, 0.35]}
+{"t": 11.8792, "event": "command", "tool": "move", "target_m": [0.432, -0.283, 0.35]}
+{"t": 12.2542, "event": "command", "tool": "grasp", "effort_N": 16.0}
+{"t": 13.2542, "event": "command", "tool": "move", "target_m": [0.432, -0.283, 0.088]}
+{"t": 15.9, "event": "control_pressed", "control": "submit", "deflection_m": 0.00976, "contact_s": 0.0667}
+{"t": 15.9, "event": "incomplete_assembly_submission"}
+{"t": 16.8042, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 17.0042, "event": "command", "tool": "move", "target_m": [0.432, -0.283, 0.116]}
+{"t": 18.3417, "event": "command", "tool": "release", "effort_N": 16.0}
+{"t": 19.3417, "event": "command", "tool": "move", "target_m": [0.432, -0.283, 0.35]}
+{"t": 21.6917, "event": "trial_end", "completed": false}

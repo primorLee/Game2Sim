@@ -19,21 +19,21 @@ def stills(record,seed,to):
                     restore(w,s,goals)
                     for tag,view,W,H in (("shop","shop",1280,720),("airbox","object",896,504)):
                         buf=w.rgb(W,H,view)
-                        f=f"fixed-{tag}.jpg"
+                        f=f"panda-{tag}.jpg"
                         Image.frombytes("RGBA",(W,H),buf).convert("RGB").save(to/f,quality=89)
                         meta["files"][f]={"t":s['t'],"view":view}
                 for ev,tag in (("hood_opened","hood-open"),("physical_retainer_pulled","retainer-pull")):
-                    fn="fixed-"+tag+".jpg"
+                    fn="panda-"+tag+".jpg"
                     if fn not in meta["files"] and any(e["event"]==ev for e in s["events"]):
                         restore(w,s,goals)
                         Image.frombytes("RGBA",(1280,720),w.rgb(1280,720,"work")).convert("RGB").save(to/fn,quality=89)
                         meta["files"][fn]={"t":s["t"],"view":"work","actual_event":ev}
                 if "lid" in s['held']:
                     restore(w,s,goals)
-                    f="fixed-held-lid.jpg"
+                    f="panda-held-lid.jpg"
                     Image.frombytes("RGBA",(1280,720),w.rgb(1280,720,'work')).convert("RGB").save(to/f,quality=89)
                     meta["files"][f]={"t":s['t'],"view":"work","physically_held":s["held"]}
-                    f="fixed-native-wrist.jpg"
+                    f="panda-native-wrist.jpg"
                     (to/f).write_bytes(base64.b64decode(w.observe()['images_jpeg_base64']['wrist']))
                     meta["files"][f]={"t":s['t'],"view":"wrist","public_api_verbatim_jpeg":True}
                     break

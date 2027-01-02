@@ -9,15 +9,17 @@ class Layout(unittest.TestCase):
 class Physics(unittest.TestCase):
  def test_retainer_physical_guard(self):
   from env.workshop import Workshop
-  from policies.plans import bonnet,retainer
+  from policies.plans import press,bonnet,retainer
   a=Workshop(81)
   try:
+   press(a,"submit");self.assertTrue(a.game.order_accepted)
+   a.move(0.,-.16,.35)
    bonnet(a,True);self.assertTrue(a.mech.open_enough());self.assertTrue(a.hood_opened)
    x,y,z=a.pos(a.lid)
-   a.move(x,y,HOVER);a.move(x,y,z+.034);a.grip(True);a.move(x,y,HOVER)
+   a.move(x,y,.46);a.move(x,y,z+.034);a.grip(True,4.);a.move(x,y,z+.052);a.wait(.15)
    self.assertIsNotNone(a.lid_constraint)
    self.assertLess(a.pos(a.lid)[2],.135)
-   a.grip(False);a.move(x,y,HOVER);retainer(a,"left",True)
+   a.grip(False);a.move(x,y,.46);retainer(a,"left",True)
    self.assertIsNotNone(a.lid_constraint)
    retainer(a,"right",True);self.assertIsNone(a.lid_constraint)
    a.move(x,y,HOVER);a.move(x,y,z+.034);a.grip(True);a.move(x,y,HOVER)
@@ -56,9 +58,11 @@ class Physics(unittest.TestCase):
 
  def test_contact_rate_ceiling(self):
   from env.workshop import Workshop,HARDWARE_SPEED
-  from policies.plans import bonnet,retainer
+  from policies.plans import press,bonnet,retainer
   a=Workshop(81)
   try:
+   press(a,"submit");self.assertTrue(a.game.order_accepted)
+   a.move(0.,-.16,.35)
    bonnet(a,True);retainer(a,"left",True);self.assertFalse(a.game.locked["left"])
    m=a.speed_audit();self.assertGreater(m["measured_solver_ticks_including_settle"],100)
    self.assertEqual(m["beyond_manufacturer_limits_counts"],[0]*9)

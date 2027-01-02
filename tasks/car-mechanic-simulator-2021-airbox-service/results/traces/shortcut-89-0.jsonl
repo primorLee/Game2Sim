@@ -1,9 +1,19 @@
 {"t": 0.0, "event": "command", "tool": "move", "target_m": [0.416, -0.258, 0.35]}
-{"t": 2.5, "event": "command", "tool": "grasp"}
-{"t": 3.5, "event": "command", "tool": "move", "target_m": [0.416, -0.258, 0.081]}
-{"t": 6.2667, "event": "control_pressed", "control": "submit", "deflection_m": 0.00963, "contact_s": 0.0667}
-{"t": 6.2667, "event": "incomplete_assembly_submission"}
-{"t": 7.5625, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 7.7625, "event": "command", "tool": "move", "target_m": [0.416, -0.258, 0.35]}
-{"t": 11.325, "event": "command", "tool": "release"}
-{"t": 12.325, "event": "trial_end", "completed": false}
+{"t": 2.5, "event": "command", "tool": "grasp", "effort_N": 16.0}
+{"t": 3.5, "event": "command", "tool": "move", "target_m": [0.416, -0.258, 0.088]}
+{"t": 6.3167, "event": "control_pressed", "control": "submit", "deflection_m": 0.00963, "contact_s": 0.0667}
+{"t": 6.3167, "event": "order_accepted"}
+{"t": 7.25, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 7.45, "event": "command", "tool": "move", "target_m": [0.416, -0.258, 0.116]}
+{"t": 9.0167, "event": "command", "tool": "release", "effort_N": 16.0}
+{"t": 10.0167, "event": "command", "tool": "move", "target_m": [0.416, -0.258, 0.35]}
+{"t": 12.4083, "event": "command", "tool": "move", "target_m": [0.416, -0.258, 0.35]}
+{"t": 12.7833, "event": "command", "tool": "grasp", "effort_N": 16.0}
+{"t": 13.7833, "event": "command", "tool": "move", "target_m": [0.416, -0.258, 0.088]}
+{"t": 16.6, "event": "control_pressed", "control": "submit", "deflection_m": 0.00975, "contact_s": 0.0667}
+{"t": 16.6, "event": "incomplete_assembly_submission"}
+{"t": 17.5333, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 17.7333, "event": "command", "tool": "move", "target_m": [0.416, -0.258, 0.116]}
+{"t": 19.3, "event": "command", "tool": "release", "effort_N": 16.0}
+{"t": 20.3, "event": "command", "tool": "move", "target_m": [0.416, -0.258, 0.35]}
+{"t": 22.6917, "event": "trial_end", "completed": false}

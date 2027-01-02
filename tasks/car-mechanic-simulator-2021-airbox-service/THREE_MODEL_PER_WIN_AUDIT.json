@@ -1,3031 +1,1763 @@
 {
-  "wins": [
+  "models": [
     {
-      "model_id": "Franka Emika Panda",
-      "runtime_code": "8be217dc3b",
-      "seed": 81,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          38.1667,
-          1.9506599070077164,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          58.3333,
-          0.03804567387414132,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          71.1,
-          0.03806701692625936,
-          0.06666666666666667
-        ],
-        "pin": [
-          171.7667,
-          0.00950454081036798
-        ],
-        "close": [
-          184.4667,
-          0.08313407753868766,
-          0.06666666666666667
-        ],
-        "press": [
-          190.8167,
-          0.00971,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-81-0.jsonl",
-      "file_sha256": "c3c6992070a52fa7b6bc6ca679a008c9f4c1822bb90b636a112b0b7b675d685e",
-      "frames": 3827,
-      "events": 130,
-      "sim_seconds": 190.8167,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "panda-recordings.tar.gz#raw/win-81.jsonl.gz",
-      "raw_record_sha256": "c3c6992070a52fa7b6bc6ca679a008c9f4c1822bb90b636a112b0b7b675d685e",
-      "trace_sha256": "9017607ffa99b74d4c958a9b5d01c48cc6cb8d9bffe2019f4b8c3572762c8135"
+      "source_commit": "540a16657b017193444f96066a1568c65475edc5",
+      "task_folder": "tasks/car-mechanic-simulator-2021-airbox-service",
+      "exact_runtime": "62a50ed2db",
+      "actual_solver_ticks": 3462245,
+      "actual_rows": 64,
+      "wins": {
+        "win-81.jsonl.gz": {
+          "file": "win-81.jsonl.gz",
+          "frames": 6243,
+          "sha256": "17947f7b61273a77097ac14bc5e585e55e6c2132b7b9b6f3861afe95080298f1",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-82.jsonl.gz": {
+          "file": "win-82.jsonl.gz",
+          "frames": 6216,
+          "sha256": "26499de500a4c2ae0df7810b8894eab707227bdf802cb09131e73bb461ddaadf",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-83.jsonl.gz": {
+          "file": "win-83.jsonl.gz",
+          "frames": 5943,
+          "sha256": "cd5443fd32432b3d42d122b01f20ab12b61203b47ed4199b3764ab1f36e3bfa1",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-84.jsonl.gz": {
+          "file": "win-84.jsonl.gz",
+          "frames": 6204,
+          "sha256": "488493e58b9943f40587eed3e0bc41b53250adfc3057c1e45a2384037c578356",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-85.jsonl.gz": {
+          "file": "win-85.jsonl.gz",
+          "frames": 5721,
+          "sha256": "6ce4b580829d14a3c898c016024d03d74f168fec391b0dbcf4b4904b0b0d7f4c",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-86.jsonl.gz": {
+          "file": "win-86.jsonl.gz",
+          "frames": 5112,
+          "sha256": "562107602b9b331df014037c6ee3103f31245330153c731dc5b1450851c2c360",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-87.jsonl.gz": {
+          "file": "win-87.jsonl.gz",
+          "frames": 6062,
+          "sha256": "e10de020b064b7b95db0c2f16b3dd2fbb6af17e7c2169c83b770e5978120cf60",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-88.jsonl.gz": {
+          "file": "win-88.jsonl.gz",
+          "frames": 5733,
+          "sha256": "46130fa1f981047569f017a7b63c20918a0271998308d6ca2cf16698825e010b",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-89.jsonl.gz": {
+          "file": "win-89.jsonl.gz",
+          "frames": 5734,
+          "sha256": "e12e8948fecc03771115b4d15f55bf1fa631e4ac15d5c749151a7728b5ad8e4e",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-90.jsonl.gz": {
+          "file": "win-90.jsonl.gz",
+          "frames": 6096,
+          "sha256": "1a6e95e505d3461ed7b8c6c92a8fc72634008ff01b32471a20d1a85026376da1",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-91.jsonl.gz": {
+          "file": "win-91.jsonl.gz",
+          "frames": 5629,
+          "sha256": "68d7618697771bd4e6b58ca46e252ef081506868df10a68b9be7bd69c99acf50",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-92.jsonl.gz": {
+          "file": "win-92.jsonl.gz",
+          "frames": 6256,
+          "sha256": "111c06fc894a163841e57ad50c2aaf593300938d106ea9acd2b3c998771da4e4",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-93.jsonl.gz": {
+          "file": "win-93.jsonl.gz",
+          "frames": 5345,
+          "sha256": "558360cf0831f6f5d408666c93cfac1548ff5e18a6968d96bc24f997edd5700e",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-94.jsonl.gz": {
+          "file": "win-94.jsonl.gz",
+          "frames": 5441,
+          "sha256": "17853b21aa56ae02a41c9495a063c3a190c6b99b869978751c9fe834305c180d",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-95.jsonl.gz": {
+          "file": "win-95.jsonl.gz",
+          "frames": 5846,
+          "sha256": "f382767fa5671406888719c23bd4006e617753571e90c1f24d142a871436f260",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-96.jsonl.gz": {
+          "file": "win-96.jsonl.gz",
+          "frames": 5941,
+          "sha256": "9864d780d8a4260728ff69b52fb9c4927acad81df859a0bf27db01c68a9495a0",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        }
+      }
     },
     {
-      "model_id": "Franka Emika Panda",
-      "runtime_code": "8be217dc3b",
-      "seed": 82,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          40.1,
-          1.9703687234920568,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          59.6167,
-          0.03805734856044755,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          72.4833,
-          0.03801820575654312,
-          0.06666666666666667
-        ],
-        "pin": [
-          172.9667,
-          0.009771921830973135
-        ],
-        "close": [
-          185.5,
-          0.0830775601506423,
-          0.06666666666666667
-        ],
-        "press": [
-          191.7333,
-          0.00963,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-82-0.jsonl",
-      "file_sha256": "a16b731cfa0770de990974de01b39087fc5ff72c28ff5b7f772b8bbd94a5258a",
-      "frames": 3845,
-      "events": 131,
-      "sim_seconds": 191.7333,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "panda-recordings.tar.gz#raw/win-82.jsonl.gz",
-      "raw_record_sha256": "a16b731cfa0770de990974de01b39087fc5ff72c28ff5b7f772b8bbd94a5258a",
-      "trace_sha256": "dd3e9f930c7f004e3de9a2db81bcbc6e68af9e6dc32782d74e9dfc9fff6ce9fe"
+      "source_commit": "960d7d9f6a0b2272827095d396676a41284b7232",
+      "task_folder": "tasks/car-mechanic-simulator-2021-airbox-service-iiwa",
+      "exact_runtime": "3c7a4a7c64",
+      "actual_solver_ticks": 2939364,
+      "actual_rows": 64,
+      "wins": {
+        "win-81.jsonl.gz": {
+          "file": "win-81.jsonl.gz",
+          "frames": 4797,
+          "sha256": "b4a548c2d3b77589258f57fa51960cd95ad592f0dd2f71847ce3644bac27bbc6",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-82.jsonl.gz": {
+          "file": "win-82.jsonl.gz",
+          "frames": 4947,
+          "sha256": "0f7813a1b423e6e0f0d546f6020cdd518dcf6ec73cc0711178512002892ca56b",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-83.jsonl.gz": {
+          "file": "win-83.jsonl.gz",
+          "frames": 4874,
+          "sha256": "dba27ecef9287ab62c108813ac8010b8faea851dd389f3e24ea0b12fcc489f14",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-84.jsonl.gz": {
+          "file": "win-84.jsonl.gz",
+          "frames": 4847,
+          "sha256": "458bc5b1389c6867111bbb51d09cb363241941a8f2cdb9ff0480d71e0a92c650",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-85.jsonl.gz": {
+          "file": "win-85.jsonl.gz",
+          "frames": 4893,
+          "sha256": "494b93eac804241caf842799fa9c1ef987b5355cd55f0299fe5cde24c1a7fb6d",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-86.jsonl.gz": {
+          "file": "win-86.jsonl.gz",
+          "frames": 4925,
+          "sha256": "eddf21f2c8749fe1e035c5d6a9f9f3b209ceb38dd19171c36916ffec15f9db2f",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-87.jsonl.gz": {
+          "file": "win-87.jsonl.gz",
+          "frames": 4887,
+          "sha256": "8691cf69cc198a668e0070a34a42949049bdb1d645fb5c55a8eb0753f1ac69a3",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-88.jsonl.gz": {
+          "file": "win-88.jsonl.gz",
+          "frames": 4887,
+          "sha256": "2dbb82d88caf378a696e9287e2c8ad8a60582867f6db00b3b42f66f251b25226",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-89.jsonl.gz": {
+          "file": "win-89.jsonl.gz",
+          "frames": 5288,
+          "sha256": "494a784e8e874fee45b4b125ae9d2f5a9897c839af68ee03b5c2411c9e801341",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-90.jsonl.gz": {
+          "file": "win-90.jsonl.gz",
+          "frames": 4919,
+          "sha256": "e1c3f533f2cceeb4206abd36462f3e40446e3751f7633b4cb074096f137f029d",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-91.jsonl.gz": {
+          "file": "win-91.jsonl.gz",
+          "frames": 4916,
+          "sha256": "5691c16ed1bacd45a8626562a86f88574d2f984e89c330fff6aba62f80efec1c",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-92.jsonl.gz": {
+          "file": "win-92.jsonl.gz",
+          "frames": 4921,
+          "sha256": "dca96eed1fca34ebae0bb2ae1073daa09a569b492e2afb8e7535191d5b530c89",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-93.jsonl.gz": {
+          "file": "win-93.jsonl.gz",
+          "frames": 4860,
+          "sha256": "85295f2660d4a0747ab8fbfc827b50ef481940178efe4a88de9d86c114fc1348",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-94.jsonl.gz": {
+          "file": "win-94.jsonl.gz",
+          "frames": 4945,
+          "sha256": "2f7777a8b41eeb26e06164d04c629eb8537c2041701656a7c96d51b0b4d3372b",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-95.jsonl.gz": {
+          "file": "win-95.jsonl.gz",
+          "frames": 4821,
+          "sha256": "7110fbf28517973e181b15dee28c67dd76161cd402502695ab3cc4c7c8945979",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-96.jsonl.gz": {
+          "file": "win-96.jsonl.gz",
+          "frames": 4886,
+          "sha256": "ec1fa50da902c464dbfecec490c2a3c6743831c2f98bdd4f9b5bfad1d52a55b8",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        }
+      }
     },
     {
-      "model_id": "Franka Emika Panda",
-      "runtime_code": "8be217dc3b",
-      "seed": 83,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          38.8,
-          1.961991147245593,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          58.7333,
-          0.038095765506327595,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          71.6833,
-          0.038017498243380854,
-          0.06666666666666667
-        ],
-        "pin": [
-          191.6,
-          0.009710823904955231
-        ],
-        "close": [
-          204.5,
-          0.08305797320958992,
-          0.06666666666666667
-        ],
-        "press": [
-          210.35,
-          0.00954,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-83-0.jsonl",
-      "file_sha256": "051f8dddfa1d56c20cde0796ae76381a05a5cb1905a0a584b38fd29ded830bf1",
-      "frames": 4216,
-      "events": 160,
-      "sim_seconds": 210.35,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "panda-recordings.tar.gz#raw/win-83.jsonl.gz",
-      "raw_record_sha256": "051f8dddfa1d56c20cde0796ae76381a05a5cb1905a0a584b38fd29ded830bf1",
-      "trace_sha256": "3c387db765828d35f6e542ad6ad1a4b9ddc288811e1cd6d4c01614e2ed80cd80"
-    },
-    {
-      "model_id": "Franka Emika Panda",
-      "runtime_code": "8be217dc3b",
-      "seed": 84,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          34.45,
-          1.94392834077856,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          54.8167,
-          0.03812677845090819,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          67.7333,
-          0.03802548390965304,
-          0.06666666666666667
-        ],
-        "pin": [
-          169.75,
-          0.009667058530152883
-        ],
-        "close": [
-          182.5,
-          0.08311433281050809,
-          0.06666666666666667
-        ],
-        "press": [
-          188.5833,
-          0.00999,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-84-0.jsonl",
-      "file_sha256": "c202aab9aeb0277f2af3845559fc9c6f3ec5bfaa40ce06db4d6cc6ab78ba2920",
-      "frames": 3780,
-      "events": 127,
-      "sim_seconds": 188.5833,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "panda-recordings.tar.gz#raw/win-84.jsonl.gz",
-      "raw_record_sha256": "c202aab9aeb0277f2af3845559fc9c6f3ec5bfaa40ce06db4d6cc6ab78ba2920",
-      "trace_sha256": "6ac4b54a572e700e519fa886bcfc30e8912126889da1484314e25af3d1ba8b76"
-    },
-    {
-      "model_id": "Franka Emika Panda",
-      "runtime_code": "8be217dc3b",
-      "seed": 85,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          38.7833,
-          1.9665447091766273,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          58.6667,
-          0.03807668146051942,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          71.3833,
-          0.03801754100011036,
-          0.06666666666666667
-        ],
-        "pin": [
-          171.0667,
-          0.009587039913222316
-        ],
-        "close": [
-          183.6667,
-          0.08280620005188698,
-          0.06666666666666667
-        ],
-        "press": [
-          189.95,
-          0.00952,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-85-0.jsonl",
-      "file_sha256": "c7e002b023bfe910a821eb3edccab435c609e89112397ccb8eb79e53ae87e900",
-      "frames": 3810,
-      "events": 130,
-      "sim_seconds": 189.95,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "panda-recordings.tar.gz#raw/win-85.jsonl.gz",
-      "raw_record_sha256": "c7e002b023bfe910a821eb3edccab435c609e89112397ccb8eb79e53ae87e900",
-      "trace_sha256": "cb0563e0220edd745c831403b428eaab2a698c7b139ba31619ff2b1d7a12c987"
-    },
-    {
-      "model_id": "Franka Emika Panda",
-      "runtime_code": "8be217dc3b",
-      "seed": 86,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          40.4667,
-          1.9761207370674803,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          59.7333,
-          0.03805865356555033,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          72.5667,
-          0.038023597760942524,
-          0.06666666666666667
-        ],
-        "pin": [
-          174.6333,
-          0.013482737433929054
-        ],
-        "close": [
-          186.8167,
-          0.08281523696060139,
-          0.06666666666666667
-        ],
-        "press": [
-          192.9833,
-          0.01012,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-86-0.jsonl",
-      "file_sha256": "a869ad7dede7da88c8b0e397f83b25aa27e8822f69288b9d71ad3b86292b5bc1",
-      "frames": 3872,
-      "events": 130,
-      "sim_seconds": 192.9833,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "panda-recordings.tar.gz#raw/win-86.jsonl.gz",
-      "raw_record_sha256": "a869ad7dede7da88c8b0e397f83b25aa27e8822f69288b9d71ad3b86292b5bc1",
-      "trace_sha256": "02bab63d73cd014cc9b9dc90e5b62360f630d8a5dd4bb9c2ea5b6f7e43634690"
-    },
-    {
-      "model_id": "Franka Emika Panda",
-      "runtime_code": "8be217dc3b",
-      "seed": 87,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          36.6,
-          1.943164821710901,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          52.55,
-          0.03808126006671064,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          66.7,
-          0.03802396759796139,
-          0.06666666666666667
-        ],
-        "pin": [
-          167.65,
-          0.00949763527772542
-        ],
-        "close": [
-          180.1833,
-          0.08297109674447448,
-          0.06666666666666667
-        ],
-        "press": [
-          186.55,
-          0.00962,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-87-0.jsonl",
-      "file_sha256": "4a391b886451f158ca9d585c4b114606ecdec9d463166fb5a0b8c16e3ba1178a",
-      "frames": 3738,
-      "events": 127,
-      "sim_seconds": 186.55,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "panda-recordings.tar.gz#raw/win-87.jsonl.gz",
-      "raw_record_sha256": "4a391b886451f158ca9d585c4b114606ecdec9d463166fb5a0b8c16e3ba1178a",
-      "trace_sha256": "90d1d17ba0c7cda297bca12828fff1894fe3efc7811b45f314df9311745573f3"
-    },
-    {
-      "model_id": "Franka Emika Panda",
-      "runtime_code": "8be217dc3b",
-      "seed": 88,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          36.7833,
-          1.9428565678326295,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          51.8167,
-          0.03805176020674028,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          64.5167,
-          0.038024088184238046,
-          0.06666666666666667
-        ],
-        "pin": [
-          166.5667,
-          0.009554467260598677
-        ],
-        "close": [
-          179.0667,
-          0.08272553922658266,
-          0.06666666666666667
-        ],
-        "press": [
-          185.3667,
-          0.01006,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-88-0.jsonl",
-      "file_sha256": "3d1d2d42a936511503ac1a06fc3884e41b17c0e96f5a2538281e92e650e9ac6b",
-      "frames": 3720,
-      "events": 127,
-      "sim_seconds": 185.3667,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "panda-recordings.tar.gz#raw/win-88.jsonl.gz",
-      "raw_record_sha256": "3d1d2d42a936511503ac1a06fc3884e41b17c0e96f5a2538281e92e650e9ac6b",
-      "trace_sha256": "0a4d41715f7922a6fa366e03910848a8314555546e710d66824952ebb3371ff9"
-    },
-    {
-      "model_id": "Franka Emika Panda",
-      "runtime_code": "8be217dc3b",
-      "seed": 89,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          38.8667,
-          1.9563116593233418,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          59.7333,
-          0.03800916763075288,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          74.1,
-          0.038023694817995425,
-          0.06666666666666667
-        ],
-        "pin": [
-          173.5333,
-          0.009452758690159315
-        ],
-        "close": [
-          186.1333,
-          0.08296893401480632,
-          0.06666666666666667
-        ],
-        "press": [
-          192.6167,
-          0.0098,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-89-0.jsonl",
-      "file_sha256": "d6d7f963a1d900e3becdea8d31de2dc0f536be53b43f0ab4069e6a3285ac8862",
-      "frames": 3861,
-      "events": 130,
-      "sim_seconds": 192.6167,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "panda-recordings.tar.gz#raw/win-89.jsonl.gz",
-      "raw_record_sha256": "d6d7f963a1d900e3becdea8d31de2dc0f536be53b43f0ab4069e6a3285ac8862",
-      "trace_sha256": "7c50079060d62cb7eaabf1e33845f1b1bbff015113f54d6b7b08dc13989ed80f"
-    },
-    {
-      "model_id": "Franka Emika Panda",
-      "runtime_code": "8be217dc3b",
-      "seed": 90,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          36.5667,
-          1.9431216805766105,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          52.7333,
-          0.03807533455194609,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          66.8333,
-          0.038055462679560975,
-          0.06666666666666667
-        ],
-        "pin": [
-          168.4,
-          0.009566804166465872
-        ],
-        "close": [
-          180.9167,
-          0.08284954388921546,
-          0.06666666666666667
-        ],
-        "press": [
-          187.4167,
-          0.00964,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-90-0.jsonl",
-      "file_sha256": "fd42b292e741fc319cf2eff87187f959c8d3d4dd12531fb6cc8a5cd68fbc4a00",
-      "frames": 3761,
-      "events": 127,
-      "sim_seconds": 187.4167,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "panda-recordings.tar.gz#raw/win-90.jsonl.gz",
-      "raw_record_sha256": "fd42b292e741fc319cf2eff87187f959c8d3d4dd12531fb6cc8a5cd68fbc4a00",
-      "trace_sha256": "6656dbf0c250db25753d6bf65384c7164dfda7de9fca213fe883d8e260da6325"
-    },
-    {
-      "model_id": "Franka Emika Panda",
-      "runtime_code": "8be217dc3b",
-      "seed": 91,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          36.6667,
-          1.943089362193421,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          52.5,
-          0.038104486154593095,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          66.6,
-          0.038025356291604535,
-          0.06666666666666667
-        ],
-        "pin": [
-          167.0667,
-          0.009487989245824875
-        ],
-        "close": [
-          179.6,
-          0.08303517809484855,
-          0.06666666666666667
-        ],
-        "press": [
-          186.1333,
-          0.00957,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-91-0.jsonl",
-      "file_sha256": "c73c0a4b9ccebc47bee7c1416bfa3d68591ac78c0118f411afe6a4156885a800",
-      "frames": 3730,
-      "events": 127,
-      "sim_seconds": 186.1333,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "panda-recordings.tar.gz#raw/win-91.jsonl.gz",
-      "raw_record_sha256": "c73c0a4b9ccebc47bee7c1416bfa3d68591ac78c0118f411afe6a4156885a800",
-      "trace_sha256": "6778166c0c31093395c3d74bdb151912a01336501e8b5cd938c8514310f501be"
-    },
-    {
-      "model_id": "Franka Emika Panda",
-      "runtime_code": "8be217dc3b",
-      "seed": 92,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          38.2333,
-          1.9546041096764324,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          58.2667,
-          0.03805016383446189,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          71.0333,
-          0.03802386747157271,
-          0.06666666666666667
-        ],
-        "pin": [
-          171.4167,
-          0.009773666938016349
-        ],
-        "close": [
-          184.0,
-          0.08320671074189966,
-          0.06666666666666667
-        ],
-        "press": [
-          190.2667,
-          0.00949,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-92-0.jsonl",
-      "file_sha256": "7d18447906d6cafafe76558557fd618f0f603de9627627dfa9d6b770577a0e98",
-      "frames": 3818,
-      "events": 130,
-      "sim_seconds": 190.2667,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "panda-recordings.tar.gz#raw/win-92.jsonl.gz",
-      "raw_record_sha256": "7d18447906d6cafafe76558557fd618f0f603de9627627dfa9d6b770577a0e98",
-      "trace_sha256": "21577b89116dbadba346c828cfafeee7616120b3d36a899fb7970c0fbb134291"
-    },
-    {
-      "model_id": "Franka Emika Panda",
-      "runtime_code": "8be217dc3b",
-      "seed": 93,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          39.3667,
-          1.9456658775874638,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          59.6667,
-          0.03804975978563058,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          73.9667,
-          0.037571701081463856,
-          0.06666666666666667
-        ],
-        "pin": [
-          175.6833,
-          0.009580155721100297
-        ],
-        "close": [
-          188.0667,
-          0.08301993659711115,
-          0.06666666666666667
-        ],
-        "press": [
-          194.2333,
-          0.0098,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-93-0.jsonl",
-      "file_sha256": "6166a0c13b619ce90a11ef82b9670304848df8ec332786c99623bf04ae17f4b0",
-      "frames": 3897,
-      "events": 128,
-      "sim_seconds": 194.2333,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "panda-recordings.tar.gz#raw/win-93.jsonl.gz",
-      "raw_record_sha256": "6166a0c13b619ce90a11ef82b9670304848df8ec332786c99623bf04ae17f4b0",
-      "trace_sha256": "a439825473d448ac531be8e7e85deea192203f2124ed29fb314458bd2d2d76b0"
-    },
-    {
-      "model_id": "Franka Emika Panda",
-      "runtime_code": "8be217dc3b",
-      "seed": 94,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          38.8833,
-          1.98199068573076,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          58.1333,
-          0.03805842745235627,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          70.9833,
-          0.03802508717852216,
-          0.06666666666666667
-        ],
-        "pin": [
-          171.55,
-          0.011236584135379963
-        ],
-        "close": [
-          184.0333,
-          0.08276978559870378,
-          0.06666666666666667
-        ],
-        "press": [
-          190.35,
-          0.00989,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-94-0.jsonl",
-      "file_sha256": "59f1f78cef95f8e31bf8efaf9a312125da32b21836b9ba059449367161cf0f19",
-      "frames": 3817,
-      "events": 130,
-      "sim_seconds": 190.35,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "panda-recordings.tar.gz#raw/win-94.jsonl.gz",
-      "raw_record_sha256": "59f1f78cef95f8e31bf8efaf9a312125da32b21836b9ba059449367161cf0f19",
-      "trace_sha256": "7ee4364533eb5e7341058b2962ae857da164f944840e528151788488b1461ce4"
-    },
-    {
-      "model_id": "Franka Emika Panda",
-      "runtime_code": "8be217dc3b",
-      "seed": 95,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          39.4,
-          1.9468089689177441,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          59.7,
-          0.038052781497937484,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          74.2333,
-          0.03806112189084892,
-          0.06666666666666667
-        ],
-        "pin": [
-          172.75,
-          0.011536016296254193
-        ],
-        "close": [
-          185.2333,
-          0.08264923914090047,
-          0.06666666666666667
-        ],
-        "press": [
-          191.4833,
-          0.00983,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-95-0.jsonl",
-      "file_sha256": "1d7e8fbfbcbd0f938d561ccea4b8886cf942ca52b7025f860ca88130b37a3992",
-      "frames": 3837,
-      "events": 128,
-      "sim_seconds": 191.4833,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "panda-recordings.tar.gz#raw/win-95.jsonl.gz",
-      "raw_record_sha256": "1d7e8fbfbcbd0f938d561ccea4b8886cf942ca52b7025f860ca88130b37a3992",
-      "trace_sha256": "2719fe9a631f48fa111cb44fb1149870304bba053b2841bd312a5cc4502abe16"
-    },
-    {
-      "model_id": "Franka Emika Panda",
-      "runtime_code": "8be217dc3b",
-      "seed": 96,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          36.1333,
-          1.9597780678614056,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          55.55,
-          0.03817608469793256,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          68.4167,
-          0.03801502809619864,
-          0.06666666666666667
-        ],
-        "pin": [
-          187.4333,
-          0.009437005858854585
-        ],
-        "close": [
-          200.3667,
-          0.08291836273990186,
-          0.06666666666666667
-        ],
-        "press": [
-          206.3167,
-          0.00951,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-96-0.jsonl",
-      "file_sha256": "930b3769f316e9111bc25fda2aed7f7f07c7b336c921d4fce2c6452757ffc95f",
-      "frames": 4136,
-      "events": 158,
-      "sim_seconds": 206.3167,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "panda-recordings.tar.gz#raw/win-96.jsonl.gz",
-      "raw_record_sha256": "930b3769f316e9111bc25fda2aed7f7f07c7b336c921d4fce2c6452757ffc95f",
-      "trace_sha256": "f3c0e0f519f0ea8feba81ce1fc92f42b5167fda8cc6d76c34b0ba21c343d2bec"
-    },
-    {
-      "model_id": "UFACTORY xArm6",
-      "runtime_code": "3a2a1318cf",
-      "seed": 81,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          32.7,
-          1.950804325147942,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          63.0,
-          0.03805626784859507,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          77.0167,
-          0.03815257161783643,
-          0.06666666666666667
-        ],
-        "pin": [
-          195.8,
-          0.008896542113462578
-        ],
-        "close": [
-          211.65,
-          0.08302820068444237,
-          0.06666666666666667
-        ],
-        "press": [
-          217.2333,
-          0.01304,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-81-0.jsonl",
-      "file_sha256": "30e48014970012da74c578eafe723904112fecf692793808f21b2e596f8a99e7",
-      "frames": 4353,
-      "events": 147,
-      "sim_seconds": 217.2333,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "xarm6-recordings.tar.gz#raw/win-81.jsonl.gz",
-      "raw_record_sha256": "30e48014970012da74c578eafe723904112fecf692793808f21b2e596f8a99e7",
-      "trace_sha256": "8cb8ca8fd4899ff4b24c1355d2051d8e1a7818fcb7becc5cb830a6b95bad31d0"
-    },
-    {
-      "model_id": "UFACTORY xArm6",
-      "runtime_code": "3a2a1318cf",
-      "seed": 82,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          29.0833,
-          1.9457337831166301,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          58.55,
-          0.03783846471079098,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          72.5667,
-          0.03818772045758068,
-          0.06666666666666667
-        ],
-        "pin": [
-          188.0167,
-          0.00880109125650091
-        ],
-        "close": [
-          203.9833,
-          0.08298857491047842,
-          0.06666666666666667
-        ],
-        "press": [
-          209.6167,
-          0.01407,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-82-0.jsonl",
-      "file_sha256": "f9f954f1e8a8a51260b0e5c3db1ccdcf0cebff6e2300b62213bd5176d70fdd8a",
-      "frames": 4204,
-      "events": 144,
-      "sim_seconds": 209.6167,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "xarm6-recordings.tar.gz#raw/win-82.jsonl.gz",
-      "raw_record_sha256": "f9f954f1e8a8a51260b0e5c3db1ccdcf0cebff6e2300b62213bd5176d70fdd8a",
-      "trace_sha256": "d4c3b48d329103e9fec047cbfde83dd1f413fe0a62efc98a83d4e6c2a622fb22"
-    },
-    {
-      "model_id": "UFACTORY xArm6",
-      "runtime_code": "3a2a1318cf",
-      "seed": 83,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          30.3,
-          1.9481893051111576,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          63.3667,
-          0.0380908096012061,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          77.4667,
-          0.03804454712553377,
-          0.06666666666666667
-        ],
-        "pin": [
-          194.6833,
-          0.00884138892893472
-        ],
-        "close": [
-          210.6833,
-          0.0831961235699832,
-          0.06666666666666667
-        ],
-        "press": [
-          215.2833,
-          0.00895,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-83-0.jsonl",
-      "file_sha256": "8aaa5200411a75d61e25d47b0da69cb387afe87aaa477188d476f68365029fc2",
-      "frames": 4313,
-      "events": 146,
-      "sim_seconds": 215.2833,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "xarm6-recordings.tar.gz#raw/win-83.jsonl.gz",
-      "raw_record_sha256": "8aaa5200411a75d61e25d47b0da69cb387afe87aaa477188d476f68365029fc2",
-      "trace_sha256": "e2cc8de2ccee392c46b4eb8779931be7588c543330a73dbfe9678adbd25025a4"
-    },
-    {
-      "model_id": "UFACTORY xArm6",
-      "runtime_code": "3a2a1318cf",
-      "seed": 84,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          32.5833,
-          1.9471289946978279,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          54.95,
-          0.038285166243139386,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          69.0333,
-          0.03810810964974921,
-          0.06666666666666667
-        ],
-        "pin": [
-          188.0667,
-          0.008908707082649885
-        ],
-        "close": [
-          204.0167,
-          0.08276250508769575,
-          0.06666666666666667
-        ],
-        "press": [
-          209.6,
-          0.01296,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-84-0.jsonl",
-      "file_sha256": "aa3f874e99c7efec077caa0724c066b5aa8bb8a983ff35d47c22db08c32e324a",
-      "frames": 4203,
-      "events": 149,
-      "sim_seconds": 209.6,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "xarm6-recordings.tar.gz#raw/win-84.jsonl.gz",
-      "raw_record_sha256": "aa3f874e99c7efec077caa0724c066b5aa8bb8a983ff35d47c22db08c32e324a",
-      "trace_sha256": "b44a9b6c352e19ad8e5fa2c13bf793baf6677ec14b9dd32ea68b1518e5cc6d99"
-    },
-    {
-      "model_id": "UFACTORY xArm6",
-      "runtime_code": "3a2a1318cf",
-      "seed": 85,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          28.9,
-          1.9461269637338876,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          60.1833,
-          0.03800744285307873,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          74.2333,
-          0.03808880301396371,
-          0.06666666666666667
-        ],
-        "pin": [
-          189.2833,
-          0.008874100675925766
-        ],
-        "close": [
-          205.3,
-          0.0829654476610029,
-          0.06666666666666667
-        ],
-        "press": [
-          209.8333,
-          0.00902,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-85-0.jsonl",
-      "file_sha256": "5320fa487ec8d0a1159479d98fbb16c616e715f2818c99ed02178de87da4def3",
-      "frames": 4207,
-      "events": 144,
-      "sim_seconds": 209.8333,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "xarm6-recordings.tar.gz#raw/win-85.jsonl.gz",
-      "raw_record_sha256": "5320fa487ec8d0a1159479d98fbb16c616e715f2818c99ed02178de87da4def3",
-      "trace_sha256": "35883a573d87d0a6ea619fe72374709a30a29552fa12320dff80805185a53572"
-    },
-    {
-      "model_id": "UFACTORY xArm6",
-      "runtime_code": "3a2a1318cf",
-      "seed": 86,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          37.85,
-          1.9462900079697754,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          59.7,
-          0.037264658099962926,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          74.0833,
-          0.038030224612690226,
-          0.06666666666666667
-        ],
-        "pin": [
-          193.2833,
-          0.008918780084940363
-        ],
-        "close": [
-          209.1833,
-          0.08277835594879207,
-          0.06666666666666667
-        ],
-        "press": [
-          214.5333,
-          0.01457,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-86-0.jsonl",
-      "file_sha256": "0ac922edca219c95883c7e94a730018b4d28f894542ff0bee3469eba8fc2d5c1",
-      "frames": 4299,
-      "events": 147,
-      "sim_seconds": 214.5333,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "xarm6-recordings.tar.gz#raw/win-86.jsonl.gz",
-      "raw_record_sha256": "0ac922edca219c95883c7e94a730018b4d28f894542ff0bee3469eba8fc2d5c1",
-      "trace_sha256": "1b8653a8cc2398baddb11d4f1005273092cf80e7b756c3cd7105788416b71b69"
-    },
-    {
-      "model_id": "UFACTORY xArm6",
-      "runtime_code": "3a2a1318cf",
-      "seed": 87,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          29.25,
-          1.9452801577779335,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          60.9333,
-          0.03717701880014055,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          75.2167,
-          0.038155496822740415,
-          0.06666666666666667
-        ],
-        "pin": [
-          188.7833,
-          0.008812006643566019
-        ],
-        "close": [
-          204.6667,
-          0.08315959001832654,
-          0.06666666666666667
-        ],
-        "press": [
-          210.3333,
-          0.01406,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-87-0.jsonl",
-      "file_sha256": "a7602dc35133ec56e56681e85d365174e680e457724853b14aaf3a3508bc01ac",
-      "frames": 4218,
-      "events": 144,
-      "sim_seconds": 210.3333,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "xarm6-recordings.tar.gz#raw/win-87.jsonl.gz",
-      "raw_record_sha256": "a7602dc35133ec56e56681e85d365174e680e457724853b14aaf3a3508bc01ac",
-      "trace_sha256": "cfd2939eeb09df9554ac2715fad24d3300634f4770bb4bd861a5ad800de7fc2a"
-    },
-    {
-      "model_id": "UFACTORY xArm6",
-      "runtime_code": "3a2a1318cf",
-      "seed": 88,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          32.2667,
-          1.9457040711647315,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          65.7167,
-          0.037345470565024484,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          80.0167,
-          0.03812961359335958,
-          0.06666666666666667
-        ],
-        "pin": [
-          196.4833,
-          0.008875640807673509
-        ],
-        "close": [
-          212.3667,
-          0.08274261836850809,
-          0.06666666666666667
-        ],
-        "press": [
-          216.8833,
-          0.00898,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-88-0.jsonl",
-      "file_sha256": "7df580420eab9c6aade508e68f1a62c34bc8c35a68e9716cc40bc7ec2adf0c9c",
-      "frames": 4348,
-      "events": 147,
-      "sim_seconds": 216.8833,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "xarm6-recordings.tar.gz#raw/win-88.jsonl.gz",
-      "raw_record_sha256": "7df580420eab9c6aade508e68f1a62c34bc8c35a68e9716cc40bc7ec2adf0c9c",
-      "trace_sha256": "9b3a5a791e824cd3d3a19745dd5f15d910c8f2afd12f3841253c9c5a2813d86d"
-    },
-    {
-      "model_id": "UFACTORY xArm6",
-      "runtime_code": "3a2a1318cf",
-      "seed": 89,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          29.0,
-          1.9449881560774345,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          59.8667,
-          0.038041699596080156,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          73.8833,
-          0.03808825065258882,
-          0.06666666666666667
-        ],
-        "pin": [
-          188.8167,
-          0.008718348944592197
-        ],
-        "close": [
-          204.9333,
-          0.08270753983365421,
-          0.06666666666666667
-        ],
-        "press": [
-          210.3667,
-          0.01081,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-89-0.jsonl",
-      "file_sha256": "1cba509d4ec32d69e3af2b6ecd14fe809a19738c1a499eb184209fa3c2b9b76b",
-      "frames": 4219,
-      "events": 144,
-      "sim_seconds": 210.3667,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "xarm6-recordings.tar.gz#raw/win-89.jsonl.gz",
-      "raw_record_sha256": "1cba509d4ec32d69e3af2b6ecd14fe809a19738c1a499eb184209fa3c2b9b76b",
-      "trace_sha256": "8547c38083ca1274fb935ce73f6a4f647b5d0e43d522e5eafe627d56fc57cab7"
-    },
-    {
-      "model_id": "UFACTORY xArm6",
-      "runtime_code": "3a2a1318cf",
-      "seed": 90,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          34.6167,
-          1.945132004529448,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          66.55,
-          0.03711000797091918,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          80.9333,
-          0.038144528106541856,
-          0.06666666666666667
-        ],
-        "pin": [
-          194.8333,
-          0.008923246736711753
-        ],
-        "close": [
-          210.7167,
-          0.08272277396606872,
-          0.06666666666666667
-        ],
-        "press": [
-          216.35,
-          0.01406,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-90-0.jsonl",
-      "file_sha256": "255a31c57b39e25ef2768dfeeda27a34b10dfcf513295d067b66800910133883",
-      "frames": 4336,
-      "events": 147,
-      "sim_seconds": 216.35,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "xarm6-recordings.tar.gz#raw/win-90.jsonl.gz",
-      "raw_record_sha256": "255a31c57b39e25ef2768dfeeda27a34b10dfcf513295d067b66800910133883",
-      "trace_sha256": "21255470361a211aa716f5e7d90f3989fa4b6d6d419258ab5bb0a296d53125c1"
-    },
-    {
-      "model_id": "UFACTORY xArm6",
-      "runtime_code": "3a2a1318cf",
-      "seed": 91,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          29.25,
-          1.946094516048923,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          61.0667,
-          0.03713438595825241,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          75.3167,
-          0.03814744051883201,
-          0.06666666666666667
-        ],
-        "pin": [
-          190.1667,
-          0.008759882506421606
-        ],
-        "close": [
-          206.0833,
-          0.08267824806756746,
-          0.06666666666666667
-        ],
-        "press": [
-          211.7333,
-          0.01355,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-91-0.jsonl",
-      "file_sha256": "bf1d7e6a6d165b392be9b72d0d3c4b2b29e80c31c10ba2ee4a1404b2fa949cf0",
-      "frames": 4245,
-      "events": 144,
-      "sim_seconds": 211.7333,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "xarm6-recordings.tar.gz#raw/win-91.jsonl.gz",
-      "raw_record_sha256": "bf1d7e6a6d165b392be9b72d0d3c4b2b29e80c31c10ba2ee4a1404b2fa949cf0",
-      "trace_sha256": "04bd913beee98aca3d051dae1699c72a75963ed3e513ca0b6ff40d2d0f8c9772"
-    },
-    {
-      "model_id": "UFACTORY xArm6",
-      "runtime_code": "3a2a1318cf",
-      "seed": 92,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          32.1833,
-          1.9440175098908024,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          56.0167,
-          0.037991647032843585,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          70.0333,
-          0.03819419396652994,
-          0.06666666666666667
-        ],
-        "pin": [
-          188.9667,
-          0.008868098337123195
-        ],
-        "close": [
-          204.8333,
-          0.08309285961327267,
-          0.06666666666666667
-        ],
-        "press": [
-          209.35,
-          0.00908,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-92-0.jsonl",
-      "file_sha256": "e79a8729ac88c5874fd1dccdfad8a2c585ddb1cf6d869700efeb8f43563fd559",
-      "frames": 4197,
-      "events": 145,
-      "sim_seconds": 209.35,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "xarm6-recordings.tar.gz#raw/win-92.jsonl.gz",
-      "raw_record_sha256": "e79a8729ac88c5874fd1dccdfad8a2c585ddb1cf6d869700efeb8f43563fd559",
-      "trace_sha256": "8ed57ff33980de00a840a2f7873e36ca19411995940ba4622008741d43e373ff"
-    },
-    {
-      "model_id": "UFACTORY xArm6",
-      "runtime_code": "3a2a1318cf",
-      "seed": 93,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          32.7833,
-          1.9501018077290762,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          54.1167,
-          0.03801464775257716,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          68.15,
-          0.038113455964062404,
-          0.06666666666666667
-        ],
-        "pin": [
-          186.35,
-          0.008840157466310035
-        ],
-        "close": [
-          202.2333,
-          0.08287525059808831,
-          0.06666666666666667
-        ],
-        "press": [
-          207.7167,
-          0.01403,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-93-0.jsonl",
-      "file_sha256": "8e659edfff0d800ddd3e7e2631f886c5cf97d7153f0549a10435bd118dc29588",
-      "frames": 4166,
-      "events": 147,
-      "sim_seconds": 207.7167,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "xarm6-recordings.tar.gz#raw/win-93.jsonl.gz",
-      "raw_record_sha256": "8e659edfff0d800ddd3e7e2631f886c5cf97d7153f0549a10435bd118dc29588",
-      "trace_sha256": "5b0d8b4ee159c276d370848968375cc2f46aabbc32f9782983f77c307220ba7e"
-    },
-    {
-      "model_id": "UFACTORY xArm6",
-      "runtime_code": "3a2a1318cf",
-      "seed": 94,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          33.4833,
-          1.950159016567749,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          63.9,
-          0.037286633256237454,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          78.1667,
-          0.0381038532422218,
-          0.06666666666666667
-        ],
-        "pin": [
-          260.7167,
-          0.00881886722762246
-        ],
-        "close": [
-          276.6167,
-          0.08302636429547113,
-          0.06666666666666667
-        ],
-        "press": [
-          282.1167,
-          0.01354,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-94-0.jsonl",
-      "file_sha256": "940a2b0aa1cef991ef986aafa40da2da8b98f79e92f97b65d0f93cf4238fb8d1",
-      "frames": 5655,
-      "events": 172,
-      "sim_seconds": 282.1167,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "xarm6-recordings.tar.gz#raw/win-94.jsonl.gz",
-      "raw_record_sha256": "940a2b0aa1cef991ef986aafa40da2da8b98f79e92f97b65d0f93cf4238fb8d1",
-      "trace_sha256": "dd07c3cfb917261e6f071c0c0fcd94e63a02b2905f419b1a4b0d8d66e69a4bfc"
-    },
-    {
-      "model_id": "UFACTORY xArm6",
-      "runtime_code": "3a2a1318cf",
-      "seed": 95,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          33.0667,
-          1.9458452661083043,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          66.4,
-          0.03801123274741987,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          80.2167,
-          0.03813814297768138,
-          0.06666666666666667
-        ],
-        "pin": [
-          198.4833,
-          0.008914130816976626
-        ],
-        "close": [
-          214.3,
-          0.08306990809611169,
-          0.06666666666666667
-        ],
-        "press": [
-          219.9167,
-          0.01406,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-95-0.jsonl",
-      "file_sha256": "08e3f80bbb5829c4d6f91c512175121768f84b70cbdfe3ef327b534c5a8d56f0",
-      "frames": 4408,
-      "events": 150,
-      "sim_seconds": 219.9167,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "xarm6-recordings.tar.gz#raw/win-95.jsonl.gz",
-      "raw_record_sha256": "08e3f80bbb5829c4d6f91c512175121768f84b70cbdfe3ef327b534c5a8d56f0",
-      "trace_sha256": "f53a84dcb7f2e016e3c94cb69deff75c308cec8a6d2a7645f683bf02bd6d2d40"
-    },
-    {
-      "model_id": "UFACTORY xArm6",
-      "runtime_code": "3a2a1318cf",
-      "seed": 96,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          32.6167,
-          1.9474772089795667,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          64.1,
-          0.038060214883953565,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          78.15,
-          0.03804253238729646,
-          0.06666666666666667
-        ],
-        "pin": [
-          195.3167,
-          0.008757008450277121
-        ],
-        "close": [
-          211.4,
-          0.08291354094466126,
-          0.06666666666666667
-        ],
-        "press": [
-          217.0,
-          0.01365,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-96-0.jsonl",
-      "file_sha256": "072ac9a29d01b87d8b50df75d1c5b84109fbc962b1f9649b52dbfa1cba3da3a7",
-      "frames": 4349,
-      "events": 145,
-      "sim_seconds": 217.0,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "xarm6-recordings.tar.gz#raw/win-96.jsonl.gz",
-      "raw_record_sha256": "072ac9a29d01b87d8b50df75d1c5b84109fbc962b1f9649b52dbfa1cba3da3a7",
-      "trace_sha256": "5d1c446784a8ec2243bfbc7b73dc21e6d1cee21fce991fa42637a914174fd663"
-    },
-    {
-      "model_id": "KUKA LBR iiwa 14 R820",
-      "runtime_code": "0aee1682bb",
-      "seed": 81,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          48.6167,
-          1.9922816524281701,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          65.1667,
-          0.03803888471410451,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          79.4,
-          0.03804342421755009,
-          0.06666666666666667
-        ],
-        "pin": [
-          194.7333,
-          0.009742726243540388
-        ],
-        "close": [
-          203.8833,
-          0.08266682687794057,
-          0.06666666666666667
-        ],
-        "press": [
-          209.3667,
-          0.01329,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-81-0.jsonl",
-      "file_sha256": "07db5b87596d1e908ff2299f6e3b9b322c04bf4d8e010ce8580c59b576a37e33",
-      "frames": 4198,
-      "events": 158,
-      "sim_seconds": 209.3667,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "iiwa-recordings.tar.gz#raw/win-81.jsonl.gz",
-      "raw_record_sha256": "07db5b87596d1e908ff2299f6e3b9b322c04bf4d8e010ce8580c59b576a37e33",
-      "trace_sha256": "f210e92edaaaeebe542ee854de6ce2a499f0c25955045657ffd11a656da8813f"
-    },
-    {
-      "model_id": "KUKA LBR iiwa 14 R820",
-      "runtime_code": "0aee1682bb",
-      "seed": 82,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          46.3333,
-          1.9616709567555979,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          63.35,
-          0.03800828460548121,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          77.1333,
-          0.03622153673815451,
-          0.06666666666666667
-        ],
-        "pin": [
-          192.3,
-          0.009190368035088969
-        ],
-        "close": [
-          201.4167,
-          0.08267214394084248,
-          0.06666666666666667
-        ],
-        "press": [
-          207.8,
-          0.01049,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-82-0.jsonl",
-      "file_sha256": "fbc1149afa0404b51aa03fde716cc9bb456f6f5af10d6d5f2dc1bb2df05670b4",
-      "frames": 4164,
-      "events": 158,
-      "sim_seconds": 207.8,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "iiwa-recordings.tar.gz#raw/win-82.jsonl.gz",
-      "raw_record_sha256": "fbc1149afa0404b51aa03fde716cc9bb456f6f5af10d6d5f2dc1bb2df05670b4",
-      "trace_sha256": "68e84456513c5010d2229b982053d7c91fecf8d3dfc9f1356931fe089123d78a"
-    },
-    {
-      "model_id": "KUKA LBR iiwa 14 R820",
-      "runtime_code": "0aee1682bb",
-      "seed": 83,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          42.55,
-          1.947708115840079,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          60.2,
-          0.03703298259343717,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          74.0667,
-          0.03620988422969933,
-          0.06666666666666667
-        ],
-        "pin": [
-          187.8833,
-          0.008273472959214373
-        ],
-        "close": [
-          196.9667,
-          0.08281578834181247,
-          0.06666666666666667
-        ],
-        "press": [
-          202.3,
-          0.01468,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-83-0.jsonl",
-      "file_sha256": "16d950b8c5cadf9747d90b099e525454bc78be1e0a75b798c3d404bacad492c8",
-      "frames": 4055,
-      "events": 158,
-      "sim_seconds": 202.3,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "iiwa-recordings.tar.gz#raw/win-83.jsonl.gz",
-      "raw_record_sha256": "16d950b8c5cadf9747d90b099e525454bc78be1e0a75b798c3d404bacad492c8",
-      "trace_sha256": "7c90d9884b5b00e213d4350456545bfa451814f25a6e83a87ffcae7e9a0c0f4d"
-    },
-    {
-      "model_id": "KUKA LBR iiwa 14 R820",
-      "runtime_code": "0aee1682bb",
-      "seed": 84,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          45.6833,
-          1.9470584149181365,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          63.5,
-          0.03673367541375331,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          77.3833,
-          0.036146488406679445,
-          0.06666666666666667
-        ],
-        "pin": [
-          193.7833,
-          0.00865509772190797
-        ],
-        "close": [
-          202.8333,
-          0.08294605233865644,
-          0.06666666666666667
-        ],
-        "press": [
-          208.35,
-          0.01495,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-84-0.jsonl",
-      "file_sha256": "b7dc3a7209e9929889117c9da66db7f7d8c1c44dedd3326e41d017b0121ba2c5",
-      "frames": 4178,
-      "events": 158,
-      "sim_seconds": 208.35,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "iiwa-recordings.tar.gz#raw/win-84.jsonl.gz",
-      "raw_record_sha256": "b7dc3a7209e9929889117c9da66db7f7d8c1c44dedd3326e41d017b0121ba2c5",
-      "trace_sha256": "f9fb04be5d2932fd7e0dab56b6dd093a61513dd2cd3254f56d987dfa7ca3ad92"
-    },
-    {
-      "model_id": "KUKA LBR iiwa 14 R820",
-      "runtime_code": "0aee1682bb",
-      "seed": 85,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          48.1667,
-          1.9471488550075402,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          65.4833,
-          0.038025317676942796,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          79.5,
-          0.0361407671817944,
-          0.06666666666666667
-        ],
-        "pin": [
-          193.6833,
-          0.008490256776066562
-        ],
-        "close": [
-          202.75,
-          0.08302208003711391,
-          0.06666666666666667
-        ],
-        "press": [
-          209.0667,
-          0.0106,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-85-0.jsonl",
-      "file_sha256": "a789acda2740f37252de02bfd9e848f4064cd7aa7c6acb0b645b31780188e08b",
-      "frames": 4191,
-      "events": 158,
-      "sim_seconds": 209.0667,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "iiwa-recordings.tar.gz#raw/win-85.jsonl.gz",
-      "raw_record_sha256": "a789acda2740f37252de02bfd9e848f4064cd7aa7c6acb0b645b31780188e08b",
-      "trace_sha256": "0e4fa7873a7a08609b040da42166d23f7a921630adb0bb93367e8fe2a2412884"
-    },
-    {
-      "model_id": "KUKA LBR iiwa 14 R820",
-      "runtime_code": "0aee1682bb",
-      "seed": 86,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          54.4667,
-          1.9479994951889419,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          69.0167,
-          0.03801516680695348,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          83.2333,
-          0.03820901614447159,
-          0.06666666666666667
-        ],
-        "pin": [
-          199.4,
-          0.008530305095183972
-        ],
-        "close": [
-          210.5333,
-          0.08299720163670245,
-          0.06666666666666667
-        ],
-        "press": [
-          216.75,
-          0.00992,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-86-0.jsonl",
-      "file_sha256": "4833d4e13eb2a0fe7cb8f79ca41e1a7769b50e24137d9b0be29fe25adcbc35f0",
-      "frames": 4344,
-      "events": 159,
-      "sim_seconds": 216.75,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "iiwa-recordings.tar.gz#raw/win-86.jsonl.gz",
-      "raw_record_sha256": "4833d4e13eb2a0fe7cb8f79ca41e1a7769b50e24137d9b0be29fe25adcbc35f0",
-      "trace_sha256": "f30a2c1144983502886d1a6cb7706ce05dcfa98a893e7f840abdf098c59bd981"
-    },
-    {
-      "model_id": "KUKA LBR iiwa 14 R820",
-      "runtime_code": "0aee1682bb",
-      "seed": 87,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          49.2,
-          1.9477918381596457,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          66.7667,
-          0.03824068020523852,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          80.0167,
-          0.038014366082259374,
-          0.06666666666666667
-        ],
-        "pin": [
-          194.9833,
-          0.010168473345485082
-        ],
-        "close": [
-          204.0667,
-          0.08296274756368183,
-          0.06666666666666667
-        ],
-        "press": [
-          209.65,
-          0.01097,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-87-0.jsonl",
-      "file_sha256": "7d70317afb3be26ee69ed198f266f3b7535595570ef46f906c24402561ca52ca",
-      "frames": 4201,
-      "events": 158,
-      "sim_seconds": 209.65,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "iiwa-recordings.tar.gz#raw/win-87.jsonl.gz",
-      "raw_record_sha256": "7d70317afb3be26ee69ed198f266f3b7535595570ef46f906c24402561ca52ca",
-      "trace_sha256": "63c0a62c554574e3b9d340a6f3084e65966264e0e5edc1d22344f88d2ae8d146"
-    },
-    {
-      "model_id": "KUKA LBR iiwa 14 R820",
-      "runtime_code": "0aee1682bb",
-      "seed": 88,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          47.6333,
-          1.9481558850455833,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          65.05,
-          0.0381556486755254,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          79.3,
-          0.03800140976213644,
-          0.06666666666666667
-        ],
-        "pin": [
-          193.85,
-          0.01090477198481967
-        ],
-        "close": [
-          202.9333,
-          0.08297012397926495,
-          0.06666666666666667
-        ],
-        "press": [
-          208.5167,
-          0.01217,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-88-0.jsonl",
-      "file_sha256": "4740211ec2a07381ec8ce7875a4b79d1a49b248f2c43b907e04eaa7bf6f19d93",
-      "frames": 4178,
-      "events": 158,
-      "sim_seconds": 208.5167,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "iiwa-recordings.tar.gz#raw/win-88.jsonl.gz",
-      "raw_record_sha256": "4740211ec2a07381ec8ce7875a4b79d1a49b248f2c43b907e04eaa7bf6f19d93",
-      "trace_sha256": "74ae2e8631d4142c3e15eaf0b05968631441079c7342b6e699ad41ecd6fcabc3"
-    },
-    {
-      "model_id": "KUKA LBR iiwa 14 R820",
-      "runtime_code": "0aee1682bb",
-      "seed": 89,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          48.3333,
-          1.974916689010223,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          65.6333,
-          0.038010208324329185,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          79.8,
-          0.0380302297514523,
-          0.06666666666666667
-        ],
-        "pin": [
-          194.0833,
-          0.008558753657739792
-        ],
-        "close": [
-          203.1667,
-          0.08312632943056478,
-          0.06666666666666667
-        ],
-        "press": [
-          208.5667,
-          0.01051,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-89-0.jsonl",
-      "file_sha256": "0723c983c26e504563d98e1f0d2dedfe61952ce3705752c5a5dd1c63fa88ea65",
-      "frames": 4181,
-      "events": 158,
-      "sim_seconds": 208.5667,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "iiwa-recordings.tar.gz#raw/win-89.jsonl.gz",
-      "raw_record_sha256": "0723c983c26e504563d98e1f0d2dedfe61952ce3705752c5a5dd1c63fa88ea65",
-      "trace_sha256": "328d4b594652811ac3b35552542479c9c7049bf185cbcffb488eb0a04cd30a9d"
-    },
-    {
-      "model_id": "KUKA LBR iiwa 14 R820",
-      "runtime_code": "0aee1682bb",
-      "seed": 90,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          57.4,
-          1.9468253313125439,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          70.0333,
-          0.03801996932180654,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          84.4167,
-          0.03800809658032248,
-          0.06666666666666667
-        ],
-        "pin": [
-          199.8,
-          0.010864518270119918
-        ],
-        "close": [
-          208.8667,
-          0.08285568883462321,
-          0.06666666666666667
-        ],
-        "press": [
-          214.6167,
-          0.01445,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-90-0.jsonl",
-      "file_sha256": "e599717552819bf9858ffa64d0634a258bf2a957487faa17419cd50045601308",
-      "frames": 4303,
-      "events": 158,
-      "sim_seconds": 214.6167,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "iiwa-recordings.tar.gz#raw/win-90.jsonl.gz",
-      "raw_record_sha256": "e599717552819bf9858ffa64d0634a258bf2a957487faa17419cd50045601308",
-      "trace_sha256": "e79f43f6484a5a0722fd6ff04da007c5345ba7cd2ba8e18f656b4959f235ed08"
-    },
-    {
-      "model_id": "KUKA LBR iiwa 14 R820",
-      "runtime_code": "0aee1682bb",
-      "seed": 91,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          48.4167,
-          1.971358598964145,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          65.2,
-          0.03799225545184254,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          79.0667,
-          0.03659474985137487,
-          0.06666666666666667
-        ],
-        "pin": [
-          194.2833,
-          0.010132483779308513
-        ],
-        "close": [
-          203.4,
-          0.08280072659392136,
-          0.06666666666666667
-        ],
-        "press": [
-          209.05,
-          0.01404,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-91-0.jsonl",
-      "file_sha256": "8e9edf12f926219c144db6cf024b7d77e5a63187f3bfdfd8f66984e4e4ca077c",
-      "frames": 4190,
-      "events": 158,
-      "sim_seconds": 209.05,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "iiwa-recordings.tar.gz#raw/win-91.jsonl.gz",
-      "raw_record_sha256": "8e9edf12f926219c144db6cf024b7d77e5a63187f3bfdfd8f66984e4e4ca077c",
-      "trace_sha256": "648a592075dc739cf4e8cab1bda2f9c1dd8346216eef015d7bac418ad74f6a15"
-    },
-    {
-      "model_id": "KUKA LBR iiwa 14 R820",
-      "runtime_code": "0aee1682bb",
-      "seed": 92,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          46.45,
-          1.978005906632131,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          62.8167,
-          0.038099002385536734,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          76.95,
-          0.03804015309035221,
-          0.06666666666666667
-        ],
-        "pin": [
-          191.25,
-          0.009348126363421435
-        ],
-        "close": [
-          200.3833,
-          0.08277248271331848,
-          0.06666666666666667
-        ],
-        "press": [
-          206.7333,
-          0.01044,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-92-0.jsonl",
-      "file_sha256": "92e4077ec0f2779177c85a4c11c868b2d5d86b86f2dedc7e96040ead49ddab20",
-      "frames": 4143,
-      "events": 158,
-      "sim_seconds": 206.7333,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "iiwa-recordings.tar.gz#raw/win-92.jsonl.gz",
-      "raw_record_sha256": "92e4077ec0f2779177c85a4c11c868b2d5d86b86f2dedc7e96040ead49ddab20",
-      "trace_sha256": "fb1c5da56722fce8dedea9438db41d697b238fbc0bf30f455cb9c52f1d44397f"
-    },
-    {
-      "model_id": "KUKA LBR iiwa 14 R820",
-      "runtime_code": "0aee1682bb",
-      "seed": 93,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          47.25,
-          1.9504567466521638,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          65.3833,
-          0.03810848870395957,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          79.25,
-          0.036351498016595415,
-          0.06666666666666667
-        ],
-        "pin": [
-          193.8667,
-          0.01063188610154189
-        ],
-        "close": [
-          202.9833,
-          0.08272589153956386,
-          0.06666666666666667
-        ],
-        "press": [
-          209.2167,
-          0.0105,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-93-0.jsonl",
-      "file_sha256": "cdcac41eb77d305eb8b08051bb2b98f594105c164d9b249a0c09b361b59feb67",
-      "frames": 4194,
-      "events": 158,
-      "sim_seconds": 209.2167,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "iiwa-recordings.tar.gz#raw/win-93.jsonl.gz",
-      "raw_record_sha256": "cdcac41eb77d305eb8b08051bb2b98f594105c164d9b249a0c09b361b59feb67",
-      "trace_sha256": "d711bcc5e0f8387b2e17be735da4c43da3440f6150fdd8cb9eb19e04f932d7a4"
-    },
-    {
-      "model_id": "KUKA LBR iiwa 14 R820",
-      "runtime_code": "0aee1682bb",
-      "seed": 94,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          55.6167,
-          1.9426803233966283,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          73.9833,
-          0.038027102163922535,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          86.5667,
-          0.038057998212979206,
-          0.06666666666666667
-        ],
-        "pin": [
-          202.7167,
-          0.011615876078786959
-        ],
-        "close": [
-          211.8333,
-          0.08270518686602843,
-          0.06666666666666667
-        ],
-        "press": [
-          217.3667,
-          0.01303,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-94-0.jsonl",
-      "file_sha256": "b0436d55954bc437fbbf3c45263f152e4c0399d7aa7c13f38f6b5a398db380a3",
-      "frames": 4358,
-      "events": 157,
-      "sim_seconds": 217.3667,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "iiwa-recordings.tar.gz#raw/win-94.jsonl.gz",
-      "raw_record_sha256": "b0436d55954bc437fbbf3c45263f152e4c0399d7aa7c13f38f6b5a398db380a3",
-      "trace_sha256": "31fe92244ce9964caa19286c386690bf7c33d928810bc3b39c347c8ec6c75b8c"
-    },
-    {
-      "model_id": "KUKA LBR iiwa 14 R820",
-      "runtime_code": "0aee1682bb",
-      "seed": 95,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          44.2667,
-          1.995513584725947,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          60.75,
-          0.03803864480361888,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          74.95,
-          0.03803768120268417,
-          0.06666666666666667
-        ],
-        "pin": [
-          188.6667,
-          0.010153274008455851
-        ],
-        "close": [
-          197.8,
-          0.08293070202952056,
-          0.06666666666666667
-        ],
-        "press": [
-          203.2333,
-          0.01028,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-95-0.jsonl",
-      "file_sha256": "37fdc079e08c015b4eecbfbacf5068254913b673c15b1e5fc2c7b4b00958fff7",
-      "frames": 4073,
-      "events": 158,
-      "sim_seconds": 203.2333,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "iiwa-recordings.tar.gz#raw/win-95.jsonl.gz",
-      "raw_record_sha256": "37fdc079e08c015b4eecbfbacf5068254913b673c15b1e5fc2c7b4b00958fff7",
-      "trace_sha256": "98c1bb5ee79493168ffb39bf0519b7f6273d7364f294844ee40dec0077d63286"
-    },
-    {
-      "model_id": "KUKA LBR iiwa 14 R820",
-      "runtime_code": "0aee1682bb",
-      "seed": 96,
-      "subgoals": 11,
-      "action_kinds": [
-        "opening",
-        "pulling",
-        "pressing"
-      ],
-      "witnesses": {
-        "open": [
-          47.7833,
-          1.98307150545789,
-          0.06666666666666667
-        ],
-        "pull:left": [
-          64.4,
-          0.03681322871582451,
-          0.06666666666666667
-        ],
-        "pull:right": [
-          78.3167,
-          0.03625433049578573,
-          0.06666666666666667
-        ],
-        "pin": [
-          192.5667,
-          0.008274901755582428
-        ],
-        "close": [
-          201.65,
-          0.08283697833237652,
-          0.06666666666666667
-        ],
-        "press": [
-          207.1667,
-          0.0154,
-          0.0667
-        ]
-      },
-      "trace_ref": "results/traces/win-96-0.jsonl",
-      "file_sha256": "b5a8f63ab6f0fd82319c7be9cb2c4152a9873ff6df3e0a165e20876d822cca58",
-      "frames": 4155,
-      "events": 158,
-      "sim_seconds": 207.1667,
-      "subgoal_labels": [
-        "hood_closed_after_service",
-        "hood_opened",
-        "lid_installed",
-        "lid_parked",
-        "lock_left",
-        "lock_right",
-        "old_removed",
-        "order_complete",
-        "spare_installed",
-        "unlock_left",
-        "unlock_right"
-      ],
-      "raw_record_ref": "iiwa-recordings.tar.gz#raw/win-96.jsonl.gz",
-      "raw_record_sha256": "b5a8f63ab6f0fd82319c7be9cb2c4152a9873ff6df3e0a165e20876d822cca58",
-      "trace_sha256": "315b2666dd87443e180d51bb03d7c9caf4a57e5224b8156243734987a3cc6b7e"
+      "source_commit": "3880fdad3cb1f865cf261f3dc232fbc39fd4bdcb",
+      "task_folder": "tasks/car-mechanic-simulator-2021-airbox-service-xarm6",
+      "exact_runtime": "4a1f6b91fc",
+      "actual_solver_ticks": 3159709,
+      "actual_rows": 64,
+      "wins": {
+        "win-87.jsonl.gz": {
+          "file": "win-87.jsonl.gz",
+          "frames": 5031,
+          "sha256": "9d689266dedf895d3f0092b2c9f31e4e1dcc1b8ecbf8796c3603d0f38f84e211",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-88.jsonl.gz": {
+          "file": "win-88.jsonl.gz",
+          "frames": 5047,
+          "sha256": "613711ae1171538d83dbbfd1699bec6d4b2f0617c1d75af410709a19de43f93b",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-81.jsonl.gz": {
+          "file": "win-81.jsonl.gz",
+          "frames": 5138,
+          "sha256": "376f31e72335d22440c4ded5d9a33ac636fe935b2ad0b3fa79c5278464a4966d",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-82.jsonl.gz": {
+          "file": "win-82.jsonl.gz",
+          "frames": 5282,
+          "sha256": "6c9f89caa72dfb0064aaf2a83ab98c8b37dcbfe0c1dbb5e4d3d05411f9ac08f4",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-83.jsonl.gz": {
+          "file": "win-83.jsonl.gz",
+          "frames": 5304,
+          "sha256": "fc565c36029f7be6533fe11e6ee7950574370fe7a908674b387984addd3f845f",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-84.jsonl.gz": {
+          "file": "win-84.jsonl.gz",
+          "frames": 5520,
+          "sha256": "69aa53f0ad03fb8960d7e82a2c3f0c8ac930ebed348371366974818834c9b83e",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-85.jsonl.gz": {
+          "file": "win-85.jsonl.gz",
+          "frames": 5345,
+          "sha256": "387bf5448f0b12955e75972098772978355cd18a7d6482c76b6ec0ba632f583c",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-86.jsonl.gz": {
+          "file": "win-86.jsonl.gz",
+          "frames": 5471,
+          "sha256": "e94a9f076fecb133603a9ffb181950d2828402ec2ee645fb8399429b56210aee",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-89.jsonl.gz": {
+          "file": "win-89.jsonl.gz",
+          "frames": 5335,
+          "sha256": "813e17428ea8ade8aaae30e9fc307a70c70d4998a92c148543226487d97eab30",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-90.jsonl.gz": {
+          "file": "win-90.jsonl.gz",
+          "frames": 5059,
+          "sha256": "c720435edd58db050aa7508dac9a3551e46b36ae5a01a39de9f8644114bb4bac",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-91.jsonl.gz": {
+          "file": "win-91.jsonl.gz",
+          "frames": 5246,
+          "sha256": "82af75402c8efee4b0adc35b3546da51e39a4d74f6f36b9411ab7fd21459b8bf",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-92.jsonl.gz": {
+          "file": "win-92.jsonl.gz",
+          "frames": 5298,
+          "sha256": "6549232efd8cd1caeb6238b9d30d919dc0a846604a6336b42df43f7967a609b7",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-93.jsonl.gz": {
+          "file": "win-93.jsonl.gz",
+          "frames": 5496,
+          "sha256": "fa44a222f775bd0e93dd0bcc20e6aa68aedce4c9e0e8bd9929702b20dfa0f7a0",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-94.jsonl.gz": {
+          "file": "win-94.jsonl.gz",
+          "frames": 5189,
+          "sha256": "12db1c6c352d3359eca9c72bd1d633815b55fe88a9b63f7ce2c9a5ee9e93893e",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-95.jsonl.gz": {
+          "file": "win-95.jsonl.gz",
+          "frames": 5198,
+          "sha256": "4eb62281af2425af490fe66cb45b90f5233a217c62804e21cce6274e1fe39785",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-96.jsonl.gz": {
+          "file": "win-96.jsonl.gz",
+          "frames": 5222,
+          "sha256": "13b6f98754c720a8064c5a44267312525cc5529035efb22d175ff18c06e5700a",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        }
+      }
     }
   ],
-  "actual_wins_audited": 48,
-  "min_unique_scored_subgoals": 11,
-  "min_non_grasp_place_action_kinds": 3
+  "actual_rows": 192,
+  "actual_solver_ticks": 9561318,
+  "actual_win_count": 48,
+  "all_wins_13_goals_and_3_non_grasp_action_kinds": true
 }

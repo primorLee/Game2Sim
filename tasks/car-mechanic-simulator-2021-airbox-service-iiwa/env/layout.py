@@ -11,7 +11,7 @@ Z_LIMIT=.48
 def coordinates(seed):
     r=random.Random(seed)
     x,y=r.uniform(-.025,.025),r.uniform(-.025,.025)
-    slots={"box":(round(x,3),round(y-.25,3)),
+    slots={"box":(round(x,3),round(y-.18,3)),
            "park":(-.45,-.09),"scrap":(-.27,.10),
            "spare0":(.27,.10),"spare1":(.45,-.09),"submit":(.43,-.27)}
     for k in slots:

@@ -1,56 +1,108 @@
-# Expanded native mechanism rules
+# Complete authored Normal Order: game rules and embodied mechanics
 
-This version implements physical hood access corresponding to CMS2021 opening the hood before part disassembly, and physical pull-out/retaining clips corresponding to the documented source airbox clips. This is still the same scoped filter work component, not the entire commercial game or an exact original car geometry. The former static decorative hood is replaced by one actual revolute bonnet over the service fixture. Its movement is made by a robot's native contacts and a passive counterbalance acting under gravity; two housing snap retainers are limited native prismatic slides, originally pressure-operated buttons, now require measured physical pull travel and clip re-engagement. The actual TEST spring remains a press. All four decision controls remain. The separate benchmark score is 100×unique events/11; opening and post-service closing are the two new scored events. The benchmark-only time cutoff becomes 300 simulated seconds for the expanded mechanical sequence; the source game does not claim a 300-second deadline. The 80% condition gate remains unchanged.
-# Rules
+The level is a single complete small regular engine-repair order in the
+Car Mechanic Simulator 2021 game mode. It begins before accepting an
+offer and ends only on successful Finish Order, with credits paid once.
+It is not an exact reproduced source-game seed, a named licensed car,
+the first Story Order, or the full commercial game. Real source game
+features and the scope comparison are in SOURCE-COMPARISON.md.
 
-| Game mechanism | Source and original specification | Embodied adaptation |
-|---|---|---|
-| Repair and exchange worn parts for customer orders | [Official game page](https://store.steampowered.com/app/1190000/Car_Mechanic_Simulator_2021/), vehicle maintenance, condition and detailed service operations | One sealed air-filter work item on a stationary training fixture, not a whole car. |
-| Cover before enclosed filter | [CMS2021 first-job walkthrough](https://www.youtube.com/watch?v=_H2mf1opD7g), filter-removal segment 5:42; [first-job text guide](https://prodigygamers.com/2021/08/15/car-mechanic-simulator-2021-first-car-luxor-baronne-1977-guide/) describes taking off the cover before the filter. | Supported lid physically encloses the installed filter. Two side rims hold lid; a robot must grasp and park it before exchanging the enclosed part. The original game has different housing types; this is an original generic test fixture. |
-| Restore clips as assembly components | [CMS2021 discussion of two additional air-filter-box clips](https://steamcommunity.com/app/1190000/discussions/0/3828667551834621262/) | Two spring-actuated retainers with actual prismatic motion. One or both locked clips hold the lid through a fixed mechanical fixture constraint; both release before the lid can move. Reengage only with a seated lid. Angle and travel dimensions are simulator choices, not vehicle specifications. |
-| Minimum acceptable work-order condition | [CMS2021 player explanation of order-specific minimum and allowable qualifying reused parts](https://steamcommunity.com/app/1190000/discussions/0/3875968032475935405/) | Choose a 92% or 48% spare against an 80% minimum (authored scenario values, original filter 12%). Correct terminal order submission checks installed part, seated lid, both locked retainers, and threshold. Off-condition ablates only threshold. |
-| Completion | Work order accepted or rejected in CMS2021, game-derived boolean outcome | Physically depress a separate TEST control, adapting the game finishing UI. Source score=1 if order passes, zero otherwise. Derived benchmark partial progress=100×unique completed subgoals/11. Untouched worn assembly cannot pass. |
+## Rules
 
-## Kept, changed, left out
+### Start, native actions, and terminal state
 
-The source-feature audit has 15 player-facing lines; the rationale and source references are in [SCOPED-SOURCE-INVENTORY.md](SCOPED-SOURCE-INVENTORY.md). It compares only the air-filter service component, not the entire first-order car.
+- The JOB terminal starts with a live offer from the Engine repair
+  category, initial balance 100 credits, and the part not yet discovered.
+  The physical offer expires at 30 simulated seconds if not accepted.
+  The full round has an absolute authored 420 s simulated deadline
+  measured from reset; it is not an original game time limit.
+- Physically depress the spring-loaded, captive JOB cap to accept.
+  Open the actual native hinged bonnet and pull two retained
+  prismatic slides to mechanically release the housing cover. The
+  native hold-open support engages on sustained true bilateral handle
+  contact. The lid/housing retaining constraint is not a gripper weld.
+- Remove and park the cover, inspect the exposed and supported old
+  filter via actual native wrist-camera ray intersection, and remove it
+  to the discarded-parts tray. This reveals the Air Filter and its
+  measured game condition (12%) in the current order state.
+- Install a physically supported qualifying spare from existing
+  inventory: 92% and 48% options are drawn into opposite seeded stock
+  positions. The authored order minimum is 80%. Park/discard/install
+  milestones depend on real support, contact, pose and settling.
+- Restore the lid, reseat both slides physically, and press the
+  separate captive PROP spring cap to release the actual bonnet support.
+  Passive counterbalanced movement closes the bonnet; measured closure
+  position and low rate are independently required.
+- Finish by pressing JOB again. Actual accepted order, successful
+  inspection, unique installed filter, removed worn element, rebuilt
+  and locked housing, and actually closed service bonnet are mandatory.
+  The source result is 1 only for valid completion, otherwise 0.
+  Completion pays exactly 120 authored credits once (220 total).
+  Repeating action/submit cannot create more score or payout.
 
-| Source feature | Treatment |
-|---|---|
-| Service-bay context | Changed |
-| Open hood to reach parts | Changed (physical opening from closed) |
-| Enclosed air-filter housing | Kept |
-| Retaining-clip operation | Changed (physical retained pull slides) |
-| Remove cover before filter | Kept |
-| Worn filter percentage | Kept |
-| Removed part inventory | Changed (physical tray) |
-| Select suitable spare | Kept |
-| Store purchase | Missing |
-| Customer condition threshold | Kept |
-| Replacement installed before cover | Kept |
-| Reengage cover retainers | Changed (physical retained pull slides) |
-| Submit completed work order | Changed (physical TEST control) |
-| Acceptance condition | Kept |
-| Economic payout | Missing |
-
-**7 kept; 6 changed; 2 missing; weighted retention 66.7%.**
-
-Kept part-condition suitability and dependencies of enclosed filter/cover/retainers, not source game art. Changed inventory and UI operations into friction gripper, contact-detected parking and return, actual slider-pull/reseat travel, and final order test. Physically holding the lid is modeled as a rigid retaining constraint, created only with a physically seated lid and an engaged latch; it is not an artificial gripper weld. The installed filter has actual collision geometry; it remains under the lid. No object pose is set during a service trial. The global 300 simulated-second cutoff, metric dimensions, stiffness, masses, body shape, materials, 8 mm button threshold and 4 consecutive contact samples (60 Hz) are authored test dimensions. This is not a real motorized vehicle, maintenance manual, airflow assessment, or safety certification. No screws, driving, fuel, brakes, electrical or combustion simulations.
+Native mechanic caps: hood revolute range 0–2.02rad; retainers prismatic
+travel 0–38mm. Their bounded passive springs/counterbalance, elastomer
+stop compliance, and solver rate/position tolerances are independently
+audited, not changed by scoring. The two actual captive switch URDFs
+have travel −22 to +2mm, spring motor force cap2.2N, native rate cap
+0.35m/s and 2mm solver stop-compliance audit tolerance. Their physical
+actuation requires measured depression and consecutive native contact.
+Model-specific joint rates/torque limits are documented in NATIVE-ROBOT
+or native model source. These are authored fixture parameters, not
+production vehicle or real service-safety certification.
 
 ## Scoring, start, and end
 
-Eleven unique goals: physically open bonnet, free each retainer, park lid, remove worn filter to scrap, seat spare, seat lid, lock each retainer, physically close bonnet, accept order. Repeated actions cannot inflate score. Two policies select opposite-condition stock, whose positions swap across seeds; all other skills and steps are identical. The untouched-order shortcut demonstrates nontrivial physical assembly enforcement, including actual exchange and bonnet access. The fully rebuilt wrong-spare plan succeeds when only the isolated condition threshold is ablated. A structurally incomplete assembly must fail even when threshold is removed.
+### Source score and thirteen benchmark subgoals
 
-## Supplemental causal probe (not another official score)
+The source score is the actual binary order outcome. Separate benchmark
+score equals 100 times the number of unique credited milestones divided
+by 13. The thirteen goals are: order accepted; hood opened; left/right
+retainers unlocked; lid parked; filter examined; worn filter removed;
+spare installed; lid installed; left/right retainers locked; bonnet
+closed after service; order complete. Each is credited once.
 
-The untouched submit shortcut uses the initially closed housing and worn 12% filter; it fails the physical service-completion gate. A separate `premature_assembly` diagnostic physically fits a qualifying spare but omits restoring the cover and locks before submitting. Default rules reject incomplete assembly independently of the condition threshold; switching off `job_assembly` only in this diagnostic isolates that guard, without changing the official winning/losing condition ablation (`job_minimum`). The source order outcome and unique-subgoal partial score remain separate.
+Opening a real hinge, pulling real guided retainers, and pressing
+separate spring controls are three qualifying independent action
+kinds; grasping and placing are not counted. Closing/reseating and
+repeated pressing are not inflated into additional action kinds.
 
-Physics safety refinement after the first genuine pilot: passive compliant stop springs settle within the unchanged native hard limits; carried items travel with clearance above the opened body panel. Complete order also requires actual worn-part removal and verified rebuilt/closed bonnet, not an accidental final placement alone. No previous data are reused.
+## Causal controls
 
-A physical counterbalanced over-centre hood hinge and hold-open support sustain the open state. After reassembly, the robot physically depresses the separate support-release pin; the passive spring settles the hood, and the closing goal requires measured q within 0.085 rad and low measured angular velocity for four consecutive samples. Closing is not a fourth claimed action type.
+The winning and losing plans use the exact same physical service skills
+and source scene, choosing just the opposite stock condition. The wrong
+stock must remain physically repaired but fails Finish Order on the
+80% minimum, awarding no source completion or credits (12/13 milestones).
+Turning off only `job_minimum` permits that otherwise completed wrong
+order. The shortcut accepts but cannot complete an untouched assembly
+(1/13). Supplemental native noop/hover, repeated JOB, attempted locked-lid
+lift, incomplete repair with/without minimum and repeat payout remain
+independent controls. An incomplete assembly may not pass when only
+the minimum is off. No scorer field, time, native pose or other state is
+set by a public player. All geometry and game rules match across models;
+model-specific motion/kinematic safety adaptations retain the same
+physical and score constraints.
 
-Native physical joint rate and position tolerances remain fixed. Interior elastomer bumper springs add passive restoring torque/force before the existing native hard stops, with independently measured peak response; the counterbalance and detent motor model is separately capped. Robot effort/rate are measured at each solver tick.
+## Kept, changed, left out
 
-The native mechanical hold-open prop engages only after true measured bilateral opening contact. The later separate spring-loaded support-release pin must be physically depressed by native fingertip contact, measured ≥8mm over four consecutive samples. This disengages the support and detent in the authored stationary fixture; real counterbalanced hinge dynamics settle the bonnet. Never writes joint state. Actual closure still requires measured position and low rate over four samples.
+| Game-mode feature | Status | Current embodied implementation |
+|---|---|---|
+| A regular service offer is available before acceptance | Kept | Actual JOB terminal begins in Offered state |
+| Regular offer expires if not accepted | Kept | Authored 30 s finite offer expiration; exact original source timing not asserted |
+| Player selects/accepts offer | Changed | Physical terminal spring press with sustained native contact instead of phone GUI |
+| Service car/workbay | Changed | Original partially modeled vehicle, already positioned at workbay rather than complete car transport |
+| Engine-related repair category | Kept | One authored normal order in engine category |
+| An unknown faulty component appears in the Car Status list | Kept | “Part not discovered” until actual native inspection |
+| Examination identifies worn part and durability | Changed | Native wrist camera current exposed part ray; recorded physical condition not guessed |
+| Open bonnet for engine access | Kept | Physical native hinge |
+| Remove obstructing fasteners/cover first | Kept | Two native retainer slides and actual supported cover dependency |
+| Access worn air filter | Kept | Physically remove and set aside worn filter |
+| Inventory with part conditions | Kept | Original seeded stock parts and visible percentages |
+| New stock purchase / shop UI | Missing | Existing eligible stock is already available; a purchase is unnecessary for this order |
+| Install compliant replacement with minimum durability | Kept | Actual seated filter and source-derived minimum requirement |
+| Restore parts removed during service | Kept | Native lid, both retainers, and closing bonnet required |
+| Finish order only once repair list satisfied | Changed | Actual physical JOB terminal validation instead of radial menu |
+| Source credits on completion, no pay if unfinished | Kept | Credits awarded once on native qualified finish; authored amount not an exact game payout |
+| Source game XP and broader garage progression | Missing | Credits/terminal outcome reproduced, XP and subsequent order browsing omitted |
 
-The support release pin is an original stationary-fixture adaptation of manually releasing a bonnet support; no claim the exact pin exists in CMS2021. The release pin and final TEST are both physical pressing, counted as one action kind, not two. The existing opening and pull actions remain distinct.
+11 kept, 4 changed, 2 left out (weighted 13/17 = 76.5%). Full source URLs and actual native whole-order boundary table in SOURCE-COMPARISON.md.

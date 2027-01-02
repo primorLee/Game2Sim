@@ -68,7 +68,7 @@ for name,base in [('filter-paper-clean.png',(179,138,73)),('filter-paper-worn.pn
 
 # Existing literal labels only, no additional scoring, answer, or condition
 # information. Pillow's bundled default font is rendered, not distributed.
-for text in ('AIR SERVICE','92','48','LID','OLD','TEST','AIRBOX'):
+for text in ('AIR SERVICE','92','48','LID','OLD','TEST','JOB','AIRBOX'):
     # Match the physical top-face aspect (0.70/0.086, 0.12/0.066, or
     # 0.16/0.052) rather than stretching square glyphs over narrow plaques.
     W,H=(1024,128) if text=='AIR SERVICE' else (512,282) if text in ('92','48') else (768,250)

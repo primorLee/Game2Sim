@@ -1,3 +1,9 @@
+# Development record
+
+Current exact qualified native runtime: `4a1f6b91fc`. Current evidence and source rules are in README.md and RULES.md.
+
+## Historical implementation and earlier revisions (not counted as current results)
+
 # Native UFACTORY xArm6 adaptation
 
 The historical notes below describe the shared fixed-Panda task development, not evidence that the UFACTORY xArm6 variant passed. See NATIVE-ROBOT.md for the distinct measured model, exact runtime and model-specific controller design.

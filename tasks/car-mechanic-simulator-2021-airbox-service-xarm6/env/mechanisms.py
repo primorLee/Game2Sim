@@ -73,7 +73,7 @@ def hood_handle_xyz(xy,theta):
     x,y=xy["box"];a,b,c=HOOD_HANDLE_LOCAL
     # The native hinge origin is 14 mm above the fixed support base.
     # Rotation about -X maps local negative Y to positive Z.
-    return x+a,y+HOOD_HINGE_OFFSET+b*math.cos(theta)+c*math.sin(theta),HOOD_PIVOT_Z+b*(-math.sin(theta))+c*math.cos(theta)
+    return x-a,y-HOOD_HINGE_OFFSET-b*math.cos(theta)-c*math.sin(theta),HOOD_PIVOT_Z+b*(-math.sin(theta))+c*math.cos(theta)
 
 def retainer_handle_xyz(xy,tag,q):
     x,y=xy[tag]
@@ -90,8 +90,8 @@ class Mechanisms:
         x,y=workshop.xy["box"]
         # A real fixed support on either side, outside the handled lid.
         for dx in (-.183,.183):
-            workshop.solid((x+dx,y+HOOD_HINGE_OFFSET,(HOOD_PIVOT_Z-.014)/2),(.009,.014,(HOOD_PIVOT_Z-.014)/2),(.18,.24,.27,1))
-        self.ids["hood"]=self.load(HOOD_URDF,(x,y+HOOD_HINGE_OFFSET,HOOD_PIVOT_Z-.014))
+            workshop.solid((x+dx,y-HOOD_HINGE_OFFSET,(HOOD_PIVOT_Z-.014)/2),(.009,.014,(HOOD_PIVOT_Z-.014)/2),(.18,.24,.27,1))
+        self.ids["hood"]=self.load(HOOD_URDF,(x,y-HOOD_HINGE_OFFSET,HOOD_PIVOT_Z-.014),yaw=math.pi)
         for tag in ("left","right"):
             u,w=workshop.xy[tag]
             self.ids[tag]=self.load(CLIP_URDF,(u,w,.070))
@@ -106,11 +106,11 @@ class Mechanisms:
         root=Path(__file__).resolve().parent/"materials"/"visual-polish"
         tex=self.a.call("loadTexture",str(root/"hood-painted-metal.png"))
         self.a.call("changeVisualShape",self.ids["hood"],0,shapeIndex=0,textureUniqueId=tex,rgbaColor=(1,1,1,1),specularColor=(.22,.25,.28))
-    def load(self,xml,position):
+    def load(self,xml,position,yaw=0.):
         with tempfile.NamedTemporaryFile(prefix="car-service-mechanism-",suffix=".urdf",mode="w",delete=False) as f:
             f.write(xml);path=Path(f.name)
         try:
-            return self.a.call("loadURDF",str(path),position,useFixedBase=True,
+            return self.a.call("loadURDF",str(path),position,p.getQuaternionFromEuler((0,0,yaw)),useFixedBase=True,
                               flags=p.URDF_USE_INERTIA_FROM_FILE|p.URDF_USE_SELF_COLLISION|p.URDF_USE_SELF_COLLISION_EXCLUDE_PARENT)
         finally:path.unlink()
     def q(self,tag):
