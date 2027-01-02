@@ -4,7 +4,7 @@ Everything in the scene that was not made by code in this folder, and every pict
 
 | File or folder | What it is | Made by | Source | License | Changes |
 |---|---|---|---|---|---|
-| `env/scene.xml` | Street block: shop wall, sign, awning, goods and drop-off tables, van, lamps, bins, yellow bay marks, officer figure with vision-cone mesh, five crate bodies, cameras, lights, sky | this task, by code | — | Apache-2.0 | — |
+| `env/scene.xml` | Street block: shop wall, sign, awning, goods and drop-off tables, van, lamps, bins, yellow bay marks, yard gate and counter bell, officer figure with vision-cone mesh, five crate bodies, cameras, lights, sky | this task, by code | — | Apache-2.0 | — |
 | `env/make_textures.py` | generator of the nine procedural textures below | this task, by code | — | Apache-2.0 | — |
 | `env/assets/tex/asphalt.png` | procedural asphalt texture | this task, by code (`python env/make_textures.py`) | — | Apache-2.0 | — |
 | `env/assets/tex/brick.png` | procedural brick texture | this task, by code (`python env/make_textures.py`) | — | Apache-2.0 | — |
@@ -12,14 +12,14 @@ Everything in the scene that was not made by code in this folder, and every pict
 | `env/assets/tex/crate.png` | procedural crate texture | this task, by code (`python env/make_textures.py`) | — | Apache-2.0 | — |
 | `env/assets/tex/metal.png` | procedural metal texture | this task, by code (`python env/make_textures.py`) | — | Apache-2.0 | — |
 | `env/assets/tex/sidewalk.png` | procedural sidewalk texture | this task, by code (`python env/make_textures.py`) | — | Apache-2.0 | — |
-| `env/assets/tex/sign_drop.png` | procedural sign drop texture | this task, by code (`python env/make_textures.py`) | — | Apache-2.0 | — |
-| `env/assets/tex/sign_mart.png` | procedural sign mart texture | this task, by code (`python env/make_textures.py`) | — | Apache-2.0 | — |
+| `env/assets/tex/sign_drop.png` | procedural sign_drop texture | this task, by code (`python env/make_textures.py`) | — | Apache-2.0 | — |
+| `env/assets/tex/sign_mart.png` | procedural sign_mart texture | this task, by code (`python env/make_textures.py`) | — | Apache-2.0 | — |
 | `env/assets/tex/wood.png` | procedural wood texture | this task, by code (`python env/make_textures.py`) | — | Apache-2.0 | — |
-| `results/videos/win-seed100.mp4`, `results/videos/lose-seed100.mp4` | rendered videos: a win and a loss, seed 100, with the hand-camera inset | this task (`env/make_videos` script kept outside the repo) | — | Apache-2.0 | — |
+| `env/assets/kinova/assets/*` | 24 meshes of the Kinova Gen3 arm and the Robotiq 2F-85 gripper | MuJoCo Menagerie | https://github.com/google-deepmind/mujoco_menagerie/tree/main/kinova_gen3 , https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotiq_2f85 | Apache-2.0 | none |
+| `env/assets/kinova/gen3_mobile.xml` | Kinova Gen3 arm and Robotiq 2F-85 gripper plus a wheeled base built by code | derived from the Menagerie `gen3.xml` and `2f85.xml` and this task | same as above | Apache-2.0 | merged arm and gripper into one model (`g_visual`/`g_collision`/`grip2f85` classes), added the free-joint wheeled base, wheel velocity actuators, a hand camera; arm and gripper unchanged |
+| `env/assets/kinova/gen3_LICENSE`, `gen3_README.md`, `robotiq_2f85_LICENSE`, `robotiq_2f85_README.md` | the models' licenses and original notes | MuJoCo Menagerie | same as above | Apache-2.0 | none |
+| `results/videos/win-seed100.mp4` | rendered video: a whole winning trial, seed 100, with the game interface and the hand-camera inset | this task (`scratch/make_video2.py` kept outside the repo) | — | Apache-2.0 | — |
 | `results/screenshots/scene_player_start.png`, `results/screenshots/scene_player_crossing.png`, `results/screenshots/scene_robot_close.png`, `results/screenshots/scene_robot_cam.png` | scene screenshots: overview at the start and at a crossing, close view of the robot, hand-camera view | this task, rendered from the MuJoCo state | — | Apache-2.0 | — |
-| `env/assets/panda/assets/*` | 67 meshes of the Franka Emika Panda and its hand | MuJoCo Menagerie | https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/franka_emika_panda | Apache-2.0 | none |
-| `env/assets/panda/panda_mobile.xml` | Panda arm and gripper plus a wheeled base built by code | derived from the Menagerie `panda.xml` and this task | https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/franka_emika_panda | Apache-2.0 | added a free-joint wheeled base, wheel and ball-joint casters, wheel velocity actuators, two base materials and a mount pose; arm and gripper unchanged |
-| `env/assets/panda/LICENSE`, `README.md` | the model's license and original notes | MuJoCo Menagerie | same as above | Apache-2.0 | none |
 | `env/robot.py`, `env/sim.py`, `env/world.py`, `env/rules.py`, `env/detect.py`, `env/trial.py`, `policies/plans.py`, `tests/*` | the robot controller, scene driver, layout, rules, detectors, plans and tests | this task, by code | — | Apache-2.0 | — |
 
-**How to get them.** Nothing to download: the Panda meshes are committed in `env/assets/panda/` (34 MB, pinned to MuJoCo Menagerie commit 75baad4273c9baa79bbafd158a96098831a96b3a) and the textures are regenerated by `python env/make_textures.py`.
+**How to get them.** Nothing to download: the Kinova Gen3 and Robotiq 2F-85 meshes are committed in `env/assets/kinova/` (7 MB, from MuJoCo Menagerie) and the textures are regenerated by `python env/make_textures.py`.

@@ -28,16 +28,18 @@ Other numbers of the task, all our choices unless marked:
 
 ## Kept, changed, left out
 
-| Mechanic of the game | Kept, changed, or left out | Reason |
-|---|---|---|
-| Loot carried to a marked drop-off point | Kept | The core goal of the part |
-| Police patrol, line of sight, arrest and seizure | Changed: one scripted officer, a sight cone, and `noticed` ends the attempt | Combat and player-police are left out; the sight cone is the non-combat counterpart |
-| Carrying loot in a backpack | Changed: carried in the robot's gripper, one crate per trip | A robot has hands, not an inventory |
-| Robbing the shop, alarms, weapons | Left out | The part starts with the loot already in the shop's goods table |
-| Vehicles, other players, base building, the wipe cycle, escaping over the bridge | Left out | Out of the scope of one street block |
-| Five crates instead of the game's haul | Changed | Makes a short round with five scored sub-goals |
-| Doors and shutters in the way | Changed: a spring-loaded yard gate the base pushes open; `opened` | Non-combat counterpart of the game's shop doors |
-| Selling at a fence or the $ van | Changed: a pressable counter bell; the bell press confirms the sale (`pressed`) | The fence NPC is left out |
+| In the game | In the task | Kept, changed, or left out | Reason |
+|---|---|---|---|
+| Loot on a shop's goods table, picked up and carried to a marked drop-off point | A crate is picked from the goods table, carried across the lane and set down in the drop-off bay | Kept | The core goal of the part |
+| A haul of loot per round | Five crates per round | Kept | Number may differ; ten or fewer keeps a short round |
+| Being caught by the police ends the attempt and loses the loot | Seen for 1 s busts the attempt (`noticed`, `busted`), score stays | Kept | Outcome kept; the mechanism is simplified below |
+| Goods carried in a backpack | One crate at a time held in the gripper | Changed | A robot has hands, not an inventory |
+| The drop-off point turns loot into cash | The crate rests in the bay 0.5 s and the counter bell is pressed (`delivered`); score = crates sold (0-5) | Changed | Scoring is kept in number; the bell press is our sell interaction |
+| Police patrol the streets, watch for crime and arrest criminals | One scripted officer walks a 20 s patrol loop and watches a 25 degree sight cone, 4.2 m | Changed | Combat and player-police are left out |
+| Selling at the fence / the $ van / the Sales Center | A pressable counter bell on the drop-off table (`pressed`) | Changed | The fence NPC is left out, the sell interaction stays |
+| Doors and shutters in the way | A spring-loaded yard gate at the drop-off that the base pushes open (`opened`) | Changed | Non-combat counterpart of the game's shop doors |
+| Robbing the shop, alarms, weapons | Not modelled: the part starts with the loot on the goods table | Left out | Out of scope of one street block |
+| Vehicles, other players, base building, the wipe cycle, escaping over the bridge | Not modelled | Left out | Out of scope of one street block |
 
 ## Scoring, start, and end
 

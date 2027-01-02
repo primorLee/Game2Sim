@@ -28,7 +28,7 @@ ROBOT_START = (2.55, -2.40, 0.0)  # x, y, yaw
 # actions added on top of the game rules (own counterparts of ROB RUN's shop doors and sell points)
 GATE_X = 9.60  # the yard gate between the exposed lane and the drop-off bay
 GATE_OPEN_RAD = 0.40  # |hinge angle| that counts as the gate being pushed open
-BELL = (10.65, -3.10, 0.334)  # top of the counter bell: x, y, cap top height
+BELL = (10.65, -3.10, 0.328)  # top of the counter bell: x, y, cap top height
 BELL_DEPTH = 0.004  # the button sink (m) that counts as a press
 
 

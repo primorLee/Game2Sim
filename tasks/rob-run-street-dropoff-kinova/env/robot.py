@@ -312,7 +312,9 @@ class Robot:
         qs = []
         for k in range(1, steps + 1):
             pt = p0 + (target - p0) * (k / steps)
-            q, _, _ = self.solve_ik(pt, r_target, q_start=q_prev)
+            q, e, er = self.solve_ik(pt, r_target, q_start=q_prev)
+            if e > 0.02 or er > 0.15:
+                q = q_prev  # no usable solution for this waypoint: hold the last pose instead of jumping
             qs.append(q)
             q_prev = q
         per = max(1, int(round(seconds / steps / DT)))
@@ -335,7 +337,9 @@ class Robot:
                 err = target - actual
                 if np.linalg.norm(err) < 0.004 or self.sim.game.over:
                     break
-                q2, _, _ = self.solve_ik(target + err, r_target, q_start=self.d.qpos[self.arm_qadr].copy())
+                q2, e2, er2 = self.solve_ik(target + err, r_target, q_start=self.d.qpos[self.arm_qadr].copy())
+                if e2 > 0.02 or er2 > 0.15:
+                    break
                 yield from self.move_arm_to(q2, seconds=0.18, settle=0.10)
 
     def press_bell(self):
