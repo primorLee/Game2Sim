@@ -1,6 +1,6 @@
 # 53 games
 
-We sorted 53 games by the main ability they test. Each entry suggests a part to start with and the simplest robot that we expect to be able to do the work. Every task also needs a [second robot of another kind](CONTRIBUTING.md#what-a-task-needs), which you choose yourself. You can choose another part of the same game. One entry, R.E.P.O., has been built, and the core team is working on parts of Minecraft and It Takes Two. Overcooked! 2 is taken, because another team has already finished it.
+We sorted 53 games by the main ability they test. Each entry suggests a part to start with and the simplest robot that we expect to be able to do the work. Every task needs [three robots of different models](CONTRIBUTING.md#what-a-task-needs), so choose two more yourself. You can choose another part of the same game. One entry, R.E.P.O., has been built, and the core team is working on parts of Minecraft and It Takes Two. Overcooked! 2 is taken, because another team has already finished it.
 
 **How to claim.** Look for the game on the [progress board](https://game2sim.com/progress/) and in [`tasks/`](tasks) first. They show what others are building and what is done. The [contribution guide](CONTRIBUTING.md) then takes you through the first two steps of the [Skill](skills/game2sim/SKILL.md), which give you the rules and the robot for your proposal. The **Claim** link of the game opens the form. A claim does not reserve a part. Several teams may build the same one, and the first to finish it gets it.
 

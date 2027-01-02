@@ -12,7 +12,7 @@ Credit is counted in points.
 |---|---|
 | Build a task that is accepted | 6 for each of its authors, three people at most |
 | Build a task of basic manipulation that is accepted | 3 for each of its authors |
-| The task is excellent | Extra points for each of its authors. We decide how many before the merge, and say why |
+| Its robots are of different types, or the task is excellent | Extra points for each of its authors. We decide how many before the merge, and say why |
 | Review a task and write both [reviews](REVIEW.md) | 2, or 1 for a [first review](REVIEW.md#who-can-review) |
 | Fix something small, report a problem, or suggest assets, once it is merged | 1, and 3 at most in all |
 | Build the framework, the Skill, or a tool that other tasks rely on, run experiments for the paper, analyze them, or write a part of it | 6 to 18. Agree on the work and its points with us before you start |
@@ -25,6 +25,7 @@ Credit is counted in points.
 
 Round 1 has lower bars. They hold for the points you have when it closes.
 
+- **Robots of different types** have different hands, such as a gripper and a dexterous hand, or different bodies: an arm on a table, a wheeled robot, or a humanoid.
 - **An excellent task** goes well beyond [what a task needs](CONTRIBUTING.md#what-a-task-needs). For example, it is a complete level that comes very close to its game, or it also runs in a second simulator.
 - **Nobody loses points** for a task that we do not accept.
 - **The three people per task** are those who designed it, built it, or tested it. The README of the task names them and says what each one did. It also names everybody else who helped.
@@ -59,7 +60,7 @@ You confirm your name, your affiliation, and what you did, correct what is wrong
 
 The list of authors of round 1 closes one day after the round. For this round, send your details with your pull request, answer within a day, and create a profile on [OpenReview](https://openreview.net/) now, because a new profile can take two weeks to be activated.
 
-The newest version of this page applies to every task, also to those proposed earlier. It last changed on 2 January 2027, when the extra points for excellent tasks came in.
+The newest version of this page applies to every task, also to those proposed earlier. It last changed on 2 January 2027, when the extra points came in.
 
 ## Questions and disputes
 
