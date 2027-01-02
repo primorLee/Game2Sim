@@ -162,8 +162,11 @@ class Trial:
         if k == 'bench' and s[0] < .25:
             # Allow more time to settle after clearing the tall door in
             # an adjacent rack slot. A skewed foot can catch the floor seam.
-            close_door = np.linalg.norm(np.subtract(g.layout['door'][:2], s)) < .15
-            swing = 2.8 if close_door else 2.45
+            door_offset = np.subtract(g.layout['door'][:2], s)
+            if np.linalg.norm(door_offset) < .15:
+                swing = 3.65 if door_offset[1] > 0 else 2.8
+            else:
+                swing = 2.45
         go(r,.236+h,duration=swing)
         go(duration=.25)
         go(r,b.goal[2]+h+.048,duration=.66)
