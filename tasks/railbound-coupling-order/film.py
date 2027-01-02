@@ -32,6 +32,7 @@ GAP, BAR = 14, 58
 SIDE = WIDE - GAP - SMALL[0]  # the boxes stand to the right of this
 # the place of the player's eye in m, and how far it looks to the right of +y and down, in degrees: while the robot builds, when the cars start, and when the last car comes into the station
 SHOTS = np.array([(0.832, -1.116, 0.666, -5.5, 31.3), (0.807, -0.789, 0.500, -5.6, 44.2), (0.596, -0.670, 0.300, -3.6, 52.4)])
+NEAR_ROBOT = np.array([SHOTS[0], (0.694, -0.764, 0.610, -4.7, 49.6), (0.595, -0.695, 0.246, -2.1, 48.1)])  # the same for level 1-13A, where the station stands one row nearer to the robot
 NEARER_S, AHEAD_S = 2.5, 0.06  # so long the eye takes to come nearer, and so long before the start the film stops
 ARRIVED = -0.34  # y of the last car from which on the eye comes no nearer
 FIELD = 45.0  # degrees from the lower to the upper edge
@@ -129,7 +130,7 @@ def eyes_of(film, cars, station_x):
 
     After the start, the eye goes on as the last car does. It counts where this car will still be later, so it never comes too near too early."""
     t, go = film["t"], next((e["t"] for e in film["events"] if e["event"] == "dispatched"), None)
-    shots = SHOTS.copy()
+    shots = (NEAR_ROBOT if station_x < 0.33 else SHOTS).copy()
     if go is None:
         return np.repeat(shots[:1], len(t), 0)
     shots[2, 0] += station_x - 0.455  # the station stands where the seed wants it
@@ -161,7 +162,7 @@ def boxes(lines):
     top = BAR + GAP
     words = top + 54 + 40 * lay.CARS + GAP
     low = HIGH - SMALL[1] - GAP
-    return [(0, 0, WIDE, BAR), (GAP, HIGH - 190 - GAP, GAP + 470, HIGH - GAP), (SIDE, top, SIDE + SMALL[0], words - GAP), *([(SIDE, words, SIDE + SMALL[0], words + 22 + 46 * len(lines))] if lines else []), (SIDE - 2, low - 2, SIDE + SMALL[0] + 1, low + SMALL[1] + 1)]
+    return [(0, 0, WIDE, BAR), (SIDE, low - GAP - 120, SIDE + SMALL[0], low - GAP), (SIDE, top, SIDE + SMALL[0], words - GAP), *([(SIDE, words, SIDE + SMALL[0], words + 22 + 46 * len(lines))] if lines else []), (SIDE - 2, low - 2, SIDE + SMALL[0] + 1, low + SMALL[1] + 1)]
 
 
 def pixel(view, camera, place):
@@ -190,15 +191,15 @@ def caption(image, film, plan, now, row, speed, stop=None, above=False):
     left = plan["most"] - len(track_at(film, shown))
     draw.rounded_rectangle(sign, 16, fill=(24, 40, 92, 255), outline=(235, 235, 235), width=3)
     x, y = sign[:2]
-    draw.text((x + 20, y + 12), f"LEVEL {plan['level']}" if plan["level"] else f"BOARD {about['seed']}", font=big, fill="white")
-    draw.text((x + 20, y + 56), str(left), font=ImageFont.load_default(84), fill="white" if left >= 0 else COLORS[1])
-    draw.text((x + 124, y + 74), "pieces of track left", font=small, fill="white")
-    draw.text((x + 124, y + 108), f"{max(0, math.ceil(NUMBERS['longest_round'][1] - shown))} s left", font=small, fill=(200, 210, 240))
-    draw.text((x + 20, y + 150), "Couple", font=small, fill="white")
+    draw.text((x + 20, y + 16), f"LEVEL {plan['level']}" if plan["level"] else f"BOARD {about['seed']}", font=big, fill="white")
+    draw.text((x + 20, y + 70), "Couple", font=small, fill="white")
     for car in COLORS:
-        draw.rectangle((x + 76 + 52 * car, y + 148, x + 116 + 52 * car, y + 182), fill=COLORS[car])
-        draw.text((x + 96 + 52 * car, y + 165), str(car), font=small, fill=DARK, anchor="mm")
-    draw.text((x + 292, y + 150), "in order", font=small, fill="white")
+        draw.rectangle((x + 76 + 52 * car, y + 68, x + 116 + 52 * car, y + 102), fill=COLORS[car])
+        draw.text((x + 96 + 52 * car, y + 85), str(car), font=small, fill=DARK, anchor="mm")
+    draw.text((x + 292, y + 70), "in order", font=small, fill="white")
+    draw.text((x + 468, y + 60), str(left), font=ImageFont.load_default(84), fill="white" if left >= 0 else COLORS[1], anchor="rm")
+    draw.text((x + 484, y + 24), "pieces of track left", font=small, fill="white")
+    draw.text((x + 484, y + 62), f"{max(0, math.ceil(NUMBERS['longest_round'][1] - shown))} s left", font=small, fill=(200, 210, 240))
     # the way of each car on the track that lies there
     there = [e["car"] for e in past if e["event"] in ("coupled", "wrong_coupling_order")]
     draw.rectangle(table, fill=(0, 0, 0, 190))

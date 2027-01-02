@@ -394,6 +394,17 @@ def lever_shapes(shapes):
     shapes["red"].block((0, 0, long - 0.012), (0.007, 0.010, 0.012), soft=0.0020)
 
 
+def pillar_shapes(shapes, middle, half):
+    """What an arm is bolted to: an oak post between two plates of steel. It fills the box that stands for it in the trial."""
+    (x, y, z), (a, b, c) = middle, half
+    shapes["dark oak"].block((x, y, z), (a - 0.006, b - 0.006, c - 0.008), soft=0.003)
+    for s in (-1, 1):
+        shapes["dull steel"].block((x, y, z + s * (c - 0.005)), (a, b, 0.005), soft=0.0015)
+        for u in (-1, 1):
+            for v in (-1, 1):
+                shapes["steel"].turned((x + u * (a - 0.014), y + v * (b - 0.014), z + s * (c - 0.005) + 0.005), [(0.006, 0), (0.006, 0.004), (0, 0.004)], sides=6)
+
+
 def room_shapes(shapes):
     """The table, the walls with the window, and the floor."""
     a, b, c, d, thick = TABLE
@@ -460,7 +471,11 @@ def dress(plan):
         body.mass, body.inertia, body.explicitinertial = 1.0, [1.0, 1.0, 1.0], True
     wide = materials(spec)
     light(spec)
-    dice, kept = np.random.default_rng(plan["exit_row"] * 100 + len(plan["rocks"])), {}
+    pillar = next((geom for geom in spec.geoms if geom.name == "robot/stand"), None)  # a robot on wheels has none
+    stand = None if pillar is None else (pillar.pos.copy(), pillar.size.copy())
+    if stand:
+        spec.delete(pillar)
+    dice, kept = np.random.default_rng(plan["exit_row"] % 7 * 100 + len(plan["rocks"])), {}
 
     def fresh():
         return {name: Shape(wide.get(name, 1.0)) for name in [*SURFACE, *PLAIN]}
@@ -479,6 +494,8 @@ def dress(plan):
 
     world, signs = spec.worldbody, []
     hang(world, "room", room_shapes)
+    if stand:
+        hang(world, "pillar", lambda s: pillar_shapes(s, *stand))
     hang(world, "board", lambda s: board_shapes(s, plan, dice))
     hang(world, "station", lambda s: signs.append(station_shapes(s, plan, dice)))
     for start in plan["starts"]:

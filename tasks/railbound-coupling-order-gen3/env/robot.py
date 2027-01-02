@@ -16,6 +16,9 @@ from env.arms import CLOSED, CONTROL_S, this_robot
 KIND = this_robot()
 PACE = KIND.pace
 FAST, SLOW, SWIFT = 0.55, 0.12, 2.4  # m/s, m/s, and m/s2
+THERE = 1e-3  # m and rad together: so near to the end of a way the angles of the joints have to bring the hand
+SLOWEST = 0.01  # of the usual pace. Below this, the hand stands still and waits for the arm
+LATE, LATE_S = 4, 5.0  # a movement may take so many times as long as it should, and so many seconds more
 SETTLE = 0.16  # s. The arm lags behind its targets by a few millimeters while it moves, and the cells leave 1 mm
 DRIVE, SPIN = 0.45, 0.8  # m/s and rad/s, the most that the skills ask of a base on wheels
 TURN = 1.5  # rad/s, the last joint
@@ -53,6 +56,10 @@ def grasp_for(at, goal, across, now):
                 if reachable(*at[:2], first) and reachable(*goal[:2], first + way):
                     options.append((round(abs(way), 3), abs(first - now) + abs(first + way), first, first + way))
     return min(options, default=None)
+
+
+class RobotFailed(RuntimeError):
+    """The robot could not finish a movement. Such a trial has no result: it is neither won nor lost."""
 
 
 class Robot:
@@ -122,24 +129,35 @@ class Robot:
         return 25 * max(np.abs(np.diff(turn - to)).max(), np.abs(np.diff(turn)).max() * 0.6, np.abs(np.diff(to)).max())
 
     def follow(self, path, long, turn, fast):
-        """Leads the hand along a path, and starts and stops gently."""
+        """Leads the hand along a path, and starts and stops gently.
+
+        Where a joint would have to turn too fast, the hand goes slower. If even a very small step asks too much, the hand stands still until the arm has caught up, and then
+        tries again. It never goes on faster than the joints may. At the end it waits until the angles of the joints really bring it there. A movement that takes far longer than it
+        should is a failure of the robot, and ends the trial."""
         first, last = self.turn, self.turn if turn is None else turn
         seconds = max(1.875 * long / fast, math.sqrt(5.78 * long / SWIFT), self.swing(path, first, last) / TURN) * PACE
-        steps, i, rate = max(1, math.ceil(seconds / CONTROL_S)), 0.0, 1.0
-        world = self.world
-        while i < steps:
-            while True:  # where a joint would have to turn too fast, the hand goes slower
+        steps, i, rate, gone = max(1, math.ceil(seconds / CONTROL_S)), 0.0, 1.0, 0
+        world, off = self.world, np.inf
+        while i < steps or off > THERE:
+            gone += 1
+            if gone > LATE * steps + LATE_S * PACE / CONTROL_S:
+                raise RobotFailed(f"while {self.doing}, after {100 * i / steps:.0f}% of a way, the hand should be at {np.round(self.place, 3).tolist()} and is {1000 * off:.0f} mm off")
+            while True:
                 k = min(steps, i + rate) / steps
                 k = k**3 * (10 - 15 * k + 6 * k * k)
                 place, angle = path(k), first + k * (last - first)
                 need = world.drive.needs(world.data, place, angle)
-                if need <= 0.95 or rate < 0.05:
+                if need <= 0.95:
                     break
                 rate *= min(0.8, 0.9 / need)
+                if rate < SLOWEST:
+                    rate, place, angle = 0.0, self.place, self.turn
+                    world.drive.ease(world.drive.needs(world.data, place, angle))
+                    break
             i = min(steps, i + rate)
-            self.place, self.turn = place, angle
+            self.place, self.turn, off = place, angle, world.drive.ahead[2]
             yield
-            rate = min(1.0, 0.9 * rate / max(need, 1e-6))
+            rate = min(1.0, 0.9 * rate / max(need, 1e-6)) if rate else 5 * SLOWEST
 
     def move(self, x, y, z, turn=None, fast=FAST):
         """Moves the fingertips in a straight line."""
