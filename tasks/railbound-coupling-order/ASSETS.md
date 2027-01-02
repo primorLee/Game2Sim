@@ -19,7 +19,7 @@ The code in `env/scene.py` and `look/` builds the board, the track, the cars, th
 | `downloads/props/alarm_clock_01` | Alarm Clock 01 | James Ray Cock and Yann Kervran | [Poly Haven](https://polyhaven.com/a/alarm_clock_01) | CC0 | None |
 | `downloads/props/standing_picture_frame_01` | Standing Picture Frame 01 | James Ray Cock | [Poly Haven](https://polyhaven.com/a/standing_picture_frame_01) | CC0 | None |
 | `downloads/props/rubber_duck_toy` | Rubber Duck Toy | Plat251 | [Poly Haven](https://polyhaven.com/a/rubber_duck_toy) | CC0 | None |
-| `downloads/props/spray_paint_bottles` | Spray Paint Bottles | James Ray Cock | [Poly Haven](https://polyhaven.com/a/spray_paint_bottles) | CC0 | None |
+| `downloads/props/spray_paint_bottles` | Spray Paint Bottles. The name "Paint Haven" on the cans is part of the model | James Ray Cock | [Poly Haven](https://polyhaven.com/a/spray_paint_bottles) | CC0 | None |
 | `downloads/props/GreenChair_01` | Green Chair 01 | Kirill Sannikov | [Poly Haven](https://polyhaven.com/a/GreenChair_01) | CC0 | None |
 | `downloads/props/desk_lamp_arm_01` | Desk Lamp Arm 01 | Yann Kervran and Kuutti Siitonen | [Poly Haven](https://polyhaven.com/a/desk_lamp_arm_01) | CC0 | None |
 | `downloads/props/pliers` | Pliers | PierreB3D | [Poly Haven](https://polyhaven.com/a/pliers) | CC0 | None |

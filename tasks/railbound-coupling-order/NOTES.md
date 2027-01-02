@@ -31,7 +31,7 @@ Before the tables, we looked for ways to win without comparing the ways of the c
 | Fixed habits | See above, and the numbers in README.md |
 | Start the cars, see who comes first, and start again | The lever works once, and it cannot be taken back |
 | Pull the lever a little and let go | Nothing moves, and nothing is told |
-| Lift the cars over (`swap_cars`) | It won as long as the hand was free to. `hands_off` ends the round at the first touch |
+| Lift the cars over (`swap_cars`) | It won as long as the hand was free to. `hands_off` now ends the round as soon as the hand has touched a car for 0.03 s in all |
 | Push a car ahead with the hand | The same |
 | Push a car with a piece of track in the hand | **This was open.** The hand touches only the piece. So a car that is 4 mm from its start now counts as pushed |
 | Hold on to a piece from before the start | **This was open.** Only a new touch counted. Now every touch does |
@@ -63,6 +63,10 @@ Not tried: pieces that lie as badly as the rules still allow, to slow down one c
 ## The tables
 
 The Mac got the task as a package without git, so its tables named no commit: the column `commit` said `no-git`. We put `ada1e99` there, the commit that the package was made from, and changed nothing else. The column `code` is the fingerprint that the Mac worked out itself, `d992ab9643`. It covers `env/`, `policies/`, and the rules in `task.json`. Later commits changed the pictures, one test, and the pages, and not the fingerprint.
+
+## Pictures and videos
+
+The Mac drew the four pictures with commit `ada1e99`, and the two videos later with `d5fb9d6`. In between, we turned the alarm clock around and moved it by 15 cm, so the pictures show its back and the videos its face. Nothing else in the room changed. The films had 26 and 17 MB, and GitHub plays a video in the browser only below 10 MB. So the published ones are smaller copies of 9.5 and 9.6 MB, made on the same Mac, with the same length and the same number of pixels.
 
 ## Open
 
