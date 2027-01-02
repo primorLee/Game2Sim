@@ -99,7 +99,7 @@ Alternatively read the [immutable archive](https://github.com/ZSHYC/Game2Sim/tre
 
 ## Work record
 
-- Human hours were not separately logged. ZSHYC is the submitting author. The assistant and model are identified in the required field of [PR #122](https://github.com/primorLee/Game2Sim/pull/122). Assistance included implementation, reference plans, tests, video preparation and a structured self-review. Automated checks and picture-only assessment are reported separately. Personal verification by the submitting author is pending.
+- Human hours were not separately logged. ZSHYC is the submitting author. The assistant and model are identified in the required field of [PR #122](https://github.com/primorLee/Game2Sim/pull/122). Assistance included implementation, reference plans, tests, video preparation and a structured self-review. Automated checks and picture-only assessment are reported separately. ZSHYC personally verified the assisted work.
 - Early log impacts made the feed detector miss a push. A wide finger opening could disturb a neighboring cut. The final tests include a load fixture, deformation and clearance measurements and matched timing interventions. [Measurements and failure analysis](NOTES.md).
 - Maintainers supplied the contribution requirements and review feedback. No maintainer endorsement or independent reproduction is claimed.
 - The soft-body model is deliberately coarse. It has no measured tissue parameters, thermal diffusion, evaporation or shrinkage. A decorative flame supplies a visible cue. The exposure clocks use measured contact with a lit grate.
