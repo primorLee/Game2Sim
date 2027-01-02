@@ -31,8 +31,8 @@ The page of the makers, afterburn.games, did not let us read it (error 429), and
 
 | Rule | Number | Reason |
 |---|---|---|
-| Hands off (`hands_off`). The robot never touches a car, and never pushes one with a thing in its hand. Once the cars run, it touches no track either | a car that is more than 4 mm from its start counts as pushed | In the game, the player only lays track. A hand could carry the cars into the right order, and this is our shortcut |
-| No loose piece on the board at the start (`loose_piece`) | a piece counts as laid within 2.5 mm and 4 degrees of its cell | A piece across the track could hold up a car |
+| Hands off (`hands_off`). The robot never touches a car, and never pushes one with a thing in its hand. Once the cars run, it touches no track either | touches add up over the whole round, and 0.03 s in all are too many: for each car, and for the track while the cars run. A car also counts as pushed when it is more than 4 mm from its start before the lever is pulled, or when it gains or loses more than 6 mm in the 0.3 s after a touch, all touches added up | In the game, the player only lays track. A hand could carry the cars into the right order, and this is our shortcut |
+| No loose piece on the board at the start (`loose_piece`) | a piece counts as laid within 2.5 mm and 4 degrees of its cell | A piece across the track could hold up a car. It is also looked for while the cars run |
 | One start | the lever works once | In the game, a player who fails starts the level again. Here, a trial is one round, and nobody may try out a track first |
 | The train has to stand | all three cars slower than 0.01 m/s for 0.3 s | The round ends with a train, and not with a bump |
 | A limit of time | 240 s | It only stops a round that never ends. A winning round takes about 90 s |

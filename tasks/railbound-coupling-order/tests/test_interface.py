@@ -22,6 +22,7 @@ class Interface(unittest.TestCase):
     def test_a_level_can_be_won_with_the_tools(self):
         level = World(lay.layout_of(1), Game())
         self.assertTrue(play(level).look(pictures=False)["completed"])
+        self.assertEqual((set(level.on_car.values()), level.on_track), ({0.0}, 0.0), "a fair round touches no car, and no track once the cars run")
 
     def test_a_piece_can_be_laid_moved_and_put_back(self):
         play = Session(seed=2)
@@ -55,6 +56,9 @@ class Interface(unittest.TestCase):
         self.assertIn("refused", play.start("put_back", x=x, y=y))
         with self.assertRaises(ValueError):
             play.start("fly")
+        for words in ({}, {"x": x, "y": y}, {"x": "left", "y": y, "column": 1, "row": 1, "quarter_turns": 0}, {"x": x, "y": float("nan"), "column": 1, "row": 1, "quarter_turns": 0},
+                      {"x": x, "y": y, "column": 1.5, "row": 1, "quarter_turns": 0}, {"x": x, "y": y, "column": None, "row": 1, "quarter_turns": 0}):
+            self.assertIn("refused", play.start("lay", **words))
 
     def test_a_pixel_and_its_place(self):
         play = Session(seed=3)
@@ -62,6 +66,18 @@ class Interface(unittest.TestCase):
             x, y, *_ = play.level.pose_of(f"piece {number}")
             place = play.point("above", *pixel(play, (x, y, lay.TOP)))
             self.assertLess(math.dist(place[:2], (x, y)), 0.004)
+
+    def test_a_pixel_of_what_stands_still(self):
+        """The camera above hangs in the world, and the table, the board, the ponds, and the engine belong to the world too."""
+        play = Session(seed=3)
+        plan, track = play.level.plan, lay.cell_at(0, play.level.plan["exit_row"])[0]
+        taken = {tuple(s[:2]) for s in plan["starts"]} | {tuple(r) for r in plan["rocks"]}
+        empty = next((c, r) for c in range(5) for r in range(4) if (c, r) not in taken)
+        for x, y, z in ((*lay.cell_at(*empty), lay.BED), (*lay.cell_at(*plan["rocks"][0]), lay.TOP), (0.30, -0.45, lay.BED), (0.75, -0.60, 0.0), (track, lay.CORNER[1] - 5 * lay.PITCH - lay.ENGINE_FRONT - 0.03, 0.05)):
+            place = play.point("above", *pixel(play, (x, y, z)))
+            self.assertIsNotNone(place, (x, y, z))
+            self.assertLess(math.dist(place[:2], (x, y)), 0.010, (x, y, z))
+        self.assertIsNotNone(play.point("hand", 640, 360))
 
     def test_nothing_is_given_away(self):
         """What a model gets without a picture holds no kind of a piece, no number of a car, and no way."""

@@ -76,7 +76,7 @@ class Session:
         ray = np.array([(2 * (u + 0.5) / WIDE - 1) * slope * WIDE / HIGH, (1 - 2 * (v + 0.5) / HIGH) * slope, -1.0])
         ray = self.level.data.cam_xmat[camera].reshape(3, 3) @ (ray / np.linalg.norm(ray))
         begin, hit = self.level.data.cam_xpos[camera], np.zeros(1, np.int32)
-        far = mujoco.mj_ray(self.level.model, self.level.data, begin, ray, None, 1, self.level.model.cam_bodyid[camera], hit)
+        far = mujoco.mj_ray(self.level.model, self.level.data, begin, ray, None, 1, int(self.level.model.cam_bodyid[camera]) or -1, hit)  # not the hand that carries the camera. The one above hangs in the world, and the world is what it sees
         return None if far < 0 else [round(float(p), 4) for p in begin + far * ray]
 
     def _piece_at(self, words):
@@ -90,7 +90,13 @@ class Session:
             raise ValueError(f"the tools are {', '.join(TOOLS)}")
         if self.task is not None:
             return "refused: the robot is still busy"
-        robot = self.level.robot
+        robot, needs = self.level.robot, {"lay": ("x", "y", "column", "row", "quarter_turns"), "put_back": ("x", "y")}.get(tool, ())
+        try:
+            fine = all(math.isfinite(float(words[word])) and (word in ("x", "y") or float(words[word]) == int(words[word])) for word in needs)
+        except (KeyError, TypeError, ValueError):
+            fine = False
+        if not fine:
+            return f"refused: {tool} needs {', '.join(needs)} as numbers, and whole ones for cells and turns"
         if tool in ("lay", "put_back"):
             number = self._piece_at(words)
             if number is None:

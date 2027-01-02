@@ -9,7 +9,7 @@ import unittest
 
 from env import layout as lay
 from env.rules import Game
-from env.track import after, joins
+from env.track import after, joins, order_of, ways
 
 try:
     import mujoco
@@ -50,10 +50,8 @@ class Board(unittest.TestCase):
         for _ in range(round(seconds / 0.01)):
             if level.game.over:
                 return
-            mujoco.mj_step(level.model, level.data, 5)
-            level.game.tick(0.01)
+            level.look()
             level.looks += 1
-            level.detect(0.01)
 
     def pull(self, level):
         level.data.qpos[level.lever_q] = scene.LEVER_END - 0.01
@@ -96,6 +94,63 @@ class Tricks(Board):
         self.run_for(level, 0.3)
         self.assertFalse(level.game.over)
         self.assertEqual(self.last(self.pull(level)), "track_touched_while_running")
+
+    def felt(self, level, pair, on, off, times):
+        """The feeling for the hand says: the robot touches this for `on` steps of the physics, then lets go for `off` steps, and so on."""
+        true, steps = level.touching, iter([True] * on + [False] * off for _ in range(times))
+        pattern = [touch for some in steps for touch in some]
+        level.touching = lambda: true() | ({pair} if pattern and pattern.pop(0) else set())
+
+    def test_many_short_touches_count_like_a_long_one(self):
+        """Gemini found this: a detector that forgets a touch of less than 0.03 s lets a robot tap as often as it likes. Now all touches of a round add up."""
+        for pair, event in (((-2, 1), "car_touched"), ((-2, 100), "track_touched_while_running")):
+            for times, ends in ((3, False), (6, True)):  # 0.006 s each
+                level = self.table(0, in_order=True)
+                level.data.qpos[level.lever_q] = scene.LEVER_END - 0.01
+                self.run_for(level, 1.0)
+                self.felt(level, pair, 3, 20, times)
+                self.run_for(level, 14.0)
+                self.assertEqual(self.last(level.game), event if ends else "train_complete")
+
+    def test_one_short_hard_knock(self):
+        """A hit can be over in 0.01 s and still throw a car back. So it counts what becomes of the car, and not only how long the touch was."""
+        for speed, wanted in ((-0.5, "car_pushed"), (0.5, "car_pushed"), (0.1, "train_complete")):
+            level = self.table(0, in_order=True)
+            level.data.qpos[level.lever_q] = scene.LEVER_END - 0.01
+            self.run_for(level, 1.0)
+            angle = level.pose_of("car 2")[3]
+            level.data.qvel[level.v["car 2"]:level.v["car 2"] + 2] = speed * math.cos(angle), speed * math.sin(angle)
+            self.felt(level, (-2, 2), 5, 0, 1)
+            self.run_for(level, 14.0)
+            self.assertEqual(self.last(level.game), wanted, speed)
+
+    def test_a_piece_thrown_in_front_of_a_car(self):
+        level = self.table(0, in_order=True)
+        level.data.qpos[level.lever_q] = scene.LEVER_END - 0.01
+        self.run_for(level, 1.0)
+        self.assertFalse(level.game.over)
+        self.put(level, f"piece {self.spare[0]}", lay.cell_at(0, level.plan["exit_row"])[0], -0.33, lay.TOP + 0.006, 0.5)
+        self.run_for(level, 0.1)
+        self.assertEqual(self.last(level.game), "loose_piece")
+
+    def test_a_car_that_bounces_off_the_train_counts_once(self):
+        """Gemini found this too: the engine counted as a car when car 1 met it again."""
+        for off in ((), ("coupling_order",)):
+            level = self.table(0, in_order=True, off=off)
+            level.data.qpos[level.lever_q] = scene.LEVER_END - 0.01
+            for car in (1, 2):
+                while car not in level.game.train:
+                    self.run_for(level, 0.01)
+                    self.assertFalse(level.game.over)
+                self.run_for(level, 0.05)
+                for k in range(1, car + 1):  # the whole train back by 25 mm
+                    x, y, z, angle = level.pose_of(f"car {k}")
+                    self.put(level, f"car {k}", x - 0.025 * math.cos(angle), y - 0.025 * math.sin(angle), z, angle)
+                self.run_for(level, 0.15)
+                self.assertNotIn((0, 1), level.touching())
+            self.run_for(level, 5.0)
+            self.assertTrue(level.game.completed)
+            self.assertEqual([e["car"] for e in level.game.events if e["event"] == "coupled"], [1, 2, 3])
 
     def test_a_trial_start_to_see_which_car_is_first(self):
         """Nobody can start the cars, look who comes first, and start again: the first start is the only one."""
@@ -186,6 +241,29 @@ class Hands(Board):
         game = self.act(level, grab(), 1.0)
         self.assertTrue(game.over and not game.completed)
         self.assertIn(self.last(game), ("track_touched_while_running", "car_touched"))
+
+    def test_the_hand_drums_on_the_roof_of_a_running_car(self):
+        """The arm taps the first car 8 times a second. With the old detector it did so 18 times, 0.26 s in all, and no event came."""
+        for off, wanted in (((), "car_touched"), (("hands_off",), "wrong_coupling_order")):
+            level = self.table(0, off=off)
+            first = order_of(ways(self.layout, level.plan["starts"], level.plan["exit_row"]))[0] + 1
+
+            def drum():
+                robot, roof = level.robot, lay.TOP + lay.CAR_UP + 2 * lay.CAR[2]
+                yield from robot.pull_lever()
+                robot.fingers = CLOSED
+                yield from robot.move(lay.cell_at(0, level.plan["exit_row"])[0], lay.cell_at(4, 0)[1] - 0.02, lay.TOP + 0.066, 0.0, fast=1.0)
+                for k in range(1, 400):
+                    x, y, *_ = level.pose_of(f"car {first}")
+                    robot.place[:] = x, y, roof + 0.0105 + 0.010 * math.sin(2 * math.pi * 8.0 * k * 0.02)
+                    yield
+
+            old, seen, detect = Held(0.03, 0.10), [], level.detect
+            level.detect = lambda dt: (seen.append(old.step(dt, (-2, first) in level.touching())), detect(dt))
+            game = self.act(level, drum())
+            self.assertEqual(self.last(game), wanted)
+            self.assertIn("car_touched", [e["event"] for e in game.events])
+            self.assertNotIn("began", seen)  # so these are short taps
 
     def test_half_a_pull_tells_nothing(self):
         """The lever can be moved a little and let go. No car moves then, and the one real start comes later."""

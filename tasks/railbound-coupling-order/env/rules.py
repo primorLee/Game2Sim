@@ -94,6 +94,8 @@ class Game:
             raise ValueError(f"no rule knows the event {event}")
 
     def couple(self, car):
+        if car in self.train or not 1 <= car <= self.number["cars"]:  # the engine, and a car that stands in the train already
+            return
         wanted = len(self.train) + 1
         self.train.append(car)
         if car != wanted and self.on("coupling_order"):

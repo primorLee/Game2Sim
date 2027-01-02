@@ -17,6 +17,8 @@ SQUARE = math.radians(4)
 TOUCH = 0.0005  # m, closer than this counts as contact
 STILL, STRANDED_S, REST_S = 0.01, 1.5, 0.3  # m/s, s, and s
 PUSHED = 0.004  # m. A car that is farther from its start before the lever is pulled was pushed
+TOUCHED_S = 0.03  # s. So long may the hand touch a car in the whole round, and so long the track while the cars run, all touches added up
+AFTER_S, SHIFTED = 0.3, 0.006  # s and m. Until AFTER_S after a touch, a running car may fall behind its speed, or run ahead of it, by so much in all. By itself, it falls behind by 3.5 mm in 0.3 s at most
 
 
 class World:
@@ -59,7 +61,11 @@ class World:
         self.still = {k: Held(STRANDED_S, 0.0) for k in self.cars}
         self.off = {k: Held(0.05, 0.05) for k in self.cars}
         self.pushed = {k: Held(0.03, 0.10) for k in self.cars}
-        self.gripped = Held(0.03, 0.10)  # the robot touches a piece while the cars run
+        self.on_car, self.on_track = dict.fromkeys(self.cars, 0.0), 0.0  # s, how long the robot has touched each car in this round, and the track while the cars ran
+        self.watched, self.shift = 0.0, dict.fromkeys(self.cars, 0.0)  # s that are left after the last touch, and m that each car gained or lost in such times
+        self.last_piece = -1
+        self.was = {}  # where each car was at the last look
+        self.told = set()  # what the robot did that ends a round. Each one is told once
         self.train_rests = Held(REST_S, 0.0)
         self.arrival = {}
         self.touch = -1  # what the robot touches: -1 nothing, 1 to 3 a car, 100 and more a piece of track. For the recording
@@ -99,9 +105,7 @@ class World:
         self.robot.advance()
         for _ in range(round(CONTROL_S / LOOK_S)):
             if not self.game.over:
-                mujoco.mj_step(self.model, self.data, nstep=round(LOOK_S / scene.STEP_S))
-                self.game.tick(LOOK_S)
-                self.detect(LOOK_S)
+                self.look()
             self.looks += 1
             if self.looks % 5 == 1 or self.game.over:
                 self.rows.append(self.row())
@@ -109,6 +113,53 @@ class World:
                 break
         if self.data.warning.number.sum():
             raise RuntimeError("MuJoCo warns that the physics became unstable")
+
+    def look(self):
+        """Lets LOOK_S pass, and looks what happened. While the cars run, it feels for the hand in every step of the physics, so that no tap falls between two looks."""
+        steps = round(LOOK_S / scene.STEP_S)
+        if self.game.running:
+            for _ in range(steps):
+                mujoco.mj_step(self.model, self.data)
+                self.feel(scene.STEP_S, self.touching())
+        else:
+            mujoco.mj_step(self.model, self.data, nstep=steps)
+            self.feel(LOOK_S, self.touching())
+        self.game.tick(LOOK_S)
+        self.detect(LOOK_S)
+
+    def feel(self, dt, pairs):
+        """Adds up how long the robot touches things. Nothing is forgotten when it lets go, so many short taps count like a long touch."""
+        mine = {b for a, b in pairs if a == -2}
+        for k in mine & self.on_car.keys():
+            self.on_car[k] += dt
+        if self.game.running:
+            if (track := [b - 100 for b in mine if b >= 100]):
+                self.on_track += dt
+                self.last_piece = self.last_piece if self.on_track > TOUCHED_S else min(track)
+            if mine:
+                self.watched = AFTER_S
+
+    def hands(self, dt):
+        """What the robot did to the cars and to the track, for the rule `hands_off`."""
+        game = self.game
+        found = [("car_touched", "car", k) for k, s in self.on_car.items() if s > TOUCHED_S - 1e-9]
+        if self.on_track > TOUCHED_S - 1e-9:
+            found.append(("track_touched_while_running", "piece", self.last_piece))
+        for k, start in enumerate(self.plan["starts"], 1):
+            x, y, _, angle = self.pose_of(f"car {k}")
+            if not game.running:
+                if self.pushed[k].step(dt, math.dist((x, y), lay.start_at(start)[:2]) > PUSHED) == "began":
+                    found.append(("car_pushed", "car", k))
+            elif self.watched > 0 and k in self.was and k not in game.train:
+                self.shift[k] += (x - self.was[k][0]) * math.cos(angle) + (y - self.was[k][1]) * math.sin(angle) - lay.SPEED * dt
+                if abs(self.shift[k]) > SHIFTED:
+                    found.append(("car_pushed", "car", k))
+            self.was[k] = x, y
+        self.watched = max(0.0, self.watched - dt)
+        for event, word, number in found:
+            if (event, number) not in self.told:
+                self.told.add((event, number))
+                game.happen(event, **{word: number})
 
     def touching(self):
         """Who touches whom, as pairs of the numbers in `owner`."""
@@ -121,27 +172,21 @@ class World:
     def detect(self, dt):
         game, pairs = self.game, self.touching()
         if self.lever.step(dt, self.lever_at() > scene.LEVER_ON) == "began":
-            loose = self.loose()
             game.happen("dispatched")
             self.data.ctrl[self.car_motors] = lay.SPEED
-            if loose:
-                game.happen("loose_piece", piece=loose[0])
+        if game.running and (loose := self.loose()):  # also later: nothing may be thrown in front of a car
+            game.happen("loose_piece", piece=loose[0])
         held = {b - 100 for a, b in pairs if a == -2 and b >= 100}
         self.touch = max((b for a, b in pairs if a == -2), default=-1)
         if self.looks % 2 == 0:
             self.look_at_pieces(2 * dt, held)
         if game.over:
             return
-        if self.gripped.step(dt, bool(held) and game.running) == "began":  # also if the hand held it before the cars ran
-            game.happen("track_touched_while_running", piece=min(held))
+        self.hands(dt)
+        pairs = {pair for pair in pairs if 0 <= pair[0] and pair[1] < 100}  # cars, and the engine
         for pair in set(self.meets) | pairs:
             if self.meets.setdefault(pair, Held(0.03, 0.10)).step(dt, pair in pairs) == "began":
                 self.met(*pair)
-        if not game.running:
-            for k, start in enumerate(self.plan["starts"], 1):
-                x, y, _ = lay.start_at(start)
-                if self.pushed[k].step(dt, math.dist(self.pose_of(f"car {k}")[:2], (x, y)) > PUSHED) == "began":
-                    game.happen("car_pushed", car=k)
         if game.running:
             for k in self.cars:
                 name = f"car {k}"
@@ -165,18 +210,16 @@ class World:
         return out
 
     def met(self, a, b):
-        """Something touches something else for the first time, or again after a while."""
-        game = self.game
-        if a == -2 and 1 <= b < 100:
-            game.happen("car_touched", car=b)
-        elif 0 <= a < 100 and 1 <= b < 100 and game.running:
-            last = game.train[-1] if game.train else 0
-            if last in (a, b):
-                car = b if a == last else a
-                self.arrival[car] = game.seconds
-                game.happen("coupled", car=car)
-            elif not (a in game.train + [0] and b in game.train):
-                game.happen("cars_collided", cars=[a, b])
+        """A car touches another one or the engine, for the first time or again after a while."""
+        game, train = self.game, [0, *self.game.train]
+        if not game.running or a in train and b in train:  # parts of the train that bounce and meet again change nothing
+            return
+        if train[-1] in (a, b):
+            car = b if a == train[-1] else a
+            self.arrival[car] = game.seconds
+            game.happen("coupled", car=car)
+        else:
+            game.happen("cars_collided", cars=[a, b])
 
     def look_at_pieces(self, dt, held):
         """A piece counts as laid once it lies in a cell, flat and square, and the robot has let go of it."""

@@ -35,15 +35,22 @@ Before the tables, we looked for ways to win without comparing the ways of the c
 | Push a car ahead with the hand | The same |
 | Push a car with a piece of track in the hand | **This was open.** The hand touches only the piece. So a car that is 4 mm from its start now counts as pushed |
 | Hold on to a piece from before the start | **This was open.** Only a new touch counted. Now every touch does |
+| Tap a running car again and again, each time for less than 0.03 s | **This was open**, and Gemini found it. The detector forgot a touch as soon as the hand let go. On seed 0, the arm tapped the roof of the first car 18 times, 0.26 s in all, and no event came. The car lost only 0.05 s, so the order stayed wrong. Now all touches of a round add up, in steps of 2 ms |
+| Knock a car back with one short hit | **This was open** too. Now it also counts how far a car falls back or runs ahead after a touch |
+| Throw a piece in front of a car after the start | **This was open**, and nobody did it. Loose pieces are now looked for until the end |
 | Lay a spare piece across the track, to hold up a car | **This was open.** Now every piece on the board has to lie in a cell |
 | Let the cars start before the track is done | They run off the track |
 | Read the answer from the tools or from the other camera | `look()` and the answers of the tools name no length, no order, and no score. Both cameras show the same board |
 
 Not tried: pieces that lie as badly as the rules still allow, to slow down one car.
 
+**Why 0.03 s and 6 mm, and not the first touch.** We logged 12 rounds look by look, on seeds 0 to 5. In the 9 that only lay track, the hand touched no car at all, and in none of the 12 did it touch the track after the start. The 3 that lift the cars held them for seconds. So a limit at zero would spare a fair round too. We still allow 0.03 s in the whole round, because a contact in a simulation can flicker, and a single brush should not decide a round. By itself, a running car falls behind its motor by at most 3.5 mm in 0.3 s, leaving out the first 0.2 s in which it picks up speed. To change who comes first without a crash, a car has to lose at least its own length, 54 mm. That is far more than the 6 mm that a few brushes can take from it unseen.
+
 ## Failed, and why
 
 - A piece that went back into the tray landed 12 mm beside its place. Close to its own foot the arm needs longer to catch up, and the skill corrected the hand while the piece was still swinging. It now waits until the piece stands still.
+- A car that bounced off the train for more than 0.1 s and met it again was counted twice, and even the engine could count as a car. Gemini found this in the code. In no round that we looked at did a car bounce that far.
+- The camera above could not point at the table, the board, the ponds, or the engine, only at things that move. Gemini found this too.
 - The balls of a car were too large at first. They ground against each other, and the car stood still.
 - The fingers came down on the house of a piece and pressed on it, because the arm lagged by 1 cm to the side. It now stops 3 cm above, waits, and goes down slowly.
 - The arm hid the tray from the camera above, so a model could not point at pieces. The hand now rests behind the board, and `rest` lifts it there.

@@ -43,6 +43,12 @@ class Rules(unittest.TestCase):
         game.tick(1.0)
         self.assertEqual(len(game.events), before)
 
+    def test_the_train_does_not_couple_twice(self):
+        for off in ((), ("coupling_order",)):
+            game = after(GO, *coupled(1, 0, 1, 2, 1, 2, 0), off=off)
+            self.assertEqual((game.train, game.over), ([1, 2], False))
+            self.assertTrue(after(GO, *coupled(1, 1, 2, 2, 3), off=off).completed)
+
     def test_eight_sub_goals_make_100_points(self):
         links = [("car_linked", {"car": car}) for car in (2, 1, 3)]
         game = after(*links, links[0], GO, *coupled(1, 2, 3))  # a link counts once
