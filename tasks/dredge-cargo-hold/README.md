@@ -60,11 +60,11 @@ To regenerate recordings and videos, install `Pillow` and `ffmpeg` and run `MUJO
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `pack_large_first` | 16/16 | 0 | 76.2 | 7 | 100 |
-| Losing plan | `pack_small_first` | 0/16 | 0 | 74.7 | 6 | 85.71 |
-| Losing plan, tested rule off | `pack_small_first` | 16/16 | 0 | 74.7 | 7 | 100 |
-| Shortcut | `latch_empty_hold` | 0/16 | 0 | 11.24 | 0 | 0 |
-| Winning plan, new seeds | `pack_large_first` | 16/16 | 0 | 75.81 | 7 | 100 |
+| Winning plan | `pack_large_first` | 16/16 | 0 | 129.13 | 8 | 100 |
+| Losing plan | `pack_small_first` | 0/16 | 0 | 128.01 | 7 | 87.5 |
+| Losing plan, tested rule off | `pack_small_first` | 16/16 | 0 | 128.01 | 8 | 100 |
+| Shortcut | `latch_empty_hold` | 0/16 | 0 | 12.41 | 0 | 0 |
+| Winning plan, new seeds | `pack_large_first` | 16/16 | 0 | 129.53 | 8 | 100 |
 <!-- /results -->
 
 - Videos: [pack_large_first win (seed 0)](results/media/win.mp4) · [pack_small_first fail (seed 0)](results/media/lose.mp4)
