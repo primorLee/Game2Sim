@@ -1,7 +1,9 @@
-"""Textures made by code, so that the task needs no downloaded pictures: floor tiles, wall tiles, steel, wood, cabinet paint, cast iron.
+"""Textures made by code, so that the task needs no downloaded pictures: floor tiles, wall tiles, steel, wood, cabinet
+paint, cast iron, concrete, felt, the data page of each passport, and the calendar with the bulletin.
 
 Written once as PNG files into downloads/generated/, which git ignores. Only the cameras see them.
-Needs numpy. Every texture comes from a fixed seed, so it is the same on every machine.
+Needs numpy, and Pillow for the pages with text. Every texture comes from a fixed seed, so it is the same on every
+machine. Names, countries, and numbers on the pages are invented (env/layout.py).
 """
 
 import struct
@@ -80,6 +82,10 @@ def make_all():
     made["cabinet"] = c
     # cast iron: nearly black, with a fine grain
     made["iron"] = tint(0.6 * noise(rng, 64) + 0.4 * rng.random((SIZE, SIZE)), (24, 24, 26), (58, 57, 56))
+    # concrete outside the window: grey, blotchy
+    made["concrete"] = tint(0.7 * noise(rng, 8) + 0.3 * rng.random((SIZE, SIZE)), (120, 120, 116), (168, 168, 162))
+    # green felt of the inspection pad
+    made["felt"] = tint(0.5 * noise(rng, 64) + 0.5 * rng.random((SIZE, SIZE)), (36, 70, 50), (58, 98, 72))
     paths = {}
     for name, img in made.items():
         path = OUT / f"{name}.png"
@@ -89,8 +95,62 @@ def make_all():
 
 
 def ensure():
-    names = ("tile", "wall", "steel", "wood", "cabinet", "iron")
+    names = ("tile", "wall", "steel", "wood", "cabinet", "iron", "concrete", "felt")
     paths = {name: OUT / f"{name}.png" for name in names}
     if not all(p.exists() for p in paths.values()):
         paths = make_all()
     return paths
+
+
+def _font(size):
+    from PIL import ImageFont
+
+    for path in ("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+                 "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf"):
+        if Path(path).exists():
+            return ImageFont.truetype(path, size)
+    return ImageFont.load_default()
+
+
+def passport_page(seed, e):
+    """The data page of one passport: cover colour at the edge, the invented country, name, number, and expiry date."""
+    from PIL import Image, ImageDraw
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    path = OUT / f"passport-{seed}-{e['n']}.png"
+    if path.exists():
+        return path
+    img = Image.new("RGB", (512, 300), (232, 224, 200))
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, 511, 299), outline=(90, 30, 35), width=14)
+    d.rectangle((30, 70, 150, 230), fill=(170, 160, 140))            # the photo, a plain silhouette
+    d.ellipse((62, 92, 118, 148), fill=(120, 110, 95))
+    d.rectangle((52, 150, 128, 230), fill=(120, 110, 95))
+    d.text((30, 24), e["country"].upper(), font=_font(34), fill=(90, 30, 35))
+    d.text((170, 80), e["name"], font=_font(26), fill=(20, 20, 20))
+    d.text((170, 130), f"NO {e['number']}", font=_font(24), fill=(20, 20, 20))
+    d.text((170, 180), "EXPIRES", font=_font(20), fill=(80, 80, 80))
+    d.text((170, 205), e["expires"], font=_font(32), fill=(20, 20, 20))
+    img.save(path)
+    return path
+
+
+def calendar_page(date, banned):
+    """The calendar on the wall: today's date, and the bulletin of the day."""
+    from PIL import Image, ImageDraw
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    path = OUT / f"calendar-{date}-{banned}.png"
+    if path.exists():
+        return path
+    img = Image.new("RGB", (512, 400), (240, 236, 224))
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, 511, 90), fill=(150, 30, 30))
+    d.text((24, 22), "TODAY", font=_font(44), fill=(255, 255, 255))
+    d.text((24, 110), date, font=_font(72), fill=(20, 20, 20))
+    d.line((24, 220, 488, 220), fill=(80, 80, 80), width=3)
+    d.text((24, 240), "BULLETIN", font=_font(30), fill=(150, 30, 30))
+    d.text((24, 285), f"DENY: {banned.upper()}", font=_font(34), fill=(20, 20, 20))
+    d.text((24, 335), "DENY: EXPIRED PASSPORTS", font=_font(28), fill=(20, 20, 20))
+    img.save(path)
+    return path
