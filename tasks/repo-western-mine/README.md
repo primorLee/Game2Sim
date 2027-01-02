@@ -31,7 +31,7 @@ The picture opens the film of the winning plan. The [film of the losing plan](ht
 - Authors: the Game2Sim core team, contact [@primorLee](https://github.com/primorLee)
 - Ability: awareness of others. The horse follows its own rhythm, and the robot has to cross while the horse cannot attack
 - Decision being tested: when to cross the tunnel. The losing plan drives through as if there were no horse
-- Length: in every one of the 16 trials, the winning plan completes at least 13 scored sub-goals (a thing that a press takes, a dock that is done, and the round itself). It uses five kinds of action: driving, pushing the cart, grasping, placing, and pressing a button
+- Length: in every one of the 16 trials, the winning plan completes at least 13 scored sub-goals (a thing that a press takes, a dock that is done, and the round itself). Besides grasping and placing, it uses three kinds of action: driving, pushing the cart, and pressing a button
 - Changes to the rules of the game: one horse of our own in place of its monsters, and no shop. Damage and goals follow level 10 of the game. The mine, its goods, and their prices are our own, see [RULES.md](RULES.md)
 
 ## Environment
