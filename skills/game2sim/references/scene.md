@@ -37,7 +37,7 @@ The renderer is the program that draws the pictures. **Use one renderer for ever
 
 - **We recommend Isaac Sim.** Its light and materials look real. It needs an NVIDIA RTX graphics card.
 - **The renderer of MuJoCo is fine too,** if the scene has real textures and light. Since version 4.0, MuJoCo also installs [Filament](https://mujoco.readthedocs.io/en/latest/python.html#filament-rendering), which draws more realistic light and materials. If the scene still looks artificial after one round of changes, move it to Isaac Sim.
-- **Do not render the scene again in Blender.** Blender takes too long for each picture, so a model cannot play or train with it, and the video would show something that the model never sees. You can still make 3D models in Blender.
+- **Do not render the scene again in Blender.** Such a render can hardly serve as an environment for training embodied AI. Blender takes so long for each picture that a model cannot play the level, and the video would show something that the model never sees. You can still make 3D models in Blender.
 
 ## The look
 
