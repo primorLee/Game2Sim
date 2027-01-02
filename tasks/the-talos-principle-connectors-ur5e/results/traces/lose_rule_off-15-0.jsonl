@@ -1,0 +1,20 @@
+{"t": 20.12, "event": "picked_up", "connector": "c0", "score": 0}
+{"t": 53.35, "event": "set_down", "connector": "c0", "at": [-0.558, 3.322, 0.008], "score": 0}
+{"t": 57.79, "event": "pressed", "connector": "c0", "score": 0}
+{"t": 57.79, "event": "linked", "source": "emitter", "target": "c0", "score": 0}
+{"t": 57.79, "event": "connector_lit", "connector": "c0", "colour": "red", "score": 1}
+{"t": 57.79, "event": "beam_through_stone", "rule_off": "beams_blocked", "source": "c0", "target": "receiver1", "score": 1}
+{"t": 57.79, "event": "linked", "source": "c0", "target": "receiver1", "score": 1}
+{"t": 57.79, "event": "receiver_lit", "receiver": "receiver1", "score": 2}
+{"t": 57.79, "event": "beam_through_stone", "rule_off": "beams_blocked", "source": "c0", "target": "receiver2", "score": 2}
+{"t": 57.79, "event": "linked", "source": "c0", "target": "receiver2", "score": 2}
+{"t": 57.79, "event": "receiver_lit", "receiver": "receiver2", "score": 3}
+{"t": 58.29, "event": "gate_opened", "score": 4}
+{"t": 89.89, "event": "picked_up", "connector": "c1", "score": 4}
+{"t": 127.97, "event": "set_down", "connector": "c1", "at": [-0.558, 2.121, 0.008], "score": 4}
+{"t": 132.41, "event": "pressed", "connector": "c1", "score": 4}
+{"t": 132.41, "event": "linked", "source": "c0", "target": "c1", "score": 4}
+{"t": 132.41, "event": "connector_lit", "connector": "c1", "colour": "red", "score": 5}
+{"t": 149.85, "event": "sigil_lifted", "score": 5}
+{"t": 149.85, "event": "sigil_taken", "score": 6}
+{"t": 149.85, "event": "puzzle_solved", "score": 6}

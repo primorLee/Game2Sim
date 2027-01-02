@@ -64,3 +64,7 @@ None.
 - Which source a connector takes when it sees several: in the game the player chooses by aiming. We take the nearest lit one.
 - Green receivers in the game of 2014: not found, and not needed here.
 - The delay before a gate opens: not found. We use 0.5 s.
+
+## Robots
+
+Three robots of different models play this level, each in its own task folder, without the others, with the same rules, seeds, and plans: the Panda in [`the-talos-principle-connectors`](../the-talos-principle-connectors), the UR5e in [`the-talos-principle-connectors-ur5e`](../the-talos-principle-connectors-ur5e), and the Gen3 in [`the-talos-principle-connectors-gen3`](../the-talos-principle-connectors-gen3). No time is scaled for any of them (factor 1). Nothing in the scene changed for them. The column on the base that carries the arm belongs to the robot, see `env/robot.py`: the Panda on 0.30 m, 0.15 m ahead of the middle of the base, the UR5e on 0.30 m, 0.15 m ahead of the middle of the base, and the Gen3 on 0.50 m, 0.37 m ahead of the middle of the base.
