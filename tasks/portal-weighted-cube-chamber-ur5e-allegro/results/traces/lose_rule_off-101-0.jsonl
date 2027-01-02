@@ -1,0 +1,22 @@
+{"t": 3.87, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "pickup_cube_a"}
+{"t": 5.79, "event": "cube_picked_up", "score": 0.0, "benchmark_score": 0.0, "cube": "cube_a", "kind": "storage"}
+{"t": 11.38, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "place_button_1"}
+{"t": 12.46, "event": "cube_dropped", "score": 0.0, "benchmark_score": 0.0, "cube": "cube_a"}
+{"t": 12.68, "event": "security_gate_opened", "score": 1.0, "benchmark_score": 15.0, "slide_m": 0.85}
+{"t": 12.73, "event": "button_1_pressed", "score": 2.0, "benchmark_score": 30.0, "cube": "cube_a", "depression_mm": 32.76}
+{"t": 16.54, "event": "drive_arrived", "score": 2.0, "benchmark_score": 30.0, "destination": "stage_east"}
+{"t": 19.0, "event": "drive_arrived", "score": 2.0, "benchmark_score": 30.0, "destination": "cross_east"}
+{"t": 19.0, "event": "hazard_transit_cleared", "score": 2.0, "benchmark_score": 30.0, "direction": "east"}
+{"t": 23.31, "event": "drive_arrived", "score": 2.0, "benchmark_score": 30.0, "destination": "release_lever"}
+{"t": 25.59, "event": "release_lever_pulled", "score": 3.0, "benchmark_score": 50.0, "angle_deg": 56.1}
+{"t": 26.32, "event": "companion_cube_dropped", "score": 4.0, "benchmark_score": 65.0, "tray_z_m": 0.2}
+{"t": 30.84, "event": "drive_arrived", "score": 4.0, "benchmark_score": 65.0, "destination": "pickup_cube_b"}
+{"t": 32.04, "event": "cube_picked_up", "score": 4.0, "benchmark_score": 65.0, "cube": "cube_b", "kind": "companion"}
+{"t": 39.14, "event": "drive_arrived", "score": 4.0, "benchmark_score": 65.0, "destination": "stage_west"}
+{"t": 41.87, "event": "drive_arrived", "score": 4.0, "benchmark_score": 65.0, "destination": "cross_west"}
+{"t": 41.87, "event": "hazard_transit_cleared", "score": 4.0, "benchmark_score": 65.0, "direction": "west"}
+{"t": 45.15, "event": "drive_arrived", "score": 4.0, "benchmark_score": 65.0, "destination": "place_button_2"}
+{"t": 46.25, "event": "cube_dropped", "score": 4.0, "benchmark_score": 65.0, "cube": "cube_b"}
+{"t": 46.55, "event": "button_2_pressed", "score": 5.0, "benchmark_score": 85.0, "cube": "cube_b", "depression_mm": 24.17}
+{"t": 46.55, "event": "chamberlock_unlocked", "score": 5.0, "benchmark_score": 85.0, "reason": "Both 1500 MW Super Buttons compressed and Aperture Release Lever latched; Chamberlock Exit opening."}
+{"t": 46.97, "event": "chamberlock_cleared", "score": 6.0, "benchmark_score": 100.0, "reason": "Aperture Chamberlock Exit opened with both 1500 MW Super Buttons physically compressed and the Release Lever latched.", "door_slide_m": 0.649}
