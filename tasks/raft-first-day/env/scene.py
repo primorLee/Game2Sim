@@ -12,15 +12,16 @@ import random
 TILE = 1.6  # m, one side of a foundation
 SEA = -0.12  # the height of the water. The deck is at 0
 TILES = {"purifier": (1, 1), "grill": (1, -1), "bench": (-1, 1), "spare": (-1, -1)}  # the corner of each one. The last two change places with the seed
-PURIFIER, GRILL, TABLE = (1.30, 1.25), (1.30, -1.25), (1.38, -0.11)
-BENCH_X, BENCH_Y, HAMMER_Y = -1.22, 1.25, 0.80  # the y are on the side of the bench
-HOOK_Y, HOOK_X, HOOK_Z = -0.75, 0.98, 0.37  # where the end of the hook lies, and how high
+PURIFIER, GRILL, TABLE = (1.38, 1.10), (1.30, -1.20), (1.38, -0.11)  # the base has room between them and a fitted plate
+BENCH_X, BENCH_Y, HAMMER_Y = -1.22, 1.10, 0.62  # the y are on the side of the bench
+HOOK_Y, HOOK_X, HOOK_Z = -0.80, 1.05, 0.37  # where the end of the hook lies, and how high
 BASIN_Z, STAND_X, STAND_Z = 0.62, -0.28, 0.30  # the rim of the purifier, and the stand for the cup under its spout, seen from the middle of the purifier
 TABLE_Z, CANTEEN_Y, DISH_Y, TRAY_Y = 0.45, 0.20, 0.0, -0.20  # the y are seen from the middle of the table
 CANTEEN_Z = 0.64  # the rim of its funnel
 GRILL_Z, BENCH_Z = 0.50, 0.35
 ARMOUR = (0.5, 1.48)  # the middle of a fitted armor plate: along the outer edge, and out from the middle of the raft
 PLATE, NAIL_Y, NAIL = (0.06, 0.25, 0.003), 0.19, 0.045  # half the size of an armor plate, where its two nails are, and how deep they go in
+NAIL_N = 40  # N, how hard the wood holds a nail. To press it in with the hammer, a hand would need a grip of 10 Nm
 CUP_R, CUP_H = 0.045, 0.10
 BARREL_R, BARREL_H, BARREL_X = 0.15, 0.40, 2.20  # and how far from the middle of the raft it drifts by
 CIRCLE = 3.4  # m, the way of the shark around the raft
@@ -61,6 +62,13 @@ def turned(plan, heading):
     return plan["turn"] * math.pi / 2 + plan["mirror"] * heading
 
 
+def drawn(plan, x, y):
+    """A place of the world in the drawing."""
+    for _ in range(plan["turn"]):
+        x, y = y, -x
+    return x, y * plan["mirror"]
+
+
 def slot(plan, tile):
     """Where the armor plate of a foundation belongs, and the direction to the sea there, in the drawing."""
     x, y = corner(plan, tile)
@@ -77,7 +85,7 @@ def build(plan, look=False):
     spec.option.timestep = 0.002
     spec.option.integrator = mujoco.mjtIntegrator.mjINT_IMPLICITFAST
     spec.option.cone = mujoco.mjtCone.mjCONE_ELLIPTIC
-    spec.option.impratio = 10
+    spec.option.impratio = 100  # with 10, a long tool turns in the hand by half a degree each second
     spec.visual.global_.offwidth, spec.visual.global_.offheight = 1920, 1080
     spec.visual.map.znear = 0.001
     world, kinds, joints = spec.worldbody, mujoco.mjtGeom, mujoco.mjtJoint
@@ -146,7 +154,7 @@ def build(plan, look=False):
     box(bench, "bench top", [0, 0, BENCH_Z - 0.015], [0.19, 0.28, 0.015])
     legs(bench, "bench", 0.18, 0.27, BENCH_Z - 0.03)
 
-    def rests(tile, name, x, y, heading, high, places, gap=0.019):
+    def rests(tile, name, x, y, heading, high, places, gap=0.026):
         """Two forks that carry a long handle."""
         body = stand(tile, name, x, y, heading)
         for number, along in enumerate(places):
@@ -156,7 +164,7 @@ def build(plan, look=False):
 
     rests("bench", "hammer rest", BENCH_X, HAMMER_Y * plan["bench"], math.pi, 0.436, (-0.10,))
     box(tiles["bench"].bodies[-1], "hammer shelf", [0.04, 0, 0.2], [0.03, 0.035, 0.2])  # the head lies on it
-    rests("grill", "hook rest", 1.35, HOOK_Y, 0.0, HOOK_Z - 0.014, (-0.10, 0.17))
+    rests("grill", "hook rest", 1.35, HOOK_Y, 0.0, HOOK_Z - 0.014, (-0.12, 0.21))
 
     # what the robot takes into its hand. The x of each grip points out of the gripper, and the fingers close along y
     def thing(name, x, y, z, heading=0.0):
@@ -171,8 +179,8 @@ def build(plan, look=False):
     for number in range(10):
         a = number * math.pi / 5
         box(cup, f"cup wall {number}", [CUP_R * math.cos(a), CUP_R * math.sin(a), CUP_H / 2], [0.003, 0.0155, CUP_H / 2], [0.85, 0.5, 0.2, 1], mass=0.01, quat=yaw(a))
-    box(cup, "cup handle", [-0.080, 0, CUP_H / 2], [0.030, 0.013, 0.040], [0.85, 0.5, 0.2, 1], mass=0.03, **rubber)
-    grip(cup, "cup", [-0.085, 0, CUP_H / 2])
+    box(cup, "cup handle", [-0.080, 0, CUP_H - 0.01], [0.032, 0.013, 0.035], [0.85, 0.5, 0.2, 1], mass=0.03, **rubber)  # high, so that the hand stays out of the sea
+    grip(cup, "cup", [-0.085, 0, CUP_H])
     cup.add_site(name="cup mouth", pos=[0, 0, CUP_H], size=[0.005] * 3, group=4)
 
     for number, x in ((1, 0.10), (2, -0.10)):  # the first one is closer to the robot
@@ -182,25 +190,30 @@ def build(plan, look=False):
         grip(plate, f"plate {number}", [0, 0, 0.095])
         for way, mark in ((1, "a"), (-1, "b")):  # a nail stands in each of its two holes. It collides with the hammer, and the wood lets it in
             nail = plate.add_body(name=f"nail {number} {mark}", pos=[0, way * NAIL_Y, 0], gravcomp=1)
-            nail.add_joint(name=f"nail {number} {mark}", type=SLIDE, axis=[0, 0, -1], range=[0, NAIL], limited=True, frictionloss=35, damping=5)
+            nail.add_joint(name=f"nail {number} {mark}", type=SLIDE, axis=[0, 0, -1], range=[0, NAIL], limited=True, frictionloss=NAIL_N, damping=5,
+                           solref_friction=[0.004, 1], solimp_friction=[0.9999, 0.9999, 0.001, 0.5, 2], solref_limit=[0.004, 1], solimp_limit=[0.99, 0.999, 0.001, 0.5, 2])  # stiff, or a nail this light creeps in under any push
             nail.add_geom(name=f"nail {number} {mark} shaft", type=ROUND, pos=[0, 0, NAIL / 2 + 0.003], size=[0.004, NAIL / 2, 0], mass=0.01, rgba=steel, group=hidden, contype=0, conaffinity=0)
             nail.add_geom(name=f"nail {number} {mark} head", type=ROUND, pos=[0, 0, NAIL + 0.006], size=[0.012, 0.003, 0], mass=0.01, rgba=steel, group=hidden)
             spec.add_exclude(bodyname1=f"nail {number} {mark}", bodyname2=f"plate {number}")
 
     hammer = thing("hammer", BENCH_X + 0.18, HAMMER_Y * plan["bench"], 0.452, math.pi)  # 0 is the middle of its grip, and the head is at the far end
     box(hammer, "hammer handle", [0.06, 0, 0], [0.14, 0.014, 0.014], wood, mass=0.15, **rubber)
-    box(hammer, "hammer head", [0.22, 0, 0], [0.022, 0.022, 0.050], dark, mass=0.5)
+    box(hammer, "hammer knob", [-0.084, 0, 0], [0.006, 0.022, 0.018], wood, mass=0.02, **rubber)  # the hand does not slip off the end
+    box(hammer, "hammer head", [0.22, 0, 0], [0.025, 0.022, 0.050], dark, mass=0.5, solref=[0.004, 1], priority=1)  # hard, so that a blow is short and strong
     grip(hammer, "hammer", [-0.04, 0, 0])
     hammer.add_site(name="hammer face", pos=[0.22, 0, -0.050], size=[0.005] * 3, group=4)
 
     hook = thing("hook", HOOK_X, HOOK_Y, HOOK_Z + 0.002)  # 0 is the end that the robot holds, and the prong is at the far end
-    box(hook, "hook pole", [0.50, 0, 0], [0.50, 0.013, 0.013], wood, mass=0.20, **rubber)
-    box(hook, "hook butt", [-0.015, 0, 0], [0.015, 0.020, 0.020], dark, mass=0.12)  # it balances the pole
-    box(hook, "hook prong", [1.0, 0, -0.10], [0.010, 0.12, 0.10], dark, mass=0.06)
-    grip(hook, "hook", [0.07, 0, 0])
+    box(hook, "hook pole", [0.52, 0, 0], [0.48, 0.013, 0.013], wood, mass=0.15, **rubber)
+    box(hook, "hook butt", [0.01, 0, 0], [0.03, 0.013, 0.013], dark, mass=0.20, **rubber)  # it balances the pole
+    box(hook, "hook prong", [1.0, 0, -0.10], [0.010, 0.10, 0.10], dark, mass=0.04)
+    for number, way in enumerate((1, -1)):  # the barrel does not slip out to the side
+        box(hook, f"hook lip {number}", [0.965, way * 0.13, -0.10], [0.010, 0.05, 0.10], dark, mass=0.015, quat=yaw(way * math.pi / 4))
+    grip(hook, "hook", [0.025, 0, 0])
 
     potato = thing("potato", -0.3, 0.0, DEEP + 0.03)  # it is out of sight until a barrel is opened
     potato.add_geom(name="potato", type=kinds.mjGEOM_ELLIPSOID, size=[0.040, 0.028, 0.026], mass=0.15, rgba=[0.72, 0.55, 0.3, 1], group=hidden, friction=[1.0, 0.02, 0.002], condim=6)
+    grip(potato, "potato", [0, 0, 0])
 
     # a barrel drifts by. Two weak motors give it the speed of the current
     barrel = world.add_body(name="barrel", pos=[*at(plan, BARREL_X, 2.5), SEA + 0.05], quat=yaw(turned(plan, 0)))
@@ -219,5 +232,7 @@ def build(plan, look=False):
         from env.look import dress
 
         dress(spec, plan)
-    spec.attach(robot(1), prefix="robot ", frame=world.add_frame())
+    rover = robot()
+    rover.option.impratio = spec.option.impratio
+    spec.attach(rover, prefix="robot ", frame=world.add_frame())
     return spec.compile()

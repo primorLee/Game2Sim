@@ -123,3 +123,17 @@ def seen(eye, facing, target, reach, half_angle_deg, blocked=False):
 def inside(point, low, high):
     """Whether a point is inside a box given by two corners."""
     return all(a <= p <= b for p, a, b in zip(point, low, high))
+
+
+def to_water(point, half, holes=()):
+    """How far a point on a square deck is from open water, in m. `half` is half a side of the deck, and each hole is the (low, high) corners of a part that is gone."""
+    x, y = point
+    far = [half - abs(x), half - abs(y)]
+    far += [math.hypot(max(x0 - x, 0, x - x1), max(y0 - y, 0, y - y1)) for (x0, y0), (x1, y1) in holes]
+    return min(far)
+
+
+def lies_in(place, slot, far, turn):
+    """Whether a flat thing lies in its slot. Both are (x, y, heading), and it may lie the other way round."""
+    off = (place[2] - slot[2] + math.pi / 2) % math.pi - math.pi / 2
+    return math.dist(place[:2], slot[:2]) <= far and abs(off) <= turn
