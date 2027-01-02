@@ -23,11 +23,14 @@ def describe(seed):
     if not problems:
         legs = [("start", "pick:0", False, False), ("pick:0", "good:0", True, False), ("good:0", "pick:1", False, False),
                 ("pick:1", "good:1", True, False), ("good:1", "sigil", False, False), ("pick:0", "straight:0", True, False),
-                ("straight:0", "pick:1", False, False), ("pick:1", "straight:1", True, False), ("straight:1", "sigil", False, False),
-                ("pick:0", "good:0", True, True), ("good:0", "pick:1", False, True), ("pick:1", "good:1", True, True)]
+                ("straight:0", "pick:1", False, False), ("pick:1", "straight:1", True, False), ("straight:1", "sigil", False, False)]
         for a, b, carrying, door in legs:
             if L.route(lay, st[a], st[b], carrying=carrying, through_door=door) is None:
-                problems.append(f"no way from {a} to {b}" + (" through the doorway" if door else ""))
+                problems.append(f"no way from {a} to {b}")
+        st["door"] = (lay["door_x"], -1.2, math.pi / 2)      # where the shortcut goes before it drives through the doorway
+        for k in range(len(lay["connectors"])):
+            if L.route(lay, st[f"pick:{k}"], st["door"], carrying=True) is None:
+                problems.append(f"no way from pick:{k} to the doorway")
     return {"objects": 3, "problems": problems, "layout": lay,
             "spots": lay["spots"], "block_x": lay["block_x"]}
 
