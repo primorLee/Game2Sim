@@ -1,0 +1,20 @@
+{
+  "id": "raft-first-day-ur5e",
+  "game": "Raft",
+  "part": "The first day on the raft of four foundations, from the morning to the sunset: make fresh water, pull in a barrel, cook a meal, and armor two foundations against the shark",
+  "ability": "Thinking ahead",
+  "robot": {"base": "wheeled", "hand": "dexterous", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "plans": {"win": "protect", "lose": "nearest", "shortcut": "loose"},
+  "tested_rule": "shark",
+  "why_no_rule_off": "",
+  "prohibited_events": [],
+  "on_github": {"python": "3.12", "setup": [
+    "pip install -r env/requirements.txt",
+    "git clone -q --filter=blob:none --no-checkout https://github.com/google-deepmind/mujoco_menagerie downloads/mujoco_menagerie",
+    "git -C downloads/mujoco_menagerie sparse-checkout set stanford_tidybot universal_robots_ur5e wonik_allegro",
+    "git -C downloads/mujoco_menagerie checkout -q 75baad4273c9baa79bbafd158a96098831a96b3a"
+  ]}
+}
