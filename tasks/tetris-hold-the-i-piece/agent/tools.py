@@ -7,7 +7,9 @@ shows: the board, the queue, the hold, the score.
     look(camera)            the picture of a camera (robot_head or player, 720 x 1280 RGB) and the screen
     press_start()           drives to the start button and pushes it. Nothing counts before that
     pick(place)             drives to rack:1 .. rack:5 (the five places of the rack, where the queue was laid out) or to hold,
-                            reaches for the knob of a piece there, grips, and lifts. It moves the same way if nothing lies there
+                            reaches for the knob of a piece there, grips, and lifts. It moves the same way if nothing lies there.
+                            It aims with the true pose of a piece within 8 cm of the place, in place of a grasp detector on the
+                            camera picture. That is privileged information for the controller: say so next to any result
     place(column, turns)    drives to the well, turns what the hand holds by 0 to 3 quarter turns to the left, and lays it where
                             it comes to rest when it drops with its left edge in that column (0 to 9 from the left)
     place_on_hold()         lays what the hand holds on the hold plate
@@ -46,7 +48,7 @@ TOOLS = [
 INSTRUCTION = (
     "You control a wheeled robot with one arm at a table that plays Tetris with the modern rules. The well has ten columns and already holds a stack. "
     "Five pieces lie on the rack in the order in which they are dealt: {queue}. Push the start button, then play them in this order. The piece to play may go "
-    "to the hold plate instead, once until the next piece locks, and a piece in hold may be played at any time. One line gives 100 points, two at once 300, three 500, four 800. "
+    "to the hold plate instead, once until the next piece locks, and a piece in hold may be played as soon as another piece has locked. One line gives 100 points, two at once 300, three 500, four 800. "
     "Reach {goal} points within {round_s:.0f} s. A piece played out of turn ends the round."
 )
 

@@ -124,7 +124,7 @@ class Game:
         elif piece == self.hold:
             return
         elif self.hold is not None or self.hold_used:
-            self.tell("refused", piece=piece, why="hold is taken, or was used since the last piece locked")
+            self.tell("refused", piece=piece, why="hold is taken, or was used since a piece locked")
         elif self._turn(piece):
             self.queue.remove(piece)
             self.hold, self.hold_used = piece, True
@@ -144,6 +144,8 @@ class Game:
 
     def _lock(self, piece, cells):
         why = "the round has not been started" if not self.started else self.why_not(cells)
+        if not why and piece == self.hold and self.hold_used and self.queue:
+            why = "it went into hold in this turn, so another piece has to lock first"
         if why:
             self.tell("refused", piece=piece, why=why)
             return

@@ -78,10 +78,13 @@ class Rules(unittest.TestCase):
         self.assertEqual((g.hold, g.queue), ("I", ["O", "T", "L"]))
         g.happen("rests_on_hold", piece="O")          # taken, and used in this turn
         self.assertEqual((g.hold, g.queue[0], names(g)[-1]), ("I", "O", "refused"))
-        lay(g, "I", 0, 0)                             # from hold, while the O waits
-        self.assertIsNone(g.hold)
-        g.happen("rests_on_hold", piece="O")
-        self.assertEqual(g.hold, "O")
+        lay(g, "I", 0, 0)                             # back from hold in the same turn
+        self.assertEqual((g.hold, g.left, names(g)[-1]), ("I", 4, "refused"))
+        lay(g, "O", 0, 0)
+        lay(g, "I", 0, 2)                             # from hold, while the T waits
+        self.assertEqual((g.hold, g.left, g.queue), (None, 2, ["T", "L"]))
+        g.happen("rests_on_hold", piece="T")
+        self.assertEqual(g.hold, "T")
 
     def test_hold_used_is_refused_even_when_the_plate_is_free(self):
         g = started([], ["I", "O", "T"])
