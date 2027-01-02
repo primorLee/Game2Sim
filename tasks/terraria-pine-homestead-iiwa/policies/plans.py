@@ -1,6 +1,10 @@
 from env.parts import frame
 
 def sequence(plan):
+    if plan == 'nothing':
+        return
+    if plan not in ('reuse', 'extra_table', 'shortcut'):
+        raise ValueError(f'Unknown plan: {plan!r}')
     if plan!='shortcut':
         for k in frame[:5]:yield 'transfer',k
         yield 'transfer','bench'

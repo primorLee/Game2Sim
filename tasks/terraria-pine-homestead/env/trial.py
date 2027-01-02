@@ -207,6 +207,10 @@ class Trial:
 def play(plan,seed=0,off=(),record=None,debug=False):
     tr=Trial(seed,off,record is not None)
     g=tr.g
+    if plan == 'nothing':
+        # Keep the reset arm, hand and wheel targets under feedback. Let the
+        # normal physics clock and terminal detector end the idle episode.
+        tr.move(duration=LIMIT + DT)
     for cmd in sequence(plan):
         tr.tool(*cmd)
         if debug:
@@ -221,6 +225,9 @@ def run(plan,seed,rules_off=()):
     if directory:
         root=Path(directory)
         root.mkdir(parents=True,exist_ok=True)
-        tag='win' if plan=='reuse' else 'shortcut' if plan=='shortcut' else 'control' if rules_off else 'loss'
+        tag = {'reuse': 'win', 'extra_table': 'control' if rules_off else 'loss',
+               'shortcut': 'shortcut', 'nothing': 'nothing'}.get(plan)
+        if tag is None:
+            raise ValueError(f'Unknown plan: {plan!r}')
         record=root/f'{tag}-{seed}.npz'
     return play(plan,seed,rules_off,record)

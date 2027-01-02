@@ -8,12 +8,16 @@ import numpy as np
 from env.parts import parts, frame, stock
 from env.trial import Trial, play
 from env.rules import Game
+from policies.plans import sequence
+from unittest.mock import patch
 
 class MobileCabin(unittest.TestCase):
     def test_stock(self):
         self.assertEqual(len(frame),20)
         self.assertEqual(sum(p.cost for k,p in parts.items() if k!='table'),57)
-        self.assertEqual(len({str(stock(i)) for i in range(4)}),4)
+        seeds = json.loads(Path('task.json').read_text())['seeds']
+        self.assertEqual(seeds, list(range(16)))
+        self.assertEqual(len({tuple(sorted(stock(i).items())) for i in seeds}), len(seeds))
         self.assertTrue(all(stock(0)[k][1]<-.60 for k in frame))
         g=Game(0)
         g.lift(0,'base0')
@@ -34,6 +38,22 @@ class MobileCabin(unittest.TestCase):
         pairs=tr.d.contact.geom.tolist()
         for i in range(4):
             self.assertIn({m.geom('lane').id,m.geom(f'tire{i}').id},[set(pair) for pair in pairs])
+
+    def test_idle(self):
+        self.assertEqual(list(sequence('nothing')), [])
+        self.assertEqual(list(sequence('shortcut')), [('check',)])
+        with self.assertRaises(ValueError):
+            list(sequence('typo'))
+        # Run real physics with a short horizon for the unit test. Replay
+        # invokes the same path with the full episode limit.
+        with patch('env.trial.LIMIT', .05):
+            idle = play('nothing')
+        self.assertTrue(idle['timed_out'])
+        self.assertFalse(idle['completed'])
+        self.assertEqual((idle['source_score'], idle['benchmark_score']), (0, 0))
+        self.assertAlmostEqual(idle['seconds'], .05)
+        self.assertEqual([e['event'] for e in idle['events']], ['timeout'])
+        self.assertEqual(idle['events'][0]['wood'], 57)
 
     def test_inspect(self):
         self.assertEqual(play('shortcut')['notes'],'incomplete')
