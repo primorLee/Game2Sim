@@ -2,6 +2,8 @@
 
 The same level as in [`among-us-reactor-meltdown`](../among-us-reactor-meltdown), played by four TIAGo robots with five fingers instead of four Stretch 3 with a gripper. Two crew robots do four ship tasks by hand, while one of two other robots is the impostor. A crew robot that is alone with the impostor is switched off, so the two stay side by side. But when the reactor alarm starts, two hand scanners have to be held at the same time, so they have to split up. They cannot talk to each other, and each one works out its part from what it sees. The score counts the four tasks and the reactor.
 
+![TIAGo at the scanner, the buttons, the card, and the garbage lever, with the view of its camera](https://github.com/user-attachments/assets/03891916-6feb-4f78-beba-7816c4993580)
+
 ## Task
 
 - Task ID: `among-us-reactor-meltdown-tiago`
@@ -96,7 +98,7 @@ Pictures need a graphics card. The first one in a trial takes about 20 s, becaus
 <!-- /results -->
 
 - How they ended: the losing plan always lost because a robot was alone with the impostor, after 31 s on average. The shortcut ended in the same way 15 times, and once by the meltdown
-- Video: VIDEO with seed 0, the same seed as in the videos of [Stretch 3](../among-us-reactor-meltdown/README.md#results). The ship is seen from above, as in the game, and below it is what red and blue see. The long drives run at 4 times the speed, and the speed is on the screen
+- Video: [a win](https://github.com/user-attachments/assets/d991fb48-db5f-4c39-a02f-7339aed81315) with seed 0, the same seed as in the videos of [Stretch 3](../among-us-reactor-meltdown/README.md#results). The ship is seen from above, as in the game, and below it is what red and blue see. The long drives run at 4 times the speed, and the speed is on the screen
 - What was checked in the original game, and what only in simulation: nothing was played in the original game. All results come from the simulation, with plans that we wrote. No learned policy and no real robot was tested
 - Checks that do not pass or do not apply, and why: none
 
