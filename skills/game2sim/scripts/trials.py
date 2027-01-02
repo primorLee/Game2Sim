@@ -134,12 +134,31 @@ def conditions_of(task):
     return wanted
 
 
+def finite(name, value):
+    """Check numbers before recording or comparing them. Keep the simulator's number type for rounding."""
+    try:
+        if math.isfinite(float(value)):
+            return value
+    except (ValueError, OverflowError, TypeError):
+        pass
+    raise ValueError(f"{name} must be a finite number, got {value!r}")
+
+
 def read_rows(path):
     path = Path(path)
     if not path.exists():
         return []
     with path.open(encoding="utf-8-sig", errors="replace", newline="") as file:
         rows = [row for row in csv.DictReader(file, restval="") if any(row.values())]  # a spreadsheet can leave empty lines
+    for row in rows:
+        if not row.get("completed", "").strip():  # a crashed trial has no result
+            continue
+        try:
+            for name in ("seconds", "source_score", "benchmark_score"):
+                if name in row and (name != "benchmark_score" or row[name].strip()):
+                    finite(name, row[name])
+        except ValueError as wrong:
+            sys.exit(f"{path}: {row.get('condition')}, seed {row.get('seed')}, trial {row.get('trial')}: {wrong}")
     lost = [name for name in FIELDS if rows and name not in rows[0] and name not in ("code", "start")]
     if lost:
         sys.exit(f"{path} has no column {few(lost)}. A spreadsheet may have saved it with semicolons. Save it with commas, or take the last version from git.")
