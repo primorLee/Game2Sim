@@ -103,8 +103,13 @@ class Workshop(Interior):
         self.finish("iron_bar", "d3d7db", 0.53, 0.88, "metal_plate", 0.17, tint_only=True)
         self.finish("lead_bar", "465fad", 0.52, 0.94, "metal_plate", 0.15, tint_only=True)
         self.finish("lazuli", "3f5491", 0.39, 0.45)
-        self.finish("hematite", "724338", 0.31, 0.93, "metal_plate", 0.068, tint_only=True)
-        self.finish("oxide", "d16c32", 0.37, 0.9, "metal_plate", 0.05, tint_only=True)
+        self.finish("hematite", "513428", 0.30, 0.88, "rock_wall_02", 0.041, tint_only=True)
+        self.finish("oxide", "773513", 0.20, 0.85, "rock_wall_02", 0.029, tint_only=True)
+        self.finish("magnetite", "27252b", 0.43, 0.67, "dark_rock", 0.064, tint_only=True)
+        self.finish("iron_flake", "9c8d84", 0.62, 0.61, "metal_plate", 0.032, tint_only=True)
+        self.finish("quartz", "c09b68", 0.47, 0.61, "metal_plate", 0.018, tint_only=True)
+        self.finish("grog", "dcc3af", 0.16, 0.8, "dark_rock", 0.095)
+        self.finish("limonite", "ffe0be", 0.12, 0.80, "monastery_stone_floor", 0.074)
         for name in BARS:
             stock.ingot(self, name)
         for name in ORE:

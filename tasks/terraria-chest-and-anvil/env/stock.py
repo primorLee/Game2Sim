@@ -1,5 +1,9 @@
 """Sculpts for a three-stone charge, tied timber, stamped bars and finished goods."""
 
+from collections import defaultdict
+
+import numpy as np
+
 from .pipeline.joinery import FRONT, SIDE
 from .pipeline.mesh import TAU, rot
 
@@ -70,23 +74,117 @@ def ingot(a, name):
     a.frame = "world"
 
 
+def nodule(a, xyz, size, phase, seed):
+    """Tapered chunks with a fractured ferrous seam and dark weathering."""
+    rng = np.random.default_rng(seed)
+    count = 16
+    base = (np.arange(count) + rng.uniform(-0.24, 0.24, count)) * (TAU / count)
+    radii = rng.uniform(0.75, 1.09, count)
+    crest = rng.uniform(-0.18, 0.18)
+    seam = rng.uniform(0.02, 0.15)
+    band = 0.058 + rng.uniform(0, 0.124, count)
+    rings = []
+    for j, (h, f) in enumerate(((-0.48, 0.55), (-0.22, 1.0), (0.22, 0.94), (0.425, 0.63))):
+        t = base + rng.uniform(-0.13, 0.13, count)
+        r = radii * f * rng.uniform(0.91, 1.07, count)
+        z = h + rng.uniform(-0.075, 0.075, count) + crest * r * np.cos(t)
+        rings.append(np.stack([0.5 * r * np.cos(t), 0.5 * r * np.sin(t), z], axis=1))
+    ridge = rng.uniform(0.20, 0.79, count)
+    for i in (0.0, 1.0):
+        part = (ridge + i * band)[:, None]
+        vein = rings[1] * (1 - part) + rings[2] * part
+        vein[:, :2] *= rng.uniform(0.99, 1.055, (count, 1))
+        rings.append(vein)
+    v = np.concatenate(
+        [rings[i] for i in (0, 1, 4, 5, 2, 3)] + [np.array([[0, 0, -0.5], [crest, seam, 0.55]])]
+    )
+    v[:, 2] = np.clip(v[:, 2], -0.56, 0.55)
+    # Paint separate fracture planes rather than floating extra stones on top.
+    groups = defaultdict(list)
+    for k in range(count):
+        next_k = (k + 1) % count
+        for j in range(5):
+            i = j * count + k
+            p = j * count + next_k
+            palette = (
+                ("hematite", "magnetite", "limonite", "oxide")
+                if j != 2
+                else ("iron_flake", "oxide", "quartz", "iron_flake")
+            )
+            groups[rng.choice(palette)].append((i, p, p + count))
+            groups[rng.choice(palette)].append((i, p + count, i + count))
+        groups["magnetite"].append((6 * count, next_k, k))
+        groups[
+            rng.choice(
+                (
+                    "limonite",
+                    "iron_flake",
+                    "hematite",
+                    "oxide",
+                    "oxide",
+                    "magnetite",
+                    "hematite",
+                )
+            )
+        ].append((6 * count + 1, 5 * count + k, 5 * count + next_k))
+    xyz = np.asarray(xyz) * 0.001
+    v = v * np.asarray(size) * 0.001
+    for material, tri in groups.items():
+        a.facets(material, v[np.asarray(tri)], xyz, rot(z=phase))
+
+
 def charge(a, name):
     a.frame = name
-    a.box("bronze", (0, 0, -0.007), (0.0515, 0.069, 0.034), 0.0035)
-    for z in (-0.020, 0.008):
-        a.box("copper", (0, 0, z), (0.052, 0.070, 0.005), 0.001)
-    a.box("shadow", (0, 0, 0.0105), (0.048, 0.066, 0.0013), 0.0004)
+    a.box("bronze", (0, 0, -0.008), (0.0516, 0.0697, 0.0318), 0.003)
+    # Replaceable iron cradle, rolled copper lips and a maker's plate.
+    for z in (-0.021, 0.006):
+        a.box("copper", (0, 0, z), (0.052, 0.070, 0.0046), 0.0012)
+    a.box("grog", (0, 0, 0.0083), (0.049, 0.067, 0.001), 0.0003)
     for sign in (-1, 1):
-        a.box("brass", (0, 0.0345 * sign, -0.006), (0.037, 0.001, 0.022), 0.00045)
+        a.box("bronze", (0.0244 * sign, 0, 0.0093), (0.0032, 0.068, 0.006), 0.0007)
+        a.box("gold", (0.0244 * sign, 0, 0.0121), (0.0026, 0.067, 0.0011), 0.0004)
+        a.box("bronze", (0, 0.0334 * sign, 0.0093), (0.049, 0.003, 0.006), 0.0007)
+        a.box("gold", (0, 0.0334 * sign, 0.0121), (0.050, 0.0026, 0.0011), 0.0004)
+        a.box("iron", (0, 0.0346 * sign, -0.006), (0.035, 0.001, 0.018), 0.00045)
         for x in (-0.013, 0.013):
             a.cyl("gold", (x, 0.0351 * sign, -0.006), 0.0019, 0.001, n=9, R=FRONT)
-    for i, (x, y) in enumerate(((-0.009, -0.018), (0.009, -0.004), (-0.009, 0.016))):
-        q = i + int(name[-1]) * 16
-        a.stone("hematite", (x, y, 0.016), (0.024, 0.029, 0.016), q, n=8)
-        a.stone("oxide", (x + 0.003, y, 0.0202), (0.015, 0.019, 0.007), q + 4, n=6)
-        a.stone("wax", (x - 0.002, y, 0.022), (0.004, 0.008, 0.0035), q + 5, n=6)
-    a.box("iron", (0.013, 0.020, 0.015), (0.019, 0.023, 0.007), 0.001)
-    stamp(a, "3", "wax", 0.013, 0.020, 0.0186, 0.00235)
+        for y in (-0.020, 0.020):
+            a.box("iron", (0.0255 * sign, y, -0.006), (0.001, 0.006, 0.024), 0.0004)
+            for z in (-0.014, 0.002):
+                a.cyl("rivet", (0.0259 * sign, y, z), 0.0015, 0.0008, n=10, R=SIDE)
+    lots = (
+        (
+            (-11, -18, 15, 21, 26, 15, -0.56),
+            (10, -9, 15, 21, 32, 14, 0.25),
+            (-10, 14, 15, 20, 29, 16, -0.1),
+        ),
+        (
+            (-4, -18, 15, 30, 22, 13, 0.38),
+            (13, 0, 16, 17, 24, 14, -0.26),
+            (-11, 11, 15, 21, 36, 16, 0.12),
+        ),
+        (
+            (-12, -14, 15, 19, 32, 15, 0.16),
+            (9, -16, 15, 24, 24, 16, -0.2),
+            (-5, 13, 15, 23, 28, 14, -0.71),
+        ),
+    )
+    index = int(name[-1]) - 1
+    grains = np.random.default_rng(index + 777)
+    for _ in range(84):
+        size = grains.uniform(0.0005, 0.0020)
+        a.stone(
+            grains.choice(("grog", "hematite", "magnetite")),
+            (*grains.uniform((-0.022, -0.031), (0.022, 0.031)), 0.00887),
+            (size * 1.5, size * 1.1, size),
+            grains.integers(100000),
+            n=5,
+        )
+    for i, (x, y, z, w, d, h, phase) in enumerate(lots[index]):
+        nodule(a, (x, y, z), (w, d, h), phase, 72 + index * 12 + i)
+    a.box("gold", (0.013, 0.021, 0.0126), (0.018, 0.022, 0.006), 0.0012)
+    a.box("iron", (0.013, 0.021, 0.0157), (0.0165, 0.020, 0.001), 0.0004)
+    stamp(a, "3", "wax", 0.013, 0.021, 0.0164, 0.00235)
     a.frame = "world"
 
 
