@@ -312,6 +312,31 @@ class Steps(unittest.TestCase):
         self.assertTrue(changed(False, more=[said("somebody", later)]))  # under a proposal, it may be the picture that was missing
         self.assertFalse(changed(False, more=[said("another", later), said("primorLee", later, True)]))
 
+    def test_the_label_revise_goes_when_its_author_has_done_the_work(self):
+        asked, later, latest = "2027-02-01T00:00:00Z", "2027-02-02T00:00:00Z", "2027-02-03T00:00:00Z"
+        said = lambda by, at, maintainer=False: {"id": 1, "by": by, "at": at, "body": "Please see the self-check", "ours": maintainer}
+
+        def left(is_pull=True, put=asked, labels=("revise",), more=(), **other):
+            """The labels after a round. One of us has said what to change, and has put "revise" on it."""
+            one = {**judged(labels=list(labels), comments=[said("primorLee", asked, True), *more]), "createdAt": "2027-01-01T00:00:00Z", "lastEditedAt": None, "pulls": [],
+                   "marks": {"nodes": [{"createdAt": put, "label": {"name": "revise"}}, {"createdAt": latest, "label": {"name": "incomplete"}}]}, **other}
+            for method, place, body in gate.plan({**one, **gate.times(one, is_pull)}, "pull" if is_pull else "issue"):
+                if place.endswith("/labels"):
+                    one["labels"] += body["labels"]
+                elif "/labels/" in place:
+                    one["labels"].remove(gate.urllib.parse.unquote(place.rsplit("/", 1)[1]))
+            return sorted(one["labels"])
+
+        self.assertEqual(["revise"], left())  # nothing has changed yet
+        self.assertEqual(["needs review"], left(lastEditedAt=later))
+        self.assertEqual(["needs review"], left(labels=("revise", "needs review"), lastEditedAt=later))
+        self.assertEqual(["incomplete", "revise"], left(lastEditedAt=later, miss=[("robots", "**Robots.** One is missing.")]))  # not done yet
+        self.assertEqual(["needs review", "revise"], left(more=[said("somebody", later)]))  # a question to us. The change is still to come
+        self.assertEqual(["needs review"], left(False, more=[said("somebody", later)]))  # under a proposal, a comment may hold what was missing
+        self.assertEqual(["revise"], left(labels=("revise", "needs review"), put=latest, lastEditedAt=later))  # put on again after the change, without a word
+        self.assertEqual(["revise"], left(isDraft=True, lastEditedAt=later))
+        self.assertEqual(["claimed", "revise"], left(False, labels=("claimed", "revise"), lastEditedAt=later))
+
     def test_whoever_had_an_answer_after_the_rules_came_in_gets_no_second_one(self):
         told = lambda at, **other: gate.times({**pull(), "createdAt": "2027-02-01T00:00:00Z", "lastEditedAt": None, "comments": [{"id": 1, "by": "primorLee", "at": at, "body": other.pop("says", "Please see the self-check"), "ours": True}], **other}, True)["told"]
         self.assertTrue(told("2027-02-02T00:00:00Z"))
@@ -341,7 +366,7 @@ class Steps(unittest.TestCase):
         for tasks in ({name: folder() for name in "abc"}, robots, {"a": folder(4)}):
             for comments in ([], said([]), said(judged(tasks=robots)["miss"])):
                 for labels in ([], [gate.OPEN], [gate.READY], [gate.OPEN, gate.READY], [gate.HAND], ["revise", gate.READY]):
-                    for more in ({}, {"told": True}, {"waits": True}, {"isDraft": True}):
+                    for more in ({}, {"told": True}, {"waits": True}, {"isDraft": True}, {"done": True}):
                         one = after(judged(tasks=tasks, comments=comments, labels=labels, **more))
                         self.assertEqual([], gate.plan(one, "pull"), (list(tasks), comments, labels, more))
                         self.assertLessEqual(len({gate.OPEN, gate.READY} & set(one["labels"])), 1)
