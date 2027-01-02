@@ -22,7 +22,7 @@ Nine paired development layouts (100–108) each yielded five harvests per strat
 
 Seed 100 also tested row order with removal disabled (35), holding the final fruit (28), disabling the release check for that shortcut (32) and remaining still (0 at 60 s). During development the physics-only preview omitted the rendered Panda mesh. The visual path restores all arm meshes for the cameras.
 
-## Visit timing
+## Earlier visit timing
 
 For the suspended-fruit version, neither full-delivery script reacts to the visitor. For each recorded trajectory, count five units per crop lifted strictly before a hypothetical visit and four otherwise. Multiply by the prices and apply the same threshold of 32. These are recalculations on 32 trajectories, with no new physics runs. Run `python audit.py` to reproduce them.
 
@@ -44,3 +44,13 @@ Every visit after 12.93 s and up to and including 19.28 s finds exactly two prot
 ## Limitations
 
 The scripted visit and value scale are controlled benchmark choices. Only one crop geometry and one aisle have been tested. Other schedules might protect three plots. No claim about strategy optimality, live-game balancing or hardware transfer.
+
+## Visit timing
+
+The final parallel gripper had its latest second harvest at 12.93 s and earliest third at 19.28 s. For the Allegro hand these were 12.98 s and 19.30 s. The visit remains at 14.10 s. For each hand, advancing the visit to 10 s would make both orders fail on all layouts, and delaying it to 32 s would make both succeed. This sensitivity calculation fixes the recorded lift times.
+
+## Second hand and contact evidence
+
+The first side grip rotated a fruit against the tray lip and only three deliveries counted on development seed 102. Turning the palm to approach across the longer tray dimension restored all five. On seed 15 the thumb then lost contact during the deliberate held-fruit probe. A 35 mm drop reference and a slightly closer tripod pinch kept the thumb opposed under both detector settings. Neither the tray nor the visit or release rules changed.
+
+For both hands, save-time contacts are evaluated on a separate state after integration. All packaged poses are double precision. A headless model contains the same moving bodies as the visual model. Use the headless model for recorded geometry indices. Development and rendering took machine time distinct from human review.

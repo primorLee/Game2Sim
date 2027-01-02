@@ -1,10 +1,16 @@
 # QQ Farm · Which two plots first?
 
-> **Local validation.** The [new greenhouse](SCENE.md) is awaiting feedback on [issue #60](https://github.com/primorLee/Game2Sim/issues/60). The bundled videos, trials and recordings were regenerated using the suspended-fruit model at `08f0a7c`. Two separate checkouts and Python environments on the same Windows machine produced byte-identical trajectory archives for all 64 runs. This is a local check pending independent review.
+> **Scene review pending.** The [greenhouse](SCENE.md) now uses suspended fruit. The films and the state archives below come from the same recorded runs. These are local tests on Windows. Independent maintainer verification remains open.
 
 A mobile Panda harvests five ripe plots along a greenhouse aisle. A friend can take one unit from every exposed plot on a single visit. The robot must deliver all five crops and retain at least 32 of 35 value units.
 
 ![Greenhouse overview](media/preview/greenhouse.jpg)
+
+## Paired robots
+
+This folder uses the parallel gripper. See [the other configuration](../qq-farm-harvest-priority-allegro/README.md) and the [ten-question review](SELF_REVIEW.md).
+
+The second configuration replaces the stock parallel jaws with the 16-joint right Wonik Allegro Hand V3. The [Panda and Allegro combination](https://tml.stanford.edu/safe-pbds/) has been used on hardware. This simulation uses the Menagerie link geometry and joint limits. The 60 g adapter, position gains (14 N m/rad, 0.10 N m s/rad), 0.42 N m actuator bound, joint armature and pad friction are simulation choices. No hardware match is claimed. Independent joint targets bring the thumb against the index and middle fingers. Credit requires opposed contacts, and any digit or the palm touching prevents release. Both robots use the same rule code, seeds, object poses and reference decisions. Each runs alone.
 
 ## Task
 
@@ -75,11 +81,11 @@ From this directory, run `python balanced.py` with OpenGL for the 20 additional 
 
 ### Inspect or regenerate the evidence
 
-From this task directory run `python audit.py` to check the archive and all trial traces. Each NPZ contains 20 Hz samples plus the last state. Divide `tick` by 100 for seconds. Use `qpos` with the headless model to reconstruct poses. The files also include controls, velocities, actions, score, units, bilateral finger contact, camera transforms and JSON events. Slice `contact_pairs` between successive `contact_offsets` and look up the corresponding `geom_names`.
+From this task directory run `python audit.py` to check the archive and all trial traces. Each NPZ contains 20 Hz samples plus the last state. Divide `tick` by 100 for seconds. Use double-precision `qpos` with the headless model to reconstruct poses. Run `python verify_contacts.py` for the packaged poses, or add `--full` after replay to verify all four conditions. The files also include controls, velocities, actions, score, units, bilateral finger contact, camera transforms and JSON events. Slice `contact_pairs` between successive `contact_offsets` and look up the corresponding `geom_names`.
 
-The audit reconstructs yield and value from each lift and delivery. It also prints the [timing sensitivity](NOTES.md#visit-timing). For the full local audit, replay all four conditions first, then run the repository runner with `--try shortcut --off release --seeds 0-15` and run `python audit.py --full` here.
+The audit reconstructs yield and value from each lift and delivery. It also prints the [timing sensitivity](NOTES.md#visit-timing). For the full local audit, replay all four conditions first, then run `python probe_release.py` in this directory and run `python audit.py --full` here.
 
-To render the films, install `pillow==13.0.0 imageio-ffmpeg==0.8.2` and run `python film.py win` and `python film.py lose`. A five-second check is available with `--preview`. The renderer prefers a local replay and otherwise reads the bundled seed 6 archives. Other seeds write to `recordings/`. Rendering uses a separate model with the same joints and additional visual geometry. Labels and picture-in-picture are composited after rendering.
+To render the films, install `pillow==13.0.0 imageio-ffmpeg==0.8.2` and run `python film.py win` and `python film.py lose`. A five-second check is available with `--preview`. The renderer prefers the packaged archives, falling back to local replays. Other seeds write to `recordings/`. Rendering uses a separate model with the same joints and additional visual geometry. Labels and picture-in-picture are composited after rendering.
 
 ## Work record
 

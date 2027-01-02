@@ -1,14 +1,14 @@
 # Greenhouse inspection · seed 6
 
-[Issue #60](https://github.com/primorLee/Game2Sim/issues/60) requested a scene check before any new trials. These are static MuJoCo renders. The middle station and approach poses are positioned with forward kinematics. They show framing and clearance only. No harvest, success rate or timing result is inferred from them.
+[Issue #60](https://github.com/primorLee/Game2Sim/issues/60) requested an inspection of the suspended fruit, light and surfaces. The aisle, bench, hand and approach camera come from the same recorded two-sided lift at 4.35 s on seed 6. The greenhouse overview, reset camera and vine detail show the start.
 
 ![Panda over the third bed](media/preview/aisle.jpg)
 
 ## Inspect the changes
 
-- [Vine close-up](media/preview/vine.jpg) and [open gripper](media/preview/gripper.jpg). A curved stem runs from the plant to the calyx. The fruit centre starts 114 mm above the soil. The five fruits have independent breakable point constraints. Branches and foliage are visual geometry. They do not simulate bending or cutting.
+- [Vine close-up](media/preview/vine.jpg) and [first grasp](media/preview/gripper.jpg). A curved stem runs from the plant to the calyx. The fruit centre starts 114 mm above the soil. The five fruits have independent breakable point constraints. Branches and foliage are visual geometry. They do not simulate bending or cutting.
 - [Bench](media/preview/bench.jpg) and [whole aisle](media/preview/greenhouse.jpg). Scanned soil, timber and concrete, textured leaves, clay pots, drip pipes, fasteners, tray supports, drainage and a distant panorama through the glazing. See [asset credits](ASSETS.md).
-- [Start](media/preview/start.jpg) and [approach](media/preview/approach.jpg) use the camera mounted on the trolley. The larger stills use a 4096-pixel shadow map, 4× multisampling and 16 lighting samples at a fixed pose. The unmodified 640×360 RGB policy input below uses four light samples. The same geometry and renderer serve both views.
+- [Start](media/preview/start.jpg) and [approach](media/preview/approach.jpg) use the camera mounted on the trolley. The larger stills use a 4096-pixel shadow map, 4× multisampling and four lighting samples at a fixed pose. The unmodified 640×360 RGB policy input below uses four light samples. The same geometry and renderer serve both views.
 
 ![Raw policy observation](media/preview/robot.png)
 
@@ -19,10 +19,10 @@ From this task directory with Python 3.12, Git and OpenGL available, run
 ```bash
 python -m pip install -r env/requirements.txt
 python fetch_panda.py
-python preview.py
+python preview.py --width 1280 --samples 4
 python -m unittest tests.test_vine tests.test_camera tests.test_detect tests.test_rules
 ```
 
 For a faster check, use `python preview.py --width 960 --samples 4`. The stem tests evaluate the constraint reaction at reset under known loads with forward dynamics. They never execute a policy or advance the simulation clock.
 
-The static images above are separate from the [local replay results](README.md#results). The film renderer rejects recordings from the old fruit height. The pull request remains a draft pending scene review.
+The stills read [the winning archive](dataset/win-6.npz). The film renderer rejects recordings from the old fruit height. The pull request remains a draft pending scene review.

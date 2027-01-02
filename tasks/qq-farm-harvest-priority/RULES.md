@@ -15,6 +15,20 @@ This is an original physical experiment about harvest order. The references desc
 
 ## Kept, changed, left out
 
+| Feature | Status | Treatment |
+|---|---|---|
+| Ripe plots | Kept | Five mature crops are visible from reset. |
+| Harvest order | Kept | The robot chooses any bed first. |
+| Visit exposure | Kept | Only unprotected plots can lose yield. |
+| Protection | Kept | A harvested plot keeps its remaining units. |
+| Crop value differences | Kept | Premium produce is more valuable. |
+| Picking | Changed | A physical pull and lift replace selecting a plot. |
+| Storage | Changed | Each bed has a receiving compartment. |
+| Friend | Changed | A timed inventory event replaces the visiting player. |
+| Payout | Changed | We use a fixed price ratio and threshold for comparison. |
+| Growing and watering | Left out | The episode begins at maturity. |
+| Sale and reinvestment | Left out | The episode ends at storage. |
+
 The player can see ripe crops and choose their harvest order. Each fruit stands for the remaining produce of one plot. A visitor changes the ledger and the visible quantity, not the body's physical mass. This keeps both plans on identical handling dynamics. Growth, planting, watering, sale transactions, guard dogs and other visitors are outside this task. No level or assets were copied.
 
 ## Scoring, start, and end
