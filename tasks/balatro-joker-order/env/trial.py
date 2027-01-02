@@ -93,8 +93,6 @@ class Task:
     def _after_step(self, sim):
         g, dt = self.game, 0.01
         g.tick(dt)
-        if self.button.step(dt, D.pressed(sim.button_depth())) == "began":
-            g.happen("play_pressed")
         for n in self.items:
             pos = sim.item_pos(n)
             held = sim.held(n)
@@ -113,6 +111,9 @@ class Task:
             elif change == "ended":
                 row, k = self.slot.pop(n)
                 g.happen("left_slot", item=n, row=row, slot=k)
+        # the button comes last, so that a card that has come to rest in this very step is played too
+        if self.button.step(dt, D.pressed(sim.button_depth())) == "began":
+            g.happen("play_pressed")
         if self.record is not None and round(sim.t / dt) % 5 == 0:
             self.record(self, sim)
         if sim.t >= LONGEST_S and not g.over:

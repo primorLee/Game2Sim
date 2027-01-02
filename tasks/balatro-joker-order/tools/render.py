@@ -154,11 +154,15 @@ def main(src, dst, view="track", stills=()):
         table_r.update_scene(data, camera="player", scene_option=opt)
         gx, gy = W_ - TABLE_VIEW[0] - 16, 156
         frame.paste(Image.fromarray(table_r.render()), (gx, gy))
+        # the last four events, and all steps of the hand once it has been played
+        last = events[:int(rec["events_n"][i])]
+        last = last[-9:] if int(rec["mult"][i]) else last[-4:]
+        top = H_ - 34 - 24 * max(4, len(last))
         # the panels are half dark, so that the room stays visible behind them
         shade = Image.new("RGBA", frame.size, (0, 0, 0, 0))
         sd = ImageDraw.Draw(shade)
         sd.rectangle((0, 0, W_, 140), fill=(0, 0, 0, 170))
-        sd.rectangle((0, H_ - 250, 700, H_), fill=(0, 0, 0, 150))
+        sd.rectangle((0, top, 620, H_), fill=(0, 0, 0, 150))
         frame = Image.alpha_composite(frame.convert("RGBA"), shade).convert("RGB")
         draw = ImageDraw.Draw(frame)
         draw.rectangle((W_ - PIP[0] - 18, H_ - PIP[1] - 18, W_ - 14, H_ - 14), outline=(255, 255, 255), width=2)
@@ -180,13 +184,12 @@ def main(src, dst, view="track", stills=()):
         for text, f, colour in lines:
             draw.text((16, y), text, font=f, fill=colour)
             y += 34 if f is big else 28
-        last = events[:int(rec["events_n"][i])][-9:]
-        draw.text((16, H_ - 244), "recent events", font=small, fill=(200, 200, 200))
+        draw.text((16, top + 4), "recent events", font=small, fill=(200, 200, 200))
         for k, e in enumerate(last):
-            draw.text((16, H_ - 218 + 24 * k), said(e)[:58], font=small, fill=(255, 255, 255))
+            draw.text((16, top + 30 + 24 * k), said(e)[:58], font=small, fill=(255, 255, 255))
         if n == len(frames) - 1:
-            outcome = "GOAL REACHED" if meta["completed"] else ("TIME IS UP" if meta["timed_out"] else "LOST: " + events[-1]["event"])
-            draw.text((W_ // 2 - 220, H_ // 2 - 30), outcome, font=font(48), fill=(255, 80, 60) if not meta["completed"] else (120, 255, 120))
+            outcome = "BLIND BEATEN" if meta["completed"] else ("TIME IS UP" if meta["timed_out"] else "LOST: " + events[-1]["event"].replace("_", " "))
+            draw.text((60, 170), outcome, font=font(48), fill=(255, 80, 60) if not meta["completed"] else (120, 255, 120))
         if stills:
             out = dst.with_name(f"{dst.stem}-t{wanted[n]:g}{dst.suffix or '.png'}")
             frame.save(out)

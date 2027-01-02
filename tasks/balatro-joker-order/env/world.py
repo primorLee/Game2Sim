@@ -163,7 +163,7 @@ def build(layout, look=False):
 <compiler angle="radian" autolimits="true"/>
 <option timestep="0.002" cone="elliptic" impratio="10" integrator="implicitfast"/>
 <size memory="64M"/>
-<visual><global offwidth="1920" offheight="1080"/><quality shadowsize="4096"/><headlight ambient="0.55 0.53 0.50" diffuse="0.45 0.44 0.42"/></visual>
+<visual><global offwidth="1920" offheight="1080"/><quality shadowsize="4096"/><headlight ambient="0.46 0.44 0.42" diffuse="0.34 0.33 0.32"/></visual>
 <asset>
   <model name="panda" file="{PANDA / 'panda.xml'}"/>
   {materials(look, layout)}
