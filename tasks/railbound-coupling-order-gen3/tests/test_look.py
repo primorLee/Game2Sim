@@ -55,7 +55,8 @@ class Look(unittest.TestCase):
         from look.shapes import Shape
         from policies import plans
 
-        level, boxes = World(lay.layout_of(113), Game()), {}
+        plan = lay.layout_of(113)
+        level, boxes = World(plan, Game((), plan["most"])), {}  # as in env/trial.py: this level allows 14 pieces, and the others 12
         for name, (x, y, z, turn) in NEAR.items():
             prop = Prop(name)
             r = math.hypot(*np.maximum(abs(prop.low), abs(prop.high))[:2])
@@ -75,6 +76,8 @@ class Look(unittest.TestCase):
         boxes["desk_lamp_arm_01"] = corners @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]]) + (x, y, z)
         m, d = level.model, level.data
         arm = [g for g in range(m.ngeom) if level.owner[g] == -2]
+        names = list(boxes)
+        low, high = (np.array([end(boxes[name], axis=0) for name in names]) for end in (np.min, np.max))
         moves, nearest, step = plans.win(level), {name: 9.0 for name in boxes}, 0
         while not level.game.over:
             next(moves, None)
@@ -83,17 +86,20 @@ class Look(unittest.TestCase):
             if step % 10:
                 continue
             for g in arm:
-                turned, middle, (low, half) = d.geom_xmat[g].reshape(3, 3), d.geom_xpos[g], (m.geom_aabb[g, :3], m.geom_aabb[g, 3:])
-                middle = middle + turned @ low
-                for name, box in boxes.items():
-                    if len(box) == 2:  # the gap between two boxes along the axes of the table
-                        reach = abs(turned) @ half
-                        gap = np.maximum(np.maximum(box[0] - middle - reach, middle - reach - box[1]), 0)
-                        far = float(np.linalg.norm(gap))
-                    else:  # the gap between points and the box of this part of the arm
-                        far = float(np.linalg.norm(np.maximum(abs((box - middle) @ turned) - half, 0), axis=1).min())
-                    nearest[name] = min(nearest[name], far)
-        self.assertTrue(level.game.completed)
+                turned, half = d.geom_xmat[g].reshape(3, 3), m.geom_aabb[g, 3:]
+                middle, reach = d.geom_xpos[g] + turned @ m.geom_aabb[g, :3], abs(turned) @ half
+                gaps = np.linalg.norm(np.maximum(np.maximum(low - middle - reach, middle - reach - high), 0), axis=1)  # between boxes along the axes of the table
+                for name, far in zip(names, gaps):
+                    if far < nearest[name] and len(boxes[name]) > 2:  # points, which fill their box only in part: between them and the box of this part of the arm
+                        far = np.linalg.norm(np.maximum(abs((boxes[name] - middle) @ turned) - half, 0), axis=1).min()
+                    nearest[name] = min(nearest[name], float(far))
+        self.assertTrue(level.game.completed, level.game.events[-1])
+        table = HERE / "results" / "rounds" / "win-113.npz"
+        if table.is_file():  # then this was the round of the table. Another processor may change the times a little
+            from env.recording import load
+
+            bare = lambda events: [{k: v for k, v in e.items() if k != "t"} for e in events]
+            self.assertEqual(bare(level.game.events), bare(load(table)["events"]))
         for name, far in nearest.items():
             self.assertGreater(far, 0.01, f"{name}: {nearest}")
 
