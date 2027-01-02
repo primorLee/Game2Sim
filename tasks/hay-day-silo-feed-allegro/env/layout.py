@@ -5,7 +5,7 @@ from random import Random
 
 SLOTS = [(0.31, -0.225), (0.45, -0.225), (0.59, -0.225), (0.365, -0.08), (0.515, -0.08)]
 SCALE = (0.46, 0.17)
-BUTTON = (0.34, 0.195)
+BUTTON = (0.33, 0.195)
 
 
 def layout(seed):
