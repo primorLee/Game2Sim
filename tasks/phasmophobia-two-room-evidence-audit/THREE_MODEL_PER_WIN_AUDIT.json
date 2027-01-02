@@ -1,0 +1,4093 @@
+{
+  "status": "all48 exact native winning traces independently verified after OEM effort correction",
+  "wins": [
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 0,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-0-0.jsonl",
+      "trace_sha256": "972f8f89ccd47821a1173088a73c34ee9894030ea9838bc3268d4dde51e4acdc",
+      "raw_record": "win-00.jsonl.gz",
+      "raw_record_sha256": "e2e665d97a0a7b5b12794325dac80fbb9e427a7ce75c71ab4ebff5646d2d10f0",
+      "actual_native_drive": {
+        "frame": 1775,
+        "previous_frame": 1774,
+        "t": 85.2,
+        "previous_t": 85.152,
+        "native_base_xy": [
+          -0.6196606,
+          1.1441589
+        ],
+        "previous_base_xy": [
+          -0.6424993,
+          1.1623694
+        ],
+        "displacement_m": 0.02921007579483484
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 17.912,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.92,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 373,
+            "t": 17.904,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.216,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.61,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 588,
+            "t": 28.224,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 98.048,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 2043,
+          "t": 98.064,
+          "button": 2,
+          "travel_m": 0.008809,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.39309
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 1,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-1-0.jsonl",
+      "trace_sha256": "f66308f6bf11e7c7b19b642e258263ec0ad8db76546ab0dafb787a7910a49d2c",
+      "raw_record": "win-01.jsonl.gz",
+      "raw_record_sha256": "eb7577fe17ae8ef45440ee2b05e159cdfdafb369b53d9707b3fa708e1337e2af",
+      "actual_native_drive": {
+        "frame": 1988,
+        "previous_frame": 1987,
+        "t": 95.424,
+        "previous_t": 95.376,
+        "native_base_xy": [
+          0.0742404,
+          0.4545326
+        ],
+        "previous_base_xy": [
+          0.0638232,
+          0.4819573
+        ],
+        "displacement_m": 0.02933653397949387
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.656,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.71,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 326,
+            "t": 15.648,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 25.968,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.76,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 541,
+            "t": 25.968,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 101.24,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2109,
+          "t": 101.232,
+          "button": 1,
+          "travel_m": 0.007641,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.35481
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 2,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-2-0.jsonl",
+      "trace_sha256": "65d596d2b9a0911b039d9eeba6c2ae00a026b5177f2795c3d1bebec787635d7c",
+      "raw_record": "win-02.jsonl.gz",
+      "raw_record_sha256": "4bd51552ee292ce6ca4c6dd34e1ba9db5145ca6c5bcc1c50ff5b208d9b1adfa8",
+      "actual_native_drive": {
+        "frame": 1987,
+        "previous_frame": 1986,
+        "t": 95.376,
+        "previous_t": 95.328,
+        "native_base_xy": [
+          0.0751087,
+          0.4522468
+        ],
+        "previous_base_xy": [
+          0.0646905,
+          0.479674
+        ],
+        "displacement_m": 0.029339226149985607
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.608,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.73,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 325,
+            "t": 15.6,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 25.912,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.23,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 540,
+            "t": 25.92,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 101.192,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2108,
+          "t": 101.184,
+          "button": 1,
+          "travel_m": 0.007863,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.36447
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 3,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-3-0.jsonl",
+      "trace_sha256": "89ccc54262cc6663ecd3b432ab2eacbce5ec05caf7c2b0bbed7b3d0f24dd70fa",
+      "raw_record": "win-03.jsonl.gz",
+      "raw_record_sha256": "707e048e2768cf778b86400f9306937d1229177d4009db6d913b7d0e16c934c0",
+      "actual_native_drive": {
+        "frame": 1803,
+        "previous_frame": 1802,
+        "t": 86.544,
+        "previous_t": 86.496,
+        "native_base_xy": [
+          -0.6215631,
+          1.1456759
+        ],
+        "previous_base_xy": [
+          -0.644402,
+          1.1638864
+        ],
+        "displacement_m": 0.029210232170593858
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.696,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 6.34,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 327,
+            "t": 15.696,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.0,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 17.24,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 542,
+            "t": 26.016,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 100.048,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2084,
+          "t": 100.032,
+          "button": 1,
+          "travel_m": 0.00713,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.31789
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 4,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-4-0.jsonl",
+      "trace_sha256": "766a5c67cc8fd8c86082b822e753d6ce2dcfff7be398cba47954db8971c027da",
+      "raw_record": "win-04.jsonl.gz",
+      "raw_record_sha256": "0d391dc40ba0d5236fbcef46952cc71143704fa908b12aaf4cc56a96093f1f00",
+      "actual_native_drive": {
+        "frame": 1801,
+        "previous_frame": 1800,
+        "t": 86.448,
+        "previous_t": 86.4,
+        "native_base_xy": [
+          -0.627272,
+          1.150228
+        ],
+        "previous_base_xy": [
+          -0.6501074,
+          1.1684355
+        ],
+        "displacement_m": 0.029205625304211436
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.616,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.79,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 325,
+            "t": 15.6,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 25.92,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.59,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 540,
+            "t": 25.92,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 100.624,
+          "event": "journal_selected",
+          "choice": "Shade"
+        },
+        "raw": {
+          "frame": 2096,
+          "t": 100.608,
+          "button": 0,
+          "travel_m": 0.007129,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.31791
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 5,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-5-0.jsonl",
+      "trace_sha256": "48132a67891fd5ed2ba326b5da5a8e4adf75887db2f865c2160023dbb185bfa7",
+      "raw_record": "win-05.jsonl.gz",
+      "raw_record_sha256": "18a571d6056287f9b9d3fbc8bca002955b38628bae205c50bc3ac2b7f1135d8c",
+      "actual_native_drive": {
+        "frame": 1774,
+        "previous_frame": 1773,
+        "t": 85.152,
+        "previous_t": 85.104,
+        "native_base_xy": [
+          -0.6158566,
+          1.1411258
+        ],
+        "previous_base_xy": [
+          -0.638693,
+          1.1593345
+        ],
+        "displacement_m": 0.029207155298830417
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 17.856,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.62,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 372,
+            "t": 17.856,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.168,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.69,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 587,
+            "t": 28.176,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 97.992,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 2042,
+          "t": 98.016,
+          "button": 2,
+          "travel_m": 0.009026,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.40476
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 6,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-6-0.jsonl",
+      "trace_sha256": "f8406e884e14810c10ef91eee2e1ff647030f4df19889b48f41dc4f121ca1ca8",
+      "raw_record": "win-06.jsonl.gz",
+      "raw_record_sha256": "06a28ba4207d5c892465f92ef2c58bf9a077d1465d61a5a99715460ab84c6c92",
+      "actual_native_drive": {
+        "frame": 1785,
+        "previous_frame": 1784,
+        "t": 85.68,
+        "previous_t": 85.632,
+        "native_base_xy": [
+          -0.6234658,
+          1.1471931
+        ],
+        "previous_base_xy": [
+          -0.6463043,
+          1.1654032
+        ],
+        "displacement_m": 0.02920967004709243
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 16.616,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 6.27,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 346,
+            "t": 16.608,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.928,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.57,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 561,
+            "t": 26.928,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 98.536,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 2053,
+          "t": 98.544,
+          "button": 2,
+          "travel_m": 0.008554,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.38098
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 7,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-7-0.jsonl",
+      "trace_sha256": "f08b6fc6f97ead0afeb88dae5d4c8efe6fb497b810ac53ae9d937c43bd31f427",
+      "raw_record": "win-07.jsonl.gz",
+      "raw_record_sha256": "6bbdb970ce4ec697ad80db8497db8b3891167d00eaea9438f4ad38707ad654c9",
+      "actual_native_drive": {
+        "frame": 1785,
+        "previous_frame": 1784,
+        "t": 85.68,
+        "previous_t": 85.632,
+        "native_base_xy": [
+          -0.6101536,
+          1.1365783
+        ],
+        "previous_base_xy": [
+          -0.6329825,
+          1.1547813
+        ],
+        "displacement_m": 0.02919773765568149
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 16.592,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.64,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 346,
+            "t": 16.608,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.896,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.7,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 560,
+            "t": 26.88,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 98.504,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 2052,
+          "t": 98.496,
+          "button": 2,
+          "travel_m": 0.007641,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.33254
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 8,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-8-0.jsonl",
+      "trace_sha256": "63e7f3882ae326c32b5985ebd8da10c39dd3c41a67ef9ca6007167433d9fb9ba",
+      "raw_record": "win-08.jsonl.gz",
+      "raw_record_sha256": "baf3c113ed2e60127124e3a114d65773df2ab260a9b8516ff5534b93033a1745",
+      "actual_native_drive": {
+        "frame": 1994,
+        "previous_frame": 1993,
+        "t": 95.712,
+        "previous_t": 95.664,
+        "native_base_xy": [
+          0.0666852,
+          0.4389727
+        ],
+        "previous_base_xy": [
+          0.0578439,
+          0.466949
+        ],
+        "displacement_m": 0.029340108169193933
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.88,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.68,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 331,
+            "t": 15.888,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.192,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.02,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 546,
+            "t": 26.208,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 102.168,
+          "event": "journal_selected",
+          "choice": "Shade"
+        },
+        "raw": {
+          "frame": 2129,
+          "t": 102.192,
+          "button": 0,
+          "travel_m": 0.008926,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.39509
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 9,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-9-0.jsonl",
+      "trace_sha256": "22ed731c0bad3d9d18769d10a54522dc35c5a2c6e371798c2b408467468c84b9",
+      "raw_record": "win-09.jsonl.gz",
+      "raw_record_sha256": "a85aca757985d82990c2e39a85e8e6eb713f85822b1e38d66f6abd9d7f12798d",
+      "actual_native_drive": {
+        "frame": 1976,
+        "previous_frame": 1975,
+        "t": 94.848,
+        "previous_t": 94.8,
+        "native_base_xy": [
+          0.0923502,
+          0.455949
+        ],
+        "previous_base_xy": [
+          0.0796863,
+          0.4825567
+        ],
+        "displacement_m": 0.0294676782678921
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 17.672,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 17.36,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 368,
+            "t": 17.664,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 27.976,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.0,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 583,
+            "t": 27.984,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 100.0,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 2083,
+          "t": 99.984,
+          "button": 2,
+          "travel_m": 0.00713,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.33209
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 10,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-10-0.jsonl",
+      "trace_sha256": "b3780385682305411c16deb16e2ba5ae7f562b9d17f8251ea91a1e4443fca738",
+      "raw_record": "win-10.jsonl.gz",
+      "raw_record_sha256": "3ee6678ddd8a7a2b68fac3b61dc9146dc590bf35f25e5706938f35e1e23040bc",
+      "actual_native_drive": {
+        "frame": 1971,
+        "previous_frame": 1970,
+        "t": 94.608,
+        "previous_t": 94.56,
+        "native_base_xy": [
+          0.0881288,
+          0.4648187
+        ],
+        "previous_base_xy": [
+          0.0754701,
+          0.4914148
+        ],
+        "displacement_m": 0.02945496937530237
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 16.6,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.94,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 346,
+            "t": 16.608,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.912,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.87,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 561,
+            "t": 26.928,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 99.776,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 2079,
+          "t": 99.792,
+          "button": 2,
+          "travel_m": 0.008688,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.3847
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 11,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-11-0.jsonl",
+      "trace_sha256": "3b665c82e6428a38365477772d8b8d8f4e3a0c6052f0fcef742973738b4cc9cc",
+      "raw_record": "win-11.jsonl.gz",
+      "raw_record_sha256": "b9c65c2cecc40b1ca77561c0cb190114aa90910a158414408f6f7aafaef06c97",
+      "actual_native_drive": {
+        "frame": 1980,
+        "previous_frame": 1979,
+        "t": 95.04,
+        "previous_t": 94.992,
+        "native_base_xy": [
+          0.0615284,
+          0.4552904
+        ],
+        "previous_base_xy": [
+          0.0526906,
+          0.483255
+        ],
+        "displacement_m": 0.029327897333426417
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 17.88,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 17.25,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 372,
+            "t": 17.856,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.184,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.9,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 587,
+            "t": 28.176,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 101.528,
+          "event": "journal_selected",
+          "choice": "Shade"
+        },
+        "raw": {
+          "frame": 2115,
+          "t": 101.52,
+          "button": 0,
+          "travel_m": 0.007862,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.35643
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 12,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-12-0.jsonl",
+      "trace_sha256": "e32f932f72d7362ef3514ffce1898147767aade822d22824248d6be731b3db49",
+      "raw_record": "win-12.jsonl.gz",
+      "raw_record_sha256": "114e890eee13b53dc8736c94065b6d7f84af2ed0adc6adeafce26d57ab8de077",
+      "actual_native_drive": {
+        "frame": 1979,
+        "previous_frame": 1978,
+        "t": 94.992,
+        "previous_t": 94.944,
+        "native_base_xy": [
+          0.0751087,
+          0.4522468
+        ],
+        "previous_base_xy": [
+          0.0646905,
+          0.479674
+        ],
+        "displacement_m": 0.029339226149985607
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 17.816,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.75,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 371,
+            "t": 17.808,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.128,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.6,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 586,
+            "t": 28.128,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 100.808,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2100,
+          "t": 100.8,
+          "button": 1,
+          "travel_m": 0.007862,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.35546
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 13,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-13-0.jsonl",
+      "trace_sha256": "c892d7451d8666fe6035f8dd6e824459cb14345f0bd0999babdfb05988a929f5",
+      "raw_record": "win-13.jsonl.gz",
+      "raw_record_sha256": "7acfe793bbaa25f8bb99fa350f86be3936b490a557476ed18deb584bc3d202ab",
+      "actual_native_drive": {
+        "frame": 1773,
+        "previous_frame": 1772,
+        "t": 85.104,
+        "previous_t": 85.056,
+        "native_base_xy": [
+          -0.6234658,
+          1.1471931
+        ],
+        "previous_base_xy": [
+          -0.6463043,
+          1.1654032
+        ],
+        "displacement_m": 0.02920967004709243
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 17.824,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.56,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 371,
+            "t": 17.808,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.128,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 17.2,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 586,
+            "t": 28.128,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 98.616,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2055,
+          "t": 98.64,
+          "button": 1,
+          "travel_m": 0.009031,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.40733
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 14,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-14-0.jsonl",
+      "trace_sha256": "ac188d5fd7356b33bfa02d90f6b918c5bc1e76667a2dda9f820cc9cf2cb27469",
+      "raw_record": "win-14.jsonl.gz",
+      "raw_record_sha256": "567c909e81effcf7190c3c2f6c90e2d29fe800f104209645c5e60429cdbf65bd",
+      "actual_native_drive": {
+        "frame": 1988,
+        "previous_frame": 1987,
+        "t": 95.424,
+        "previous_t": 95.376,
+        "native_base_xy": [
+          0.0725038,
+          0.4591046
+        ],
+        "previous_base_xy": [
+          0.0620895,
+          0.4865214
+        ],
+        "displacement_m": 0.029328119045209853
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.664,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.59,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 326,
+            "t": 15.648,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 25.976,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.45,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 541,
+            "t": 25.968,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 101.248,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2109,
+          "t": 101.232,
+          "button": 1,
+          "travel_m": 0.00713,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.33315
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 15,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-15-0.jsonl",
+      "trace_sha256": "ed6e23203f1c50a0af74f6c84db11f999c537f8969757fb2da8e1d47684f5b8d",
+      "raw_record": "win-15.jsonl.gz",
+      "raw_record_sha256": "e345dbf544ba814941ab1753434f6c1ee408ced68c7003972bbe962adde40daa",
+      "actual_native_drive": {
+        "frame": 1990,
+        "previous_frame": 1989,
+        "t": 95.52,
+        "previous_t": 95.472,
+        "native_base_xy": [
+          0.0768448,
+          0.447676
+        ],
+        "previous_base_xy": [
+          0.0664259,
+          0.4751054
+        ],
+        "displacement_m": 0.029341531343302446
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.744,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 17.27,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 328,
+            "t": 15.744,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.048,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.14,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 543,
+            "t": 26.064,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 101.328,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2111,
+          "t": 101.328,
+          "button": 1,
+          "travel_m": 0.008244,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.3707
+        }
+      }
+    },
+    {
+      "model_id": "Hello Robot Stretch 3",
+      "seed": 0,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-0-0.jsonl",
+      "trace_sha256": "78b7b13fd2618244ece0ef9f14d60a922c4a2c2c03ceee1c57213bdf78721047",
+      "raw_record": "win-00.jsonl.gz",
+      "raw_record_sha256": "718529dc6e2c01b8f6e3a091b98aa97124133d0da259acb30434c9b8f2bb91ef",
+      "actual_native_drive": {
+        "frame": 3156,
+        "previous_frame": 3155,
+        "t": 151.488,
+        "previous_t": 151.44,
+        "native_base_xy": [
+          -0.7551717,
+          -1.0598986
+        ],
+        "previous_base_xy": [
+          -0.7551571,
+          -1.0718446
+        ],
+        "displacement_m": 0.011946008921811514
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 37.448,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.92,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 780,
+            "t": 37.44,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 62.96,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.61,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1312,
+            "t": 62.976,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 210.064,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 4376,
+          "t": 210.048,
+          "button": 2,
+          "travel_m": 0.007138,
+          "native_contact_geoms": [
+            "finger_left",
+            "finger_right"
+          ],
+          "peak_normal_N": 0.44279
+        }
+      }
+    },
+    {
+      "model_id": "Hello Robot Stretch 3",
+      "seed": 1,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-1-0.jsonl",
+      "trace_sha256": "295147c8247a0e8e58117d4c131ba1c8f5ae74f6475e72e94901b8585ff8a9bd",
+      "raw_record": "win-01.jsonl.gz",
+      "raw_record_sha256": "83d6d93fb181470a1c894ae655e6f184de89ed9429f0831bb179aa5d51e39497",
+      "actual_native_drive": {
+        "frame": 3953,
+        "previous_frame": 3952,
+        "t": 189.744,
+        "previous_t": 189.696,
+        "native_base_xy": [
+          0.1083354,
+          -1.0618541
+        ],
+        "previous_base_xy": [
+          0.1051639,
+          -1.0733888
+        ],
+        "displacement_m": 0.011962763741711308
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 30.744,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.71,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 640,
+            "t": 30.72,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 56.256,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.76,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1172,
+            "t": 56.256,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 243.888,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 5081,
+          "t": 243.888,
+          "button": 1,
+          "travel_m": 0.007216,
+          "native_contact_geoms": [
+            "finger_left",
+            "finger_right"
+          ],
+          "peak_normal_N": 0.44986
+        }
+      }
+    },
+    {
+      "model_id": "Hello Robot Stretch 3",
+      "seed": 2,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-2-0.jsonl",
+      "trace_sha256": "8cb7d9cf97233208570129f435d6a43773b6c2416b307bbbe825841106b9b519",
+      "raw_record": "win-02.jsonl.gz",
+      "raw_record_sha256": "004e5cb553f97e39e4f0b3aa83b3957fff5bbbc0258b80f07a2026752fa7d4ba",
+      "actual_native_drive": {
+        "frame": 3960,
+        "previous_frame": 3959,
+        "t": 190.08,
+        "previous_t": 190.032,
+        "native_base_xy": [
+          0.1088046,
+          -1.0548844
+        ],
+        "previous_base_xy": [
+          0.1056262,
+          -1.0664187
+        ],
+        "displacement_m": 0.01196420925301804
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 31.096,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.73,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 648,
+            "t": 31.104,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 56.608,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.23,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1179,
+            "t": 56.592,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 244.192,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 5087,
+          "t": 244.176,
+          "button": 1,
+          "travel_m": 0.00714,
+          "native_contact_geoms": [
+            "finger_left",
+            "finger_right"
+          ],
+          "peak_normal_N": 0.44644
+        }
+      }
+    },
+    {
+      "model_id": "Hello Robot Stretch 3",
+      "seed": 3,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-3-0.jsonl",
+      "trace_sha256": "7aba78b471545c1db8c312c226118f10ff4604d4552262ae49d502a202ba1bab",
+      "raw_record": "win-03.jsonl.gz",
+      "raw_record_sha256": "dd566731552a09a1080185abc81fd86e61f4ec148919c1f0a0a864ff20fbf295",
+      "actual_native_drive": {
+        "frame": 2322,
+        "previous_frame": 2321,
+        "t": 111.456,
+        "previous_t": 111.408,
+        "native_base_xy": [
+          -0.7569229,
+          -1.6386162
+        ],
+        "previous_base_xy": [
+          -0.7569174,
+          -1.6505663
+        ],
+        "displacement_m": 0.01195010126567968
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 30.376,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 6.34,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 633,
+            "t": 30.384,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 55.888,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 17.24,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1164,
+            "t": 55.872,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 215.496,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 4489,
+          "t": 215.472,
+          "button": 1,
+          "travel_m": 0.0071,
+          "native_contact_geoms": [
+            "finger_left",
+            "finger_right"
+          ],
+          "peak_normal_N": 0.44247
+        }
+      }
+    },
+    {
+      "model_id": "Hello Robot Stretch 3",
+      "seed": 4,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-4-0.jsonl",
+      "trace_sha256": "4e2ad95094ec6b6b91bf61de2e63f0f70c69fed9b2ba9d33d0bba52f5be015a5",
+      "raw_record": "win-04.jsonl.gz",
+      "raw_record_sha256": "11a6a4dd99e3609b256cc74bd90b462faf69cd8c25ff4251545af164b860586d",
+      "actual_native_drive": {
+        "frame": 3195,
+        "previous_frame": 3194,
+        "t": 153.36,
+        "previous_t": 153.312,
+        "native_base_xy": [
+          -0.76096,
+          -1.5593804
+        ],
+        "previous_base_xy": [
+          -0.7609726,
+          -1.5713748
+        ],
+        "displacement_m": 0.011994406618086687
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 31.104,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.79,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 648,
+            "t": 31.104,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 56.616,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.59,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1179,
+            "t": 56.592,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 218.256,
+          "event": "journal_selected",
+          "choice": "Shade"
+        },
+        "raw": {
+          "frame": 4547,
+          "t": 218.256,
+          "button": 0,
+          "travel_m": 0.007215,
+          "native_contact_geoms": [
+            "finger_left",
+            "finger_right"
+          ],
+          "peak_normal_N": 0.44858
+        }
+      }
+    },
+    {
+      "model_id": "Hello Robot Stretch 3",
+      "seed": 5,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-5-0.jsonl",
+      "trace_sha256": "c440917a6d5a8a52d676ffcba255902d1de5ba9238c4649bb209fa13b3cb5759",
+      "raw_record": "win-05.jsonl.gz",
+      "raw_record_sha256": "b24086f1b4a063f07097242551ab1688af63cf28d7cbb155fa26115628d09088",
+      "actual_native_drive": {
+        "frame": 2385,
+        "previous_frame": 2384,
+        "t": 114.48,
+        "previous_t": 114.432,
+        "native_base_xy": [
+          -0.7543873,
+          -1.1479199
+        ],
+        "previous_base_xy": [
+          -0.7543638,
+          -1.1598015
+        ],
+        "displacement_m": 0.011881623239692399
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 36.888,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.62,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 768,
+            "t": 36.864,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 62.4,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.69,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1300,
+            "t": 62.4,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 208.536,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 4344,
+          "t": 208.512,
+          "button": 2,
+          "travel_m": 0.0071,
+          "native_contact_geoms": [
+            "finger_left",
+            "finger_right"
+          ],
+          "peak_normal_N": 0.44109
+        }
+      }
+    },
+    {
+      "model_id": "Hello Robot Stretch 3",
+      "seed": 6,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-6-0.jsonl",
+      "trace_sha256": "b21d6fc70bed84f872e8a41611008e285c39109c4a62e6ac18a9839ff6ac39e2",
+      "raw_record": "win-06.jsonl.gz",
+      "raw_record_sha256": "606e5c40308cad15335fa52ae174a7e416b2d85652d2e4d7c91476da3e2f5446",
+      "actual_native_drive": {
+        "frame": 2349,
+        "previous_frame": 2348,
+        "t": 112.752,
+        "previous_t": 112.704,
+        "native_base_xy": [
+          -0.7622802,
+          -1.6327007
+        ],
+        "previous_base_xy": [
+          -0.7623023,
+          -1.6446466
+        ],
+        "displacement_m": 0.011945920442561087
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 31.72,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 6.27,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 661,
+            "t": 31.728,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 57.232,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.57,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1192,
+            "t": 57.216,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 209.048,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 4355,
+          "t": 209.04,
+          "button": 2,
+          "travel_m": 0.007176,
+          "native_contact_geoms": [
+            "finger_left",
+            "finger_right"
+          ],
+          "peak_normal_N": 0.44451
+        }
+      }
+    },
+    {
+      "model_id": "Hello Robot Stretch 3",
+      "seed": 7,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-7-0.jsonl",
+      "trace_sha256": "930eea9051243788788f65179c22bc226e78816d8519ac60d1aaf343650a2f60",
+      "raw_record": "win-07.jsonl.gz",
+      "raw_record_sha256": "8aaaf3eb418c005577ac8ad2df9c8e4840b8a97393c5e8368016e34745a6ea44",
+      "actual_native_drive": {
+        "frame": 3123,
+        "previous_frame": 3122,
+        "t": 149.904,
+        "previous_t": 149.856,
+        "native_base_xy": [
+          -0.7552517,
+          -1.5511007
+        ],
+        "previous_base_xy": [
+          -0.7552399,
+          -1.5630941
+        ],
+        "displacement_m": 0.011993405804857867
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 32.192,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.64,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 671,
+            "t": 32.208,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 57.704,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.7,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1202,
+            "t": 57.696,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 210.728,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 4390,
+          "t": 210.72,
+          "button": 2,
+          "travel_m": 0.007176,
+          "native_contact_geoms": [
+            "finger_left",
+            "finger_right"
+          ],
+          "peak_normal_N": 0.44449
+        }
+      }
+    },
+    {
+      "model_id": "Hello Robot Stretch 3",
+      "seed": 8,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-8-0.jsonl",
+      "trace_sha256": "75714ee8bcf5cd2164fbe120b2c4d75abb681c1417e68d65f0e4e0c4cac7699d",
+      "raw_record": "win-08.jsonl.gz",
+      "raw_record_sha256": "0b2c00ad57cff05a6658671893492f6a553a8ae7a3b04dba32c083fd90e2ac5e",
+      "actual_native_drive": {
+        "frame": 3922,
+        "previous_frame": 3921,
+        "t": 188.256,
+        "previous_t": 188.208,
+        "native_base_xy": [
+          0.1083031,
+          -1.5506191
+        ],
+        "previous_base_xy": [
+          0.1056368,
+          -1.5623217
+        ],
+        "displacement_m": 0.01200249984169965
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 31.312,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.68,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 652,
+            "t": 31.296,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 56.824,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.02,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1184,
+            "t": 56.832,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 246.608,
+          "event": "journal_selected",
+          "choice": "Shade"
+        },
+        "raw": {
+          "frame": 5138,
+          "t": 246.624,
+          "button": 0,
+          "travel_m": 0.007293,
+          "native_contact_geoms": [
+            "finger_left",
+            "finger_right"
+          ],
+          "peak_normal_N": 0.45446
+        }
+      }
+    },
+    {
+      "model_id": "Hello Robot Stretch 3",
+      "seed": 9,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-9-0.jsonl",
+      "trace_sha256": "dd036bba012e9ae08a57964367370c284ecb260470a09c3093e15c8f821c0f05",
+      "raw_record": "win-09.jsonl.gz",
+      "raw_record_sha256": "f5c4536faac567732be09e3e199413626f99e36f89b2d519ff7287b2dc79cbfc",
+      "actual_native_drive": {
+        "frame": 3865,
+        "previous_frame": 3864,
+        "t": 185.52,
+        "previous_t": 185.472,
+        "native_base_xy": [
+          0.1088046,
+          -1.0548971
+        ],
+        "previous_base_xy": [
+          0.1056262,
+          -1.0664315
+        ],
+        "displacement_m": 0.011964305659753044
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 36.632,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 17.36,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 763,
+            "t": 36.624,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 62.144,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.0,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1295,
+            "t": 62.16,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 237.632,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 4951,
+          "t": 237.648,
+          "button": 2,
+          "travel_m": 0.007292,
+          "native_contact_geoms": [
+            "finger_left",
+            "finger_right"
+          ],
+          "peak_normal_N": 0.45152
+        }
+      }
+    },
+    {
+      "model_id": "Hello Robot Stretch 3",
+      "seed": 10,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-10-0.jsonl",
+      "trace_sha256": "5d67a758834b1abfe753f4ed9acf4dd3a6b4b8f77046d0ce3dad6a933326ddde",
+      "raw_record": "win-10.jsonl.gz",
+      "raw_record_sha256": "661b7eb5f02c174723b382f15a6a1441e42792344bf44e3f1c47c5971743a868",
+      "actual_native_drive": {
+        "frame": 2528,
+        "previous_frame": 2527,
+        "t": 121.344,
+        "previous_t": 121.296,
+        "native_base_xy": [
+          0.1075037,
+          -1.6288878
+        ],
+        "previous_base_xy": [
+          0.1043134,
+          -1.6404128
+        ],
+        "displacement_m": 0.011958412900130189
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 32.192,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.94,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 671,
+            "t": 32.208,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 57.704,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.87,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1202,
+            "t": 57.696,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 237.92,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 4957,
+          "t": 237.936,
+          "button": 2,
+          "travel_m": 0.007292,
+          "native_contact_geoms": [
+            "finger_left",
+            "finger_right"
+          ],
+          "peak_normal_N": 0.45154
+        }
+      }
+    },
+    {
+      "model_id": "Hello Robot Stretch 3",
+      "seed": 11,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-11-0.jsonl",
+      "trace_sha256": "98d446eb00e40e3ae208448ca5d25ea63c64f9722adcf00531233241da16ebc9",
+      "raw_record": "win-11.jsonl.gz",
+      "raw_record_sha256": "a0021fb156d8f4d7b61a15d75db56e5e8455c2bd243321e6e3816031b79610ec",
+      "actual_native_drive": {
+        "frame": 3856,
+        "previous_frame": 3855,
+        "t": 185.088,
+        "previous_t": 185.04,
+        "native_base_xy": [
+          0.1082749,
+          -1.0567243
+        ],
+        "previous_base_xy": [
+          0.1050965,
+          -1.068258
+        ],
+        "displacement_m": 0.01196363081384575
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 36.168,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 17.25,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 753,
+            "t": 36.144,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 61.68,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.9,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1285,
+            "t": 61.68,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 241.248,
+          "event": "journal_selected",
+          "choice": "Shade"
+        },
+        "raw": {
+          "frame": 5026,
+          "t": 241.248,
+          "button": 0,
+          "travel_m": 0.007216,
+          "native_contact_geoms": [
+            "finger_left",
+            "finger_right"
+          ],
+          "peak_normal_N": 0.45109
+        }
+      }
+    },
+    {
+      "model_id": "Hello Robot Stretch 3",
+      "seed": 12,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-12-0.jsonl",
+      "trace_sha256": "f43455f07f4e1f7132a162a5c0bda8016c8cafe5a1925f20721e1e46fe90c48e",
+      "raw_record": "win-12.jsonl.gz",
+      "raw_record_sha256": "43fe528378890cd70d8b5b2f4f9365bba1ca6d8dc2f1d5472432e0cd740a2312",
+      "actual_native_drive": {
+        "frame": 3866,
+        "previous_frame": 3865,
+        "t": 185.568,
+        "previous_t": 185.52,
+        "native_base_xy": [
+          0.110039,
+          -1.0538097
+        ],
+        "previous_base_xy": [
+          0.1068658,
+          -1.0653413
+        ],
+        "displacement_m": 0.011960225616601134
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 36.64,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.75,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 763,
+            "t": 36.624,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 62.152,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.6,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1295,
+            "t": 62.16,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 239.68,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 4993,
+          "t": 239.664,
+          "button": 1,
+          "travel_m": 0.00714,
+          "native_contact_geoms": [
+            "finger_left",
+            "finger_right"
+          ],
+          "peak_normal_N": 0.44644
+        }
+      }
+    },
+    {
+      "model_id": "Hello Robot Stretch 3",
+      "seed": 13,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-13-0.jsonl",
+      "trace_sha256": "3a0e1cca2fe08ead21b3b9392b4dee70d5090b765a00c19d07309c59ed812ca9",
+      "raw_record": "win-13.jsonl.gz",
+      "raw_record_sha256": "fde0d4ab409cfbdaaf8547634b46dc6bb1e95aaff63525260b702aa0bd453d2c",
+      "actual_native_drive": {
+        "frame": 3143,
+        "previous_frame": 3142,
+        "t": 150.864,
+        "previous_t": 150.816,
+        "native_base_xy": [
+          -0.7603051,
+          -1.0630197
+        ],
+        "previous_base_xy": [
+          -0.7603169,
+          -1.0749684
+        ],
+        "displacement_m": 0.01194870582657389
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 36.72,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.56,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 765,
+            "t": 36.72,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 62.232,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 17.2,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1296,
+            "t": 62.208,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 211.456,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 4405,
+          "t": 211.44,
+          "button": 1,
+          "travel_m": 0.007138,
+          "native_contact_geoms": [
+            "finger_left",
+            "finger_right"
+          ],
+          "peak_normal_N": 0.44419
+        }
+      }
+    },
+    {
+      "model_id": "Hello Robot Stretch 3",
+      "seed": 14,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-14-0.jsonl",
+      "trace_sha256": "ca4a951577c1b76e573b99dc55b7c485deb2dbeb721ebace2657d13b2452e8e7",
+      "raw_record": "win-14.jsonl.gz",
+      "raw_record_sha256": "f7d7334362482868522775628c8a2d5310c811f5ae3a09331b01eba47e7f95e6",
+      "actual_native_drive": {
+        "frame": 2498,
+        "previous_frame": 2497,
+        "t": 119.904,
+        "previous_t": 119.856,
+        "native_base_xy": [
+          0.1095124,
+          -1.6232218
+        ],
+        "previous_base_xy": [
+          0.1063235,
+          -1.6347492
+        ],
+        "displacement_m": 0.011960352585521741
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 30.736,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.59,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 640,
+            "t": 30.72,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 56.248,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.45,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1172,
+            "t": 56.256,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 243.824,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 5080,
+          "t": 243.84,
+          "button": 1,
+          "travel_m": 0.007292,
+          "native_contact_geoms": [
+            "finger_left",
+            "finger_right"
+          ],
+          "peak_normal_N": 0.45328
+        }
+      }
+    },
+    {
+      "model_id": "Hello Robot Stretch 3",
+      "seed": 15,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-15-0.jsonl",
+      "trace_sha256": "61f5195532ee06b767e4061ca29d2e765d4674d9824f3ecc7b808e52eb6ab9c4",
+      "raw_record": "win-15.jsonl.gz",
+      "raw_record_sha256": "49b6e213eda237514348bf8be6041879e6a0f39ff9b956ce5e69e13900ade8b4",
+      "actual_native_drive": {
+        "frame": 3936,
+        "previous_frame": 3935,
+        "t": 188.928,
+        "previous_t": 188.88,
+        "native_base_xy": [
+          0.1099822,
+          -1.0485703
+        ],
+        "previous_base_xy": [
+          0.1068021,
+          -1.0601004
+        ],
+        "displacement_m": 0.01196061210891827
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 29.888,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 17.27,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 623,
+            "t": 29.904,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 55.4,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.14,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1154,
+            "t": 55.392,
+            "opposed_native_hand_geoms": [
+              "finger_left",
+              "finger_right"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 243.016,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 5063,
+          "t": 243.024,
+          "button": 1,
+          "travel_m": 0.007254,
+          "native_contact_geoms": [
+            "finger_left",
+            "finger_right"
+          ],
+          "peak_normal_N": 0.45157
+        }
+      }
+    },
+    {
+      "model_id": "PAL Robotics TIAGo",
+      "seed": 0,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-0-0.jsonl",
+      "trace_sha256": "1c31cd5f1741c2fb349282b58c51bbe2f789a24d4592fb259eb5ba38053b0b38",
+      "raw_record": "win-00.jsonl.gz",
+      "raw_record_sha256": "64b6794f389152db10d0f2291166a67d5cad6f1312a443547f345918a094ec60",
+      "actual_native_drive": {
+        "frame": 3565,
+        "previous_frame": 3564,
+        "t": 171.12,
+        "previous_t": 171.072,
+        "native_base_xy": [
+          -0.4246192,
+          0.3918221
+        ],
+        "previous_base_xy": [
+          -0.4231451,
+          0.4100061
+        ],
+        "displacement_m": 0.018243651685175288
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 46.136,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.92,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 961,
+            "t": 46.128,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_proximal",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_proximal",
+              "tiago_right_finger_transition"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 77.456,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.61,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1614,
+            "t": 77.472,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 254.976,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 5312,
+          "t": 254.976,
+          "button": 2,
+          "travel_m": 0.014084,
+          "native_contact_geoms": [
+            "tiago_left_finger",
+            "tiago_right_finger"
+          ],
+          "peak_normal_N": 0.63635
+        }
+      }
+    },
+    {
+      "model_id": "PAL Robotics TIAGo",
+      "seed": 1,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-1-0.jsonl",
+      "trace_sha256": "86b805bffd7d3a2f362330d543c8402b5cce3c9bb9ee19f2102e97e21910c9bb",
+      "raw_record": "win-01.jsonl.gz",
+      "raw_record_sha256": "f6c819af891b2ffc79f9a4420cd1dc080f01699bda7d35aedc50a566c3069b37",
+      "actual_native_drive": {
+        "frame": 3754,
+        "previous_frame": 3753,
+        "t": 180.192,
+        "previous_t": 180.144,
+        "native_base_xy": [
+          -0.0828131,
+          0.3943065
+        ],
+        "previous_base_xy": [
+          -0.078008,
+          0.4122688
+        ],
+        "displacement_m": 0.018593902422568524
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 40.632,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.71,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 846,
+            "t": 40.608,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 68.512,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.76,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1427,
+            "t": 68.496,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 271.52,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 5656,
+          "t": 271.488,
+          "button": 1,
+          "travel_m": 0.013399,
+          "native_contact_geoms": [
+            "tiago_left_finger",
+            "tiago_right_finger"
+          ],
+          "peak_normal_N": 0.71722
+        }
+      }
+    },
+    {
+      "model_id": "PAL Robotics TIAGo",
+      "seed": 2,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-2-0.jsonl",
+      "trace_sha256": "8f738e3813d39c66250ff0a08ad4e459db642b49918bce91d027a6a7bfe02466",
+      "raw_record": "win-02.jsonl.gz",
+      "raw_record_sha256": "48125c92ef6845931f6761de471e74d4333d625d08071bc833f741f1bf078578",
+      "actual_native_drive": {
+        "frame": 3819,
+        "previous_frame": 3818,
+        "t": 183.312,
+        "previous_t": 183.264,
+        "native_base_xy": [
+          -0.0837175,
+          0.3942787
+        ],
+        "previous_base_xy": [
+          -0.0788647,
+          0.4122097
+        ],
+        "displacement_m": 0.018576071404901553
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 40.8,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.73,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 850,
+            "t": 40.8,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 71.992,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.23,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1500,
+            "t": 72.0,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 277.776,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 5787,
+          "t": 277.776,
+          "button": 1,
+          "travel_m": 0.013944,
+          "native_contact_geoms": [
+            "tiago_left_finger"
+          ],
+          "peak_normal_N": 1.187
+        }
+      }
+    },
+    {
+      "model_id": "PAL Robotics TIAGo",
+      "seed": 3,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-3-0.jsonl",
+      "trace_sha256": "861d03e68f70ff598b612e66fa1596134df23d64bb8f62f8670202bf02ad044b",
+      "raw_record": "win-03.jsonl.gz",
+      "raw_record_sha256": "d08655d3d40df054be52b8a068f45e6d4ab24003713c87cf190bdb50a6cb247d",
+      "actual_native_drive": {
+        "frame": 5018,
+        "previous_frame": 5017,
+        "t": 240.864,
+        "previous_t": 240.816,
+        "native_base_xy": [
+          0.0844315,
+          0.3445739
+        ],
+        "previous_base_xy": [
+          0.0795409,
+          0.3622701
+        ],
+        "displacement_m": 0.01835956052850939
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 40.008,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 6.34,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 834,
+            "t": 40.032,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 71.048,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 17.24,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1480,
+            "t": 71.04,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_right_finger"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 254.896,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 5310,
+          "t": 254.88,
+          "button": 1,
+          "travel_m": 0.013771,
+          "native_contact_geoms": [
+            "tiago_left_finger",
+            "tiago_right_finger"
+          ],
+          "peak_normal_N": 0.61284
+        }
+      }
+    },
+    {
+      "model_id": "PAL Robotics TIAGo",
+      "seed": 4,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-4-0.jsonl",
+      "trace_sha256": "0980dde8a3d50c616dfb5f8a8950cc6492b7044b9a441558cc3f51e2d34937be",
+      "raw_record": "win-04.jsonl.gz",
+      "raw_record_sha256": "ce7dcd8f248474171c7cab7b8c1d4fc15294b4647c1059ced5c749a4f4eb8fa9",
+      "actual_native_drive": {
+        "frame": 3436,
+        "previous_frame": 3435,
+        "t": 164.928,
+        "previous_t": 164.88,
+        "native_base_xy": [
+          -0.426148,
+          0.3004502
+        ],
+        "previous_base_xy": [
+          -0.4249158,
+          0.3191259
+        ],
+        "displacement_m": 0.018716305386747692
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 40.584,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.79,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 846,
+            "t": 40.608,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 71.664,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.59,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1493,
+            "t": 71.664,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 253.8,
+          "event": "journal_selected",
+          "choice": "Shade"
+        },
+        "raw": {
+          "frame": 5287,
+          "t": 253.776,
+          "button": 0,
+          "travel_m": 0.013254,
+          "native_contact_geoms": [
+            "tiago_left_finger",
+            "tiago_right_finger"
+          ],
+          "peak_normal_N": 0.70064
+        }
+      }
+    },
+    {
+      "model_id": "PAL Robotics TIAGo",
+      "seed": 5,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-5-0.jsonl",
+      "trace_sha256": "ad240e6a43fa957fa8c7d459ac46697161c6c2ec1b3b95e613b2907495d28c04",
+      "raw_record": "win-05.jsonl.gz",
+      "raw_record_sha256": "c41095b552e70c85563d6213b38c444c1508c76d7294b441bdbc5413a5313c72",
+      "actual_native_drive": {
+        "frame": 4964,
+        "previous_frame": 4963,
+        "t": 238.272,
+        "previous_t": 238.224,
+        "native_base_xy": [
+          0.082861,
+          0.4108013
+        ],
+        "previous_base_xy": [
+          0.0774351,
+          0.4264599
+        ],
+        "displacement_m": 0.016572028987725092
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 45.544,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.62,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 949,
+            "t": 45.552,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 76.84,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.69,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1601,
+            "t": 76.848,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 251.776,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 5245,
+          "t": 251.76,
+          "button": 2,
+          "travel_m": 0.013545,
+          "native_contact_geoms": [
+            "tiago_left_finger",
+            "tiago_right_finger"
+          ],
+          "peak_normal_N": 0.57856
+        }
+      }
+    },
+    {
+      "model_id": "PAL Robotics TIAGo",
+      "seed": 6,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-6-0.jsonl",
+      "trace_sha256": "6f1be1973b81c17735be2873d7b4db4b3c9dee25eaf16c9392e91844c623d8c7",
+      "raw_record": "win-06.jsonl.gz",
+      "raw_record_sha256": "88f319162bc7c90a945d0695a6024c786248162e26b8840f0a63a53abec0a28a",
+      "actual_native_drive": {
+        "frame": 2465,
+        "previous_frame": 2464,
+        "t": 118.32,
+        "previous_t": 118.272,
+        "native_base_xy": [
+          -0.4263829,
+          -0.1955408
+        ],
+        "previous_base_xy": [
+          -0.4248345,
+          -0.1773957
+        ],
+        "displacement_m": 0.01821104600427993
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 41.952,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 6.27,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 874,
+            "t": 41.952,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 73.224,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.57,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1525,
+            "t": 73.2,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 250.744,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 5223,
+          "t": 250.704,
+          "button": 2,
+          "travel_m": 0.012983,
+          "native_contact_geoms": [
+            "tiago_left_finger",
+            "tiago_right_finger"
+          ],
+          "peak_normal_N": 1.06613
+        }
+      }
+    },
+    {
+      "model_id": "PAL Robotics TIAGo",
+      "seed": 7,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-7-0.jsonl",
+      "trace_sha256": "ec0957d0640e20fb7acad8f2a0986cffbeb78129f1f405cafabf9b7c72fe082d",
+      "raw_record": "win-07.jsonl.gz",
+      "raw_record_sha256": "e29fc7651ce76198d893d4426d86db23824df5590e9ebff4d1ab21db7e7913e3",
+      "actual_native_drive": {
+        "frame": 3420,
+        "previous_frame": 3419,
+        "t": 164.16,
+        "previous_t": 164.112,
+        "native_base_xy": [
+          -0.4246278,
+          0.3086459
+        ],
+        "previous_base_xy": [
+          -0.4234444,
+          0.3272938
+        ],
+        "displacement_m": 0.01868541168853397
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 41.992,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.64,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 875,
+            "t": 42.0,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 73.04,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.7,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1522,
+            "t": 73.056,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_right_finger"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 252.424,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 5258,
+          "t": 252.384,
+          "button": 2,
+          "travel_m": 0.012884,
+          "native_contact_geoms": [
+            "tiago_left_finger",
+            "tiago_right_finger"
+          ],
+          "peak_normal_N": 1.07881
+        }
+      }
+    },
+    {
+      "model_id": "PAL Robotics TIAGo",
+      "seed": 8,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-8-0.jsonl",
+      "trace_sha256": "0b7bf6ebf8f0713ef18d41ec222a821030c5d880f789687ffda338e09b8ac140",
+      "raw_record": "win-08.jsonl.gz",
+      "raw_record_sha256": "61ea6950ad0f323e2dfd5e5bb9b51e0decfaeac682320127f8e2b6046f2e46e9",
+      "actual_native_drive": {
+        "frame": 3824,
+        "previous_frame": 3823,
+        "t": 183.552,
+        "previous_t": 183.504,
+        "native_base_xy": [
+          -0.0805082,
+          0.3219948
+        ],
+        "previous_base_xy": [
+          -0.0766368,
+          0.3402908
+        ],
+        "displacement_m": 0.01870110568816719
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 41.12,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.68,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 857,
+            "t": 41.136,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_proximal",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_proximal",
+              "tiago_right_finger_transition"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 72.44,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.02,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1509,
+            "t": 72.432,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 282.56,
+          "event": "journal_selected",
+          "choice": "Shade"
+        },
+        "raw": {
+          "frame": 5886,
+          "t": 282.528,
+          "button": 0,
+          "travel_m": 0.013133,
+          "native_contact_geoms": [
+            "tiago_left_finger",
+            "tiago_right_finger"
+          ],
+          "peak_normal_N": 0.72921
+        }
+      }
+    },
+    {
+      "model_id": "PAL Robotics TIAGo",
+      "seed": 9,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-9-0.jsonl",
+      "trace_sha256": "f2aed81e79ad5c9a43b904f7864bdfce155f40686ee57fe24434896a223c7c73",
+      "raw_record": "win-09.jsonl.gz",
+      "raw_record_sha256": "39f14398fc605e9f9a06e31dd3d58c89a951fd10d94a51f33e11b0df26a737de",
+      "actual_native_drive": {
+        "frame": 3853,
+        "previous_frame": 3852,
+        "t": 184.944,
+        "previous_t": 184.896,
+        "native_base_xy": [
+          -0.083495,
+          0.3949818
+        ],
+        "previous_base_xy": [
+          -0.0786488,
+          0.4129392
+        ],
+        "displacement_m": 0.018599835192818253
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 45.512,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 17.36,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 948,
+            "t": 45.504,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 76.8,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.0,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1600,
+            "t": 76.8,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 276.568,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 5761,
+          "t": 276.528,
+          "button": 2,
+          "travel_m": 0.013034,
+          "native_contact_geoms": [
+            "tiago_left_finger",
+            "tiago_right_finger"
+          ],
+          "peak_normal_N": 1.13007
+        }
+      }
+    },
+    {
+      "model_id": "PAL Robotics TIAGo",
+      "seed": 10,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-10-0.jsonl",
+      "trace_sha256": "57568e804c2705ea7375f21dc308c17f67b93438bff3e4e436ad0d4566f4c55e",
+      "raw_record": "win-10.jsonl.gz",
+      "raw_record_sha256": "e3bd7a1050fffeb31952c5b0c2a28057f18700ef145a370a7c36cc5de79d2834",
+      "actual_native_drive": {
+        "frame": 2219,
+        "previous_frame": 2218,
+        "t": 106.512,
+        "previous_t": 106.464,
+        "native_base_xy": [
+          -0.0842157,
+          -0.185753
+        ],
+        "previous_base_xy": [
+          -0.0793488,
+          -0.1678966
+        ],
+        "displacement_m": 0.018507775030240665
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 41.92,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.94,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 873,
+            "t": 41.904,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 72.936,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.87,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1520,
+            "t": 72.96,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_right_finger"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 272.264,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 5672,
+          "t": 272.256,
+          "button": 2,
+          "travel_m": 0.01385,
+          "native_contact_geoms": [
+            "tiago_left_finger",
+            "tiago_right_finger"
+          ],
+          "peak_normal_N": 0.74082
+        }
+      }
+    },
+    {
+      "model_id": "PAL Robotics TIAGo",
+      "seed": 11,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-11-0.jsonl",
+      "trace_sha256": "181049865446356b34f1c87438d63569d44c916b4b00a50d3021b585bc6c7291",
+      "raw_record": "win-11.jsonl.gz",
+      "raw_record_sha256": "d2b621320aa653e76c195d474613bf04112d87cf02c97c73f012444b6a3a8674",
+      "actual_native_drive": {
+        "frame": 5450,
+        "previous_frame": 5449,
+        "t": 261.6,
+        "previous_t": 261.552,
+        "native_base_xy": [
+          0.0841298,
+          0.2842245
+        ],
+        "previous_base_xy": [
+          0.0799406,
+          0.3024371
+        ],
+        "displacement_m": 0.01868818330924654
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 44.832,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 17.25,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 934,
+            "t": 44.832,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 75.936,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.9,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1582,
+            "t": 75.936,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_right_finger"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 276.576,
+          "event": "journal_selected",
+          "choice": "Shade"
+        },
+        "raw": {
+          "frame": 5762,
+          "t": 276.576,
+          "button": 0,
+          "travel_m": 0.01415,
+          "native_contact_geoms": [
+            "tiago_left_finger",
+            "tiago_right_finger"
+          ],
+          "peak_normal_N": 0.68349
+        }
+      }
+    },
+    {
+      "model_id": "PAL Robotics TIAGo",
+      "seed": 12,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-12-0.jsonl",
+      "trace_sha256": "335f935de7cff3044f4ec0997f187c707b6f7e5a682d5e79fd2dbfe05de000bd",
+      "raw_record": "win-12.jsonl.gz",
+      "raw_record_sha256": "80fbda60af07c75bd5365996388295cb97e9f74374410dbdd184e9d212ad8f78",
+      "actual_native_drive": {
+        "frame": 3765,
+        "previous_frame": 3764,
+        "t": 180.72,
+        "previous_t": 180.672,
+        "native_base_xy": [
+          -0.0834559,
+          0.3947567
+        ],
+        "previous_base_xy": [
+          -0.0786117,
+          0.4127201
+        ],
+        "displacement_m": 0.018605107180556597
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 45.08,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.75,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 939,
+            "t": 45.072,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 76.128,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.6,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1586,
+            "t": 76.128,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_right_finger"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 273.368,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 5695,
+          "t": 273.36,
+          "button": 1,
+          "travel_m": 0.013728,
+          "native_contact_geoms": [
+            "tiago_left_finger",
+            "tiago_right_finger"
+          ],
+          "peak_normal_N": 0.70041
+        }
+      }
+    },
+    {
+      "model_id": "PAL Robotics TIAGo",
+      "seed": 13,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-13-0.jsonl",
+      "trace_sha256": "f057f4ca9a38505ddd2f0001d651811d75ba90475603f9a003f3bd77836e589f",
+      "raw_record": "win-13.jsonl.gz",
+      "raw_record_sha256": "74c45117da52bb71ddd846958a296934db2e4418726daf58277a6e182195ca1f",
+      "actual_native_drive": {
+        "frame": 4955,
+        "previous_frame": 4954,
+        "t": 237.84,
+        "previous_t": 237.792,
+        "native_base_xy": [
+          0.0852575,
+          0.3416043
+        ],
+        "previous_base_xy": [
+          0.0803603,
+          0.3593081
+        ],
+        "displacement_m": 0.018368644541173956
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 45.208,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.56,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 942,
+            "t": 45.216,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 76.36,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 17.2,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1591,
+            "t": 76.368,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 251.896,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 5247,
+          "t": 251.856,
+          "button": 1,
+          "travel_m": 0.012983,
+          "native_contact_geoms": [
+            "tiago_left_finger",
+            "tiago_right_finger"
+          ],
+          "peak_normal_N": 1.29075
+        }
+      }
+    },
+    {
+      "model_id": "PAL Robotics TIAGo",
+      "seed": 14,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-14-0.jsonl",
+      "trace_sha256": "f60176f81dfe0d1f20cfebbe85daa03e9e9dee9a60a62ee3061a5439975ed725",
+      "raw_record": "win-14.jsonl.gz",
+      "raw_record_sha256": "c0b5695787c3fb8d842bfdc482a7fa9b9bd282d28876d7a72aefae87d61d444c",
+      "actual_native_drive": {
+        "frame": 3861,
+        "previous_frame": 3860,
+        "t": 185.328,
+        "previous_t": 185.28,
+        "native_base_xy": [
+          -0.0837078,
+          0.3946731
+        ],
+        "previous_base_xy": [
+          -0.0788507,
+          0.4125969
+        ],
+        "displacement_m": 0.018570245740161858
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 40.728,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.59,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 848,
+            "t": 40.704,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 72.0,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.45,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1500,
+            "t": 72.0,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 279.664,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 5826,
+          "t": 279.648,
+          "button": 1,
+          "travel_m": 0.013866,
+          "native_contact_geoms": [
+            "tiago_left_finger",
+            "tiago_right_finger"
+          ],
+          "peak_normal_N": 0.60001
+        }
+      }
+    },
+    {
+      "model_id": "PAL Robotics TIAGo",
+      "seed": 15,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-15-0.jsonl",
+      "trace_sha256": "d7b2893e6ffda315e4e96c4df01c387aa50c86124a7f840b01039ab206d046fe",
+      "raw_record": "win-15.jsonl.gz",
+      "raw_record_sha256": "6081adc3d787b8175d580ea68f3bc54fe35fa1651804300c35ebed73eaecd990",
+      "actual_native_drive": {
+        "frame": 3801,
+        "previous_frame": 3800,
+        "t": 182.448,
+        "previous_t": 182.4,
+        "native_base_xy": [
+          -0.08246,
+          0.4032691
+        ],
+        "previous_base_xy": [
+          -0.0775851,
+          0.4212143
+        ],
+        "displacement_m": 0.018595560035933306
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 39.648,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 17.27,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 826,
+            "t": 39.648,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 70.728,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.14,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 1473,
+            "t": 70.704,
+            "opposed_native_hand_geoms": [
+              "tiago_left_finger",
+              "tiago_left_finger_transition",
+              "tiago_right_finger",
+              "tiago_right_finger_transition"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 274.664,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 5722,
+          "t": 274.656,
+          "button": 1,
+          "travel_m": 0.013971,
+          "native_contact_geoms": [
+            "tiago_left_finger",
+            "tiago_right_finger"
+          ],
+          "peak_normal_N": 0.72626
+        }
+      }
+    }
+  ]
+}

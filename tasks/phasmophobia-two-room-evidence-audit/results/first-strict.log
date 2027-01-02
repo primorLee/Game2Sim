@@ -1,0 +1,20 @@
+phasmophobia-two-room-evidence-audit
+
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `colder_room` | 16/16 | 0 | 102.83 | 100 |  |
+| Losing plan | `warmer_room` | 0/16 | 0 | 103.46 | 0 |  |
+| Losing plan, tested rule off | `warmer_room` | 16/16 | 0 | 102.68 | 100 |  |
+| Shortcut | `guess` | 0/16 | 0 | 0 | 0 |  |
+
+PASS  The winning plan completes every trial, and the losing plan none
+PASS  With the tested rule off, the losing plan completes the trials it lost
+PASS  The shortcut scores no more than the winning plan
+
+ended    lose: unsolved × 16
+ended    lose_rule_off: identified × 16
+ended    shortcut: unsolved × 16
+ended    win: identified × 16
+tests    Ran 14 tests in 2.137s, OK
+
+The folder is ready for a review.

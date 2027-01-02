@@ -1,0 +1,18 @@
+{
+  "video_sha256": "b54bf34198e73e1e7ecbcf670dcaef2a30f7cc7982fb5c6dc81f895f2ec57bce",
+  "frame_manifest_sha256": "e31c4e842e0d3ed601fb81593576b2081699335c08f37de60e2ac19359857562",
+  "remote_audit_sha256": "e0c5b3da483b611f97bebf19e16ab13af41164f12a37fa8885236c9f2aca0064",
+  "raw_sha256": "1d38ebd289ff5217ee672aff4c1706b4730d47eecbaa630469c7cf68d20e8b0b",
+  "actual_decoded_frames": 1198,
+  "independent_expected_frame_count": 1198,
+  "exact_packet_timeline": true,
+  "width": 1280,
+  "height": 720,
+  "duration_s": 91.4,
+  "native_recheck_count": 5,
+  "decoded_hud_check_count": 5,
+  "max_decoded_hud_mae": 1.9755854606628418,
+  "terminal_raw_score": 100,
+  "remote_report_expected_frame_count": 3,
+  "report_field_note": "Remote verifier asserted exact decoded timeline before reusing expected for three camera hash keys; summary count reflects dict length, not timeline. Independent ffprobe validates exact packet count."
+}

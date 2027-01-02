@@ -1,0 +1,176 @@
+{
+  "verified_all_manifest_huds": 231,
+  "checked_decoded_huds": 13,
+  "maximum_rgb_mae": 1.8205381775397598,
+  "frames": [
+    {
+      "actual_decoded_frame": 0,
+      "actual_recorded_state": 0,
+      "hud": {
+        "plan": "warmer_room",
+        "seed": 0,
+        "score": 0,
+        "act": "reset",
+        "deployed": 0,
+        "latest_event": "Collect evidence before choosing a ghost"
+      },
+      "rgb_mae": 1.8205381775397598
+    },
+    {
+      "actual_decoded_frame": 21,
+      "actual_recorded_state": 197,
+      "hud": {
+        "plan": "warmer_room",
+        "seed": 0,
+        "score": 0,
+        "act": "grasp",
+        "deployed": 0,
+        "latest_event": "Gripped thermometer"
+      },
+      "rgb_mae": 1.555526817591691
+    },
+    {
+      "actual_decoded_frame": 42,
+      "actual_recorded_state": 382,
+      "hud": {
+        "plan": "warmer_room",
+        "seed": 0,
+        "score": 0,
+        "act": "scan",
+        "deployed": 0,
+        "latest_event": "Room A: 5.92 C"
+      },
+      "rgb_mae": 1.5498012009087958
+    },
+    {
+      "actual_decoded_frame": 63,
+      "actual_recorded_state": 592,
+      "hud": {
+        "plan": "warmer_room",
+        "seed": 0,
+        "score": 0,
+        "act": "scan",
+        "deployed": 0,
+        "latest_event": "Room B: 16.61 C"
+      },
+      "rgb_mae": 1.569148612463486
+    },
+    {
+      "actual_decoded_frame": 84,
+      "actual_recorded_state": 744,
+      "hud": {
+        "plan": "warmer_room",
+        "seed": 0,
+        "score": 0,
+        "act": "release",
+        "deployed": 1,
+        "latest_event": "Placed thermometer in room B"
+      },
+      "rgb_mae": 1.520300835767608
+    },
+    {
+      "actual_decoded_frame": 105,
+      "actual_recorded_state": 987,
+      "hud": {
+        "plan": "warmer_room",
+        "seed": 0,
+        "score": 0,
+        "act": "reach",
+        "deployed": 1,
+        "latest_event": "Placed thermometer in room B"
+      },
+      "rgb_mae": 1.5061414719246997
+    },
+    {
+      "actual_decoded_frame": 125,
+      "actual_recorded_state": 1208,
+      "hud": {
+        "plan": "warmer_room",
+        "seed": 0,
+        "score": 0,
+        "act": "place",
+        "deployed": 1,
+        "latest_event": "Gripped emf"
+      },
+      "rgb_mae": 1.47882688250568
+    },
+    {
+      "actual_decoded_frame": 146,
+      "actual_recorded_state": 1461,
+      "hud": {
+        "plan": "warmer_room",
+        "seed": 0,
+        "score": 0,
+        "act": "reach",
+        "deployed": 2,
+        "latest_event": "Placed emf in room B"
+      },
+      "rgb_mae": 1.5465707156767283
+    },
+    {
+      "actual_decoded_frame": 167,
+      "actual_recorded_state": 1637,
+      "hud": {
+        "plan": "warmer_room",
+        "seed": 0,
+        "score": 0,
+        "act": "drive",
+        "deployed": 2,
+        "latest_event": "Gripped book"
+      },
+      "rgb_mae": 1.4737301200908797
+    },
+    {
+      "actual_decoded_frame": 188,
+      "actual_recorded_state": 1788,
+      "hud": {
+        "plan": "warmer_room",
+        "seed": 0,
+        "score": 0,
+        "act": "wait",
+        "deployed": 3,
+        "latest_event": "Placed book in room B"
+      },
+      "rgb_mae": 1.483791788380396
+    },
+    {
+      "actual_decoded_frame": 209,
+      "actual_recorded_state": 2102,
+      "hud": {
+        "plan": "warmer_room",
+        "seed": 0,
+        "score": 0,
+        "act": "reach",
+        "deployed": 3,
+        "latest_event": "Placed book in room B"
+      },
+      "rgb_mae": 1.4812966569295682
+    },
+    {
+      "actual_decoded_frame": 214,
+      "actual_recorded_state": 2116,
+      "hud": {
+        "plan": "warmer_room",
+        "seed": 0,
+        "score": 0,
+        "act": "press",
+        "deployed": 3,
+        "latest_event": "Physical journal: Shade"
+      },
+      "rgb_mae": 1.4952125933138591
+    },
+    {
+      "actual_decoded_frame": 230,
+      "actual_recorded_state": 2173,
+      "hud": {
+        "plan": "warmer_room",
+        "seed": 0,
+        "score": 0,
+        "act": "wait",
+        "deployed": 3,
+        "latest_event": "UNSOLVED: Shade, corroborated=False"
+      },
+      "rgb_mae": 1.5041129097695554
+    }
+  ]
+}

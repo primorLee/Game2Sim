@@ -1,0 +1,97 @@
+{
+  "sampled_states": 36476,
+  "measured_hard_limits_nm": [
+    105,
+    105,
+    105,
+    105,
+    52,
+    52,
+    52
+  ],
+  "separate_motor_peak_nm": [
+    54,
+    54,
+    54,
+    54,
+    34,
+    34,
+    34
+  ],
+  "conservative_motor_nominal_nm": [
+    32,
+    32,
+    32,
+    32,
+    13,
+    13,
+    13
+  ],
+  "sampled_reconstructed_pd_preclip_max_nm": [
+    4.40987,
+    25.14075000000001,
+    3.8015900000001484,
+    20.520580000000614,
+    1.27523,
+    4.89041000000001,
+    0.4847450000000171
+  ],
+  "sampled_exceed_peak": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "sampled_exceed_nominal": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "sampled_abs_qvel_max": [
+    0.4758946,
+    0.598132,
+    0.9229121,
+    0.0759224,
+    0.803537,
+    0.0752993,
+    0.7528259,
+    0.0717986,
+    0.8917059,
+    0.0715808
+  ],
+  "sampled_base_speed_max_m_s": 0.6140291222148018,
+  "sampled_arm_relative_pinch_speed_max_m_s": 0.32941128773249273,
+  "sampled_instrument_native_pad_normal_N_max": 31.23253,
+  "sampled_any_instrument_normal_N_max": [
+    43.71816,
+    [
+      "win-01.jsonl.gz",
+      10.32,
+      "instrument_0",
+      null
+    ]
+  ],
+  "sampled_any_kit_table_normal_N_max": [
+    21.2742,
+    [
+      "win-07.jsonl.gz",
+      80.784,
+      "table_top_A_2",
+      "instrument_2"
+    ]
+  ],
+  "sampled_noninstrument_kit_table_normal_N_max": [
+    0.0,
+    null
+  ],
+  "source": "https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf#page=26",
+  "hard_limit_source": "https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf#page=129",
+  "caveat": "Sampled reconstructed native dynamics in this simulated controller. Measured contact normal force is not the motor output torque. No actual hardware or all-tick certification."
+}

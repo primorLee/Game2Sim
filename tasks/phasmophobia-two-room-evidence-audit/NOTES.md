@@ -1,0 +1,9 @@
+# Work record
+The original public TidyBot baseline and the intermediate common-visual version without the physical selector are preserved as historical evidence. Their results, images, scripts and task decisions are not counted as evidence for this revision.
+
+## Current shared physical journal revision
+A common spring-loaded, mechanically bounded three-button journal panel has been added to the two-room scene. Every distinct named robot operates identical buttons, fixtures, instrument geometry, seeds, hidden-state generator, outcome, and rule guards. Robot embodiment, native skills and the explicitly measured time factor differ. The first TidyBot uses a factor of 1.0. The task requires three non-grasp/place actions (drive, held instrument scanning, and actual selector pressing). Grasp and placing are not counted. All visible artwork is original procedural geometry/material; source game mechanics are adapted and cited rather than copied.
+
+During native first development, directly reaching far into the panel exceeded a soft solver joint stop. A real physical backstop and a calibrated shallow, incremental pressing primitive correct this: only the actual Robotiq pad contact can register selection, at physical travel >=7 mm over consecutive detector samples. Full native winning pilots on seeds 0 and 3 completed with genuine contact, maximum measured press strokes 10.064/10.050 mm, normal pad force 0.811/0.760 N, zero other journal contact. The native controller does not change the actual joint/object positions outside reset; no weld/teleport. This is a simulated native robot controller, not a real hardware run.
+
+The final official table, native trajectories, video and audit are computed anew from the frozen physical-selector scene. Their proof must not be mixed with earlier two-model historical results. See RULES for explicit game adaptation and ASSETS for exact upstream robot provenance.

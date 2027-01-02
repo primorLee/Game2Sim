@@ -1,0 +1,176 @@
+{
+  "verified_all_manifest_huds": 293,
+  "checked_decoded_huds": 13,
+  "maximum_rgb_mae": 1.8161970545277508,
+  "frames": [
+    {
+      "actual_decoded_frame": 0,
+      "actual_recorded_state": 0,
+      "hud": {
+        "plan": "colder_room",
+        "seed": 0,
+        "score": 0,
+        "act": "reset",
+        "deployed": 0,
+        "latest_event": "Collect evidence before choosing a ghost"
+      },
+      "rgb_mae": 1.8161970545277508
+    },
+    {
+      "actual_decoded_frame": 27,
+      "actual_recorded_state": 223,
+      "hud": {
+        "plan": "colder_room",
+        "seed": 0,
+        "score": 0,
+        "act": "lift",
+        "deployed": 0,
+        "latest_event": "Gripped thermometer"
+      },
+      "rgb_mae": 1.557352523531321
+    },
+    {
+      "actual_decoded_frame": 53,
+      "actual_recorded_state": 432,
+      "hud": {
+        "plan": "colder_room",
+        "seed": 0,
+        "score": 0,
+        "act": "lift",
+        "deployed": 0,
+        "latest_event": "Room A: 5.92 C"
+      },
+      "rgb_mae": 1.5506278399870173
+    },
+    {
+      "actual_decoded_frame": 80,
+      "actual_recorded_state": 671,
+      "hud": {
+        "plan": "colder_room",
+        "seed": 0,
+        "score": 0,
+        "act": "drive",
+        "deployed": 0,
+        "latest_event": "Room B: 16.61 C"
+      },
+      "rgb_mae": 1.5649393459915613
+    },
+    {
+      "actual_decoded_frame": 106,
+      "actual_recorded_state": 843,
+      "hud": {
+        "plan": "colder_room",
+        "seed": 0,
+        "score": 0,
+        "act": "wait",
+        "deployed": 1,
+        "latest_event": "Placed thermometer in room A"
+      },
+      "rgb_mae": 1.5112128773125608
+    },
+    {
+      "actual_decoded_frame": 133,
+      "actual_recorded_state": 1064,
+      "hud": {
+        "plan": "colder_room",
+        "seed": 0,
+        "score": 0,
+        "act": "lift",
+        "deployed": 1,
+        "latest_event": "Gripped emf"
+      },
+      "rgb_mae": 1.4702054933463162
+    },
+    {
+      "actual_decoded_frame": 159,
+      "actual_recorded_state": 1239,
+      "hud": {
+        "plan": "colder_room",
+        "seed": 0,
+        "score": 0,
+        "act": "wait",
+        "deployed": 2,
+        "latest_event": "Placed emf in room A"
+      },
+      "rgb_mae": 1.4845423563777995
+    },
+    {
+      "actual_decoded_frame": 186,
+      "actual_recorded_state": 1471,
+      "hud": {
+        "plan": "colder_room",
+        "seed": 0,
+        "score": 0,
+        "act": "grasp",
+        "deployed": 2,
+        "latest_event": "Gripped book"
+      },
+      "rgb_mae": 1.472842624148004
+    },
+    {
+      "actual_decoded_frame": 212,
+      "actual_recorded_state": 1698,
+      "hud": {
+        "plan": "colder_room",
+        "seed": 0,
+        "score": 0,
+        "act": "wait",
+        "deployed": 3,
+        "latest_event": "Placed book in room A"
+      },
+      "rgb_mae": 1.501054852320675
+    },
+    {
+      "actual_decoded_frame": 239,
+      "actual_recorded_state": 1813,
+      "hud": {
+        "plan": "colder_room",
+        "seed": 0,
+        "score": 0,
+        "act": "wait",
+        "deployed": 3,
+        "latest_event": "thermometer reading: -5.2"
+      },
+      "rgb_mae": 1.556079600778968
+    },
+    {
+      "actual_decoded_frame": 265,
+      "actual_recorded_state": 2025,
+      "hud": {
+        "plan": "colder_room",
+        "seed": 0,
+        "score": 0,
+        "act": "reach",
+        "deployed": 3,
+        "latest_event": "book reading: True"
+      },
+      "rgb_mae": 1.5500801282051282
+    },
+    {
+      "actual_decoded_frame": 272,
+      "actual_recorded_state": 2043,
+      "hud": {
+        "plan": "colder_room",
+        "seed": 0,
+        "score": 0,
+        "act": "press",
+        "deployed": 3,
+        "latest_event": "Physical journal: Revenant"
+      },
+      "rgb_mae": 1.577759858812074
+    },
+    {
+      "actual_decoded_frame": 292,
+      "actual_recorded_state": 2100,
+      "hud": {
+        "plan": "colder_room",
+        "seed": 0,
+        "score": 100,
+        "act": "wait",
+        "deployed": 3,
+        "latest_event": "IDENTIFIED: Revenant, corroborated=True"
+      },
+      "rgb_mae": 1.5311891431353457
+    }
+  ]
+}

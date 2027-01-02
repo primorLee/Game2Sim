@@ -1,0 +1,133 @@
+{
+  "repository": "https://github.com/google-deepmind/mujoco_menagerie",
+  "commit": "75baad4273c9baa79bbafd158a96098831a96b3a",
+  "source_subdir": "pal_tiago",
+  "verified": 25,
+  "files": [
+    {
+      "relative": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size": 11357
+    },
+    {
+      "relative": "README.md",
+      "sha256": "4167d187ee4d24c20597c12c9c14d99255324937450c3450df5e037bc3b45d4c",
+      "size": 2137
+    },
+    {
+      "relative": "assets/arm/arm_1.stl",
+      "sha256": "a98a1becdaa0f17182ae242cbf829c327a108f11bb7dbdf1554ec76d7364c599",
+      "size": 240384
+    },
+    {
+      "relative": "assets/arm/arm_2.stl",
+      "sha256": "df8df6ed235678f8e0b48f99024cb5cd9cea83c0ca6963275fe704f07433f508",
+      "size": 988384
+    },
+    {
+      "relative": "assets/arm/arm_3.stl",
+      "sha256": "7894bc60a7c2b68cdeaa991e9ad03f48abcb5e72f8ffb5a50b1f4edadfb417e9",
+      "size": 491084
+    },
+    {
+      "relative": "assets/arm/arm_4.stl",
+      "sha256": "12db11cef0bb9b743ce350946b08124e98890f30592516307a17c5b7c3582ea5",
+      "size": 407534
+    },
+    {
+      "relative": "assets/arm/arm_5-wrist-2017.stl",
+      "sha256": "ad75b9064ed916360342c78cad139beed42e9f1429986efcad6ea1ad71578c28",
+      "size": 187984
+    },
+    {
+      "relative": "assets/arm/arm_6-wrist-2017.stl",
+      "sha256": "b3599f60d6c1c6df30266e2eee48b3bf1d1d59ded41a7acb134ee2917176be3e",
+      "size": 140184
+    },
+    {
+      "relative": "assets/base/base.stl",
+      "sha256": "fbb54a6d1c1afca726a7f6b825cee5a0167fb0d1e223746ae06c1d80190b2f71",
+      "size": 1072284
+    },
+    {
+      "relative": "assets/base/base_ring.stl",
+      "sha256": "42227bf5392cd4e9a88b971512d8dc92608116b8e2dc186c7b73f1a185eecd36",
+      "size": 86484
+    },
+    {
+      "relative": "assets/gripper/gripper_finger_link.stl",
+      "sha256": "49c43b68c72d3d510e231ec5b42ffe99de6b164874e5f79a7ab66d634373bb58",
+      "size": 71634
+    },
+    {
+      "relative": "assets/gripper/gripper_link.stl",
+      "sha256": "a9ffd5ec40eeef1dfd15697d21851dc1e32f424e6ba94eee2a89ff2c701b59f7",
+      "size": 349634
+    },
+    {
+      "relative": "assets/head/head_1.stl",
+      "sha256": "da15ef00f276d4692df912889dc49561fc6b7958bf925aada017f52a15036721",
+      "size": 80884
+    },
+    {
+      "relative": "assets/head/head_2.stl",
+      "sha256": "8cc0b5fc791d313670f5d857cc83df415de6435a7c83d407b112dc6334a33158",
+      "size": 144884
+    },
+    {
+      "relative": "assets/objects/antenna.stl",
+      "sha256": "5dcf4914afdaec9c4682a0ad2f9b2b0b25d120cdbed470026267d843bf7d5119",
+      "size": 197484
+    },
+    {
+      "relative": "assets/sensors/sick_tim551.stl",
+      "sha256": "9e0184e01a67754bce3a008fb1f52b292dbda69857ed9092909d211817915cf2",
+      "size": 100084
+    },
+    {
+      "relative": "assets/sensors/srf05.stl",
+      "sha256": "eeb656cca87825bf212355c73e8f68a2d9de42b429f00348709e9cbdfd528c9d",
+      "size": 2534
+    },
+    {
+      "relative": "assets/torso/torso_fix.stl",
+      "sha256": "66fff54e21d0bf8174acd445215c86d27720e6953d8f815a62bb9da82ef82a5d",
+      "size": 299684
+    },
+    {
+      "relative": "assets/torso/torso_lift_with_arm.stl",
+      "sha256": "3626f883472f52f195393100ec9fe2ef35e29b417c7191cb7c18afd3ea1cad1a",
+      "size": 126784
+    },
+    {
+      "relative": "assets/wheels/caster_1.stl",
+      "sha256": "e9bf8ae425cbcafe59b48a5cc955726633f0508f19acd9a06568c1bcff304606",
+      "size": 40034
+    },
+    {
+      "relative": "assets/wheels/caster_2.stl",
+      "sha256": "27345e857ee7ecdfd21357dc8bd5eeced8d22fceab176dc5b434c2c3ce246ecd",
+      "size": 25084
+    },
+    {
+      "relative": "assets/wheels/wheel.stl",
+      "sha256": "dd1604ddc6bc017837b40aca2e3677375f0e7e2535fd63bb45f86d5f395338a2",
+      "size": 300034
+    },
+    {
+      "relative": "scene_position.xml",
+      "sha256": "2dd670784f284e7138f6fa0a63527b30110254961b5347fb305913ae8c4f5124",
+      "size": 924
+    },
+    {
+      "relative": "tiago.xml",
+      "sha256": "84e031e83424c71bb5ae858947503a6eed72a63c569f85d562e8ce537bea93a1",
+      "size": 11666
+    },
+    {
+      "relative": "tiago_position.xml",
+      "sha256": "8a21b5683fd593552f57b2c13b1fe8836da62879884b720ae3b3b13a90cbe1ac",
+      "size": 2584
+    }
+  ]
+}

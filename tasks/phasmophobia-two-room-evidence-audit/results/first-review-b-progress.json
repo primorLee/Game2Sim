@@ -1,0 +1,3745 @@
+{
+  "model": "Stanford TidyBot with Kinova Gen3 and Robotiq 2F-85",
+  "model_id": "Stanford TidyBot / Kinova Gen3",
+  "wins": [
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 0,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-0-0.jsonl",
+      "trace_sha256": "972f8f89ccd47821a1173088a73c34ee9894030ea9838bc3268d4dde51e4acdc",
+      "raw_record": "win-00.jsonl.gz",
+      "raw_record_sha256": "e2e665d97a0a7b5b12794325dac80fbb9e427a7ce75c71ab4ebff5646d2d10f0",
+      "actual_native_drive": {
+        "frame": 1775,
+        "previous_frame": 1774,
+        "t": 85.2,
+        "previous_t": 85.152,
+        "native_base_xy": [
+          -0.6196606,
+          1.1441589
+        ],
+        "previous_base_xy": [
+          -0.6424993,
+          1.1623694
+        ],
+        "displacement_m": 0.02921007579483484
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 17.912,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.92,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 373,
+            "t": 17.904,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.216,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.61,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 588,
+            "t": 28.224,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 98.048,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 2043,
+          "t": 98.064,
+          "button": 2,
+          "travel_m": 0.008809,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.39309
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 1,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-1-0.jsonl",
+      "trace_sha256": "f66308f6bf11e7c7b19b642e258263ec0ad8db76546ab0dafb787a7910a49d2c",
+      "raw_record": "win-01.jsonl.gz",
+      "raw_record_sha256": "eb7577fe17ae8ef45440ee2b05e159cdfdafb369b53d9707b3fa708e1337e2af",
+      "actual_native_drive": {
+        "frame": 1988,
+        "previous_frame": 1987,
+        "t": 95.424,
+        "previous_t": 95.376,
+        "native_base_xy": [
+          0.0742404,
+          0.4545326
+        ],
+        "previous_base_xy": [
+          0.0638232,
+          0.4819573
+        ],
+        "displacement_m": 0.02933653397949387
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.656,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.71,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 326,
+            "t": 15.648,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 25.968,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.76,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 541,
+            "t": 25.968,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 101.24,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2109,
+          "t": 101.232,
+          "button": 1,
+          "travel_m": 0.007641,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.35481
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 2,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-2-0.jsonl",
+      "trace_sha256": "65d596d2b9a0911b039d9eeba6c2ae00a026b5177f2795c3d1bebec787635d7c",
+      "raw_record": "win-02.jsonl.gz",
+      "raw_record_sha256": "4bd51552ee292ce6ca4c6dd34e1ba9db5145ca6c5bcc1c50ff5b208d9b1adfa8",
+      "actual_native_drive": {
+        "frame": 1987,
+        "previous_frame": 1986,
+        "t": 95.376,
+        "previous_t": 95.328,
+        "native_base_xy": [
+          0.0751087,
+          0.4522468
+        ],
+        "previous_base_xy": [
+          0.0646905,
+          0.479674
+        ],
+        "displacement_m": 0.029339226149985607
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.608,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.73,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 325,
+            "t": 15.6,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 25.912,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.23,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 540,
+            "t": 25.92,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 101.192,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2108,
+          "t": 101.184,
+          "button": 1,
+          "travel_m": 0.007863,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.36447
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 3,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-3-0.jsonl",
+      "trace_sha256": "89ccc54262cc6663ecd3b432ab2eacbce5ec05caf7c2b0bbed7b3d0f24dd70fa",
+      "raw_record": "win-03.jsonl.gz",
+      "raw_record_sha256": "707e048e2768cf778b86400f9306937d1229177d4009db6d913b7d0e16c934c0",
+      "actual_native_drive": {
+        "frame": 1803,
+        "previous_frame": 1802,
+        "t": 86.544,
+        "previous_t": 86.496,
+        "native_base_xy": [
+          -0.6215631,
+          1.1456759
+        ],
+        "previous_base_xy": [
+          -0.644402,
+          1.1638864
+        ],
+        "displacement_m": 0.029210232170593858
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.696,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 6.34,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 327,
+            "t": 15.696,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.0,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 17.24,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 542,
+            "t": 26.016,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 100.048,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2084,
+          "t": 100.032,
+          "button": 1,
+          "travel_m": 0.00713,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.31789
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 4,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-4-0.jsonl",
+      "trace_sha256": "766a5c67cc8fd8c86082b822e753d6ce2dcfff7be398cba47954db8971c027da",
+      "raw_record": "win-04.jsonl.gz",
+      "raw_record_sha256": "0d391dc40ba0d5236fbcef46952cc71143704fa908b12aaf4cc56a96093f1f00",
+      "actual_native_drive": {
+        "frame": 1801,
+        "previous_frame": 1800,
+        "t": 86.448,
+        "previous_t": 86.4,
+        "native_base_xy": [
+          -0.627272,
+          1.150228
+        ],
+        "previous_base_xy": [
+          -0.6501074,
+          1.1684355
+        ],
+        "displacement_m": 0.029205625304211436
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.616,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.79,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 325,
+            "t": 15.6,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 25.92,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.59,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 540,
+            "t": 25.92,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 100.624,
+          "event": "journal_selected",
+          "choice": "Shade"
+        },
+        "raw": {
+          "frame": 2096,
+          "t": 100.608,
+          "button": 0,
+          "travel_m": 0.007129,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.31791
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 5,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-5-0.jsonl",
+      "trace_sha256": "48132a67891fd5ed2ba326b5da5a8e4adf75887db2f865c2160023dbb185bfa7",
+      "raw_record": "win-05.jsonl.gz",
+      "raw_record_sha256": "18a571d6056287f9b9d3fbc8bca002955b38628bae205c50bc3ac2b7f1135d8c",
+      "actual_native_drive": {
+        "frame": 1774,
+        "previous_frame": 1773,
+        "t": 85.152,
+        "previous_t": 85.104,
+        "native_base_xy": [
+          -0.6158566,
+          1.1411258
+        ],
+        "previous_base_xy": [
+          -0.638693,
+          1.1593345
+        ],
+        "displacement_m": 0.029207155298830417
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 17.856,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.62,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 372,
+            "t": 17.856,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.168,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.69,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 587,
+            "t": 28.176,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 97.992,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 2042,
+          "t": 98.016,
+          "button": 2,
+          "travel_m": 0.009026,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.40476
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 6,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-6-0.jsonl",
+      "trace_sha256": "f8406e884e14810c10ef91eee2e1ff647030f4df19889b48f41dc4f121ca1ca8",
+      "raw_record": "win-06.jsonl.gz",
+      "raw_record_sha256": "06a28ba4207d5c892465f92ef2c58bf9a077d1465d61a5a99715460ab84c6c92",
+      "actual_native_drive": {
+        "frame": 1785,
+        "previous_frame": 1784,
+        "t": 85.68,
+        "previous_t": 85.632,
+        "native_base_xy": [
+          -0.6234658,
+          1.1471931
+        ],
+        "previous_base_xy": [
+          -0.6463043,
+          1.1654032
+        ],
+        "displacement_m": 0.02920967004709243
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 16.616,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 6.27,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 346,
+            "t": 16.608,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.928,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.57,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 561,
+            "t": 26.928,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 98.536,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 2053,
+          "t": 98.544,
+          "button": 2,
+          "travel_m": 0.008554,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.38098
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 7,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-7-0.jsonl",
+      "trace_sha256": "f08b6fc6f97ead0afeb88dae5d4c8efe6fb497b810ac53ae9d937c43bd31f427",
+      "raw_record": "win-07.jsonl.gz",
+      "raw_record_sha256": "6bbdb970ce4ec697ad80db8497db8b3891167d00eaea9438f4ad38707ad654c9",
+      "actual_native_drive": {
+        "frame": 1785,
+        "previous_frame": 1784,
+        "t": 85.68,
+        "previous_t": 85.632,
+        "native_base_xy": [
+          -0.6101536,
+          1.1365783
+        ],
+        "previous_base_xy": [
+          -0.6329825,
+          1.1547813
+        ],
+        "displacement_m": 0.02919773765568149
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 16.592,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.64,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 346,
+            "t": 16.608,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.896,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.7,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 560,
+            "t": 26.88,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 98.504,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 2052,
+          "t": 98.496,
+          "button": 2,
+          "travel_m": 0.007641,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.33254
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 8,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-8-0.jsonl",
+      "trace_sha256": "63e7f3882ae326c32b5985ebd8da10c39dd3c41a67ef9ca6007167433d9fb9ba",
+      "raw_record": "win-08.jsonl.gz",
+      "raw_record_sha256": "baf3c113ed2e60127124e3a114d65773df2ab260a9b8516ff5534b93033a1745",
+      "actual_native_drive": {
+        "frame": 1994,
+        "previous_frame": 1993,
+        "t": 95.712,
+        "previous_t": 95.664,
+        "native_base_xy": [
+          0.0666852,
+          0.4389727
+        ],
+        "previous_base_xy": [
+          0.0578439,
+          0.466949
+        ],
+        "displacement_m": 0.029340108169193933
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.88,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.68,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 331,
+            "t": 15.888,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.192,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.02,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 546,
+            "t": 26.208,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 102.168,
+          "event": "journal_selected",
+          "choice": "Shade"
+        },
+        "raw": {
+          "frame": 2129,
+          "t": 102.192,
+          "button": 0,
+          "travel_m": 0.008926,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.39509
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 9,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-9-0.jsonl",
+      "trace_sha256": "22ed731c0bad3d9d18769d10a54522dc35c5a2c6e371798c2b408467468c84b9",
+      "raw_record": "win-09.jsonl.gz",
+      "raw_record_sha256": "a85aca757985d82990c2e39a85e8e6eb713f85822b1e38d66f6abd9d7f12798d",
+      "actual_native_drive": {
+        "frame": 1976,
+        "previous_frame": 1975,
+        "t": 94.848,
+        "previous_t": 94.8,
+        "native_base_xy": [
+          0.0923502,
+          0.455949
+        ],
+        "previous_base_xy": [
+          0.0796863,
+          0.4825567
+        ],
+        "displacement_m": 0.0294676782678921
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 17.672,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 17.36,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 368,
+            "t": 17.664,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 27.976,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.0,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 583,
+            "t": 27.984,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 100.0,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 2083,
+          "t": 99.984,
+          "button": 2,
+          "travel_m": 0.00713,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.33209
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 10,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-10-0.jsonl",
+      "trace_sha256": "b3780385682305411c16deb16e2ba5ae7f562b9d17f8251ea91a1e4443fca738",
+      "raw_record": "win-10.jsonl.gz",
+      "raw_record_sha256": "3ee6678ddd8a7a2b68fac3b61dc9146dc590bf35f25e5706938f35e1e23040bc",
+      "actual_native_drive": {
+        "frame": 1971,
+        "previous_frame": 1970,
+        "t": 94.608,
+        "previous_t": 94.56,
+        "native_base_xy": [
+          0.0881288,
+          0.4648187
+        ],
+        "previous_base_xy": [
+          0.0754701,
+          0.4914148
+        ],
+        "displacement_m": 0.02945496937530237
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 16.6,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.94,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 346,
+            "t": 16.608,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.912,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.87,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 561,
+            "t": 26.928,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 99.776,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 2079,
+          "t": 99.792,
+          "button": 2,
+          "travel_m": 0.008688,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.3847
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 11,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-11-0.jsonl",
+      "trace_sha256": "3b665c82e6428a38365477772d8b8d8f4e3a0c6052f0fcef742973738b4cc9cc",
+      "raw_record": "win-11.jsonl.gz",
+      "raw_record_sha256": "b9c65c2cecc40b1ca77561c0cb190114aa90910a158414408f6f7aafaef06c97",
+      "actual_native_drive": {
+        "frame": 1980,
+        "previous_frame": 1979,
+        "t": 95.04,
+        "previous_t": 94.992,
+        "native_base_xy": [
+          0.0615284,
+          0.4552904
+        ],
+        "previous_base_xy": [
+          0.0526906,
+          0.483255
+        ],
+        "displacement_m": 0.029327897333426417
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 17.88,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 17.25,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 372,
+            "t": 17.856,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.184,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.9,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 587,
+            "t": 28.176,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 101.528,
+          "event": "journal_selected",
+          "choice": "Shade"
+        },
+        "raw": {
+          "frame": 2115,
+          "t": 101.52,
+          "button": 0,
+          "travel_m": 0.007862,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.35643
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 12,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-12-0.jsonl",
+      "trace_sha256": "e32f932f72d7362ef3514ffce1898147767aade822d22824248d6be731b3db49",
+      "raw_record": "win-12.jsonl.gz",
+      "raw_record_sha256": "114e890eee13b53dc8736c94065b6d7f84af2ed0adc6adeafce26d57ab8de077",
+      "actual_native_drive": {
+        "frame": 1979,
+        "previous_frame": 1978,
+        "t": 94.992,
+        "previous_t": 94.944,
+        "native_base_xy": [
+          0.0751087,
+          0.4522468
+        ],
+        "previous_base_xy": [
+          0.0646905,
+          0.479674
+        ],
+        "displacement_m": 0.029339226149985607
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 17.816,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.75,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 371,
+            "t": 17.808,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.128,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.6,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 586,
+            "t": 28.128,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 100.808,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2100,
+          "t": 100.8,
+          "button": 1,
+          "travel_m": 0.007862,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.35546
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 13,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-13-0.jsonl",
+      "trace_sha256": "c892d7451d8666fe6035f8dd6e824459cb14345f0bd0999babdfb05988a929f5",
+      "raw_record": "win-13.jsonl.gz",
+      "raw_record_sha256": "7acfe793bbaa25f8bb99fa350f86be3936b490a557476ed18deb584bc3d202ab",
+      "actual_native_drive": {
+        "frame": 1773,
+        "previous_frame": 1772,
+        "t": 85.104,
+        "previous_t": 85.056,
+        "native_base_xy": [
+          -0.6234658,
+          1.1471931
+        ],
+        "previous_base_xy": [
+          -0.6463043,
+          1.1654032
+        ],
+        "displacement_m": 0.02920967004709243
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 17.824,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.56,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 371,
+            "t": 17.808,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.128,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 17.2,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 586,
+            "t": 28.128,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 98.616,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2055,
+          "t": 98.64,
+          "button": 1,
+          "travel_m": 0.009031,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.40733
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 14,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-14-0.jsonl",
+      "trace_sha256": "ac188d5fd7356b33bfa02d90f6b918c5bc1e76667a2dda9f820cc9cf2cb27469",
+      "raw_record": "win-14.jsonl.gz",
+      "raw_record_sha256": "567c909e81effcf7190c3c2f6c90e2d29fe800f104209645c5e60429cdbf65bd",
+      "actual_native_drive": {
+        "frame": 1988,
+        "previous_frame": 1987,
+        "t": 95.424,
+        "previous_t": 95.376,
+        "native_base_xy": [
+          0.0725038,
+          0.4591046
+        ],
+        "previous_base_xy": [
+          0.0620895,
+          0.4865214
+        ],
+        "displacement_m": 0.029328119045209853
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.664,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.59,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 326,
+            "t": 15.648,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 25.976,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.45,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 541,
+            "t": 25.968,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 101.248,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2109,
+          "t": 101.232,
+          "button": 1,
+          "travel_m": 0.00713,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.33315
+        }
+      }
+    },
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "seed": 15,
+      "subgoals": 8,
+      "action_kinds": [
+        "drive",
+        "scan",
+        "press"
+      ],
+      "trace_ref": "results/traces/win-15-0.jsonl",
+      "trace_sha256": "ed6e23203f1c50a0af74f6c84db11f999c537f8969757fb2da8e1d47684f5b8d",
+      "raw_record": "win-15.jsonl.gz",
+      "raw_record_sha256": "e345dbf544ba814941ab1753434f6c1ee408ced68c7003972bbe962adde40daa",
+      "actual_native_drive": {
+        "frame": 1990,
+        "previous_frame": 1989,
+        "t": 95.52,
+        "previous_t": 95.472,
+        "native_base_xy": [
+          0.0768448,
+          0.447676
+        ],
+        "previous_base_xy": [
+          0.0664259,
+          0.4751054
+        ],
+        "displacement_m": 0.029341531343302446
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.744,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 17.27,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 328,
+            "t": 15.744,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.048,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.14,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 543,
+            "t": 26.064,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 101.328,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2111,
+          "t": 101.328,
+          "button": 1,
+          "travel_m": 0.008244,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.3707
+        }
+      }
+    }
+  ],
+  "runtime_content_hash": "e359b4543b",
+  "winning_seeds": 16,
+  "minimum_unique_scored_subgoals": 8,
+  "minimum_non_grasp_action_kinds": 3,
+  "qualifying_action_kinds": [
+    "drive",
+    "scan",
+    "press"
+  ],
+  "per_seed": {
+    "0": {
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoal_count": 8,
+      "scored_events": [
+        {
+          "t": 17.912,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 5.92,
+          "scored_subgoal": true
+        },
+        {
+          "t": 28.216,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 16.61,
+          "scored_subgoal": true
+        },
+        {
+          "t": 39.992,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 58.936,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 81.36,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 86.368,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": -5.2,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 87.064,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 2,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 87.768,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "A",
+          "scored_subgoal": true
+        }
+      ],
+      "non_grasp_action_kind_count": 3,
+      "non_grasp_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "trace_ref": "results/traces/win-0-0.jsonl",
+      "trace_sha256": "972f8f89ccd47821a1173088a73c34ee9894030ea9838bc3268d4dde51e4acdc",
+      "raw_record": "win-00.jsonl.gz",
+      "raw_record_sha256": "e2e665d97a0a7b5b12794325dac80fbb9e427a7ce75c71ab4ebff5646d2d10f0",
+      "actual_native_drive": {
+        "frame": 1775,
+        "previous_frame": 1774,
+        "t": 85.2,
+        "previous_t": 85.152,
+        "native_base_xy": [
+          -0.6196606,
+          1.1441589
+        ],
+        "previous_base_xy": [
+          -0.6424993,
+          1.1623694
+        ],
+        "displacement_m": 0.02921007579483484
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 17.912,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.92,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 373,
+            "t": 17.904,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.216,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.61,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 588,
+            "t": 28.224,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 98.048,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 2043,
+          "t": 98.064,
+          "button": 2,
+          "travel_m": 0.008809,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.39309
+        }
+      }
+    },
+    "1": {
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoal_count": 8,
+      "scored_events": [
+        {
+          "t": 15.656,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 16.71,
+          "scored_subgoal": true
+        },
+        {
+          "t": 25.968,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 5.76,
+          "scored_subgoal": true
+        },
+        {
+          "t": 33.456,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 59.576,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 85.736,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 90.752,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": 1.4,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.448,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 92.152,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "B",
+          "scored_subgoal": true
+        }
+      ],
+      "non_grasp_action_kind_count": 3,
+      "non_grasp_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "trace_ref": "results/traces/win-1-0.jsonl",
+      "trace_sha256": "f66308f6bf11e7c7b19b642e258263ec0ad8db76546ab0dafb787a7910a49d2c",
+      "raw_record": "win-01.jsonl.gz",
+      "raw_record_sha256": "eb7577fe17ae8ef45440ee2b05e159cdfdafb369b53d9707b3fa708e1337e2af",
+      "actual_native_drive": {
+        "frame": 1988,
+        "previous_frame": 1987,
+        "t": 95.424,
+        "previous_t": 95.376,
+        "native_base_xy": [
+          0.0742404,
+          0.4545326
+        ],
+        "previous_base_xy": [
+          0.0638232,
+          0.4819573
+        ],
+        "displacement_m": 0.02933653397949387
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.656,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.71,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 326,
+            "t": 15.648,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 25.968,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.76,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 541,
+            "t": 25.968,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 101.24,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2109,
+          "t": 101.232,
+          "button": 1,
+          "travel_m": 0.007641,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.35481
+        }
+      }
+    },
+    "2": {
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoal_count": 8,
+      "scored_events": [
+        {
+          "t": 15.608,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 16.73,
+          "scored_subgoal": true
+        },
+        {
+          "t": 25.912,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 6.23,
+          "scored_subgoal": true
+        },
+        {
+          "t": 33.4,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 59.552,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 85.728,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 90.704,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": 1.4,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.4,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 92.104,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "B",
+          "scored_subgoal": true
+        }
+      ],
+      "non_grasp_action_kind_count": 3,
+      "non_grasp_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "trace_ref": "results/traces/win-2-0.jsonl",
+      "trace_sha256": "65d596d2b9a0911b039d9eeba6c2ae00a026b5177f2795c3d1bebec787635d7c",
+      "raw_record": "win-02.jsonl.gz",
+      "raw_record_sha256": "4bd51552ee292ce6ca4c6dd34e1ba9db5145ca6c5bcc1c50ff5b208d9b1adfa8",
+      "actual_native_drive": {
+        "frame": 1987,
+        "previous_frame": 1986,
+        "t": 95.376,
+        "previous_t": 95.328,
+        "native_base_xy": [
+          0.0751087,
+          0.4522468
+        ],
+        "previous_base_xy": [
+          0.0646905,
+          0.479674
+        ],
+        "displacement_m": 0.029339226149985607
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.608,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.73,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 325,
+            "t": 15.6,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 25.912,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.23,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 540,
+            "t": 25.92,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 101.192,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2108,
+          "t": 101.184,
+          "button": 1,
+          "travel_m": 0.007863,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.36447
+        }
+      }
+    },
+    "3": {
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoal_count": 8,
+      "scored_events": [
+        {
+          "t": 15.696,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 6.34,
+          "scored_subgoal": true
+        },
+        {
+          "t": 26.0,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 17.24,
+          "scored_subgoal": true
+        },
+        {
+          "t": 37.768,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 60.296,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 82.736,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 87.712,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": 1.4,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 88.408,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 89.112,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "A",
+          "scored_subgoal": true
+        }
+      ],
+      "non_grasp_action_kind_count": 3,
+      "non_grasp_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "trace_ref": "results/traces/win-3-0.jsonl",
+      "trace_sha256": "89ccc54262cc6663ecd3b432ab2eacbce5ec05caf7c2b0bbed7b3d0f24dd70fa",
+      "raw_record": "win-03.jsonl.gz",
+      "raw_record_sha256": "707e048e2768cf778b86400f9306937d1229177d4009db6d913b7d0e16c934c0",
+      "actual_native_drive": {
+        "frame": 1803,
+        "previous_frame": 1802,
+        "t": 86.544,
+        "previous_t": 86.496,
+        "native_base_xy": [
+          -0.6215631,
+          1.1456759
+        ],
+        "previous_base_xy": [
+          -0.644402,
+          1.1638864
+        ],
+        "displacement_m": 0.029210232170593858
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.696,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 6.34,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 327,
+            "t": 15.696,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.0,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 17.24,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 542,
+            "t": 26.016,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 100.048,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2084,
+          "t": 100.032,
+          "button": 1,
+          "travel_m": 0.00713,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.31789
+        }
+      }
+    },
+    "4": {
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoal_count": 8,
+      "scored_events": [
+        {
+          "t": 15.616,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 5.79,
+          "scored_subgoal": true
+        },
+        {
+          "t": 25.92,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 16.59,
+          "scored_subgoal": true
+        },
+        {
+          "t": 37.696,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 58.416,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 82.688,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 87.632,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": -5.2,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 88.328,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 89.032,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "A",
+          "scored_subgoal": true
+        }
+      ],
+      "non_grasp_action_kind_count": 3,
+      "non_grasp_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "trace_ref": "results/traces/win-4-0.jsonl",
+      "trace_sha256": "766a5c67cc8fd8c86082b822e753d6ce2dcfff7be398cba47954db8971c027da",
+      "raw_record": "win-04.jsonl.gz",
+      "raw_record_sha256": "0d391dc40ba0d5236fbcef46952cc71143704fa908b12aaf4cc56a96093f1f00",
+      "actual_native_drive": {
+        "frame": 1801,
+        "previous_frame": 1800,
+        "t": 86.448,
+        "previous_t": 86.4,
+        "native_base_xy": [
+          -0.627272,
+          1.150228
+        ],
+        "previous_base_xy": [
+          -0.6501074,
+          1.1684355
+        ],
+        "displacement_m": 0.029205625304211436
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.616,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.79,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 325,
+            "t": 15.6,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 25.92,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.59,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 540,
+            "t": 25.92,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 100.624,
+          "event": "journal_selected",
+          "choice": "Shade"
+        },
+        "raw": {
+          "frame": 2096,
+          "t": 100.608,
+          "button": 0,
+          "travel_m": 0.007129,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.31791
+        }
+      }
+    },
+    "5": {
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoal_count": 8,
+      "scored_events": [
+        {
+          "t": 17.856,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 5.62,
+          "scored_subgoal": true
+        },
+        {
+          "t": 28.168,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 16.69,
+          "scored_subgoal": true
+        },
+        {
+          "t": 39.936,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 60.68,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 81.36,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 86.312,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": -5.2,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 87.008,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 2,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 87.712,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "A",
+          "scored_subgoal": true
+        }
+      ],
+      "non_grasp_action_kind_count": 3,
+      "non_grasp_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "trace_ref": "results/traces/win-5-0.jsonl",
+      "trace_sha256": "48132a67891fd5ed2ba326b5da5a8e4adf75887db2f865c2160023dbb185bfa7",
+      "raw_record": "win-05.jsonl.gz",
+      "raw_record_sha256": "18a571d6056287f9b9d3fbc8bca002955b38628bae205c50bc3ac2b7f1135d8c",
+      "actual_native_drive": {
+        "frame": 1774,
+        "previous_frame": 1773,
+        "t": 85.152,
+        "previous_t": 85.104,
+        "native_base_xy": [
+          -0.6158566,
+          1.1411258
+        ],
+        "previous_base_xy": [
+          -0.638693,
+          1.1593345
+        ],
+        "displacement_m": 0.029207155298830417
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 17.856,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.62,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 372,
+            "t": 17.856,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.168,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.69,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 587,
+            "t": 28.176,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 97.992,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 2042,
+          "t": 98.016,
+          "button": 2,
+          "travel_m": 0.009026,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.40476
+        }
+      }
+    },
+    "6": {
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoal_count": 8,
+      "scored_events": [
+        {
+          "t": 16.616,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 6.27,
+          "scored_subgoal": true
+        },
+        {
+          "t": 26.928,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 16.57,
+          "scored_subgoal": true
+        },
+        {
+          "t": 38.696,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 61.184,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 81.88,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 86.856,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": -5.2,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 87.552,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 2,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 88.256,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "A",
+          "scored_subgoal": true
+        }
+      ],
+      "non_grasp_action_kind_count": 3,
+      "non_grasp_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "trace_ref": "results/traces/win-6-0.jsonl",
+      "trace_sha256": "f8406e884e14810c10ef91eee2e1ff647030f4df19889b48f41dc4f121ca1ca8",
+      "raw_record": "win-06.jsonl.gz",
+      "raw_record_sha256": "06a28ba4207d5c892465f92ef2c58bf9a077d1465d61a5a99715460ab84c6c92",
+      "actual_native_drive": {
+        "frame": 1785,
+        "previous_frame": 1784,
+        "t": 85.68,
+        "previous_t": 85.632,
+        "native_base_xy": [
+          -0.6234658,
+          1.1471931
+        ],
+        "previous_base_xy": [
+          -0.6463043,
+          1.1654032
+        ],
+        "displacement_m": 0.02920967004709243
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 16.616,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 6.27,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 346,
+            "t": 16.608,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.928,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.57,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 561,
+            "t": 26.928,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 98.536,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 2053,
+          "t": 98.544,
+          "button": 2,
+          "travel_m": 0.008554,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.38098
+        }
+      }
+    },
+    "7": {
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoal_count": 8,
+      "scored_events": [
+        {
+          "t": 16.592,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 5.64,
+          "scored_subgoal": true
+        },
+        {
+          "t": 26.896,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 16.7,
+          "scored_subgoal": true
+        },
+        {
+          "t": 38.672,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 57.64,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 81.888,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 86.824,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": -5.2,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 87.52,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 2,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 88.224,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "A",
+          "scored_subgoal": true
+        }
+      ],
+      "non_grasp_action_kind_count": 3,
+      "non_grasp_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "trace_ref": "results/traces/win-7-0.jsonl",
+      "trace_sha256": "f08b6fc6f97ead0afeb88dae5d4c8efe6fb497b810ac53ae9d937c43bd31f427",
+      "raw_record": "win-07.jsonl.gz",
+      "raw_record_sha256": "6bbdb970ce4ec697ad80db8497db8b3891167d00eaea9438f4ad38707ad654c9",
+      "actual_native_drive": {
+        "frame": 1785,
+        "previous_frame": 1784,
+        "t": 85.68,
+        "previous_t": 85.632,
+        "native_base_xy": [
+          -0.6101536,
+          1.1365783
+        ],
+        "previous_base_xy": [
+          -0.6329825,
+          1.1547813
+        ],
+        "displacement_m": 0.02919773765568149
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 16.592,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.64,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 346,
+            "t": 16.608,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.896,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.7,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 560,
+            "t": 26.88,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 98.504,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 2052,
+          "t": 98.496,
+          "button": 2,
+          "travel_m": 0.007641,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.33254
+        }
+      }
+    },
+    "8": {
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoal_count": 8,
+      "scored_events": [
+        {
+          "t": 15.88,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 16.68,
+          "scored_subgoal": true
+        },
+        {
+          "t": 26.192,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 6.02,
+          "scored_subgoal": true
+        },
+        {
+          "t": 33.648,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 58.064,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 86.048,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.024,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": -5.2,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.72,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 92.424,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "B",
+          "scored_subgoal": true
+        }
+      ],
+      "non_grasp_action_kind_count": 3,
+      "non_grasp_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "trace_ref": "results/traces/win-8-0.jsonl",
+      "trace_sha256": "63e7f3882ae326c32b5985ebd8da10c39dd3c41a67ef9ca6007167433d9fb9ba",
+      "raw_record": "win-08.jsonl.gz",
+      "raw_record_sha256": "baf3c113ed2e60127124e3a114d65773df2ab260a9b8516ff5534b93033a1745",
+      "actual_native_drive": {
+        "frame": 1994,
+        "previous_frame": 1993,
+        "t": 95.712,
+        "previous_t": 95.664,
+        "native_base_xy": [
+          0.0666852,
+          0.4389727
+        ],
+        "previous_base_xy": [
+          0.0578439,
+          0.466949
+        ],
+        "displacement_m": 0.029340108169193933
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.88,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.68,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 331,
+            "t": 15.888,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.192,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.02,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 546,
+            "t": 26.208,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 102.168,
+          "event": "journal_selected",
+          "choice": "Shade"
+        },
+        "raw": {
+          "frame": 2129,
+          "t": 102.192,
+          "button": 0,
+          "travel_m": 0.008926,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.39509
+        }
+      }
+    },
+    "9": {
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoal_count": 8,
+      "scored_events": [
+        {
+          "t": 17.672,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 17.36,
+          "scored_subgoal": true
+        },
+        {
+          "t": 27.976,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 6.0,
+          "scored_subgoal": true
+        },
+        {
+          "t": 35.424,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 58.992,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 85.2,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 90.168,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": -5.2,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 90.864,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 2,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.568,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "B",
+          "scored_subgoal": true
+        }
+      ],
+      "non_grasp_action_kind_count": 3,
+      "non_grasp_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "trace_ref": "results/traces/win-9-0.jsonl",
+      "trace_sha256": "22ed731c0bad3d9d18769d10a54522dc35c5a2c6e371798c2b408467468c84b9",
+      "raw_record": "win-09.jsonl.gz",
+      "raw_record_sha256": "a85aca757985d82990c2e39a85e8e6eb713f85822b1e38d66f6abd9d7f12798d",
+      "actual_native_drive": {
+        "frame": 1976,
+        "previous_frame": 1975,
+        "t": 94.848,
+        "previous_t": 94.8,
+        "native_base_xy": [
+          0.0923502,
+          0.455949
+        ],
+        "previous_base_xy": [
+          0.0796863,
+          0.4825567
+        ],
+        "displacement_m": 0.0294676782678921
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 17.672,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 17.36,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 368,
+            "t": 17.664,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 27.976,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.0,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 583,
+            "t": 27.984,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 100.0,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 2083,
+          "t": 99.984,
+          "button": 2,
+          "travel_m": 0.00713,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.33209
+        }
+      }
+    },
+    "10": {
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoal_count": 8,
+      "scored_events": [
+        {
+          "t": 16.6,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 16.94,
+          "scored_subgoal": true
+        },
+        {
+          "t": 26.912,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 5.87,
+          "scored_subgoal": true
+        },
+        {
+          "t": 34.368,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 60.52,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 84.968,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 89.944,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": -5.2,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 90.64,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 2,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.344,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "B",
+          "scored_subgoal": true
+        }
+      ],
+      "non_grasp_action_kind_count": 3,
+      "non_grasp_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "trace_ref": "results/traces/win-10-0.jsonl",
+      "trace_sha256": "b3780385682305411c16deb16e2ba5ae7f562b9d17f8251ea91a1e4443fca738",
+      "raw_record": "win-10.jsonl.gz",
+      "raw_record_sha256": "3ee6678ddd8a7a2b68fac3b61dc9146dc590bf35f25e5706938f35e1e23040bc",
+      "actual_native_drive": {
+        "frame": 1971,
+        "previous_frame": 1970,
+        "t": 94.608,
+        "previous_t": 94.56,
+        "native_base_xy": [
+          0.0881288,
+          0.4648187
+        ],
+        "previous_base_xy": [
+          0.0754701,
+          0.4914148
+        ],
+        "displacement_m": 0.02945496937530237
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 16.6,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.94,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 346,
+            "t": 16.608,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.912,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.87,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 561,
+            "t": 26.928,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 99.776,
+          "event": "journal_selected",
+          "choice": "Revenant"
+        },
+        "raw": {
+          "frame": 2079,
+          "t": 99.792,
+          "button": 2,
+          "travel_m": 0.008688,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.3847
+        }
+      }
+    },
+    "11": {
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoal_count": 8,
+      "scored_events": [
+        {
+          "t": 17.88,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 17.25,
+          "scored_subgoal": true
+        },
+        {
+          "t": 28.184,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 5.9,
+          "scored_subgoal": true
+        },
+        {
+          "t": 35.648,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 59.216,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 85.376,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 90.376,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": -5.2,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.072,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.776,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "B",
+          "scored_subgoal": true
+        }
+      ],
+      "non_grasp_action_kind_count": 3,
+      "non_grasp_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "trace_ref": "results/traces/win-11-0.jsonl",
+      "trace_sha256": "3b665c82e6428a38365477772d8b8d8f4e3a0c6052f0fcef742973738b4cc9cc",
+      "raw_record": "win-11.jsonl.gz",
+      "raw_record_sha256": "b9c65c2cecc40b1ca77561c0cb190114aa90910a158414408f6f7aafaef06c97",
+      "actual_native_drive": {
+        "frame": 1980,
+        "previous_frame": 1979,
+        "t": 95.04,
+        "previous_t": 94.992,
+        "native_base_xy": [
+          0.0615284,
+          0.4552904
+        ],
+        "previous_base_xy": [
+          0.0526906,
+          0.483255
+        ],
+        "displacement_m": 0.029327897333426417
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 17.88,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 17.25,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 372,
+            "t": 17.856,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.184,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.9,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 587,
+            "t": 28.176,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 101.528,
+          "event": "journal_selected",
+          "choice": "Shade"
+        },
+        "raw": {
+          "frame": 2115,
+          "t": 101.52,
+          "button": 0,
+          "travel_m": 0.007862,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.35643
+        }
+      }
+    },
+    "12": {
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoal_count": 8,
+      "scored_events": [
+        {
+          "t": 17.816,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 16.75,
+          "scored_subgoal": true
+        },
+        {
+          "t": 28.128,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 5.6,
+          "scored_subgoal": true
+        },
+        {
+          "t": 35.568,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 59.136,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 85.352,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 90.32,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": 1.4,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.016,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.72,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "B",
+          "scored_subgoal": true
+        }
+      ],
+      "non_grasp_action_kind_count": 3,
+      "non_grasp_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "trace_ref": "results/traces/win-12-0.jsonl",
+      "trace_sha256": "e32f932f72d7362ef3514ffce1898147767aade822d22824248d6be731b3db49",
+      "raw_record": "win-12.jsonl.gz",
+      "raw_record_sha256": "114e890eee13b53dc8736c94065b6d7f84af2ed0adc6adeafce26d57ab8de077",
+      "actual_native_drive": {
+        "frame": 1979,
+        "previous_frame": 1978,
+        "t": 94.992,
+        "previous_t": 94.944,
+        "native_base_xy": [
+          0.0751087,
+          0.4522468
+        ],
+        "previous_base_xy": [
+          0.0646905,
+          0.479674
+        ],
+        "displacement_m": 0.029339226149985607
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 17.816,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.75,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 371,
+            "t": 17.808,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.128,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.6,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 586,
+            "t": 28.128,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 100.808,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2100,
+          "t": 100.8,
+          "button": 1,
+          "travel_m": 0.007862,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.35546
+        }
+      }
+    },
+    "13": {
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoal_count": 8,
+      "scored_events": [
+        {
+          "t": 17.824,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 5.56,
+          "scored_subgoal": true
+        },
+        {
+          "t": 28.128,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 17.2,
+          "scored_subgoal": true
+        },
+        {
+          "t": 39.888,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 58.84,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 81.32,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 86.28,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": 1.4,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 86.976,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 87.68,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "A",
+          "scored_subgoal": true
+        }
+      ],
+      "non_grasp_action_kind_count": 3,
+      "non_grasp_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "trace_ref": "results/traces/win-13-0.jsonl",
+      "trace_sha256": "c892d7451d8666fe6035f8dd6e824459cb14345f0bd0999babdfb05988a929f5",
+      "raw_record": "win-13.jsonl.gz",
+      "raw_record_sha256": "7acfe793bbaa25f8bb99fa350f86be3936b490a557476ed18deb584bc3d202ab",
+      "actual_native_drive": {
+        "frame": 1773,
+        "previous_frame": 1772,
+        "t": 85.104,
+        "previous_t": 85.056,
+        "native_base_xy": [
+          -0.6234658,
+          1.1471931
+        ],
+        "previous_base_xy": [
+          -0.6463043,
+          1.1654032
+        ],
+        "displacement_m": 0.02920967004709243
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 17.824,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.56,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 371,
+            "t": 17.808,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.128,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 17.2,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 586,
+            "t": 28.128,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 98.616,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2055,
+          "t": 98.64,
+          "button": 1,
+          "travel_m": 0.009031,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.40733
+        }
+      }
+    },
+    "14": {
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoal_count": 8,
+      "scored_events": [
+        {
+          "t": 15.664,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 16.59,
+          "scored_subgoal": true
+        },
+        {
+          "t": 25.976,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 6.45,
+          "scored_subgoal": true
+        },
+        {
+          "t": 33.432,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 59.608,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 85.76,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 90.76,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": 1.4,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.456,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 92.16,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "B",
+          "scored_subgoal": true
+        }
+      ],
+      "non_grasp_action_kind_count": 3,
+      "non_grasp_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "trace_ref": "results/traces/win-14-0.jsonl",
+      "trace_sha256": "ac188d5fd7356b33bfa02d90f6b918c5bc1e76667a2dda9f820cc9cf2cb27469",
+      "raw_record": "win-14.jsonl.gz",
+      "raw_record_sha256": "567c909e81effcf7190c3c2f6c90e2d29fe800f104209645c5e60429cdbf65bd",
+      "actual_native_drive": {
+        "frame": 1988,
+        "previous_frame": 1987,
+        "t": 95.424,
+        "previous_t": 95.376,
+        "native_base_xy": [
+          0.0725038,
+          0.4591046
+        ],
+        "previous_base_xy": [
+          0.0620895,
+          0.4865214
+        ],
+        "displacement_m": 0.029328119045209853
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.664,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.59,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 326,
+            "t": 15.648,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 25.976,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.45,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 541,
+            "t": 25.968,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 101.248,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2109,
+          "t": 101.232,
+          "button": 1,
+          "travel_m": 0.00713,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.33315
+        }
+      }
+    },
+    "15": {
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoal_count": 8,
+      "scored_events": [
+        {
+          "t": 15.744,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 17.27,
+          "scored_subgoal": true
+        },
+        {
+          "t": 26.048,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 6.14,
+          "scored_subgoal": true
+        },
+        {
+          "t": 33.536,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 59.696,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 85.832,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 90.84,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": 1.4,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.536,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 92.24,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "B",
+          "scored_subgoal": true
+        }
+      ],
+      "non_grasp_action_kind_count": 3,
+      "non_grasp_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "trace_ref": "results/traces/win-15-0.jsonl",
+      "trace_sha256": "ed6e23203f1c50a0af74f6c84db11f999c537f8969757fb2da8e1d47684f5b8d",
+      "raw_record": "win-15.jsonl.gz",
+      "raw_record_sha256": "e345dbf544ba814941ab1753434f6c1ee408ced68c7003972bbe962adde40daa",
+      "actual_native_drive": {
+        "frame": 1990,
+        "previous_frame": 1989,
+        "t": 95.52,
+        "previous_t": 95.472,
+        "native_base_xy": [
+          0.0768448,
+          0.447676
+        ],
+        "previous_base_xy": [
+          0.0664259,
+          0.4751054
+        ],
+        "displacement_m": 0.029341531343302446
+      },
+      "actual_held_scan": [
+        {
+          "event": {
+            "t": 15.744,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 17.27,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 328,
+            "t": 15.744,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.048,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.14,
+            "scored_subgoal": true
+          },
+          "raw": {
+            "frame": 543,
+            "t": 26.064,
+            "opposed_native_hand_geoms": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "actual_physical_journal_press": {
+        "event": {
+          "t": 101.328,
+          "event": "journal_selected",
+          "choice": "Myling"
+        },
+        "raw": {
+          "frame": 2111,
+          "t": 101.328,
+          "button": 1,
+          "travel_m": 0.008244,
+          "native_contact_geoms": [
+            "left_pad1",
+            "right_pad1"
+          ],
+          "peak_normal_N": 0.3707
+        }
+      }
+    }
+  }
+}

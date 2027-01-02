@@ -1,0 +1,50 @@
+{
+  "id": "phasmophobia-two-room-evidence-audit-tiago",
+  "game": "Phasmophobia",
+  "part": "Physically survey two rooms, deploy evidence instruments, and press the corresponding ghost journal choice",
+  "ability": "Awareness of others",
+  "robot": {
+    "base": "wheeled",
+    "hand": "gripper",
+    "robots": 1,
+    "model": "PAL Robotics TIAGo"
+  },
+  "simulator": "MuJoCo 3.3.7",
+  "trial": "env.trial:run",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "plans": {
+    "win": "colder_room",
+    "lose": "warmer_room",
+    "shortcut": "guess"
+  },
+  "tested_rule": "local_evidence",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "uncorroborated_credit",
+    "unpressed_credit"
+  ],
+  "on_github": {
+    "python": "3.12",
+    "setup": [
+      "pip install -r env/requirements.txt",
+      "python env/fetch_tiago.py"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "runtime": "e359b4543b",
+  "source_raw_document": "win-00.jsonl.gz",
+  "source_raw_sha256": "e2e665d97a0a7b5b12794325dac80fbb9e427a7ce75c71ab4ebff5646d2d10f0",
+  "aggregate_run": 53260562770,
+  "local_exact_current_stills": {
+    "first-entry-review-overview.png": {
+      "seed": 0,
+      "actual_state_index": 0,
+      "sim_s": 0.0,
+      "camera": "overview (review only)",
+      "png_sha256": "1c51d008aa2974fb3ab7616c946d2f278105613bd66f511f1bb56fa99e7e965b",
+      "remote_asset_id": 988096046
+    },
+    "first-contact-wrist.png": {
+      "seed": 0,
+      "actual_state_index": 189,
+      "sim_s": 9.072,
+      "camera": "wrist",
+      "png_sha256": "354fcbc4a992469b9100f9683e38cec3987c49dcec78c7dda4d3d597a8955103",
+      "remote_asset_id": 988096045
+    },
+    "first-survey-base.png": {
+      "seed": 0,
+      "actual_state_index": 374,
+      "sim_s": 17.952,
+      "camera": "base",
+      "png_sha256": "3e1fb42e605c0665b60ae63f75ef24d765b1f3a4a590c3c9dac5d3f0de57cf1a",
+      "remote_asset_id": 988096109
+    },
+    "first-journal-press-base.png": {
+      "seed": 0,
+      "actual_state_index": 2043,
+      "sim_s": 98.064,
+      "camera": "base",
+      "png_sha256": "e278f882bce2c2cb19d0e62944340454fcf2634ba2dc06e4df06c3303583a85f",
+      "remote_asset_id": 988096042
+    }
+  },
+  "full_CI_stills_manifest_release_asset": "https://github.com/2018cx/Game2Sim/releases/download/game2sim-ghost-three-robot-oem-20270102/first-native-stills.json",
+  "full_CI_stills_manifest_sha256": "8cda13feb6992c236fbda1d562caa4493eac50d3255769a2d80b0d044844b854"
+}

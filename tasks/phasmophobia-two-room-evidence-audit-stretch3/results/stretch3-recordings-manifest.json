@@ -1,0 +1,440 @@
+{
+  "model_id": "Hello Robot Stretch 3",
+  "runtime_digest": "9249919fc4",
+  "recording_count": 48,
+  "seed_count": 16,
+  "raw_state_entries": [
+    {
+      "seed": 0,
+      "condition": "win",
+      "file": "win-00.jsonl.gz",
+      "sha256": "718529dc6e2c01b8f6e3a091b98aa97124133d0da259acb30434c9b8f2bb91ef",
+      "frames": 4448,
+      "sim_seconds": 213.408,
+      "score": 100
+    },
+    {
+      "seed": 0,
+      "condition": "loss",
+      "file": "loss-00.jsonl.gz",
+      "sha256": "8f69c5f54118c32c5d631caac416c5ded958466664f84404bf0ad52baffecee5",
+      "frames": 5122,
+      "sim_seconds": 245.768,
+      "score": 0
+    },
+    {
+      "seed": 0,
+      "condition": "rule-off",
+      "file": "rule-off-00.jsonl.gz",
+      "sha256": "c194e41f4f26ad6b27d802b364ec64376d0419659cad697abba29c855ffb0557",
+      "frames": 5038,
+      "sim_seconds": 241.728,
+      "score": 100
+    },
+    {
+      "seed": 1,
+      "condition": "win",
+      "file": "win-01.jsonl.gz",
+      "sha256": "83d6d93fb181470a1c894ae655e6f184de89ed9429f0831bb179aa5d51e39497",
+      "frames": 5152,
+      "sim_seconds": 247.232,
+      "score": 100
+    },
+    {
+      "seed": 1,
+      "condition": "loss",
+      "file": "loss-01.jsonl.gz",
+      "sha256": "0c9b8cd988a2fbf422025825a895d5dfe9bfb926797daf0db65c751bf045a972",
+      "frames": 4611,
+      "sim_seconds": 221.264,
+      "score": 0
+    },
+    {
+      "seed": 1,
+      "condition": "rule-off",
+      "file": "rule-off-01.jsonl.gz",
+      "sha256": "8a0bfa6ab15cc3642d2085a51e0967e8070969576b030f667ae4cccf18bbbbc5",
+      "frames": 4569,
+      "sim_seconds": 219.224,
+      "score": 100
+    },
+    {
+      "seed": 2,
+      "condition": "win",
+      "file": "win-02.jsonl.gz",
+      "sha256": "004e5cb553f97e39e4f0b3aa83b3957fff5bbbc0258b80f07a2026752fa7d4ba",
+      "frames": 5159,
+      "sim_seconds": 247.536,
+      "score": 100
+    },
+    {
+      "seed": 2,
+      "condition": "loss",
+      "file": "loss-02.jsonl.gz",
+      "sha256": "a7954406ec69a55fd3937606cc7dd66b5f569b127c9d2988104a4fd149c043de",
+      "frames": 4617,
+      "sim_seconds": 221.56,
+      "score": 0
+    },
+    {
+      "seed": 2,
+      "condition": "rule-off",
+      "file": "rule-off-02.jsonl.gz",
+      "sha256": "0ca9d43d468bdf471bfed9d91891ed21009e03069bf34516e66db86f342490f7",
+      "frames": 4575,
+      "sim_seconds": 219.52,
+      "score": 100
+    },
+    {
+      "seed": 3,
+      "condition": "win",
+      "file": "win-03.jsonl.gz",
+      "sha256": "dd566731552a09a1080185abc81fd86e61f4ec148919c1f0a0a864ff20fbf295",
+      "frames": 4561,
+      "sim_seconds": 218.84,
+      "score": 100
+    },
+    {
+      "seed": 3,
+      "condition": "loss",
+      "file": "loss-03.jsonl.gz",
+      "sha256": "cf714086e86e10b5a9524861733f2a6a660b0b0386b9ea691be491a52091b369",
+      "frames": 5187,
+      "sim_seconds": 248.92,
+      "score": 0
+    },
+    {
+      "seed": 3,
+      "condition": "rule-off",
+      "file": "rule-off-03.jsonl.gz",
+      "sha256": "017ba07f9396b992674dc0d52a6eb3b5d4c077a430a3d13c75912e680db3811b",
+      "frames": 5145,
+      "sim_seconds": 246.88,
+      "score": 100
+    },
+    {
+      "seed": 4,
+      "condition": "win",
+      "file": "win-04.jsonl.gz",
+      "sha256": "11a6a4dd99e3609b256cc74bd90b462faf69cd8c25ff4251545af164b860586d",
+      "frames": 4618,
+      "sim_seconds": 221.6,
+      "score": 100
+    },
+    {
+      "seed": 4,
+      "condition": "loss",
+      "file": "loss-04.jsonl.gz",
+      "sha256": "5fe3c29eb213c6e852dbee7e98ab71816c30b46628ed1f438ac06a55960a0faa",
+      "frames": 5205,
+      "sim_seconds": 249.768,
+      "score": 0
+    },
+    {
+      "seed": 4,
+      "condition": "rule-off",
+      "file": "rule-off-04.jsonl.gz",
+      "sha256": "f34f822dd9551c6e63d453f46cd4c81aee44e96b143d208ad5fab498ac6c7d9f",
+      "frames": 5205,
+      "sim_seconds": 249.768,
+      "score": 100
+    },
+    {
+      "seed": 5,
+      "condition": "win",
+      "file": "win-05.jsonl.gz",
+      "sha256": "b24086f1b4a063f07097242551ab1688af63cf28d7cbb155fa26115628d09088",
+      "frames": 4416,
+      "sim_seconds": 211.88,
+      "score": 100
+    },
+    {
+      "seed": 5,
+      "condition": "loss",
+      "file": "loss-05.jsonl.gz",
+      "sha256": "b47656d0106be09f0d3480a382a38efd7a5344ae21073744e0d98147831225a4",
+      "frames": 5097,
+      "sim_seconds": 244.592,
+      "score": 0
+    },
+    {
+      "seed": 5,
+      "condition": "rule-off",
+      "file": "rule-off-05.jsonl.gz",
+      "sha256": "628decba8406eea77248da172cccf29e48413cd17f4872a30f00c2a59d96f3ee",
+      "frames": 5013,
+      "sim_seconds": 240.552,
+      "score": 100
+    },
+    {
+      "seed": 6,
+      "condition": "win",
+      "file": "win-06.jsonl.gz",
+      "sha256": "606e5c40308cad15335fa52ae174a7e416b2d85652d2e4d7c91476da3e2f5446",
+      "frames": 4426,
+      "sim_seconds": 212.392,
+      "score": 100
+    },
+    {
+      "seed": 6,
+      "condition": "loss",
+      "file": "loss-06.jsonl.gz",
+      "sha256": "b1f6c247922f226d24509e65884bf343923c652f5d468d4108610eea3cd6b25e",
+      "frames": 5102,
+      "sim_seconds": 244.824,
+      "score": 0
+    },
+    {
+      "seed": 6,
+      "condition": "rule-off",
+      "file": "rule-off-06.jsonl.gz",
+      "sha256": "b54a32b69b1b526f151952f3cae3288d9234832e3cd765d51260597bc26f9792",
+      "frames": 5018,
+      "sim_seconds": 240.784,
+      "score": 100
+    },
+    {
+      "seed": 7,
+      "condition": "win",
+      "file": "win-07.jsonl.gz",
+      "sha256": "8aaaf3eb418c005577ac8ad2df9c8e4840b8a97393c5e8368016e34745a6ea44",
+      "frames": 4461,
+      "sim_seconds": 214.072,
+      "score": 100
+    },
+    {
+      "seed": 7,
+      "condition": "loss",
+      "file": "loss-07.jsonl.gz",
+      "sha256": "5292b708ddef6ad409b35bacabf56b4e4a20e7f0860113dc5cc73ca98b670b42",
+      "frames": 5131,
+      "sim_seconds": 246.216,
+      "score": 0
+    },
+    {
+      "seed": 7,
+      "condition": "rule-off",
+      "file": "rule-off-07.jsonl.gz",
+      "sha256": "f9e1bc401fde8be479799c445fd4795902e55bb2c32e398f308c684e43194365",
+      "frames": 5047,
+      "sim_seconds": 242.176,
+      "score": 100
+    },
+    {
+      "seed": 8,
+      "condition": "win",
+      "file": "win-08.jsonl.gz",
+      "sha256": "0b2c00ad57cff05a6658671893492f6a553a8ae7a3b04dba32c083fd90e2ac5e",
+      "frames": 5209,
+      "sim_seconds": 249.952,
+      "score": 100
+    },
+    {
+      "seed": 8,
+      "condition": "loss",
+      "file": "loss-08.jsonl.gz",
+      "sha256": "88e72b30354870bd7d7cdb2186f233a92f22764f7eb65f2f69933a6225d30d7d",
+      "frames": 4622,
+      "sim_seconds": 221.8,
+      "score": 0
+    },
+    {
+      "seed": 8,
+      "condition": "rule-off",
+      "file": "rule-off-08.jsonl.gz",
+      "sha256": "83b336250b5313cd85cd335b2200d37088e869a759f07be8981e9f6036d0b446",
+      "frames": 4622,
+      "sim_seconds": 221.8,
+      "score": 100
+    },
+    {
+      "seed": 9,
+      "condition": "win",
+      "file": "win-09.jsonl.gz",
+      "sha256": "f5c4536faac567732be09e3e199413626f99e36f89b2d519ff7287b2dc79cbfc",
+      "frames": 5022,
+      "sim_seconds": 240.976,
+      "score": 100
+    },
+    {
+      "seed": 9,
+      "condition": "loss",
+      "file": "loss-09.jsonl.gz",
+      "sha256": "d1aab1b0ac8569ed9834215b9392fa35db2aa59931fd53c3b0dee63cca7a7161",
+      "frames": 4516,
+      "sim_seconds": 216.672,
+      "score": 0
+    },
+    {
+      "seed": 9,
+      "condition": "rule-off",
+      "file": "rule-off-09.jsonl.gz",
+      "sha256": "db9d2090dc6a3a13c04d112cf40a33b0fbde8517a4e9a534e52aaf60e939257b",
+      "frames": 4431,
+      "sim_seconds": 212.632,
+      "score": 100
+    },
+    {
+      "seed": 10,
+      "condition": "win",
+      "file": "win-10.jsonl.gz",
+      "sha256": "661b7eb5f02c174723b382f15a6a1441e42792344bf44e3f1c47c5971743a868",
+      "frames": 5028,
+      "sim_seconds": 241.264,
+      "score": 100
+    },
+    {
+      "seed": 10,
+      "condition": "loss",
+      "file": "loss-10.jsonl.gz",
+      "sha256": "0ac7318b833f6cdd26cffcd3e34ddd621c549fcccfea4b4c262490f35d053505",
+      "frames": 4521,
+      "sim_seconds": 216.912,
+      "score": 0
+    },
+    {
+      "seed": 10,
+      "condition": "rule-off",
+      "file": "rule-off-10.jsonl.gz",
+      "sha256": "9fddbaec2b493ba2fa213523cf7b42a653a4df3205461ea6632d87ee424e31bb",
+      "frames": 4436,
+      "sim_seconds": 212.872,
+      "score": 100
+    },
+    {
+      "seed": 11,
+      "condition": "win",
+      "file": "win-11.jsonl.gz",
+      "sha256": "a0021fb156d8f4d7b61a15d75db56e5e8455c2bd243321e6e3816031b79610ec",
+      "frames": 5097,
+      "sim_seconds": 244.592,
+      "score": 100
+    },
+    {
+      "seed": 11,
+      "condition": "loss",
+      "file": "loss-11.jsonl.gz",
+      "sha256": "d9022cee2d9ee54d2e27006968bf7b4f91884048f3eb79915f5fa71a4b5a2909",
+      "frames": 4507,
+      "sim_seconds": 216.256,
+      "score": 0
+    },
+    {
+      "seed": 11,
+      "condition": "rule-off",
+      "file": "rule-off-11.jsonl.gz",
+      "sha256": "37718ec420f8cb3e21baf4353e242c30a943e2d357eaf93f79c5bbd1f5e2bd71",
+      "frames": 4507,
+      "sim_seconds": 216.256,
+      "score": 100
+    },
+    {
+      "seed": 12,
+      "condition": "win",
+      "file": "win-12.jsonl.gz",
+      "sha256": "43fe528378890cd70d8b5b2f4f9365bba1ca6d8dc2f1d5472432e0cd740a2312",
+      "frames": 5065,
+      "sim_seconds": 243.024,
+      "score": 100
+    },
+    {
+      "seed": 12,
+      "condition": "loss",
+      "file": "loss-12.jsonl.gz",
+      "sha256": "b5e9cefec3083b4bc4c225e499dea4e92c2645a5dbd24ff467524aa293961446",
+      "frames": 4517,
+      "sim_seconds": 216.744,
+      "score": 0
+    },
+    {
+      "seed": 12,
+      "condition": "rule-off",
+      "file": "rule-off-12.jsonl.gz",
+      "sha256": "31eb1ee4d8f2a36007d4c65613952b3367206093fcbfb8cbe7ee75009c253e99",
+      "frames": 4475,
+      "sim_seconds": 214.704,
+      "score": 100
+    },
+    {
+      "seed": 13,
+      "condition": "win",
+      "file": "win-13.jsonl.gz",
+      "sha256": "fde0d4ab409cfbdaaf8547634b46dc6bb1e95aaff63525260b702aa0bd453d2c",
+      "frames": 4477,
+      "sim_seconds": 214.8,
+      "score": 100
+    },
+    {
+      "seed": 13,
+      "condition": "loss",
+      "file": "loss-13.jsonl.gz",
+      "sha256": "f42706391fe9740eb0cbf7b0be36a74f9da08134ec8cb07192673439acf39061",
+      "frames": 5110,
+      "sim_seconds": 245.192,
+      "score": 0
+    },
+    {
+      "seed": 13,
+      "condition": "rule-off",
+      "file": "rule-off-13.jsonl.gz",
+      "sha256": "e66996292adc88a5613ae3e00fd8eca51e5e835dbfca99bfc433df53b059f2bd",
+      "frames": 5067,
+      "sim_seconds": 243.152,
+      "score": 100
+    },
+    {
+      "seed": 14,
+      "condition": "win",
+      "file": "win-14.jsonl.gz",
+      "sha256": "f7d7334362482868522775628c8a2d5310c811f5ae3a09331b01eba47e7f95e6",
+      "frames": 5151,
+      "sim_seconds": 247.168,
+      "score": 100
+    },
+    {
+      "seed": 14,
+      "condition": "loss",
+      "file": "loss-14.jsonl.gz",
+      "sha256": "6e0662a582dcd3fc59be4e39bd6348735bf8032ad35d92f0554d57173be96f82",
+      "frames": 4610,
+      "sim_seconds": 221.184,
+      "score": 0
+    },
+    {
+      "seed": 14,
+      "condition": "rule-off",
+      "file": "rule-off-14.jsonl.gz",
+      "sha256": "1a97977ad11f0f697d1084a8d23ae7c24465c42dafc8f35d916b877b31b3cc76",
+      "frames": 4567,
+      "sim_seconds": 219.144,
+      "score": 100
+    },
+    {
+      "seed": 15,
+      "condition": "win",
+      "file": "win-15.jsonl.gz",
+      "sha256": "49b6e213eda237514348bf8be6041879e6a0f39ff9b956ce5e69e13900ade8b4",
+      "frames": 5134,
+      "sim_seconds": 246.36,
+      "score": 100
+    },
+    {
+      "seed": 15,
+      "condition": "loss",
+      "file": "loss-15.jsonl.gz",
+      "sha256": "4adaceb6849b1c21d564d40397a34ade7e01bca379f4c10fe12e3813546e62e9",
+      "frames": 4593,
+      "sim_seconds": 220.384,
+      "score": 0
+    },
+    {
+      "seed": 15,
+      "condition": "rule-off",
+      "file": "rule-off-15.jsonl.gz",
+      "sha256": "b6cfd4044f3e0b82573f671658ad290d4770d1bc4c2c5e5df997830dc1637292",
+      "frames": 4550,
+      "sim_seconds": 218.344,
+      "score": 100
+    }
+  ]
+}

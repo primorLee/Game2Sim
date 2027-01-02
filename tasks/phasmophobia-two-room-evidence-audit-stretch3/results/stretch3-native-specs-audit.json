@@ -1,0 +1,7825 @@
+{
+  "robot": "stretch",
+  "n_trials": 48,
+  "native_solver_dt_s": 0.008,
+  "contact_monitor_dt_s": 0.008,
+  "recording_dt_s": 0.048,
+  "peak_contact_N": {
+    "hand_fixture": 0.0,
+    "hand_tool": 3.2656257329875746,
+    "journal": 0.4734223461057537
+  },
+  "max_press_m": 0.007717151839977613,
+  "peak_sampled_base_speed_m_s": 0.25007131663911397,
+  "peak_sampled_non_tool_fixture_normal_N": 0.0,
+  "native_actuator_peaks": {
+    "x": 27.453128,
+    "y": 37.678499,
+    "yaw": 3.66514,
+    "lift": 13.625431,
+    "extension": 5.858903,
+    "wrist_yaw": 0.178924,
+    "wrist_pitch": 0.632946,
+    "wrist_roll": 0.102021,
+    "gripper": 12.750917,
+    "head_pan": 0.00033,
+    "head_tilt": 0.009981
+  },
+  "native_joint_rate_peaks": {
+    "x": 0.175128,
+    "y": 0.249899,
+    "yaw": 0.595953,
+    "lift": 0.112821,
+    "arm_l0": 0.034044,
+    "arm_l1": 0.032916,
+    "arm_l2": 0.033732,
+    "arm_l3": 0.03352,
+    "wrist_yaw": 0.019063,
+    "wrist_pitch": 0.089299,
+    "wrist_roll": 0.005795,
+    "gripper_slide": 0.075319,
+    "finger_left_open": 0.740735,
+    "finger_right_open": 0.740711,
+    "head_pan": 4.3e-05,
+    "head_tilt": 0.000193
+  },
+  "failed": [],
+  "trials": [
+    {
+      "seed": 0,
+      "condition": "win",
+      "trace_ref": "results/traces/win-0-0.jsonl",
+      "seconds": 213.408,
+      "raw": "win-00.jsonl.gz",
+      "sha256": "718529dc6e2c01b8f6e3a091b98aa97124133d0da259acb30434c9b8f2bb91ef",
+      "frames": 4448,
+      "actual_physical_press_m": 0.007715209063822132,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.265240235046142,
+        "journal": 0.46852667919673235
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359675,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.615722,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.66506,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619327,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.857636,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.161735,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.625674,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102021,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748632,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00033,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009979,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.248895,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112821,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033732,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033519,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.018831,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.089286,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005649,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075319,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740717,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740711,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000192,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24889308553196088,
+      "sampled_all_contacts_peak_normal_N": 3.51106,
+      "sampled_fixture_contact_points_total": 46810,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 1,
+      "condition": "win",
+      "trace_ref": "results/traces/win-1-0.jsonl",
+      "seconds": 247.232,
+      "raw": "win-01.jsonl.gz",
+      "sha256": "83d6d93fb181470a1c894ae655e6f184de89ed9429f0831bb179aa5d51e39497",
+      "frames": 5152,
+      "actual_physical_press_m": 0.00771661200101059,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.059373916351788,
+        "journal": 0.4721415770332343
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.377502,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 36.291846,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664933,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619545,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.832562,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.178761,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632314,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102016,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748633,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00033,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009981,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.1746,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.240318,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595952,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112811,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034012,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032895,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033483,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.015991,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.077231,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.00496,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075314,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740323,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740406,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000181,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24923102340378894,
+      "sampled_all_contacts_peak_normal_N": 3.14143,
+      "sampled_fixture_contact_points_total": 51882,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 2,
+      "condition": "win",
+      "trace_ref": "results/traces/win-2-0.jsonl",
+      "seconds": 247.536,
+      "raw": "win-02.jsonl.gz",
+      "sha256": "004e5cb553f97e39e4f0b3aa83b3957fff5bbbc0258b80f07a2026752fa7d4ba",
+      "frames": 5159,
+      "actual_physical_press_m": 0.007716612198142453,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.0594905770851777,
+        "journal": 0.4721433659737016
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.38554,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 36.291052,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664933,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619548,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.832804,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.178676,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.63231,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102015,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748633,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000329,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009977,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174673,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.240306,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595952,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112811,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034012,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032893,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033482,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.015971,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.077237,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.004961,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075314,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740322,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740406,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000192,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24924938235448046,
+      "sampled_all_contacts_peak_normal_N": 3.43514,
+      "sampled_fixture_contact_points_total": 51965,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 3,
+      "condition": "win",
+      "trace_ref": "results/traces/win-3-0.jsonl",
+      "seconds": 218.84,
+      "raw": "win-03.jsonl.gz",
+      "sha256": "dd566731552a09a1080185abc81fd86e61f4ec148919c1f0a0a864ff20fbf295",
+      "frames": 4561,
+      "actual_physical_press_m": 0.00771547994034786,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.2256727300900585,
+        "journal": 0.4698970197414733
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359672,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.627229,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664933,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619198,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.840119,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.155066,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.626295,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102016,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748633,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00033,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009981,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.248971,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112818,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.03352,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.018904,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.087913,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005794,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075317,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740683,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740643,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.00016,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24896162711751385,
+      "sampled_all_contacts_peak_normal_N": 3.2252,
+      "sampled_fixture_contact_points_total": 48331,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 4,
+      "condition": "win",
+      "trace_ref": "results/traces/win-4-0.jsonl",
+      "seconds": 221.6,
+      "raw": "win-04.jsonl.gz",
+      "sha256": "11a6a4dd99e3609b256cc74bd90b462faf69cd8c25ff4251545af164b860586d",
+      "frames": 4618,
+      "actual_physical_press_m": 0.007715653752121546,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.2255263446039133,
+        "journal": 0.47085189558156665
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359655,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.678499,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664938,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619303,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.858861,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.154971,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.626298,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102015,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748633,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000329,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009978,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.249899,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112819,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.03352,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.019041,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.087906,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005795,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075316,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740684,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740639,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000192,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24989863755348887,
+      "sampled_all_contacts_peak_normal_N": 3.63498,
+      "sampled_fixture_contact_points_total": 49060,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 5,
+      "condition": "win",
+      "trace_ref": "results/traces/win-5-0.jsonl",
+      "seconds": 211.88,
+      "raw": "win-05.jsonl.gz",
+      "sha256": "b24086f1b4a063f07097242551ab1688af63cf28d7cbb155fa26115628d09088",
+      "frames": 4416,
+      "actual_physical_press_m": 0.007715193254544316,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.2653697275328475,
+        "journal": 0.46853247723298874
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359666,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.573724,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.66514,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619157,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.858735,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.153945,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.625673,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102021,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748634,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00032,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009896,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.247546,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112819,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033732,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033519,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.019063,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.089289,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005648,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075319,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740735,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.74069,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000181,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24751868580654673,
+      "sampled_all_contacts_peak_normal_N": 3.2622,
+      "sampled_fixture_contact_points_total": 46400,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 6,
+      "condition": "win",
+      "trace_ref": "results/traces/win-6-0.jsonl",
+      "seconds": 212.392,
+      "raw": "win-06.jsonl.gz",
+      "sha256": "606e5c40308cad15335fa52ae174a7e416b2d85652d2e4d7c91476da3e2f5446",
+      "frames": 4426,
+      "actual_physical_press_m": 0.007715193661776085,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.243232007652048,
+        "journal": 0.468530349102642
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359669,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.61538,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664934,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619143,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.858726,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.155318,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.626022,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102017,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748634,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000317,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009905,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.248884,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112819,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.03352,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.019008,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.088519,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005729,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075319,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740705,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740667,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000116,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.2488761256661233,
+      "sampled_all_contacts_peak_normal_N": 3.24275,
+      "sampled_fixture_contact_points_total": 46643,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 7,
+      "condition": "win",
+      "trace_ref": "results/traces/win-7-0.jsonl",
+      "seconds": 214.072,
+      "raw": "win-07.jsonl.gz",
+      "sha256": "8aaaf3eb418c005577ac8ad2df9c8e4840b8a97393c5e8368016e34745a6ea44",
+      "frames": 4461,
+      "actual_physical_press_m": 0.007715223741981842,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.2431316251822735,
+        "journal": 0.4685152570716549
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.35967,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.674698,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664942,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619354,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.850988,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.161647,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.626024,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102017,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748634,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00033,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009979,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.249873,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112821,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033519,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.018776,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.088516,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005729,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075319,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.74069,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740683,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000149,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.2498694196230103,
+      "sampled_all_contacts_peak_normal_N": 3.24313,
+      "sampled_fixture_contact_points_total": 47080,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 8,
+      "condition": "win",
+      "trace_ref": "results/traces/win-8-0.jsonl",
+      "seconds": 249.952,
+      "raw": "win-08.jsonl.gz",
+      "sha256": "0b2c00ad57cff05a6658671893492f6a553a8ae7a3b04dba32c083fd90e2ac5e",
+      "frames": 5209,
+      "actual_physical_press_m": 0.007716967116965796,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.0594221835690045,
+        "journal": 0.47330980413779195
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.407423,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 36.746755,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664933,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.625376,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.84265,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.173806,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632942,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102015,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.750005,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00033,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009981,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174812,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.243809,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595951,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112812,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034043,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032898,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033488,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.016656,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.077233,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.004961,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075313,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740333,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740407,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000193,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.2500502291657818,
+      "sampled_all_contacts_peak_normal_N": 3.40679,
+      "sampled_fixture_contact_points_total": 52565,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 9,
+      "condition": "win",
+      "trace_ref": "results/traces/win-9-0.jsonl",
+      "seconds": 240.976,
+      "raw": "win-09.jsonl.gz",
+      "sha256": "f5c4536faac567732be09e3e199413626f99e36f89b2d519ff7287b2dc79cbfc",
+      "frames": 5022,
+      "actual_physical_press_m": 0.007716122907347682,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.1001467075323683,
+        "journal": 0.4703977595457486
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.376211,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.55523,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664935,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.624501,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.857479,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.178781,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632298,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102021,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.750916,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000319,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009608,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174613,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.247392,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595952,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112812,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034007,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032884,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033732,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033479,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.015997,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.078533,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005168,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075315,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740318,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740417,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000181,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24925063564023264,
+      "sampled_all_contacts_peak_normal_N": 3.64522,
+      "sampled_fixture_contact_points_total": 50387,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 10,
+      "condition": "win",
+      "trace_ref": "results/traces/win-10-0.jsonl",
+      "seconds": 241.264,
+      "raw": "win-10.jsonl.gz",
+      "sha256": "661b7eb5f02c174723b382f15a6a1441e42792344bf44e3f1c47c5971743a868",
+      "frames": 5028,
+      "actual_physical_press_m": 0.007716312912366761,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.0773656109522727,
+        "journal": 0.47041660536900715
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.438851,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.567746,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664934,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.625431,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.851142,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.178866,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632292,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102017,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.749998,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000317,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009903,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.175013,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.24508,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595952,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112812,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034012,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032883,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033478,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.015948,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.07781,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005053,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075315,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740551,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.74065,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000131,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.2491638759335109,
+      "sampled_all_contacts_peak_normal_N": 3.51022,
+      "sampled_fixture_contact_points_total": 50477,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 11,
+      "condition": "win",
+      "trace_ref": "results/traces/win-11-0.jsonl",
+      "seconds": 244.592,
+      "raw": "win-11.jsonl.gz",
+      "sha256": "a0021fb156d8f4d7b61a15d75db56e5e8455c2bd243321e6e3816031b79610ec",
+      "frames": 5097,
+      "actual_physical_press_m": 0.007716973128313834,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.100004595174024,
+        "journal": 0.47334798146772505
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.429492,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.568541,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664935,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.624501,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.857641,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.17878,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632298,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102021,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.750917,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000321,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.00962,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174953,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.247463,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595952,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112812,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034007,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032891,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033732,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033487,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.015997,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.078526,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005167,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075313,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740327,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.7404,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000113,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24925037901612107,
+      "sampled_all_contacts_peak_normal_N": 3.09936,
+      "sampled_fixture_contact_points_total": 51288,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 12,
+      "condition": "win",
+      "trace_ref": "results/traces/win-12-0.jsonl",
+      "seconds": 243.024,
+      "raw": "win-12.jsonl.gz",
+      "sha256": "43fe528378890cd70d8b5b2f4f9365bba1ca6d8dc2f1d5472432e0cd740a2312",
+      "frames": 5065,
+      "actual_physical_press_m": 0.007716611711867941,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.1001887961937373,
+        "journal": 0.47213712793933854
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.404478,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.56889,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664935,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.624503,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.857513,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.178779,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632304,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102021,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.750917,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00032,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009612,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174772,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.24749,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595952,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112812,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034007,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032887,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033732,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033483,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.015997,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.078536,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005168,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075314,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740324,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740407,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000169,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.2491860941285649,
+      "sampled_all_contacts_peak_normal_N": 3.35514,
+      "sampled_fixture_contact_points_total": 50900,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 13,
+      "condition": "win",
+      "trace_ref": "results/traces/win-13-0.jsonl",
+      "seconds": 214.8,
+      "raw": "win-13.jsonl.gz",
+      "sha256": "fde0d4ab409cfbdaaf8547634b46dc6bb1e95aaff63525260b702aa0bd453d2c",
+      "frames": 4477,
+      "actual_physical_press_m": 0.007715479140755113,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.2655595613938906,
+        "journal": 0.4698998165950016
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359669,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.620942,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664934,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.61933,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.857459,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.161786,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.625671,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102021,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748634,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00033,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009978,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.248941,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112821,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033732,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033519,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.018801,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.089297,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005648,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075317,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740717,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740711,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000173,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24892252254619307,
+      "sampled_all_contacts_peak_normal_N": 3.69428,
+      "sampled_fixture_contact_points_total": 47195,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 14,
+      "condition": "win",
+      "trace_ref": "results/traces/win-14-0.jsonl",
+      "seconds": 247.168,
+      "raw": "win-14.jsonl.gz",
+      "sha256": "f7d7334362482868522775628c8a2d5310c811f5ae3a09331b01eba47e7f95e6",
+      "frames": 5151,
+      "actual_physical_press_m": 0.007716612111555395,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.059298627223296,
+        "journal": 0.4721427923058139
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.387396,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 36.278657,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664933,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619546,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.832694,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.178679,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632309,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102015,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748633,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000329,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009977,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174685,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.240224,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595951,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112811,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034012,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032895,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033482,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.015971,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.077234,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.004961,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075314,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740322,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740406,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.00018,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.2491838624133192,
+      "sampled_all_contacts_peak_normal_N": 3.0588,
+      "sampled_fixture_contact_points_total": 51870,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 15,
+      "condition": "win",
+      "trace_ref": "results/traces/win-15-0.jsonl",
+      "seconds": 246.36,
+      "raw": "win-15.jsonl.gz",
+      "sha256": "49b6e213eda237514348bf8be6041879e6a0f39ff9b956ce5e69e13900ade8b4",
+      "frames": 5134,
+      "actual_physical_press_m": 0.007716612175791113,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.059330723545665,
+        "journal": 0.4721434527392933
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.433519,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 36.279667,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664933,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619547,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.832666,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.17878,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632309,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102015,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748633,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00033,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009979,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.175003,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.240229,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595951,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112811,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034013,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032897,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033482,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.015984,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.077234,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.004961,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075314,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740322,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740405,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000141,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24919761733090467,
+      "sampled_all_contacts_peak_normal_N": 3.48519,
+      "sampled_fixture_contact_points_total": 51665,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 0,
+      "condition": "lose",
+      "trace_ref": "results/traces/lose-0-0.jsonl",
+      "seconds": 245.768,
+      "raw": "loss-00.jsonl.gz",
+      "sha256": "8f69c5f54118c32c5d631caac416c5ded958466664f84404bf0ad52baffecee5",
+      "frames": 5122,
+      "actual_physical_press_m": 0.0077169731418764995,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.099861416344657,
+        "journal": 0.47334803455417584
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.410504,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.572378,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664935,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.624501,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.857636,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.178713,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632289,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102021,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.750916,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000322,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009678,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.17481,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.247483,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595952,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112812,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034007,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032891,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033732,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033487,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.016005,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.078525,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005167,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075313,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740328,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.7404,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000192,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24915035967563845,
+      "sampled_all_contacts_peak_normal_N": 3.64494,
+      "sampled_fixture_contact_points_total": 51592,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 1,
+      "condition": "lose",
+      "trace_ref": "results/traces/lose-1-0.jsonl",
+      "seconds": 221.264,
+      "raw": "loss-01.jsonl.gz",
+      "sha256": "0c9b8cd988a2fbf422025825a895d5dfe9bfb926797daf0db65c751bf045a972",
+      "frames": 4611,
+      "actual_physical_press_m": 0.0077156399167257654,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.2254606589095465,
+        "journal": 0.47086136269487283
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359667,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.629807,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664946,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619191,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.840433,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.155088,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.626299,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102016,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748633,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00033,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009981,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.249,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112818,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.03352,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.018901,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.087904,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005795,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075316,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740682,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740642,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000181,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24898374144935648,
+      "sampled_all_contacts_peak_normal_N": 3.22231,
+      "sampled_fixture_contact_points_total": 48976,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 2,
+      "condition": "lose",
+      "trace_ref": "results/traces/lose-2-0.jsonl",
+      "seconds": 221.56,
+      "raw": "loss-02.jsonl.gz",
+      "sha256": "a7954406ec69a55fd3937606cc7dd66b5f569b127c9d2988104a4fd149c043de",
+      "frames": 4617,
+      "actual_physical_press_m": 0.007715639633041743,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.225572733018754,
+        "journal": 0.4708615337173788
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359673,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.614223,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.665133,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619196,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.840284,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.155006,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.626295,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102015,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748633,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000329,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009977,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.248876,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112818,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.03352,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.018912,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.08791,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005795,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075316,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740683,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740642,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000192,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24886819556789494,
+      "sampled_all_contacts_peak_normal_N": 3.22511,
+      "sampled_fixture_contact_points_total": 49047,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 3,
+      "condition": "lose",
+      "trace_ref": "results/traces/lose-3-0.jsonl",
+      "seconds": 248.92,
+      "raw": "loss-03.jsonl.gz",
+      "sha256": "cf714086e86e10b5a9524861733f2a6a660b0b0386b9ea691be491a52091b369",
+      "frames": 5187,
+      "actual_physical_press_m": 0.007716974239308191,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.0594759788093215,
+        "journal": 0.47335407753481673
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.448551,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 36.526025,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664933,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619548,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.832853,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.1788,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632309,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102016,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748633,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00033,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009981,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.175099,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.241485,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595952,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112811,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034013,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032895,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033487,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.015974,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.07724,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.004962,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075313,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740326,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740398,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.00016,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24923770893189498,
+      "sampled_all_contacts_peak_normal_N": 3.43527,
+      "sampled_fixture_contact_points_total": 52300,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 4,
+      "condition": "lose",
+      "trace_ref": "results/traces/lose-4-0.jsonl",
+      "seconds": 249.768,
+      "raw": "loss-04.jsonl.gz",
+      "sha256": "5fe3c29eb213c6e852dbee7e98ab71816c30b46628ed1f438ac06a55960a0faa",
+      "frames": 5205,
+      "actual_physical_press_m": 0.0077169673296360155,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.059448532877177,
+        "journal": 0.4733108323593924
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.440742,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 36.749229,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664933,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.625375,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.84254,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.17395,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632946,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102015,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.750004,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000329,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009978,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.175025,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.243826,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595951,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112812,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034043,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032894,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033488,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.016637,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.077233,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.004961,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075313,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740333,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740407,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000192,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.25007131663911397,
+      "sampled_all_contacts_peak_normal_N": 3.28598,
+      "sampled_fixture_contact_points_total": 52520,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 5,
+      "condition": "lose",
+      "trace_ref": "results/traces/lose-5-0.jsonl",
+      "seconds": 244.592,
+      "raw": "loss-05.jsonl.gz",
+      "sha256": "b47656d0106be09f0d3480a382a38efd7a5344ae21073744e0d98147831225a4",
+      "frames": 5097,
+      "actual_physical_press_m": 0.007717151533607912,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.099887225496302,
+        "journal": 0.4734172208140953
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.371689,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.554201,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664934,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.625345,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.857539,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.137304,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.630923,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102021,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.750039,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00032,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009617,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174563,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.247372,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595952,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112812,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.033981,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032889,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033732,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033486,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.009048,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.078527,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005167,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075313,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740563,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740636,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000181,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24861657156909311,
+      "sampled_all_contacts_peak_normal_N": 3.09924,
+      "sampled_fixture_contact_points_total": 51301,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 6,
+      "condition": "lose",
+      "trace_ref": "results/traces/lose-6-0.jsonl",
+      "seconds": 244.824,
+      "raw": "loss-06.jsonl.gz",
+      "sha256": "b1f6c247922f226d24509e65884bf343923c652f5d468d4108610eea3cd6b25e",
+      "frames": 5102,
+      "actual_physical_press_m": 0.007717151839977613,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.077441137628092,
+        "journal": 0.4734223461057537
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.453128,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.575833,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664934,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.625431,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.851032,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.178924,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632296,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102017,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.749998,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000317,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009905,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.175128,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.245122,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595952,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112812,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034012,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032889,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033485,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.01594,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.077807,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005053,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075313,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740561,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740634,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000116,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.2491726044500077,
+      "sampled_all_contacts_peak_normal_N": 3.45796,
+      "sampled_fixture_contact_points_total": 51367,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 7,
+      "condition": "lose",
+      "trace_ref": "results/traces/lose-7-0.jsonl",
+      "seconds": 246.216,
+      "raw": "loss-07.jsonl.gz",
+      "sha256": "5292b708ddef6ad409b35bacabf56b4e4a20e7f0860113dc5cc73ca98b670b42",
+      "frames": 5131,
+      "actual_physical_press_m": 0.007716967116802701,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.077215689260988,
+        "journal": 0.47330990639477766
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.419211,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.571002,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664933,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.624526,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.850988,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.173764,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632942,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102017,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.750914,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00032,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009906,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174888,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.24508,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595952,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112812,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034044,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032891,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033488,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.016656,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.077804,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005052,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075313,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740333,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740407,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000149,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.2500476237730925,
+      "sampled_all_contacts_peak_normal_N": 3.50999,
+      "sampled_fixture_contact_points_total": 51699,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 8,
+      "condition": "lose",
+      "trace_ref": "results/traces/lose-8-0.jsonl",
+      "seconds": 221.8,
+      "raw": "loss-08.jsonl.gz",
+      "sha256": "88e72b30354870bd7d7cdb2186f233a92f22764f7eb65f2f69933a6225d30d7d",
+      "frames": 4622,
+      "actual_physical_press_m": 0.0077156539583379605,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.225544794035518,
+        "journal": 0.47085165305237425
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359661,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.67593,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664962,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619297,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.858903,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.154839,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.626298,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102015,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748633,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00033,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009981,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.249882,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112819,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.03352,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.019029,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.087906,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005795,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075316,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740684,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740639,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000193,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.2498816486326477,
+      "sampled_all_contacts_peak_normal_N": 3.78158,
+      "sampled_fixture_contact_points_total": 49105,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 9,
+      "condition": "lose",
+      "trace_ref": "results/traces/lose-9-0.jsonl",
+      "seconds": 216.672,
+      "raw": "loss-09.jsonl.gz",
+      "sha256": "d1aab1b0ac8569ed9834215b9392fa35db2aa59931fd53c3b0dee63cca7a7161",
+      "frames": 4516,
+      "actual_physical_press_m": 0.0077156387979748905,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.26551608900468,
+        "journal": 0.4708642567952922
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359627,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.610331,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.665023,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619328,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.857479,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.16177,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.625672,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102021,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748637,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000329,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009978,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.248866,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112821,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033732,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.03352,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.018813,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.089296,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005648,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075316,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740716,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.74071,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000181,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24885610221461318,
+      "sampled_all_contacts_peak_normal_N": 3.51142,
+      "sampled_fixture_contact_points_total": 47708,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 10,
+      "condition": "lose",
+      "trace_ref": "results/traces/lose-10-0.jsonl",
+      "seconds": 216.912,
+      "raw": "loss-10.jsonl.gz",
+      "sha256": "0ac7318b833f6cdd26cffcd3e34ddd621c549fcccfea4b4c262490f35d053505",
+      "frames": 4521,
+      "actual_physical_press_m": 0.007715623463779889,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.24325218548419,
+        "journal": 0.470867620260967
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.35967,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.612163,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.665073,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619139,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.858706,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.155257,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.626021,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102017,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748634,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000317,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009903,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.248861,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112819,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033519,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.019002,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.088522,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005729,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075316,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740706,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740667,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000131,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24884744767125902,
+      "sampled_all_contacts_peak_normal_N": 3.24325,
+      "sampled_fixture_contact_points_total": 47865,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 11,
+      "condition": "lose",
+      "trace_ref": "results/traces/lose-11-0.jsonl",
+      "seconds": 216.256,
+      "raw": "loss-11.jsonl.gz",
+      "sha256": "d9022cee2d9ee54d2e27006968bf7b4f91884048f3eb79915f5fa71a4b5a2909",
+      "frames": 4507,
+      "actual_physical_press_m": 0.007715638790890528,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.2653319955539395,
+        "journal": 0.47086437324788255
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359665,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.608788,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.66495,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619327,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.857641,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.161722,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.625673,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102021,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748634,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00033,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.00998,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.248856,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112821,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033732,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.03352,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.018814,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.089288,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005649,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075316,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740717,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.74071,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000141,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24884320094615806,
+      "sampled_all_contacts_peak_normal_N": 3.26216,
+      "sampled_fixture_contact_points_total": 47599,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 12,
+      "condition": "lose",
+      "trace_ref": "results/traces/lose-12-0.jsonl",
+      "seconds": 216.744,
+      "raw": "loss-12.jsonl.gz",
+      "sha256": "b5e9cefec3083b4bc4c225e499dea4e92c2645a5dbd24ff467524aa293961446",
+      "frames": 4517,
+      "actual_physical_press_m": 0.007715638763725521,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.2656257329875746,
+        "journal": 0.4708643320225693
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359668,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.621731,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.665097,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619317,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.857513,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.161464,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.625669,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102021,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748635,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000329,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009979,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.248945,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112821,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033732,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033519,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.018808,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.089299,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005648,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075316,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740717,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.74071,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000169,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24892502624181845,
+      "sampled_all_contacts_peak_normal_N": 3.84148,
+      "sampled_fixture_contact_points_total": 47719,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 13,
+      "condition": "lose",
+      "trace_ref": "results/traces/lose-13-0.jsonl",
+      "seconds": 245.192,
+      "raw": "loss-13.jsonl.gz",
+      "sha256": "f42706391fe9740eb0cbf7b0be36a74f9da08134ec8cb07192673439acf39061",
+      "frames": 5110,
+      "actual_physical_press_m": 0.0077169731010082905,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.100054160976753,
+        "journal": 0.4733477330983546
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.415441,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.5597,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664934,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.624501,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.857459,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.178806,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632308,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102021,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.750916,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000319,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009608,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174864,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.247426,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595952,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112812,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034007,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032891,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033732,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033487,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.015993,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.078534,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005168,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075313,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740327,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.7404,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000173,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.249177316929792,
+      "sampled_all_contacts_peak_normal_N": 3.33185,
+      "sampled_fixture_contact_points_total": 51439,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 14,
+      "condition": "lose",
+      "trace_ref": "results/traces/lose-14-0.jsonl",
+      "seconds": 221.184,
+      "raw": "loss-14.jsonl.gz",
+      "sha256": "6e0662a582dcd3fc59be4e39bd6348735bf8032ad35d92f0554d57173be96f82",
+      "frames": 4610,
+      "actual_physical_press_m": 0.0077156396191615986,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.2254676329765495,
+        "journal": 0.4708614160794099
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359672,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.619105,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664937,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619195,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.840285,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.155003,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.626297,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102015,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748633,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000329,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009977,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.248921,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112818,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.03352,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.018912,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.087907,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005795,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075316,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740683,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740642,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.00018,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24889996581158866,
+      "sampled_all_contacts_peak_normal_N": 3.7816,
+      "sampled_fixture_contact_points_total": 48963,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 15,
+      "condition": "lose",
+      "trace_ref": "results/traces/lose-15-0.jsonl",
+      "seconds": 220.384,
+      "raw": "loss-15.jsonl.gz",
+      "sha256": "4adaceb6849b1c21d564d40397a34ade7e01bca379f4c10fe12e3813546e62e9",
+      "frames": 4593,
+      "actual_physical_press_m": 0.007715639445654789,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.2255747075665253,
+        "journal": 0.4708616433449497
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.35967,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.620972,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.665124,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619199,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.840086,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.154984,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.626298,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102015,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748633,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00033,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009979,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.248931,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112818,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.03352,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.018915,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.087907,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005795,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075316,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740683,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740642,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000141,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24893093599904373,
+      "sampled_all_contacts_peak_normal_N": 3.22557,
+      "sampled_fixture_contact_points_total": 48763,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 0,
+      "condition": "lose_rule_off",
+      "trace_ref": "results/traces/lose_rule_off-0-0.jsonl",
+      "seconds": 241.728,
+      "raw": "rule-off-00.jsonl.gz",
+      "sha256": "c194e41f4f26ad6b27d802b364ec64376d0419659cad697abba29c855ffb0557",
+      "frames": 5038,
+      "actual_physical_press_m": 0.007716122915783362,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.099861416344657,
+        "journal": 0.4703976614066094
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.410504,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.572378,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664935,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.624501,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.857636,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.178713,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632289,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102021,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.750916,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000322,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009678,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.17481,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.247483,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595952,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112812,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034007,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032884,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033732,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033479,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.016005,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.078525,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005167,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075315,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740318,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740417,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000192,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24915035967563845,
+      "sampled_all_contacts_peak_normal_N": 3.64494,
+      "sampled_fixture_contact_points_total": 50584,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 1,
+      "condition": "lose_rule_off",
+      "trace_ref": "results/traces/lose_rule_off-1-0.jsonl",
+      "seconds": 219.224,
+      "raw": "rule-off-01.jsonl.gz",
+      "sha256": "8a0bfa6ab15cc3642d2085a51e0967e8070969576b030f667ae4cccf18bbbbc5",
+      "frames": 4569,
+      "actual_physical_press_m": 0.0077154804164767405,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.2254606589095465,
+        "journal": 0.4698965949342551
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359667,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.629807,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664946,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619191,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.840433,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.155088,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.626299,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102016,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748633,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00033,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009981,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.249,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112818,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.03352,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.018901,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.087904,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005795,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075317,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740682,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740642,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000181,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24898374144935648,
+      "sampled_all_contacts_peak_normal_N": 3.22231,
+      "sampled_fixture_contact_points_total": 48430,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 2,
+      "condition": "lose_rule_off",
+      "trace_ref": "results/traces/lose_rule_off-2-0.jsonl",
+      "seconds": 219.52,
+      "raw": "rule-off-02.jsonl.gz",
+      "sha256": "0ca9d43d468bdf471bfed9d91891ed21009e03069bf34516e66db86f342490f7",
+      "frames": 4575,
+      "actual_physical_press_m": 0.007715480135212087,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.225572733018754,
+        "journal": 0.46989677310993627
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359673,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.614223,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.665133,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619196,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.840284,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.155006,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.626295,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102015,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748633,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000329,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009977,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.248876,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112818,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.03352,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.018912,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.08791,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005795,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075317,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740683,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740642,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000192,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24886819556789494,
+      "sampled_all_contacts_peak_normal_N": 3.22511,
+      "sampled_fixture_contact_points_total": 48501,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 3,
+      "condition": "lose_rule_off",
+      "trace_ref": "results/traces/lose_rule_off-3-0.jsonl",
+      "seconds": 246.88,
+      "raw": "rule-off-03.jsonl.gz",
+      "sha256": "017ba07f9396b992674dc0d52a6eb3b5d4c077a430a3d13c75912e680db3811b",
+      "frames": 5145,
+      "actual_physical_press_m": 0.007716612172544113,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.0594759788093215,
+        "journal": 0.4721434090577986
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.448551,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 36.284849,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664933,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619548,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.832853,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.1788,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632309,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102016,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748633,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00033,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009981,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.175099,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.240262,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595952,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112811,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034013,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032895,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033482,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.015974,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.07724,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.004962,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075314,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740322,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740405,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.00016,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24923770893189498,
+      "sampled_all_contacts_peak_normal_N": 3.43527,
+      "sampled_fixture_contact_points_total": 51796,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 4,
+      "condition": "lose_rule_off",
+      "trace_ref": "results/traces/lose_rule_off-4-0.jsonl",
+      "seconds": 249.768,
+      "raw": "rule-off-04.jsonl.gz",
+      "sha256": "f34f822dd9551c6e63d453f46cd4c81aee44e96b143d208ad5fab498ac6c7d9f",
+      "frames": 5205,
+      "actual_physical_press_m": 0.0077169673296360155,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.059448532877177,
+        "journal": 0.4733108323593924
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.440742,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 36.749229,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664933,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.625375,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.84254,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.17395,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632946,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102015,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.750004,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000329,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009978,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.175025,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.243826,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595951,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112812,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034043,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032894,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033488,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.016637,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.077233,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.004961,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075313,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740333,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740407,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000192,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.25007131663911397,
+      "sampled_all_contacts_peak_normal_N": 3.28598,
+      "sampled_fixture_contact_points_total": 52520,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 5,
+      "condition": "lose_rule_off",
+      "trace_ref": "results/traces/lose_rule_off-5-0.jsonl",
+      "seconds": 240.552,
+      "raw": "rule-off-05.jsonl.gz",
+      "sha256": "628decba8406eea77248da172cccf29e48413cd17f4872a30f00c2a59d96f3ee",
+      "frames": 5013,
+      "actual_physical_press_m": 0.007716312872996249,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.099887225496302,
+        "journal": 0.47041280794697027
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.371689,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.554201,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664934,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.625345,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.857539,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.137304,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.630923,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102021,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.750039,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00032,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009617,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174563,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.247372,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595952,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112812,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.033981,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032883,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033732,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033478,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.009048,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.078527,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005167,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075315,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740552,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740652,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000181,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24801347795170325,
+      "sampled_all_contacts_peak_normal_N": 3.09924,
+      "sampled_fixture_contact_points_total": 50293,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 6,
+      "condition": "lose_rule_off",
+      "trace_ref": "results/traces/lose_rule_off-6-0.jsonl",
+      "seconds": 240.784,
+      "raw": "rule-off-06.jsonl.gz",
+      "sha256": "b54a32b69b1b526f151952f3cae3288d9234832e3cd765d51260597bc26f9792",
+      "frames": 5018,
+      "actual_physical_press_m": 0.007716312952204327,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.077441137628092,
+        "journal": 0.4704171184422183
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.453128,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.575833,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664934,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.625431,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.851032,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.178924,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632296,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102017,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.749998,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000317,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009905,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.175128,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.245122,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595952,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112812,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034012,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032883,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033478,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.01594,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.077807,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005053,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075315,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740551,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.74065,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000116,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.2491726044500077,
+      "sampled_all_contacts_peak_normal_N": 3.45796,
+      "sampled_fixture_contact_points_total": 50359,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 7,
+      "condition": "lose_rule_off",
+      "trace_ref": "results/traces/lose_rule_off-7-0.jsonl",
+      "seconds": 242.176,
+      "raw": "rule-off-07.jsonl.gz",
+      "sha256": "f9e1bc401fde8be479799c445fd4795902e55bb2c32e398f308c684e43194365",
+      "frames": 5047,
+      "actual_physical_press_m": 0.007716133029247549,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.077215689260988,
+        "journal": 0.4704034339353887
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.419211,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.571002,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664933,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.624526,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.850988,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.173764,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632942,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102017,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.750914,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00032,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009906,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174888,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.24508,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595952,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112812,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034044,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032885,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.03348,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.016656,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.077804,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005052,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075315,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740324,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740423,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000149,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.2500476237730925,
+      "sampled_all_contacts_peak_normal_N": 3.50999,
+      "sampled_fixture_contact_points_total": 50691,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 8,
+      "condition": "lose_rule_off",
+      "trace_ref": "results/traces/lose_rule_off-8-0.jsonl",
+      "seconds": 221.8,
+      "raw": "rule-off-08.jsonl.gz",
+      "sha256": "83b336250b5313cd85cd335b2200d37088e869a759f07be8981e9f6036d0b446",
+      "frames": 4622,
+      "actual_physical_press_m": 0.0077156539583379605,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.225544794035518,
+        "journal": 0.47085165305237425
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359661,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.67593,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664962,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619297,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.858903,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.154839,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.626298,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102015,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748633,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00033,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009981,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.249882,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112819,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.03352,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.019029,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.087906,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005795,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075316,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740684,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740639,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000193,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.2498816486326477,
+      "sampled_all_contacts_peak_normal_N": 3.78158,
+      "sampled_fixture_contact_points_total": 49105,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 9,
+      "condition": "lose_rule_off",
+      "trace_ref": "results/traces/lose_rule_off-9-0.jsonl",
+      "seconds": 212.632,
+      "raw": "rule-off-09.jsonl.gz",
+      "sha256": "db9d2090dc6a3a13c04d112cf40a33b0fbde8517a4e9a534e52aaf60e939257b",
+      "frames": 4431,
+      "actual_physical_press_m": 0.007715208884306388,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.26551608900468,
+        "journal": 0.46852709164200534
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359627,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.610331,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.665023,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619328,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.857479,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.16177,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.625672,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102021,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748637,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000329,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009978,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.248866,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112821,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033732,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.03352,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.018813,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.089296,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005648,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075319,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740716,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.74071,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000181,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24885610221461318,
+      "sampled_all_contacts_peak_normal_N": 3.51142,
+      "sampled_fixture_contact_points_total": 46603,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 10,
+      "condition": "lose_rule_off",
+      "trace_ref": "results/traces/lose_rule_off-10-0.jsonl",
+      "seconds": 212.872,
+      "raw": "rule-off-10.jsonl.gz",
+      "sha256": "9fddbaec2b493ba2fa213523cf7b42a653a4df3205461ea6632d87ee424e31bb",
+      "frames": 4436,
+      "actual_physical_press_m": 0.007715193710834149,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.24325218548419,
+        "journal": 0.4685303914996388
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.35967,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.612163,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.665073,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619139,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.858706,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.155257,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.626021,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102017,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748634,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000317,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009903,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.248861,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112819,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033519,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.019002,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.088522,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005729,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075319,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740706,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740667,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000131,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24884744767125902,
+      "sampled_all_contacts_peak_normal_N": 3.24325,
+      "sampled_fixture_contact_points_total": 46760,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 11,
+      "condition": "lose_rule_off",
+      "trace_ref": "results/traces/lose_rule_off-11-0.jsonl",
+      "seconds": 216.256,
+      "raw": "rule-off-11.jsonl.gz",
+      "sha256": "37718ec420f8cb3e21baf4353e242c30a943e2d357eaf93f79c5bbd1f5e2bd71",
+      "frames": 4507,
+      "actual_physical_press_m": 0.007715638790890528,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.2653319955539395,
+        "journal": 0.47086437324788255
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359665,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.608788,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.66495,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619327,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.857641,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.161722,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.625673,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102021,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748634,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00033,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.00998,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.248856,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112821,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033732,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.03352,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.018814,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.089288,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005649,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075316,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740717,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.74071,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000141,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24884320094615806,
+      "sampled_all_contacts_peak_normal_N": 3.26216,
+      "sampled_fixture_contact_points_total": 47599,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 12,
+      "condition": "lose_rule_off",
+      "trace_ref": "results/traces/lose_rule_off-12-0.jsonl",
+      "seconds": 214.704,
+      "raw": "rule-off-12.jsonl.gz",
+      "sha256": "31eb1ee4d8f2a36007d4c65613952b3367206093fcbfb8cbe7ee75009c253e99",
+      "frames": 4475,
+      "actual_physical_press_m": 0.007715479240536583,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.2656257329875746,
+        "journal": 0.4698994926874522
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359668,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.621731,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.665097,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619317,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.857513,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.161464,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.625669,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102021,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748635,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000329,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009979,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.248945,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112821,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033732,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033519,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.018808,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.089299,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005648,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075317,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740717,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.74071,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000169,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24892502624181845,
+      "sampled_all_contacts_peak_normal_N": 3.84148,
+      "sampled_fixture_contact_points_total": 47173,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 13,
+      "condition": "lose_rule_off",
+      "trace_ref": "results/traces/lose_rule_off-13-0.jsonl",
+      "seconds": 243.152,
+      "raw": "rule-off-13.jsonl.gz",
+      "sha256": "e66996292adc88a5613ae3e00fd8eca51e5e835dbfca99bfc433df53b059f2bd",
+      "frames": 5067,
+      "actual_physical_press_m": 0.0077166117195094945,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.100054160976753,
+        "journal": 0.47213719316806985
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.415441,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.5597,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664934,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.624501,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.857459,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.178806,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.632308,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102021,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.750916,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000319,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009608,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174864,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.247426,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595952,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112812,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034007,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032887,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033732,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.033483,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.015993,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.078534,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005168,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075314,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740324,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740407,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.3e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000173,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.249177316929792,
+      "sampled_all_contacts_peak_normal_N": 3.33185,
+      "sampled_fixture_contact_points_total": 50923,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 14,
+      "condition": "lose_rule_off",
+      "trace_ref": "results/traces/lose_rule_off-14-0.jsonl",
+      "seconds": 219.144,
+      "raw": "rule-off-14.jsonl.gz",
+      "sha256": "1a97977ad11f0f697d1084a8d23ae7c24465c42dafc8f35d916b877b31b3cc76",
+      "frames": 4567,
+      "actual_physical_press_m": 0.007715480122705987,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.2254676329765495,
+        "journal": 0.46989665860423885
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.359672,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.619105,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.664937,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619195,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.840285,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.155003,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.626297,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102015,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748633,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.000329,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009977,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.248921,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112818,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.03352,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.018912,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.087907,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005795,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075317,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740683,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740642,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.00018,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24889996581158866,
+      "sampled_all_contacts_peak_normal_N": 3.7816,
+      "sampled_fixture_contact_points_total": 48404,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    },
+    {
+      "seed": 15,
+      "condition": "lose_rule_off",
+      "trace_ref": "results/traces/lose_rule_off-15-0.jsonl",
+      "seconds": 218.344,
+      "raw": "rule-off-15.jsonl.gz",
+      "sha256": "b6cfd4044f3e0b82573f671658ad290d4770d1bc4c2c5e5df997830dc1637292",
+      "frames": 4550,
+      "actual_physical_press_m": 0.007715479947296653,
+      "actual_contact_peak_N": {
+        "hand_fixture": 0.0,
+        "hand_tool": 3.2255747075665253,
+        "journal": 0.4698968735409755
+      },
+      "native_actuator_force": {
+        "x": {
+          "peak": 27.35967,
+          "cap": 58,
+          "pass_": true
+        },
+        "y": {
+          "peak": 37.620972,
+          "cap": 58,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 3.665124,
+          "cap": 6.5,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 13.619199,
+          "cap": 55.8,
+          "pass_": true
+        },
+        "extension": {
+          "peak": 5.840086,
+          "cap": 56.3,
+          "pass_": true
+        },
+        "wrist_yaw": {
+          "peak": 0.154984,
+          "cap": 4.5,
+          "pass_": true
+        },
+        "wrist_pitch": {
+          "peak": 0.626298,
+          "cap": 5,
+          "pass_": true
+        },
+        "wrist_roll": {
+          "peak": 0.102015,
+          "cap": 5,
+          "pass_": true
+        },
+        "gripper": {
+          "peak": 12.748633,
+          "cap": 35,
+          "pass_": true
+        },
+        "head_pan": {
+          "peak": 0.00033,
+          "cap": 4,
+          "pass_": true
+        },
+        "head_tilt": {
+          "peak": 0.009979,
+          "cap": 4,
+          "pass_": true
+        }
+      },
+      "native_joint_rate": {
+        "x": {
+          "peak": 0.174484,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "y": {
+          "peak": 0.248931,
+          "cap": 0.3,
+          "pass_": true
+        },
+        "yaw": {
+          "peak": 0.595953,
+          "cap": 0.8,
+          "pass_": true
+        },
+        "lift": {
+          "peak": 0.112818,
+          "cap": 0.15,
+          "pass_": true
+        },
+        "arm_l0": {
+          "peak": 0.034033,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l1": {
+          "peak": 0.032916,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l2": {
+          "peak": 0.033731,
+          "cap": null,
+          "pass_": null
+        },
+        "arm_l3": {
+          "peak": 0.03352,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_yaw": {
+          "peak": 0.018915,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_pitch": {
+          "peak": 0.087907,
+          "cap": null,
+          "pass_": null
+        },
+        "wrist_roll": {
+          "peak": 0.005795,
+          "cap": null,
+          "pass_": null
+        },
+        "gripper_slide": {
+          "peak": 0.075317,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_left_open": {
+          "peak": 0.740683,
+          "cap": null,
+          "pass_": null
+        },
+        "finger_right_open": {
+          "peak": 0.740642,
+          "cap": null,
+          "pass_": null
+        },
+        "head_pan": {
+          "peak": 4.1e-05,
+          "cap": null,
+          "pass_": null
+        },
+        "head_tilt": {
+          "peak": 0.000141,
+          "cap": null,
+          "pass_": null
+        }
+      },
+      "OEM_finger_travel_m": null,
+      "OEM_finger_travel_ok": null,
+      "sampled_base_speed_m_s": 0.24893093599904373,
+      "sampled_all_contacts_peak_normal_N": 3.22557,
+      "sampled_fixture_contact_points_total": 48204,
+      "sampled_non_tool_fixture_peak_normal_N": 0.0,
+      "sampled_non_tool_fixture_pairs": [],
+      "passed": true
+    }
+  ]
+}

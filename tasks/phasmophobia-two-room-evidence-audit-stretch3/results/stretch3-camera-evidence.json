@@ -1,0 +1,45 @@
+{
+  "model": "Hello Robot Stretch 3",
+  "runtime_digest": "9249919fc4",
+  "raw_sha256": "718529dc6e2c01b8f6e3a091b98aa97124133d0da259acb30434c9b8f2bb91ef",
+  "source_seed": 0,
+  "q10_selected": [
+    {
+      "frame": "pregrasp-1-1.10s-wrist.png",
+      "visible_target": "thermometer",
+      "raw_index": 368,
+      "native_camera": "wrist"
+    },
+    {
+      "frame": "pregrasp-2-1.10s-wrist.png",
+      "visible_target": "EMF meter",
+      "raw_index": 2176,
+      "native_camera": "wrist"
+    },
+    {
+      "frame": "pregrasp-3-1.10s-wrist.png",
+      "visible_target": "journal book",
+      "raw_index": 2961,
+      "native_camera": "wrist"
+    },
+    {
+      "frame": "pregrasp-4-1.10s-wrist.png",
+      "visible_target": "physical journal selector",
+      "raw_index": 4174,
+      "native_camera": "wrist"
+    }
+  ],
+  "actual_evidence_images": [
+    "evidence-head.png",
+    "evidence-wrist.png",
+    "evidence-thermometer-external.png",
+    "evidence-emf-external.png",
+    "evidence-book-external.png",
+    "selection-head.png",
+    "selection-wrist.png",
+    "selection-physical-button-external.png"
+  ],
+  "notes": "Actual raw rendering; close-ups labelled reviewer external camera. Wrist journal press visible; main head is downward-facing by native camera design. No claim that external closeup is an agent field of view.",
+  "archive": "stretch3-camera-evidence.zip",
+  "archive_sha256": "0ac3a436e018a8516cccd65a48f9908f32488f1a8c3d57f13630b5e546ac1c2a"
+}

@@ -1,0 +1,2907 @@
+{
+  "scanned_layouts": 160,
+  "declared_layouts": 16,
+  "unique_all": 160,
+  "declared_distinct_layouts": 16,
+  "declared_manifest_counts": {
+    "(0, 2, 1)": 5,
+    "(1, 2, 0)": 5,
+    "(2, 1, 0)": 2,
+    "(0, 1, 2)": 1,
+    "(1, 0, 2)": 2,
+    "(2, 0, 1)": 1
+  },
+  "declared_case_counts": {
+    "('A', 'Revenant')": 4,
+    "('B', 'Myling')": 5,
+    "('A', 'Myling')": 2,
+    "('A', 'Shade')": 1,
+    "('B', 'Shade')": 2,
+    "('B', 'Revenant')": 2
+  },
+  "min_staging_spacing_m": 0.5588000335510919,
+  "layout_problems": 0,
+  "scope": "Shared layout geometry/diversity check only, not a native physical held-out trial",
+  "layouts": [
+    {
+      "seed": 0,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        -0.0919031243638445,
+        -0.9569070227276166
+      ],
+      "minimum_staging_spacing_m": 0.569105885182534,
+      "layout_sha256": "2a94b63603d4bfc3b8bf36d414fce3fc8fb60258bca2169d75c7bea5a1156f86"
+    },
+    {
+      "seed": 1,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        -0.048986194852115666,
+        -1.050912982581612
+      ],
+      "minimum_staging_spacing_m": 0.5633174138218394,
+      "layout_sha256": "3c01418ed8540b73f5e19c6be462d892d62977f8e94a24322376ee2149ba13c6"
+    },
+    {
+      "seed": 2,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        -0.08302560096821568,
+        -0.9829002243741101
+      ],
+      "minimum_staging_spacing_m": 0.5692506428088797,
+      "layout_sha256": "73ca6b3b787cf61a9ebb47c0cfa10394ff59bbba4744be3ee5ef9f7cd81b6002"
+    },
+    {
+      "seed": 3,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        -0.026008966690384147,
+        -1.029215992280761
+      ],
+      "minimum_staging_spacing_m": 0.5627677273487005,
+      "layout_sha256": "69174ee870214655dc04dfd0760626584490aad59f539af587e496a50f1b08ea"
+    },
+    {
+      "seed": 4,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        -0.07936679315385685,
+        -1.0707883514778638
+      ],
+      "minimum_staging_spacing_m": 0.568180490870424,
+      "layout_sha256": "0eeba1ce94eb58e96ff2e8e78dc207a92e6a6c05fce5dbc87294dc6ea01db452"
+    },
+    {
+      "seed": 5,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        0.04835739785214588,
+        -0.9909612868868607
+      ],
+      "minimum_staging_spacing_m": 0.5614693159110309,
+      "layout_sha256": "5a867f1710057fb2ecbb7eb05354ca13b5655289aea2d240aae5ca508577aa1a"
+    },
+    {
+      "seed": 6,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        -0.002993074413810942,
+        -1.0976757034110685
+      ],
+      "minimum_staging_spacing_m": 0.570125737177645,
+      "layout_sha256": "2773652404cde91980bc12be263cb28d4024ff53bcf4dff4faa8dee2c8b9257d"
+    },
+    {
+      "seed": 7,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        -0.0210353007153653,
+        -1.1403427152746375
+      ],
+      "minimum_staging_spacing_m": 0.5601270127660587,
+      "layout_sha256": "3f6027e2a8030813111eace27b6da737d899f9ba5de940ceac4cd99da07b7649"
+    },
+    {
+      "seed": 8,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        0.09245900716687658,
+        -1.124733820269828
+      ],
+      "minimum_staging_spacing_m": 0.5657130066688565,
+      "layout_sha256": "5a8ddd91bb0dbf36297c0d8407b4f04c890270e3aa8b76274194926702679b83"
+    },
+    {
+      "seed": 9,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        -0.046573115678817924,
+        -1.112771009107587
+      ],
+      "minimum_staging_spacing_m": 0.5732004343628505,
+      "layout_sha256": "d3887d3ff54bfa3df206e3b0f823f30caf13ac7d7eb56edef7b810def6cfde64"
+    },
+    {
+      "seed": 10,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        -0.014222189064977075,
+        -1.0343817397731059
+      ],
+      "minimum_staging_spacing_m": 0.5681153742388014,
+      "layout_sha256": "e8c99608544fca5d1f040137f4f0dd82358994374961693ababd1be51797f04b"
+    },
+    {
+      "seed": 11,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        -0.009633535880086933,
+        -0.9789908728191483
+      ],
+      "minimum_staging_spacing_m": 0.567727899114497,
+      "layout_sha256": "a71d56a75bf32c5a92e579b3ac4f103bd170711b67394bf1275370a173f8439a"
+    },
+    {
+      "seed": 12,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        0.03149450053145106,
+        -1.0167179057750324
+      ],
+      "minimum_staging_spacing_m": 0.573162953965948,
+      "layout_sha256": "d5343278d598584dc5fd0861caede478fabff9413814944a04d0c08ed5f110db"
+    },
+    {
+      "seed": 13,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        0.03705159859290738,
+        -1.0131836163967778
+      ],
+      "minimum_staging_spacing_m": 0.5695708416913139,
+      "layout_sha256": "977be4103131c9508c9cd81496954cf66f60fcb886b3939da156bcd8f7ca6209"
+    },
+    {
+      "seed": 14,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        -0.04577695468793537,
+        -1.0988448973133922
+      ],
+      "minimum_staging_spacing_m": 0.5703256884654756,
+      "layout_sha256": "ec715d3b2344f4ca54276f9202eaf35b774eb12cec16e3c3578a2b7995d2ce71"
+    },
+    {
+      "seed": 15,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        0.00426337977646532,
+        -1.1427647111445476
+      ],
+      "minimum_staging_spacing_m": 0.5686795839280913,
+      "layout_sha256": "51d5f180601f006e4b2258366e82d81cf0b71b4656e3d05162488b4429d081af"
+    },
+    {
+      "seed": 16,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        -0.0039038668797412024,
+        -1.066609474678867
+      ],
+      "minimum_staging_spacing_m": 0.5670153213793081,
+      "layout_sha256": "5d738e4e7517cdc7200adb319f9bf37bca5dfe463b310bb612e8c44e7bf4eedf"
+    },
+    {
+      "seed": 17,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        0.06133815542373583,
+        -0.9579010451352247
+      ],
+      "minimum_staging_spacing_m": 0.5624180194123296,
+      "layout_sha256": "8663077a68a1f8131c956f632895a861bad2f488814d419c5f9495d517d4f988"
+    },
+    {
+      "seed": 18,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        0.03228610969904888,
+        -1.0830880593665
+      ],
+      "minimum_staging_spacing_m": 0.5674172054775761,
+      "layout_sha256": "27a048ca0a93b5d58a63514a3223c9d56b36e0af5992138e27c790633d14f5d4"
+    },
+    {
+      "seed": 19,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        0.056982271217422165,
+        -1.0459067685593837
+      ],
+      "minimum_staging_spacing_m": 0.568770669883055,
+      "layout_sha256": "306bcce90d9e67aac116aab7406b10460ac1eee2cb1a3569efbf45ba326d5871"
+    },
+    {
+      "seed": 20,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        -0.04803451050220462,
+        -1.0228548260788022
+      ],
+      "minimum_staging_spacing_m": 0.5615767867354867,
+      "layout_sha256": "66cb55ed217341baf7781276d4471d9fa6bad87be3342f0f933d12bb19bbd24e"
+    },
+    {
+      "seed": 21,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        0.03795338484351346,
+        -1.0230000119190559
+      ],
+      "minimum_staging_spacing_m": 0.5663736882451096,
+      "layout_sha256": "5c7a24079316ebc417e0909001345dd75f7a072c578a77076856aba6ff68a46c"
+    },
+    {
+      "seed": 22,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        -0.0952767705722349,
+        -0.9502738692654171
+      ],
+      "minimum_staging_spacing_m": 0.5686381459527423,
+      "layout_sha256": "d034d10d2a4ad48f78ab5d137dc3effa6941426cdd11f4bff912e33d8833d953"
+    },
+    {
+      "seed": 23,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        -0.09658467979427098,
+        -1.0886512168888043
+      ],
+      "minimum_staging_spacing_m": 0.5689221933807153,
+      "layout_sha256": "058921a9ed567c6a83c21ed60e7d024afb7c42e117f9069a71b7113eb76879fc"
+    },
+    {
+      "seed": 24,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        0.06795994726237467,
+        -1.1134816226090964
+      ],
+      "minimum_staging_spacing_m": 0.5687817162955688,
+      "layout_sha256": "9a844b9fd14938d25f5653a4e7a1c05fce4da456dddb58ac4a7c2718981b4d7c"
+    },
+    {
+      "seed": 25,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        -0.057190846009591324,
+        -0.9756583775509126
+      ],
+      "minimum_staging_spacing_m": 0.5720573550968198,
+      "layout_sha256": "cad3953ce6af6f4086aceba2d6c516993bc1e86826f33dd8523bfdeb9531a355"
+    },
+    {
+      "seed": 26,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        0.031897463210163485,
+        -1.0635084277380151
+      ],
+      "minimum_staging_spacing_m": 0.5717581389254831,
+      "layout_sha256": "3e9698fa5bb3a237d5a8f6e92d5781b43075fc24a56480cec7fea08d12026c66"
+    },
+    {
+      "seed": 27,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        0.04027390819373494,
+        -0.9585905994683864
+      ],
+      "minimum_staging_spacing_m": 0.5732467532166914,
+      "layout_sha256": "5351e52d584cf892d1adc92987b27e36cb032f248ceee76c20543f4c46a3f89b"
+    },
+    {
+      "seed": 28,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        0.00913110315391552,
+        -1.0075816524355927
+      ],
+      "minimum_staging_spacing_m": 0.5649013952471857,
+      "layout_sha256": "96104563e966c43e128f5c2fe041f5a7b99448c419c391a74a2d6290912ba529"
+    },
+    {
+      "seed": 29,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        -0.03083363533238903,
+        -0.9810297822866745
+      ],
+      "minimum_staging_spacing_m": 0.5662939148097359,
+      "layout_sha256": "fede74c81d2bea78229347a90460e92a9a3185bdaf3ad67a3b43d2fd0e8dde30"
+    },
+    {
+      "seed": 30,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        0.02220066790288225,
+        -1.0256247898137036
+      ],
+      "minimum_staging_spacing_m": 0.5628448580959526,
+      "layout_sha256": "b11ded225d0cfb21cc569b55a1bbd29c561b802eb5ded5cb43af75c8498f5c7c"
+    },
+    {
+      "seed": 31,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        -0.07752022778395284,
+        -1.0714325276898515
+      ],
+      "minimum_staging_spacing_m": 0.5690237604552606,
+      "layout_sha256": "dbc02ad4222b0fc90be6eeb0a2d8d0d3f472ee38f2838ff98fa9d793324fd0f5"
+    },
+    {
+      "seed": 32,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        -0.07107098653446386,
+        -1.010329206436554
+      ],
+      "minimum_staging_spacing_m": 0.5667956159914335,
+      "layout_sha256": "555a8e9ab6adeb2bc8f02398c0b652424da1593500a5e33191de9d1e123116bf"
+    },
+    {
+      "seed": 33,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        0.026446599115755698,
+        -0.9865992280233453
+      ],
+      "minimum_staging_spacing_m": 0.5669585300940286,
+      "layout_sha256": "452ec354e1a113b81bc24e15a58aeb40939a952c22912cc75fc312e47b032c20"
+    },
+    {
+      "seed": 34,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        0.017149370949972334,
+        -0.9813347589532849
+      ],
+      "minimum_staging_spacing_m": 0.5622884334324929,
+      "layout_sha256": "3892fd44f48924c1923fe66aa1f24502f97368fc374a0fc9dbcd38f924c3639d"
+    },
+    {
+      "seed": 35,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        0.05010819007713416,
+        -1.0005386541180792
+      ],
+      "minimum_staging_spacing_m": 0.5722620587421294,
+      "layout_sha256": "039aa10cd2fc37f54f80b744a866df664824a613eeacd737b794e8d17c6843d8"
+    },
+    {
+      "seed": 36,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        0.09664278331525561,
+        -0.9581504929045308
+      ],
+      "minimum_staging_spacing_m": 0.5605261326281906,
+      "layout_sha256": "3ae10d90c23918f730b13b75578e4b11bea272a0edc488d7b75f7579881d54bd"
+    },
+    {
+      "seed": 37,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        0.08706270250352674,
+        -1.0169134365887644
+      ],
+      "minimum_staging_spacing_m": 0.567678845847158,
+      "layout_sha256": "439a43dbdaca3a4a3ef8ed5c28704cd1906d680bf659031259016c7c2559068e"
+    },
+    {
+      "seed": 38,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        -0.014195803173618876,
+        -1.0051402358687422
+      ],
+      "minimum_staging_spacing_m": 0.5668420691831493,
+      "layout_sha256": "c50a24a9d7280daa59321917152ff735217badac956d548c83229229418d65ad"
+    },
+    {
+      "seed": 39,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        -0.02292041774699194,
+        -1.1109879371217777
+      ],
+      "minimum_staging_spacing_m": 0.5663095907799959,
+      "layout_sha256": "e867399713a70bbcc0e68254b2014764cde5042954dd9f2c732e5b0fc710e6ba"
+    },
+    {
+      "seed": 40,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        -0.050941969033440754,
+        -1.017088401374532
+      ],
+      "minimum_staging_spacing_m": 0.570850785275926,
+      "layout_sha256": "2d63f1af83161ed074dc2fe1375c9f76864a511fa782e2a5e8c4978075ff548a"
+    },
+    {
+      "seed": 41,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        -0.05385616273790497,
+        -1.116792655137173
+      ],
+      "minimum_staging_spacing_m": 0.5697058373408503,
+      "layout_sha256": "488c6d8317796741a94cc68f1ccba11d2d577b216717313f4ac58ad2798afef6"
+    },
+    {
+      "seed": 42,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        -0.09499784895546662,
+        -1.0949941363261761
+      ],
+      "minimum_staging_spacing_m": 0.5643877215783711,
+      "layout_sha256": "8701e0afb67cfcc5f01b058cf7ffcba833ab73277a4faad2224e62256eb80c0e"
+    },
+    {
+      "seed": 43,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        0.03924486452741055,
+        -1.1212133557209278
+      ],
+      "minimum_staging_spacing_m": 0.564799301916241,
+      "layout_sha256": "19c33a6f6a2c73921e5037a089fc9ef32b9ec863e9e60ccee54e3ed4614384d2"
+    },
+    {
+      "seed": 44,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        -0.06466687116091124,
+        -1.1049680958843706
+      ],
+      "minimum_staging_spacing_m": 0.5704805137076981,
+      "layout_sha256": "7e6595f90fcdf985b0b2671ebee7c785b5bc81b2c669d0eddee8f16870b422df"
+    },
+    {
+      "seed": 45,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        -0.00239435842981843,
+        -1.1336241315257667
+      ],
+      "minimum_staging_spacing_m": 0.5703272526881488,
+      "layout_sha256": "929853504f47daf2d684c0864deb67730d9ea2f5ab94f1b1be0f69ee33e8270a"
+    },
+    {
+      "seed": 46,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        -0.09200765700843905,
+        -1.0326195644441447
+      ],
+      "minimum_staging_spacing_m": 0.5639458823217391,
+      "layout_sha256": "28ba8e023654038473ecb8e7a47e940fa1bf2eea43148d5e84e3ef0c5b497175"
+    },
+    {
+      "seed": 47,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        -0.013962750801980395,
+        -1.0592658272820852
+      ],
+      "minimum_staging_spacing_m": 0.5643417845456089,
+      "layout_sha256": "384c4fcccc5d376e0d0437ac22abd2a515853cf98da86a8bf03dee9e9faf66a5"
+    },
+    {
+      "seed": 48,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        -0.07362170732482487,
+        -1.0076906315463952
+      ],
+      "minimum_staging_spacing_m": 0.5678849730950677,
+      "layout_sha256": "73d6e6380da4cd4c9965bb1e4dfec3d89c5a366c57d5f22ef5ee9ea33282b729"
+    },
+    {
+      "seed": 49,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        -0.017351436714348134,
+        -1.1278990532107722
+      ],
+      "minimum_staging_spacing_m": 0.564445978390742,
+      "layout_sha256": "96c2718a65b57dc3e9b0b79f517c63769772068cefebb697f1df167793d70109"
+    },
+    {
+      "seed": 50,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        -0.027180481497330752,
+        -0.9718373205624823
+      ],
+      "minimum_staging_spacing_m": 0.567270659274747,
+      "layout_sha256": "661e76fd2b1e71392d01468875d3159bc80e170784119f0003ae59cdca8152bc"
+    },
+    {
+      "seed": 51,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        -0.050784097878303826,
+        -0.9512778353223212
+      ],
+      "minimum_staging_spacing_m": 0.5717860335336362,
+      "layout_sha256": "f8cd5ecc15db2baf412e96c15069c420384a8417215eb5a4d277b6f0e84a1e4c"
+    },
+    {
+      "seed": 52,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        0.07600628245720523,
+        -1.0474825226010953
+      ],
+      "minimum_staging_spacing_m": 0.5672904033300222,
+      "layout_sha256": "b021d0cd2bd9de238d969b2a367ed259bc8866eac3a38a963746f301ec6d80a5"
+    },
+    {
+      "seed": 53,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        -0.008702556040788095,
+        -1.0077190481384162
+      ],
+      "minimum_staging_spacing_m": 0.5617064963630399,
+      "layout_sha256": "bafc0a91c62b46e873db69f9aa5547e5238876d6e4a3ac4c0bcea616d514aeb3"
+    },
+    {
+      "seed": 54,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        0.011214027252682696,
+        -1.0533955024334236
+      ],
+      "minimum_staging_spacing_m": 0.5723869122226054,
+      "layout_sha256": "3fbbb14ced2eee95bc21de0301ba0d06eef606f872929b7833434362e1f6b885"
+    },
+    {
+      "seed": 55,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        -0.07000578940080292,
+        -1.0021259258647441
+      ],
+      "minimum_staging_spacing_m": 0.5652795705843596,
+      "layout_sha256": "28d287b8793f4504ccacdb87d623823597656de70355a3bf02981f7fd07bcc1d"
+    },
+    {
+      "seed": 56,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        -0.005265622357871272,
+        -1.045344104914157
+      ],
+      "minimum_staging_spacing_m": 0.5609187010351143,
+      "layout_sha256": "1f908c447173ac39deed473b01c9062795907fc64746d66829c5a9896c9e0244"
+    },
+    {
+      "seed": 57,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        0.017937290080330764,
+        -1.1461378377305627
+      ],
+      "minimum_staging_spacing_m": 0.5689277150611876,
+      "layout_sha256": "f9f1ff7a6a504f099c24d88b9c1699ea692e0f15fb6aefc485e639e31e2fcb7b"
+    },
+    {
+      "seed": 58,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        -0.058855200203783986,
+        -1.021606126453773
+      ],
+      "minimum_staging_spacing_m": 0.5737684020222722,
+      "layout_sha256": "4ec4bea786f8346738778c079957931c84107ab3a7c7786d63375c2d77783c99"
+    },
+    {
+      "seed": 59,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        0.08652805931946955,
+        -0.9608512782163741
+      ],
+      "minimum_staging_spacing_m": 0.5680378548984231,
+      "layout_sha256": "c8b91c88b56fdb937874c5764f4a8b67767fb289fecf4916bfe8c1139106ab72"
+    },
+    {
+      "seed": 60,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        0.015591575435007846,
+        -1.096876392916365
+      ],
+      "minimum_staging_spacing_m": 0.5695729001028194,
+      "layout_sha256": "529e656f0dee5dd8c48ef4329875ff8d04bc9d932c8479cc96c03f29414c4423"
+    },
+    {
+      "seed": 61,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        0.011338346029479834,
+        -0.9880514489009447
+      ],
+      "minimum_staging_spacing_m": 0.5690417861709578,
+      "layout_sha256": "17da38214d292a78f3cb61b2394c893b8bf11528259425007983fd19c8bd694c"
+    },
+    {
+      "seed": 62,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        -0.08696914468611938,
+        -0.987044441345172
+      ],
+      "minimum_staging_spacing_m": 0.5680607802577075,
+      "layout_sha256": "5e214c3d3577d3b6276585ee8155fcb91d25a05b18df526e7168f4e79c877b0c"
+    },
+    {
+      "seed": 63,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        -0.04118230353222292,
+        -0.9681142251894899
+      ],
+      "minimum_staging_spacing_m": 0.5698668991765232,
+      "layout_sha256": "fb691d82d3ec9a183a75c368f91618d8fe8fa0bbcbd23c05610e893c14fa2c0f"
+    },
+    {
+      "seed": 64,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        0.026043810863777023,
+        -1.0692078060863055
+      ],
+      "minimum_staging_spacing_m": 0.5711908475376803,
+      "layout_sha256": "550f581d528bdf096ed484483f14ad666ed5c53d76caa5896226678e18129f52"
+    },
+    {
+      "seed": 65,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        -0.0424599654760373,
+        -0.9810575318039247
+      ],
+      "minimum_staging_spacing_m": 0.5677231356625055,
+      "layout_sha256": "1dfa6a2d622dcf589a31aedf393094feba9c43fdf5a89855994b1cb91c7dfca5"
+    },
+    {
+      "seed": 66,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        -0.013082449251731812,
+        -1.1007500457958077
+      ],
+      "minimum_staging_spacing_m": 0.5736672384307101,
+      "layout_sha256": "9c7ff675f498e112117621859acee4a4add8b56fc791c93a9083066880f726f2"
+    },
+    {
+      "seed": 67,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        0.05320014716444285,
+        -0.9555812664812249
+      ],
+      "minimum_staging_spacing_m": 0.5650069284927904,
+      "layout_sha256": "dab8f566d6f5e677deec982e61cac51b7785ed3700646321101426c64d0a2436"
+    },
+    {
+      "seed": 68,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        0.0881607766294431,
+        -1.0005193206291676
+      ],
+      "minimum_staging_spacing_m": 0.5738600752838049,
+      "layout_sha256": "4554d9e11294569eacd19852c115705bed0b18fd28821fb19bbe96f3ee1f6799"
+    },
+    {
+      "seed": 69,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        -0.08083253830463917,
+        -1.1166170387466614
+      ],
+      "minimum_staging_spacing_m": 0.5655179990211023,
+      "layout_sha256": "bc8f16e07991d1962d53232141a13cc3bc41878390ba84da3aa4771b567948e7"
+    },
+    {
+      "seed": 70,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        0.04060984769379178,
+        -1.0599875105375667
+      ],
+      "minimum_staging_spacing_m": 0.5699585731134503,
+      "layout_sha256": "113ccef2aca142e73f7b4bc68cd214e1b0729654936b703ac6829c70adcf22d2"
+    },
+    {
+      "seed": 71,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        -0.04701380732229683,
+        -1.1190429094103598
+      ],
+      "minimum_staging_spacing_m": 0.5699328666319914,
+      "layout_sha256": "46ece3535e3e32e929a36d286196b48a80b40ba723960f0151a6477761fcb847"
+    },
+    {
+      "seed": 72,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        -0.031203169079243573,
+        -1.0412051415148533
+      ],
+      "minimum_staging_spacing_m": 0.568318016390073,
+      "layout_sha256": "caee1d06be985d993b20c6015e28cac35a36c9a366e1eb637022fdf2eee9bd28"
+    },
+    {
+      "seed": 73,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        0.00042808872494692896,
+        -1.0371704367054464
+      ],
+      "minimum_staging_spacing_m": 0.5651171297095875,
+      "layout_sha256": "9085a2c65a5727395c2138219718c89822ec7e32abcf795250293306fa50551d"
+    },
+    {
+      "seed": 74,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        -0.03614564222005748,
+        -0.9900018240375501
+      ],
+      "minimum_staging_spacing_m": 0.5611670658695931,
+      "layout_sha256": "813193380bfd16c5effb5bf2e67a541796a756e429ec4f312dd7115539667098"
+    },
+    {
+      "seed": 75,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        -0.009128615198084056,
+        -1.0042402986174417
+      ],
+      "minimum_staging_spacing_m": 0.5692528701973053,
+      "layout_sha256": "42eeb1c780f69e2e5f8453af3ac39f544482627c32fdc62547ec60d961b3f2ae"
+    },
+    {
+      "seed": 76,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        0.09003708718663839,
+        -1.1099907071760065
+      ],
+      "minimum_staging_spacing_m": 0.5685994428714252,
+      "layout_sha256": "6d115b769638f5a8a54eed29f847114d5d66a557934499a9a06c4ee14bc8b14b"
+    },
+    {
+      "seed": 77,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        -0.06053713524268045,
+        -1.1113739642164768
+      ],
+      "minimum_staging_spacing_m": 0.5647196012995045,
+      "layout_sha256": "88e51f9a4ed2c7ebdeb4ac3b1bbd2a464021ae16c49f5981828c7f8f8b76bf49"
+    },
+    {
+      "seed": 78,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        -0.03995740722955121,
+        -1.0170388836705355
+      ],
+      "minimum_staging_spacing_m": 0.5669423645145215,
+      "layout_sha256": "4eb93a2b4e366836420e6b5a6debd27598e45eb440016450da904d549bc233dc"
+    },
+    {
+      "seed": 79,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        -0.03009774894139701,
+        -1.1174128335104727
+      ],
+      "minimum_staging_spacing_m": 0.565903187436056,
+      "layout_sha256": "2e9925daa694a4e95405db06ef434acbcd82f58aa8bee0f1315407caf6105ac7"
+    },
+    {
+      "seed": 80,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        0.008381318894888315,
+        -1.008373931254598
+      ],
+      "minimum_staging_spacing_m": 0.5700836257117953,
+      "layout_sha256": "cf83b4a85d14414ad7dc557af3a146e162f79a0f0c8de1542c0eea0914aae713"
+    },
+    {
+      "seed": 81,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        -0.032382438245459166,
+        -1.0436937490340756
+      ],
+      "minimum_staging_spacing_m": 0.5619859804583176,
+      "layout_sha256": "19259b14cca6922149736c1a38bde090305277f5d396c86613c8b5dc01038d7a"
+    },
+    {
+      "seed": 82,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        0.09668483213350199,
+        -1.091574354516195
+      ],
+      "minimum_staging_spacing_m": 0.5673040920862036,
+      "layout_sha256": "d05026cc0cadbb8146a5f2e457dbe7fad67c18e1b4ff11577b1e406d100a0bbe"
+    },
+    {
+      "seed": 83,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        -0.08226115535480943,
+        -1.0743155925953398
+      ],
+      "minimum_staging_spacing_m": 0.5659116864168503,
+      "layout_sha256": "924f8c80cf7cedce1d910b5c947ca3de47fca68be114d69f92908380baaa7974"
+    },
+    {
+      "seed": 84,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        0.08281235810354926,
+        -1.1425340108735353
+      ],
+      "minimum_staging_spacing_m": 0.560446991875055,
+      "layout_sha256": "acacf867300bbd2a5bb68397a38ecdf6b5571cccdf648a97c68a310358798a12"
+    },
+    {
+      "seed": 85,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        -0.035825412116679736,
+        -0.9608937052010347
+      ],
+      "minimum_staging_spacing_m": 0.5648601236734471,
+      "layout_sha256": "42ce14690901085b1f3a11faefa075ba02ea15f596a6c951e057669121fdb16a"
+    },
+    {
+      "seed": 86,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        0.04863114656808695,
+        -0.996267835692048
+      ],
+      "minimum_staging_spacing_m": 0.5697876533206837,
+      "layout_sha256": "d9f722ac09ff7516809206d31b7aef1e2683b3e9331cac2ae642a07e521bfa2d"
+    },
+    {
+      "seed": 87,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        0.07502506202326337,
+        -0.9873541779211957
+      ],
+      "minimum_staging_spacing_m": 0.5694392499411429,
+      "layout_sha256": "a4ade44812d89f8e7f5265a7db22bf58eaf00ec4608ff8403f4fc71b38208eb2"
+    },
+    {
+      "seed": 88,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        -0.03343838765853746,
+        -1.1130038341499309
+      ],
+      "minimum_staging_spacing_m": 0.5648752695398783,
+      "layout_sha256": "0d903676ae3506d53fa0a665a9f955fa777c45f94c4a24e65b7331ed8359925a"
+    },
+    {
+      "seed": 89,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        -0.07188265123325342,
+        -0.9795427917470343
+      ],
+      "minimum_staging_spacing_m": 0.5673264719076403,
+      "layout_sha256": "f29d27dda024dacf5dca2e5a19662a760397c805c2061ea250936076d145ad54"
+    },
+    {
+      "seed": 90,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        -0.0037942742415070646,
+        -1.0350790059773187
+      ],
+      "minimum_staging_spacing_m": 0.5663001979483082,
+      "layout_sha256": "2d1bb690ff7586ac0942e264d43c51442b57393450a1afcf0d0e2740f0f6747a"
+    },
+    {
+      "seed": 91,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        0.09350152564616732,
+        -1.0142945451120144
+      ],
+      "minimum_staging_spacing_m": 0.567794497072265,
+      "layout_sha256": "487facb743b22a11875328987df4d974cc3c8d5bb73cdf0b5811b456a00d63a5"
+    },
+    {
+      "seed": 92,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        0.06015631527261586,
+        -0.9566246436873777
+      ],
+      "minimum_staging_spacing_m": 0.5659532310468162,
+      "layout_sha256": "27563ccc8d5ec8ff98be1af663e3f98cff612668ccd2a30b37b043cd30fc6a5a"
+    },
+    {
+      "seed": 93,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        0.076626858284498,
+        -1.1316382611462772
+      ],
+      "minimum_staging_spacing_m": 0.5723186869754092,
+      "layout_sha256": "598cf56778fd833079c7a986639c7a4810ac63c04bec6f8358b53e6a8f4d0489"
+    },
+    {
+      "seed": 94,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        -0.07517621990476892,
+        -1.0939812774919055
+      ],
+      "minimum_staging_spacing_m": 0.5685843760763489,
+      "layout_sha256": "2d25588e01269dfce900212cf5bdcf7d4816e566f73c36158a01deb64551ebd5"
+    },
+    {
+      "seed": 95,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        0.08939291759427459,
+        -1.1442626951046282
+      ],
+      "minimum_staging_spacing_m": 0.5690080430102635,
+      "layout_sha256": "f7c44870a062988e12d75e57105cd22fd3c36d03c27984128a95a3d6227129f8"
+    },
+    {
+      "seed": 96,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        0.08152502726521876,
+        -1.0707946763571157
+      ],
+      "minimum_staging_spacing_m": 0.5665553051929758,
+      "layout_sha256": "956198cebc899a3399c1bad19a24eb45d78907351891aca4746be4aa0f6fb591"
+    },
+    {
+      "seed": 97,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        0.06121546029321617,
+        -1.0755880297467866
+      ],
+      "minimum_staging_spacing_m": 0.5671455561120866,
+      "layout_sha256": "51cc55b3504e4c77fdcb8b7e5c53a9f07932b81b89dbfb1ba22aeb841ed4c0e9"
+    },
+    {
+      "seed": 98,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        -0.029524270567041835,
+        -1.1382550374091345
+      ],
+      "minimum_staging_spacing_m": 0.5620414087530907,
+      "layout_sha256": "8cf0ea9fe62b3b0020e15145bb2574cdd8dc6ff35fa30693d5a8d85b7c621dc1"
+    },
+    {
+      "seed": 99,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        -0.05998491108501092,
+        -1.1142395358826775
+      ],
+      "minimum_staging_spacing_m": 0.5654782824003121,
+      "layout_sha256": "c269f5fcb6c9357931e5bc0f52ef639553748f10a4b6d5192ae8c1ad1449ce4a"
+    },
+    {
+      "seed": 100,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        -0.009014599097195736,
+        -0.9958432388681956
+      ],
+      "minimum_staging_spacing_m": 0.5613624788285762,
+      "layout_sha256": "e9895be65f3a529e8bf05ebdba9e83685a7d1dcde9476861a5f582b1a7925e47"
+    },
+    {
+      "seed": 101,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        0.08167559648342596,
+        -1.0421545789778586
+      ],
+      "minimum_staging_spacing_m": 0.5686161212360344,
+      "layout_sha256": "e50e802116a90c54cce065e2e524cff9465fb7da241e5224ce34af37c28b9c0e"
+    },
+    {
+      "seed": 102,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        -0.06606283552286657,
+        -1.0074986105249586
+      ],
+      "minimum_staging_spacing_m": 0.5695953403144313,
+      "layout_sha256": "1d5b5d9ad48e38e9ce3293d2f3dc83d2174f78ac9b00fe91028e121e712fe339"
+    },
+    {
+      "seed": 103,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        0.08684163051671837,
+        -1.0107055459396748
+      ],
+      "minimum_staging_spacing_m": 0.5666701761502997,
+      "layout_sha256": "19f6b7c520a9983d76a4fb24e35f5a33a226652a9a279291b8a82e576ae2353b"
+    },
+    {
+      "seed": 104,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        0.04638105894733677,
+        -1.1044755184784096
+      ],
+      "minimum_staging_spacing_m": 0.5616551280651858,
+      "layout_sha256": "6f86748fc8d5fae3760f7d0a4650eeebacd14ecb574b465edc25984580ae6faf"
+    },
+    {
+      "seed": 105,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        0.016144513772016242,
+        -1.1283144653564878
+      ],
+      "minimum_staging_spacing_m": 0.5672528514797174,
+      "layout_sha256": "de88a0b1f9b6beed581df1294a250f1f9545b13ef5a55ee3d32503d92bae70eb"
+    },
+    {
+      "seed": 106,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        -0.09664726472586958,
+        -0.9615873537557115
+      ],
+      "minimum_staging_spacing_m": 0.5720354708199763,
+      "layout_sha256": "b28ef28ba05ba0e41cae64e1be59d2410e147d3956768d5f96c1a468fb349f04"
+    },
+    {
+      "seed": 107,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        -0.0034959528398536277,
+        -1.0882032320544763
+      ],
+      "minimum_staging_spacing_m": 0.561050382220372,
+      "layout_sha256": "ee568159ff1279f51ec103abf94a4575b6fb6dc500cfbe739fbab56a55e34d60"
+    },
+    {
+      "seed": 108,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        0.07608812847998422,
+        -1.0729815502043445
+      ],
+      "minimum_staging_spacing_m": 0.570230716979447,
+      "layout_sha256": "7a7145d5b447db82c9d963cd17c864b169b3281fcffa3c7ce21d0e9900d983e8"
+    },
+    {
+      "seed": 109,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        -0.008144205138022026,
+        -1.040553851339573
+      ],
+      "minimum_staging_spacing_m": 0.5707896184414228,
+      "layout_sha256": "1ea0f25d029c6c3b4267f7a554ab0391bfdfacfec44a3e688cb18c9970596b1a"
+    },
+    {
+      "seed": 110,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        -0.017708726999072333,
+        -1.0072972561812041
+      ],
+      "minimum_staging_spacing_m": 0.5653848587331592,
+      "layout_sha256": "3ed7f068219242179816a4fed303a410a75db804f3069645c9f5e8043edda625"
+    },
+    {
+      "seed": 111,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        -0.0012160566535460438,
+        -1.070482569311602
+      ],
+      "minimum_staging_spacing_m": 0.5729855312982766,
+      "layout_sha256": "09a66e55c829b021fb6e9429c32ee367a93b5fc64697d60e94c078fe28427020"
+    },
+    {
+      "seed": 112,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        0.03988864044096088,
+        -0.9695474812076271
+      ],
+      "minimum_staging_spacing_m": 0.5735311734528551,
+      "layout_sha256": "1afbeabb42fa8221e0dcc6e098823796ff7706feb5f6a8ee80f4fb4ff4e4f3ff"
+    },
+    {
+      "seed": 113,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        -0.09642521965745053,
+        -1.0400127301397168
+      ],
+      "minimum_staging_spacing_m": 0.5630722514023457,
+      "layout_sha256": "5e1417fe2a3cca020dfb9d1ab445ab67b3456e7afb378a98972a32aedea5f894"
+    },
+    {
+      "seed": 114,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        -0.03272989442061472,
+        -0.957407605285236
+      ],
+      "minimum_staging_spacing_m": 0.5706121046256774,
+      "layout_sha256": "8e72a88bc46ce6dd0496d57f05bd971ba5f4c0cf4e00ed4d0af798d090b8485c"
+    },
+    {
+      "seed": 115,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        0.05547680573668873,
+        -1.042532174121975
+      ],
+      "minimum_staging_spacing_m": 0.5630339879514027,
+      "layout_sha256": "2d92c3f19f395fe92be5980987b770eb863ba7732ee3feb9362bc0c77eed0828"
+    },
+    {
+      "seed": 116,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        -0.09825400597923153,
+        -1.0207467718117917
+      ],
+      "minimum_staging_spacing_m": 0.5671884517340015,
+      "layout_sha256": "f7a4fc79fca6379226408b01ed88bcc6a0cf0fc4fe77f02dcc5e27b8e9924b75"
+    },
+    {
+      "seed": 117,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        -0.06711951015921519,
+        -1.0700303378059108
+      ],
+      "minimum_staging_spacing_m": 0.5678767274639961,
+      "layout_sha256": "8431ebd55b0edd77943093537bccfa229afbb0630aefb38055a38a3838d69c8b"
+    },
+    {
+      "seed": 118,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        -0.037565870435512516,
+        -1.0094760442342265
+      ],
+      "minimum_staging_spacing_m": 0.5701000144736291,
+      "layout_sha256": "3d0acac7e3d68dd671d6ca13c89d38dfb1706b6334ec5f73b24f07d5508f09d4"
+    },
+    {
+      "seed": 119,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        0.04770460692657391,
+        -0.9636927343329109
+      ],
+      "minimum_staging_spacing_m": 0.5622512497518952,
+      "layout_sha256": "c15c3d7672a0d20bb51ea06e2f62879e16610fef0623b752c81ed8aa13fd1693"
+    },
+    {
+      "seed": 120,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        -0.06227036573692484,
+        -0.9594160945785446
+      ],
+      "minimum_staging_spacing_m": 0.5640271744208375,
+      "layout_sha256": "7b0b9dd3bcb39aa4e6e6e20985d1e18d3488a2cf49c78d5a3fe846a3320cc783"
+    },
+    {
+      "seed": 121,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        0.016761617173790433,
+        -1.0704497015093046
+      ],
+      "minimum_staging_spacing_m": 0.5689300197434884,
+      "layout_sha256": "c571710e22e27c0aecf8451114a9bb5eadd5109e2e7393e63644cafe1abf9831"
+    },
+    {
+      "seed": 122,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        0.019399617421515816,
+        -1.0895403624928859
+      ],
+      "minimum_staging_spacing_m": 0.5667428961689868,
+      "layout_sha256": "4a091ff9186262a7fada79782e7f1d17cc600e0d75474ad0d2ab473d63b4536b"
+    },
+    {
+      "seed": 123,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        -0.08256266449547355,
+        -1.0685516472659204
+      ],
+      "minimum_staging_spacing_m": 0.565620465504398,
+      "layout_sha256": "992d4eb01a6eb65e7014ff49c58dd6cbee5f1e636de2631ad554ad803d645400"
+    },
+    {
+      "seed": 124,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        -0.06458410181494885,
+        -0.9569019763778328
+      ],
+      "minimum_staging_spacing_m": 0.5625484219852368,
+      "layout_sha256": "00852b1b3b2cdb4797c1be2bcb43276c1ef85002ade6e87c1fe83f389763d975"
+    },
+    {
+      "seed": 125,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        0.0656860333801012,
+        -1.030269000975876
+      ],
+      "minimum_staging_spacing_m": 0.5672523466743876,
+      "layout_sha256": "6ef2afab89b016e66e6e7b3745220f136b241cf9629476f3acc5d95666e63ae7"
+    },
+    {
+      "seed": 126,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        0.015612778954917195,
+        -1.0587305497415473
+      ],
+      "minimum_staging_spacing_m": 0.5662250080874753,
+      "layout_sha256": "cd8bb98d02ec09edbb08883746a88215347f007aa09593d85bc71666d59facfb"
+    },
+    {
+      "seed": 127,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        -0.09528665985191445,
+        -1.0963580013213683
+      ],
+      "minimum_staging_spacing_m": 0.5641503077880987,
+      "layout_sha256": "b592dd531022ba6918c524516f3ab52ddcb1be86e84b335833fa17cf3be9d63b"
+    },
+    {
+      "seed": 128,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        0.002302265709602236,
+        -1.1231915690255199
+      ],
+      "minimum_staging_spacing_m": 0.5712013060339349,
+      "layout_sha256": "051e14884649967042233686f28dd900b3359279f55b37ba0c1e0267d481d58a"
+    },
+    {
+      "seed": 129,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        -0.09076530950610438,
+        -0.9675140769953089
+      ],
+      "minimum_staging_spacing_m": 0.5681096007974302,
+      "layout_sha256": "824debd79a1916874d6b83f3818a6f5578b09a457d90a61e87f2ae3a61770185"
+    },
+    {
+      "seed": 130,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        -0.04533566268605527,
+        -1.0018402641114625
+      ],
+      "minimum_staging_spacing_m": 0.5651664639260708,
+      "layout_sha256": "7e856e66bd4fdff3564f3597a4edf76df85dff09054ddb24681d75956462bd7d"
+    },
+    {
+      "seed": 131,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        0.05397366361021802,
+        -1.1324825936661662
+      ],
+      "minimum_staging_spacing_m": 0.5670348825983744,
+      "layout_sha256": "f1afb5a3f46fa18a3c74c6cdd663828033d3de5ec20880f52019ca5ba7f08aee"
+    },
+    {
+      "seed": 132,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        -0.018455579784139295,
+        -0.9704483133986758
+      ],
+      "minimum_staging_spacing_m": 0.5588000335510919,
+      "layout_sha256": "bd99acb0232ce5f533abffa94c3796ee2a8bd46d8675382bc4dbc0033964568b"
+    },
+    {
+      "seed": 133,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        -0.0035292173589341613,
+        -0.9962094655400666
+      ],
+      "minimum_staging_spacing_m": 0.5733928337529454,
+      "layout_sha256": "25886753b69cc0b457f3aff7d47766ce62fcf23ff3cbcac6f53447c48eb66a74"
+    },
+    {
+      "seed": 134,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        0.045160979008495,
+        -1.0385558815135927
+      ],
+      "minimum_staging_spacing_m": 0.5702371580078304,
+      "layout_sha256": "c225e9ec9ba3ff018a556aaf696fca3997ae265c173bc76875524eece69693b1"
+    },
+    {
+      "seed": 135,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        0.02509374267354275,
+        -1.033445186501249
+      ],
+      "minimum_staging_spacing_m": 0.5635561131220754,
+      "layout_sha256": "ff3484ec7a38a15fc7544e27978e8a686bab28c23dc396d7c005080d0f9a4520"
+    },
+    {
+      "seed": 136,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        0.005618704945900263,
+        -1.0633687160981389
+      ],
+      "minimum_staging_spacing_m": 0.5726113676575714,
+      "layout_sha256": "43354bd73c15675180320608e06e3c63aa6cf2ccb4bbc3942626ada521f45795"
+    },
+    {
+      "seed": 137,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Shade"
+      ],
+      "base": [
+        -0.017980975917508468,
+        -0.9519490566962305
+      ],
+      "minimum_staging_spacing_m": 0.5707515528923134,
+      "layout_sha256": "df996c94d7102ccf47e5c91b8d90b521d3a67b4d65d2c614357b76e114e56200"
+    },
+    {
+      "seed": 138,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        -0.009978742976617938,
+        -1.010367010084561
+      ],
+      "minimum_staging_spacing_m": 0.5614054475115593,
+      "layout_sha256": "b68acdf1407bf268fb069937bd80b83a6d331c46cbddacca3c829c90e0ea8a37"
+    },
+    {
+      "seed": 139,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        0.049769876747765035,
+        -1.0405655369049496
+      ],
+      "minimum_staging_spacing_m": 0.5635361819752298,
+      "layout_sha256": "272cf18b7ccfff97baf7f8b4a4d2c26f9f59a1d2aea513fb6e00aa2924a86f7b"
+    },
+    {
+      "seed": 140,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        -0.0466251849856997,
+        -1.0436569158259066
+      ],
+      "minimum_staging_spacing_m": 0.5636057274917827,
+      "layout_sha256": "b054c483b25b470f30630c42692e0040783b81f453ee4aa53e3fddda80fc2011"
+    },
+    {
+      "seed": 141,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        0.016069128787678105,
+        -1.0549962815979623
+      ],
+      "minimum_staging_spacing_m": 0.5722749710548538,
+      "layout_sha256": "c1a63fa2fa18e6f19230f7c933765211e0ea009e6166677c2fac14f1b581d7f7"
+    },
+    {
+      "seed": 142,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        -0.06693104135091038,
+        -1.0928941736439919
+      ],
+      "minimum_staging_spacing_m": 0.5640058440528697,
+      "layout_sha256": "386f4b919dc3ebd8fb63c6b7df9b63ee11d6bd2c47d145e8711690878d407cf3"
+    },
+    {
+      "seed": 143,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        -0.09682217057633619,
+        -1.1216685604385737
+      ],
+      "minimum_staging_spacing_m": 0.5666189194099402,
+      "layout_sha256": "5479e0f65288f6d5c5fece0ae0f23984b399e7216d42e27550ba2904ef48e8e3"
+    },
+    {
+      "seed": 144,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Myling"
+      ],
+      "base": [
+        -0.009120939550533641,
+        -0.961030727854702
+      ],
+      "minimum_staging_spacing_m": 0.5652318315182164,
+      "layout_sha256": "0d4635df214bf587ba5b9591283770a0794adf39fe6b88251030803ae1b221ac"
+    },
+    {
+      "seed": 145,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        -0.01172806467939247,
+        -1.017211514233311
+      ],
+      "minimum_staging_spacing_m": 0.5681682099647474,
+      "layout_sha256": "eb976e84cebeef7f097b08e975c2c363ec402dc82163cf2a2acc6bc81811ab19"
+    },
+    {
+      "seed": 146,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        0.024664301169144004,
+        -0.9954774606117092
+      ],
+      "minimum_staging_spacing_m": 0.567460692124817,
+      "layout_sha256": "2e8d354e9014597a1e2e462681aedf795c92ba2fd1dd7f0ff245d9a1b4e5c66a"
+    },
+    {
+      "seed": 147,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        0.08539849213488121,
+        -1.071143347860132
+      ],
+      "minimum_staging_spacing_m": 0.5713235423683588,
+      "layout_sha256": "3874c2ae529d1d8ebf803721759b8d86c6b11e80d7020c98afa14bcb7c379278"
+    },
+    {
+      "seed": 148,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        0.07207742583622076,
+        -1.0688242554992666
+      ],
+      "minimum_staging_spacing_m": 0.5742671467220948,
+      "layout_sha256": "284eeffbb6c255d925066319dd23f63c08ce213abbf7243bbe99a94f7197696d"
+    },
+    {
+      "seed": 149,
+      "manifest": [
+        1,
+        2,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        -0.04965585115967178,
+        -1.1222545085319857
+      ],
+      "minimum_staging_spacing_m": 0.56518643355529,
+      "layout_sha256": "f234fb9b2b6bef599e21a287d16a307867ef098b614f30515e40183d85d723ad"
+    },
+    {
+      "seed": 150,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Myling"
+      ],
+      "base": [
+        -0.06242631788932305,
+        -1.0892282056626694
+      ],
+      "minimum_staging_spacing_m": 0.5699603712092873,
+      "layout_sha256": "4157c80b43fa5c1a99ea9f4a08b2de505b8cc71efd35f645f9447be420c61ca6"
+    },
+    {
+      "seed": 151,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        0.06919626425451378,
+        -0.9598428655981214
+      ],
+      "minimum_staging_spacing_m": 0.5645342857209246,
+      "layout_sha256": "9af8accc4babf57e4b93bd6a160b9f5ce6de0049d77c77d4e00830537e699137"
+    },
+    {
+      "seed": 152,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        -0.023620496732584637,
+        -1.1099644038105327
+      ],
+      "minimum_staging_spacing_m": 0.5711762835024717,
+      "layout_sha256": "ae3ded5b6c4e5163677944bf561b4ea835249d2c3b5bac73a1cf6c6633c31110"
+    },
+    {
+      "seed": 153,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        -0.09252452364562391,
+        -1.0092822166509194
+      ],
+      "minimum_staging_spacing_m": 0.5684363359589221,
+      "layout_sha256": "5b816c4e3e87d247dca4673e9151ae4587173408cfb6da26da7f86511496db4c"
+    },
+    {
+      "seed": 154,
+      "manifest": [
+        2,
+        1,
+        0
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Shade"
+      ],
+      "base": [
+        -0.0027173447148005347,
+        -1.108445452982598
+      ],
+      "minimum_staging_spacing_m": 0.5641426169489921,
+      "layout_sha256": "3b9e6d40966b1446401d759307a1b616d79c6112b96de0db95605f4624d338c9"
+    },
+    {
+      "seed": 155,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        0.0966042752361845,
+        -0.9949552670998629
+      ],
+      "minimum_staging_spacing_m": 0.5653803121797273,
+      "layout_sha256": "eaf7cc0bbc0179bc1d9bbd531afd3db74748304fc9f0982eb573a8e79f6565f3"
+    },
+    {
+      "seed": 156,
+      "manifest": [
+        0,
+        2,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        0.07778944185418182,
+        -1.1005072224624
+      ],
+      "minimum_staging_spacing_m": 0.5657168368250254,
+      "layout_sha256": "7833e6609c5a332920aa89cda2f520f7f95a61987db88aca682cb3d04fc4c202"
+    },
+    {
+      "seed": 157,
+      "manifest": [
+        0,
+        1,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        -0.05503991371302615,
+        -1.1467157482658428
+      ],
+      "minimum_staging_spacing_m": 0.5683293865814678,
+      "layout_sha256": "3e3ea0a4eaf9fb818cb37b212f7455b5f1e7136a5550dc083dc661430e1abb83"
+    },
+    {
+      "seed": 158,
+      "manifest": [
+        1,
+        0,
+        2
+      ],
+      "hidden_case_for_diversity": [
+        "B",
+        "Revenant"
+      ],
+      "base": [
+        0.0868722406559844,
+        -1.129517944067172
+      ],
+      "minimum_staging_spacing_m": 0.5631869606742934,
+      "layout_sha256": "6815c00df712e87d8672dee2b627e66005a3cfaff80e6bb43a6ac38f7b95a8b1"
+    },
+    {
+      "seed": 159,
+      "manifest": [
+        2,
+        0,
+        1
+      ],
+      "hidden_case_for_diversity": [
+        "A",
+        "Revenant"
+      ],
+      "base": [
+        0.03450747646195537,
+        -1.1011356688782168
+      ],
+      "minimum_staging_spacing_m": 0.5618484422946594,
+      "layout_sha256": "1baddf1a0d49d8716a1c693d4b96c475d73e09acbdf76b62179873e9f0914e18"
+    }
+  ]
+}

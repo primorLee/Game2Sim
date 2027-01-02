@@ -1,0 +1,18 @@
+{
+  "video_sha256": "2dd18e5980cc5b78a22a838fe8266808bb0bdaee39afc85a22585e998ed19c4e",
+  "frame_manifest_sha256": "a8becf2a957041f7c3559268bc21d0c4800b3e2aab9b6d7ad8fa1b9af807dbea",
+  "remote_audit_sha256": "d80147c41efb033cb324db397e940cdc46a386acb64d7659905dfc2b3f4568c9",
+  "raw_sha256": "718529dc6e2c01b8f6e3a091b98aa97124133d0da259acb30434c9b8f2bb91ef",
+  "actual_decoded_frames": 895,
+  "independent_expected_frame_count": 895,
+  "exact_packet_timeline": true,
+  "width": 1280,
+  "height": 720,
+  "duration_s": 68.82,
+  "native_recheck_count": 5,
+  "decoded_hud_check_count": 5,
+  "max_decoded_hud_mae": 1.9590339660644531,
+  "terminal_raw_score": 100,
+  "remote_report_expected_frame_count": 3,
+  "report_field_note": "Remote verifier asserted exact decoded timeline before reusing Python variable `expected` for the three native camera hash keys; its summary expected_frame_count was 3 (dict length), not the actual expected packet count. This independent ffprobe receipt reconstructs and verifies expected count895; remote actual count895 and timeline assertion both valid."
+}

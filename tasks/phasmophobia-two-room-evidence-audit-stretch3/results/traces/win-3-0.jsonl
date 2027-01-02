@@ -1,0 +1,102 @@
+{"t": 0.0, "event": "action", "action": "lift"}
+{"t": 0.552, "event": "action", "action": "drive"}
+{"t": 1.88, "event": "action", "action": "drive"}
+{"t": 6.768, "event": "action", "action": "drive"}
+{"t": 12.448, "event": "action", "action": "reach"}
+{"t": 14.656, "event": "action", "action": "reach"}
+{"t": 16.336, "event": "action", "action": "grasp"}
+{"t": 16.768, "event": "grip_contact", "instrument": "thermometer"}
+{"t": 16.992, "event": "action", "action": "lift"}
+{"t": 19.2, "event": "action", "action": "lift"}
+{"t": 20.88, "event": "action", "action": "lift"}
+{"t": 21.432, "event": "action", "action": "drive"}
+{"t": 27.784, "event": "action", "action": "reach"}
+{"t": 29.464, "event": "action", "action": "scan"}
+{"t": 30.376, "event": "survey_sample", "room": "A", "celsius": 6.34, "scored_subgoal": true}
+{"t": 30.984, "event": "action", "action": "scan"}
+{"t": 31.536, "event": "action", "action": "lift"}
+{"t": 33.056, "event": "action", "action": "lift"}
+{"t": 34.736, "event": "action", "action": "lift"}
+{"t": 35.288, "event": "action", "action": "drive"}
+{"t": 40.912, "event": "action", "action": "drive"}
+{"t": 47.672, "event": "action", "action": "drive"}
+{"t": 53.296, "event": "action", "action": "reach"}
+{"t": 54.976, "event": "action", "action": "scan"}
+{"t": 55.888, "event": "survey_sample", "room": "B", "celsius": 17.24, "scored_subgoal": true}
+{"t": 56.496, "event": "action", "action": "scan"}
+{"t": 57.048, "event": "action", "action": "lift"}
+{"t": 58.568, "event": "action", "action": "lift"}
+{"t": 60.248, "event": "action", "action": "lift"}
+{"t": 60.8, "event": "action", "action": "drive"}
+{"t": 66.424, "event": "action", "action": "drive"}
+{"t": 73.184, "event": "action", "action": "drive"}
+{"t": 78.808, "event": "action", "action": "reach"}
+{"t": 80.488, "event": "action", "action": "place"}
+{"t": 82.696, "event": "action", "action": "release"}
+{"t": 83.032, "event": "grip_contact_lost", "instrument": "thermometer"}
+{"t": 83.168, "event": "instrument_deployed", "instrument": "thermometer", "room": "A", "scored_subgoal": true}
+{"t": 83.856, "event": "action", "action": "reach"}
+{"t": 85.536, "event": "action", "action": "lift"}
+{"t": 87.744, "event": "action", "action": "lift"}
+{"t": 88.296, "event": "action", "action": "drive"}
+{"t": 99.336, "event": "action", "action": "reach"}
+{"t": 101.544, "event": "action", "action": "reach"}
+{"t": 103.224, "event": "action", "action": "grasp"}
+{"t": 103.664, "event": "grip_contact", "instrument": "emf"}
+{"t": 103.88, "event": "action", "action": "lift"}
+{"t": 106.088, "event": "action", "action": "lift"}
+{"t": 107.768, "event": "action", "action": "lift"}
+{"t": 108.32, "event": "action", "action": "drive"}
+{"t": 122.272, "event": "action", "action": "reach"}
+{"t": 123.952, "event": "action", "action": "place"}
+{"t": 126.16, "event": "action", "action": "release"}
+{"t": 126.512, "event": "grip_contact_lost", "instrument": "emf"}
+{"t": 126.648, "event": "instrument_deployed", "instrument": "emf", "room": "A", "scored_subgoal": true}
+{"t": 127.32, "event": "action", "action": "reach"}
+{"t": 129.0, "event": "action", "action": "lift"}
+{"t": 131.208, "event": "action", "action": "lift"}
+{"t": 131.76, "event": "action", "action": "drive"}
+{"t": 142.8, "event": "action", "action": "reach"}
+{"t": 145.008, "event": "action", "action": "reach"}
+{"t": 146.688, "event": "action", "action": "grasp"}
+{"t": 147.128, "event": "grip_contact", "instrument": "book"}
+{"t": 147.344, "event": "action", "action": "lift"}
+{"t": 149.552, "event": "action", "action": "lift"}
+{"t": 151.232, "event": "action", "action": "lift"}
+{"t": 151.784, "event": "action", "action": "drive"}
+{"t": 165.744, "event": "action", "action": "reach"}
+{"t": 167.424, "event": "action", "action": "place"}
+{"t": 169.632, "event": "action", "action": "release"}
+{"t": 169.984, "event": "grip_contact_lost", "instrument": "book"}
+{"t": 170.12, "event": "instrument_deployed", "instrument": "book", "room": "A", "scored_subgoal": true}
+{"t": 170.792, "event": "action", "action": "reach"}
+{"t": 172.472, "event": "action", "action": "lift"}
+{"t": 174.68, "event": "action", "action": "drive"}
+{"t": 179.008, "event": "evidence_observed", "instrument": "thermometer", "reading": 1.4, "room": "A", "scored_subgoal": true}
+{"t": 180.264, "event": "evidence_observed", "instrument": "emf", "reading": 5, "room": "A", "scored_subgoal": true}
+{"t": 181.528, "event": "evidence_observed", "instrument": "book", "reading": true, "room": "A", "scored_subgoal": true}
+{"t": 186.4, "event": "action", "action": "lift"}
+{"t": 186.952, "event": "action", "action": "drive"}
+{"t": 187.304, "event": "action", "action": "drive"}
+{"t": 194.064, "event": "action", "action": "drive"}
+{"t": 205.208, "event": "action", "action": "reach"}
+{"t": 206.888, "event": "action", "action": "grasp"}
+{"t": 207.544, "event": "action", "action": "press"}
+{"t": 208.12, "event": "action", "action": "press"}
+{"t": 208.696, "event": "action", "action": "press"}
+{"t": 209.272, "event": "action", "action": "press"}
+{"t": 209.848, "event": "action", "action": "press"}
+{"t": 210.424, "event": "action", "action": "press"}
+{"t": 211.0, "event": "action", "action": "press"}
+{"t": 211.576, "event": "action", "action": "press"}
+{"t": 212.152, "event": "action", "action": "press"}
+{"t": 212.728, "event": "action", "action": "press"}
+{"t": 213.304, "event": "action", "action": "press"}
+{"t": 213.88, "event": "action", "action": "press"}
+{"t": 214.456, "event": "action", "action": "press"}
+{"t": 215.032, "event": "action", "action": "press"}
+{"t": 215.496, "event": "journal_selected", "choice": "Myling"}
+{"t": 215.6, "event": "action", "action": "reach"}
+{"t": 216.504, "event": "action", "action": "release"}
+{"t": 217.16, "event": "action", "action": "lift"}
+{"t": 218.84, "event": "identified", "guess": "Myling", "corroborated": true, "journal_confirmed": true}

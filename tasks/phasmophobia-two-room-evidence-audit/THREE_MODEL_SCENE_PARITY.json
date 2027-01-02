@@ -1,0 +1,174 @@
+{
+  "three_named_distinct_models": true,
+  "common_source_byte_identical": true,
+  "shared_scored_conditions": true,
+  "models": [
+    {
+      "model_id": "Stanford TidyBot / Kinova Gen3",
+      "task_folder": "phasmophobia-two-room-evidence-audit",
+      "robot_metadata": {
+        "base": "wheeled",
+        "hand": "gripper",
+        "robots": 1,
+        "model": "Stanford TidyBot with Kinova Gen3 and Robotiq 2F-85"
+      },
+      "common_native_source_sha256": {
+        "scene.py": "1d098f1cb08600d8d2af212be716f578a0b7c8a5218e00296f08b7989d1debcd",
+        "graphics.py": "3ed1631c4e70817e949a6c72dea860ab0184eb5b712ee49b4f1883189de0f41e",
+        "rules.py": "3a723d2b61a8dc5d3003eefc32e698b516652b1cf161b3d042a0456eb1a27014",
+        "detect.py": "667797d1de129eb6012c80dd245183630a4b99e341247209dc83ad1b67e3757d",
+        "journal.py": "e83b7d446d0678d0240b0251df2aeb031369a690aea6e8dbd3fb4589385626aa"
+      },
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "plans": {
+        "win": "colder_room",
+        "lose": "warmer_room",
+        "shortcut": "guess"
+      },
+      "tested_rule": "local_evidence",
+      "prohibited_events": [
+        "uncorroborated_credit",
+        "unpressed_credit"
+      ],
+      "uniform_rule_time_factor": 1.0,
+      "native_step_s": 0.004,
+      "contact_rule_sampling_s": 0.008,
+      "runtime_content_hash": "e359b4543b",
+      "native_OEM_arm_effort_caps_Nm": [
+        39,
+        39,
+        39,
+        39,
+        9,
+        9,
+        9
+      ],
+      "native_OEM_actual_all_tick_maxima_Nm": [
+        4.409578943652992,
+        26.3524256625617,
+        3.8008619415195426,
+        20.62573391388287,
+        1.5021293566499985,
+        5.336208452419839,
+        0.4884721163031145
+      ],
+      "native_OEM_actual_ticks": 1243895
+    },
+    {
+      "model_id": "Hello Robot Stretch 3",
+      "task_folder": "phasmophobia-two-room-evidence-audit-stretch3",
+      "robot_metadata": {
+        "base": "wheeled",
+        "hand": "gripper",
+        "robots": 1,
+        "model": "Hello Robot Stretch 3"
+      },
+      "common_native_source_sha256": {
+        "scene.py": "1d098f1cb08600d8d2af212be716f578a0b7c8a5218e00296f08b7989d1debcd",
+        "graphics.py": "3ed1631c4e70817e949a6c72dea860ab0184eb5b712ee49b4f1883189de0f41e",
+        "rules.py": "3a723d2b61a8dc5d3003eefc32e698b516652b1cf161b3d042a0456eb1a27014",
+        "detect.py": "667797d1de129eb6012c80dd245183630a4b99e341247209dc83ad1b67e3757d",
+        "journal.py": "e83b7d446d0678d0240b0251df2aeb031369a690aea6e8dbd3fb4589385626aa"
+      },
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "plans": {
+        "win": "colder_room",
+        "lose": "warmer_room",
+        "shortcut": "guess"
+      },
+      "tested_rule": "local_evidence",
+      "prohibited_events": [
+        "uncorroborated_credit",
+        "unpressed_credit"
+      ],
+      "uniform_rule_time_factor": 1.8,
+      "native_step_s": 0.008,
+      "contact_rule_sampling_s": 0.008,
+      "runtime_content_hash": "9249919fc4"
+    },
+    {
+      "model_id": "PAL Robotics TIAGo",
+      "task_folder": "phasmophobia-two-room-evidence-audit-tiago",
+      "robot_metadata": {
+        "base": "wheeled",
+        "hand": "gripper",
+        "robots": 1,
+        "model": "PAL Robotics TIAGo"
+      },
+      "common_native_source_sha256": {
+        "scene.py": "1d098f1cb08600d8d2af212be716f578a0b7c8a5218e00296f08b7989d1debcd",
+        "graphics.py": "3ed1631c4e70817e949a6c72dea860ab0184eb5b712ee49b4f1883189de0f41e",
+        "rules.py": "3a723d2b61a8dc5d3003eefc32e698b516652b1cf161b3d042a0456eb1a27014",
+        "detect.py": "667797d1de129eb6012c80dd245183630a4b99e341247209dc83ad1b67e3757d",
+        "journal.py": "e83b7d446d0678d0240b0251df2aeb031369a690aea6e8dbd3fb4589385626aa"
+      },
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "plans": {
+        "win": "colder_room",
+        "lose": "warmer_room",
+        "shortcut": "guess"
+      },
+      "tested_rule": "local_evidence",
+      "prohibited_events": [
+        "uncorroborated_credit",
+        "unpressed_credit"
+      ],
+      "uniform_rule_time_factor": 2.0,
+      "native_step_s": 0.008,
+      "contact_rule_sampling_s": 0.008,
+      "runtime_content_hash": "1de73c559c"
+    }
+  ],
+  "notes": "Same scene, role rule, detector and fixtures are byte-identical. The per-embodiment clock multiplier uniformly transforms authored timing while native integration and contact cadence are independent. Every shared 16-seed trial has native physics and independently recorded source score. The exact current first robot additionally applies the official Kinova ROS Gen3 Vision V12 arm-effort limits without changing common scene, rules, detector, journal or graphics."
+}

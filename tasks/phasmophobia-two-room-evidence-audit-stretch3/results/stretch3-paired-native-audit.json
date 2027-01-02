@@ -1,0 +1,3830 @@
+{
+  "trial_sha256": "4ef70a12226c1a1de994b08e6fbdd75940aaa03b018f641f10cbc92656891838",
+  "n_complete_seeds": 16,
+  "seeds": [
+    {
+      "seed": 0,
+      "conditions": {
+        "win": true,
+        "lose": true,
+        "lose_rule_off": true,
+        "shortcut": true
+      },
+      "same_four_starts": true,
+      "same_pre_choice_physical_survey": true,
+      "same_wrong_vs_ruleoff_until_last_supported_placement": true,
+      "gate_only_recovers_observed_evidence": true,
+      "win_unique_scored_subgoals": 8,
+      "win_physical_action_kinds": [
+        "drive",
+        "press",
+        "scan"
+      ],
+      "physical_journal_win": true,
+      "physical_journal_ruleoff": true,
+      "no_shortcut_button": true,
+      "raw": {
+        "win": {
+          "file": "win-00.jsonl.gz",
+          "sha256": "718529dc6e2c01b8f6e3a091b98aa97124133d0da259acb30434c9b8f2bb91ef",
+          "frames": 4448,
+          "terminal_t_s": 213.408,
+          "score": 100,
+          "survey": {
+            "A": 5.92,
+            "B": 16.61
+          },
+          "evidence": {
+            "thermometer": -5.2,
+            "emf": 2,
+            "book": true
+          },
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Revenant",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007715209063822132,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.265240235046142,
+            "journal": 0.46852667919673235
+          },
+          "native_tick_max_actuator_force": [
+            27.359675,
+            37.615722,
+            3.66506,
+            13.619327,
+            5.857636,
+            0.161735,
+            0.625674,
+            0.102021,
+            12.748632,
+            0.00033,
+            0.009979
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.248895,
+            0.595953,
+            0.112821,
+            0.034033,
+            0.032916,
+            0.033732,
+            0.033519,
+            0.018831,
+            0.089286,
+            0.005649,
+            0.075319,
+            0.740717,
+            0.740711,
+            4.1e-05,
+            0.000192
+          ],
+          "journal_selection_events": [
+            {
+              "t": 210.064,
+              "event": "journal_selected",
+              "choice": "Revenant"
+            }
+          ]
+        },
+        "loss": {
+          "file": "loss-00.jsonl.gz",
+          "sha256": "8f69c5f54118c32c5d631caac416c5ded958466664f84404bf0ad52baffecee5",
+          "frames": 5122,
+          "terminal_t_s": 245.768,
+          "score": 0,
+          "survey": {
+            "A": 5.92,
+            "B": 16.61
+          },
+          "evidence": {},
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.0077169731418764995,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.099861416344657,
+            "journal": 0.47334803455417584
+          },
+          "native_tick_max_actuator_force": [
+            27.410504,
+            37.572378,
+            3.664935,
+            13.624501,
+            5.857636,
+            0.178713,
+            0.632289,
+            0.102021,
+            12.750916,
+            0.000322,
+            0.009678
+          ],
+          "native_tick_max_joint_speed": [
+            0.17481,
+            0.247483,
+            0.595952,
+            0.112812,
+            0.034007,
+            0.032891,
+            0.033732,
+            0.033487,
+            0.016005,
+            0.078525,
+            0.005167,
+            0.075313,
+            0.740328,
+            0.7404,
+            4.3e-05,
+            0.000192
+          ],
+          "journal_selection_events": [
+            {
+              "t": 242.424,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        },
+        "rule-off": {
+          "file": "rule-off-00.jsonl.gz",
+          "sha256": "c194e41f4f26ad6b27d802b364ec64376d0419659cad697abba29c855ffb0557",
+          "frames": 5038,
+          "terminal_t_s": 241.728,
+          "score": 100,
+          "survey": {
+            "A": 5.92,
+            "B": 16.61
+          },
+          "evidence": {
+            "thermometer": -5.2,
+            "emf": 2,
+            "book": true
+          },
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Revenant",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007716122915783362,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.099861416344657,
+            "journal": 0.4703976614066094
+          },
+          "native_tick_max_actuator_force": [
+            27.410504,
+            37.572378,
+            3.664935,
+            13.624501,
+            5.857636,
+            0.178713,
+            0.632289,
+            0.102021,
+            12.750916,
+            0.000322,
+            0.009678
+          ],
+          "native_tick_max_joint_speed": [
+            0.17481,
+            0.247483,
+            0.595952,
+            0.112812,
+            0.034007,
+            0.032884,
+            0.033732,
+            0.033479,
+            0.016005,
+            0.078525,
+            0.005167,
+            0.075315,
+            0.740318,
+            0.740417,
+            4.3e-05,
+            0.000192
+          ],
+          "journal_selection_events": [
+            {
+              "t": 238.384,
+              "event": "journal_selected",
+              "choice": "Revenant"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "conditions": {
+        "win": true,
+        "lose": true,
+        "lose_rule_off": true,
+        "shortcut": true
+      },
+      "same_four_starts": true,
+      "same_pre_choice_physical_survey": true,
+      "same_wrong_vs_ruleoff_until_last_supported_placement": true,
+      "gate_only_recovers_observed_evidence": true,
+      "win_unique_scored_subgoals": 8,
+      "win_physical_action_kinds": [
+        "drive",
+        "press",
+        "scan"
+      ],
+      "physical_journal_win": true,
+      "physical_journal_ruleoff": true,
+      "no_shortcut_button": true,
+      "raw": {
+        "win": {
+          "file": "win-01.jsonl.gz",
+          "sha256": "83d6d93fb181470a1c894ae655e6f184de89ed9429f0831bb179aa5d51e39497",
+          "frames": 5152,
+          "terminal_t_s": 247.232,
+          "score": 100,
+          "survey": {
+            "A": 16.71,
+            "B": 5.76
+          },
+          "evidence": {
+            "thermometer": 1.4,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Myling",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.00771661200101059,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.059373916351788,
+            "journal": 0.4721415770332343
+          },
+          "native_tick_max_actuator_force": [
+            27.377502,
+            36.291846,
+            3.664933,
+            13.619545,
+            5.832562,
+            0.178761,
+            0.632314,
+            0.102016,
+            12.748633,
+            0.00033,
+            0.009981
+          ],
+          "native_tick_max_joint_speed": [
+            0.1746,
+            0.240318,
+            0.595952,
+            0.112811,
+            0.034012,
+            0.032895,
+            0.033731,
+            0.033483,
+            0.015991,
+            0.077231,
+            0.00496,
+            0.075314,
+            0.740323,
+            0.740406,
+            4.3e-05,
+            0.000181
+          ],
+          "journal_selection_events": [
+            {
+              "t": 243.888,
+              "event": "journal_selected",
+              "choice": "Myling"
+            }
+          ]
+        },
+        "loss": {
+          "file": "loss-01.jsonl.gz",
+          "sha256": "0c9b8cd988a2fbf422025825a895d5dfe9bfb926797daf0db65c751bf045a972",
+          "frames": 4611,
+          "terminal_t_s": 221.264,
+          "score": 0,
+          "survey": {
+            "A": 16.71,
+            "B": 5.76
+          },
+          "evidence": {},
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.0077156399167257654,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.2254606589095465,
+            "journal": 0.47086136269487283
+          },
+          "native_tick_max_actuator_force": [
+            27.359667,
+            37.629807,
+            3.664946,
+            13.619191,
+            5.840433,
+            0.155088,
+            0.626299,
+            0.102016,
+            12.748633,
+            0.00033,
+            0.009981
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.249,
+            0.595953,
+            0.112818,
+            0.034033,
+            0.032916,
+            0.033731,
+            0.03352,
+            0.018901,
+            0.087904,
+            0.005795,
+            0.075316,
+            0.740682,
+            0.740642,
+            4.1e-05,
+            0.000181
+          ],
+          "journal_selection_events": [
+            {
+              "t": 217.92,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        },
+        "rule-off": {
+          "file": "rule-off-01.jsonl.gz",
+          "sha256": "8a0bfa6ab15cc3642d2085a51e0967e8070969576b030f667ae4cccf18bbbbc5",
+          "frames": 4569,
+          "terminal_t_s": 219.224,
+          "score": 100,
+          "survey": {
+            "A": 16.71,
+            "B": 5.76
+          },
+          "evidence": {
+            "thermometer": 1.4,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Myling",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.0077154804164767405,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.2254606589095465,
+            "journal": 0.4698965949342551
+          },
+          "native_tick_max_actuator_force": [
+            27.359667,
+            37.629807,
+            3.664946,
+            13.619191,
+            5.840433,
+            0.155088,
+            0.626299,
+            0.102016,
+            12.748633,
+            0.00033,
+            0.009981
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.249,
+            0.595953,
+            0.112818,
+            0.034033,
+            0.032916,
+            0.033731,
+            0.03352,
+            0.018901,
+            0.087904,
+            0.005795,
+            0.075317,
+            0.740682,
+            0.740642,
+            4.1e-05,
+            0.000181
+          ],
+          "journal_selection_events": [
+            {
+              "t": 215.88,
+              "event": "journal_selected",
+              "choice": "Myling"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "conditions": {
+        "win": true,
+        "lose": true,
+        "lose_rule_off": true,
+        "shortcut": true
+      },
+      "same_four_starts": true,
+      "same_pre_choice_physical_survey": true,
+      "same_wrong_vs_ruleoff_until_last_supported_placement": true,
+      "gate_only_recovers_observed_evidence": true,
+      "win_unique_scored_subgoals": 8,
+      "win_physical_action_kinds": [
+        "drive",
+        "press",
+        "scan"
+      ],
+      "physical_journal_win": true,
+      "physical_journal_ruleoff": true,
+      "no_shortcut_button": true,
+      "raw": {
+        "win": {
+          "file": "win-02.jsonl.gz",
+          "sha256": "004e5cb553f97e39e4f0b3aa83b3957fff5bbbc0258b80f07a2026752fa7d4ba",
+          "frames": 5159,
+          "terminal_t_s": 247.536,
+          "score": 100,
+          "survey": {
+            "A": 16.73,
+            "B": 6.23
+          },
+          "evidence": {
+            "thermometer": 1.4,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Myling",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007716612198142453,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.0594905770851777,
+            "journal": 0.4721433659737016
+          },
+          "native_tick_max_actuator_force": [
+            27.38554,
+            36.291052,
+            3.664933,
+            13.619548,
+            5.832804,
+            0.178676,
+            0.63231,
+            0.102015,
+            12.748633,
+            0.000329,
+            0.009977
+          ],
+          "native_tick_max_joint_speed": [
+            0.174673,
+            0.240306,
+            0.595952,
+            0.112811,
+            0.034012,
+            0.032893,
+            0.033731,
+            0.033482,
+            0.015971,
+            0.077237,
+            0.004961,
+            0.075314,
+            0.740322,
+            0.740406,
+            4.3e-05,
+            0.000192
+          ],
+          "journal_selection_events": [
+            {
+              "t": 244.192,
+              "event": "journal_selected",
+              "choice": "Myling"
+            }
+          ]
+        },
+        "loss": {
+          "file": "loss-02.jsonl.gz",
+          "sha256": "a7954406ec69a55fd3937606cc7dd66b5f569b127c9d2988104a4fd149c043de",
+          "frames": 4617,
+          "terminal_t_s": 221.56,
+          "score": 0,
+          "survey": {
+            "A": 16.73,
+            "B": 6.23
+          },
+          "evidence": {},
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007715639633041743,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.225572733018754,
+            "journal": 0.4708615337173788
+          },
+          "native_tick_max_actuator_force": [
+            27.359673,
+            37.614223,
+            3.665133,
+            13.619196,
+            5.840284,
+            0.155006,
+            0.626295,
+            0.102015,
+            12.748633,
+            0.000329,
+            0.009977
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.248876,
+            0.595953,
+            0.112818,
+            0.034033,
+            0.032916,
+            0.033731,
+            0.03352,
+            0.018912,
+            0.08791,
+            0.005795,
+            0.075316,
+            0.740683,
+            0.740642,
+            4.1e-05,
+            0.000192
+          ],
+          "journal_selection_events": [
+            {
+              "t": 218.216,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        },
+        "rule-off": {
+          "file": "rule-off-02.jsonl.gz",
+          "sha256": "0ca9d43d468bdf471bfed9d91891ed21009e03069bf34516e66db86f342490f7",
+          "frames": 4575,
+          "terminal_t_s": 219.52,
+          "score": 100,
+          "survey": {
+            "A": 16.73,
+            "B": 6.23
+          },
+          "evidence": {
+            "thermometer": 1.4,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Myling",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007715480135212087,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.225572733018754,
+            "journal": 0.46989677310993627
+          },
+          "native_tick_max_actuator_force": [
+            27.359673,
+            37.614223,
+            3.665133,
+            13.619196,
+            5.840284,
+            0.155006,
+            0.626295,
+            0.102015,
+            12.748633,
+            0.000329,
+            0.009977
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.248876,
+            0.595953,
+            0.112818,
+            0.034033,
+            0.032916,
+            0.033731,
+            0.03352,
+            0.018912,
+            0.08791,
+            0.005795,
+            0.075317,
+            0.740683,
+            0.740642,
+            4.1e-05,
+            0.000192
+          ],
+          "journal_selection_events": [
+            {
+              "t": 216.176,
+              "event": "journal_selected",
+              "choice": "Myling"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "conditions": {
+        "win": true,
+        "lose": true,
+        "lose_rule_off": true,
+        "shortcut": true
+      },
+      "same_four_starts": true,
+      "same_pre_choice_physical_survey": true,
+      "same_wrong_vs_ruleoff_until_last_supported_placement": true,
+      "gate_only_recovers_observed_evidence": true,
+      "win_unique_scored_subgoals": 8,
+      "win_physical_action_kinds": [
+        "drive",
+        "press",
+        "scan"
+      ],
+      "physical_journal_win": true,
+      "physical_journal_ruleoff": true,
+      "no_shortcut_button": true,
+      "raw": {
+        "win": {
+          "file": "win-03.jsonl.gz",
+          "sha256": "dd566731552a09a1080185abc81fd86e61f4ec148919c1f0a0a864ff20fbf295",
+          "frames": 4561,
+          "terminal_t_s": 218.84,
+          "score": 100,
+          "survey": {
+            "A": 6.34,
+            "B": 17.24
+          },
+          "evidence": {
+            "thermometer": 1.4,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Myling",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.00771547994034786,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.2256727300900585,
+            "journal": 0.4698970197414733
+          },
+          "native_tick_max_actuator_force": [
+            27.359672,
+            37.627229,
+            3.664933,
+            13.619198,
+            5.840119,
+            0.155066,
+            0.626295,
+            0.102016,
+            12.748633,
+            0.00033,
+            0.009981
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.248971,
+            0.595953,
+            0.112818,
+            0.034033,
+            0.032916,
+            0.033731,
+            0.03352,
+            0.018904,
+            0.087913,
+            0.005794,
+            0.075317,
+            0.740683,
+            0.740643,
+            4.1e-05,
+            0.00016
+          ],
+          "journal_selection_events": [
+            {
+              "t": 215.496,
+              "event": "journal_selected",
+              "choice": "Myling"
+            }
+          ]
+        },
+        "loss": {
+          "file": "loss-03.jsonl.gz",
+          "sha256": "cf714086e86e10b5a9524861733f2a6a660b0b0386b9ea691be491a52091b369",
+          "frames": 5187,
+          "terminal_t_s": 248.92,
+          "score": 0,
+          "survey": {
+            "A": 6.34,
+            "B": 17.24
+          },
+          "evidence": {},
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007716974239308191,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.0594759788093215,
+            "journal": 0.47335407753481673
+          },
+          "native_tick_max_actuator_force": [
+            27.448551,
+            36.526025,
+            3.664933,
+            13.619548,
+            5.832853,
+            0.1788,
+            0.632309,
+            0.102016,
+            12.748633,
+            0.00033,
+            0.009981
+          ],
+          "native_tick_max_joint_speed": [
+            0.175099,
+            0.241485,
+            0.595952,
+            0.112811,
+            0.034013,
+            0.032895,
+            0.033731,
+            0.033487,
+            0.015974,
+            0.07724,
+            0.004962,
+            0.075313,
+            0.740326,
+            0.740398,
+            4.3e-05,
+            0.00016
+          ],
+          "journal_selection_events": [
+            {
+              "t": 245.576,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        },
+        "rule-off": {
+          "file": "rule-off-03.jsonl.gz",
+          "sha256": "017ba07f9396b992674dc0d52a6eb3b5d4c077a430a3d13c75912e680db3811b",
+          "frames": 5145,
+          "terminal_t_s": 246.88,
+          "score": 100,
+          "survey": {
+            "A": 6.34,
+            "B": 17.24
+          },
+          "evidence": {
+            "thermometer": 1.4,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Myling",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007716612172544113,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.0594759788093215,
+            "journal": 0.4721434090577986
+          },
+          "native_tick_max_actuator_force": [
+            27.448551,
+            36.284849,
+            3.664933,
+            13.619548,
+            5.832853,
+            0.1788,
+            0.632309,
+            0.102016,
+            12.748633,
+            0.00033,
+            0.009981
+          ],
+          "native_tick_max_joint_speed": [
+            0.175099,
+            0.240262,
+            0.595952,
+            0.112811,
+            0.034013,
+            0.032895,
+            0.033731,
+            0.033482,
+            0.015974,
+            0.07724,
+            0.004962,
+            0.075314,
+            0.740322,
+            0.740405,
+            4.3e-05,
+            0.00016
+          ],
+          "journal_selection_events": [
+            {
+              "t": 243.536,
+              "event": "journal_selected",
+              "choice": "Myling"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "conditions": {
+        "win": true,
+        "lose": true,
+        "lose_rule_off": true,
+        "shortcut": true
+      },
+      "same_four_starts": true,
+      "same_pre_choice_physical_survey": true,
+      "same_wrong_vs_ruleoff_until_last_supported_placement": true,
+      "gate_only_recovers_observed_evidence": true,
+      "win_unique_scored_subgoals": 8,
+      "win_physical_action_kinds": [
+        "drive",
+        "press",
+        "scan"
+      ],
+      "physical_journal_win": true,
+      "physical_journal_ruleoff": true,
+      "no_shortcut_button": true,
+      "raw": {
+        "win": {
+          "file": "win-04.jsonl.gz",
+          "sha256": "11a6a4dd99e3609b256cc74bd90b462faf69cd8c25ff4251545af164b860586d",
+          "frames": 4618,
+          "terminal_t_s": 221.6,
+          "score": 100,
+          "survey": {
+            "A": 5.79,
+            "B": 16.59
+          },
+          "evidence": {
+            "thermometer": -5.2,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007715653752121546,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.2255263446039133,
+            "journal": 0.47085189558156665
+          },
+          "native_tick_max_actuator_force": [
+            27.359655,
+            37.678499,
+            3.664938,
+            13.619303,
+            5.858861,
+            0.154971,
+            0.626298,
+            0.102015,
+            12.748633,
+            0.000329,
+            0.009978
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.249899,
+            0.595953,
+            0.112819,
+            0.034033,
+            0.032916,
+            0.033731,
+            0.03352,
+            0.019041,
+            0.087906,
+            0.005795,
+            0.075316,
+            0.740684,
+            0.740639,
+            4.1e-05,
+            0.000192
+          ],
+          "journal_selection_events": [
+            {
+              "t": 218.256,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        },
+        "loss": {
+          "file": "loss-04.jsonl.gz",
+          "sha256": "5fe3c29eb213c6e852dbee7e98ab71816c30b46628ed1f438ac06a55960a0faa",
+          "frames": 5205,
+          "terminal_t_s": 249.768,
+          "score": 0,
+          "survey": {
+            "A": 5.79,
+            "B": 16.59
+          },
+          "evidence": {},
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.0077169673296360155,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.059448532877177,
+            "journal": 0.4733108323593924
+          },
+          "native_tick_max_actuator_force": [
+            27.440742,
+            36.749229,
+            3.664933,
+            13.625375,
+            5.84254,
+            0.17395,
+            0.632946,
+            0.102015,
+            12.750004,
+            0.000329,
+            0.009978
+          ],
+          "native_tick_max_joint_speed": [
+            0.175025,
+            0.243826,
+            0.595951,
+            0.112812,
+            0.034043,
+            0.032894,
+            0.033731,
+            0.033488,
+            0.016637,
+            0.077233,
+            0.004961,
+            0.075313,
+            0.740333,
+            0.740407,
+            4.3e-05,
+            0.000192
+          ],
+          "journal_selection_events": [
+            {
+              "t": 246.424,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        },
+        "rule-off": {
+          "file": "rule-off-04.jsonl.gz",
+          "sha256": "f34f822dd9551c6e63d453f46cd4c81aee44e96b143d208ad5fab498ac6c7d9f",
+          "frames": 5205,
+          "terminal_t_s": 249.768,
+          "score": 100,
+          "survey": {
+            "A": 5.79,
+            "B": 16.59
+          },
+          "evidence": {
+            "thermometer": -5.2,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.0077169673296360155,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.059448532877177,
+            "journal": 0.4733108323593924
+          },
+          "native_tick_max_actuator_force": [
+            27.440742,
+            36.749229,
+            3.664933,
+            13.625375,
+            5.84254,
+            0.17395,
+            0.632946,
+            0.102015,
+            12.750004,
+            0.000329,
+            0.009978
+          ],
+          "native_tick_max_joint_speed": [
+            0.175025,
+            0.243826,
+            0.595951,
+            0.112812,
+            0.034043,
+            0.032894,
+            0.033731,
+            0.033488,
+            0.016637,
+            0.077233,
+            0.004961,
+            0.075313,
+            0.740333,
+            0.740407,
+            4.3e-05,
+            0.000192
+          ],
+          "journal_selection_events": [
+            {
+              "t": 246.424,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 5,
+      "conditions": {
+        "win": true,
+        "lose": true,
+        "lose_rule_off": true,
+        "shortcut": true
+      },
+      "same_four_starts": true,
+      "same_pre_choice_physical_survey": true,
+      "same_wrong_vs_ruleoff_until_last_supported_placement": true,
+      "gate_only_recovers_observed_evidence": true,
+      "win_unique_scored_subgoals": 8,
+      "win_physical_action_kinds": [
+        "drive",
+        "press",
+        "scan"
+      ],
+      "physical_journal_win": true,
+      "physical_journal_ruleoff": true,
+      "no_shortcut_button": true,
+      "raw": {
+        "win": {
+          "file": "win-05.jsonl.gz",
+          "sha256": "b24086f1b4a063f07097242551ab1688af63cf28d7cbb155fa26115628d09088",
+          "frames": 4416,
+          "terminal_t_s": 211.88,
+          "score": 100,
+          "survey": {
+            "A": 5.62,
+            "B": 16.69
+          },
+          "evidence": {
+            "thermometer": -5.2,
+            "emf": 2,
+            "book": true
+          },
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Revenant",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007715193254544316,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.2653697275328475,
+            "journal": 0.46853247723298874
+          },
+          "native_tick_max_actuator_force": [
+            27.359666,
+            37.573724,
+            3.66514,
+            13.619157,
+            5.858735,
+            0.153945,
+            0.625673,
+            0.102021,
+            12.748634,
+            0.00032,
+            0.009896
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.247546,
+            0.595953,
+            0.112819,
+            0.034033,
+            0.032916,
+            0.033732,
+            0.033519,
+            0.019063,
+            0.089289,
+            0.005648,
+            0.075319,
+            0.740735,
+            0.74069,
+            4.1e-05,
+            0.000181
+          ],
+          "journal_selection_events": [
+            {
+              "t": 208.536,
+              "event": "journal_selected",
+              "choice": "Revenant"
+            }
+          ]
+        },
+        "loss": {
+          "file": "loss-05.jsonl.gz",
+          "sha256": "b47656d0106be09f0d3480a382a38efd7a5344ae21073744e0d98147831225a4",
+          "frames": 5097,
+          "terminal_t_s": 244.592,
+          "score": 0,
+          "survey": {
+            "A": 5.62,
+            "B": 16.69
+          },
+          "evidence": {},
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007717151533607912,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.099887225496302,
+            "journal": 0.4734172208140953
+          },
+          "native_tick_max_actuator_force": [
+            27.371689,
+            37.554201,
+            3.664934,
+            13.625345,
+            5.857539,
+            0.137304,
+            0.630923,
+            0.102021,
+            12.750039,
+            0.00032,
+            0.009617
+          ],
+          "native_tick_max_joint_speed": [
+            0.174563,
+            0.247372,
+            0.595952,
+            0.112812,
+            0.033981,
+            0.032889,
+            0.033732,
+            0.033486,
+            0.009048,
+            0.078527,
+            0.005167,
+            0.075313,
+            0.740563,
+            0.740636,
+            4e-05,
+            0.000181
+          ],
+          "journal_selection_events": [
+            {
+              "t": 241.248,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        },
+        "rule-off": {
+          "file": "rule-off-05.jsonl.gz",
+          "sha256": "628decba8406eea77248da172cccf29e48413cd17f4872a30f00c2a59d96f3ee",
+          "frames": 5013,
+          "terminal_t_s": 240.552,
+          "score": 100,
+          "survey": {
+            "A": 5.62,
+            "B": 16.69
+          },
+          "evidence": {
+            "thermometer": -5.2,
+            "emf": 2,
+            "book": true
+          },
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Revenant",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007716312872996249,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.099887225496302,
+            "journal": 0.47041280794697027
+          },
+          "native_tick_max_actuator_force": [
+            27.371689,
+            37.554201,
+            3.664934,
+            13.625345,
+            5.857539,
+            0.137304,
+            0.630923,
+            0.102021,
+            12.750039,
+            0.00032,
+            0.009617
+          ],
+          "native_tick_max_joint_speed": [
+            0.174563,
+            0.247372,
+            0.595952,
+            0.112812,
+            0.033981,
+            0.032883,
+            0.033732,
+            0.033478,
+            0.009048,
+            0.078527,
+            0.005167,
+            0.075315,
+            0.740552,
+            0.740652,
+            4e-05,
+            0.000181
+          ],
+          "journal_selection_events": [
+            {
+              "t": 237.208,
+              "event": "journal_selected",
+              "choice": "Revenant"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 6,
+      "conditions": {
+        "win": true,
+        "lose": true,
+        "lose_rule_off": true,
+        "shortcut": true
+      },
+      "same_four_starts": true,
+      "same_pre_choice_physical_survey": true,
+      "same_wrong_vs_ruleoff_until_last_supported_placement": true,
+      "gate_only_recovers_observed_evidence": true,
+      "win_unique_scored_subgoals": 8,
+      "win_physical_action_kinds": [
+        "drive",
+        "press",
+        "scan"
+      ],
+      "physical_journal_win": true,
+      "physical_journal_ruleoff": true,
+      "no_shortcut_button": true,
+      "raw": {
+        "win": {
+          "file": "win-06.jsonl.gz",
+          "sha256": "606e5c40308cad15335fa52ae174a7e416b2d85652d2e4d7c91476da3e2f5446",
+          "frames": 4426,
+          "terminal_t_s": 212.392,
+          "score": 100,
+          "survey": {
+            "A": 6.27,
+            "B": 16.57
+          },
+          "evidence": {
+            "thermometer": -5.2,
+            "emf": 2,
+            "book": true
+          },
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Revenant",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007715193661776085,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.243232007652048,
+            "journal": 0.468530349102642
+          },
+          "native_tick_max_actuator_force": [
+            27.359669,
+            37.61538,
+            3.664934,
+            13.619143,
+            5.858726,
+            0.155318,
+            0.626022,
+            0.102017,
+            12.748634,
+            0.000317,
+            0.009905
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.248884,
+            0.595953,
+            0.112819,
+            0.034033,
+            0.032916,
+            0.033731,
+            0.03352,
+            0.019008,
+            0.088519,
+            0.005729,
+            0.075319,
+            0.740705,
+            0.740667,
+            4.1e-05,
+            0.000116
+          ],
+          "journal_selection_events": [
+            {
+              "t": 209.048,
+              "event": "journal_selected",
+              "choice": "Revenant"
+            }
+          ]
+        },
+        "loss": {
+          "file": "loss-06.jsonl.gz",
+          "sha256": "b1f6c247922f226d24509e65884bf343923c652f5d468d4108610eea3cd6b25e",
+          "frames": 5102,
+          "terminal_t_s": 244.824,
+          "score": 0,
+          "survey": {
+            "A": 6.27,
+            "B": 16.57
+          },
+          "evidence": {},
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007717151839977613,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.077441137628092,
+            "journal": 0.4734223461057537
+          },
+          "native_tick_max_actuator_force": [
+            27.453128,
+            37.575833,
+            3.664934,
+            13.625431,
+            5.851032,
+            0.178924,
+            0.632296,
+            0.102017,
+            12.749998,
+            0.000317,
+            0.009905
+          ],
+          "native_tick_max_joint_speed": [
+            0.175128,
+            0.245122,
+            0.595952,
+            0.112812,
+            0.034012,
+            0.032889,
+            0.033731,
+            0.033485,
+            0.01594,
+            0.077807,
+            0.005053,
+            0.075313,
+            0.740561,
+            0.740634,
+            4.3e-05,
+            0.000116
+          ],
+          "journal_selection_events": [
+            {
+              "t": 241.48,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        },
+        "rule-off": {
+          "file": "rule-off-06.jsonl.gz",
+          "sha256": "b54a32b69b1b526f151952f3cae3288d9234832e3cd765d51260597bc26f9792",
+          "frames": 5018,
+          "terminal_t_s": 240.784,
+          "score": 100,
+          "survey": {
+            "A": 6.27,
+            "B": 16.57
+          },
+          "evidence": {
+            "thermometer": -5.2,
+            "emf": 2,
+            "book": true
+          },
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Revenant",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007716312952204327,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.077441137628092,
+            "journal": 0.4704171184422183
+          },
+          "native_tick_max_actuator_force": [
+            27.453128,
+            37.575833,
+            3.664934,
+            13.625431,
+            5.851032,
+            0.178924,
+            0.632296,
+            0.102017,
+            12.749998,
+            0.000317,
+            0.009905
+          ],
+          "native_tick_max_joint_speed": [
+            0.175128,
+            0.245122,
+            0.595952,
+            0.112812,
+            0.034012,
+            0.032883,
+            0.033731,
+            0.033478,
+            0.01594,
+            0.077807,
+            0.005053,
+            0.075315,
+            0.740551,
+            0.74065,
+            4.3e-05,
+            0.000116
+          ],
+          "journal_selection_events": [
+            {
+              "t": 237.44,
+              "event": "journal_selected",
+              "choice": "Revenant"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "conditions": {
+        "win": true,
+        "lose": true,
+        "lose_rule_off": true,
+        "shortcut": true
+      },
+      "same_four_starts": true,
+      "same_pre_choice_physical_survey": true,
+      "same_wrong_vs_ruleoff_until_last_supported_placement": true,
+      "gate_only_recovers_observed_evidence": true,
+      "win_unique_scored_subgoals": 8,
+      "win_physical_action_kinds": [
+        "drive",
+        "press",
+        "scan"
+      ],
+      "physical_journal_win": true,
+      "physical_journal_ruleoff": true,
+      "no_shortcut_button": true,
+      "raw": {
+        "win": {
+          "file": "win-07.jsonl.gz",
+          "sha256": "8aaaf3eb418c005577ac8ad2df9c8e4840b8a97393c5e8368016e34745a6ea44",
+          "frames": 4461,
+          "terminal_t_s": 214.072,
+          "score": 100,
+          "survey": {
+            "A": 5.64,
+            "B": 16.7
+          },
+          "evidence": {
+            "thermometer": -5.2,
+            "emf": 2,
+            "book": true
+          },
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Revenant",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007715223741981842,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.2431316251822735,
+            "journal": 0.4685152570716549
+          },
+          "native_tick_max_actuator_force": [
+            27.35967,
+            37.674698,
+            3.664942,
+            13.619354,
+            5.850988,
+            0.161647,
+            0.626024,
+            0.102017,
+            12.748634,
+            0.00033,
+            0.009979
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.249873,
+            0.595953,
+            0.112821,
+            0.034033,
+            0.032916,
+            0.033731,
+            0.033519,
+            0.018776,
+            0.088516,
+            0.005729,
+            0.075319,
+            0.74069,
+            0.740683,
+            4.1e-05,
+            0.000149
+          ],
+          "journal_selection_events": [
+            {
+              "t": 210.728,
+              "event": "journal_selected",
+              "choice": "Revenant"
+            }
+          ]
+        },
+        "loss": {
+          "file": "loss-07.jsonl.gz",
+          "sha256": "5292b708ddef6ad409b35bacabf56b4e4a20e7f0860113dc5cc73ca98b670b42",
+          "frames": 5131,
+          "terminal_t_s": 246.216,
+          "score": 0,
+          "survey": {
+            "A": 5.64,
+            "B": 16.7
+          },
+          "evidence": {},
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007716967116802701,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.077215689260988,
+            "journal": 0.47330990639477766
+          },
+          "native_tick_max_actuator_force": [
+            27.419211,
+            37.571002,
+            3.664933,
+            13.624526,
+            5.850988,
+            0.173764,
+            0.632942,
+            0.102017,
+            12.750914,
+            0.00032,
+            0.009906
+          ],
+          "native_tick_max_joint_speed": [
+            0.174888,
+            0.24508,
+            0.595952,
+            0.112812,
+            0.034044,
+            0.032891,
+            0.033731,
+            0.033488,
+            0.016656,
+            0.077804,
+            0.005052,
+            0.075313,
+            0.740333,
+            0.740407,
+            4.3e-05,
+            0.000149
+          ],
+          "journal_selection_events": [
+            {
+              "t": 242.872,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        },
+        "rule-off": {
+          "file": "rule-off-07.jsonl.gz",
+          "sha256": "f9e1bc401fde8be479799c445fd4795902e55bb2c32e398f308c684e43194365",
+          "frames": 5047,
+          "terminal_t_s": 242.176,
+          "score": 100,
+          "survey": {
+            "A": 5.64,
+            "B": 16.7
+          },
+          "evidence": {
+            "thermometer": -5.2,
+            "emf": 2,
+            "book": true
+          },
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Revenant",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007716133029247549,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.077215689260988,
+            "journal": 0.4704034339353887
+          },
+          "native_tick_max_actuator_force": [
+            27.419211,
+            37.571002,
+            3.664933,
+            13.624526,
+            5.850988,
+            0.173764,
+            0.632942,
+            0.102017,
+            12.750914,
+            0.00032,
+            0.009906
+          ],
+          "native_tick_max_joint_speed": [
+            0.174888,
+            0.24508,
+            0.595952,
+            0.112812,
+            0.034044,
+            0.032885,
+            0.033731,
+            0.03348,
+            0.016656,
+            0.077804,
+            0.005052,
+            0.075315,
+            0.740324,
+            0.740423,
+            4.3e-05,
+            0.000149
+          ],
+          "journal_selection_events": [
+            {
+              "t": 238.832,
+              "event": "journal_selected",
+              "choice": "Revenant"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 8,
+      "conditions": {
+        "win": true,
+        "lose": true,
+        "lose_rule_off": true,
+        "shortcut": true
+      },
+      "same_four_starts": true,
+      "same_pre_choice_physical_survey": true,
+      "same_wrong_vs_ruleoff_until_last_supported_placement": true,
+      "gate_only_recovers_observed_evidence": true,
+      "win_unique_scored_subgoals": 8,
+      "win_physical_action_kinds": [
+        "drive",
+        "press",
+        "scan"
+      ],
+      "physical_journal_win": true,
+      "physical_journal_ruleoff": true,
+      "no_shortcut_button": true,
+      "raw": {
+        "win": {
+          "file": "win-08.jsonl.gz",
+          "sha256": "0b2c00ad57cff05a6658671893492f6a553a8ae7a3b04dba32c083fd90e2ac5e",
+          "frames": 5209,
+          "terminal_t_s": 249.952,
+          "score": 100,
+          "survey": {
+            "A": 16.68,
+            "B": 6.02
+          },
+          "evidence": {
+            "thermometer": -5.2,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007716967116965796,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.0594221835690045,
+            "journal": 0.47330980413779195
+          },
+          "native_tick_max_actuator_force": [
+            27.407423,
+            36.746755,
+            3.664933,
+            13.625376,
+            5.84265,
+            0.173806,
+            0.632942,
+            0.102015,
+            12.750005,
+            0.00033,
+            0.009981
+          ],
+          "native_tick_max_joint_speed": [
+            0.174812,
+            0.243809,
+            0.595951,
+            0.112812,
+            0.034043,
+            0.032898,
+            0.033731,
+            0.033488,
+            0.016656,
+            0.077233,
+            0.004961,
+            0.075313,
+            0.740333,
+            0.740407,
+            4.3e-05,
+            0.000193
+          ],
+          "journal_selection_events": [
+            {
+              "t": 246.608,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        },
+        "loss": {
+          "file": "loss-08.jsonl.gz",
+          "sha256": "88e72b30354870bd7d7cdb2186f233a92f22764f7eb65f2f69933a6225d30d7d",
+          "frames": 4622,
+          "terminal_t_s": 221.8,
+          "score": 0,
+          "survey": {
+            "A": 16.68,
+            "B": 6.02
+          },
+          "evidence": {},
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.0077156539583379605,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.225544794035518,
+            "journal": 0.47085165305237425
+          },
+          "native_tick_max_actuator_force": [
+            27.359661,
+            37.67593,
+            3.664962,
+            13.619297,
+            5.858903,
+            0.154839,
+            0.626298,
+            0.102015,
+            12.748633,
+            0.00033,
+            0.009981
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.249882,
+            0.595953,
+            0.112819,
+            0.034033,
+            0.032916,
+            0.033731,
+            0.03352,
+            0.019029,
+            0.087906,
+            0.005795,
+            0.075316,
+            0.740684,
+            0.740639,
+            4.1e-05,
+            0.000193
+          ],
+          "journal_selection_events": [
+            {
+              "t": 218.456,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        },
+        "rule-off": {
+          "file": "rule-off-08.jsonl.gz",
+          "sha256": "83b336250b5313cd85cd335b2200d37088e869a759f07be8981e9f6036d0b446",
+          "frames": 4622,
+          "terminal_t_s": 221.8,
+          "score": 100,
+          "survey": {
+            "A": 16.68,
+            "B": 6.02
+          },
+          "evidence": {
+            "thermometer": -5.2,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.0077156539583379605,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.225544794035518,
+            "journal": 0.47085165305237425
+          },
+          "native_tick_max_actuator_force": [
+            27.359661,
+            37.67593,
+            3.664962,
+            13.619297,
+            5.858903,
+            0.154839,
+            0.626298,
+            0.102015,
+            12.748633,
+            0.00033,
+            0.009981
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.249882,
+            0.595953,
+            0.112819,
+            0.034033,
+            0.032916,
+            0.033731,
+            0.03352,
+            0.019029,
+            0.087906,
+            0.005795,
+            0.075316,
+            0.740684,
+            0.740639,
+            4.1e-05,
+            0.000193
+          ],
+          "journal_selection_events": [
+            {
+              "t": 218.456,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 9,
+      "conditions": {
+        "win": true,
+        "lose": true,
+        "lose_rule_off": true,
+        "shortcut": true
+      },
+      "same_four_starts": true,
+      "same_pre_choice_physical_survey": true,
+      "same_wrong_vs_ruleoff_until_last_supported_placement": true,
+      "gate_only_recovers_observed_evidence": true,
+      "win_unique_scored_subgoals": 8,
+      "win_physical_action_kinds": [
+        "drive",
+        "press",
+        "scan"
+      ],
+      "physical_journal_win": true,
+      "physical_journal_ruleoff": true,
+      "no_shortcut_button": true,
+      "raw": {
+        "win": {
+          "file": "win-09.jsonl.gz",
+          "sha256": "f5c4536faac567732be09e3e199413626f99e36f89b2d519ff7287b2dc79cbfc",
+          "frames": 5022,
+          "terminal_t_s": 240.976,
+          "score": 100,
+          "survey": {
+            "A": 17.36,
+            "B": 6.0
+          },
+          "evidence": {
+            "thermometer": -5.2,
+            "emf": 2,
+            "book": true
+          },
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Revenant",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007716122907347682,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.1001467075323683,
+            "journal": 0.4703977595457486
+          },
+          "native_tick_max_actuator_force": [
+            27.376211,
+            37.55523,
+            3.664935,
+            13.624501,
+            5.857479,
+            0.178781,
+            0.632298,
+            0.102021,
+            12.750916,
+            0.000319,
+            0.009608
+          ],
+          "native_tick_max_joint_speed": [
+            0.174613,
+            0.247392,
+            0.595952,
+            0.112812,
+            0.034007,
+            0.032884,
+            0.033732,
+            0.033479,
+            0.015997,
+            0.078533,
+            0.005168,
+            0.075315,
+            0.740318,
+            0.740417,
+            4.3e-05,
+            0.000181
+          ],
+          "journal_selection_events": [
+            {
+              "t": 237.632,
+              "event": "journal_selected",
+              "choice": "Revenant"
+            }
+          ]
+        },
+        "loss": {
+          "file": "loss-09.jsonl.gz",
+          "sha256": "d1aab1b0ac8569ed9834215b9392fa35db2aa59931fd53c3b0dee63cca7a7161",
+          "frames": 4516,
+          "terminal_t_s": 216.672,
+          "score": 0,
+          "survey": {
+            "A": 17.36,
+            "B": 6.0
+          },
+          "evidence": {},
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.0077156387979748905,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.26551608900468,
+            "journal": 0.4708642567952922
+          },
+          "native_tick_max_actuator_force": [
+            27.359627,
+            37.610331,
+            3.665023,
+            13.619328,
+            5.857479,
+            0.16177,
+            0.625672,
+            0.102021,
+            12.748637,
+            0.000329,
+            0.009978
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.248866,
+            0.595953,
+            0.112821,
+            0.034033,
+            0.032916,
+            0.033732,
+            0.03352,
+            0.018813,
+            0.089296,
+            0.005648,
+            0.075316,
+            0.740716,
+            0.74071,
+            4.1e-05,
+            0.000181
+          ],
+          "journal_selection_events": [
+            {
+              "t": 213.328,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        },
+        "rule-off": {
+          "file": "rule-off-09.jsonl.gz",
+          "sha256": "db9d2090dc6a3a13c04d112cf40a33b0fbde8517a4e9a534e52aaf60e939257b",
+          "frames": 4431,
+          "terminal_t_s": 212.632,
+          "score": 100,
+          "survey": {
+            "A": 17.36,
+            "B": 6.0
+          },
+          "evidence": {
+            "thermometer": -5.2,
+            "emf": 2,
+            "book": true
+          },
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Revenant",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007715208884306388,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.26551608900468,
+            "journal": 0.46852709164200534
+          },
+          "native_tick_max_actuator_force": [
+            27.359627,
+            37.610331,
+            3.665023,
+            13.619328,
+            5.857479,
+            0.16177,
+            0.625672,
+            0.102021,
+            12.748637,
+            0.000329,
+            0.009978
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.248866,
+            0.595953,
+            0.112821,
+            0.034033,
+            0.032916,
+            0.033732,
+            0.03352,
+            0.018813,
+            0.089296,
+            0.005648,
+            0.075319,
+            0.740716,
+            0.74071,
+            4.1e-05,
+            0.000181
+          ],
+          "journal_selection_events": [
+            {
+              "t": 209.288,
+              "event": "journal_selected",
+              "choice": "Revenant"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10,
+      "conditions": {
+        "win": true,
+        "lose": true,
+        "lose_rule_off": true,
+        "shortcut": true
+      },
+      "same_four_starts": true,
+      "same_pre_choice_physical_survey": true,
+      "same_wrong_vs_ruleoff_until_last_supported_placement": true,
+      "gate_only_recovers_observed_evidence": true,
+      "win_unique_scored_subgoals": 8,
+      "win_physical_action_kinds": [
+        "drive",
+        "press",
+        "scan"
+      ],
+      "physical_journal_win": true,
+      "physical_journal_ruleoff": true,
+      "no_shortcut_button": true,
+      "raw": {
+        "win": {
+          "file": "win-10.jsonl.gz",
+          "sha256": "661b7eb5f02c174723b382f15a6a1441e42792344bf44e3f1c47c5971743a868",
+          "frames": 5028,
+          "terminal_t_s": 241.264,
+          "score": 100,
+          "survey": {
+            "A": 16.94,
+            "B": 5.87
+          },
+          "evidence": {
+            "thermometer": -5.2,
+            "emf": 2,
+            "book": true
+          },
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Revenant",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007716312912366761,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.0773656109522727,
+            "journal": 0.47041660536900715
+          },
+          "native_tick_max_actuator_force": [
+            27.438851,
+            37.567746,
+            3.664934,
+            13.625431,
+            5.851142,
+            0.178866,
+            0.632292,
+            0.102017,
+            12.749998,
+            0.000317,
+            0.009903
+          ],
+          "native_tick_max_joint_speed": [
+            0.175013,
+            0.24508,
+            0.595952,
+            0.112812,
+            0.034012,
+            0.032883,
+            0.033731,
+            0.033478,
+            0.015948,
+            0.07781,
+            0.005053,
+            0.075315,
+            0.740551,
+            0.74065,
+            4.3e-05,
+            0.000131
+          ],
+          "journal_selection_events": [
+            {
+              "t": 237.92,
+              "event": "journal_selected",
+              "choice": "Revenant"
+            }
+          ]
+        },
+        "loss": {
+          "file": "loss-10.jsonl.gz",
+          "sha256": "0ac7318b833f6cdd26cffcd3e34ddd621c549fcccfea4b4c262490f35d053505",
+          "frames": 4521,
+          "terminal_t_s": 216.912,
+          "score": 0,
+          "survey": {
+            "A": 16.94,
+            "B": 5.87
+          },
+          "evidence": {},
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007715623463779889,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.24325218548419,
+            "journal": 0.470867620260967
+          },
+          "native_tick_max_actuator_force": [
+            27.35967,
+            37.612163,
+            3.665073,
+            13.619139,
+            5.858706,
+            0.155257,
+            0.626021,
+            0.102017,
+            12.748634,
+            0.000317,
+            0.009903
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.248861,
+            0.595953,
+            0.112819,
+            0.034033,
+            0.032916,
+            0.033731,
+            0.033519,
+            0.019002,
+            0.088522,
+            0.005729,
+            0.075316,
+            0.740706,
+            0.740667,
+            4.1e-05,
+            0.000131
+          ],
+          "journal_selection_events": [
+            {
+              "t": 213.568,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        },
+        "rule-off": {
+          "file": "rule-off-10.jsonl.gz",
+          "sha256": "9fddbaec2b493ba2fa213523cf7b42a653a4df3205461ea6632d87ee424e31bb",
+          "frames": 4436,
+          "terminal_t_s": 212.872,
+          "score": 100,
+          "survey": {
+            "A": 16.94,
+            "B": 5.87
+          },
+          "evidence": {
+            "thermometer": -5.2,
+            "emf": 2,
+            "book": true
+          },
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Revenant",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007715193710834149,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.24325218548419,
+            "journal": 0.4685303914996388
+          },
+          "native_tick_max_actuator_force": [
+            27.35967,
+            37.612163,
+            3.665073,
+            13.619139,
+            5.858706,
+            0.155257,
+            0.626021,
+            0.102017,
+            12.748634,
+            0.000317,
+            0.009903
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.248861,
+            0.595953,
+            0.112819,
+            0.034033,
+            0.032916,
+            0.033731,
+            0.033519,
+            0.019002,
+            0.088522,
+            0.005729,
+            0.075319,
+            0.740706,
+            0.740667,
+            4.1e-05,
+            0.000131
+          ],
+          "journal_selection_events": [
+            {
+              "t": 209.528,
+              "event": "journal_selected",
+              "choice": "Revenant"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11,
+      "conditions": {
+        "win": true,
+        "lose": true,
+        "lose_rule_off": true,
+        "shortcut": true
+      },
+      "same_four_starts": true,
+      "same_pre_choice_physical_survey": true,
+      "same_wrong_vs_ruleoff_until_last_supported_placement": true,
+      "gate_only_recovers_observed_evidence": true,
+      "win_unique_scored_subgoals": 8,
+      "win_physical_action_kinds": [
+        "drive",
+        "press",
+        "scan"
+      ],
+      "physical_journal_win": true,
+      "physical_journal_ruleoff": true,
+      "no_shortcut_button": true,
+      "raw": {
+        "win": {
+          "file": "win-11.jsonl.gz",
+          "sha256": "a0021fb156d8f4d7b61a15d75db56e5e8455c2bd243321e6e3816031b79610ec",
+          "frames": 5097,
+          "terminal_t_s": 244.592,
+          "score": 100,
+          "survey": {
+            "A": 17.25,
+            "B": 5.9
+          },
+          "evidence": {
+            "thermometer": -5.2,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007716973128313834,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.100004595174024,
+            "journal": 0.47334798146772505
+          },
+          "native_tick_max_actuator_force": [
+            27.429492,
+            37.568541,
+            3.664935,
+            13.624501,
+            5.857641,
+            0.17878,
+            0.632298,
+            0.102021,
+            12.750917,
+            0.000321,
+            0.00962
+          ],
+          "native_tick_max_joint_speed": [
+            0.174953,
+            0.247463,
+            0.595952,
+            0.112812,
+            0.034007,
+            0.032891,
+            0.033732,
+            0.033487,
+            0.015997,
+            0.078526,
+            0.005167,
+            0.075313,
+            0.740327,
+            0.7404,
+            4.3e-05,
+            0.000113
+          ],
+          "journal_selection_events": [
+            {
+              "t": 241.248,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        },
+        "loss": {
+          "file": "loss-11.jsonl.gz",
+          "sha256": "d9022cee2d9ee54d2e27006968bf7b4f91884048f3eb79915f5fa71a4b5a2909",
+          "frames": 4507,
+          "terminal_t_s": 216.256,
+          "score": 0,
+          "survey": {
+            "A": 17.25,
+            "B": 5.9
+          },
+          "evidence": {},
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007715638790890528,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.2653319955539395,
+            "journal": 0.47086437324788255
+          },
+          "native_tick_max_actuator_force": [
+            27.359665,
+            37.608788,
+            3.66495,
+            13.619327,
+            5.857641,
+            0.161722,
+            0.625673,
+            0.102021,
+            12.748634,
+            0.00033,
+            0.00998
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.248856,
+            0.595953,
+            0.112821,
+            0.034033,
+            0.032916,
+            0.033732,
+            0.03352,
+            0.018814,
+            0.089288,
+            0.005649,
+            0.075316,
+            0.740717,
+            0.74071,
+            4.1e-05,
+            0.000141
+          ],
+          "journal_selection_events": [
+            {
+              "t": 212.912,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        },
+        "rule-off": {
+          "file": "rule-off-11.jsonl.gz",
+          "sha256": "37718ec420f8cb3e21baf4353e242c30a943e2d357eaf93f79c5bbd1f5e2bd71",
+          "frames": 4507,
+          "terminal_t_s": 216.256,
+          "score": 100,
+          "survey": {
+            "A": 17.25,
+            "B": 5.9
+          },
+          "evidence": {
+            "thermometer": -5.2,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007715638790890528,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.2653319955539395,
+            "journal": 0.47086437324788255
+          },
+          "native_tick_max_actuator_force": [
+            27.359665,
+            37.608788,
+            3.66495,
+            13.619327,
+            5.857641,
+            0.161722,
+            0.625673,
+            0.102021,
+            12.748634,
+            0.00033,
+            0.00998
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.248856,
+            0.595953,
+            0.112821,
+            0.034033,
+            0.032916,
+            0.033732,
+            0.03352,
+            0.018814,
+            0.089288,
+            0.005649,
+            0.075316,
+            0.740717,
+            0.74071,
+            4.1e-05,
+            0.000141
+          ],
+          "journal_selection_events": [
+            {
+              "t": 212.912,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 12,
+      "conditions": {
+        "win": true,
+        "lose": true,
+        "lose_rule_off": true,
+        "shortcut": true
+      },
+      "same_four_starts": true,
+      "same_pre_choice_physical_survey": true,
+      "same_wrong_vs_ruleoff_until_last_supported_placement": true,
+      "gate_only_recovers_observed_evidence": true,
+      "win_unique_scored_subgoals": 8,
+      "win_physical_action_kinds": [
+        "drive",
+        "press",
+        "scan"
+      ],
+      "physical_journal_win": true,
+      "physical_journal_ruleoff": true,
+      "no_shortcut_button": true,
+      "raw": {
+        "win": {
+          "file": "win-12.jsonl.gz",
+          "sha256": "43fe528378890cd70d8b5b2f4f9365bba1ca6d8dc2f1d5472432e0cd740a2312",
+          "frames": 5065,
+          "terminal_t_s": 243.024,
+          "score": 100,
+          "survey": {
+            "A": 16.75,
+            "B": 5.6
+          },
+          "evidence": {
+            "thermometer": 1.4,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Myling",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007716611711867941,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.1001887961937373,
+            "journal": 0.47213712793933854
+          },
+          "native_tick_max_actuator_force": [
+            27.404478,
+            37.56889,
+            3.664935,
+            13.624503,
+            5.857513,
+            0.178779,
+            0.632304,
+            0.102021,
+            12.750917,
+            0.00032,
+            0.009612
+          ],
+          "native_tick_max_joint_speed": [
+            0.174772,
+            0.24749,
+            0.595952,
+            0.112812,
+            0.034007,
+            0.032887,
+            0.033732,
+            0.033483,
+            0.015997,
+            0.078536,
+            0.005168,
+            0.075314,
+            0.740324,
+            0.740407,
+            4.3e-05,
+            0.000169
+          ],
+          "journal_selection_events": [
+            {
+              "t": 239.68,
+              "event": "journal_selected",
+              "choice": "Myling"
+            }
+          ]
+        },
+        "loss": {
+          "file": "loss-12.jsonl.gz",
+          "sha256": "b5e9cefec3083b4bc4c225e499dea4e92c2645a5dbd24ff467524aa293961446",
+          "frames": 4517,
+          "terminal_t_s": 216.744,
+          "score": 0,
+          "survey": {
+            "A": 16.75,
+            "B": 5.6
+          },
+          "evidence": {},
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007715638763725521,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.2656257329875746,
+            "journal": 0.4708643320225693
+          },
+          "native_tick_max_actuator_force": [
+            27.359668,
+            37.621731,
+            3.665097,
+            13.619317,
+            5.857513,
+            0.161464,
+            0.625669,
+            0.102021,
+            12.748635,
+            0.000329,
+            0.009979
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.248945,
+            0.595953,
+            0.112821,
+            0.034033,
+            0.032916,
+            0.033732,
+            0.033519,
+            0.018808,
+            0.089299,
+            0.005648,
+            0.075316,
+            0.740717,
+            0.74071,
+            4.1e-05,
+            0.000169
+          ],
+          "journal_selection_events": [
+            {
+              "t": 213.4,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        },
+        "rule-off": {
+          "file": "rule-off-12.jsonl.gz",
+          "sha256": "31eb1ee4d8f2a36007d4c65613952b3367206093fcbfb8cbe7ee75009c253e99",
+          "frames": 4475,
+          "terminal_t_s": 214.704,
+          "score": 100,
+          "survey": {
+            "A": 16.75,
+            "B": 5.6
+          },
+          "evidence": {
+            "thermometer": 1.4,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Myling",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007715479240536583,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.2656257329875746,
+            "journal": 0.4698994926874522
+          },
+          "native_tick_max_actuator_force": [
+            27.359668,
+            37.621731,
+            3.665097,
+            13.619317,
+            5.857513,
+            0.161464,
+            0.625669,
+            0.102021,
+            12.748635,
+            0.000329,
+            0.009979
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.248945,
+            0.595953,
+            0.112821,
+            0.034033,
+            0.032916,
+            0.033732,
+            0.033519,
+            0.018808,
+            0.089299,
+            0.005648,
+            0.075317,
+            0.740717,
+            0.74071,
+            4.1e-05,
+            0.000169
+          ],
+          "journal_selection_events": [
+            {
+              "t": 211.36,
+              "event": "journal_selected",
+              "choice": "Myling"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 13,
+      "conditions": {
+        "win": true,
+        "lose": true,
+        "lose_rule_off": true,
+        "shortcut": true
+      },
+      "same_four_starts": true,
+      "same_pre_choice_physical_survey": true,
+      "same_wrong_vs_ruleoff_until_last_supported_placement": true,
+      "gate_only_recovers_observed_evidence": true,
+      "win_unique_scored_subgoals": 8,
+      "win_physical_action_kinds": [
+        "drive",
+        "press",
+        "scan"
+      ],
+      "physical_journal_win": true,
+      "physical_journal_ruleoff": true,
+      "no_shortcut_button": true,
+      "raw": {
+        "win": {
+          "file": "win-13.jsonl.gz",
+          "sha256": "fde0d4ab409cfbdaaf8547634b46dc6bb1e95aaff63525260b702aa0bd453d2c",
+          "frames": 4477,
+          "terminal_t_s": 214.8,
+          "score": 100,
+          "survey": {
+            "A": 5.56,
+            "B": 17.2
+          },
+          "evidence": {
+            "thermometer": 1.4,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Myling",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007715479140755113,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.2655595613938906,
+            "journal": 0.4698998165950016
+          },
+          "native_tick_max_actuator_force": [
+            27.359669,
+            37.620942,
+            3.664934,
+            13.61933,
+            5.857459,
+            0.161786,
+            0.625671,
+            0.102021,
+            12.748634,
+            0.00033,
+            0.009978
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.248941,
+            0.595953,
+            0.112821,
+            0.034033,
+            0.032916,
+            0.033732,
+            0.033519,
+            0.018801,
+            0.089297,
+            0.005648,
+            0.075317,
+            0.740717,
+            0.740711,
+            4.1e-05,
+            0.000173
+          ],
+          "journal_selection_events": [
+            {
+              "t": 211.456,
+              "event": "journal_selected",
+              "choice": "Myling"
+            }
+          ]
+        },
+        "loss": {
+          "file": "loss-13.jsonl.gz",
+          "sha256": "f42706391fe9740eb0cbf7b0be36a74f9da08134ec8cb07192673439acf39061",
+          "frames": 5110,
+          "terminal_t_s": 245.192,
+          "score": 0,
+          "survey": {
+            "A": 5.56,
+            "B": 17.2
+          },
+          "evidence": {},
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.0077169731010082905,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.100054160976753,
+            "journal": 0.4733477330983546
+          },
+          "native_tick_max_actuator_force": [
+            27.415441,
+            37.5597,
+            3.664934,
+            13.624501,
+            5.857459,
+            0.178806,
+            0.632308,
+            0.102021,
+            12.750916,
+            0.000319,
+            0.009608
+          ],
+          "native_tick_max_joint_speed": [
+            0.174864,
+            0.247426,
+            0.595952,
+            0.112812,
+            0.034007,
+            0.032891,
+            0.033732,
+            0.033487,
+            0.015993,
+            0.078534,
+            0.005168,
+            0.075313,
+            0.740327,
+            0.7404,
+            4.3e-05,
+            0.000173
+          ],
+          "journal_selection_events": [
+            {
+              "t": 241.848,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        },
+        "rule-off": {
+          "file": "rule-off-13.jsonl.gz",
+          "sha256": "e66996292adc88a5613ae3e00fd8eca51e5e835dbfca99bfc433df53b059f2bd",
+          "frames": 5067,
+          "terminal_t_s": 243.152,
+          "score": 100,
+          "survey": {
+            "A": 5.56,
+            "B": 17.2
+          },
+          "evidence": {
+            "thermometer": 1.4,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Myling",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.0077166117195094945,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.100054160976753,
+            "journal": 0.47213719316806985
+          },
+          "native_tick_max_actuator_force": [
+            27.415441,
+            37.5597,
+            3.664934,
+            13.624501,
+            5.857459,
+            0.178806,
+            0.632308,
+            0.102021,
+            12.750916,
+            0.000319,
+            0.009608
+          ],
+          "native_tick_max_joint_speed": [
+            0.174864,
+            0.247426,
+            0.595952,
+            0.112812,
+            0.034007,
+            0.032887,
+            0.033732,
+            0.033483,
+            0.015993,
+            0.078534,
+            0.005168,
+            0.075314,
+            0.740324,
+            0.740407,
+            4.3e-05,
+            0.000173
+          ],
+          "journal_selection_events": [
+            {
+              "t": 239.808,
+              "event": "journal_selected",
+              "choice": "Myling"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 14,
+      "conditions": {
+        "win": true,
+        "lose": true,
+        "lose_rule_off": true,
+        "shortcut": true
+      },
+      "same_four_starts": true,
+      "same_pre_choice_physical_survey": true,
+      "same_wrong_vs_ruleoff_until_last_supported_placement": true,
+      "gate_only_recovers_observed_evidence": true,
+      "win_unique_scored_subgoals": 8,
+      "win_physical_action_kinds": [
+        "drive",
+        "press",
+        "scan"
+      ],
+      "physical_journal_win": true,
+      "physical_journal_ruleoff": true,
+      "no_shortcut_button": true,
+      "raw": {
+        "win": {
+          "file": "win-14.jsonl.gz",
+          "sha256": "f7d7334362482868522775628c8a2d5310c811f5ae3a09331b01eba47e7f95e6",
+          "frames": 5151,
+          "terminal_t_s": 247.168,
+          "score": 100,
+          "survey": {
+            "A": 16.59,
+            "B": 6.45
+          },
+          "evidence": {
+            "thermometer": 1.4,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Myling",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007716612111555395,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.059298627223296,
+            "journal": 0.4721427923058139
+          },
+          "native_tick_max_actuator_force": [
+            27.387396,
+            36.278657,
+            3.664933,
+            13.619546,
+            5.832694,
+            0.178679,
+            0.632309,
+            0.102015,
+            12.748633,
+            0.000329,
+            0.009977
+          ],
+          "native_tick_max_joint_speed": [
+            0.174685,
+            0.240224,
+            0.595951,
+            0.112811,
+            0.034012,
+            0.032895,
+            0.033731,
+            0.033482,
+            0.015971,
+            0.077234,
+            0.004961,
+            0.075314,
+            0.740322,
+            0.740406,
+            4.3e-05,
+            0.00018
+          ],
+          "journal_selection_events": [
+            {
+              "t": 243.824,
+              "event": "journal_selected",
+              "choice": "Myling"
+            }
+          ]
+        },
+        "loss": {
+          "file": "loss-14.jsonl.gz",
+          "sha256": "6e0662a582dcd3fc59be4e39bd6348735bf8032ad35d92f0554d57173be96f82",
+          "frames": 4610,
+          "terminal_t_s": 221.184,
+          "score": 0,
+          "survey": {
+            "A": 16.59,
+            "B": 6.45
+          },
+          "evidence": {},
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.0077156396191615986,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.2254676329765495,
+            "journal": 0.4708614160794099
+          },
+          "native_tick_max_actuator_force": [
+            27.359672,
+            37.619105,
+            3.664937,
+            13.619195,
+            5.840285,
+            0.155003,
+            0.626297,
+            0.102015,
+            12.748633,
+            0.000329,
+            0.009977
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.248921,
+            0.595953,
+            0.112818,
+            0.034033,
+            0.032916,
+            0.033731,
+            0.03352,
+            0.018912,
+            0.087907,
+            0.005795,
+            0.075316,
+            0.740683,
+            0.740642,
+            4.1e-05,
+            0.00018
+          ],
+          "journal_selection_events": [
+            {
+              "t": 217.84,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        },
+        "rule-off": {
+          "file": "rule-off-14.jsonl.gz",
+          "sha256": "1a97977ad11f0f697d1084a8d23ae7c24465c42dafc8f35d916b877b31b3cc76",
+          "frames": 4567,
+          "terminal_t_s": 219.144,
+          "score": 100,
+          "survey": {
+            "A": 16.59,
+            "B": 6.45
+          },
+          "evidence": {
+            "thermometer": 1.4,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Myling",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007715480122705987,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.2254676329765495,
+            "journal": 0.46989665860423885
+          },
+          "native_tick_max_actuator_force": [
+            27.359672,
+            37.619105,
+            3.664937,
+            13.619195,
+            5.840285,
+            0.155003,
+            0.626297,
+            0.102015,
+            12.748633,
+            0.000329,
+            0.009977
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.248921,
+            0.595953,
+            0.112818,
+            0.034033,
+            0.032916,
+            0.033731,
+            0.03352,
+            0.018912,
+            0.087907,
+            0.005795,
+            0.075317,
+            0.740683,
+            0.740642,
+            4.1e-05,
+            0.00018
+          ],
+          "journal_selection_events": [
+            {
+              "t": 215.8,
+              "event": "journal_selected",
+              "choice": "Myling"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 15,
+      "conditions": {
+        "win": true,
+        "lose": true,
+        "lose_rule_off": true,
+        "shortcut": true
+      },
+      "same_four_starts": true,
+      "same_pre_choice_physical_survey": true,
+      "same_wrong_vs_ruleoff_until_last_supported_placement": true,
+      "gate_only_recovers_observed_evidence": true,
+      "win_unique_scored_subgoals": 8,
+      "win_physical_action_kinds": [
+        "drive",
+        "press",
+        "scan"
+      ],
+      "physical_journal_win": true,
+      "physical_journal_ruleoff": true,
+      "no_shortcut_button": true,
+      "raw": {
+        "win": {
+          "file": "win-15.jsonl.gz",
+          "sha256": "49b6e213eda237514348bf8be6041879e6a0f39ff9b956ce5e69e13900ade8b4",
+          "frames": 5134,
+          "terminal_t_s": 246.36,
+          "score": 100,
+          "survey": {
+            "A": 17.27,
+            "B": 6.14
+          },
+          "evidence": {
+            "thermometer": 1.4,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "B",
+            "1": "B",
+            "2": "B"
+          },
+          "journal": {
+            "selected": "Myling",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007716612175791113,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.059330723545665,
+            "journal": 0.4721434527392933
+          },
+          "native_tick_max_actuator_force": [
+            27.433519,
+            36.279667,
+            3.664933,
+            13.619547,
+            5.832666,
+            0.17878,
+            0.632309,
+            0.102015,
+            12.748633,
+            0.00033,
+            0.009979
+          ],
+          "native_tick_max_joint_speed": [
+            0.175003,
+            0.240229,
+            0.595951,
+            0.112811,
+            0.034013,
+            0.032897,
+            0.033731,
+            0.033482,
+            0.015984,
+            0.077234,
+            0.004961,
+            0.075314,
+            0.740322,
+            0.740405,
+            4.3e-05,
+            0.000141
+          ],
+          "journal_selection_events": [
+            {
+              "t": 243.016,
+              "event": "journal_selected",
+              "choice": "Myling"
+            }
+          ]
+        },
+        "loss": {
+          "file": "loss-15.jsonl.gz",
+          "sha256": "4adaceb6849b1c21d564d40397a34ade7e01bca379f4c10fe12e3813546e62e9",
+          "frames": 4593,
+          "terminal_t_s": 220.384,
+          "score": 0,
+          "survey": {
+            "A": 17.27,
+            "B": 6.14
+          },
+          "evidence": {},
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Shade",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007715639445654789,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.2255747075665253,
+            "journal": 0.4708616433449497
+          },
+          "native_tick_max_actuator_force": [
+            27.35967,
+            37.620972,
+            3.665124,
+            13.619199,
+            5.840086,
+            0.154984,
+            0.626298,
+            0.102015,
+            12.748633,
+            0.00033,
+            0.009979
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.248931,
+            0.595953,
+            0.112818,
+            0.034033,
+            0.032916,
+            0.033731,
+            0.03352,
+            0.018915,
+            0.087907,
+            0.005795,
+            0.075316,
+            0.740683,
+            0.740642,
+            4.1e-05,
+            0.000141
+          ],
+          "journal_selection_events": [
+            {
+              "t": 217.04,
+              "event": "journal_selected",
+              "choice": "Shade"
+            }
+          ]
+        },
+        "rule-off": {
+          "file": "rule-off-15.jsonl.gz",
+          "sha256": "b6cfd4044f3e0b82573f671658ad290d4770d1bc4c2c5e5df997830dc1637292",
+          "frames": 4550,
+          "terminal_t_s": 218.344,
+          "score": 100,
+          "survey": {
+            "A": 17.27,
+            "B": 6.14
+          },
+          "evidence": {
+            "thermometer": 1.4,
+            "emf": 5,
+            "book": true
+          },
+          "supported": {
+            "0": "A",
+            "1": "A",
+            "2": "A"
+          },
+          "journal": {
+            "selected": "Myling",
+            "button_travel_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "journal_travel_m": 0.007715479947296653,
+          "native_tick_contact_peaks_N": {
+            "hand_fixture": 0.0,
+            "hand_tool": 3.2255747075665253,
+            "journal": 0.4698968735409755
+          },
+          "native_tick_max_actuator_force": [
+            27.35967,
+            37.620972,
+            3.665124,
+            13.619199,
+            5.840086,
+            0.154984,
+            0.626298,
+            0.102015,
+            12.748633,
+            0.00033,
+            0.009979
+          ],
+          "native_tick_max_joint_speed": [
+            0.174484,
+            0.248931,
+            0.595953,
+            0.112818,
+            0.034033,
+            0.032916,
+            0.033731,
+            0.03352,
+            0.018915,
+            0.087907,
+            0.005795,
+            0.075317,
+            0.740683,
+            0.740642,
+            4.1e-05,
+            0.000141
+          ],
+          "journal_selection_events": [
+            {
+              "t": 215.0,
+              "event": "journal_selected",
+              "choice": "Myling"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
