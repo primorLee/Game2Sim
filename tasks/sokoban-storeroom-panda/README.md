@@ -79,15 +79,15 @@ This starts a trial and reads one call per line, such as `{"tool": "open_door"}`
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `farthest_first` | 32/32 | 0 | 149.1 | 5393.75 |  |
+| Winning plan | `farthest_first` | 32/32 | 0 | 149.13 | 5393.75 |  |
 | Losing plan | `nearest_first` | 0/32 | 32 | 600.01 | 100 |  |
-| Losing plan, tested rule off | `nearest_first` | 32/32 | 0 | 180.34 | 5393.75 |  |
-| Shortcut | `pull_it_back` | 0/32 | 0 | 81.6 | 100 |  |
+| Losing plan, tested rule off | `nearest_first` | 32/32 | 0 | 180.36 | 5393.75 |  |
+| Shortcut | `pull_it_back` | 0/32 | 0 | 81.64 | 100 |  |
 <!-- /results -->
 
 - The timeouts of the losing plan are dead ends and not a slow robot: the crate in the doorway shuts the storeroom, no push helps any more, and nothing happens until our own limit of 600 s. The game does not declare a loss
 - Video: [a trial that wins](results/win.mp4), with the seed of the first robot's video. The corner shows the camera of the robot. The loss is shown with the [first robot](../sokoban-storeroom/results/lose.mp4)
-- Recordings of one trial for every seed: [32 winning trials, seeds 800-831](https://huggingface.co/datasets/rusrakhimov/game2sim-sokoban-storeroom/tree/v2/recordings-panda)
+- Recordings of one trial for every seed: [32 winning trials, seeds 800-831](https://huggingface.co/datasets/rusrakhimov/game2sim-sokoban-storeroom/tree/v3/recordings-panda)
 - What was checked in the original game, and what only in simulation: the rules come from manuals and the official site. Nobody played this part in an original game, and no recording was found of a player who makes this mistake
 - Checks that do not pass or do not apply, and why: none
 
