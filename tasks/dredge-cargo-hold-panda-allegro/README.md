@@ -11,14 +11,14 @@ Franka Emika Panda + Wonik Allegro Hand (16-DoF dexterous hand on a wheeled mobi
 - Ability: Thinking ahead
 - Decision being tested: packing order in a tight grid (`pack_large_first` tiles all 12 cells flat; `pack_small_first` places the three `1x1` items first so the `2x2` `crab_pot` physically stacks above the rim)
 - Sub-goals and action kinds: 8 scored sub-goals per trial (`hatch_opened`, 6x `item_packed`, `hatch_latched`) and 4 non-grasp/place action kinds (`drive`, `open_hatch`, `close_hatch`, `press_latch`)
-- Changes to the rules of the game: identical to `../dredge-cargo-hold` except `time_limit = 165.0 s` calibrated on Panda+Allegro dev seeds `16-23`; see [RULES.md](RULES.md)
+- Changes to the rules of the game: identical to `../dredge-cargo-hold` except `time_limit = 175.0 s` calibrated on Panda+Allegro dev seeds `16-23`; see [RULES.md](RULES.md)
 
 ## Environment
 
 - Simulator and version: MuJoCo 4.2.0 (CPU, `timestep=0.002`), Python 3.12, `numpy==2.6.0` (see [env/requirements.txt](env/requirements.txt)). Runs on CPU without a GPU; headless video rendering uses OSMesa and `ffmpeg`.
 - Robot: 1 **Franka Emika Panda** (`panda_nohand.xml`, Apache-2.0) + **Wonik Allegro Hand** (`right_hand.xml`, 16-DoF dexterous hand, BSD-3-Clause), both from `google-deepmind/mujoco_menagerie` @ `75baad4273c9baa79bbafd158a96098831a96b3a`, mounted onto a compact wheeled cylindrical pedestal in [env/panda_allegro_rig.py](env/panda_allegro_rig.py). Arm preserves native `gravcomp="1"`; real contact grasping via inward-adducted 4-finger handle cage and pure X-axis thumb release (zero welds).
 - What the policy sees: `Session` in [env/trial.py](env/trial.py) returns `overview_rgb`, `head_rgb` (`head_camera`), `wrist_rgb` (`wrist_camera`), joint states (`base`, `arm`, `hatch_hinge`, `latch_slide`), and `hud` (clock, `hatch_opened`, `hatch_deg`, `packed_items`, `stacked_items`, `hatch_latched`, scores, outcome).
-- What the policy controls: `drive_to(x, y, yaw)`, `open_hatch()`, `close_hatch()`, `pick(name, side)`, `place_in_hold(name, tx, ty, side)`, `press_latch()`, and `wait(seconds)` at 100 Hz via DLS-IK with slewed velocity limits (`1.05/0.45 m/s` base, `2.4/0.55 rad/s` yaw, `2.4/1.1 rad/s` arm, `4.0 rad/s` release).
+- What the policy controls: `drive_to(x, y, yaw)`, `open_hatch()`, `close_hatch()`, `pick(name, side)`, `place_in_hold(name, tx, ty, side)`, `press_latch()`, and `wait(seconds)` at 100 Hz via DLS-IK with slewed velocity limits (`1.05/0.45 m/s` base, `2.4/0.38 rad/s` yaw, `2.4/1.1 rad/s` arm, `4.0 rad/s` release).
 - Start and seeds: identical to `../dredge-cargo-hold` (start-state hash `99a04d9f05` on seed `0`). Seeds `0-15` reported, `16-23` calibrated `time_limit`, `100-115` held-out test seeds.
 - What is simplified: wheeled cylindrical pedestal uses planar `(base_x, base_y, base_yaw)` joints; Menagerie arm preserves `gravcomp="1"`; rigid boxes plus top handle cleats simplify maritime props.
 

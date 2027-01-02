@@ -14,7 +14,7 @@ NUMBERS: Dict[str, Tuple[Optional[float], float, str, str]] = {
     "latch_press_m": (None, 0.012, "m", "own choice, downward spring travel on the brass hatch latch"),
     "flat_z_tol_m": (None, 0.018, "m", "own choice, items resting >18 mm above flat deck height count as stacked over rim"),
     "settle_s": (None, 0.20, "s", "own choice, settling dwell after releasing an item in the cargo hold"),
-    "time_limit": (None, 165.0, "s", "measured from dev seeds 16-23 (1.5x slowest win 107.62 s = 161.43 s, rounded up)"),
+    "time_limit": (None, 175.0, "s", "measured from dev seeds 16-23 (1.5x slowest win 116.31 s = 174.47 s, rounded up)"),
 }
 
 RULES: Dict[str, str] = {

@@ -18,7 +18,7 @@ No commercial game code, meshes, or textures are used.
 | Packing order determines whether all catch fits | Kept | `pack_large_first` fits flat; `pack_small_first` forces stacking |
 | Physical hinged trawler hatch opened before packing and closed before latching | Kept | Real-gravity vaulted lid (`hatch_hinge`, `>= 70°` open, `<= 12°` closed) |
 | `6x2` single-layer hold (`cell_m = 0.15 m`) instead of `5x3` | Changed | Lets all 3 robots reach south and north rows cleanly |
-| Physical top handle cleats (`+0.020..+0.064 m`) and `165.0 s` deadline | Changed | Overhead gripper clearance; `165.0 s` calibrated on dev seeds `16-23` |
+| Physical top handle cleats (`+0.020..+0.064 m`) and `175.0 s` deadline | Changed | Overhead gripper clearance; `175.0 s` calibrated on dev seeds `16-23` |
 | Item rotation, hull upgrades, wave roll, sanity/night timers, fish spoilage | Left out | Outside the single harbor packing puzzle |
 
 Counts: **4 kept, 2 changed, 1 left out**.
@@ -35,7 +35,7 @@ Counts: **4 kept, 2 changed, 1 left out**.
 | `latch_press_m` | — | 0.012 | m | own choice, downward spring travel on the brass hatch latch |
 | `flat_z_tol_m` | — | 0.018 | m | own choice, items resting >18 mm above flat deck height count as stacked over rim |
 | `settle_s` | — | 0.20 | s | own choice, settling dwell after releasing an item in the cargo hold |
-| `time_limit` | — | 165.0 | s | measured from dev seeds `16-23` (`1.5x` slowest win `107.62 s` = `161.43 s`, rounded up) |
+| `time_limit` | — | 175.0 | s | measured from dev seeds `16-23` (`1.5x` slowest win `116.31 s` = `174.47 s`, rounded up) |
 
 ## Items and footprints
 
@@ -60,14 +60,14 @@ All six items share a `40 mm` base collision height (`hz = 0.020 m`) plus a narr
 
 - **Start:** identical to `../dredge-cargo-hold` (start-state hash `99a04d9f05` on seed `0`).
 - **Score:** source score is `0..8` (`+1` `hatch_opened`, `+1` per unique item packed inside the hold, `+1` for valid `hatch_latched`). Benchmark score is `100.0 * score / 8.0`, rounded to 2 decimals. 8 sub-goals per winning trial; 4 non-grasp/place action kinds (`drive`, `open_hatch`, `close_hatch`, `press_latch`).
-- **End:** pressing the brass hatch latch ends the trial as `hatch_latched` (`completed=True`), `hatch_left_open` (`completed=False`), `incomplete_cargo_latched` (prohibited, `completed=False`), or `cargo_stacked_over_rim` (`completed=False`). Reaching `165.0 s` ends the trial as `time_limit_expired` (`timed_out=True`).
+- **End:** pressing the brass hatch latch ends the trial as `hatch_latched` (`completed=True`), `hatch_left_open` (`completed=False`), `incomplete_cargo_latched` (prohibited, `completed=False`), or `cargo_stacked_over_rim` (`completed=False`). Reaching `175.0 s` ends the trial as `time_limit_expired` (`timed_out=True`).
 
 | Plan | Behavior | Outcome | Prohibited |
 |---|---|---|---|
 | Win (`pack_large_first`) | Opens hinged hatch, packs `crab_pot`, `barracuda`, `cod`, then three `1x1` items flat, closes hatch, presses latch | Completed (`hatch_latched`, score `8`) | 0 |
-| Lose (`pack_small_first`) | Same skills, places `1x1` items first so the `2x2` `crab_pot` lands stacked dead-center on top; closes vaulted hatch (`5.5-7.4°`), presses latch | Rejected (`cargo_stacked_over_rim`, score `7`) | 0 |
+| Lose (`pack_small_first`) | Same skills, places `1x1` items first so the `2x2` `crab_pot` lands stacked dead-center on top; closes vaulted hatch (`5.4-7.3°`), presses latch | Rejected (`cargo_stacked_over_rim`, score `7`) | 0 |
 | Shortcut (`latch_empty_hold`) | Skips opening/loading and presses the brass hatch latch directly | Rejected (`incomplete_cargo_latched`, score `0`) | 1 |
 
 ## Not found, or sources disagree
 
-DREDGE defines grid inventory dimensions (`5x3` starter cargo) and item shapes, not physical dimensions in meters, hatch hinge damping, spring latch forces, or loading time limits. `time_limit = 165.0 s` is measured from dev seeds `16-23`. No live comparison was run against the commercial game.
+DREDGE defines grid inventory dimensions (`5x3` starter cargo) and item shapes, not physical dimensions in meters, hatch hinge damping, spring latch forces, or loading time limits. `time_limit = 175.0 s` is measured from dev seeds `16-23`. No live comparison was run against the commercial game.
