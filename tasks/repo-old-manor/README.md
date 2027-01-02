@@ -4,9 +4,9 @@ In R.E.P.O., players carry valuables out of a house and lose money for every bum
 
 A dock is what the game calls an extraction point: a platform with a button beside it and a press above it. The button opens the dock. When goods worth its goal lie on the platform, the press comes down and takes them. The robot wins when both docks are done and it presses the button in its truck.
 
-[![The robot pushes a piano onto the platform of a dock](results/win.webp)](https://primorlee.github.io/Game2Sim/film/old-manor-win.mp4)
+[![The robot pushes a piano onto the platform of a dock](results/win.webp)](https://game2sim.com/film/old-manor-win.mp4)
 
-The picture opens the film of the winning plan. The [film of the losing plan](https://primorlee.github.io/Game2Sim/film/old-manor-lose.mp4) shows the same robot when it stops pushing as soon as the dock counts the piece.
+The picture opens the film of the winning plan. The [film of the losing plan](https://game2sim.com/film/old-manor-lose.mp4) shows the same robot when it stops pushing as soon as the dock counts the piece.
 
 ## What is in this folder
 
@@ -31,7 +31,7 @@ The picture opens the film of the winning plan. The [film of the losing plan](ht
 - Authors: the Game2Sim core team, contact [@primorLee](https://github.com/primorLee)
 - Ability: careful handling. The number on the dock says that it is enough. Only a look at the edge shows that it is not safe yet
 - Decision being tested: when to stop pushing. The losing plan stops as soon as the dock counts the piece, and its end still lies across the edge
-- Length: in every one of the 16 trials, the winning plan completes at least 6 scored sub-goals (a thing that a press takes, a dock that is done, and the round itself). It uses four kinds of action: driving, pushing, grasping, and pressing a button
+- Length: in every one of the 16 trials, the winning plan completes at least 6 scored sub-goals (a thing that a press takes, a dock that is done, and the round itself). Besides grasping, it uses three kinds of action: driving, pushing, and pressing a button
 - Changes to the rules of the game: no monsters, no shop, and big pieces that stand on wheels. Prices and goals follow level 6 of the game. So does damage, but the big pieces break more easily than there. The house is one fixed manor of our own, and so are the small things in it, see [RULES.md](RULES.md)
 
 ## Environment
@@ -105,7 +105,7 @@ The README of [repo-arctic-station](../repo-arctic-station#play-it-with-your-own
 
 **More seeds.** We built the plans on seeds 0 to 15. The winning plan then played seeds 100 to 159 too. It won all 60 games, in about 7 minutes each, and always with 100 points.
 
-- Videos: [the winning plan](https://primorlee.github.io/Game2Sim/film/old-manor-win.mp4) and [the losing plan](https://primorlee.github.io/Game2Sim/film/old-manor-lose.mp4), both with seed 0. Their recordings are in [results/games](results/games)
+- Videos: [the winning plan](https://game2sim.com/film/old-manor-win.mp4) and [the losing plan](https://game2sim.com/film/old-manor-lose.mp4), both with seed 0. Their recordings are in [results/games](results/games)
 - Recordings: [this archive](https://github.com/primorLee/Game2Sim/releases/download/recordings-1/repo-old-manor.zip) holds the winning plan on all 16 seeds. 20 times a second, it has the pose of every body, the joints of the robot, the knocks, and the worth of every thing. The commands above turn each recording into a film
 - Traces: [results/traces](results/traces) has a file for every trial, with a line for each event and its time in seconds. `active` means that a dock was opened, `closing` that its countdown starts, `opened` that it asks for more goods again, and `delivered` that the press has taken a thing. `bump` is a knock and what it cost, `broken` a thing that is gone, and `crushed` a thing that the press destroyed. `won` or `lost` comes last. `by the bar`, `doorway`, `bend`, `zigzag`, `aboard`, `spared`, and `fallen over` tell the films where a big piece is. `aboard` means that it has come into the room of a dock, and `spared` says the same when the tested rule is off
 - Played again: seed 0 of the winning and the losing plan, on another computer. Every number came out the same
