@@ -48,13 +48,20 @@ python skills/game2sim/scripts/check_task.py tasks/outer-wilds-ash-twin-warp-cor
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 53.3 | 6 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 43.32 | 5 | 55 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 49.69 | 6 | 100 |
+| Shortcut | `shortcut` | 0/16 | 16 | 85 | 0 | 0 |
+| Winning plan, new seeds | `win` | 16/16 | 0 | 53.41 | 6 | 100 |
 <!-- /results -->
 
 - **Videos & recordings:**
   - Winning trial (`win`, seed 100, `54.03 s`, `6/6` milestones, `100/100` benchmark score, 720p H.264 with `wrist_cam` PiP and live Supernova HUD): [win.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/outer-wilds-ash-twin-warp-core-v1/win.mp4)
-  - Losing trial (`lose`, seed 100, showing real physical `thermal_pulse_strike` failure in the Ash Twin corridor): [lose.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/outer-wilds-ash-twin-warp-core-v1/lose.mp4)
+  - Losing trial (`lose`, seed 100, `43.46 s`, `5/6` milestones, `55/100` benchmark score, showing real physical `thermal_pulse_strike` failure in the Ash Twin corridor): [lose.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/outer-wilds-ash-twin-warp-core-v1/lose.mp4)
   - 20 Hz `.jsonl.gz` full-state recordings for all 16 declared winning seeds (`100..115`) plus `lose-seed-100`: [recordings.zip](https://github.com/yisuanwang/Game2Sim/releases/download/outer-wilds-ash-twin-warp-core-v1/recordings.zip) (immutable release [outer-wilds-ash-twin-warp-core-v1](https://github.com/yisuanwang/Game2Sim/releases/tag/outer-wilds-ash-twin-warp-core-v1))
-- **Shortcut ablation (`interlock_sequence_enforcement` off):** Verified via `run_trials.py tasks/outer-wilds-ash-twin-warp-core --try shortcut --off interlock_sequence_enforcement --seeds 100`, where `shortcut` skips both Projection Stones and completes in `~31 s` (~1.7x faster than `win`), confirming Check 3 actively blocks a working exploit.
+- **Shortcut ablation (`interlock_sequence_enforcement` off):** Verified via `run_trials.py tasks/outer-wilds-ash-twin-warp-core --try shortcut --off interlock_sequence_enforcement --seeds 100`, where `shortcut` skips both Projection Stones and completes in `31.65 s` (~1.7x faster than `win`), confirming Check 3 actively blocks a working exploit.
 - **Exact replay & idle baseline:** `12/12` trials on seeds `100..102` repeated bit-for-bit identically (`All 12 trials came out the same.`), and headless CPU `--try nothing --seeds 100` scored `0/6 (0/100)` with `supernova_expired` at `85.0 s`.
 - **What was checked in the original game, and what only in simulation:** Rules, Ash Twin security sequence, and Supernova semantics were checked against public *Outer Wilds* documentation ([RULES.md](RULES.md)); all trials, ablations, fragility tests, and scores were run in MuJoCo 4.2.0 simulation only. Not tested in the original game, not evaluated with a learned/VLM policy, and not deployed on physical Franka Panda hardware.
 - **Checks that do not pass or do not apply, and why:** All 3 checks pass (`3/3 PASS`, `0` problems under `check_task.py --strict`), and all `16/16` unseen held-out seeds (`200..215`) complete cleanly.

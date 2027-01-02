@@ -12,6 +12,13 @@
   5. Sweeping twin Sand-Column / Solar-Flare Thermal Pulse curtains guarding the central Ash Twin archway (`period_s` in `[6.6, 7.4] s`, `open_s = 2.65 s`, `init_closed_s` in `[8.8, 9.8] s` synchronized to core extraction), leading to a physical `216 mm` recessed Vessel Warp Socket and sliding East Wall Star-Gate Iris under an `85.0 s` scaled Supernova countdown.
 - Wrote 38 unit tests across `tests/test_rules.py`, `tests/test_detect.py`, `tests/test_layout.py`, `tests/test_agent.py`, and `tests/test_reset.py`: `38/38` pass with MuJoCo 4.2.0 and `29/29` pure-stdlib tests pass (`9` MuJoCo tests cleanly skipped) under `python3 -S`.
 - Audited 216 procedural layouts (`seeds 0-215`) in `results/layouts.csv` with **0 problems**.
+- Executed all 80 trials on clean commit `e92a7bf`:
+  - `win` (`100..115`): **16/16** (`53.30 s` mean, `6/6` source, `100/100` benchmark)
+  - `lose` (`100..115`): **0/16** (`43.32 s` mean, `5/6` source, `55/100` benchmark, all `thermal_pulse_strike`)
+  - `lose_rule_off` (`100..115`, `thermal_pulse_enforcement` OFF): **16/16** (`49.69 s` mean, faster than `win`, `6/6` source, `100/100` benchmark)
+  - `shortcut` (`100..115`): **0/16** (`85.00 s` timeout, `0/6` source, `0/100` benchmark, all flagged `premature_lever_bypass_attempt`; completes in `31.65 s` when `interlock_sequence_enforcement` is OFF)
+  - `win` unseen new seeds (`200..215`): **16/16** (`53.41 s` mean, `6/6` source, `100/100` benchmark)
+- Verified exact `12/12` bit-for-bit replay on seeds `100..102` and `check_task.py --strict` (`3/3 PASS`, `38/38` unit tests OK).
 - Calibrated `supernova_time_limit_s = 85.0 s` exclusively from dev seeds `0..7` (`52.36–54.45 s`, `1.56x` slowest dev run) without tuning on declared seeds `100..115` or unseen seeds `200..215`.
 
 ## Attempts that failed, and what fixed them
