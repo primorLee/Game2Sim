@@ -1,6 +1,6 @@
 # Two starter ideas
 
-Both use an original scene and one wheeled robot with a gripper. The tests below are our own. Before you write that a task matches its game, document what you observed there and which rules you added.
+Both use an original scene and one wheeled robot with a gripper, and both are small, for practice. To be merged, an idea has to grow into a complete level and meet [what a task needs](CONTRIBUTING.md#what-a-task-needs), such as three robots of different models. A level of washing is basic manipulation and earns half the points, and the parcels need at least five deliveries and three kinds of action. The tests below are our own. Before you write that a task matches its game, document what you observed there and which rules you added.
 
 ## Wash a panel
 

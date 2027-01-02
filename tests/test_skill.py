@@ -6,6 +6,7 @@
 import csv
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -57,12 +58,15 @@ class Scripts(unittest.TestCase):
     def git(self, *words, cwd=None):
         subprocess.run(["git", "-c", "user.name=test", "-c", "user.email=test@example.com", *words], cwd=cwd or self.toy, capture_output=True, check=True)
 
-    def github(self, job, folder="", repo=ROOT):
+    def github(self, job, folder="", repo=ROOT, on_github=False):
         """Runs .github/replay.py as GitHub does. Returns the exit code, what the next job gets, the page of the run, and the log."""
         files = {name: Path(self.place.name) / name for name in ("GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY")}
         for file in files.values():
             file.write_text("", encoding="utf-8")
         env = {**os.environ, **{name: str(file) for name, file in files.items()}, "FOLDER": str(folder)}
+        env.pop("GITHUB_ACTIONS", None)  # so that the job installs nothing here
+        if on_github:
+            env["GITHUB_ACTIONS"] = "true"
         done = subprocess.run([sys.executable, str(repo / ".github" / "replay.py"), job], env=env, capture_output=True, text=True, encoding="utf-8")
         following, page = (file.read_text(encoding="utf-8") for file in files.values())
         return done.returncode, following, page, done.stdout + done.stderr
@@ -336,6 +340,93 @@ class Scripts(unittest.TestCase):
         self.assertRegex(page, r"  win +seed 2 +completed was 0, is 1\n")
         self.assertNotIn("ended as in the table", page)
 
+    def test_a_simulator_that_prints_in_front_of_our_lines_does_no_harm(self):
+        self.play("--only", "win")
+        self.swap("env/world.py", "def __init__(self, seed):", "def __init__(self, seed):\n        print('name_of_a_link', end='')")
+        code, _, page, log = self.github("play", self.toy)
+        self.assertEqual(code, 0, log)
+        self.assertIn("**All 3 trials ended as in the table.**", page)
+        self.assertIn("- A policy that does nothing: not completed", page)
+
+    def test_what_github_lacks_is_no_fault_of_the_task(self):
+        self.play("--only", "win")
+        fresh = (self.toy / "env" / "world.py").read_text(encoding="utf-8")
+        for stops, lack in (("raise RuntimeError('No usable EGL device')", "a graphics card or its driver"), ("import os; os._exit(137)", "enough memory or disk space")):
+            (self.toy / "env" / "world.py").write_text(fresh, encoding="utf-8")
+            self.swap("env/world.py", "def __init__(self, seed):", f"def __init__(self, seed):\n        if seed == 1: {stops}")
+            code, _, page, log = self.github("play", self.toy)
+            self.assertEqual(code, 0, log)
+            self.assertIn(f"**Not checked here:** Trials that stopped because GitHub's computer lacks {lack}: win seed 1. The first one says", page)
+            self.assertIn("\n::warning::Trials that stopped", log)
+            self.assertIn("**2 trials ended as in the table.**", page)
+            self.swap("env/world.py", "if seed == 1:", "if True:")
+            code, _, page, log = self.github("play", self.toy)
+            self.assertEqual(code, 0, log)
+            self.assertIn(f"GitHub's computer lacks {lack}, so a reviewer plays the trials.", page)
+            self.assertNotIn("ended as in the table", page)
+        (self.toy / "env" / "world.py").write_text(fresh, encoding="utf-8")
+        self.swap("env/world.py", "def __init__(self, seed):", "def __init__(self, seed):\n        import os, sys\n        if seed == 1: print('  what():  std::bad_alloc', file=sys.stderr, flush=True); os.abort()")
+        self.assertIn("The first one says `what():  std::bad_alloc`.", self.github("play", self.toy)[2])
+
+    def test_a_fault_of_the_task_does_not_hide_behind_a_word(self):
+        code = "import json, sys; sys.path.insert(0, sys.argv[1]); import replay; print(json.dumps([replay.lacks(words) for words in json.load(sys.stdin)]))"
+        lacks = lambda *words: json.loads(subprocess.run([sys.executable, "-c", code, str(ROOT / ".github")], input=json.dumps(words), capture_output=True, text=True, check=True).stdout)
+        self.assertNotIn("", lacks(
+            "RuntimeError: No usable EGL device. Install Mesa EGL and DRI.", "ImportError: Cannot initialize a EGL device display.", "mujoco.FatalError: gladLoadGL error", "GLFWError: (65550) X11: The DISPLAY environment variable is missing",
+            "qt.qpa.xcb: could not connect to display", "pygame.error: No available video device", "ImportError: libGL.so.1: cannot open shared object file: No such file or directory", "RuntimeError: No CUDA GPUs are available",
+            "MemoryError", "nothing: ended with exit code -9", "OSError: [Errno 28] No space left on device", "urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"))
+        self.assertEqual({""}, set(lacks(
+            "ModuleNotFoundError: No module named 'OpenGL'", "ERROR: No matching distribution found for glfw==99", "KeyError: 'gpu'", "AttributeError: 'Game' object has no attribute 'display'", "ValueError: the graphics card does not fit into the slot",
+            "ConnectionRefusedError: [Errno 111] Connection refused", "OSError: env/arm/plugin.so: cannot open shared object file: No such file or directory", "RuntimeError: the robot has run out of energy", "ended with exit code 1")))
+
+    @unittest.skipUnless(os.name == "posix", "GitHub runs the setup with bash")
+    def test_a_command_of_the_setup_gets_a_second_try(self):
+        self.play("--only", "win")
+        self.change(on_github={"python": "3.12", "setup": ["test -f tried || { touch tried; echo 'pip: the file is cut off'; exit 1; }"]})
+        code, _, page, log = self.github("play", self.toy)
+        self.assertEqual(code, 0, log)
+        self.assertIn("**All 3 trials ended as in the table.**", page)
+        self.change(on_github={"python": "3.12", "setup": ["echo 'curl: (56) Recv failure: Connection reset by peer'; exit 56"]})
+        code, _, page, log = self.github("play", self.toy)
+        self.assertEqual(code, 0, log)
+        self.assertIn("GitHub's computer lacks a steady connection, so a reviewer plays the trials. Another run can help.", page)
+
+    def copy_of_the_job(self, name, value):
+        """A copy of the repository whose job has another constant."""
+        repo = Path(self.place.name) / "repo"
+        for part in (".github", "skills/game2sim/scripts"):
+            shutil.copytree(ROOT / part, repo / part)
+        script = repo / ".github" / "replay.py"
+        text, changed = re.subn(rf"(?m)^{name} = .*$", lambda _: f"{name} = {value!r}", script.read_text(encoding="utf-8"))
+        self.assertEqual(changed, 1)
+        script.write_text(text, encoding="utf-8")
+        return repo
+
+    @unittest.skipUnless(os.name == "posix", "the program sleep")
+    def test_a_trial_without_an_end_leaves_the_others_their_result(self):
+        self.play("--only", "win")
+        repo = self.copy_of_the_job("LIMIT_S", 6)
+        self.swap("env/world.py", "def __init__(self, seed):", "def __init__(self, seed):\n        import subprocess, time\n        if seed == 0: subprocess.Popen(['sleep', '30'])\n        if seed == 2: time.sleep(30)")
+        code, _, page, log = self.github("play", self.toy, repo)
+        self.assertEqual(code, 0, log)
+        self.assertIn("**Not checked here:** Trials that stopped because GitHub's computer lacks enough time: win seed 2.", page)
+        self.assertIn("**2 trials ended as in the table.**", page, "a program that stays in the background holds nobody up")
+
+    @unittest.skipUnless(os.name == "posix", "GitHub runs the setup with bash")
+    def test_what_only_has_to_draw_needs_no_graphics_card(self):
+        self.play("--only", "win")
+        drawn = Path(self.place.name) / "drawn"
+        repo = self.copy_of_the_job("DRAW", f"echo put in >> {drawn}")
+        fresh = (self.toy / "env" / "world.py").read_text(encoding="utf-8")
+        for who in ("seed == 1", "True"):  # one trial draws, or all of them and the first round too
+            drawn.unlink(missing_ok=True)
+            (self.toy / "env" / "world.py").write_text(fresh, encoding="utf-8")
+            self.swap("env/world.py", "def __init__(self, seed):", f"def __init__(self, seed):\n        import os\n        if {who} and not os.path.exists('{drawn}'):\n            raise RuntimeError('No usable EGL device')")
+            code, _, page, log = self.github("play", self.toy, repo, on_github=True)
+            self.assertEqual(code, 0, log)
+            self.assertIn("**All 3 trials ended as in the table.** Every number is the same.\n", page)
+            self.assertEqual(drawn.read_text(encoding="utf-8"), "put in\n", "once is enough")
+
     def test_github_says_what_went_wrong(self):
         self.play("--only", "win")
         self.swap("policies/plans.py", "    return iter(())", "    return iter(1)")
@@ -353,7 +444,9 @@ class Scripts(unittest.TestCase):
         self.swap("env/trial.py", "import math\n", "import math\nimport a_simulator_that_nobody_installed\n")
         code, _, page, log = self.github("play", self.toy)
         self.assertNotEqual(code, 0)
-        self.assertIn("**The environment does not start: `ModuleNotFoundError: No module named 'a_simulator_that_nobody_installed'`**", page)
+        self.assertIn("**The environment does not start: `ModuleNotFoundError: No module named 'a_simulator_that_nobody_installed'`.**", page)
+        self.swap("env/trial.py", "import a_simulator_that_nobody_installed", "raise SystemExit('Put the arm into downloads/ first')")
+        self.assertIn("**The environment does not start: `Put the arm into downloads/ first`.**", self.github("play", self.toy)[2])
 
     @unittest.skipUnless(os.name == "posix", "GitHub runs the setup with bash")
     def test_github_sets_the_simulator_up_in_the_folder_of_the_task(self):
@@ -458,7 +551,7 @@ class Scripts(unittest.TestCase):
     def test_every_file_that_somebody_made_has_to_be_listed(self):
         self.play()
         self.check("--write")
-        for name in ("env/robot/meshes/arm.stl", "env/robot/skin.webp", "env/song.mp3"):
+        for name in ("env/robot/meshes/arm.stl", "env/robot/skin.webp", "env/song.mp3", "results/self-check/gap.png"):
             (self.toy / name).parent.mkdir(parents=True, exist_ok=True)
             (self.toy / name).write_bytes(b"\0")
         with (self.toy / "ASSETS.md").open("a", encoding="utf-8") as page:
@@ -467,6 +560,7 @@ class Scripts(unittest.TestCase):
         self.assertIn("env/song.mp3 is not listed", said)
         self.assertNotIn("arm.stl", said)
         self.assertNotIn("skin.webp", said)
+        self.assertNotIn("gap.png", said, "a picture of the self-check is made by the authors")
 
     def test_downloads_that_git_ignores_are_listed_and_do_not_count(self):
         self.git("init", "-q")
@@ -504,6 +598,26 @@ class Scripts(unittest.TestCase):
         self.assertEqual(code, 0, said)
         self.assertRegex(said, r"tests    Ran \d+ tests in [\d.]+s, OK \(skipped=1\)")
         self.assertIn("some tests were skipped", said)
+
+    def test_a_test_that_needs_a_library_is_left_out_where_it_is_missing(self):
+        self.play()
+        self.check("--write")
+        (self.toy / "tests" / "test_arm.py").write_text("import a_simulator_that_nobody_installed\n", encoding="utf-8")
+        code, said = call("check_task.py", self.toy)
+        self.assertEqual(code, 0, said)
+        self.assertIn("note     some tests did not run, because this Python has no a_simulator_that_nobody_installed.", said)
+        self.assertRegex(said, r"tests    Ran \d+ tests in [\d.]+s, not all could run \(errors=1\)")
+        (self.toy / "tests" / "test_arm.py").write_text("import unittest\nfrom importlib.metadata import version\n\n\nclass Arm(unittest.TestCase):\n    def test_arm(self):\n        version('a_simulator_that_nobody_installed')\n", encoding="utf-8")
+        self.assertIn("this Python has no a_simulator_that_nobody_installed", call("check_task.py", self.toy)[1])
+        (self.toy / "env" / "arm").mkdir()
+        (self.toy / "env" / "arm" / "elbow.py").write_text("", encoding="utf-8")
+        for wrong, words in (("from env import world\nimport env.gone", "No module named 'env.gone'"), ("from polices import plans", "No module named 'polices'"), ("import arm.gripper", "No module named 'arm'"), ("import unittest\n\n\nclass Arm(unittest.TestCase):\n    def test_arm(self):\n        self.assertEqual(1, 2)", "AssertionError: 1 != 2")):
+            (self.toy / "tests" / "test_hand.py").write_text(wrong + "\n", encoding="utf-8")
+            code, said = call("check_task.py", self.toy)
+            self.assertNotEqual(code, 0, said)
+            self.assertIn("because this Python has no a_simulator_that_nobody_installed", said)
+            self.assertRegex(said, r"problem  the tests fail:\n(?:    .*\n)+")
+            self.assertIn(words, said)
 
     def test_results_of_older_code_are_found(self):
         self.git("init", "-q")

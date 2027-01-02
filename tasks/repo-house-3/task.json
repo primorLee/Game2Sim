@@ -1,0 +1,15 @@
+{
+  "id": "repo-house-3",
+  "game": "R.E.P.O.",
+  "part": "Carry goods by hand onto the platforms of three docks, and put nothing down across an edge",
+  "ability": "Careful handling",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "Isaac Sim 5.1.0 with Isaac Lab 2.3.2",
+  "trial": "env.trial:run",
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "plans": {"win": "well_inside", "lose": "just_across", "shortcut": "one_dock"},
+  "tested_rule": "edge_is_crushed",
+  "why_no_rule_off": "",
+  "prohibited_events": ["through_a_wall"],
+  "on_github": null
+}

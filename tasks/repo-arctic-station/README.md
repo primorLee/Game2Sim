@@ -2,9 +2,9 @@
 
 In R.E.P.O., players carry valuables out of a house and lose money for every bump. Here a wheeled robot with one arm does it in an arctic station. It has to bring goods worth $21,900 to each of two docks and drive back to its truck. One dock lies at the far end of a machine hall, and a golem of ice walks its rounds there. The robot has to cross with a loaded cart while the golem looks the other way. A score of 100 means that both docks are filled, the robot is back in the truck, and nothing got damaged.
 
-[![The robot crosses the hall behind the golem](results/win.webp)](https://primorlee.github.io/Game2Sim/film/arctic-win.mp4)
+[![The robot crosses the hall behind the golem](results/win.webp)](https://game2sim.com/film/arctic-win.mp4)
 
-The picture opens the film of the winning plan. The [film of the losing plan](https://primorlee.github.io/Game2Sim/film/arctic-lose.mp4) shows the same robot when it ignores the golem.
+The picture opens the film of the winning plan. The [film of the losing plan](https://game2sim.com/film/arctic-lose.mp4) shows the same robot when it ignores the golem.
 
 ## Read it in this order
 
@@ -40,7 +40,7 @@ This folder is the first full task in the repository, and it follows the same [g
 - What the policy controls: the plans drive the base, the lift, the arm, and the fingers, 100 times a second. A model uses tools such as `drive`, `grasp`, and `place`
 - Start and seeds: the rooms and the goods are the same every time. A seed says where on its round the golem begins and how much each knock costs, up to a tenth more or less. Seeds 0 to 15 are reported, and nobody trained on any seed
 - Your own policy: see [below](#play-it-with-your-own-policy)
-- What is simplified: the base slides on joints, so it cannot tip or skid. The arm carries its own weight. The pads of the fingers grip better than real rubber. The doorways have no doors. The golem cannot fall over
+- What is simplified: the base slides on joints, so it cannot tip or skid. Gravity does not pull on the arm, as if its motors always held it up. The pads of the fingers grip better than real rubber. The doorways have no doors. The golem cannot fall over
 
 ## Run it
 
@@ -70,7 +70,7 @@ python -m haul.film ../recordings/wait_and_cross-0 --cuts ../recordings/cuts.jso
 - `get_assets.py` downloads 1.0 GB of surfaces, models, and skies. Without them everything is drawn in plain colors, and the game plays the same.
 - `haul.show` needs the graphics card. The first of its two commands takes one picture, and the second one takes about 3,900 with each of three cameras. It skips pictures that exist, so you can start it again after an interruption, and every game needs a folder of its own.
 - `haul.film` needs [ffmpeg](https://ffmpeg.org/download.html).
-- To make a film without playing first, use `../results/games/win-0` in place of `../recordings/wait_and_cross-0`.
+- To make a film without playing first, make the folder with `mkdir ../recordings`, and use `../results/games/win-0` in place of `../recordings/wait_and_cross-0`.
 
 ### Play it with your own policy
 
@@ -129,7 +129,7 @@ The server plays one game, saves it in `recordings/session`, and stops. Give the
 
 **The shortcut** brings goods worth at least both quotas to the near dock and stays out of the hall. The second dock stays empty, so the level is not won.
 
-- Videos: [the winning plan](https://primorlee.github.io/Game2Sim/film/arctic-win.mp4) and [the losing plan](https://primorlee.github.io/Game2Sim/film/arctic-lose.mp4), both with seed 0. Their recordings are in [results/games](results/games)
+- Videos: [the winning plan](https://game2sim.com/film/arctic-win.mp4) and [the losing plan](https://game2sim.com/film/arctic-lose.mp4), both with seed 0. Their recordings are in [results/games](results/games)
 - Traces: [results/traces](results/traces) has a file for every trial, with a line for each event and its time in seconds. `active`, `closing`, and `delivered` are about a dock, and `dark` means that the lamps go out. `chases`, `strikes`, `rests`, `searches`, and `roams` say what the golem begins to do. `behind` and `passes` mean that it was near and did not notice the robot. `bump` is a knock and what it cost, and `hurt` is a blow and the health it took
 - Played again: seed 0 of both plans on a computer without a graphics card. Every number came out the same
 - What was checked in the original game, and what only in simulation: nothing was measured in the original game. [RULES.md](RULES.md) links a source for every number that we took from it. Everything else was checked in simulation
