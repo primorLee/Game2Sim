@@ -39,6 +39,13 @@ def attach(spec):
     from env import world as W
 
     W.attach(spec, spec.site("arm/attachment_site"), W.MENAGERIE / GRIPPER_FILE[0] / GRIPPER_FILE[1], "base_mount", "arm/grip/")
+    # The contact capsules of Menagerie lie up to 26 mm under the skin of the larger links. So the visible shells of
+    # these links touch too, each as its convex hull.
+    for body in ("base", "shoulder_link", "upper_arm_link", "forearm_link"):
+        for geom in spec.body("arm/" + body).geoms:
+            if geom.contype == 0 and geom.conaffinity == 0:
+                geom.contype = geom.conaffinity = 1
+                geom.mass = 0          # the links keep the weight of the file
 
 
 def tune(model, grip_u, finger_bodies):
