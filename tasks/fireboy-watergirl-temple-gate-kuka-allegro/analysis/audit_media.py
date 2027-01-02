@@ -17,7 +17,8 @@ from env.floorplan import Floorplan
 from env.hud import inset, scorebar, ticker
 from env.recording import read
 from env.render import Track
-from env.rules import GATES, GEMS, MILESTONES, PLATES, value
+from env.robot import HAND_TO_GRIP
+from env.rules import GATES, GEMS, MILESTONES, PLATES, ROBOTS, value
 from env.shots import Edit
 
 DOWNLOADS = ROOT / "downloads"
@@ -205,13 +206,74 @@ def inspect_frame(im, track, plan, t, rate, eyes, lenses):
     )
 
 
+def wrist_centre(camera, robot):
+    """Project the nominal grip point into the crop used by the broadcaster."""
+    direction = np.subtract(HAND_TO_GRIP, camera["eye_m"])
+    right, up, back = direction @ np.array(camera["right_up_back_columns"])
+    check(back < 0, "grip behind wrist camera")
+    vfov = np.deg2rad(camera["vertical_fov_deg"])
+    focal = camera["height"] / (2 * np.tan(vfov / 2))
+    # ImageOps.fit scales uniformly before cropping symmetrically.
+    scale = max(380 / camera["width"], 208 / camera["height"])
+    x = round(190 - right / back * focal * scale)
+    y = round(104 + up / back * focal * scale)
+    check(12 <= x <= 368 and 40 <= y <= 196, "grip outside the unlabelled panel")
+    return 900 + x, 72 + robot * 212 + y
+
+
+def wrist_checks(track, cameras, times):
+    """Select the quarter-second on each side of every qualified lift or release."""
+    centres = [
+        wrist_centre(cameras[name + "_wrist"], i)
+        for i, name in enumerate(("fire", "water"))
+    ]
+    windows, by_frame = [], {}
+    for event in track.events:
+        if event["event"] not in ("gem_lifted", "gem_released"):
+            continue
+        robot = ROBOTS.index(event["robot"])
+        check(GEMS.index(event["gem"]) % 2 == robot, "unexpected colour")
+        selected = [
+            n for n, (t, _) in enumerate(times) if -0.25 <= t - event["t"] < 0.25
+        ]
+        check(len(selected) == FPS // 2, "missing real-time wrist interval")
+        row = {
+            "gem": event["gem"],
+            "event": event["event"],
+            "t": event["t"],
+            "first_frame": selected[0],
+            "frames": len(selected),
+            "min_colour_fraction": 1.0,
+        }
+        windows.append(row)
+        for n in selected:
+            by_frame.setdefault(n, []).append((robot, centres[robot], row))
+    check(len(windows) == (12 if track.report["completed"] else 2), "wrist coverage")
+    return windows, by_frame
+
+
+def inspect_wrists(im, eyes, rate, scheduled):
+    # A colour check detects a blank, occluded, misplaced or swapped feed.
+    # The force detector and the geometric pad survey establish grip separately.
+    for i, (x, y), row in scheduled:
+        check(eyes[i] == "w" and rate == 1.0, "inactive wrist around " + row["gem"])
+        patch = np.asarray(im.crop((x - 12, y - 12, x + 12, y + 12)), dtype=np.int16)
+        colour = patch[:, :, 2 * i]
+        other = np.maximum(patch[:, :, 1], patch[:, :, 2 - 2 * i])
+        fraction = float(np.mean(colour - other >= 12))
+        check(fraction > 0.5, "crystal colour missing in " + row["gem"] + " wrist view")
+        row["min_colour_fraction"] = min(row["min_colour_fraction"], round(fraction, 4))
+
+
 def audit_film(key, pages=False):
     path = DOWNLOADS / (key + ".mp4")
     count, duration = probe(path)
-    track = Track(read(OUT / "games" / (key + "-0.json.gz")))
+    data = read(OUT / "games" / (key + "-0.json.gz"))
+    track = Track(data)
     edit = Edit(track)
     plan = Floorplan(track)
     times = list(edit.times(FPS))
+    windows, scheduled = wrist_checks(track, data["cameras"], times)
     check(
         count == len(times) + 2 * FPS and abs(duration - count / FPS) < 1e-5,
         key + " timing",
@@ -267,6 +329,7 @@ def audit_film(key, pages=False):
             t, rate = times[min(pos, len(times) - 1)]
             cut, _, eyes = edit.scene(t)
             seen[eyes] = seen.get(eyes, 0) + 1
+            inspect_wrists(im, eyes, rate, scheduled.get(pos, ()))
             measurements.append(
                 inspect_frame(im, track, plan, t, rate, eyes, source[pos])
             )
@@ -326,6 +389,7 @@ def audit_film(key, pages=False):
         * (MILESTONES + len(GEMS) + len(GATES) + len(PLATES)),
         "shots": len(edit.cuts),
         "camera_pairs": seen,
+        "wrist_intervals": windows,
         "min_main_std": round(float(values[:, 7].min()), 3),
         **metrics,
         "min_inset_std": round(float(values[:, 6].min()), 3),

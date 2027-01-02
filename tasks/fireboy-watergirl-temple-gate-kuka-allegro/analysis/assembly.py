@@ -10,7 +10,18 @@ from math import degrees, pi, tan
 from pathlib import Path
 
 from analysis.audit import OUT, check
-from env.allegro import CLOSE, CONTACT, DIGITS, OPEN, PAD_BEVEL, PAD_HALF, PADS, SLEEVES
+from env.allegro import (
+    CLOSE,
+    CONTACT,
+    DIGITS,
+    LOAD,
+    OPEN,
+    PAD_BEVEL,
+    PAD_HALF,
+    PADS,
+    SLEEVES,
+    STIFFNESS,
+)
 from env.get_assets import kuka_path
 from env.robot import ARM_MOUNT, HAND_TO_GRIP, JOINTS, posture
 from env.rules import value
@@ -48,10 +59,14 @@ def inspect():
         frame[:3, 3] = pos
         return frame
 
-    def joint_frame(prim, index):
+    def local_pose(prim, index):
         pos = prim.GetAttribute("physics:localPos" + index).Get()
         rot = prim.GetAttribute("physics:localRot" + index).Get()
-        return transform(pos, matrix_of([rot.GetReal(), *rot.GetImaginary()]))
+        return [*pos, rot.GetReal(), *rot.GetImaginary()]
+
+    def joint_frame(prim, index):
+        row = local_pose(prim, index)
+        return transform(row[:3], matrix_of(row[3:]))
 
     joints, links, shapes = {}, {}, {}
     for prim in Usd.PrimRange(root, Usd.TraverseInstanceProxies()):
@@ -120,6 +135,32 @@ def inspect():
 
     centre = (fk("/kuka/ee_link/palm_link") @ [*HAND_TO_GRIP, 1])[:3]
     check(np.linalg.norm(centre - [0.552, 0, 0.863]) < 1e-5, "independent IK check")
+
+    def preload(digit, pad, half):
+        # Derive each revolute axis in the world frame from the authored
+        # parent joint frame. Evaluate the face centre, not the link origin.
+        i = DIGITS.index(digit)
+        normal = (-1.97, -2.14, -1.89, 6.0)[i]
+        weight_share = 0.5 if digit == "thumb" else 1 / 6
+        force = np.array([normal, 0, weight_share * value("gem_mass") * 9.81])
+        point = (pad @ [np.sign(normal) * half[0], 0, 0, 1])[:3]
+        columns = []
+        for j in range(4):
+            parent, joint = links[f"/kuka/ee_link/{digit}_link_{j}"]
+            frame = fk(parent) @ joint_frame(joint, "0")
+            columns.append(np.cross(frame[:3, 2], point - frame[:3, 3]))
+        torque = np.array(columns) @ force
+        region = slice(4 * i, 4 * i + 4)
+        residual = abs(torque - LOAD[region]).max()
+        check(residual < 2e-6 and abs(torque).max() < 0.70, "finger torque " + digit)
+        actual = STIFFNESS * (np.array(CLOSE[region]) - CONTACT[region])
+        check(abs(actual - LOAD[region]).max() < 1e-12, "preload " + digit)
+        return {
+            "force_N": force.round(6).tolist(),
+            "torque_Nm": torque.round(8).tolist(),
+            "max_residual_Nm": round(float(residual), 10),
+        }
+
     faces = {}
     facet = value("gem_waist") / 2 * tan(pi / 8)
     for digit, body, (at, rot), half in zip(DIGITS, PADS, SLEEVES, PAD_HALF):
@@ -140,6 +181,7 @@ def inspect():
         )
         faces[digit] = {
             "centre_mm": (1000 * xyz).round(4).tolist(),
+            "preload": preload(digit, pad, half),
             "inner_edge_mm": round(1000 * edge, 4),
             "flat_overlap_mm": round(1000 * overlap, 4),
         }
@@ -151,6 +193,17 @@ def inspect():
             str(p.GetPath()): [parent, child]
             for child, (parent, p) in links.items()
             if p.IsA(UsdPhysics.FixedJoint)
+        },
+        # Preserve both authored frames for offline clearances. The child
+        # paths distinguish the two identically named fixed mount joints.
+        "joint_frames": {
+            child: {
+                "parent": parent,
+                "joint": prim.GetName(),
+                "local0": local_pose(prim, "0"),
+                "local1": local_pose(prim, "1"),
+            }
+            for child, (parent, prim) in links.items()
         },
         "colliders": shapes,
         "pad_fit": faces,

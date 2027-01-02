@@ -4,6 +4,7 @@ import itertools
 import unittest
 from types import SimpleNamespace
 
+from analysis.film_parts import STARTS, parts
 from env.shots import Edit
 
 
@@ -47,6 +48,22 @@ class Timeline(unittest.TestCase):
             self.assertEqual(edit.starts, sorted(set(edit.starts)))
             for cut in edit.starts:
                 edit.scene(cut)
+
+    def test_segment_boundaries_are_existing_cuts_on_one_timeline(self):
+        edit = release(True)
+        groups = parts(edit, 24)
+        self.assertEqual(
+            list(itertools.chain.from_iterable(groups)), list(edit.times(24))
+        )
+        self.assertEqual(
+            [len(g) for g in groups], [341, 280, 336, 346, 285, 362, 288, 299, 313, 327]
+        )
+        for name, group in zip(STARTS, groups):
+            cut = edit.scene(group[0][0])[0]
+            self.assertEqual(edit.cuts[cut][1], name)
+        self.assertEqual(sum(edit.track.end == g[-1][0] for g in groups), 1)
+        with self.assertRaisesRegex(ValueError, "missing start shot"):
+            parts(release(False), 24)
 
     def test_shared_view_and_pacing_through_gate_decision(self):
         win, rush = release(True), release(False)

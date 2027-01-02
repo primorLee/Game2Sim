@@ -498,6 +498,32 @@ def control_rows(records, table):
             }
 
 
+def verify_envelope(dt, commit):
+    """Check the empty-room speed trace summary and its comparison with the level."""
+    path = OUT / f"envelope-{round(1 / dt)}hz.json"
+    record = json.loads(path.read_text())
+    bounds = record["bounds"]
+    width = min(record["min_passage_m"].values())
+    spare = width - 2 * max(b["yaw_radius_m"] for b in bounds)
+    check(
+        record["revision"].startswith(commit)
+        and record["dt"] == dt
+        and [b["robot"] for b in bounds] == list(ROBOTS)
+        and all(0 < b["width_m"] < width for b in bounds)
+        and 0 < spare
+        and abs(record["turn_diameter_spare_m"] - spare) < 2e-6
+        and 0 < record["loaded_m_s"] <= record["free_m_s"] <= value("max_speed")
+        and record["loaded_steps"] == round(record["carry_s"] / dt)
+        and min(record["support_N"]) > value("support_N"),
+        f"loaded envelope at {dt}",
+    )
+    margin = 2.0 * record["min_total_normal_N"] / (value("gem_mass") * 9.81)
+    check(
+        margin > 2 and abs(margin - record["friction_limit_over_weight"]) < 1e-5,
+        f"loaded friction margin at {dt}",
+    )
+
+
 def verify_calibration(commit):
     """Bind the configured clock and manipulation tolerances to the build evidence."""
     with (OUT / "build.csv").open(encoding="utf-8") as stream:
@@ -521,6 +547,7 @@ def verify_calibration(commit):
     check(len(probes) == len(keys) and set(records) == keys, "probe coverage")
     check(all(p["seed"] == 20 and p["passed"] for p in probes), "probe failure")
     for dt in (0.005, 0.0025):
+        verify_envelope(dt, commit)
         check(records["reset", dt]["equal_fresh_starts"], "reset disagreement")
         rig = records["bench", dt]
         carry = rig["carry"]
@@ -651,6 +678,37 @@ def verify_calibration(commit):
     )
 
 
+def blocked_drive(skills, moving, receiver, who):
+    """Match the prefix and every encoder retry of a single obstructed drive."""
+    first = next(
+        (i for i, e in enumerate(skills) if e["action"] == "drive blocked"), None
+    )
+    check(
+        first is not None and skills[:first] == moving[:first],
+        who + " obstruction prefix",
+    )
+    attempts = skills[first:]
+    check(attempts[-1]["action"] == "drive blocked", who + " drive resumed")
+    for i, event in enumerate(attempts):
+        check(
+            event["robot"] == receiver
+            and event["action"] == ("drive" if i % 2 else "drive blocked")
+            and event["score"] == 0
+            and event["milestones"] == 1,
+            who + " new action after blockage",
+        )
+        if i:
+            # The encoder guard in drive_to holds the current reference
+            # for whole 100 ms periods. A resumed drive uses 10 ms ticks.
+            period = 0.10 if i % 2 else 0.01
+            ticks = (event["t"] - attempts[i - 1]["t"]) / period
+            check(
+                round(ticks) > 0 and abs(ticks - round(ticks)) < 1e-7,
+                who + " retry timing",
+            )
+    return attempts
+
+
 def verify_departure(seed, win, rush, latched, records):
     """Compare the complete successful skill streams and both blocked-run prefixes."""
     holder = build(seed)["holder"]
@@ -682,11 +740,11 @@ def verify_departure(seed, win, rush, latched, records):
     )
     change = win.index(hold)
     check(win[:change] == rush[:change] and rush[change] == depart, who + " prefix")
+    receiver = 1 - holder
+    attempts = blocked_drive(blocked, moving, ROBOTS[receiver], who)
     check(
-        blocked[:-1] == moving[: len(blocked) - 1]
-        and blocked[-1]["action"] == "drive blocked"
-        and blocked[-1]["robot"] == ROBOTS[1 - holder],
-        who + " obstruction",
+        sequence(rush, "gate_closed")[0]["t"] < attempts[0]["t"],
+        who + " blocked before closure",
     )
     release = sequence(rush, "button_released")[0]
     end = rush.index(release) + 1
@@ -697,8 +755,35 @@ def verify_departure(seed, win, rush, latched, records):
         rush_frames = read(records / file_name("lose", seed))["frames"]
         for key, until in (("win", hold["t"]), ("lose_rule_off", release["t"])):
             n = sum(f["t"] <= until for f in rush_frames)
-            prefix = read(records / file_name(key, seed))["frames"][:n]
-            check(prefix == rush_frames[:n], who + " sampled motion differs for " + key)
+            frames = read(records / file_name(key, seed))["frames"]
+            check(
+                frames[:n] == rush_frames[:n],
+                who + " sampled motion differs for " + key,
+            )
+            if key == "lose_rule_off":
+                # Gate poses diverge after release. Motor targets must
+                # still match until the encoder guard first interrupts.
+                check(
+                    all(
+                        f["targets"] == g["targets"]
+                        for f, g in zip(rush_frames, frames)
+                        if f["t"] <= attempts[0]["t"]
+                    ),
+                    who + " changed approach",
+                )
+        last = rush_frames[-1]
+        target = last["targets"][receiver]
+        check(
+            last["t"] > attempts[-1]["t"]
+            and all(
+                f["actions"][receiver] == "drive blocked"
+                and f["targets"][receiver] == target
+                and math.dist(f["q"][receiver][:2], target[0][:2]) > 0.13
+                for f in rush_frames
+                if f["t"] > attempts[-1]["t"]
+            ),
+            who + " obstruction did not persist",
+        )
     overlap = (
         sequence(win, "button_released")[0]["t"]
         - sequence(win, "button_pressed")[1]["t"]
@@ -711,7 +796,9 @@ def verify_departure(seed, win, rush, latched, records):
         "overlap_s": round(overlap, 3),
         "rush_release_s": release["t"],
         "rush_closed_s": sequence(rush, "gate_closed")[0]["t"],
-        "rush_blocked_s": blocked[-1]["t"],
+        "rush_blocked_s": attempts[0]["t"],
+        "rush_retries": len(attempts) // 2,
+        "rush_last_block_s": attempts[-1]["t"],
     }
 
 
