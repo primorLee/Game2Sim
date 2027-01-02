@@ -10,7 +10,9 @@ A mobile Franka Emika Panda manipulator must open the Blue Team's physical hinge
 
 - Task ID: `party-animals-lollipop-factory`
 - Proposal: [#147](https://github.com/primorLee/Game2Sim/issues/147)
-- Companion robot folder: [`tasks/party-animals-lollipop-factory-ur5e-allegro/`](../party-animals-lollipop-factory-ur5e-allegro/README.md) (Robot 2: Wheeled Universal Robots UR5e 6-DOF arm + Wonik Allegro 16-DOF 4-finger dexterous hand on the identical scene, layout, rules, and seeds)
+- Companion robot folders:
+  - [`tasks/party-animals-lollipop-factory-ur5e-allegro/`](../party-animals-lollipop-factory-ur5e-allegro/README.md) (Robot 2: Wheeled Universal Robots UR5e 6-DOF arm + Wonik Allegro 16-DOF 4-finger dexterous hand on the identical scene, layout, rules, and seeds)
+  - [`tasks/party-animals-lollipop-factory-tidybot/`](../party-animals-lollipop-factory-tidybot/README.md) (Robot 3: Stanford TidyBot holonomic base + Kinova Gen3 7-DOF arm + Robotiq 2F-85 2-finger parallel gripper on the identical scene, layout, rules, and seeds)
 - Authors, three at most, and what each one did:
   - Junhao Chen — game rule extraction, MuJoCo 4.2.0 candy-factory scene & pure-physics robot controller, procedural layout generator & invariant scanner, plans, unit tests, trial verification, and video rendering
 - Others who helped: None
@@ -75,6 +77,7 @@ python skills/game2sim/scripts/check_task.py tasks/party-animals-lollipop-factor
 - Videos & review media (live MuJoCo 4.2.0 `MUJOCO_GL=egl`):
   - Robot 1 (Franka Panda): [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/party-animals-lollipop-factory-v1/win.mp4) · [Losing trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/party-animals-lollipop-factory-v1/lose.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/party-animals-lollipop-factory-v1/recordings.zip)
   - Robot 2 (UR5e + Allegro): [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v2-party-animals-lollipop-factory/win_ur5e_allegro.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/v2-party-animals-lollipop-factory/recordings_ur5e_allegro.zip) · [v2 review stills (`scene`, `closeup`, `robot1_work`, `robot2_work`, `model_view`)](https://github.com/yisuanwang/Game2Sim/releases/tag/v2-party-animals-lollipop-factory)
+  - Robot 3 (Stanford TidyBot — Kinova Gen3 + Robotiq 2F-85): [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v3-party-animals-lollipop-factory/win_tidybot.mp4) · [Action still (`robot3_work.png`)](https://github.com/yisuanwang/Game2Sim/releases/download/v3-party-animals-lollipop-factory/robot3_work.png) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/v3-party-animals-lollipop-factory/recordings_tidybot.zip)
 - What was checked in the original game, and what only in simulation:
   - Checked in simulation only: all 80 trials (64 declared across seeds `100..115` + 16 unseen `win` trials across seeds `200..215`), deterministic replay, shortcut rule-off ablation (`trapdoor_lever_enforcement`), 160-seed layout invariant scan, and 60 s idle physical stability test.
   - Not tested: playing the winning/losing plans inside the commercial *Party Animals* client, training or evaluating a learned/VLM policy, or deploying onto a physical Franka Panda rover.

@@ -37,14 +37,14 @@ Level **4 of 5**. Pictures **3 of 5**. Close to the game: **63%** (3 lines kept,
 Robots:
 1. `tasks/party-animals-lollipop-factory`: Franka Emika Panda (7-DOF arm + 2-finger parallel gripper) on a wheeled base — all 80 trials pass (`check_task.py --strict`: 3/3 PASS, 0 problems).
 2. `tasks/party-animals-lollipop-factory-ur5e-allegro`: Universal Robots UR5e (6-DOF arm) + Wonik Allegro (16-DOF 4-finger dexterous right hand) on a wheeled base — all 80 trials pass (`check_task.py --strict`: 3/3 PASS, 0 problems).
-3. Third distinct robot model is queued as the next commit to this PR (flagged honestly below under Faults found).
+3. `tasks/party-animals-lollipop-factory-tidybot`: Stanford TidyBot (holonomic mobile base + Kinova Gen3 7-DOF arm + Robotiq 2F-85 2-finger parallel gripper) — all 80 trials pass (`check_task.py --strict`: 3/3 PASS, 0 problems).
 
 What is good: Both robots execute the exact same pure-physics candy-factory round (lever pull, 5 bilateral contact grasps with zero welds, bypass routing past a patrolling rival, gravity drop into recessed steel hatch) across 32 diverse seeds, with crisp eye-in-hand views (`results/wrist.png`) showing real multi-finger contact on the lollipop handle.
 
 What to change first:
-1. Add a 3rd distinct robot model (different arm/base model beyond Panda and UR5e+Allegro) to meet the three-robot standard in `references/robot.md`.
-2. Upgrade surface materials & geometry richness (`scene.png`, `closeup.png`): replace flat-colored conveyor yellow trim, uniform matte walls, and primitive red mascot capsules with textured PBR materials and richer mechanical factory props so Questions 6 & 8 reach a clear yes.
-3. Add a moving candy-spawning conveyor belt and richer environmental lighting/soft shadows (`scene.png`) to reduce the toy-block feel and further close the visual gap to *Party Animals: Lollipop Factory*.
+1. Upgrade surface materials & geometry richness (`scene.png`, `closeup.png`): replace flat-colored conveyor yellow trim, uniform matte walls, and primitive red mascot capsules with textured PBR materials and richer mechanical factory props so Questions 6 & 8 reach a clear yes.
+2. Add a moving candy-spawning conveyor belt and richer environmental lighting/soft shadows (`scene.png`) to reduce the toy-block feel and further close the visual gap to *Party Animals: Lollipop Factory*.
+3. Expand the grouped left-out row in `RULES.md` into separate per-mechanic rows and evaluate an external VLM policy on the public `env/agent.py` camera interface.
 
 | Question | Yes or no | What shows it |
 |---|---|---|
@@ -60,10 +60,9 @@ What to change first:
 | 10. Does the model see the same? | yes | `model_view.png` and `results/wrist.png` come from the exact same live MuJoCo 4.2.0 renderer (`env/sim.py:render_camera`) used for `win_ur5e_allegro.mp4`, and `results/wrist.png` shows all 4 Allegro fingertips gripping the Giant Lollipop handle unmistakably. |
 
 Faults found:
-- Fewer than three distinct robot models so far (2 complete robots in this revision: Wheeled Franka Panda and Wheeled UR5e + Wonik Allegro; a 3rd robot model is queued as a follow-up commit).
 - Some flat-colored architectural trim and primitive-shape props (`Questions 6 and 8`).
 - Visual recognizability from stills alone is limited without character assets (`Question 1`).
-- No welds, gluing, teleportation, Blender post-rendering, hidden state leaks to `env/agent.py`, or stale code hashes were found.
+- No welds, gluing, teleportation, Blender post-rendering, hidden state leaks to `env/agent.py`, missing 3rd robot model, or stale code hashes were found.
 
 Missing in the table of `RULES.md`:
 - `RULES.md` lists 3 kept rows and 1 grouped left-out row (combining moving conveyor belt, dual team scoreboards, 4v4 ragdoll brawling, stamina bar, and throwable weapons); expanding these into separate rows in a future pass will make the line-by-line accounting even clearer.

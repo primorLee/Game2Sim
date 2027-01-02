@@ -10,7 +10,9 @@ A mobile **Universal Robots UR5e 6-DOF arm + Wonik Allegro 16-DOF 4-finger dexte
 
 - Task ID: `party-animals-lollipop-factory-ur5e-allegro`
 - Proposal: [#147](https://github.com/primorLee/Game2Sim/issues/147)
-- Companion robot folder: [`tasks/party-animals-lollipop-factory/`](../party-animals-lollipop-factory/README.md) (Robot 1: Wheeled Franka Emika Panda 7-DOF + 2-finger parallel gripper)
+- Companion robot folders:
+  - [`tasks/party-animals-lollipop-factory/`](../party-animals-lollipop-factory/README.md) (Robot 1: Wheeled Franka Emika Panda 7-DOF + 2-finger parallel gripper)
+  - [`tasks/party-animals-lollipop-factory-tidybot/`](../party-animals-lollipop-factory-tidybot/README.md) (Robot 3: Stanford TidyBot holonomic base + Kinova Gen3 7-DOF arm + Robotiq 2F-85 2-finger parallel gripper)
 - Authors, three at most, and what each one did:
   - Junhao Chen — game rule extraction, MuJoCo 4.2.0 candy-factory scene, UR5e + Wonik Allegro pure-physics bilateral 4-finger contact controller, procedural layout generator & invariant scanner, plans, unit tests, trial verification, self-audit, and live MuJoCo media rendering
 - Others who helped: None
@@ -67,6 +69,7 @@ python skills/game2sim/scripts/check_task.py tasks/party-animals-lollipop-factor
 <!-- /results -->
 
 - Videos & recordings (live MuJoCo 4.2.0 `MUJOCO_GL=egl`):
+  - Robot 3 (Stanford TidyBot — Kinova Gen3 + Robotiq 2F-85): [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v3-party-animals-lollipop-factory/win_tidybot.mp4) · [Action still (`robot3_work.png`)](https://github.com/yisuanwang/Game2Sim/releases/download/v3-party-animals-lollipop-factory/robot3_work.png) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/v3-party-animals-lollipop-factory/recordings_tidybot.zip)
   - Robot 2 (UR5e + Allegro): [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v2-party-animals-lollipop-factory/win_ur5e_allegro.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/v2-party-animals-lollipop-factory/recordings_ur5e_allegro.zip)
   - Robot 1 (Franka Panda): [Winning trial — seed 100](https://github.com/yisuanwang/Game2Sim/releases/download/party-animals-lollipop-factory-v1/win.mp4) · [Losing trial — seed 100](https://github.com/yisuanwang/Game2Sim/releases/download/party-animals-lollipop-factory-v1/lose.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/party-animals-lollipop-factory-v1/recordings.zip)
 - What was checked in the original game, and what only in simulation:
@@ -80,4 +83,4 @@ python skills/game2sim/scripts/check_task.py tasks/party-animals-lollipop-factor
 - What an AI assistant did, and who verified it: Implemented the UR5e + Wonik Allegro MJCF integration, 6-DOF IK and 16-DOF bilateral 4-finger contact grasp/release controller, live MuJoCo review stills and video pipeline, unit tests, and 10-question self-audit; every check, asset license/checksum, render, unit test, and trial run was verified programmatically and visually by Junhao Chen.
 - Attempts that failed, and what fixed them: See [NOTES.md](NOTES.md#failed-and-why) for all 5 measured UR5e + Allegro issues and fixes (initial `_hand_down_mat` `det = -1` reflection bug, extended `Q_HOME` pedestal collision, high `zoff = +0.025 m` thumb lift-off during turns, fast/asymmetric finger release triggering `candy_thrown`, and `znear = 0.03` clipping in `wrist_cam`).
 - Help from the core team: None
-- Known limits: Reference plans read layout coordinates to verify physical solvability (while external policies use strictly player-visible observations in `env/agent.py`); no comparison runs were recorded inside the commercial *Party Animals* client; candies are rigid bodies rather than soft rubbery props; a 3rd distinct robot model is queued as the next commit to this PR.
+- Known limits: Reference plans read layout coordinates to verify physical solvability (while external policies use strictly player-visible observations in `env/agent.py`); no comparison runs were recorded inside the commercial *Party Animals* client; candies are rigid bodies rather than soft rubbery props.
