@@ -11,7 +11,8 @@ labels: proposed
 ## Task
 
 - Game, with its catalog ID if it has one:
-- The one part you want to build:
+- The one part you want to build, such as one level, with a link to a video or a page that shows it:
+- What a player of the game would recognize in your scene:
 - Main ability it tests:
 - The decision that a level should tell apart, in one sentence, or "none" for basic manipulation:
 - What makes it hard, and what you leave out of the game:
@@ -22,8 +23,10 @@ labels: proposed
 ## Rules and robot
 
 - The most important rules, with a source for each:
-- Robot, with the name of a model that exists, and number of robots:
+- First robot, with the name of a model that exists, and how many of them work at the same time:
+- Second robot, of another kind, see [two robots](https://github.com/primorLee/Game2Sim/blob/main/skills/game2sim/references/robot.md#the-second-robot):
 - Simulator and version, and the computer you have:
+- What draws the pictures, see [the renderer](https://github.com/primorLee/Game2Sim/blob/main/skills/game2sim/references/scene.md#the-renderer):
 
 ## Test plan
 
