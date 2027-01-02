@@ -21,7 +21,7 @@ WATCH_S = 0.05  # how often the recording is written
 COLOR = {"raw": (0.75, 0.15, 0.15), "rare": (0.62, 0.28, 0.2), "medium": (0.5, 0.3, 0.17), "well done": (0.33, 0.2, 0.1), "burnt": (0.06, 0.05, 0.05)}
 AWAY, HIGH = 0.62, TOP + 0.16  # from the middle of the base to the hand at work, and the height at which the hand moves over things
 SEAT_X = -1.02  # where the hand lets go of the handle over a table. The dish is in front of it
-STEAK_Z, HANDLE_Z = 0.02, 0.042  # height of the fingers over what the steak or the dish stands on
+STEAK_Z, HANDLE_Z = 0.02, 0.056  # height of the fingers over what the steak or the dish stands on. Lower on the handle the palm pushes the dish away
 DROP = 0.005  # the hand opens this much above the place
 TRIES = 3
 PILE = 0.15  # a steak up to this high over the floor of a dish belongs to it, so a pile of steaks is seen as one
@@ -257,6 +257,7 @@ class World:
                 self._grab(self.place("brush")[:2], TOP + BRUSH_GRIP)
                 if self.place("brush")[2] > TOP + 0.05:
                     break
+                self._set_down(TOP + BRUSH_GRIP)
             else:
                 raise Stuck("the brush could not be lifted")
             at = self.place(f"dish{dish}")[:2]
@@ -354,6 +355,7 @@ class World:
             self._grab((self.place(name) + turned @ (GRASP - HANDLE, 0, 0))[:2], TOP + HANDLE_Z)
             if self.place(name)[2] > TOP + 0.08:
                 return self._tuck()
+            self._set_down(TOP + HANDLE_Z)
         raise Stuck(f"{name} could not be lifted")
 
     def _carry(self, steak, to, height):
@@ -363,6 +365,7 @@ class World:
             self._grab(at[:2], at[2] - STEAK[2] + STEAK_Z)
             if self.place(name)[2] > at[2] + 0.06:
                 break
+            self._set_down(at[2] - STEAK[2] + STEAK_Z)
         else:
             raise Stuck(f"{name} could not be lifted")
         self._face(to)
@@ -377,11 +380,16 @@ class World:
         self.robot.grip = 255.0
         self.robot.wait(0.3)
         for _ in range(100):  # until the fingers have stopped, which takes longer on a thin handle than on a steak
-            if abs(self.d.qvel[self._finger]).max() < 0.02:
+            if not self.robot.gripping and abs(self.d.qvel[self._finger]).max() < 0.02:
                 break
             self.robot.tick()
         self.robot.wait(0.2)
         self._up()
+
+    def _set_down(self, z):
+        """After a failed lift: the hand may still hold the thing, and would drop it if it opened up here."""
+        self._hand(self.d.site_xpos[self.robot.site][:2].copy(), z + DROP)
+        self._release()
 
     def _release(self):
         self.robot.grip = 0.0

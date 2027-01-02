@@ -44,7 +44,7 @@ def build(level, plain=False):
     compiler = root.find("compiler")
     compiler.set("meshdir", str(BASE.parent / "assets"))
     turn = (lambda a: a) if compiler.get("angle") == "radian" else math.degrees
-    root.find("option").attrib.update(timestep=str(STEP_S), cone="elliptic", impratio="10")
+    root.find("option").attrib.update(timestep=str(STEP_S), cone="elliptic", impratio="10", noslip_iterations="5")  # without the last one a dish creeps round in steady fingers by up to 2 degrees a second, far below the limit of friction
     root.remove(root.find("keyframe"))
     ET.SubElement(ET.SubElement(root, "visual"), "global", offwidth="1280", offheight="720")
     world = root.find("worldbody")

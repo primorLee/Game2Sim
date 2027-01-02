@@ -15,9 +15,9 @@ HOME = [0.0, -0.47, 0.0, -2.09, 0.0, 2.32, math.pi / 4]  # the hand drawn in, ov
 CARRY, LEAN = (0.42, 0.95), 40  # the hand in front of the middle of the base, the height of the fingertips, and their lean in degrees
 REST = (1, 0, 1, 0, 1, 0, 0)  # the joints that the search keeps near HOME, so that the elbow stays in the middle plane
 GRIP_N, GRIP_KP = 100.0, 10000.0  # the published limit of the gripper, 50 N a finger, and the stiffness that reaches it on a bar
-FINGER_M_S = 0.05  # the speed of a finger, from the manual of the hand. Without a limit the light fingers hit a bar with more than 2000 N
+GRIP_S = 0.8  # from open to shut: 4 cm for each finger at 5 cm/s, the speed in the manual of the hand. Without a limit the light fingers hit a bar with more than 2000 N
 FINGERTIP = 0.1  # from the hand to the middle between the fingertips
-GRASP = 0.02  # the fingers hold the handle of a dish so far beyond its middle. Nearer to the robot it turns in them
+GRASP = 0.01  # the fingers hold the handle of a dish so far beyond its middle
 FINGERS = ("finger_joint1", "finger_joint2")  # the joints that tell when the gripper has closed
 OPEN = {"finger_joint1": 0.04, "finger_joint2": 0.04}  # the fingers at the start
 SETTLE_S = 0.2  # how long the arm needs to come to rest after a motion
@@ -43,8 +43,6 @@ def robot():
     base.append(link)
     hand = link.find(".//body[@name='hand']")
     ET.SubElement(hand, "site", name="pinch_site", pos=f"0 0 {FINGERTIP}", quat="1 0 0 -1")  # x is the way the fingers open
-    for finger in hand.iter("joint"):
-        finger.set("damping", f"{GRIP_N / 2 / FINGER_M_S:g}")
     gripper = root.find("actuator/general[@name='actuator8']")  # as published it holds a bar of 4 cm with 1 N, because its spring is weak
     gripper.attrib.update(gainprm=f"{GRIP_KP * 0.04 / 255:.9g} 0 0", biasprm=f"0 {-GRIP_KP:g} {-GRIP_KP / 50:g}", forcerange=f"{-GRIP_N:g} {GRIP_N:g}")
     return root
