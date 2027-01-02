@@ -32,6 +32,9 @@ def paint(model, stages):
     """The color of a steak shows how far it is cooked. `stages` holds the place of each steak in COLOR."""
     for i, stage in enumerate(stages):
         model.geom_rgba[model.geom(f"steak{i}").id][:3] = list(COLOR.values())[stage]
+        seen = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, f"look_steak{i}")
+        if seen >= 0:  # the plain kitchen has only the box
+            model.geom_matid[seen] = model.material(f"steak {list(COLOR)[stage]}").id
 
 
 class Over(Exception):

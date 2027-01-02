@@ -1,4 +1,4 @@
-"""The kitchen in MuJoCo, from plain boxes: a counter with two hobs, raw steaks, and dishes, two tables with a button, and the Stanford TidyBot.
+"""The kitchen in MuJoCo, as it is touched, from plain boxes: a counter with two hobs, raw steaks, and dishes, two tables with a button, and the Stanford TidyBot.
 
 Nothing is welded, and no position is written after the reset. Only files that run() imports may import this one.
 """
@@ -10,6 +10,7 @@ from pathlib import Path
 import mujoco
 
 from env.level import COUNTER_LONG, COUNTER_X, DEEP, SEAT, TABLE_LONG, TABLE_X, TOP, WORK_X
+from env.look import dress
 from env.robot import FORCE
 
 ROBOT = Path(__file__).resolve().parents[1] / "downloads" / "stanford_tidybot" / "tidybot.xml"
@@ -31,8 +32,8 @@ def box(parent, name, pos, size, rgba, rub="0.6 .01 .0005", **more):
     return ET.SubElement(parent, "geom", name=name, type="box", pos=text(*pos), size=text(*size), rgba=rgba, friction=rub, condim="4", **more)
 
 
-def build(level):
-    """The model of a layout. It is the same whichever rules are switched off."""
+def build(level, plain=False):
+    """The model of a layout. It is the same whichever rules are switched off. `plain` leaves out the finished look of env/look.py, which touches nothing."""
     if not ROBOT.exists():
         raise FileNotFoundError("the model of the robot is missing. Run: python env/get_robot.py")
     root = ET.parse(ROBOT).getroot()
@@ -64,6 +65,8 @@ def build(level):
     add_eye(root.find("worldbody/body[@name='base_link']"))
     ET.SubElement(ET.SubElement(root, "custom"), "numeric", name="filament.cg.exposure", data="0.6")  # only the renderer of tools/ reads it
     ET.SubElement(world, "camera", name="view", pos="0 -4.2 3.4", xyaxes="1 0 0 0 .63 .777", fovy="48")
+    if not plain:
+        dress(root, world, level, {"griddle": GRIDDLE, "steak": STEAK, "dish": (DISH_R, RIM, FLOOR)})
     return mujoco.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
 
 

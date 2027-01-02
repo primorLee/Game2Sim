@@ -21,6 +21,22 @@ class Kitchen(unittest.TestCase):
         self.assertEqual(str(self.world().start()), str(self.world().start()))
         self.assertNotEqual(str(self.world().start()), str(self.world(1).start()))
 
+    def test_the_look_touches_nothing_and_weighs_nothing(self):
+        import numpy as np
+        from env.level import make
+        from env.scene import build
+
+        seen, plain = build(make(3)), build(make(3), plain=True)
+        self.assertGreater(seen.ngeom, plain.ngeom)
+        for name in ("body_mass", "body_inertia", "body_ipos", "body_iquat", "qpos0", "dof_damping"):
+            np.testing.assert_array_equal(getattr(seen, name), getattr(plain, name), name)
+
+        def touching(model):
+            able = np.flatnonzero(model.geom_contype | model.geom_conaffinity)
+            return [(model.geom(i).name, model.geom_bodyid[i], *model.geom_size[i], *model.geom_pos[i], *model.geom_friction[i]) for i in able]
+
+        self.assertEqual(touching(seen), touching(plain))
+
     def test_nothing_happens_by_itself(self):
         for seed in (0, 1):
             world = self.world(seed)
