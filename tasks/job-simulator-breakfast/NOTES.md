@@ -51,7 +51,7 @@ Measured with `python -m env.robot_check` in an empty scene (counter, grill plat
 
 ## Step 3 to 7, first pass (1 January 2027)
 
-- `env/kitchen.py`: the scene in boxes, built from code with the seed, and the skills (pull the ticket, turn the dial, open the drawer, pick, put, drop, press the bell, step back). Layout: grill at (0.50, -0.04), dial at (0.28, -0.12), cabinet x 0.16 to 0.40 and y 0.36 to 0.60 with the drawer pulled along -y, printer at x 0.70, plate near (0.40, -0.36), bell at (0.22, -0.46).
+- `env/kitchen.py`: the boxes that touch, built from code with the seed, and the skills (pull the ticket, turn the dial, open the drawer, pick, put, drop, press the bell, step back). Layout: grill at (0.50, -0.04), dial at (0.28, -0.12), cabinet x 0.16 to 0.40 and y 0.36 to 0.60 with the drawer pulled along -y, printer at x 0.70, plate near (0.40, -0.36), bell at (0.22, -0.46).
 - `python -m env.action_check 0-29`: every action alone on 30 seeds, 30 of 30 each (ticket pulled 4.8 cm, dial 72°, drawer open 15.4 cm, bacon onto the grill, egg dropped and hits at 1.25 m/s, fried egg and bacon onto the plate, bell pressed 9.8 mm).
 - `env/trial.py`: the detectors (ticket ≥ 4 cm, dial ≥ 60°, on the grill, on the plate after 0.5 s at rest and let go, egg hit from the change of speed within 20 ms while it touches something other than the fingers, reported from 0.6 m/s, bell ≥ 5 mm while up), the recording (set `RECORDINGS`), and `run()`.
 - Time factor 1, measured with `python -m env.time_factor`: the robot needs 52.0 s from the ticket to the bell, the player 54.5 s once 6.5 s of looking around are left out. Time limit 180 s, about 3 times the slowest win on the build seeds 20 to 35.
@@ -60,20 +60,30 @@ Measured with `python -m env.robot_check` in an empty scene (counter, grill plat
 - `env/get_assets.py` downloads the 69 files of the Panda at Menagerie commit 75baad42 with SHA-256 sums, tested into an empty folder. `task.json` runs it under `on_github`.
 - `env/film.py`: videos from recordings, the view of a player, the wrist camera in a corner, the board, the score, the plan, the seed, the speed.
 
+## The look (1 January 2027)
+
+- `env/look.py` draws the kitchen: the room (floor, tiles, plaster, window, lamp), the counter and its cupboards, the griddle in a steel frame, the dial with its marks, the plate, the bell in a brass ring, the cold drawer in steel with a white liner and a ceramic egg cup, the ticket printer with a slot and a light, the ticket with its print and a red clip, wavy bacon, an egg, a fried egg with a yolk, and a crock, a herb pot, salt and pepper out of reach. Four colour maps are Poly Haven scans (CC0, in ASSETS.md); every other shape and texture is made in code with a fixed seed.
+- Drawn shapes: group 2, no contact, no mass. Boxes that touch: group 3, hidden. Within 3 mm of the boxes where fingers hold (ticket clip, drawer handle, food), within 1 cm elsewhere that moves. No ambient light and no headlight; three lights with something to see: the window, the lamp, the ceiling light.
+- First spot (the grill corner) shown through the player and wrist cameras and agreed on 1 January 2027, then the drawer and the printer in the same style.
+- `--replay` on seeds 0 to 3 gives the same numbers, and `--again` played all 32 trials again with the same table. `tests/test_look.py`: nothing drawn touches, and the same moves give the same motion to the bit with and without the look. 37 tests pass.
+
 ## Done
 
 - Step 1: RULES.md, env/rules.py, tests/test_rules.py (17 tests pass). Played by the rules alone, the winning plan is served, the shortcut is not, and with `cooked_first` off the shortcut is served.
 - Step 2: env/arm.py (Panda, IK, straight moves, real grip), env/robot_check.py, the table above.
-- Steps 3 to 7, first pass, see above.
+- Steps 3 to 7, first pass, see above. The look of step 4, see above.
 
 ## Open
 
 - The answer of the maintainers to the proposal, [#169](https://github.com/primorLee/Game2Sim/issues/169).
-- The first video on #169 by 3 January 2027, then commit, fork, and a draft pull request.
-- Upload the two videos and the 32 recordings to a dataset, and link them in README.md. Human hours in README.md.
-- The look: a drawn round fried egg, bacon, a kitchen that looks real. Then the trials again with `--again`.
+- The videos and the first look on #169 by 3 January 2027. Draft pull request [#182](https://github.com/primorLee/Game2Sim/pull/182) is open.
+- Upload the two videos and the 32 recordings to a dataset, and link them in README.md.
 
 ## Failed, and why
+
+- The raw egg that the shortcut cracks on the plate looked fried: a thick white blob, nearly opaque, on a white plate. A raw egg out of its shell now has shapes of its own, a thin clear puddle and a round yolk, and the fried shapes show only once the rules say cooked or burnt. The videos also say it in words: "Egg cracked, raw" and a line with how done the bacon and the egg are.
+
+- The faces on two sides of every rounded box of the look pointed inward, so the camera saw through them at some angles (the printer looked hollow). The builder now orders the axes so that every face points out, which a check of all faces confirmed.
 
 - The drawer did not open: the dial stood in its way, and the handle was 2.6 cm in front of the drawer, too close for a finger. The dial moved beside the grill, the grill got smaller, the cabinet moved to y 0.36, and the handle stands 5 cm off.
 - The bacon and the egg were pushed out of the fingers by the wall of the drawer. The fingers open only 5.5 cm for the bacon and 6 cm for the egg there, and the food lies farther from the walls.

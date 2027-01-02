@@ -17,6 +17,7 @@ import mujoco
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from env import look
 from env.kitchen import Kitchen
 
 W, H = 1280, 720
@@ -26,11 +27,7 @@ FAST = 8  # how much faster the waits run
 FASTER = 24  # and the time after the plan has ended
 HOLD_S = 2.5  # the last picture stays this long
 STEPS = [("ticket", "Pull the ticket"), ("grill on", "Turn on the grill"), ("bacon cooked", "Cook the bacon"), ("egg cooked", "Cook the egg")]
-COLOURS = {  # drawn only
-    "bacon": {"raw": (0.93, 0.55, 0.55, 1), "cooked": (0.62, 0.33, 0.16, 1), "burnt": (0.13, 0.09, 0.07, 1)},
-    "fried": {"raw": (0.98, 0.70, 0.30, 1), "cooked": (1.0, 0.93, 0.62, 1), "burnt": (0.35, 0.25, 0.12, 1)},
-}
-SAID = {"ticket pulled": "Ticket pulled", "dial on": "Grill on", "egg cracked": "Egg cracked", "cooked": "{item} cooked",
+SAID = {"ticket pulled": "Ticket pulled", "dial on": "Grill on", "egg cracked": "Egg cracked, raw", "cooked": "{item} cooked",
         "burnt": "{item} burnt", "bell up": "Bell comes up", "bell pressed": "Bell pressed", "served": "Order served",
         "time is up": "Time is up (our limit, the game has none)"}
 
@@ -75,7 +72,8 @@ def panels(img, head, row, speed, banner):
     # what the trial is
     done = "served" if head["completed"] else "not served"
     lines = [f"plan: {head['plan']}   seed: {head['seed']}" + (f"   off: {', '.join(head['rules_off'])}" if head["rules_off"] else ""),
-             f"t = {row['t']:6.1f} s    score {row['score']} / 4", f"speed x{speed}" + ("" if speed == 1 else "  (waiting)")]
+             f"t = {row['t']:6.1f} s    score {row['score']} / 4", f"speed x{speed}" + ("" if speed == 1 else "  (waiting)"),
+             f"bacon: {row['food']['bacon']}   egg: {row['food']['egg']}"]
     for i, words in enumerate(lines):
         text(draw, (W - 470, 24 + 30 * i), words, 22, box=(20, 24, 30, 200))
     text(draw, (24, H - 52), f"robot: {row['doing']}", 24, box=(20, 24, 30, 200))
@@ -85,7 +83,7 @@ def panels(img, head, row, speed, banner):
         x = (W - (r - l)) // 2
         draw.rectangle((x - 20, 130, x + (r - l) + 20, 130 + (b - t) + 30), fill=(250, 205, 60, 235))
         draw.text((x, 140), banner, font=font, fill=(20, 20, 20))
-    text(draw, (24, H - 92), f"Boxes version. Trial result: {done}, score {head['score']}. Food colours and grill glow are drawn from the rules", 16,
+    text(draw, (24, H - 92), f"Trial result: {done}, score {head['score']}. How done the food looks and the hot griddle are drawn from the rules", 16,
          fill=(230, 230, 230), box=(20, 24, 30, 160))
 
 
@@ -94,8 +92,6 @@ def film(path, out, start_s=0.0, end_s=None):
     k = Kitchen(head["seed"])
     m, d = k.m, k.d
     main, wrist = mujoco.Renderer(m, H, W), mujoco.Renderer(m, INSET[1], INSET[0])
-    geom = {name: m.geom(name).id for name in ("bacon", "fried", "grill")}
-    grill_rgba = m.geom_rgba[geom["grill"]].copy()
     said = [(e["t"], SAID[e["event"]].format(item=e.get("item", "").capitalize())) for e in head["events"] if e["event"] in SAID]
     speeds = pace(head, rows)
     ffmpeg = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
@@ -108,10 +104,7 @@ def film(path, out, start_s=0.0, end_s=None):
             continue
         d.qpos[:] = row["qpos"]
         mujoco.mj_forward(m, d)
-        m.geom_rgba[geom["bacon"]] = COLOURS["bacon"][row["food"]["bacon"]]
-        if row["food"]["egg"] != "whole":
-            m.geom_rgba[geom["fried"]] = COLOURS["fried"][row["food"]["egg"]]
-        m.geom_rgba[geom["grill"]] = (0.38, 0.10, 0.06, 1) if row["hot"] else grill_rgba
+        look.show(m, row["food"], row["hot"])
         main.update_scene(d, camera="player")
         wrist.update_scene(d, camera="wrist")
         img = Image.fromarray(main.render())

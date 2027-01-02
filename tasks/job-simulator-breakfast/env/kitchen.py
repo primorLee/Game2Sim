@@ -28,6 +28,7 @@ SUBSTEPS = round(TICK_S / STEP_S)
 CLEAR = 0.0085 + 0.0015 + 0.003
 
 GRILL_TOP = 0.02              # the griddle plate is 2 cm high
+CABINET = (0.16, 0.40, 0.36, 0.60, 0.10)  # the cold drawer's cabinet: x from, x to, y from, y to, top
 GRILL = (0.50, -0.04)         # its middle. It is 28 by 36 cm, clear of the open drawer
 PLATE_TOP = 0.012
 DRAWER_FLOOR = 0.015          # inner floor of the drawer, above the counter
@@ -92,7 +93,6 @@ class Kitchen:
         spec.option.timestep = STEP_S
         spec.visual.global_.offwidth, spec.visual.global_.offheight = 1280, 720
         w = spec.worldbody
-        w.add_light(pos=[0.3, 0, 2.0], dir=[0, 0, -1], diffuse=[0.7, 0.7, 0.7])
         w.add_geom(name="floor", type=PLANE, size=[4, 4, 0.1], pos=[0, 0, -0.9], rgba=[0.3, 0.3, 0.3, 1])
         w.add_geom(name="counter", type=BOX, size=[0.5, 0.75, 0.45], pos=[0.35, 0, -0.45], rgba=[0.75, 0.65, 0.5, 1])
         w.add_geom(name="shelf", type=BOX, size=[0.3, 0.3, 0.05], pos=PARK - [0, 0, 0.05], rgba=[0.2, 0.2, 0.2, 1])
@@ -117,12 +117,12 @@ class Kitchen:
         ticket.add_geom(name="ticket tab", type=BOX, size=[0.02, 0.005, 0.015], pos=[0, 0, 0.017], rgba=[0.9, 0.9, 0.2, 1], mass=0.01)
 
         # the cold drawer: a cabinet on the counter and a drawer that slides out toward the robot
-        x0, x1, y0, y1, top = 0.16, 0.40, 0.36, 0.60, 0.10
+        x0, x1, y0, y1, top = CABINET
         cab = dict(rgba=[0.7, 0.8, 0.9, 1])
         w.add_geom(name="cabinet top", type=BOX, size=[(x1 - x0) / 2, (y1 - y0) / 2, 0.005], pos=[(x0 + x1) / 2, (y0 + y1) / 2, top - 0.005], **cab)
-        w.add_geom(type=BOX, size=[(x1 - x0) / 2, 0.005, top / 2], pos=[(x0 + x1) / 2, y1 - 0.005, top / 2], **cab)
-        for x in (x0 + 0.005, x1 - 0.005):
-            w.add_geom(type=BOX, size=[0.005, (y1 - y0) / 2, top / 2], pos=[x, (y0 + y1) / 2, top / 2], **cab)
+        w.add_geom(name="cabinet back", type=BOX, size=[(x1 - x0) / 2, 0.005, top / 2], pos=[(x0 + x1) / 2, y1 - 0.005, top / 2], **cab)
+        for side, x in (("left", x0 + 0.005), ("right", x1 - 0.005)):
+            w.add_geom(name=f"cabinet {side}", type=BOX, size=[0.005, (y1 - y0) / 2, top / 2], pos=[x, (y0 + y1) / 2, top / 2], **cab)
         drawer = w.add_body(name="drawer", pos=[(x0 + x1) / 2, (y0 + y1) / 2, 0])
         drawer.add_joint(name="drawer", type=mujoco.mjtJoint.mjJNT_SLIDE, axis=[0, -1, 0], range=[0, DRAWER_TRAVEL], damping=5.0, frictionloss=0.5)
         dx, dy = (x1 - x0) / 2 - 0.012, (y1 - y0) / 2 - 0.012
@@ -164,6 +164,10 @@ class Kitchen:
             body = w.add_body(name=name, pos=PARK + [0.1 * k - 0.1, 0, 0.05])
             body.add_freejoint(name=name)
             body.add_geom(name=name, type=kind, size=size, mass=mass, friction=[mu, 0.005, 0.0001], condim=4, rgba=rgba)
+
+        # what the cameras see, and the light. None of it touches or weighs anything, see env/look.py
+        from env import look
+        look.dress(spec, self)
 
     def _ids(self):
         m = self.m

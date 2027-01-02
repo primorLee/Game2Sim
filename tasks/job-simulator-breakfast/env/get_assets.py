@@ -1,9 +1,11 @@
-"""Downloads the robot: the Franka Emika Panda with the Franka Hand from MuJoCo Menagerie, at a fixed commit.
+"""Downloads what the scene needs and does not build: the robot and four scanned surfaces.
 
-    python env/get_assets.py        from the task folder. It writes downloads/franka_emika_panda, about 33 MB
+    python env/get_assets.py        from the task folder. It writes downloads/, about 47 MB
 
-Only the files that panda.xml uses, and the license. Every file is checked against its SHA-256, and a file that
-is there already with the right sum is kept. Needs Python 3.9 or later and nothing else.
+The Franka Emika Panda with the Franka Hand from MuJoCo Menagerie, at a fixed commit: only the files that
+panda.xml uses, and the license. Four colour maps of 1024 x 1024 from Poly Haven, CC0. Every file is checked
+against its SHA-256, and a file that is there already with the right sum is kept. Needs Python 3.9 or later
+and nothing else.
 """
 
 import hashlib
@@ -88,21 +90,35 @@ FILES = {
 }
 
 
+# Poly Haven, CC0 (https://polyhaven.com/license): the colour map of each surface, 1k, PNG
+SURFACES = "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/{0}/{0}_diff_1k.png"
+TEXTURES = Path(__file__).resolve().parent.parent / "downloads" / "textures"
+SCANS = {
+    "kitchen_wood": "e8cd4c39c7a173eb8147a29b33eff879d01298102f4000da8ed1def504ecc716",
+    "floor_tiles_06": "8837017e1bb1ede8aba5b3db83adcf96d7f73c2094ed2e31528f2aa4f1e12a28",
+    "long_white_tiles": "258db3984486694ebd00db64f78fd380ab380259a4815763865b1fcb05dde2cf",
+    "plastered_wall_04": "4642bb91e448e0653808a115f53702aa24d4894f07a3e84a7060b4e554a67b21",
+}
+
+
+def fetch(url, path, want):
+    """Downloads url to path unless path holds the right file already. Returns 1 if it downloaded."""
+    if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == want:
+        return 0
+    with urllib.request.urlopen(url, timeout=120) as answer:
+        data = answer.read()
+    got = hashlib.sha256(data).hexdigest()
+    if got != want:
+        sys.exit(f"{url}: SHA-256 is {got}, expected {want}. Nothing was written for it")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    return 1
+
+
 def main():
-    fetched = 0
-    for name, want in FILES.items():
-        path = INTO / name
-        if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == want:
-            continue
-        with urllib.request.urlopen(SOURCE + name, timeout=60) as answer:
-            data = answer.read()
-        got = hashlib.sha256(data).hexdigest()
-        if got != want:
-            sys.exit(f"{name}: SHA-256 is {got}, expected {want}. Nothing was written for it")
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(data)
-        fetched += 1
-    print(f"{len(FILES)} files in {INTO.name}, {fetched} downloaded now")
+    fetched = sum(fetch(SOURCE + name, INTO / name, want) for name, want in FILES.items())
+    fetched += sum(fetch(SURFACES.format(name), TEXTURES / f"{name}.png", want) for name, want in SCANS.items())
+    print(f"{len(FILES) + len(SCANS)} files in downloads, {fetched} downloaded now")
 
 
 if __name__ == "__main__":
