@@ -92,6 +92,24 @@ class Scripts(unittest.TestCase):
         self.assertEqual(self.table(), whole)
         self.assertIn("0 trials to play", self.play()[1])
 
+    def test_merge_leaves_all_tables_alone_while_one_is_busy(self):
+        self.assertEqual(self.play("--only", "win")[0], 0)
+        for share in ("1/2", "2/2"):
+            self.assertEqual(self.play("--part", share)[0], 0)
+        results = self.toy / "results"
+        tables = lambda: {path.name: path.read_bytes() for path in results.glob("trials*.csv")}
+        before = tables()
+        self.assertEqual(len(before), 3)
+        for name in ("trials", "trials.part-2-of-2"):
+            with run_trials.hold(results / f"{name}.lock"):
+                code, said = self.play("--merge")
+                self.assertNotEqual(code, 0, said)
+                self.assertIn(f"{name}.csv", said)
+                self.assertEqual(tables(), before)
+        self.assertEqual(self.play("--merge")[0], 0)
+        self.assertEqual(list(tables()), ["trials.csv"])
+        self.assertIn("0 trials to play", self.play()[1])
+
     def test_a_trial_that_breaks_down_is_no_loss_and_runs_again(self):
         self.swap("env/world.py", "def __init__(self, seed):", "def __init__(self, seed):\n        if seed == 1: raise RuntimeError('the arm is stuck')")
         code, said = self.play()
