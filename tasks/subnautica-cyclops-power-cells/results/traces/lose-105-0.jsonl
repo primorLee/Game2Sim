@@ -1,0 +1,23 @@
+{"t": 6.73, "event": "drive_arrived", "score": 0.0, "flood_pct": 8.4, "destination": "pickup_depleted_0"}
+{"t": 7.7, "event": "item_picked_up", "score": 0.0, "flood_pct": 9.6, "item": "depleted_0", "kind": "depleted_cell"}
+{"t": 8.0, "event": "depleted_bay_cleared", "score": 0.0, "flood_pct": 10.0, "bay": "bay_0", "cell": "depleted_0"}
+{"t": 13.66, "event": "drive_arrived", "score": 0.0, "flood_pct": 17.1, "destination": "discharge_bin_slot_0"}
+{"t": 14.29, "event": "item_dropped", "score": 0.0, "flood_pct": 17.9, "item": "depleted_0", "kind": "depleted_cell"}
+{"t": 14.48, "event": "depleted_cell_discharged", "score": 1.0, "flood_pct": 18.1, "cell": "depleted_0", "origin_bay": "bay_0", "points": 1.0}
+{"t": 20.93, "event": "drive_arrived", "score": 1.0, "flood_pct": 26.2, "destination": "pickup_depleted_1"}
+{"t": 21.9, "event": "item_picked_up", "score": 1.0, "flood_pct": 27.4, "item": "depleted_1", "kind": "depleted_cell"}
+{"t": 22.2, "event": "depleted_bay_cleared", "score": 1.0, "flood_pct": 27.7, "bay": "bay_3", "cell": "depleted_1"}
+{"t": 29.24, "event": "drive_arrived", "score": 1.0, "flood_pct": 36.5, "destination": "discharge_bin_slot_1"}
+{"t": 29.87, "event": "item_dropped", "score": 1.0, "flood_pct": 37.3, "item": "depleted_1", "kind": "depleted_cell"}
+{"t": 30.06, "event": "depleted_cell_discharged", "score": 2.0, "flood_pct": 37.6, "cell": "depleted_1", "origin_bay": "bay_3", "points": 1.0}
+{"t": 38.15, "event": "drive_arrived", "score": 2.0, "flood_pct": 47.7, "destination": "pickup_charged_1"}
+{"t": 39.12, "event": "item_picked_up", "score": 2.0, "flood_pct": 48.9, "item": "charged_1", "kind": "charged_cell"}
+{"t": 50.48, "event": "drive_arrived", "score": 2.0, "flood_pct": 63.1, "destination": "engine_bay_0"}
+{"t": 51.11, "event": "item_dropped", "score": 2.0, "flood_pct": 63.9, "item": "charged_1", "kind": "charged_cell"}
+{"t": 51.31, "event": "charged_cell_seated", "score": 3.0, "flood_pct": 64.1, "bay": "bay_0", "cell": "charged_1", "points": 1.0}
+{"t": 61.2, "event": "drive_arrived", "score": 3.0, "flood_pct": 76.5, "destination": "pickup_charged_2"}
+{"t": 62.17, "event": "item_picked_up", "score": 3.0, "flood_pct": 77.7, "item": "charged_2", "kind": "charged_cell"}
+{"t": 74.59, "event": "drive_arrived", "score": 3.0, "flood_pct": 93.2, "destination": "engine_bay_1"}
+{"t": 75.22, "event": "item_dropped", "score": 3.0, "flood_pct": 94.0, "item": "charged_2", "kind": "charged_cell"}
+{"t": 75.41, "event": "charged_cell_seated", "score": 4.0, "flood_pct": 94.3, "bay": "bay_1", "cell": "charged_2", "points": 1.0}
+{"t": 80.0, "event": "hull_flood_critical", "score": 4.0, "flood_pct": 100.0, "hull_patched": false, "depleted_discharged": 2, "charged_bays": 2, "reason": "Cyclops engine room reached 100% critical flooding at 80.0 s because the bulkhead hull breach remained unpatched (2/2 depleted cleared, 2/4 charged bays seated)."}
