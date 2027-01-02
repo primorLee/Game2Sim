@@ -76,7 +76,21 @@ def ledger(row, events, cfg):
         states.append([w, c, n, *[i in received for i in range(5)]])
     assert n == score
     if condition == "shortcut":
-        assert len(held) == 1 and set(held) == set(range(5)) - received
+        # A tilted tin can settle on the scale before the fingers finish
+        # opening. Earlier holds require a later, separate release window.
+        assert len(held) == len(set(held)) and held
+        assert {held[-1]} == set(range(5)) - received
+        assert set(held[:-1]) <= received
+        for slot in held[:-1]:
+            touch = next(
+                e["t"]
+                for e in events
+                if e["event"] == "held_on_scale" and e["slot"] == slot
+            )
+            release = next(
+                e["t"] for e in events if e["event"] == "admit" and e["slot"] == slot
+            )
+            assert round((release - touch) * HZ) >= 32
         assert (w, c) == (0, 1)
     elif condition == "lose":
         assert (w, c) == (4, 0)
