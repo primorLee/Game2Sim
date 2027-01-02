@@ -190,11 +190,14 @@ def schedule(seed, request):
         idle = request.mode == "idle" or request.solo == 1 - i
         for j, (_, _, phases) in parts.items():
             shift = delays[i] if j else 0
-            if idle or (i == 1 and j == 0 and request.solo != 1):
+            if idle:
                 continue
-            if request.skip_push and j == 0:
+            if j == 0 and request.skip_push:
+                # Both trajectories must hold even though there is only one event stream.
                 a, b = phases["line_up"][0], phases["raise"][1]
                 v[a:b] = v[a]
+            if i == 1 and j == 0 and request.solo != 1:
+                continue
             for kind, (a, b) in phases.items():
                 if (
                     request.skip_push

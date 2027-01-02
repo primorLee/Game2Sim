@@ -86,3 +86,25 @@ class TestPlant(unittest.TestCase):
             self.assertGreater(m.body(side + base).id, 0)
         self.assertTrue((m.actuator_forcerange[:7, 1] > 0).all())
         self.assertLess(m.actuator_forcerange[6, 1], 25)
+
+    def test_no_push_holds_both_routes_before_event_deduplication(self):
+        import numpy as np
+
+        from env.motion import Request, routes, schedule
+        from policies import plans
+
+        seed = 5400
+        baseline, normal, _, _ = schedule(seed, plans.win(Request))
+        control, omitted, _, _ = schedule(seed, plans.no_push(Request))
+        for i, (_, parts) in enumerate(routes(seed)):
+            phases = parts[0][2]
+            a, b = phases["line_up"][0], phases["raise"][1]
+            arm = slice(12 * i, 12 * (i + 1))
+            expected = baseline[:, arm].copy()
+            self.assertGreater(np.ptp(expected[a:b, :7], axis=0).max(), 0.1)
+            expected[a:b] = expected[a]
+            np.testing.assert_array_equal(control[:, arm], expected)
+        self.assertEqual(sum(e.count(("cabinet", "push")) for e in normal.values()), 1)
+        self.assertEqual(omitted, {k: v for k, v in normal.items() if not a <= k < b})
+        # The route cache must still produce a normal joint push afterwards.
+        np.testing.assert_array_equal(schedule(seed, Request())[0], baseline)
