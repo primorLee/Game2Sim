@@ -153,7 +153,7 @@ When the 400 trials are played, this section will say where, how long they took,
 
 ## Work record
 
-- Proposal: not posted yet
+- Proposal: [#268](https://github.com/primorLee/Game2Sim/issues/268)
 - Author: [ChenYX24](https://github.com/ChenYX24), who is responsible for the task
 - Human hours: not recorded
 - What an AI assistant did, and who verified it: Claude (Claude Opus 5.6, in Claude Code) read the sources, designed the level, wrote the code, the tests, and these pages, played single rounds on a server, and wrote the scripts that play the trials and draw the pictures on a Mac. The trials and the tests were run by AI assistants only. What a person has checked stands in the pull request
