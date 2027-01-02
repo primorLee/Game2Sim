@@ -2,10 +2,23 @@
 
 ## Done
 
-- Rules as code with one test for each, and the three plans by the rules alone.
-- Both plans serve a finished dish before they put the next steak on. With the other habit, hob first, the result is the same: win 64 of 64, lose 0 of 64, at three paces of the hands.
+- Rules as code with tests, and the three plans by the rules alone. That there are two hobs is kept by the scene, not by the rules.
+- Both plans serve a finished dish before they put the next steak on. With the other habit, hob first, the result is the same: win 64 of 64, lose 0 of 64, at three paces of the hands. By the rules alone only the orders differ between seeds, and that gives 9 different rounds.
 - The timer and the speed of the hob measured in recordings of the original, see `RULES.md`.
-- The robot in an empty scene: it takes a steak from a hob, lays it into a dish, takes the dish by its handle, drives 2.3 m to a table, turns around on the way, and puts it down. 20 of 20 tries, with the steak and the dish up to 1 cm off and the steak turned up to 6 degrees. One try takes 44.5 s.
+- The kitchen from plain boxes (`env/scene.py`), the detectors, and `env/trial.py`. Nothing is glued, and no position is written after the reset.
+- All four conditions in this kitchen, see the table below.
+
+Seeds 5000 to 5015, which are for building only, code a7e219b:
+
+| Condition | Completed | Coins | Length | How it ended |
+|---|---|---|---|---|
+| Winning plan | 16 of 16 | 20 | 366 to 457 s | all guests served |
+| Losing plan | 0 of 16 | 0 | 257 to 303 s | patience after the first dish |
+| Losing plan, `delivery patience` off | 16 of 16 | 20 | 361 to 452 s | all guests served |
+| Shortcut: raw steaks | 0 of 16 | 0 | 497 s | patience for the first dish |
+| Shortcut, `right dish` off | 16 of 16 | 20 | 156 to 161 s | all guests served |
+
+No dish or steak was dropped in these 80 trials. A scan of seeds 0 to 159 found no layout with a problem.
 
 ## The robot
 
@@ -15,14 +28,22 @@ The Stanford TidyBot of MuJoCo Menagerie: a base that drives sideways and a Kino
 |---|---|
 | Reach with the fingers straight down | 0.3 to 0.6 m in front of the middle of the base at a height of 0.75 m, 0.45 m at 0.85 m, nothing at 0.95 m |
 | Reach with the hand leaned forward by 40 degrees | 0.8 m at a height of 0.75 m, 0.7 m at 0.9 m, 0.6 m at 1.0 m |
-| Steak | 12 x 6 x 3.5 cm, 0.28 kg |
-| Dish | 23 cm wide, 3 cm deep, with a handle of 2.2 x 4.8 cm in cross-section |
-| From the hob into the dish | 9 to 12 s. From the dish to the table: 18 s |
+| Steak | 11 x 6 x 3 cm, 0.21 kg |
+| Dish | 18 cm wide, 3 cm deep, 0.18 kg, with an upright handle 2.2 cm wide and 4.8 cm high |
+| Time for one order, with the way | 10 s |
+| A steak from the counter to a hob, with the way | 13 to 16 s |
+| A steak from a hob into a dish | 9 to 15 s |
+| A dish to a table | 15 to 17 s |
 
 ## Open
 
-- Scene with two tables, two hobs, raw steaks, and dishes. Taking an order by a press. Detectors. Trials.
-- Factor of 4 for all times: check it against the real times of the robot in the scene. By the rules alone the winning plan completes 64 of 64 seeds with 16 s for each handling and 30 s for each trip, 60 of 64 with 18 and 36 s, and 54 of 64 with 20 and 40 s. What fails then is the wait of the second table for its first dish. If the robot is slower than 16 and 30 s, the factor has to grow.
+- README, the look, the videos, and the final trials with seeds that were not used for building.
+- The times of the thick steak rest on the wiki alone.
+- The handle turns a little in the fingers: the dish leans up to 12 degrees on the way. A faster lift or a heavier steak would need another handle.
+
+## The factor for all times
+
+4. By the rules alone the winning plan needs at most 16 s for each handling and 30 s for each trip to complete all seeds. The robot needs up to 16 s and 17 s. In the trials the second dish of a table came 17 to 47 s after the first, and the table waits 92.4 s.
 
 ## Failed
 
@@ -31,3 +52,4 @@ The Stanford TidyBot of MuJoCo Menagerie: a base that drives sideways and a Kino
 - A low handle, 3.6 cm high: only half of the finger pads hold it, and the dish tips forward.
 - One hob: the game gives two, and with two the same decision is there.
 - Holding a plate back as the decision: a partner that is nearly done makes an early dish harmless.
+- A dish 23 cm wide with a steak of 0.28 kg: the load turned it in the fingers by about 40 degrees while it was lifted, and it came down on its rim. It pulled with about 0.8 N m, which is all that the friction of the pads holds. Smaller and lighter, it pulls with 0.5 N m. In the empty scene the larger dish had already leaned by 11 degrees, which the test there did not look at.
