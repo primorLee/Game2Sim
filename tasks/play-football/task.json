@@ -1,0 +1,15 @@
+{
+  "id":"play-football",
+  "game":"Play Football",
+  "part":"Two G1 robots per team play a one-minute match",
+  "ability":"Cooperation",
+  "robot":{"base":"humanoid","hand":"none","robots":4},
+  "simulator":"MuJoCo 3.3.7",
+  "trial":"env.trial:run",
+  "seeds":[0,1,2,3],
+  "plans":{"win":"combine","lose":"nothing","shortcut":"solo"},
+  "tested_rule":"",
+  "why_no_rule_off":"The score is determined by relative goals. Removing goal scoring makes a victory undefined.",
+  "prohibited_events":[],
+  "on_github":{"python":"3.11","setup":["pip install -r env/requirements.txt"]}
+}

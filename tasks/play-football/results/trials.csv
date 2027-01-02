@@ -1,0 +1,13 @@
+task_id,commit,code,simulator_build,condition,plan,seed,trial,start,completed,timed_out,seconds,source_score,benchmark_score,prohibited_action,trace_ref,notes
+play-football,eb46b4e,f593b903fd,MuJoCo 3.3.7,win,combine,0,0,14a377dd9b,1,0,60,15,10,,results/traces/win-0-0.jsonl,Blue 15 - 5 Red
+play-football,eb46b4e,f593b903fd,MuJoCo 3.3.7,win,combine,1,0,e1e97ee44d,1,0,60,13,5,,results/traces/win-1-0.jsonl,Blue 13 - 8 Red
+play-football,eb46b4e,f593b903fd,MuJoCo 3.3.7,win,combine,2,0,9f24de51c3,0,0,60,5,-5,,results/traces/win-2-0.jsonl,Blue 5 - 10 Red
+play-football,eb46b4e,f593b903fd,MuJoCo 3.3.7,win,combine,3,0,9d8ad5643f,1,0,60,11,5,,results/traces/win-3-0.jsonl,Blue 11 - 6 Red
+play-football,eb46b4e,f593b903fd,MuJoCo 3.3.7,lose,nothing,0,0,14a377dd9b,0,0,60,0,-20,,results/traces/lose-0-0.jsonl,Blue 0 - 20 Red
+play-football,eb46b4e,f593b903fd,MuJoCo 3.3.7,lose,nothing,1,0,e1e97ee44d,0,0,60,0,-19,,results/traces/lose-1-0.jsonl,Blue 0 - 19 Red
+play-football,eb46b4e,f593b903fd,MuJoCo 3.3.7,lose,nothing,2,0,9f24de51c3,0,0,60,0,-22,,results/traces/lose-2-0.jsonl,Blue 0 - 22 Red
+play-football,eb46b4e,f593b903fd,MuJoCo 3.3.7,lose,nothing,3,0,9d8ad5643f,0,0,60,0,-18,,results/traces/lose-3-0.jsonl,Blue 0 - 18 Red
+play-football,eb46b4e,f593b903fd,MuJoCo 3.3.7,shortcut,solo,0,0,14a377dd9b,1,0,60,14,2,,results/traces/shortcut-0-0.jsonl,Blue 14 - 12 Red
+play-football,eb46b4e,f593b903fd,MuJoCo 3.3.7,shortcut,solo,1,0,e1e97ee44d,1,0,60,13,1,,results/traces/shortcut-1-0.jsonl,Blue 13 - 12 Red
+play-football,eb46b4e,f593b903fd,MuJoCo 3.3.7,shortcut,solo,2,0,9f24de51c3,0,0,60,0,-27,,results/traces/shortcut-2-0.jsonl,Blue 0 - 27 Red
+play-football,eb46b4e,f593b903fd,MuJoCo 3.3.7,shortcut,solo,3,0,9d8ad5643f,0,0,60,1,-21,,results/traces/shortcut-3-0.jsonl,Blue 1 - 22 Red

@@ -1,0 +1,1 @@
+The trial adapter logs goal, kick, pass-attempt and restart events. A pass event means a kick toward a teammate and does not guarantee reception. Add articulated foot-ball contact and validate realistic locomotion before using as a physical G1 control benchmark. The original scenario has no confirmed game mapping. No GitHub proposal has been submitted.
