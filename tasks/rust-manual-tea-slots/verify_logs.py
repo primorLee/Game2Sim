@@ -16,7 +16,12 @@ def verify(directory, full=False):
         seed = trial["seed"]
         name = trial["condition"]
         log = directory / f"{name}-{seed}.jsonl.gz"
-        if not (full or name == "win" or seed == "300" or log.exists()):
+        n = (
+            9
+            if "Panda" in json.loads(Path("task.json").read_text())["robot"]["model"]
+            else 8
+        )
+        if not (full or name == "win" or seed == "400" or log.exists()):
             continue
         events = []
         previous = None
@@ -28,7 +33,11 @@ def verify(directory, full=False):
                     stamp == 0 if previous is None else 0 < stamp - previous <= 0.050001
                 ):
                     raise ValueError(f"{log} bad sample time {stamp}")
-                if (len(item["q"]), len(item["dq"]), len(item["act"])) != (51, 45, 8):
+                if (len(item["q"]), len(item["dq"]), len(item["act"])) != (
+                    n + 45,
+                    n + 39,
+                    n,
+                ):
                     raise ValueError(f"{log} state dimensions at {stamp}")
                 events.extend(item["events"])
                 previous = stamp
@@ -40,6 +49,17 @@ def verify(directory, full=False):
             trial["source_score"]
         ):
             raise ValueError(f"{log} differs from trial table")
+        controls = [
+            e["event"]
+            for e in events
+            if e["event"] in ("opened", "closed", "selected", "press")
+        ]
+        if (
+            controls != ["opened", "selected", "press"]
+            or next(e["product"] for e in events if e["event"] == "selected")
+            != events[0]["product"]
+        ):
+            raise ValueError(f"{log} incorrect control sequence")
         if name == "win":
             grasps = [e["portion"] for e in events if e["event"] == "grasp"]
             releases = [

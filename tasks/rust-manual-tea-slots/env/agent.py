@@ -12,6 +12,8 @@ class Tools(NamedTuple):
     observe: Callable
     move: Callable
     pick_place: Callable
+    open_lid: Callable
+    select: Callable
     press: Callable
     wait: Callable
 
@@ -38,9 +40,11 @@ def tools(robot):
             request=game.request,
             recipe=RECIPE[game.request],
             seconds=game.seconds,
+            seconds_left=game.number["limit_s"] - game.seconds,
+            benchmark_score=20 * game.progress,
             score=game.score,
             done=game.over,
-            joints=tuple(map(float, robot.d.qpos[:8])),
+            joints=tuple(map(float, robot.d.qpos[: robot.m.nu])),
         )
 
     def check_xy(x, y):
@@ -65,7 +69,15 @@ def tools(robot):
         robot.stay(seconds)
 
     try:
-        yield Tools(observe, move, pick_place, lambda: robot.press(), wait)
+        yield Tools(
+            observe,
+            move,
+            pick_place,
+            lambda: robot.open_lid(),
+            lambda p: robot.select(p),
+            lambda: robot.press(),
+            wait,
+        )
     finally:
         if renderer is not None:
             renderer.close()

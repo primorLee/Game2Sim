@@ -14,6 +14,12 @@ DEFAULT = Path(__file__).resolve().parents[1] / "downloads" / ("bench-" + BENCH[
 FILES = json.loads(Path(__file__).with_name("bench.json").read_text())
 
 
+MENAGERIE = "75baad4273c9baa79bbafd158a96098831a96b3a"
+MANIFEST = Path(__file__).with_name("robot.json")
+ROBOT_FILES = json.loads(MANIFEST.read_text()) if MANIFEST.is_file() else {}
+FILES.update({"menagerie/" + k: v for k, v in ROBOT_FILES.items()})
+
+
 def verify(root):
     for rel, expected in FILES.items():
         if hashlib.sha256((root / rel).read_bytes()).hexdigest() != expected:
@@ -45,7 +51,7 @@ def install():
                 scratch / "bench",
                 "LLM4Robot/LLM4Robot-Bench",
                 BENCH,
-                [p for p in FILES if not p.startswith("assets/")],
+                [p for p in FILES if not p.startswith(("assets/", "menagerie/"))],
             )
             checkout(
                 scratch / "bench/assets",
@@ -53,6 +59,13 @@ def install():
                 ASSETS,
                 [p[7:] for p in FILES if p.startswith("assets/")],
             )
+            if ROBOT_FILES:
+                checkout(
+                    scratch / "bench/menagerie",
+                    "google-deepmind/mujoco_menagerie",
+                    MENAGERIE,
+                    list(ROBOT_FILES),
+                )
             for rel in FILES:
                 target = scratch / "bundle" / rel
                 target.parent.mkdir(parents=True, exist_ok=True)

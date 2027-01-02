@@ -1,4 +1,4 @@
-"""Coordinates in metres in the active R5 base frame. Table top is 10 mm below base."""
+"""Coordinates in metres in the fixed station frame. Table top is 10 mm below base."""
 
 from itertools import combinations
 from math import dist
@@ -38,7 +38,7 @@ def describe(seed):
     if spacing < 0.074:
         problems.append("Insufficient center spacing")
     if radial > 0.46:
-        problems.append("Outside the provisional R5 work area")
+        problems.append("Outside the fixture work area")
     return dict(
         layout=L,
         minimum_spacing_m=round(spacing, 5),

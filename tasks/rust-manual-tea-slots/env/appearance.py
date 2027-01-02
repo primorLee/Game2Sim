@@ -47,6 +47,7 @@ def texture(name):
 
 
 def dress(root, assets, L):
+    from env.arm import BASE
     from env.scene import tag
 
     a = root.find("asset")
@@ -66,8 +67,8 @@ def dress(root, assets, L):
         dir=(-0.16, 0.34, -1),
         diffuse=(0.67, 0.63, 0.55),
         specular=(0.25, 0.23, 0.21),
-        cutoff=34,
-        exponent=2,
+        cutoff=62,
+        exponent=0.8,
         castshadow="true",
     )
     tag(
@@ -81,18 +82,21 @@ def dress(root, assets, L):
         exponent=0,
         castshadow="false",
     )
-    # Warm backsplash task light, under a metal valance.
-    tag(a, "material", name="lamp", emission=0.93)
+    # Diffuse bounce on the tiled backsplash.
     tag(
         w,
         "light",
-        pos=(-0.31, -0.04, 0.39),
-        dir=(0.45, 0, -1),
-        diffuse=(0.34, 0.26, 0.17),
-        cutoff=80,
-        exponent=1,
+        pos=(-0.29, 0, 0.81),
+        type="directional",
+        dir=(-1.0, 0.30, -0.4),
+        diffuse=(0.39, 0.37, 0.33),
+        specular=(0.04, 0.04, 0.04),
+        cutoff=79,
+        exponent=0,
         castshadow="false",
     )
+    # Warm backsplash task light, under a metal valance.
+    tag(a, "material", name="lamp", emission=0.93)
     for txt in (
         "kitchen_wood",
         "concrete_floor_02",
@@ -100,6 +104,9 @@ def dress(root, assets, L):
         "2",
         "3",
         "4",
+        "ORE",
+        "WOOD",
+        "OPEN",
         "MIX",
         "TEA",
         "MINT",
@@ -154,7 +161,7 @@ def dress(root, assets, L):
     table.attrib.pop("rgba")
     table.set("material", "kitchen_wood")
     for g in w.iter("geom"):
-        if g.get("mesh"):
+        if BASE == 0 and g.get("mesh"):
             g.set("material", "enamel")
             if g.get("mesh") in ("link1", "link3", "link5"):
                 g.set("rgba", ".20 .245 .275 1")
@@ -162,7 +169,7 @@ def dress(root, assets, L):
             g.set("rgba", "0 0 0 0")
     # Workshop beyond the robot's accessible region.
     solid(
-        (-0.451, 0, 0.33),
+        (-0.726, 0, 0.33),
         (0.023, 2, 1.1),
         (0.72, 0.77, 0.75),
         material="concrete_floor_02",
@@ -178,16 +185,28 @@ def dress(root, assets, L):
     )
     solid((0.12, 0, -0.36), (0.40, 0.575, 0.29), green)
     for j in range(-6, 9):
-        for k in range(5):
+        for k in range(13):
             shade = 0.76 + 0.035 * ((j * 11 + k * 3) % 5)
             solid(
-                (-0.425, j * 0.173 + 0.0865 * (k % 2), k * 0.087),
+                (-0.700, j * 0.173 + 0.0865 * (k % 2), k * 0.087),
                 (0.004, 0.0855, 0.0424),
                 (0.90 * shade, 1.03 * shade, 1.01 * shade),
                 material="concrete_floor_02",
             )
+    # Exposed copper supply lines, clips and two downlights on the back wall.
+    for z in (0.62, 0.66):
+        solid(
+            (-0.665, 0, z), (0.011, 1.6, 0.011), (0.53, 0.26, 0.107), material="chrome"
+        )
+        for y in np.arange(-1.1, 1.4, 0.29):
+            solid((-0.668, y, z), (0.017, 0.009, 0.015), steel, material="chrome")
+    for y in (-0.34, 0.34):
+        solid((-0.63, y, 0.788), (0.075, 0.184, 0.023), ink)
+        solid(
+            (-0.627, y, 0.764), (0.072, 0.172, 0.005), (1, 0.91, 0.74), material="lamp"
+        )
     for z in (0.399, 0.409):
-        solid((-0.412, 0, z), (0.013, 1.95, 0.004), brass, material="chrome")
+        solid((-0.687, 0, z), (0.013, 1.95, 0.004), brass, material="chrome")
     for j in range(-3, 6):
         x = 0.205 * j
         solid((x, 0.943, 0.08), (0.101, 0.025, 0.33), green)
@@ -205,9 +224,11 @@ def dress(root, assets, L):
         (0.8, 0.75, 0.69),
         material="kitchen_wood",
     )
-    solid((-0.356, 0.07, 0.421), (0.068, 0.611, 0.009), ink)
-    solid((-0.31, 0.07, 0.405), (0.014, 0.584, 0.008), (1, 0.88, 0.61), material="lamp")
-    solid((-0.29, 0.07, 0.419), (0.004, 0.61, 0.016), brass, material="chrome")
+    solid((-0.631, 0.07, 0.421), (0.068, 0.611, 0.009), ink)
+    solid(
+        (-0.585, 0.07, 0.405), (0.014, 0.584, 0.008), (1, 0.88, 0.61), material="lamp"
+    )
+    solid((-0.565, 0.07, 0.419), (0.004, 0.61, 0.016), brass, material="chrome")
 
     def label(parent, pos, half, text):
         solid(
@@ -221,14 +242,14 @@ def dress(root, assets, L):
 
     # Staggered storage jars, painted bands and screw lids.
     solid(
-        (-0.226, 0.046, 0.006),
+        (-0.491, 0.046, 0.006),
         (0.085, 0.468, 0.016),
         (0.57, 0.48, 0.38),
         material="kitchen_wood",
     )
     for j in range(7):
         y = -0.332 + j * 0.125
-        x = -0.227 + 0.014 * (j % 2)
+        x = -0.492 + 0.014 * (j % 2)
         h = 0.088 + 0.024 * ((j * 5) % 4)
         r = 0.043 + 0.005 * (j % 2)
         jar = [(0.21, 0.083, 0.035), (0.105, 0.245, 0.21), (0.36, 0.17, 0.06)][j % 3]
@@ -350,8 +371,8 @@ def dress(root, assets, L):
             )
         disk((x, y, DECK + 0.00008), 0.018, 0.00006, (0.35, 0.41, 0.43))
         disk((x, y, DECK + 0.00023), 0.016, 0.00007, (0.47, 0.53, 0.54))
-    for x in (-0.043, 0.043):
-        for y in (-0.042, 0.042):
+    for x in (BASE - 0.09, BASE + 0.09):
+        for y in (-0.09, 0.09):
             disk((x, y, 0.001), 0.004, 0.002, steel, material="chrome")
             disk((x, y, 0.003), 0.0018, 0.0002, ink)
     disk((*SWITCH, 0.011), 0.030, 0.002, brass, material="chrome")
@@ -366,13 +387,32 @@ def dress(root, assets, L):
                 0.0007,
                 steel,
             )
+    lid = w.find('body[@name="shutter"]')
+    for sign in (-1, 1):
+        solid(
+            (0.43, sign * 0.20, 0.006), (0.077, 0.003, 0.015), steel, material="chrome"
+        )
+        solid((0, sign * 0.189, 0.0035), (0.032, 0.002, 0.0007), brass, lid)
+        for y in (0.06, 0.075, 0.09, 0.105, 0.12, 0.135):
+            solid((0, sign * y, 0.0036), (0.025, 0.001, 0.0005), steel, lid)
+    mark((0.001, 0, 0.0033), 0.018, "OPEN", lid)
+    disk((0.175, -0.21, 0.018), 0.011, 0.003, steel, material="chrome")
+    mark((0.2, -0.25, 0.0043), 0.013, "ORE")
+    mark((0.2, -0.17, 0.0043), 0.013, "WOOD")
+    for a0 in np.linspace(-0.72, 0.72, 13):
+        disk(
+            (0.175 + 0.057 * np.cos(a0), -0.21 + 0.057 * np.sin(a0), 0.0043),
+            0.0011,
+            0.0002,
+            ivory,
+        )
     # Printed recipe strip sits flush with the bench, clear of portions.
-    solid((0.494, 0, TABLE + 0.00014), (0.021, 0.119, 0.00015), green)
-    mark((0.494, -0.092, TABLE + 0.00044), 0.018, "TEA")
+    solid((0.534, 0, TABLE + 0.00014), (0.021, 0.119, 0.00015), green)
+    mark((0.534, -0.092, TABLE + 0.00044), 0.018, "TEA")
     for i, hue in enumerate(RECIPE[L["request"]]):
         y = -0.045 + i * 0.047
-        disk((0.494, y, TABLE + 0.00037), 0.014, 0.00013, ivory)
-        disk((0.494, y, TABLE + 0.00065), 0.012, 0.00012, berry[hue])
+        disk((0.534, y, TABLE + 0.00037), 0.014, 0.00013, ivory)
+        disk((0.534, y, TABLE + 0.00065), 0.012, 0.00012, berry[hue])
     for i, hue in enumerate(L["colors"]):
         b = w.find(f'.//body[@name="cup{i}"]')
         g = b.find(f'geom[@name="portion{i}"]')
@@ -415,14 +455,37 @@ def dress(root, assets, L):
                 b,
                 material="chrome",
             )
-        for dx, dy in ((-0.011, 0.009), (0.012, 0.010), (0.002, -0.002)):
-            solid((dx, dy, 0.031), 0.0062, band, b, "sphere", material="enamel")
-            disk((dx, dy, 0.037), 0.0014, 0.00042, (0.19, 0.27, 0.095), b)
+        for k, (dx, dy) in enumerate(
+            ((-0.011, 0.009), (0.012, 0.010), (0.002, -0.002))
+        ):
+            phase = 2.7 * i + 3.4 * k
+            dx += 0.001 * np.sin(phase)
+            dy += 0.001 * np.cos(phase)
+            rad = 0.0062 + 0.0008 * np.cos(phase)
+            tone = tuple(v * (0.915 + 0.08 * np.sin(phase)) for v in band)
+            solid(
+                (dx, dy, 0.031),
+                (rad, rad * 0.96, rad * 1.04),
+                tone,
+                b,
+                "ellipsoid",
+                material="enamel",
+            )
+            disk(
+                (dx + 0.0008 * np.sin(phase), dy, 0.031 + rad),
+                0.0013,
+                0.00042,
+                (0.19, 0.27, 0.095),
+                b,
+            )
         for g in b.findall('geom[@type="sphere"]'):
             g.set("material", "enamel")
-    look(w, "main", (1.10, -0.49, 0.72), (0.226, 0.009, 0.159), 44)
+    if BASE >= 0:
+        look(w, "main", (1.16, -0.52, 0.77), (0.192, 0, 0.191), 46)
+    else:
+        look(w, "main", (1.24, -0.84, 0.875), (0.05, 0, 0.235), 45)
     look(w, "detail", (0.77, -0.162, 0.40), (0.346, -0.012, 0.046), 41)
-    look(w, "bench", (0.754, -0.26, 0.64), (0.32, 0, 0.038), 40)
+    look(w, "bench", (0.77, -0.26, 0.68), (0.32, 0, 0.038), 44)
     look(w, "work", (0.62, -0.296, 0.33), (0.29, 0.033, 0.094), 42)
     tag(
         w,
@@ -431,12 +494,4 @@ def dress(root, assets, L):
         pos=(0.319, 0, 0.84),
         xyaxes=(0, 1, 0, -1, 0, 0),
         fovy=36,
-    )
-    tag(
-        w.find('.//body[@name="link6"]'),
-        "camera",
-        name="wrist",
-        pos=(0.050, 0, 0.106),
-        xyaxes=(0, 1, 0, -0.735, 0, -0.679),
-        fovy=72,
     )

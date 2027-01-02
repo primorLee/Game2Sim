@@ -32,6 +32,8 @@ class Game:
         self.events = []
         self.ready_at = None
         self.request, self.colors = request, colors
+        self.opened = False
+        self.choice = None
         self.slots = [None] * 4
         self.tell("request", product=request)
 
@@ -55,7 +57,21 @@ class Game:
     def happen(self, event, **facts):
         if self.over or self.ready_at is not None:
             return
-        if event == "tray":
+        if event == "controls":
+            travel, angle = facts["travel"], facts["angle"]
+            open_now = travel >= 0.064 and facts["handle_contact"]
+            choice = (
+                ("wood" if angle > 0 else "ore")
+                if abs(angle) >= 0.41 and facts["knob_contact"]
+                else None
+            )
+            if open_now != self.opened:
+                self.opened = open_now
+                self.tell("opened" if open_now else "closed", travel_m=round(travel, 5))
+            if choice != self.choice:
+                self.choice = choice
+                self.tell("selected", product=choice, angle_rad=round(angle, 5))
+        elif event == "tray":
             ids = tuple(facts["ids"])
             valid = [i for i in ids if i is not None]
             if len(ids) != 4 or any(
@@ -89,7 +105,13 @@ class Game:
                 return
             self.tell("press", pattern=self.pattern, travel_m=round(travel, 6))
             target = RECIPE[self.request]
-            if "-" in self.pattern:
+            if not self.opened or self.choice != self.request:
+                self.over = True
+                self.tell(
+                    "invalid_press",
+                    reason="lid_closed" if not self.opened else "wrong_selection",
+                )
+            elif "-" in self.pattern:
                 self.over = True
                 self.tell("invalid_press", reason="incomplete")
             elif sorted(self.pattern) != sorted(target):

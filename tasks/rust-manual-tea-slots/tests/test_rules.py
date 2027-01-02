@@ -7,10 +7,47 @@ from policies.plans import assignments
 
 
 def press(g, travel=0.004):
+    g.happen(
+        "controls",
+        travel=0.07,
+        angle=0.53 if g.request == "wood" else -0.53,
+        handle_contact=True,
+        knob_contact=True,
+    )
     g.happen("switch", travel_m=travel, finger_contact=True)
 
 
 class Rules(unittest.TestCase):
+    def test_interlocks_require_contact_travel_direction_and_live_state(self):
+        for off in ((), ("slot_order",)):
+            for travel, angle, handle, knob, reason in [
+                (0.0639, -0.52, True, True, "lid_closed"),
+                (0.07, -0.52, False, True, "lid_closed"),
+                (0.07, -0.409, True, True, "wrong_selection"),
+                (0.07, -0.52, True, False, "wrong_selection"),
+                (0.07, 0.52, True, True, "wrong_selection"),
+            ]:
+                g = Game(off)
+                g.happen("tray", ids=[0, 4, 1, 5])
+                g.happen(
+                    "controls",
+                    travel=0.07,
+                    angle=-0.52,
+                    handle_contact=True,
+                    knob_contact=True,
+                )
+                g.happen(
+                    "controls",
+                    travel=travel,
+                    angle=angle,
+                    handle_contact=handle,
+                    knob_contact=knob,
+                )
+                g.happen("switch", travel_m=0.005, finger_contact=True)
+                self.assertEqual(g.events[-1]["reason"], reason)
+                self.assertTrue(g.over)
+                self.assertEqual(g.score, 0)
+
     def test_bad_rule(self):
         with self.assertRaises(ValueError):
             Game(["override"])

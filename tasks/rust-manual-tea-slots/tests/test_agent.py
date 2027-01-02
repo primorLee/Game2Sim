@@ -18,7 +18,16 @@ class Interface(unittest.TestCase):
     def test_tools(self):
         def check(t):
             self.assertEqual(
-                t._fields, ("observe", "move", "pick_place", "press", "wait")
+                t._fields,
+                (
+                    "observe",
+                    "move",
+                    "pick_place",
+                    "open_lid",
+                    "select",
+                    "press",
+                    "wait",
+                ),
             )
             with self.assertRaises(ValueError):
                 t.move(0.21, 0.1, 0.10, 0.15)
@@ -33,6 +42,17 @@ class Interface(unittest.TestCase):
         result = run(check, 3)
         self.assertEqual(result["events"][-1]["event"], "invalid_press")
         self.assertEqual(result["benchmark_score"], 0)
+        self.assertEqual(result["events"][-1]["reason"], "lid_closed")
+
+    def test_wrong_dial(self):
+        def wrong(tools):
+            tools.open_lid()
+            tools.select("wood")
+            tools.press()
+
+        result = run(wrong, 0, ("slot_order",))
+        self.assertEqual(result["events"][-1]["reason"], "wrong_selection")
+        self.assertEqual(result["source_score"], 0)
 
     @unittest.skipUnless(os.getenv("R5_RENDER_TESTS") == "1", "requires OpenGL")
     def test_pixels(self):
@@ -66,6 +86,8 @@ class Interface(unittest.TestCase):
                                 "request",
                                 "recipe",
                                 "seconds",
+                                "seconds_left",
+                                "benchmark_score",
                                 "score",
                                 "done",
                                 "joints",

@@ -22,6 +22,8 @@ def assignments(plan, L):
 
 
 def execute(name, robot):
+    robot.open_lid()
+    robot.select(robot.layout["request"])
     for cup, slot in assignments(name, robot.layout):
         robot.transfer(cup, slot)
     robot.press()
@@ -55,6 +57,8 @@ def rgb(tools):
     from env.layout import SOURCES
 
     obs = tools.observe()
+    tools.open_lid()
+    tools.select(obs["request"])
     im = obs["rgb"].astype(float)
     # Project each nominal rack centre to a small ROI at the fruit surface.
     scale = 180 / np.tan(np.deg2rad(18)) / (0.84 - 0.053)

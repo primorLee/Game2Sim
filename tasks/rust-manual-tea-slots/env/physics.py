@@ -5,8 +5,9 @@ import math
 import mujoco as mj
 import numpy as np
 
+from env.arm import FINGERS, PALM, PRESS_HEIGHT, SLIDE_X, TCP, TURN_Y, N, ik
 from env.layout import DECK, HEIGHT, SLOTS, SWITCH
-from env.r5 import ik, kin
+from env.r5 import kin
 from env.scene import build
 
 OPEN = 0.0345
@@ -20,12 +21,14 @@ class Bench:
         self.layout, self.game, self.hook = L, game, hook
         self.m = build(L)
         self.d = mj.MjData(self.m)
-        self.d.qpos[:6] = ik(0.28, -0.238, UP)
-        self.d.qpos[6:8] = OPEN
-        self.d.ctrl[:] = self.d.qpos[:8]
+        self.d.qpos[:N] = ik(0.28, -0.238, UP)
+        self.d.qpos[N : N + 2] = OPEN
+        self.d.ctrl[:] = self.d.qpos[: N + 2]
         self.cups = np.array([self.m.body("cup" + str(i)).id for i in range(6)])
         self.cupnames = {j: i for i, j in enumerate(self.cups)}
-        self.fingers = {self.m.body("link7").id, self.m.body("link8").id}
+        self.fingers = {self.m.body(name).id for name in FINGERS}
+        self.handle, self.knob = [self.m.geom(key).id for key in ("handle", "knob")]
+        self.touched_controls = set()
         self.seats = {self.m.geom("seat" + str(i)).id: i for i in range(4)}
         self.cap = self.m.geom("cap").id
         self.hold = np.zeros((4, 6), int)
@@ -45,7 +48,7 @@ class Bench:
             placement_tolerance_m=0.009,
             placement_height_tolerance_m=0.002,
         )
-        self.tool = self.m.body("link6").id
+        self.tool = self.m.body(PALM).id
         mj.mj_step(self.m, self.d, nstep=150)
         self.start = dict(
             request=L["request"], colors=L["colors"], qpos=self.d.qpos.round(3).tolist()
@@ -80,6 +83,8 @@ class Bench:
             for a, b in ((0, 1), (1, 0)):
                 finger = bodies[j, a] in self.fingers
                 g = c.geom[j, b]
+                if finger and g in (self.handle, self.knob):
+                    self.touched_controls.add(g)
                 if finger and g == self.cap:
                     self.press_contact = True
                 if bodies[j, a] in self.cupnames:
@@ -97,13 +102,13 @@ class Bench:
             body = self.cups[self.track]
             pt = d.xpos[body].copy()
             pt[2] -= DECK
-            tcp = d.xpos[self.tool] + 0.14 * d.xmat[self.tool].reshape(3, 3)[:, 0]
+            tcp = d.xpos[self.tool] + d.xmat[self.tool].reshape(3, 3) @ TCP
             tcp[2] -= DECK
             self.sample_rows.append(
                 dict(
                     time_s=self.game.seconds,
                     tcp_pose_world_wxyz=tcp,
-                    gripper_width_m=float(d.qpos[6] + d.qpos[7]),
+                    gripper_width_m=float(d.qpos[N] + d.qpos[N + 1]),
                     object=dict(
                         position_m=pt,
                         finger_normal_force_n=loads,
@@ -132,6 +137,13 @@ class Bench:
         ]
         if now != self.game.slots:
             self.game.happen("tray", ids=now)
+        self.game.happen(
+            "controls",
+            travel=float(d.qpos[-3]),
+            angle=float(d.qpos[-2]),
+            handle_contact=self.handle in self.touched_controls,
+            knob_contact=self.knob in self.touched_controls,
+        )
         stroke = float(d.qpos[-1])
         self.peak_stroke = max(self.peak_stroke, stroke)
         if self.press_contact:
@@ -154,7 +166,7 @@ class Bench:
         self.action = ("aim", *map(float, xy), float(z), float(2 * width))
         target = np.r_[ik(*xy, z), width, width]
         dif = target - self.target
-        t = max(min_s, 1.5 * max(abs(dif[:6])) / 0.49, 1.5 * max(abs(dif[6:])) / 0.029)
+        t = max(min_s, 1.5 * max(abs(dif[:N])) / 0.49, 1.5 * max(abs(dif[N:])) / 0.029)
         n = math.ceil(t / STEP)
         for i in range(1, n + 1):
             u = i / n
@@ -218,10 +230,28 @@ class Bench:
         )
         self.track = None
 
+    def open_lid(self):
+        self.aim((0.342, 0.0), UP, 0.006)
+        self.aim((0.342, 0.0), 0.045, 0.006)
+        self.aim((SLIDE_X, 0.0), 0.045, 0.006, 1.4)
+        self.aim((SLIDE_X, 0.0), 0.084, 0.006)
+        self.aim((0.399, 0.0), UP, 0.006)
+
+    def select(self, product):
+        if product not in ("ore", "wood"):
+            raise ValueError(product)
+        sign = 1 if product == "wood" else -1
+        start = (0.222, -0.21 - sign * 0.034)
+        self.aim(start, UP, 0.004)
+        self.aim(start, 0.039, 0.004)
+        self.aim((0.216, -0.21 + sign * TURN_Y), 0.039, 0.004, 0.92)
+        self.aim((0.218, -0.21 - sign * 0.02), 0.039, 0.004)
+        self.aim((0.218, -0.21 - sign * 0.02), UP, 0.004)
+
     def press(self):
         self.aim(SWITCH, UP, 0.009)
         self.aim(SWITCH, 0.051, 0.009)
-        self.aim(SWITCH, 0.034, 0.009, 0.65)
+        self.aim(SWITCH, PRESS_HEIGHT, 0.009, 0.65)
         if self.game.ready_at is not None:
             self.aim(SWITCH, UP, 0.009)
 
