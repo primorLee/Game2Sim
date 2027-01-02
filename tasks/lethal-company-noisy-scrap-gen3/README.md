@@ -61,9 +61,12 @@ At the 134 s deadline, the smallest wrist-guided margin was **0.242 s**. Even th
 
 ## Watch and inspect
 
-Videos and a public state archive are pending for this revision. Earlier media use different mechanics and scoring.
+- Videos: [Win · 52.24 s](https://github.com/MichaelCao0/Game2Sim/releases/download/issue69-data-v2/gen3-win-0.mp4) · [Loss · 41.64 s](https://github.com/MichaelCao0/Game2Sim/releases/download/issue69-data-v2/gen3-lose-0.mp4). Both use seed 0 and show the same start.
+- [Versioned dataset](https://github.com/MichaelCao0/Game2Sim/releases/tag/issue69-data-v2) · [ZIP · 119.7 MB](https://github.com/MichaelCao0/Game2Sim/releases/download/issue69-data-v2/gen3-data.zip) · [SHA-256 manifest](https://github.com/MichaelCao0/Game2Sim/releases/download/issue69-data-v2/SHA256SUMS) · [Download and verify](ASSETS.md#inspect-the-evidence)
 
-The [trial table](results/trials.csv), [event traces](results/traces/) and [controls](results/controls.csv) are included. See [how to inspect a local recording](ASSETS.md#inspect-the-evidence).
+Jump to **37.16 s** in either video. The last yellow part starts to rattle. The winning plan takes the bypass, closes both entrances and pushes the lever at 50.92 s. It keeps all 240 credits. The losing plan drives straight and gets caught at 40.32 s. Four pieces remain aboard but the retained value falls from 183 to zero.
+
+The 720p videos use the native MuJoCo driver view with head and wrist insets. Transfers run at 6× between slower 1× segments. The HUD shows the active speed, simulation time, plan, seed, cargo count and credits. The ZIP contains all 64 state streams and matching poses (150,979 saved states), 72 control results, event logs and both video frame maps. The [trial table](results/trials.csv) and [traces](results/traces/) are also in this checkout.
 
 ## Work record
 
