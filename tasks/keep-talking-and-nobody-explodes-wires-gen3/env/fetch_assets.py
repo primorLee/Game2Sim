@@ -1,6 +1,6 @@
 """Downloads what the task needs and does not hold: the robot of env/robot.py from MuJoCo Menagerie.
 
-    python env/fetch_assets.py            the robot, needed for every trial (34 MB)
+    python env/fetch_assets.py            the arm and the 2F-85, needed for every trial
 
 The textures of the videos are made by env/textures.py, so nothing else is downloaded.
 
