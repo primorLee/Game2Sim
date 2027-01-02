@@ -15,13 +15,13 @@ Written by the assistant on 1 January 2027 and posted as proposal #184. No perso
 
 | Measure | Value | Compared with |
 |---|---|---|
-| Error of the hand when it places | below 0.5 mm in the trials of seed 0 | 4 mm of room on each side between two pieces, 6 mm of the detector |
-| Error of a piece in the hand when it is placed | up to 0.8 mm in the trials of seed 0 | the same |
-| Aim error that the winning plan bears | 2 mm: 8 of 8. 4 mm: 4 of 8. 6 mm: 0 of 8 | |
+| Error of the hand when it places (measured with the Panda) | below 0.5 mm in the trials of seed 0 | 4 mm of room on each side between two pieces, 6 mm of the detector |
+| Error of a piece in the hand when it is placed (measured with the Panda) | up to 0.8 mm in the trials of seed 0 | the same |
+| Aim error that the winning plan bears (measured with the Panda) | 2 mm: 8 of 8. 4 mm: 4 of 8. 6 mm: 0 of 8 | |
 | Height of a carried piece over the table | 0.11 m | blocks and rim of 0.036 m |
-| Grip width | 80 mm open | knob of 28 mm |
-| Payload | Panda 3 kg | piece of 0.10 kg |
-| One piece from the rack to the well | about 30 s | the clock of 600 s |
+| Grip width | about 58 mm open (2F-85) | knob of 28 mm |
+| Payload | UR5e 5 kg | piece of 0.10 kg |
+| One piece from the rack to the well (measured with the Panda) | about 30 s | the clock of 600 s |
 
 ## Done
 

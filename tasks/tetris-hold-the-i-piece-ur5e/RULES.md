@@ -1,4 +1,4 @@
-# Rules of Tetris, tetris-hold-the-i-piece
+# Rules of Tetris, tetris-hold-the-i-piece-ur5e
 
 Pieces of four blocks go into a well of ten columns. A full row vanishes, and more rows at once give more points for each. In this part, a stack already lies in the well with one column open, five pieces come in a fixed order, and the long I piece comes third. Played at once it clears some rows for a few points. Kept in the hold place until the other pieces lie, it clears four rows together. The round ends when the goal of 800 points is reached, when all five pieces are locked, when a piece is played out of turn, or when the clock runs out.
 
@@ -63,6 +63,13 @@ Lay a piece where it could not have dropped, or where nothing supports it. It is
 | Winning | Plays two pieces, puts the I piece into hold, plays the other two, and then the I piece | 800 points, four rows at once | 300 seeds by the rules, 32 in the simulation |
 | Losing | The same pieces in the same columns, but the I piece when it is dealt | 500 or 600 points, the four rows in two or three steps | 300 seeds by the rules, 16 in the simulation |
 | Shortcut | Plays the two later pieces before the I piece and leaves it on the rack meanwhile, without hold | The round ends at the first of them | 300 seeds by the rules, 16 in the simulation |
+
+## The robot of this folder
+
+Three robots of different models play this level, each in a folder of its own and each on the same seeds with the same rules: [`tetris-hold-the-i-piece`](../tetris-hold-the-i-piece) with a Franka Emika Panda, [`tetris-hold-the-i-piece-ur5e`](../tetris-hold-the-i-piece-ur5e) with a Universal Robots UR5e, and [`tetris-hold-the-i-piece-gen3`](../tetris-hold-the-i-piece-gen3) with a Kinova Gen3, all on the same wheeled base. This folder has a Universal Robots UR5e with a Robotiq 2F-85 gripper. The folders differ only in `env/robot.py`, `env/assets.json`, `task.json`, and the pages that name the robot.
+
+- Time factor: 1. No time of the level was scaled for this robot. The base drives with the same limits, and the clock of 600 s is the same
+- What had to change in the scene: Nothing in the scene. The column on the base is the same as for the Panda, 0.30 m high and 0.15 m ahead of the middle of the base, and the arm sits on it turned by half a turn, so that it works forward. The 2F-85 opens to about 58 mm above a knob and to let go. Its pads close on the knob 4 mm above their lower end, so that they stay above the blocks of the stack beside a piece: with the middle of the pads on the knob, as first built, a piece of seed 0 did not lock and the round ended by `out_of_turn` (the lower ends of the pads then reach below the tops of those blocks; we did not check the contacts one by one). Its actuator is that of Menagerie, unchanged, and only its pads are made stiffer and rougher. This height is narrow: with 6 mm, the S piece did not lock beside the stack after the first clear of the losing plan with the rule off on seeds 0 and 1 (14 of 16), and with 2 mm the O piece did not lock on three seeds of the winning plan (13 of 16).
 
 ## Not found, or sources disagree
 

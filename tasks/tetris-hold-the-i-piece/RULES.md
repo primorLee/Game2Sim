@@ -64,6 +64,13 @@ Lay a piece where it could not have dropped, or where nothing supports it. It is
 | Losing | The same pieces in the same columns, but the I piece when it is dealt | 500 or 600 points, the four rows in two or three steps | 300 seeds by the rules, 16 in the simulation |
 | Shortcut | Plays the two later pieces before the I piece and leaves it on the rack meanwhile, without hold | The round ends at the first of them | 300 seeds by the rules, 16 in the simulation |
 
+## The robot of this folder
+
+Three robots of different models play this level, each in a folder of its own and each on the same seeds with the same rules: [`tetris-hold-the-i-piece`](../tetris-hold-the-i-piece) with a Franka Emika Panda, [`tetris-hold-the-i-piece-ur5e`](../tetris-hold-the-i-piece-ur5e) with a Universal Robots UR5e, and [`tetris-hold-the-i-piece-gen3`](../tetris-hold-the-i-piece-gen3) with a Kinova Gen3, all on the same wheeled base. This folder has a Franka Emika Panda with the Franka Hand. The folders differ only in `env/robot.py`, `env/assets.json`, `task.json`, and the pages that name the robot.
+
+- Time factor: 1. No time of the level was scaled for this robot. The base drives with the same limits, and the clock of 600 s is the same
+- What had to change in the scene: Nothing in the scene had to change for this robot, which the level was built with.
+
 ## Not found, or sources disagree
 
 Older games give other points: the sources here are for the modern rules. We did not look for a second source of the numbers. Nobody compared the lock delay with the game.
