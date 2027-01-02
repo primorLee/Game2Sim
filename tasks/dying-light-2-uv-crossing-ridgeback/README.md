@@ -18,6 +18,8 @@ The seven-axis Panda on a [Ridgeback, as in DFKI OmniPick](https://robotik.dfki-
 
 Replace `agent(observe, body, beacons)` in [demo.py](demo.py). `observe()` returns 640×360 wrist RGB, the goal, odometry, joint angles, support loads, hand force, time and game meters. The public map gives the UV disk, barrier positions and landing. Send one 20 ms `body.command(vx, vy, yaw_rate)` at a time. Latch `body.arm((x,y,z))` and `body.grip(width)` in metres, then drive or `wait(seconds)`. Only simulated actions advance the clock. Batch scripts in [plans.py](policies/plans.py) use `body.read()` and the map without RGB. Add a function of two arguments and run `--try my_plan --seeds 0`. [API and units](NOTES.md#controller-and-state)
 
+[Arm mounting plate](results/media/mount.jpg) · [Whole vehicle](results/media/robot.jpg) · [Fit across 18 recordings](NOTES.md#arm-attachment)
+
 ## Run it
 
 Install [Isaac Sim 4.5.0 standalone](https://docs.isaacsim.omniverse.nvidia.com/4.5.0/installation/install_workstation.html) on Linux x86-64 and complete NVIDIA’s setup under your own license. Set `ISAAC_ROOT` to the directory with `python.sh`. From the repository root on a writable volume, use its Python 3.10 for simulation. The separate `python` below is CPython with NumPy for audits. A warm Intel Xeon Platinum 8358P ran the headless CPU PhysX trials. RGB used a GeForce RTX 4090 with driver 570.133.07. This separate Isaac installation is why `on_github` is null.

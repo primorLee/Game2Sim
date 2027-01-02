@@ -12,8 +12,8 @@ Each entry is successful sprints out of 16. The UV plan completed all 16 at ever
 | 16 s, exploratory new layouts | 0 | 16 | 16 |
 | 18 s | 15 | 16 | 16 |
 | 26 s | 16 | 16 | 16 |
-| Mean time on successful 26 s sprints | 18.625 s | 15.516 s | 15.488 s |
-| Mean via UV on the same layouts | 24.076 s | 21.214 s | 21.186 s |
+| Mean time on successful 26 s sprints | 18.625 s | 15.518 s | 15.488 s |
+| Mean via UV on the same layouts | 24.076 s | 21.213 s | 21.186 s |
 
 [Humanoid records](results/choice.csv) · [Panda records](../dying-light-2-uv-crossing-ridgeback/results/choice.csv) · [Gen3 records](../dying-light-2-uv-crossing-gen3/results/choice.csv) · [Repeat](NOTES.md#repeat-the-measurements)
 
@@ -26,13 +26,21 @@ Median of the 32 per-gate differences at each wall thickness. Each difference av
 | Measurement | G1 | Ridgeback + Panda | Ridgeback + Gen3 |
 |---|---:|---:|---:|
 | 0.8 mm | −0.04448 | −0.00374 | −0.00511 |
-| 1.2 mm | −0.05008 | −0.00554 | −0.00709 |
-| 1.8 mm | −0.06630 | −0.00815 | −0.00905 |
-| 1.2 mm, position lag | −9.08 mm | −1.37 mm | −1.19 mm |
+| 1.2 mm | −0.05008 | −0.00502 | −0.00709 |
+| 1.8 mm | −0.06630 | −0.00811 | −0.00905 |
+| 1.2 mm, position lag | −9.08 mm | −1.34 mm | −1.19 mm |
 
 [Humanoid](results/response.csv) · [Panda](../dying-light-2-uv-crossing-ridgeback/results/response.csv) · [Gen3](../dying-light-2-uv-crossing-gen3/results/response.csv) · [Matched commands, contacts and limits](NOTES.md#what-does-the-barrier-change)
 
-One heavy G1 pair (12002, second gate) crossed the pre-load speed tolerance by 0.0000076 m/s, 4 ms before positive load. The contact manifold had formed 66 ms before the load. Earlier samples matched. We kept it flagged in the table. Excluding that pair gives −0.05721 m/s over 31 gates. All 288 mean differences were negative. A smaller forward speed need not produce a visible backward step.
+One heavy G1 pair (12002, second gate) crossed the pre-load speed tolerance by 0.0000076 m/s, 4 ms before positive load. The contact manifold had formed 66 ms before the load. Earlier samples matched. We kept it flagged in the table. Excluding that pair gives −0.05721 m/s over 31 gates. Across the three robots, 286 of the 288 differences were negative. A smaller forward speed need not produce a visible backward step.
+
+Two light first gates on the Panda show why the time window matters. Before load their speeds matched the controls. Both slowed at first and briefly moved faster than the matched control. Their five-sample means are +0.000697 m/s on seed 12005 and +0.001680 m/s on 12006. At 212 and 218 ms respectively they still lag by 0.520 and 0.340 mm. All 288 pairs lag in position at the first samples at or after 200 and 500 ms. [Raw time series](../dying-light-2-uv-crossing-ridgeback/results/response_samples.csv)
+
+## What the mounting plate and hand change
+
+The [Panda flange](../dying-light-2-uv-crossing-ridgeback/NOTES.md#arm-attachment) now covers the rear of the foot. The [Gen3 mount](../dying-light-2-uv-crossing-gen3/NOTES.md#arm-attachment) reaches the arm base. Both ride on the dynamic chassis. Compared with 49db4ea the Panda has five 0.02 s timing changes and four 0.02 s differences in remaining immunity. All 64 endings, pass flags and benchmark points agree. All tables use the new runs.
+
+In a separate [hand comparison](../dying-light-2-uv-crossing-gen3/HAND.md), the same Gen3 pushes the same two gates with a Franka Hand and with a seven-joint Dex3-1. [Paired footage](../dying-light-2-uv-crossing-gen3/results/media/hand.mp4) and [contact records](../dying-light-2-uv-crossing-gen3/results/dexterity.csv) cover the change in load sharing. The primary scores above use the Franka Hand.
 
 ## Ten-question self-review
 

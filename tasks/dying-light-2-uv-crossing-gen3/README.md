@@ -4,6 +4,8 @@
 
 ## Task
 
+[Compare both hands](results/media/hand.mp4) · [Dex3-1 setup, controls and limits](HAND.md) · [64 paired results](results/dexterity.csv)
+
 A robot crosses a rooftop at night with only 13.4 seconds of immunity and one second of health in darkness. To escape, it must press two treads, push both hinged barriers by hand and stop under control beyond 12.7 m. Stepping into a violet bay restores immunity, but the detour costs time.
 
 [Win](results/media/win.mp4) · [G1 loss](../dying-light-2-uv-crossing/results/media/lose.mp4) · [G1 contact at ¼ speed](../dying-light-2-uv-crossing/results/media/push.mp4) · [Seed 12000](results/traces/win-12000-0.jsonl)
@@ -17,6 +19,8 @@ A robot crosses a rooftop at night with only 13.4 seconds of immunity and one se
 The seven-axis [Gen3](https://www.kinovarobotics.com/product/gen3-robots) on a [Clearpath Ridgeback](https://clearpathrobotics.com/ridgeback-indoor-robot-platform/) uses a two-finger Franka Hand. Wheel torques propel a free chassis with rolling contacts. The mount, hand coupling and motor gains are simulation choices. Isaac Sim 4.5.0 advances CPU PhysX TGS at 500 Hz.
 
 Replace `agent(observe, body, beacons)` in [demo.py](demo.py). `observe()` returns 640×360 wrist RGB, the goal, odometry, joint angles, support loads, hand force, time and game meters. The public map gives the UV disk, barrier positions and landing. Send one 20 ms `body.command(vx, vy, yaw_rate)` at a time. Latch `body.arm((x,y,z))` and `body.grip(width)` in metres, then drive or `wait(seconds)`. Only simulated actions advance the clock. Batch scripts in [plans.py](policies/plans.py) use `body.read()` and the map without RGB. Add a function of two arguments and run `--try my_plan --seeds 0`. [API and units](NOTES.md#controller-and-state)
+
+[Arm mounting plate](results/media/mount.jpg) · [Whole vehicle](results/media/robot.jpg) · [Fit across 18 recordings](NOTES.md#arm-attachment)
 
 ## Run it
 

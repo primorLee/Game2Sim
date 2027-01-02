@@ -37,7 +37,7 @@ The [Rover](env/walk.py) command uses planar velocity (norm ≤ 1.21 m/s) and ya
 
 The [Ridgeback](https://clearpathrobotics.com/ridgeback-indoor-robot-platform/) reduction uses a 185.838 kg body and four 2.3 kg contact bodies with 75.9 mm radius. Wheel stations are ±319 mm in x and ±275.5 mm in y. The driven axis is effective, with free orthogonal rolling ([wheel kinematics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-2-omnidirectional-wheeled-mobile-robots-part-1-of-2/)). Tire and roller detail is cosmetic. The mount height is 577 mm. The Panda target rate is limited to 2 rad/s per joint. An analytical IK controller moves the hand to the common push height. The reduced rig is an engineering model without manufacturer validation.
 
-The live [example](demo.py) samples RGB twice, moves the fingers and completes the detour. It took 21.46 simulated seconds on seed 12000 including the extra commands. The callback is ordinary Python with no process isolation. Run unfamiliar code in isolation.
+The live [example](demo.py) samples RGB twice, moves the fingers and completes the detour. It took 21.44 simulated seconds on seed 12000 including the extra commands. The callback is ordinary Python with no process isolation. Run unfamiliar code in isolation.
 
 Load recordings with `numpy.load(path, allow_pickle=False)`. Metres, seconds, newtons, radians and xyzw quaternions are used unless the key states another unit. At 50 Hz record root state, joints, commands, meters, benchmark score, hand signal, support loads and six fixtures (tread 1, beam 1, tread 2, beam 2, face 1, face 2). `links` is sampled at 25 Hz plus the final state. `link_index` indexes the 50 Hz trace. Contacts report the physical step, fixture index, robot link, impulse magnitude per second and travel in mm or degrees. `report` contains JSON events and the verdict. The eleven commands are three velocities, seven angles and opening. `actions` records the four wheel torques. `rotor`, `spin`, `requested_speed` and `hub_velocity` describe wheel response.
 
@@ -64,3 +64,13 @@ done
 ```
 
 The player view includes an onboard wrist inset and external view. Films are silent H.264 at 1280×720 and 25 fps. The last pose is held for three seconds so the verdict is readable. The encoder and exposure can change pixels across machines.
+
+## Arm attachment
+
+[Close view](results/media/mount.jpg) · [Whole vehicle](results/media/robot.jpg) · [Measured fit](results/mount.json)
+
+The rear of the asymmetric Panda base needs room behind the first axis. A 280 × 250 × 24 mm plate sits 40 mm aft of that axis. The chassis collider includes the same offset and plate. Four bolt heads are visual details. A fixed joint connects the arm to the rolling chassis at x = 103 mm, z = 501.09999999999997 mm in chassis coordinates. It transfers loads to the base. The fasteners have no separate mechanics.
+
+The [probe](tests/mount_probe.py) takes the lowest 2 mm of the rendered arm root and checks it against the convex perimeter of the flat plate. It excludes fasteners. It subtracts the worst translation and a bound on rotation of the footprint over 9,386 recorded poses in 18 archives. At least 22.91 mm remains to the edge. The 0.01 mm vertical limit covers float roundoff in the archived rigid transforms. This checks the assembled mesh and recorded pose. It does not measure stress in the flange.
+
+To repeat from this task directory in a separate Python 3.10 environment, install NumPy 1.26.4, SciPy 1.15.3 and usd-core 24.11. Run `python tests/mount_probe.py` and compare the output with `results/mount.json`. The standard-library tests check the input digest, reject a 1 mm lift and reject inadequate edge coverage.

@@ -64,3 +64,13 @@ done
 ```
 
 The player view includes an onboard wrist inset and external view. Films are silent H.264 at 1280×720 and 25 fps. The last pose is held for three seconds so the verdict is readable. The encoder and exposure can change pixels across machines.
+
+## Arm attachment
+
+[Close view](results/media/mount.jpg) · [Whole vehicle](results/media/robot.jpg) · [Measured fit](results/mount.json)
+
+The 190 mm diameter top disk meets the arm at the top of the riser. The PhysX proxy is a 195 mm square column with the same height. It overestimates the corners of the circular cap. A fixed joint connects the arm to the rolling chassis at x = 103 mm, z = 601.1 mm in chassis coordinates. It transfers loads to the base. The fasteners have no separate mechanics.
+
+The [probe](tests/mount_probe.py) takes the lowest 2 mm of the rendered arm root and checks it against the convex perimeter of the flat plate. It excludes fasteners. It subtracts the worst translation and a bound on rotation of the footprint over 9,374 recorded poses in 18 archives. At least 40.41 mm remains to the edge. The 0.01 mm vertical limit covers float roundoff in the archived rigid transforms. This checks the assembled mesh and recorded pose. It does not measure stress in the flange.
+
+To repeat from this task directory in a separate Python 3.10 environment, install NumPy 1.26.4, SciPy 1.15.3 and usd-core 24.11. Run `python tests/mount_probe.py` and compare the output with `results/mount.json`. The standard-library tests check the input digest, reject a 1 mm lift and reject inadequate edge coverage.

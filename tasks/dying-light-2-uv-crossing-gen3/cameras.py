@@ -85,6 +85,8 @@ class Cameras:
         for n, (w, h) in names.items():
             angle = {
                 "player": 61.0,
+                "mount": 36.0,
+                "dolly": 55.0,
                 "head": 86.0,
                 "hand": 39.0,
                 "profile": 52.0,
@@ -140,6 +142,8 @@ class Cameras:
         focus_point=Gf.Vec3d(.105,.005,.062)
         relative=Gf.Matrix4d(1.).SetLookAt(eye,focus_point,Gf.Vec3d(0.,0.,-1.)).GetInverse()
         poses = {
+            "mount": look((-0.395, -0.52, 0.8311), (0.072, 0.0, 0.5611)) * matrix(torso),
+            "dolly": look((-0.52, -1.54, 0.960), (0.165, 0.0, 0.626)) * matrix(torso),
             "head": relative*matrix(wrist),
             "feet": look((0.18, 0.0, 0.15), (0.64, 0.0, -0.78)) * matrix(torso),
             "player": look(

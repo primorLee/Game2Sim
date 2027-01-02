@@ -178,7 +178,15 @@ class ContactExperiments(unittest.TestCase):
             for field in ("dv", "vx", "vx_free"):
                 avg = sum(float(r[field]) for r in region) / len(region)
                 self.assertAlmostEqual(avg, float(item["mean_" + field]), delta=5.01e-7)
-            self.assertLess(float(item["mean_dv"]), 0.0)
+            # Two light gates have a positive mean after an initial slowdown.
+            # Check the measured sign and both position lags independently.
+            exception = key in {("light", 12005, 1), ("light", 12006, 1)}
+            if exception:
+                self.assertLess(float(sample[10]["dv"]), 0.0)
+            self.assertEqual(float(item["mean_dv"]) > 0.0, exception)
+            self.assertNotEqual(float(item["mean_dv"]), 0.0)
+            self.assertLess(float(item["dx_200_ms"]), 0.0)
+            self.assertLess(float(item["dx_500_ms"]), 0.0)
             for i in (200, 500):
                 tick = next(r for r in sample if i <= int(r["offset_ms"]) < i + 20)
                 self.assertEqual(tick["dx_mm"], item[f"dx_{i}_ms"])

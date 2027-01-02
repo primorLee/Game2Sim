@@ -247,7 +247,10 @@ def collect(args, jobs):
             )
         row["sha256"] = digest(filename)
         if args.compare:
-            row["repeat"] = digest(path(args.compare, job))
+            peer = path(args.compare, job)
+            if filename.samefile(peer):
+                raise ValueError("an independent recording is required")
+            row["repeat"] = digest(peer)
             if row["sha256"] != row["repeat"]:
                 raise ValueError("different recording for " + str(job))
         labels.append(row)
