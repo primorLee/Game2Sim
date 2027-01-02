@@ -33,7 +33,7 @@ def main(seed, samples):
     mj.mj_forward(m, sim)
     focus = sim.body(f"packet{slot}").xpos.copy()
     # Aim only the review camera. The wrist and station optics stay unchanged.
-    cam = m.cam("fabric")
+    cam = m.cam("closeup")
     cam.pos[:] = focus + [0.072, -0.218, 0.036]
     axis = cam.pos - (focus + [0, 0, 0.009])
     axis /= np.linalg.norm(axis)
@@ -53,7 +53,7 @@ def main(seed, samples):
         for camera in (
             "front",
             "detail",
-            "fabric",
+            "closeup",
             "overview",
             "wrist",
             "scale_view",

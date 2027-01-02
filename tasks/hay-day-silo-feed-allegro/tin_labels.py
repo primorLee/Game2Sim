@@ -1,9 +1,8 @@
-"""Generate original wraparound jute and two-colour ink maps for the mill."""
+"""Generate original wraparound enamel and two-colour ink maps for the mill."""
 
 from math import cos, sin
 from pathlib import Path
 
-import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 WIDTH, HEIGHT = 2048, 768
@@ -100,11 +99,11 @@ def cob(draw, x, y, ink):
 
 
 def print_design(wheat):
-    # One repeat around the whole bag. The two panels face -Y and +Y.
-    cloth = (230, 188, 134) if wheat else (255, 213, 93)
+    # One repeat around the whole tin. The two panels face -Y and +Y.
+    enamel = (230, 188, 134) if wheat else (255, 213, 93)
     ink = (111, 39, 19) if wheat else (19, 65, 48)
     accent = (177, 67, 31) if wheat else (17, 102, 77)
-    label = Image.new("RGB", (WIDTH, HEIGHT), cloth)
+    label = Image.new("RGB", (WIDTH, HEIGHT), enamel)
     draw = ImageDraw.Draw(label)
     for y, h, c in [
         (3, 43, accent),
@@ -138,39 +137,14 @@ def print_design(wheat):
             x = cx + 199 * s
             draw.line((x, 0, x, HEIGHT), accent, 9)
             draw.line((x + 13 * s, 0, x + 13 * s, HEIGHT), accent, 4)
-    # Continuous running stitch along the folded collar.
-    for x in range(0, WIDTH, 28):
-        draw.line((x, 29, x + 21, 29), fill=(64, 38, 19), width=9)
-        draw.line((x, 26, x + 19, 26), fill=(251, 230, 177), width=5)
-    return np.asarray(label, dtype=np.float32)
-
-
-def fabric(wheat):
-    rng = np.random.default_rng(412 if wheat else 95)
-    design = print_design(wheat)
-    y, x = np.mgrid[:HEIGHT, :WIDTH].astype("f4")
-    # Three warp threads per mm, with slightly different spacing and dye uptake.
-    warp = (
-        x + 1.9 * np.sin(0.032 * y + 0.014 * x) + 1.3 * np.sin(0.009 * y - 0.032 * x)
-    ) / 6.75
-    weft = (
-        y + 1.1 * np.cos(0.026 * x - 0.012 * y) + 0.8 * np.sin(0.043 * x + 0.03 * y)
-    ) / 6.23
-    a, b = np.cos(np.pi * warp), np.cos(np.pi * weft)
-    relief = np.where(a * b >= 0, abs(a), abs(b))
-    grain = 0.735 + 0.39 * relief + 0.09 * np.sin(5.6 * (warp + weft))
-    grain += rng.normal(0, 0.044, (HEIGHT, WIDTH)).astype("f4")
-    grain += rng.normal(0, 0.041, 330)[np.floor(warp).astype(int)]
-    grain += rng.normal(0, 0.034, 128)[np.floor(weft).astype(int)]
-    # Weathering at the gussets and narrow compressed seam.
-    grain -= 0.18 * np.exp(-(((y - 60) / 8) ** 2)) + 0.28 * (y / HEIGHT) ** 12
-    grain += 0.037 * np.sin(0.16 * x + 0.015 * y) * np.exp(-(((y - 124) / 80) ** 2))
-    grain -= 0.11 * np.cos(np.pi * x / 256) ** 14
-    faded = rng.random((HEIGHT, WIDTH)) < 0.024
-    design[faded] = design[faded] * 0.52 + [105, 85, 60]
-    return Image.fromarray(np.clip(design * grain[..., None], 0, 255).astype("uint8"))
+    # Reflective rolled edges and narrow ridges around the printed panel.
+    for y, band in [(0, 32), (40, 22), (716, 15), (737, 31)]:
+        for i in range(band):
+            v = int(165 + 46 * sin(i * 6.28 / band))
+            draw.line((0, y + i, WIDTH, y + i), fill=(v + 8, v + 6, v - 3))
+    return label.resize((1024, 384), Image.Resampling.LANCZOS)
 
 
 if __name__ == "__main__":
     for name in ("wheat", "corn"):
-        fabric(name == "wheat").save(Path("surfaces") / (name + ".png"))
+        print_design(name == "wheat").save(Path("surfaces") / (name + ".png"))

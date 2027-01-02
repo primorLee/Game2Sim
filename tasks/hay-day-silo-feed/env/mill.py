@@ -6,7 +6,7 @@ from xml.etree.ElementTree import SubElement as add
 
 import numpy as np
 
-from env import sacks
+from env import tins
 from env.layout import BUTTON, SCALE, SLOTS
 
 DIR = Path(__file__).resolve().parents[1] / "surfaces"
@@ -117,7 +117,7 @@ def style(root):
             specular=spec,
             shininess=".32",
         )
-    sacks.materials(asset)
+    tins.materials(asset)
     for mat in ("horizon", "feed", "weigh", "wmark", "cmark"):
         add(
             asset,
@@ -252,7 +252,7 @@ def configure(root, cfg):
     for i in range(5):
         body = w.find(f"body[@name='packet{i}']")
         body.find("geom").set("group", "3")
-        sacks.packet(root.find("asset"), body, i, cfg["crops"][i])
+        tins.packet(body, i, cfg["crops"][i])
     x, y = SCALE
     block((x, y, 0.011), (0.065, 0.062, 0.011), TEAL)
     block((x, y, 0.023), (0.059, 0.056, 0.002), BLACK)
