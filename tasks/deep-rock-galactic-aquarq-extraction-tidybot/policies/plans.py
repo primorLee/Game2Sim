@@ -153,11 +153,13 @@ def _outer_waypoints_for_alcove(layout: dict, quad: str) -> list[tuple[float, fl
     if quad == "east":
         return [south_cover, (+3.10, -3.95), (+4.08, -2.05)]
     if quad == "nw":
-        x_mid = -4.08 if aq4_side == "west" else -4.55
-        return [south_cover, (-3.10, -3.95), (-4.08, -2.05), (x_mid, 0.00), (-4.08, +2.05)]
+        if aq4_side == "west":
+            return [south_cover, (-3.10, -3.95), (-4.08, -2.05), (-4.08, +2.05)]
+        return [south_cover, (-3.10, -3.95), (-4.08, -2.05), (-4.55, 0.00), (-4.08, +2.05)]
     if quad == "ne":
-        x_mid = +4.08 if aq4_side == "east" else +4.55
-        return [south_cover, (+3.10, -3.95), (+4.08, -2.05), (x_mid, 0.00), (+4.08, +2.05)]
+        if aq4_side == "east":
+            return [south_cover, (+3.10, -3.95), (+4.08, -2.05), (+4.08, +2.05)]
+        return [south_cover, (+3.10, -3.95), (+4.08, -2.05), (+4.55, 0.00), (+4.08, +2.05)]
     return [south_cover]
 
 

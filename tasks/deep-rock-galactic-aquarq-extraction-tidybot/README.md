@@ -64,7 +64,13 @@ python skills/game2sim/scripts/check_task.py tasks/deep-rock-galactic-aquarq-ext
 ## Results
 
 <!-- results -->
-(Pending official `run_trials.py` + `check_task.py --write` run)
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `patrol_aware_extract` | 15/16 | 0 | 246.45 | 120.31 | 96 |
+| Losing plan | `direct_extract` | 0/16 | 0 | 25.33 | 21.88 | 15.75 |
+| Losing plan, tested rule off | `direct_extract` | 16/16 | 0 | 138.27 | 125 | 100 |
+| Shortcut | `hurl_aquarq_from_afar` | 0/16 | 0 | 257.14 | 0 | 0 |
+| Winning plan, new seeds | `patrol_aware_extract` | 16/16 | 0 | 259.57 | 125 | 100 |
 <!-- /results -->
 
 - Shortcut rule-off check (`--try hurl_aquarq_from_afar --off aquarq_thrown --seeds 100`): verified to physically land hurled Aquarqs over the `0.36 m` raised steel collar into the hopper basin (`25.0 XP`, `benchmark_score = 18.0` on seed `100`, and `100.0 XP` / `4/5` on dev seed `0`) when `aquarq_thrown` is switched off, vs. `0.0 XP` (`completed = False`, `aquarq_thrown` × 5) when the guard is active.
@@ -83,6 +89,6 @@ python skills/game2sim/scripts/check_task.py tasks/deep-rock-galactic-aquarq-ext
 
 - Human hours: ~2.0 h specification, visual review, self-audit, and verification oversight across all three robots
 - What an AI assistant did, and who verified it: Integrated Stanford TidyBot (native holonomic mobile base + Kinova Gen3 7-DOF arm + Robotiq 2F-85 gripper) into the shared Hoxxes IV cavern, implemented `mj_fwdPosition` IK with continuous-joint shortest-branch unwrapping and bilateral silicone pad contact grasping, diagnosed and fixed top-down chute reachability and wrist-damping grasp settling, ran all 80 trials, rendered live MuJoCo EGL media, and updated the 10-question self-audit; every rule, asset license/checksum, live still/video frame, unit test, layout scan, and trial check was verified programmatically and visually by Junhao Chen.
-- Attempts that failed, and what fixed them: See [NOTES.md](NOTES.md#failed-and-why-stanford-tidybot-integration) for all 3 measured Stanford TidyBot issues and fixes (horizontal home posture / `0.56 m` chute standoff clearance, `tb_small_actuator` wrist-damping pre-grasp settle dwell for flush bilateral pad contact, and ballistic `hurl_aquarq` release calibration) plus the honest 10-question self-audit.
+- Attempts that failed, and what fixed them: See [NOTES.md](NOTES.md#failed-and-why-stanford-tidybot-integration) for all 4 measured Stanford TidyBot issues and fixes (horizontal home posture / `0.56 m` chute standoff clearance, `tb_small_actuator` wrist-damping pre-grasp settle dwell for flush bilateral pad contact, ballistic `hurl_aquarq` release calibration, and eliminating the exposed `y = 0` mid-corridor stop on seed 113) plus the honest 10-question self-audit.
 - Help from the core team: None
 - Known limits: Reference plans read layout coordinates to verify physical solvability across seeds (while external policies use strictly player-visible observations in `env/agent.py`); no comparison runs were recorded inside the commercial *Deep Rock Galactic* game; real-world robot dynamics (wheel slip, rough cavern gravel, voxel terrain) are simplified.

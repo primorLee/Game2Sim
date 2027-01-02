@@ -28,6 +28,9 @@ Measured directly in MuJoCo 4.2.0 before and during cavern integration:
 3. **Initial `hurl_aquarq` (`j2 = 0.92, j4 = -0.25, release k >= 10`) overshot the hopper at `4.07 m/s` (`1/5` landed with `--off aquarq_thrown`)**:
    - *Cause*: Excess forward whip velocity bounced crystals off the Minehead back wall out of the hopper basin.
    - *Fix*: Tuned `q_whip` to `tb_joint_2 = 0.72, tb_joint_4 = -0.45`, releasing at `k >= 11` (`~3.15 m/s` ballistic arc): `16/16` `shortcut` trials cleanly trigger `aquarq_thrown` (`0 XP`), while `--off aquarq_thrown` physically lands hurled crystals over the `0.36 m` collar into the hopper (`25 XP` on seed `100`, `100 XP` / `4/5` on dev seed `0`).
+4. **Exposed mid-corridor wait on `win` seed `113` (`glyphid_spotted` at `2.223 m`)**:
+   - *Cause*: After the grasp-settle timing shift, `patrol_aware_extract` paused at the unshielded `(-4.08, 0.00)` mid-corridor waypoint between the SW and NW basalt pillars while waiting for the next segment (`(-4.08, +2.05)`), grazing the outer `2.25 m` cone rim by `2.7 cm`.
+   - *Fix*: Omitted the unshielded `(±4.08, 0.00)` intermediate stop in `_outer_waypoints_for_alcove` when `aquarq_4` occupies that side so the robot checks and traverses the entire `(±4.08, -2.05) -> (±4.08, +2.05)` pillar-to-pillar dash from behind pillar cover without pausing in the exposed gap. Jumped `win` to **16/16** declared (`100..115`) and **16/16** unseen (`200..215`).
 
 ## Shortcut rule-off verification (`--off aquarq_thrown`)
 
