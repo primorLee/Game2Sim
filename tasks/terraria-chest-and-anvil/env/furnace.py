@@ -73,7 +73,8 @@ def furnace(a):
             "brick_c", (x + (i - 1.5) * 0.079, -0.825, z + 0.498), (0.078, 0.101, 0.045), 0.004
         )
     for i in range(7):
-        a.box("soot", (x, -0.856, z + 0.207 + 0.034 * i), (0.239, 0.011, 0.033), 0.002)
+        a.box("soot", (x, -0.856, z + 0.207 + 0.034 * i), (0.239, 0.011, 0.034), 0.002)
+    a.box("soot", (x, -0.864, z + 0.312), (0.247, 0.006, 0.25))
     a.box("iron", (x, -0.855, z + 0.535), (0.364, 0.282, 0.044), 0.007)
     a.box("brass", (x, -0.858, z + 0.561), (0.369, 0.288, 0.009), 0.003)
     a.box("rockface", (x, -0.929, z + 0.83), (0.268, 0.242, 0.545), 0.006)
@@ -81,11 +82,18 @@ def furnace(a):
         a.box("iron", (x, -0.929, z + h), (0.277, 0.25, 0.019), 0.004)
         for u in np.linspace(-0.112, 0.112, 5):
             a.cyl("brass", (x + u, -0.802, z + h), 0.005, 0.008, n=8, R=FRONT)
+    a.finish("grate", "967669", 0.42, 0.86, "rusty_metal_03", 0.12)
     for u in np.linspace(-0.086, 0.086, 7):
-        a.box("iron", (x + u, -0.743, z + 0.211), (0.008, 0.011, 0.069), 0.0013)
+        a.box("grate", (x + u, -0.743, z + 0.211), (0.008, 0.011, 0.069), 0.0013)
     for h in (0.197, 0.237):
-        a.box("edge", (x, -0.741, z + h), (0.203, 0.008, 0.009), 0.002)
+        a.box("grate", (x, -0.741, z + h), (0.203, 0.008, 0.009), 0.002)
     for sign in (-1, 1):
+        a.cyl(
+            "bronze", (x + sign * 0.132, -0.738, z + 0.23), 0.015, 0.006, n=8, b=0.001, R=FRONT
+        )
+        a.cyl(
+            "iron", (x + sign * 0.132, -0.733, z + 0.23), 0.0075, 0.005, n=6, b=0.0012, R=FRONT
+        )
         a.cyl(
             "pyrite", (x + sign * 0.132, -0.746, z + 0.23), 0.021, 0.012, n=8, b=0.002, R=FRONT
         )
@@ -94,6 +102,11 @@ def furnace(a):
 
 def tools(a):
     # A worn overhead rack with tongs, two hammers, a pick and a brass plumb bob.
+    a.finish("forged", "dfedfb", 0.52, 0.98, "rusty_metal_03", 0.108)
+    a.finish("patina", "67bcb4", 0.22, 0.98, "rusty_metal_03", 0.104, tint_only=True)
+    a.finish("umber", "87381f", 0.01, 0.99, "rock_wall_02", 0.178, tint_only=True)
+    a.finish("fired", "c26735", 0.04, 0.99, "rock_wall_02", 0.196, tint_only=True)
+    a.finish("oxide_rim", "ebc484", 0.33, 0.88, "rusty_metal_03", 0.165)
     a.box("char", (0.282, -0.945, 1.008), (0.446, 0.056, 0.075), 0.007)
     a.box("oak", (0.282, -0.910, 1.008), (0.456, 0.026, 0.064), 0.005)
     for i, x in enumerate((0.108, 0.189, 0.283, 0.367, 0.452)):
@@ -105,8 +118,16 @@ def tools(a):
             for z in (0.972, 0.894, 0.862):
                 a.cyl("brass", (x, -0.847, z), 0.0093, 0.008, n=12, b=0.001)
             a.box(
-                "edge" if i == 0 else "iron", (x, -0.847, 0.824), (0.064, 0.032, 0.035), 0.004
+                "forged" if i == 0 else "iron", (x, -0.847, 0.824), (0.064, 0.032, 0.035), 0.004
             )
+            a.cyl("bronze", (x, -0.829, 0.824), 0.006, 0.006, R=FRONT, b=0.0012, n=10)
+            for j in range(7):
+                a.ring(
+                    "cord" if j % 3 else "leather",
+                    (x, -0.847, 0.908 + j * 0.0051),
+                    0.0083,
+                    0.0021,
+                )
             for side in (-1, 1):
                 if side == 1 and i == 2:
                     a.rod(
@@ -146,12 +167,16 @@ def tools(a):
         r = 0.029 + 0.003 * i
         z = DECK
         a.lathe(
-            "copper" if i % 2 else "bronze",
+            ("fired", "patina", "umber", "fired", "patina")[i],
             (x, y, z),
             [
                 (0.77 * r, 0),
-                (0.97 * r, 0.007),
-                (r, 0.037),
+                (0.876 * r, 0.003),
+                (0.933 * r, 0.008),
+                (r, 0.019 + 0.001 * i),
+                (0.99 * r, 0.033),
+                (0.94 * r, 0.041),
+                (0.82 * r, 0.046),
                 (0.68 * r, 0.051),
                 (0.66 * r, 0.058),
                 (0.71 * r, 0.06),
@@ -159,7 +184,16 @@ def tools(a):
             n=20,
             caps=True,
         )
-        a.cyl("brass", (x, y, z + 0.065), 0.73 * r, 0.012, b=0.002, n=20)
+        a.cyl("wood" if i % 2 else "bronze", (x, y, z + 0.065), 0.73 * r, 0.012, b=0.002, n=20)
         a.cyl("gold", (x, y, z + 0.072), 0.008, 0.006, b=0.002, n=12)
-        a.ring("gold", (x, y, z + 0.013), 0.98 * r, 0.0018)
-        a.ring("gold", (x, y, z + 0.032), r, 0.0015)
+        a.ring("oxide_rim", (x, y, z + 0.013), 0.978 * r, 0.0018)
+        for angle in np.linspace(0, 2 * np.pi, 19)[:-1]:
+            c, s = np.cos(angle), np.sin(angle)
+            a.box(
+                "ivory" if i % 2 else "brass",
+                (x + r * c, y + r * s, z + 0.023),
+                (0.0016, 0.0045, 0.0045),
+                0.0006,
+                rot(x=np.pi * 0.25, z=angle),
+            )
+        a.ring("bronze", (x, y, z + 0.032), 0.99 * r, 0.0015)

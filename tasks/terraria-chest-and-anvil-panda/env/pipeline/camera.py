@@ -178,7 +178,24 @@ class Camera:
 
     def _finish(self, mat):
         maps = {}
-        if mat.texture.endswith(".hdr"):
+        if mat.texture == "flame":
+            from .flame import fire_colors
+
+            ramp = fire_colors()
+            texture = self.ctx.create_texture(
+                rf.TextureConfig(
+                    width=ramp.shape[1],
+                    height=ramp.shape[0],
+                    format=rf.PixelFormat.PIXEL_FORMAT_RGB8,
+                    color_space=rf.ColorSpace.COLORSPACE_SRGB,
+                )
+            )
+            data = rf.TextureData()
+            data.set_image(ramp.tobytes())
+            texture.upload(data)
+            self.textures[mat.texture] = texture
+            maps.update(color_texture=texture, emissive_texture=texture)
+        elif mat.texture.endswith(".hdr"):
             import cv2
 
             image = cv2.imread(str(ROOT / "downloads" / mat.texture), cv2.IMREAD_UNCHANGED)
@@ -206,7 +223,7 @@ class Camera:
             if mat.normal:
                 maps["normal_texture"] = self._texture(mat.texture, "nor_gl")
         return rf.Material(
-            color=rgb(mat.color) + [1.0],
+            color=rgb(mat.color) + [0.34 if mat.texture == "flame" else 1.0],
             metallic=mat.metal,
             roughness=mat.rough,
             emissive=mat.glow or -1.0,
@@ -219,13 +236,12 @@ class Camera:
         for item, body in self.moving:
             item.set_pose(sim.d.xpos[body], sim.d.xmat[body])
         self.workshop.animate(self, sim, hud)
-        requests = []
+        # A backend can service only one color readback per render call.
         for name, (w, h, cam) in views.items():
             if name not in self.targets or self.targets[name].shape[:2] != (h, w):
                 self.targets[name] = np.empty((h, w, 3), dtype=np.uint8)
                 self.rd.target(name, self.targets[name])
-            requests.append(renderer.View("cell", name, camera=cam, skybox=False, haze=False))
-        self.rd.render(requests)
+            self.rd.render([renderer.View("cell", name, camera=cam, skybox=False, haze=False)])
         return {name: self.targets[name] for name in views}
 
     def capture(self, sim, name, size=(800, 450)):

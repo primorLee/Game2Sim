@@ -38,7 +38,18 @@ class Interior(Design):
             ("ash", "514948", 0, 0.93),
             ("peat", "322524", 0.05, 0.91),
         ):
-            self.finish(name, color, metal, rough)
+            if name in ("iron", "edge", "steel", "gold", "brass", "bronze", "copper"):
+                self.finish(
+                    name,
+                    color,
+                    metal * 0.94,
+                    min(0.96, rough * 1.48),
+                    "rusty_metal_03",
+                    0.192,
+                    tint_only=True,
+                )
+            else:
+                self.finish(name, color, metal, rough)
         for name, color, texture, repeat in (
             ("oak", "fff0da", "rough_wood", 0.64),
             ("beam", "f7c595", "rough_wood", 0.77),

@@ -16,8 +16,7 @@ class Meter(Scene):
     def __init__(self, model, seed):
         super().__init__(model, seed, Game())
         self.series = defaultdict(list)
-        self.motion = defaultdict(int)
-        self.cycles = defaultdict(list)
+        self.motion = []
         self.previous = self.robot.center()
         self.load = defaultdict(list)
         self.peak_velocity = np.zeros(self.nv)
@@ -39,7 +38,9 @@ class Meter(Scene):
         try:
             super().step(ctrl, phase)
         finally:
-            self.motion[phase] += 1
+            if not self.motion or self.motion[-1][0] != phase:
+                self.motion.append([phase, 0])
+            self.motion[-1][1] += 1
             self.peak_velocity = np.maximum(self.peak_velocity, abs(self.d.qvel[: self.nv]))
             self.peak_force = np.maximum(self.peak_force, abs(self.d.actuator_force))
             if self.game.ticks % 2 == 0:
@@ -56,10 +57,25 @@ class Meter(Scene):
             values["extension_m"].append(self.d.ctrl[3])
             values["base_speed_m_s"].append(abs(self.d.qvel[0]))
         else:
+            values["mount_to_flange_xy_m"].append(
+                np.linalg.norm(self.d.body("link7").xpos[:2] - self.d.xpos[1, :2])
+            )
             values["mount_to_tool_xy_m"].append(np.linalg.norm(centre[:2] - self.d.xpos[1, :2]))
             values["mount_to_flange_m"].append(
                 np.linalg.norm(self.d.body("link7").xpos - self.d.xpos[1])
             )
+        if self.in_transit:
+            # Conservative horizontal extents of visible robot shapes and the load.
+            body = self.bodies[self.in_transit].id
+            ids = self.m.geom_bodyid
+            active = (
+                (ids > 0) & (ids < self.m.body("drawer").id) & (self.m.geom_group != 3)
+            ) | (ids == body)
+            q = self.d.geom_xmat[active].reshape((-1, 3, 3))[:, 0, :]
+            bounds = self.m.geom_aabb[active]
+            x = self.d.geom_xpos[active, 0] + (q * bounds[:, :3]).sum(axis=1)
+            half = (abs(q) * bounds[:, 3:]).sum(axis=1)
+            values["loaded_x_span_m"].append((x + half).max() - (x - half).min())
         if phase.endswith("reach"):
             values["aperture_m"].append(self.aperture())
         name = self.in_transit
@@ -111,7 +127,7 @@ def probe(model, seed=0):
         pass
     assert robot.game.completed, robot.game.events[-3:]
     times = defaultdict(list)
-    for name, steps in robot.motion.items():
+    for name, steps in robot.motion:
         times[name.split(" • ")[-1]].append(steps / 100)
     return dict(
         robot=model,
