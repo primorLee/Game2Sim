@@ -156,18 +156,23 @@ class Robot:
         for dq in (0.12, -0.12, 0.3, -0.3):
             seeds.append(np.clip(ref + dq, self.arm_lo, self.arm_hi))
         seeds.append(np.clip(HOME_Q + 0.4, self.arm_lo, self.arm_hi))
-        best_ok, best = None, None
+        best_ok, best_near, best = None, None, None
         for seed in seeds:
             q, e, er, hit = self._solve_from(target, r_target, seed, iters, damp, tol, wrot)
             score = e + 0.05 * er + (10.0 if hit else 0.0)
+            dist = float(np.linalg.norm(q - ref))
             if e < 0.004 and er < 0.05 and not hit:
-                dist = float(np.linalg.norm(q - ref))
                 if dist < 0.35:
                     return q, e, er
                 if best_ok is None or dist < best_ok[0]:
                     best_ok = (dist, q, e, er)
+            elif e < 0.005 and er < 0.10 and not hit and dist < 0.6:
+                if best_near is None or dist < best_near[0]:
+                    best_near = (dist, q, e, er)
             if best is None or score < best[0]:
                 best = (score, q, e, er)
+        if best_near is not None:
+            return best_near[1], best_near[2], best_near[3]  # keep the arm near its pose; a few degrees of tilt are fine
         if best_ok is not None:
             return best_ok[1], best_ok[2], best_ok[3]
         return best[1], best[2], best[3]
