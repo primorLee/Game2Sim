@@ -10,12 +10,13 @@ import math
 import numpy as np
 
 from env import layout as L
+from env import robot as R
 from env.sim import CONTROL_S, DRIVE_A, DRIVE_V, GRIP_CLOSED, GRIP_OPEN, HOME, TURN_A, TURN_V, wrap
 
 ABOVE = 0.10          # m above the top of a tab, before the hand goes down
 GRASP_DOWN = 0.014    # m below the top of a tab, where the finger pads close
 PULL = 0.05           # m the hand lifts a gripped lead: it leaves its sockets after L.PULLED
-GRIP_NARROW = 255.0 * 0.016 / 0.04   # the fingers open to 32 mm only, so that they pass between the neighbouring tabs
+GRIP_NARROW = R.GRIP_NARROW  # how far the fingers open between the neighbouring tabs: env/robot.py
 LOOK_S = 1.5          # s the robot looks at the serial plate
 
 
@@ -123,7 +124,7 @@ class Skills:
         return self.sim.gripper_width() > 0.004      # the fingers stopped on something
 
     def open(self, seconds=0.6):
-        self.sim.grip = GRIP_OPEN
+        self.sim.grip = R.GRIP_WIDE
         self.wait(seconds, "letting go")
 
     # --- what the plans build from these ---
