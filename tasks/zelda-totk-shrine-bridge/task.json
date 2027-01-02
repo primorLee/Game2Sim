@@ -1,0 +1,19 @@
+{
+  "id": "zelda-totk-shrine-bridge",
+  "game": "Zelda: Tears of the Kingdom",
+  "part": "Ancient shrine counterweight seesaw bridge and three-orb altar puzzle (inspired by Rotsumamu Shrine)",
+  "ability": "Understanding mechanisms",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115],
+  "plans": {
+    "win": "stabilize_then_cross",
+    "lose": "cross_unanchored",
+    "shortcut": "hurl_orbs_across"
+  },
+  "tested_rule": "bridge_tipping",
+  "why_no_rule_off": "",
+  "prohibited_events": ["orb_thrown", "unanchored_bridge_crossed"],
+  "on_github": {"python": "3.12", "setup": ["pip install -r env/requirements.txt"]}
+}
