@@ -1,0 +1,21 @@
+{"t": 2.32, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "pickup_stone_a"}
+{"t": 3.41, "event": "stone_picked_up", "score": 0.0, "benchmark_score": 0.0, "stone": "stone_a", "variant": "sandstone_cyan"}
+{"t": 8.93, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "place_socket_1"}
+{"t": 9.76, "event": "stone_dropped", "score": 0.0, "benchmark_score": 0.0, "stone": "stone_a"}
+{"t": 10.0, "event": "projection_stone_1_seated", "score": 1.0, "benchmark_score": 15.0, "stone": "stone_a", "depression_mm": 24.58}
+{"t": 13.99, "event": "drive_arrived", "score": 1.0, "benchmark_score": 15.0, "destination": "pickup_stone_b"}
+{"t": 15.13, "event": "stone_picked_up", "score": 1.0, "benchmark_score": 15.0, "stone": "stone_b", "variant": "obsidian_gold"}
+{"t": 20.73, "event": "drive_arrived", "score": 1.0, "benchmark_score": 15.0, "destination": "place_socket_2"}
+{"t": 21.56, "event": "stone_dropped", "score": 1.0, "benchmark_score": 15.0, "stone": "stone_b"}
+{"t": 21.8, "event": "projection_stone_2_seated", "score": 2.0, "benchmark_score": 30.0, "stone": "stone_b", "depression_mm": 24.71}
+{"t": 25.93, "event": "drive_arrived", "score": 2.0, "benchmark_score": 30.0, "destination": "orb_lever"}
+{"t": 27.51, "event": "orb_lever_engaged", "score": 3.0, "benchmark_score": 45.0, "angle_deg": 57.5}
+{"t": 27.51, "event": "containment_shutter_unlocked", "score": 3.0, "benchmark_score": 45.0, "reason": "Ash Twin security interlock aligned; armored containment shutter sliding open."}
+{"t": 27.94, "event": "containment_shutter_opened", "score": 4.0, "benchmark_score": 60.0, "slide_m": 0.243}
+{"t": 32.49, "event": "drive_arrived", "score": 4.0, "benchmark_score": 60.0, "destination": "approach_chamber"}
+{"t": 33.89, "event": "drive_arrived", "score": 4.0, "benchmark_score": 60.0, "destination": "core_chamber"}
+{"t": 34.69, "event": "warp_core_picked_up", "score": 4.0, "benchmark_score": 60.0}
+{"t": 35.74, "event": "warp_core_extracted", "score": 5.0, "benchmark_score": 80.0, "core_z_m": 0.397}
+{"t": 37.17, "event": "drive_arrived", "score": 5.0, "benchmark_score": 80.0, "destination": "clear_chamber"}
+{"t": 41.71, "event": "drive_arrived", "score": 5.0, "benchmark_score": 80.0, "destination": "stage_east"}
+{"t": 42.5, "event": "thermal_pulse_strike", "score": 5.0, "benchmark_score": 55.0, "reason": "Thermal fault: struck by the sweeping Ash Twin Sand-Column / Solar-Flare Thermal Pulse in the central corridor.", "robot_xy": [0.185, -0.158], "gap_half_m": 0.02}
