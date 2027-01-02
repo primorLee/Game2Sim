@@ -2,14 +2,18 @@ import json
 import unittest
 from pathlib import Path
 
-import mujoco as mj
-import numpy as np
+from importlib.util import find_spec
 
 from env.parts import parts, frame, stock
-from env.trial import Trial, play
 from env.rules import Game
 from policies.plans import sequence
 from unittest.mock import patch
+
+requires_sim = unittest.skipUnless(
+    find_spec('mujoco') is not None and find_spec('numpy') is not None,
+    'MuJoCo and NumPy are required for the physical simulation',
+)
+
 
 class MobileCabin(unittest.TestCase):
     def test_stock(self):
@@ -24,7 +28,12 @@ class MobileCabin(unittest.TestCase):
         g.lift(1,'base0')
         self.assertEqual(g.wood,55)
 
+    @requires_sim
     def test_physics(self):
+        import mujoco as mj
+        import numpy as np
+        from env.trial import Trial
+
         tr=Trial()
         m=tr.m
         for name in [*parts,'husky']:
@@ -39,11 +48,38 @@ class MobileCabin(unittest.TestCase):
         for i in range(4):
             self.assertIn({m.geom('lane').id,m.geom(f'tire{i}').id},[set(pair) for pair in pairs])
 
-    def test_idle(self):
+    def test_plan_dispatch(self):
         self.assertEqual(list(sequence('nothing')), [])
         self.assertEqual(list(sequence('shortcut')), [('check',)])
         with self.assertRaises(ValueError):
             list(sequence('typo'))
+        for name in ('reuse', 'extra_table'):
+            commands = list(sequence(name))
+            self.assertEqual(commands[-1], ('check',))
+            self.assertEqual(('transfer', 'table') in commands, name == 'extra_table')
+            self.assertEqual(sum(c[0] == 'transfer' for c in commands),
+                             25 if name == 'extra_table' else 24)
+
+    def test_budget_and_inspection(self):
+        idle = Game(0)
+        idle.check(0)
+        self.assertEqual(idle.terminal, 'incomplete')
+        for plan, off, expected in [('reuse', (), 0), ('extra_table', (), 2),
+                                    ('extra_table', ('wood_budget',), -8)]:
+            g = Game(0, off)
+            for cmd in sequence(plan):
+                if cmd[0] == 'transfer':
+                    g.lift(0, cmd[1])
+                elif cmd[0] == 'push':
+                    g.pushed = True
+                if g.terminal:
+                    break
+            self.assertEqual(g.wood, expected)
+            self.assertEqual(g.terminal, 'out_of_wood' if expected == 2 else '')
+
+    @requires_sim
+    def test_idle(self):
+        from env.trial import play
         # Run real physics with a short horizon for the unit test. Replay
         # invokes the same path with the full episode limit.
         with patch('env.trial.LIMIT', .05):
@@ -55,10 +91,15 @@ class MobileCabin(unittest.TestCase):
         self.assertEqual([e['event'] for e in idle['events']], ['timeout'])
         self.assertEqual(idle['events'][0]['wood'], 57)
 
+    @requires_sim
     def test_inspect(self):
+        from env.trial import play
         self.assertEqual(play('shortcut')['notes'],'incomplete')
 
+    @requires_sim
     def test_saved_transport(self):
+        import numpy as np
+        from env.trial import Trial
         f=Path('recordings/win-0.npz')
         if not f.exists():self.skipTest('Regenerate seed zero with PINE_RECORDINGS=recordings')
         m=Trial().m
