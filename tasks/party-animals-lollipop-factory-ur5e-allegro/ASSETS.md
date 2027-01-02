@@ -9,7 +9,7 @@ Everything in the scene that was not made by code in this folder, plus rendered 
 | `results/wrist.png` | 640×480 eye-in-hand render from `wrist_cam` showing the 4 Allegro fingers approaching the Giant Swirled Lollipop handle (seed 100) | Rendered by `env/scene.py` in MuJoCo 4.2.0 (`MUJOCO_GL=egl`) | Generated in this task | Apache-2.0 | None |
 | External release media (`scene.png`, `closeup.png`, `robot1_work.png`, `robot2_work.png`, `model_view.png`, `win_ur5e_allegro.mp4`, `recordings_ur5e_allegro.zip`) | Live MuJoCo 4.2.0 review stills, 720p H.264 winning trial video with `wrist_cam` PiP + HUD, and 20 Hz full-state gzipped JSONL recordings for all 16 declared seeds (`100..115`) | Rendered from real MuJoCo 4.2.0 trials of this task | [GitHub Release `v2-party-animals-lollipop-factory`](https://github.com/yisuanwang/Game2Sim/releases/tag/v2-party-animals-lollipop-factory) | Apache-2.0 | Kept outside git to keep the task folder compact |
 
-**How to get them.** Nothing to download to run simulations or replay trials: the UR5e + Allegro MJCF and meshes (`env/ur5e_allegro/`, ~1.7 MB) are committed directly inside the task folder, and all candy-factory textures are synthesized deterministically in memory by `env/scene.py` with Pillow. To download the external video, review stills, and 20 Hz state recordings:
+**How to get them.** Nothing to download to run simulations or replay trials: the UR5e + Allegro MJCF and meshes (`env/ur5e_allegro/`, ~4.8 MB) are committed directly inside the task folder, and all candy-factory textures are synthesized deterministically in memory by `env/scene.py` with Pillow. To download the external video, review stills, and 20 Hz state recordings:
 
 ```bash
 mkdir -p tasks/party-animals-lollipop-factory-ur5e-allegro/downloads

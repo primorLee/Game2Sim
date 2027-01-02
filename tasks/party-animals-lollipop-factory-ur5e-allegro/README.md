@@ -57,6 +57,13 @@ python skills/game2sim/scripts/check_task.py tasks/party-animals-lollipop-factor
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 147.23 | 7 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 8.66 | 0 | 0 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 100.73 | 7 | 100 |
+| Shortcut | `shortcut` | 0/16 | 16 | 160 | 0 | 0 |
+| Winning plan, new seeds | `win` | 16/16 | 0 | 147.45 | 7 | 100 |
 <!-- /results -->
 
 - Videos & recordings (live MuJoCo 4.2.0 `MUJOCO_GL=egl`):
