@@ -27,7 +27,7 @@ The sources were found and quoted by a web search of an AI assistant (Codex) on 
 | `hand_only` | A discarded card is laid on a place | The round ends | In the game such a card cannot be reached | **source** that it is out: [Deck](https://teemo.dev/game-design/balatro/wiki/mechanics/deck/), "cards played or discarded are out until the next round." | The round ends | The robot can reach the discard tray, so a rule has to forbid what the screen of the game makes impossible |
 | Order of the Jokers | A Joker is laid into a slot or taken out | The order changes | Free at any time before the hand | **source**: [General tips and advice](https://www.reddit.com/r/balatro/comments/1aw1t7z/general_tips_and_advice/), "rearrange the Jokers (by dragging them)." | Same, by hand | |
 | Hands left | The round starts | | | **own choice** | 1 | The round starts at the last hand, where one decision counts |
-| A card lies on a place | It lies flat on the stand, let go of and at rest | It counts there | | **own choice** | within 12 mm and 8 degrees, for 0.5 s | |
+| A card lies on a place | It lies flat on the stand, let go of and at rest | It counts there | | **own choice** | within 12 mm and 8 degrees of the place, at most 4 mm above or below lying on the stand, tilted by less than about 6 degrees, slower than 0.02 m/s, for 0.5 s (`env/detect.py`, `env/trial.py`) | |
 | `round_clock` | The clock runs out | The round ends as a timeout | none | **own choice** | 600 s | More than three times what the winning plan needs, so that the clock does not decide |
 
 ## Kept, changed, left out
@@ -49,7 +49,7 @@ The sources were found and quoted by a web search of an AI assistant (Codex) on 
 - Start of a level: eight cards, three Jokers, and one discarded card lie on the side table, the card table is empty, and the robot stands in the middle of the room. The clock runs from the start
 - The level is completed when: the played hand reaches the blind
 - The level is lost when: the played hand misses the blind, or a discarded card is laid down
-- Time limit: 600 s, which we added
+- Time limit: 600 s, which we added. If the clock is switched off, the simulation still stops after 900 s of simulated time
 
 ## Other characters
 
@@ -76,7 +76,7 @@ Example, seed 0: three threes with + 12, + 4, and × 3 give (30 + 9) × (3 + 12 
 Three robots of different models play this level, each in a folder of its own and each on the same seeds with the same rules: [`balatro-joker-order`](../balatro-joker-order) with a Franka Emika Panda, [`balatro-joker-order-ur5e`](../balatro-joker-order-ur5e) with a Universal Robots UR5e, and [`balatro-joker-order-gen3`](../balatro-joker-order-gen3) with a Kinova Gen3, all on the same wheeled base. This folder has a Kinova Gen3 with 7 joints and a Robotiq 2F-85 gripper. The folders differ only in `env/robot.py`, `env/assets.json`, `task.json`, and the pages that name the robot.
 
 - Time factor: 1. No time of the level was scaled for this robot. The base drives with the same limits, and the clock of 600 s is the same
-- What had to change in the scene: Nothing in the scene, only the column on the base: 0.50 m high in place of 0.30 m, and 0.37 m ahead of the middle of the base in place of 0.15 m, because the links of the Gen3 are shorter than those of the Panda, so that it reaches the far places of both tables with room to spare. The 2F-85 opens fully (85 mm) above a card and to let go of it. Its actuator is that of Menagerie, unchanged, and only its pads are made stiffer and rougher. It aims with the middle of its pads as they hold a card, 138 mm from its base.
+- What had to change in the scene: Nothing in the scene, only the column on the base: 0.50 m high in place of 0.30 m, and 0.37 m ahead of the middle of the base in place of 0.15 m, taken over from the Gen3 folder of triple-town-last-piece, where the wrist of the shorter Gen3 came close to its limits on the column of the Panda. The column of the Panda was not tried with this task. The 2F-85 opens fully (85 mm) above a card and to let go of it. Its actuator is that of Menagerie, unchanged, and only its pads are made stiffer and rougher. It aims with the middle of its pads as they hold a card, 138 mm from its base.
 
 ## Not found, or sources disagree
 

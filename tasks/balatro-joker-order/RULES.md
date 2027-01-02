@@ -27,7 +27,7 @@ The sources were found and quoted by a web search of an AI assistant (Codex) on 
 | `hand_only` | A discarded card is laid on a place | The round ends | In the game such a card cannot be reached | **source** that it is out: [Deck](https://teemo.dev/game-design/balatro/wiki/mechanics/deck/), "cards played or discarded are out until the next round." | The round ends | The robot can reach the discard tray, so a rule has to forbid what the screen of the game makes impossible |
 | Order of the Jokers | A Joker is laid into a slot or taken out | The order changes | Free at any time before the hand | **source**: [General tips and advice](https://www.reddit.com/r/balatro/comments/1aw1t7z/general_tips_and_advice/), "rearrange the Jokers (by dragging them)." | Same, by hand | |
 | Hands left | The round starts | | | **own choice** | 1 | The round starts at the last hand, where one decision counts |
-| A card lies on a place | It lies flat on the stand, let go of and at rest | It counts there | | **own choice** | within 12 mm and 8 degrees, for 0.5 s | |
+| A card lies on a place | It lies flat on the stand, let go of and at rest | It counts there | | **own choice** | within 12 mm and 8 degrees of the place, at most 4 mm above or below lying on the stand, tilted by less than about 6 degrees, slower than 0.02 m/s, for 0.5 s (`env/detect.py`, `env/trial.py`) | |
 | `round_clock` | The clock runs out | The round ends as a timeout | none | **own choice** | 600 s | More than three times what the winning plan needs, so that the clock does not decide |
 
 ## Kept, changed, left out
@@ -49,7 +49,7 @@ The sources were found and quoted by a web search of an AI assistant (Codex) on 
 - Start of a level: eight cards, three Jokers, and one discarded card lie on the side table, the card table is empty, and the robot stands in the middle of the room. The clock runs from the start
 - The level is completed when: the played hand reaches the blind
 - The level is lost when: the played hand misses the blind, or a discarded card is laid down
-- Time limit: 600 s, which we added
+- Time limit: 600 s, which we added. If the clock is switched off, the simulation still stops after 900 s of simulated time
 
 ## Other characters
 
