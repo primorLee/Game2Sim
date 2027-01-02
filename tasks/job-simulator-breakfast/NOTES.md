@@ -71,6 +71,10 @@ Measured with `python -m env.robot_check` in an empty scene (counter, grill plat
 
 - Each row now also has `ctrl` and every contact (two shapes by name, normal force in N), and the first line names the joints, the actuators, and the cameras, as step 8 of the skill asks. All 32 trials were recorded again with `--again`: the same table, and every recording has the outcome, time, and score of its row in `results/trials.csv`.
 
+## Videos and recordings online (2 January 2027)
+
+- Release [job-simulator-breakfast-v1](https://github.com/pentium3/Game2Sim/releases/tag/job-simulator-breakfast-v1) of the fork, tagged at commit a3bc136: `win-0.mp4`, `shortcut-0.mp4`, `recordings.zip` (all 32 recordings), and `SHA256SUMS`. Downloaded again without logging in, all three sums match. A GitHub release, like most other task pull requests and the core team's own tasks; the fork has to stay up for the links to work.
+
 ## Done
 
 - Step 1: RULES.md, env/rules.py, tests/test_rules.py (17 tests pass). Played by the rules alone, the winning plan is served, the shortcut is not, and with `cooked_first` off the shortcut is served.
@@ -81,7 +85,7 @@ Measured with `python -m env.robot_check` in an empty scene (counter, grill plat
 
 - The answer of the maintainers to the proposal, [#169](https://github.com/primorLee/Game2Sim/issues/169).
 - The videos and the first look on #169 by 3 January 2027. Draft pull request [#182](https://github.com/primorLee/Game2Sim/pull/182) is open.
-- Upload the two videos and the 32 recordings to a dataset, and link them in README.md.
+- Mark pull request #182 ready for review.
 
 ## Failed, and why
 

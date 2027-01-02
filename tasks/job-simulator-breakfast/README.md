@@ -56,7 +56,8 @@ A recording is a gzip file of JSON lines, 25 rows per second. The first line has
 | Shortcut | `shortcut` | 0/16 | 16 | 180 | 1 |  |
 <!-- /results -->
 
-- Videos: TODO links to one trial of the winning plan and one of the shortcut, after the upload
+- Videos: [the winning plan](https://github.com/pentium3/Game2Sim/releases/download/job-simulator-breakfast-v1/win-0.mp4) and [the shortcut](https://github.com/pentium3/Game2Sim/releases/download/job-simulator-breakfast-v1/shortcut-0.mp4), both with seed 0, in the release [job-simulator-breakfast-v1](https://github.com/pentium3/Game2Sim/releases/tag/job-simulator-breakfast-v1) of our fork, with their SHA-256 sums
+- Recordings: [recordings.zip](https://github.com/pentium3/Game2Sim/releases/download/job-simulator-breakfast-v1/recordings.zip) in the same release holds all 32 trials of the table, seeds 0 to 15 of `win` and `shortcut`, in the format described under Run it
 - What was checked in the original game, and what only in simulation: nobody on the team owns the game. The rules come from one recorded playthrough and from written sources, see [RULES.md](RULES.md). Everything else was checked only in simulation
 - Checks that do not pass or do not apply, and why: the second check does not apply, because a task of basic manipulation has no losing plan and no tested rule. With the rule `cooked_first` switched off, the shortcut is served after 37 s on seed 20, so this rule is what stops it
 
