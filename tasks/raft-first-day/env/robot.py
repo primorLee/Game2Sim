@@ -320,6 +320,10 @@ class Robot:
 
     def _take(self, name, down, ready, lift, heading=None):
         """Drives to a thing, takes it, and moves it by `lift`. The base looks the same way as the hand, or to `heading`. Tries three times."""
+        if self._has(name):  # it is between the fingers already, and would fall if they opened
+            yield from self.play(self._shut(name))
+            if self.holding == name:
+                return
         yield from self._clear()
         for _ in range(3):
             point, turn = self._grip(name)
@@ -435,6 +439,9 @@ class Robot:
                 if not self._has("hammer"):
                     yield from self.take_hammer()
                 yield from self._hit(nail, sea)
+        if self._has("hammer"):  # the last blow may have shaken it, so it is firm again before the plan looks at the hand
+            yield from self._clear(0.35)
+            yield from self.play(self._shut("hammer"))
 
     @needs("hammer")
     def _hit(self, nail, sea):
