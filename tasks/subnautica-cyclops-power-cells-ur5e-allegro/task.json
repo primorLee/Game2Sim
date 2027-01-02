@@ -1,0 +1,15 @@
+{
+  "id": "subnautica-cyclops-power-cells-ur5e-allegro",
+  "game": "Subnautica",
+  "part": "Seal a flooding Cyclops engine-room hull breach with a patch plate, extract two depleted power cells from blocked engine bays into the Discharge Bin, seat four charged power cells into the port and starboard engine bays, and pull the hinged Main Propulsion Breaker lever while avoiding a sweeping electrical arc hazard",
+  "ability": "Time pressure",
+  "robot": {"base": "wheeled", "hand": "dexterous", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115],
+  "plans": {"win": "win", "lose": "lose", "shortcut": "shortcut"},
+  "tested_rule": "hull_breach_flooding",
+  "why_no_rule_off": "",
+  "prohibited_events": ["premature_breaker_flip", "item_thrown", "item_shoved_on_deck"],
+  "on_github": {"python": "3.12", "setup": ["pip install --no-cache-dir -r env/requirements.txt"]}
+}
