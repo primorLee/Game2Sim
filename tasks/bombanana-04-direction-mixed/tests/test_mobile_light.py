@@ -54,3 +54,16 @@ class HumanoidDwell(unittest.TestCase):
             self.assertEqual(decode_track(path + rng.uniform(-1, 1, path.shape)), "down")
         with self.assertRaises(SignalError):
             decode_track(np.array([[0, 0]] * 4 + [[0, 68]] + [[0, 0]] * 5))
+
+@unittest.skipUnless(find_spec("numpy"), "requires the image array library")
+class PanelReference(unittest.TestCase):
+    def test_wheel_slip_can_be_estimated_without_the_lamp(self):
+        import numpy as np
+        from env.read_panel import bearing
+        image = np.zeros((480, 480, 3), np.uint8)
+        self.assertIsNone(bearing(image))
+        for y, x in [(200,122), (214,124), (228,126), (244,128)]:
+            image[y-2:y+2, x-3:x+4] = (22,205,135)
+        self.assertEqual(bearing(image), 75)
+        image[240:250] = 0
+        self.assertIsNone(bearing(image))

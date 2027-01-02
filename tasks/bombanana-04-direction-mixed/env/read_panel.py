@@ -81,6 +81,28 @@ def read_light(rgb, mobile=False):
     return _color(_check(rgb), (329, 263) if mobile else _LAMP, 0.50 if mobile else 0.60)
 
 
+def _panel_shift(rgb):
+    """Coarse visual relocalization from the four public stage lights.
+
+    Their turquoise pixels form four horizontal runs, even when the private
+    dot mask hides part of the lamp. The 480 px head calibration gives
+    approximately 0.73 px/mm in the travel direction at this range.
+    Reacquire the view before decoding a color. Never use robot world pose.
+    """
+    r,g,b = _check(rgb)[184:248,60:232].astype(float).transpose(2,0,1)
+    cyan = (g>120)&(g>2*r)&(b>50)&(b>1.4*r)&(b<1.08*g)
+    y,x = np.where(cyan)
+    if len(x)<55:
+        return None
+    centre = float(np.median(x))+60
+    bands = np.flatnonzero(cyan.sum(axis=1)>=3)
+    runs = np.split(bands,np.flatnonzero(np.diff(bands)>1)+1)
+    valid = [row for row in runs if len(row)>=2]
+    if len(valid)!=4 or np.ptp(x)>32 or np.ptp(y)<35:
+        return None
+    return int(3*np.clip(round((180.-centre)/(0.73*3)), -36,36))
+
+
 def bearing(rgb):
     """Estimate transverse misalignment in mm from the lamp in the head image.
 
@@ -100,7 +122,7 @@ def bearing(rgb):
     runs = np.split(occupied, np.flatnonzero(np.diff(occupied) > 1) + 1)
     good = [r for r in runs if 11 <= len(r) <= 24 and r[0] and r[-1]+1 < roi.shape[1]]
     if not good:
-        return None
+        return _panel_shift(rgb)
     offset = 329.0 - (278.0 + np.median(good[-1]))
     return int(3 * np.clip(round(offset / (0.72 * 3)), -20, 20))
 
