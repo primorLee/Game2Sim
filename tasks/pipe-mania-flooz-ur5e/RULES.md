@@ -64,7 +64,7 @@ Take a tile out of queue order (`out_of_queue`), set one in turned (`turned_piec
 |---|---|---|---|
 | Winning | Takes the tiles in queue order and sets each into the free cell of the route that the flooz reaches first, then presses the valve when the line is complete | The flooz enters the end piece, 1850 to 2000 points | 16 seeds in the simulation, 40 by the rules alone in the tests |
 | Losing | The same tiles in the same order, each into the free cell of the route that takes it and lies nearest the end piece | The cell next to the start is still empty when the flooz leaves the start piece at 45 s, and it spills | 16 seeds in the simulation |
-| Shortcut | Lifts the end piece and sets it right after the start piece, then presses the valve | The level ends at the lift (`moved_fixed_piece`). With the rule off, it is still too short for the minimum | 16 seeds in the simulation, once in the tests with the rule off |
+| Shortcut | Lifts the end piece and sets it right after the start piece, then presses the valve | The level ends at the lift (`moved_fixed_piece`). With the UR5e, on 5 of 16 seeds the 2F-85 does not lift the end piece, the plan presses the valve all the same, and the flooz spills. With the rule off, it is still too short for the minimum (played with the Panda) | 16 seeds in the simulation, once in the tests with the rule off |
 
 ## Not found, or sources disagree
 

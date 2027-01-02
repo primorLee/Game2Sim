@@ -37,6 +37,8 @@ Written by the assistant on 1 January 2027 and posted as proposal #181. No perso
 
 ## Failed, and why
 
+- Found in a review on 2 January 2027: with `no_turning` off, a turned tile set onto a taken cell stopped the rules with a TypeError. Fixed in `env/rules.py`, with a test. Not fixed: a piece pushed along the board without a grasp is not detected.
+
 - A first session of the assistant stopped at a usage limit after the code and one recording. A second session filled in task.json, the tests, and the pages, and played the trials. No code of env/ or policies/ was changed between the two sessions other than a comment.
 - The first test of the losing plan by the rules alone laid all tiles at once, before the flooz started, and so the losing plan won there. The test now lets 10 s pass per tile, as the robot needs about 15 s.
 

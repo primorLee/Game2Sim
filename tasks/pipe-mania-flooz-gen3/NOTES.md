@@ -15,7 +15,7 @@ Written by the assistant on 1 January 2027 and posted as proposal #181. No perso
 
 | Measure | Value | Compared with |
 |---|---|---|
-| One tile from the rack into its socket | about 15 to 18 s (8 tiles and the valve in 159 to 164 s, 10 in 178 to 182 s) | 20 s per piece of the flooz, 25 s countdown |
+| One tile from the rack into its socket | about 15 to 18 s (8 tiles and the valve in 158 to 164 s, 10 in 177 to 182 s) | 20 s per piece of the flooz, 25 s countdown |
 | Where a tile must rest | within 15 mm of the socket's centre, turned by less than 20° | 80 mm between sockets, tiles of 54 mm |
 | Grip width | 85 mm open, 70 mm when it lets go | tile of 54 mm |
 | Payload | Gen3 4 kg | tile of 0.06 kg |
@@ -36,6 +36,8 @@ Written by the assistant on 1 January 2027 and posted as proposal #181. No perso
 - Trials with an error in where the plan aims. (The winning plan has been played on new seeds 16 to 31.)
 
 ## Failed, and why
+
+- Found in a review on 2 January 2027: with `no_turning` off, a turned tile set onto a taken cell stopped the rules with a TypeError. Fixed in `env/rules.py`, with a test. Not fixed: a piece pushed along the board without a grasp is not detected.
 
 - A first session of the assistant stopped at a usage limit after the code and one recording. A second session filled in task.json, the tests, and the pages, and played the trials. No code of env/ or policies/ was changed between the two sessions other than a comment.
 - The first test of the losing plan by the rules alone laid all tiles at once, before the flooz started, and so the losing plan won there. The test now lets 10 s pass per tile, as the robot needs about 15 s.
