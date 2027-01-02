@@ -2,6 +2,7 @@
 
 | File or folder | Origin | License and changes |
 |---|---|---|
+| results/models/inputs | Six original seed-zero JPEGs from MuJoCo 3.3.7, using Trial.read with the wide and wrist cameras on Panda, [iiwa 14](../terraria-pine-homestead-iiwa/ASSETS.md) and [Gen3](../terraria-pine-homestead-gen3/ASSETS.md). The brief and stock data describe the same initial scene. | Task-authored material under Apache-2.0. Mesh sources retain their own terms (Apache-2.0 Panda and hand, BSD iiwa and Gen3). The 640 × 360 frames were encoded directly from the simulator. |
 | robot | [MuJoCo Menagerie Panda](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/franka_emika_panda) | Apache-2.0, robot/LICENSE. Bundled MJCF and meshes. The loader resolves paths, removes the home keyframe, adds a camera, configures the solver and builds the surroundings. |
 | env/scene.py, env/timber.py, env/workshop.py | Procedural miniature, work cell and furniture. The material helpers build on the earlier Relay Panel prototype. | Original geometry. No game assets. |
 | env/art4 | Original procedural meadow and mountain horizon | Created for the cabin clearing |
