@@ -646,7 +646,7 @@ def build_model(layout: dict) -> mujoco.MjModel:
     <global offwidth="1280" offheight="720" azimuth="90" elevation="-38"/>
     <quality shadowsize="4096"/>
     <headlight ambient="0.22 0.23 0.21" diffuse="0.11 0.11 0.10" specular="0.02 0.02 0.02"/>
-    <map fogstart="16" fogend="44" znear="0.03" zfar="55" shadowclip="1.2" shadowscale="0.7"/>
+    <map fogstart="16" fogend="44" znear="0.008" zfar="55" shadowclip="1.2" shadowscale="0.7"/>
     <rgba haze="0.34 0.42 0.46 1"/>
   </visual>
 
