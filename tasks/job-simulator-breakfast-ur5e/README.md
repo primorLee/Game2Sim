@@ -65,7 +65,7 @@ A recording is a gzip file of JSON lines, 25 rows per second. The first line has
 
 ## Work record
 
-- Human hours: TODO
+- Human hours: about 12, for this folder and [`job-simulator-breakfast-gen3`](../job-simulator-breakfast-gen3) together, because both robots were added in one piece of work
 - AI assistant and model, what it did, and who verified it: Claude Code 2.1.358 (Anthropic) with the model Claude Opus 5.5 (`claude-opus-5-5`); a few of its helper agents ran on Claude Haiku 5.5. It searched the sources, measured the times in the recording, and wrote the code, the tests, and the documents. pentium3 chose the part and the simulator, agreed to this robot after the assistant proposed it, and checks the results and the videos
 - Attempts that failed, and what fixed them: for the level itself, see [`job-simulator-breakfast`](../job-simulator-breakfast). With this robot: the servos of the model lagged 0.2 s behind a moving target, so the drawer stayed half open and the bacon was grasped too high, and the servos of the arm are now twice as stiff. The gripper of the model snapped shut in under 0.1 s, so the command moves at 10 cm/s. Opened all the way, the linkage of the 2F-85 pushed the drawer back in and knocked a whole egg over, so it opens only to 3 cm after the drawer, and only 2 cm wider than the food when it puts food down. When they close on the 3 cm bacon, the pads swing down to 17 mm below the point between them, so that point stays 19 mm above what the food lies on. More in NOTES.md
 - Help from the core team: none

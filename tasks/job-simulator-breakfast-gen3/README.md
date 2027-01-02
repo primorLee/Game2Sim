@@ -65,7 +65,7 @@ A recording is a gzip file of JSON lines, 25 rows per second. The first line has
 
 ## Work record
 
-- Human hours: TODO
+- Human hours: about 12, for this folder and [`job-simulator-breakfast-ur5e`](../job-simulator-breakfast-ur5e) together, because both robots were added in one piece of work
 - AI assistant and model, what it did, and who verified it: Claude Code 2.1.358 (Anthropic) with the model Claude Opus 5.5 (`claude-opus-5-5`); a few of its helper agents ran on Claude Haiku 5.5. It searched the sources, measured the times in the recording, and wrote the code, the tests, and the documents. pentium3 chose the part and the simulator, agreed to this robot after the assistant proposed it, and checks the results and the videos
 - Attempts that failed, and what fixed them: for the level itself, see [`job-simulator-breakfast`](../job-simulator-breakfast). With this robot: from the place of the Panda the Gen3 could not reach above the ticket, so it stands 7 cm further forward. The thumb and the ring finger hit the walls of the drawer, so the cabinet is wider. The round tips rolled over the bacon or pressed it into the floor when they closed with all their force, so the hand closes only to 6 mm less than the food is wide. The bacon caught under the top of the cabinet, so the hand lifts it 1 cm and slides it 3 cm out before it lifts it further. A strip 1 cm thick still slipped out in 4 of 16 trials, so it is 1.5 cm thick. The curled ring finger hit the front of the drawer when it picked the egg, so the egg cup stands 2 cm further in. More in NOTES.md
 - Help from the core team: none

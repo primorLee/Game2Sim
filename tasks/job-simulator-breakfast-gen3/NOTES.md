@@ -50,7 +50,6 @@ Measured with `python -m env.robot_check` in an empty scene (counter, grill plat
 ## Open
 
 - The video of seed 0 and the release `job-simulator-breakfast-gen3-v1` with the recordings.
-- The human hours in the README.
 
 ## Failed, and why
 
