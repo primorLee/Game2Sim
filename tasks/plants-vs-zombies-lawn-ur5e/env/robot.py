@@ -26,7 +26,7 @@ FINGER_START = [0.0, 0.0]                  # open, at the start of a trial
 HAND = "arm/grip/base"                     # the body whose frame points along the fingers (z) and their opening (y)
 LEFT, RIGHT = "arm/grip/left_pad", "arm/grip/right_pad"
 PAD_BODIES = ["arm/grip/left_pad", "arm/grip/right_pad", "arm/grip/left_silicone_pad", "arm/grip/right_silicone_pad"]
-TCP = np.array([0.0, 0.0, 0.1306])         # the middle of the finger pads, in the frame of HAND
+TCP = np.array([0.0, 0.0, 0.1414])         # 8 mm above the finger tips, as the point of the Panda is, in the frame of HAND
 HOME = np.array([-0.3605, -1.8383, 1.4858, -1.2184, -1.5708, -0.3605])   # the carrying pose (own choice): the same point as the Panda, 0.53 m ahead and 1.07 m up
 WRIST_FROM = -3.0                          # rad: the last joint turns by a full turn either way, so any start is fine
 
