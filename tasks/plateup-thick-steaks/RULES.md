@@ -1,0 +1,74 @@
+# Rules of PlateUp!, plateup-thick-steaks
+
+The player runs a small restaurant alone: takes orders, cooks, and carries dishes to the tables. In this part two tables of two guests order thick cut steaks at the same time, and the kitchen has the two starter hobs of the first day. A thick steak takes long to cook, and a table that has one dish waits only a short time for the other. The round ends when every guest has eaten as ordered, or when a table runs out of patience, which loses the run in the game.
+
+## Rules
+
+Game times are for one player. All times here are 4 times as long, because the robot is slower than the cook of the game.
+
+| Rule | When this happens | This changes | Number in the game | Source | Number here | Why it differs |
+|---|---|---|---|---|---|---|
+| `thinking` | A group sits down | It can order after this time | 2.5 s | [wiki, Customers](https://wiki.plateupgame.com/gameplay/Customers) | 10 s | one factor |
+| `order patience` | A table is ready to order | It waits this long, then the run is lost | 200 s | the same page | 800 s | one factor |
+| `food patience` | The order is taken | The first dish has to come within this time, or the run is lost | 120 s | the same page and [Multiplayer](https://wiki.plateupgame.com/gameplay/Multiplayer) | 480 s | one factor |
+| `delivery patience` | The first dish is on the table | The rest has to come within this time, or the run is lost | 23.1 s | measured, see below. The wiki gives 20 s and 2.7 s for the delivery | 92.4 s | one factor |
+| cooking | A steak lies on a hob | It turns rare, medium, well done, and burnt | 10, 18, 26, 34 s at speed 1 | [wiki, Steak](https://wiki.plateupgame.com/recipes/Steak) | 53.3, 96, 138.7, 181.3 s | speed of the hob and one factor |
+| speed of the hob | | A starter hob cooks at 0.75 of the normal speed | 0.75 | [wiki, Starter Hob](https://wiki.plateupgame.com/appliances/StarterHob). Measured: 0.75 | 0.75 | |
+| off the hob | A steak is taken away | It stays as it is | | measured: seen on a counter | the same | |
+| `right dish` | A dish reaches a table | A guest takes it only if it is done as ordered | | own reading of "Cook steaks multiple times to match the order" on the page Steak | the same | |
+| price | A table has everything | It pays 5 coins for each steak | 5 | wiki, Steak | 5 | |
+| hobs | The day starts | The kitchen has two starter hobs | 2 | wiki, Steak and Starter Hob | 2 | |
+
+### Measured in recordings of the original
+
+One player, 30 pictures a second. From the picture in which the first of two guests gets the dish to the first darker picture of "Game Over":
+
+| Recording | Day | Seconds |
+|---|---|---|
+| [7YI96Tf60EY](https://archive.org/details/youtube-7YI96Tf60EY), about 1:38:00 | 2, pizza | 23.1 |
+| [IhjplyK7c-M](https://archive.org/details/youtube-IhjplyK7c-M), about 1:34:10 | 1, dumplings | 23.1 |
+| [DHmn6cFGJyI](https://archive.org/details/youtube-DHmn6cFGJyI), about 23:55 | 3, dumplings | 21.0, the reason is not known |
+
+Raw meat turned rare after 6.67 s and 6.66 s on a starter hob, and medium 2.70 s later. The wiki gives 5 s and 2 s at speed 1, which is 6.67 s and 2.67 s at 0.75.
+
+## Kept, changed, left out
+
+| Mechanic of the game | Kept, changed, or left out | Reason |
+|---|---|---|
+| Patience of a table in all its phases | Kept | It is the clock of this part |
+| Stages of a steak, two starter hobs | Kept | |
+| Guests order rare steaks too | Left out | After a rare steak the partner can still be cooked in time, so the decision would not matter |
+| Groups come one after the other during a day | Changed: two groups of two come at once | own choice: the decision is there from the first steak |
+| A hob within two tiles of a table cuts its patience for the first dish by 20 % | Left out | The hobs stand farther away |
+| Washing up, mess on the floor, buying, cards | Left out | Not needed in one short service |
+| Eating time | Left out | The round ends with the last dish |
+
+## Scoring, start, and end
+
+- Score of the game: coins, 20 in a complete round
+- Benchmark score: orders taken and dishes served, 6 in a complete round
+- Start of a level: two groups have just sat down, all steaks are raw, both hobs are empty
+- The level is completed when: all four guests have the steak they ordered
+- The level is lost when: a table runs out of patience
+- Time limit: none of its own. The patience of the tables is the clock of the game
+
+## Other characters
+
+The guests sit and do not move.
+
+## What the player cannot do
+
+To be completed with the detectors: throwing or pushing a dish to a table.
+
+## Plans
+
+| Plan | What it does | Result in the game | Rounds played |
+|---|---|---|---|
+| Winning | Cooks both steaks of a table, then those of the next | not played in the original | by the rules alone, see `tests/test_rules.py` |
+| Losing | Cooks one steak for every table first, then the partners | The three recordings above show this end: one guest has a dish, the partner's is not ready, and the run is lost | by the rules alone |
+| Shortcut | Serves raw steaks | not played in the original | by the rules alone |
+
+## Not found, or sources disagree
+
+- No recording of a thick steak on a hob was found. Its times come from the wiki alone. Those of the plain steak on the same page agree with the recording.
+- The bar over the table is empty about 19 s after the first dish, and the run ends about 4 s later. The time here is the one to the end of the run.
