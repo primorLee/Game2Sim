@@ -4,30 +4,43 @@ The player wants five lights that work after sunset. Both panels produce power w
 
 ## Rules
 
-[Endnight's Patch 11](https://steamcommunity.com/games/1326470/announcements/detail/6135647336827037365) explains the overnight battery requirement, grid limits and panel wiring. The [solar panel reference](https://sonsoftheforest.wiki.gg/wiki/Solar_Panel) describes daytime generation and stored power. The distinction between connected and disconnected branches comes from the wire topology. The layout and timing below are specific to this benchmark.
+[Endnight's Patch 11](https://store.steampowered.com/news/posts/?enddate=1694734411&feed=steam_community_announcements) explains the overnight battery requirement, grid limits and panel wiring. Find “Patch 11” and “large battery” on that page. The distinction between connected and disconnected branches comes from the wire topology. The layout and timing below are specific to this benchmark.
 
 | Trigger | Effect | Source value or evidence | Simulation and rationale |
 |---|---|---|---|
 | Panel wired to a grid | Daylight feeds that grid | Patch 11, wired grids | Two isolated circuits, one lamp rail and one spare load terminal. The extra circuit creates a controlled choice. |
 | Sunset | Generation falls to zero | Patch 11, night lighting needs a large battery | Three seconds of daytime after activation, then five seconds of darkness. Both times are our choices to expose the change quickly. Disabling `sunset` keeps solar output on, leaving the clock and scoring unchanged. |
-| Storage installed | Battery supplies only its own branch | Solar panel reference, energy storage | One charged module covers five low-load lamps for the full check. There is no overload or depletion in this short level. |
+| Storage installed | Battery supplies only its own branch | Patch 11, battery requirement | One charged module covers five low-load lamps for the full check. There is no overload or depletion in this short level. |
 | Module is seated | Release makes electrical contact persistent | Physical adaptation | Base on the assigned conductive pad for 150 ms, lateral error below 6 mm, bottom height within 1 mm of the 0.6 mm pad, local vertical dot product above 0.998, no finger contact. These tolerances fit the 7 mm clearance. |
+| Close the lead | A conductive path is available | Patch 11 allows panel connections with wires | Pull the captive connector at least 55 mm along a 64 mm rail with both fingers in contact at the threshold for 30 ms. This avoids handling loose wire. |
+| Rotate the isolator | Enable the load branch | Engineering adaptation | Turn the crank at least 1.04 rad on its 1.24 rad arc with the same two-finger dwell. Leaving either stop breaks continuity. Closing the test switch with a break fails. |
 | Switch depressed | Latch on and begin the test | Physical adaptation | At least 30 ms of finger contact beyond 6 mm of spring travel. This filters a brush of the cap. |
 
 ## Kept, changed, left out
 
-| Mechanic | Treatment | Reason |
+| In a camp power installation | In this workcell | Result |
 |---|---|---|
-| Electrical continuity and sunset | Kept | The choice is invisible in the daytime lighting result. |
-| Fixed wires and plug-in lamp collars | Changed | One reachable work area isolates circuit reasoning from cable manipulation. The red lead runs to the lamps and the ochre lead runs to a spare terminal. |
-| Solar charging and power limits | Simplified | The battery starts charged. Five lamps and two panels are benchmark quantities. No exact source capacity is claimed. |
-| Exploration, combat and construction | Left out | The parts are already at camp. |
+| Put solar panels on a support or in the open | Two panels start on stands | Left out |
+| Collect a large battery in the world | A charged pack starts within reach | Left out |
+| Connect the panel and the load with wire | A guided two-pin plug closes the cable run | Changed |
+| A grid is defined by its connections | Follow the lead from a dock to the lamp rail | Kept |
+| Connect storage to the grid needing it | Seat a battery on either branch | Kept |
+| Add bulbs to a wired structure | Fit five separate modules in wired seats on a bench | Changed |
+| Turn lights on | A rotary isolator and momentary test switch energize the rail | Changed |
+| Daylight powers a connected grid | Both panels supply power before sunset | Kept |
+| Solar production stops in the dark | At dusk the panels supply nothing | Kept |
+| Night lighting needs storage on the same grid | Only the connected pack supplies this rail | Kept |
+| Lights go dark without a working supply | Extinction immediately ends the timed test | Kept |
+| Time passes outdoors | The switch starts a compressed day and night | Changed |
+| Heavy loads dim the lights or overload the grid | Fixed sub-capacity load, no overload model | Left out |
+
+Scope is the lighting job at an existing camp. The benchmark ends at the night check. This sandbox has no authored mission or point total for that job. Panel mounting, item collection and overload are outside the measured interval.
 
 ## Scoring, start, and end
 
 The original activity has no published point total. `source_score` is a binary proxy for keeping the lights on, 1 on completion and 0 otherwise. Each currently lit lamp adds 20 benchmark points. This is an instantaneous score, so 100 by day does not prove completion. Only five illuminated lamps at activation and continuously through the end of the night interval pass. A dark lamp during that interval ends the run immediately. A returned plan that has not completed the check fails. A separate 180 s simulator watchdog marks a timeout.
 
-The bench starts with a disconnected pack, five loose bulbs and the switch open. Paired seeds change only the visible circuit routes and their graph. Each new pair samples loose-part offsets within 9 mm of each axis. There are no other characters.
+The bench starts with a disconnected pack, five loose bulbs and the connector withdrawn, the isolator off and the test switch open. Paired seeds change only the visible circuit routes and their graph. Each new pair samples loose-part offsets within 9 mm of each axis. There are no other characters.
 
 ## What the player cannot do
 
@@ -43,3 +56,7 @@ A part falling 50 mm below the bench is logged as `part_lost` and fails. Trigger
 | shortcut | Stop 90 mm beside the lamp dock | A near miss supplies no power |
 
 The original game was not run for this contribution. The number of devices, durations, press and fit tolerances are design choices, not measurements of the game.
+
+## Robot variants
+
+All three folders use the same seeds, physical task layout, rule timers, success thresholds and simulator clock (time factor 1.0). Policy computation pauses that clock. A model can take longer to reach a waypoint. The minimum commanded duration is the larger of the scripted duration and the largest absolute joint displacement times 0.92 s/rad. The seven arm servos use the Menagerie limits of 87 Nm on joints 1–4 and 12 Nm on joints 5–7. The native Panda hand uses its coupled finger tendon.
