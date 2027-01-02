@@ -28,6 +28,12 @@ DOING = ("nothing", "take_order", "cook", "plate", "serve")
 RECORDINGS = Path(__file__).resolve().parents[1] / "recordings"
 
 
+def paint(model, stages):
+    """The color of a steak shows how far it is cooked. `stages` holds the place of each steak in COLOR."""
+    for i, stage in enumerate(stages):
+        model.geom_rgba[model.geom(f"steak{i}").id][:3] = list(COLOR.values())[stage]
+
+
 class Over(Exception):
     """The trial has ended, in the middle of whatever the plan was doing."""
 
@@ -60,7 +66,7 @@ class World:
         self._finger = self.m.joint("right_driver_joint").dofadr[0]
         self._clean = sorted(range(len(self.level.dishes)), key=lambda i: abs(self.level.dishes[i][1] - sum(self.level.hobs) / self.hobs))
         self._plated, self._seats = {}, [0] * self.tables
-        self._paint()
+        paint(self.m, self._stages())
 
     @property
     def over(self):
@@ -83,8 +89,7 @@ class World:
         self._watch()
         self._ticks += 1
         if self.rows is not None and self._ticks % round(WATCH_S / CONTROL_S) == 0:
-            stages = [list(COLOR).index(self.done(i)) for i in range(len(self.level.steaks))]
-            self.rows.append((np.r_[self.d.time, self.d.qpos].astype(np.float32), stages, self.game.score, DOING.index(self.doing)))
+            self.rows.append((np.r_[self.d.time, self.d.qpos].astype(np.float32), self._stages(), self.game.score, DOING.index(self.doing)))
         if self.game.over:
             raise Over
         if self.game.seconds >= self.longest_s:
@@ -142,12 +147,10 @@ class World:
             served = dish.step(CONTROL_S, table, math.hypot(*speed) < 0.05, held, steaks, thrown)
             if served:
                 game.happen("served", table=served[0], steak=served[1])
-        self._paint()
+        paint(self.m, self._stages())
 
-    def _paint(self):
-        """The color of a steak shows how far it is cooked."""
-        for i in range(len(self.level.steaks)):
-            self.m.geom_rgba[self.m.geom(f"steak{i}").id][:3] = COLOR[self.done(i)]
+    def _stages(self):
+        return [list(COLOR).index(self.done(i)) for i in range(len(self.level.steaks))]
 
     # skills
     def wait(self, seconds):

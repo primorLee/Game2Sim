@@ -19,6 +19,7 @@ GRIDDLE = (0.075, 0.045, 0.01)  # half sizes of the hot plate: one steak lies on
 DISH_R, RIM, FLOOR = 0.09, 0.03, 0.01  # dish: radius, height of the rim, thickness of its floor
 HANDLE = DISH_R + 0.024  # from the middle of the dish to where the fingers hold it
 BUTTON_X, BUTTON_R, BUTTON_UP, TRAVEL = -1.05, 0.03, 0.03, 0.015  # where it stands on the table, its radius, its height, and how far it goes in
+EYE = (-0.2, 0.2, 1.4)  # the camera of the robot, on a thin mast at the back of its base
 STEP_S = 0.002
 
 
@@ -60,6 +61,8 @@ def build(level):
     for i in range(len(level.tables)):  # a pressed button sinks into its table
         ET.SubElement(contact, "exclude", body1="world", body2=f"button{i}")
     limit_motors(root.find("actuator"), root)
+    add_eye(root.find("worldbody/body[@name='base_link']"))
+    ET.SubElement(ET.SubElement(root, "custom"), "numeric", name="filament.cg.exposure", data="0.6")  # only the renderer of tools/ reads it
     ET.SubElement(world, "camera", name="view", pos="0 -4.2 3.4", xyaxes="1 0 0 0 .63 .777", fovy="48")
     return mujoco.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
 
@@ -85,6 +88,14 @@ def add_dish(world, i, x, y, turn):
         box(dish, f"rim{i}_{k}", ((DISH_R - 0.003) * math.cos(a), (DISH_R - 0.003) * math.sin(a), (FLOOR + RIM) / 2), (0.003, DISH_R * math.pi / sides, (RIM - FLOOR) / 2), "1 1 1 1", rub,
             mass=".002", euler=text(0, 0, turn(a)))
     box(dish, f"handle{i}", (-(DISH_R + 0.022), 0, 0.042), (0.024, 0.011, 0.024), ".2 .2 .2 1", ".8 .01 .0005", mass=".03")
+
+
+def add_eye(base):
+    """The two cameras of the published model look at the floor and at the hand, so a third one looks over the counter. Its mast is only drawn."""
+    x, y, z = EYE
+    for name, kind, pos, size in (("mast", "cylinder", (x, y, (z + 0.325) / 2), (0.012, (z - 0.325) / 2)), ("eye", "box", (x, y, z), (0.0125, 0.045, 0.0125))):
+        ET.SubElement(base, "geom", name=name, type=kind, pos=text(*pos), size=text(*size), mass="0", contype="0", conaffinity="0", rgba=".1 .1 .11 1")
+    ET.SubElement(base, "camera", name="robot", pos=text(x + 0.014, y, z), xyaxes="0 -1 0 .6 0 .8", fovy="75")
 
 
 def limit_motors(motors, root):

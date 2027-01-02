@@ -1,34 +1,83 @@
-# TODO name of the game: TODO title
+# PlateUp!: thick steaks for two tables
 
-TODO: one paragraph. What the robot does, what makes it hard, and what a high score means.
+A wheeled robot with one manipulator runs a small restaurant alone. It takes the orders of two tables of two guests, cooks four thick steaks on two hobs, lays each one into a dish, and carries the dishes to the tables. It wins when every guest has a steak that is done as ordered. What makes it hard is a short clock: once the first dish stands on a table, this table waits 92 s for the second one, and a raw steak needs at least 96 s on the hob. Whoever gives each table one steak first has nothing ready for the partners, and the run is lost. A high score means that the robot took the orders and served the dishes before anybody ran out of patience.
 
 ## Task
 
 - Task ID: `plateup-thick-steaks`
 - Proposal: TODO link to the issue
-- Authors, three at most, and what each one did: TODO
-- Others who helped: TODO
-- Ability: TODO one of the seven abilities, or Basic manipulation
-- Decision being tested: TODO one sentence
-- Changes to the rules of the game: TODO, or see [RULES.md](RULES.md)
+- Authors, three at most, and what each one did: Ruslan Rakhimov ([rakhimovv](https://github.com/rakhimovv)) set the goal and the limits of the task
+- Others who helped: none
+- Ability: Time pressure
+- Decision being tested: When both hobs are free, do both steaks of one table go on, or one steak for each table?
+- Length: the winning plan completes six scored sub-goals, two orders taken and four dishes served. It uses four kinds of action: driving, pressing, grasping, and placing. A round takes 6 to 8 minutes of simulated time
+- Changes to the rules of the game: all times are 4 times as long, two groups come at once, and nobody orders a rare steak, see [RULES.md](RULES.md#kept-changed-left-out)
 
 ## Environment
 
-- Simulator and version, hardware, dependencies: TODO
-- Robot: TODO wheeled or humanoid base, TODO gripper or dexterous, 1 in total. TODO model, and the reason if it differs from the catalog
-- What the policy sees: TODO
-- What the policy controls: TODO, with units and rate
-- Start and seeds: TODO what a seed changes, and which seeds are for building, training, and testing
-- Your own policy: TODO how somebody connects another policy or an agent, what it gets in each step, and what it returns. `run_trials.py tasks/plateup-thick-steaks --try <its name>` plays a function of `policies/plans.py` and leaves the table alone
-- What is simplified: TODO everything the simulation leaves out or makes easier
+- Simulator and version, hardware, dependencies: MuJoCo 4.1.0 and numpy 2.4.6 on Python 3.11 or later. It needs a processor and no graphics card. One round takes about half a minute
+- Robot: wheeled base, gripper, 1 in total. The [Stanford TidyBot](https://tidybot.cs.princeton.edu), a base that drives in every direction with a Kinova Gen3 manipulator and a Robotiq 2F-85 gripper, as published in [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/stanford_tidybot). Two things are ours. The motors of the published base have no limit, so here they push with at most 60 N and turn with at most 20 N m. And a camera stands on a thin mast at the back of the base. The joints of the manipulator get the peak torque of the manual, 54 and 34 N m, and the gripper is as published
+- What the policy sees: a plan gets the running trial, here called `world`. `world.seen(table)` gives what the game shows over a table: its phase, the patience that is left from 1 to 0, and the order once it is taken. `world.done(steak)` tells how far a steak is cooked, which the game shows by its color, and `world.on_hob` lists the steaks on the hobs. It may also read the pose and the joints of its own robot. The skills of our plans read the exact positions of steaks and dishes. `world.level` holds the orders before anybody has taken them, so a policy must not read it
+- What the policy controls: either whole skills, `take_order(table)`, `cook(steak)`, `plate(steak)`, `serve(steak, table)`, and `wait(seconds)`, or the robot itself, `world.robot`: set its `goal` (x, y, and yaw of the base in m and rad), `speed` (m/s), `target` (seven joint angles in rad), and `grip` (0 open to 255 shut), and call `world.robot.tick()` once for every 10 ms
+- Start and seeds: a seed changes the orders, the places of the two tables, which end of the counter has the steaks and which the dishes, and by about 1 cm and 6 degrees where each thing lies. Seeds 0-15 are for the table. Seeds from 5000 on were used for building. None is set aside for training
+- Your own policy: see [below](#your-own-policy). The clock runs only while the policy calls `tick()` or a skill, so time to think is not counted
+- What is simplified:
+  - The base slides along x and y and turns, as in the published model. It cannot tip and has no rolling wheels
+  - A steak is a stiff block of 11 x 6 x 3 cm and 0.21 kg. Heat is a clock that runs while the steak lies on a hob, and all that changes is the color
+  - A dish has an upright handle for the gripper, which the plate of the game does not have. It can slip, tip, and fall, and so can a steak. Nothing breaks or spills
+  - The guests, the counter, and the tables cannot move. The guests only sit there, and a button on each table takes the order
+  - The mast of the camera is only drawn and touches nothing
 
 ## Run it
 
+From the root of the repository:
+
 ```bash
-TODO install
-python skills/game2sim/scripts/run_trials.py tasks/plateup-thick-steaks --try nothing  # one round in which nobody acts, to see that it works
+cd tasks/plateup-thick-steaks
+pip install -r env/requirements.txt
+python env/get_robot.py
+cd ../..
+# one round in which nobody acts: it ends "not completed", score 0, after 810 s of simulated time
+python skills/game2sim/scripts/run_trials.py tasks/plateup-thick-steaks --try nothing --seeds 5000
+# one round of the winning plan: it ends "completed", score 100, after 406 s of simulated time
+python skills/game2sim/scripts/run_trials.py tasks/plateup-thick-steaks --try win --seeds 5000
+# all trials of the table again
 python skills/game2sim/scripts/run_trials.py tasks/plateup-thick-steaks --replay
 python skills/game2sim/scripts/check_task.py tasks/plateup-thick-steaks
+```
+
+### Your own policy
+
+Write a function into `policies/plans.py`:
+
+```python
+def one_guest(world):
+    while world.seen(0)["phase"] == "thinking":
+        world.wait(0.5)
+    world.take_order(0)
+    wanted = world.seen(0)["waiting_for"][0]
+    world.cook(0)
+    while world.done(0) != wanted:
+        world.wait(0.5)
+    world.plate(0)
+    world.serve(0, table=0)
+```
+
+Tables, steaks, and hobs count from 0. Play it from the root, as often as you like, without touching the table:
+
+```bash
+python skills/game2sim/scripts/run_trials.py tasks/plateup-thick-steaks --try one_guest --seeds 5000
+```
+
+It prints how the round ended: one guest eats, the partner gets nothing, and the patience of the table runs out. While your function is in the file, `check_task.py` says that the code has changed since the trials. That is expected: do not play the table with `--again`, take the function out again.
+
+### Pictures and videos
+
+Every trial writes its motion into `recordings/`. `tools/picture.py` draws one moment of it and `tools/video.py` the whole round. Nothing is played again. They need Python 3.12, pillow, and a graphics card with Vulkan, and the videos also need ffmpeg.
+
+```bash
+cd tasks/plateup-thick-steaks
+python tools/video.py win-5000 win.mp4
 ```
 
 ## Results
@@ -36,14 +85,19 @@ python skills/game2sim/scripts/check_task.py tasks/plateup-thick-steaks
 <!-- results -->
 <!-- /results -->
 
+The trials of the table are not played yet. What the plans did on the seeds for building is in [NOTES.md](NOTES.md#done).
+
 - Videos: TODO links to one trial that wins and one that loses
-- What was checked in the original game, and what only in simulation: TODO
-- Checks that do not pass or do not apply, and why: TODO
+- Recordings of one trial for every seed: TODO link, after the trials of the table
+- What was checked in the original game, and what only in simulation: the short patience after the first dish and the speed of the starter hob were measured in recordings of other players. The times of the thick steak come from the wiki alone. Nobody played this part in the original game
+- Two other ways also win, and the game allows both: holding the first dish of a table back until its partner is done, and cooking ahead of the orders. So the losing plan loses by its cooking order together with the habit of serving at once, which both plans share
+- What was not tested: a learned policy, a model as the player, a real robot, and a comparison with a round in the original game
+- Checks that do not pass or do not apply, and why: TODO after the trials of the table
 
 ## Work record
 
-- Human hours: TODO
-- What an AI assistant did, and who verified it: TODO
-- Attempts that failed, and what fixed them: TODO
-- Help from the core team: TODO
-- Known limits: TODO
+- Human hours: not recorded
+- What an AI assistant did, and who verified it: an AI assistant wrote the code, the tests, and the texts, measured in the recordings, and played the trials. Other AI assistants reviewed the rules, the detectors, and the tests in two rounds. No person has verified it yet
+- Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed)
+- Help from the core team: none
+- Known limits: the right cooking order is the same on every seed. Seeds change the orders, the tables, and the places on the counter, and by the rules alone that gives 9 different rounds
