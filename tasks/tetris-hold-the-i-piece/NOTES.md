@@ -31,6 +31,7 @@ Written by the assistant on 1 January 2027 and posted as proposal #184. No perso
 
 ## Open
 
+- `env/robot.py` holds `GRIP_LOOSE`, which this task does not use, and comments that speak of pegs. They were left so that the code of the trials stays the same.
 - Open the pages that RULES.md cites, or play, and check the rules marked *source*.
 - Let a model play through `agent/tools.py`, and give `pick` a grasp from the picture in place of the true pose.
 - Seeds where holding is wrong, or where another piece than the I piece decides, so that a fixed habit does not win.
