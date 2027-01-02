@@ -2,42 +2,22 @@
 
 ## The brief
 
-Fit a charged pack to the panel wired to five camp lamps. Switch on the rail, get an overloaded circuit back within capacity and keep all five lamps lit after the panels stop generating. [Proposal #160](https://github.com/primorLee/Game2Sim/issues/160) describes the scope. [RULES.md](RULES.md) maps the source to the simulation.
+Deploy the solar panels, follow the wire to the active branch and fit a battery and five lamp modules. The lights dim under eight loads. Shed three work lights before the breaker trips. When the sun sets, keep the camp lit for five uninterrupted seconds. A wrong connection can still be repaired in the dark. [Proposal #160](https://github.com/primorLee/Game2Sim/issues/160).
 
 ## Measurements of the robot
 
-The seven arm servos use the Menagerie limits of 87 Nm on joints 1–4 and 12 Nm on joints 5–7. The native Panda hand uses its coupled finger tendon. The 100 g battery is the heaviest load. Each 60 g bulb and the pack have a 34 mm grip width. The sockets require 150 ms of released, supported contact. A 64 mm rail and 1.24 rad crank require bilateral jaw contact for 30 ms beyond 55 mm and 1.04 rad respectively. The switch needs 6 mm of travel for 30 ms. The most distant crank waypoint is about 643 mm horizontally from the base. The gripper opens to 80 mm. Servo timing is specified in [Robot variants](RULES.md#robot-variants). Fixed bases require no navigation, turning clearance or floor pickups.
+The seven arm servos use the Menagerie limits of 87 Nm on joints 1–4 and 12 Nm on joints 5–7. The native Panda hand uses its coupled finger tendon. The 100 g battery is the heaviest load. Each 60 g bulb and the pack have a 34 mm grip width. The sockets require 150 ms of released, supported contact. A 64 mm rail and 1.24 rad crank require bilateral jaw contact for 30 ms beyond 55 mm and 1.04 rad respectively. The switch needs 6 mm of travel for 30 ms. The most distant crank waypoint is about 643 mm horizontally from the base. The gripper opens to 80 mm. Servo timing is specified in [Robot variants](RULES.md#robot-variants). Fixed bases require no navigation, turning clearance or floor pickups. Both 240 g arrays must rotate by at least 0.48 rad. The coupling targets nine radians per metre of connector travel.
 
-| Measurement | Seed-zero winning plan and layout constraints |
-|---|---|
-| Grip | Lowest median two-pad friction estimate over measured carries 2.192 N, compared with a maximum payload weight of 0.981 N (2.23×). |
-| Push | The spring contributes 1.92 N at 6 mm travel (320 N/m), before gravity and damping. No base push. |
-| Reach | 590.1 mm to the furthest part station. Approach at 178 mm. Table grasps at 45 mm. |
-| Grip width | 34 mm grip width. Maximum width 64 mm. The fixed base never uses a doorway. |
-| Speed | Peak sampled joint speed 1.588 rad/s during unloaded approach or retraction and 1.326 rad/s during transport. |
-| Timing | Close for 0.55 s, lift for at least 1 s, place for at least 0.60 s, release over 0.45 s and press for at least 0.45 s. |
-
-These measurements are from the working scene. They do not establish physical payload ratings. The command `python grip.py` samples the seed-zero win at 500 Hz. Friction estimates are Coulomb upper bounds from solved contact forces. Short reductions in grip force are possible. A median cannot guarantee a minimum. The saved 20 Hz states can miss faster motion.
+The command `python grip.py` samples the seed-zero plan at 500 Hz. Friction estimates are diagnostics from simulation. No physical payload rating is inferred. The contact distance is signed and includes solver compliance. The state archive samples at 20 Hz and cannot rule out contacts between frames.
 
 ```text
-Franka Emika Panda
-Task sons-of-the-forest-night-power
-Simulation commit 9566f592c0028ad78d8cf12da782939afee4720e
-Runner fingerprint 4a648006e3
-
+Sampled trajectory checks , 20 Hz plus the terminal frame
 Verified 64 recordings and matching traces.
 Peak joint speed (rad/s) 1.5899202379743822
-Least peak switch travel (mm) 8.321900118154625
+Least peak switch travel (mm) 8.321900118154693
 Deepest sampled contact (mm) -0.9888340719044209
 
-Passed 49 additional checks
-
-Omits one operation in the seed-zero plan. Each line gives the operation, remaining raw score and stop reason. All failed.
-pull 0 lamp lead disconnected
-turn 0 auxiliary load tripped the grid
-press 0 incomplete plan
-
-Seed 0 force probe at 500 Hz
+Seed 0 probe at 500 Hz
 Item | steps | median weaker jaw N | median friction bound N | weight N | peak rad/s | min bound N | one-sided frames
 battery 949 0.8168 2.1953 0.981 1.3268 0.4824 1
 bulb1 525 0.8327 2.1965 0.5886 0.6325 0.2956 1
@@ -45,20 +25,30 @@ bulb2 525 0.8312 2.1924 0.5886 0.6826 0.2929 2
 bulb3 525 0.8323 2.1931 0.5886 0.7029 0.2879 3
 bulb4 525 0.8316 2.1948 0.5886 0.7268 0.2854 3
 bulb5 525 0.8304 2.1937 0.5886 0.6522 0.2931 1
+
+Omitted operations (raw marks)
+pull 0 lamp lead disconnected
+turn 0 auxiliary load tripped the grid
+press 7 incomplete plan
+
+Passed 65 additional checks
+OK (8,) 24 0.1  (action shape, display length, time after one step)
 ```
 
 ## Done
 
-Simulator revision `9566f592c0028ad78d8cf12da782939afee4720e`, fingerprint `4a648006e3`. A clean checkout reproduced all numeric results for 16 seeds in four conditions on Linux x86-64 with Python 3.13.7 and MuJoCo 3.3.7. The clock pauses during policy computation. The first win ran in 8.13 s of wall time with other jobs on a Ryzen 9 8945HX. Simulated time was 71.28 s.
+Simulation revision `2aae820e50e4ef5fa894af19f6f8ba4a64551d71`, runner fingerprint `1bb89f068c`. A fresh archive replay reproduced all 64 formal trials. The installed environment used CPython 3.13.7 on Linux x86-64 and MuJoCo 3.3.7. The public records were checked against their event traces.
 
 [Seed-zero win](results/traces/win-0-0.jsonl) · [Matched loss](results/traces/lose-0-0.jsonl) · [Extra controls](results/diagnostics.csv) · [100 layouts](results/layouts.csv)
 
-`lead_connected` 3.76 s → `battery_connection` 12.53 s → `socket_seated` 20.65 s → `socket_seated` 28.11 s → `socket_seated` 35.51 s → `socket_seated` 42.86 s → `socket_seated` 50.16 s → `switch_closed` 54.28 s → `lights_dimmed` 54.28 s → `isolator_closed` 60.13 s → `load_restored` 60.13 s → `sunset` 66.28 s → `success` 71.28 s.
+The seed-zero win passes these milestones in simulator time. Repeated event names are shown at first occurrence.
+
+`lead_connected` 3.76 s → `battery_connection` 12.53 s → `socket_seated` 20.65 s → `switch_closed` 54.28 s → `lights_dimmed` 54.28 s → `lamp_on` 54.28 s → `isolator_closed` 60.13 s → `load_restored` 60.13 s → `sunset` 66.28 s → `night_watch` 66.28 s → `success` 71.28 s
 
 For an independent check of this model’s 16 published wins, run from the task directory in the README environment. The checksum file covers all models. The filter selects only this folder’s winning records.
 
 ```bash
-ROOT=https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/870b2901372f8bc4091604e40f9461de1d586ac3/v3/night-power
+ROOT=https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/a22ac52f3dfbd1513eb5c6622168527f756bda69/v4/night-power
 MODEL=panda
 SAMPLE=$(mktemp -d)
 mkdir -p "$SAMPLE/$MODEL/records"
@@ -72,14 +62,14 @@ python audit.py --archive "$SAMPLE/$MODEL/records"
 MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 python render.py "$SAMPLE/$MODEL/records/win-0.npz" "$SAMPLE/win.mp4"
 ```
 
-Rendering also needs Mesa EGL and FFmpeg with libx264 on PATH, or set `FFMPEG` to its absolute path. [Watch the complete recorded trial](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/870b2901372f8bc4091604e40f9461de1d586ac3/v3/night-power/panda/win.mp4). Playback switches to real time around key events. The final frame is held for 1.2 s. The model’s RGB views use the same MuJoCo scene. The player overlay is drawn separately.
+Rendering needs Mesa EGL or a GPU EGL context and FFmpeg with libx264 on PATH. You can also set `FFMPEG` to the encoder path. [Complete replay](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/a22ac52f3dfbd1513eb5c6622168527f756bda69/v4/night-power/panda/win.mp4).
 
 ## Failed, and why
 
-Fitting storage to the spare circuit leaves all five lamps lit before sunset and none after. Leaving the three work lights connected trips the breaker before dusk in 16/16 extra runs per model. Relaxing terminal contact alone allows a near miss to power the circuit. `python omissions.py` removes one operation at a time from the first layout. The raw counts and failure reasons are above. `python diagnostics.py` repeats all extra trials. The official runs repeated locally.
+Only the connected branch can supply the lamps at night. Retaining daylight generation rescues the wrong-dock plan. The near miss fails unless terminal contact is relaxed. Extra runs include overload and repair. A calibrated overhead RGB rule chose the correct branch on seeds 16–19. Other pick positions remain surveyed.
 
-An early control lost a finger on the curved crank path. Changing the start angle kept the final arc accessible. A lightly damped iiwa wrist let the battery tilt into the dock rim. Joint armature and damping fixed that instability. Earlier pilots exposed mesh seams, a cached bright sky after sunset and low grip margin with a 130 g battery. The current pack weighs 100 g.
+Earlier prototypes could show 100 while the sun was still up, and a wrong connection ended the run before the player could correct it. The last mark now requires a complete watch. The repair plan moves the same free battery after a blackout and restarts the full timer.
 
 ## Open
 
-This tests a wired camp that is already built. The connectors are guided, the bulbs have rigid bases and the pack uses a discrete load model. Scavenging, mounting panels and routing flexible wire are outside the task. Results use privileged baseline scripts. Original game playback, hardware trials, a learned policy and independent review remain open.
+The job begins at an existing camp. It omits collecting parts, building a cabin and placing roof supports. The plug drives the panels through a mechanical linkage. The bulbs use push-in modules with a ribbed base and require no screw motion. Cables are fixed and the electrical model uses discrete loads. The available sources establish the activity and ordering. Geometry, material parameters and timings are engineering choices. A visual policy and a hardware run remain untested.
