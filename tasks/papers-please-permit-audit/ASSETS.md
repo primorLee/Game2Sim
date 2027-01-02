@@ -33,6 +33,7 @@ The code in `env/scene.py` builds the desk, the drawer, the papers, the stamps, 
 | `downloads/polyhaven/carton/` | Cardboard Box 01, on the shelves | Rahul Chaudhary | [Poly Haven](https://polyhaven.com/a/cardboard_box_01) | CC0 | The files stay as they are. `look/booth.py` chooses size and place |
 | `downloads/polyhaven/camera/` | Security Camera 01, below the ceiling, where the camera `desk` is | Alexander Otterbeck and Yann Kervran | [Poly Haven](https://polyhaven.com/a/security_camera_01) | CC0 | The files stay as they are. `look/booth.py` chooses size and place |
 | `downloads/polyhaven/fuses/` | Power Box 01, on the wall | Rico Cilliers and Yann Kervran | [Poly Haven](https://polyhaven.com/a/power_box_01) | CC0 | The files stay as they are. `look/booth.py` chooses size and place |
+| The font of all printed papers and signs, inside the Pillow package | Aileron Regular, which `look/printed.py` draws the text with | Sora Sagano | [Dot Colon](https://dotcolon.net/fonts/aileron), in the Python package `pillow` | CC0, as that page says | None. It is not copied into this folder |
 | `ibl.ktx`, inside the MuJoCo package | The light of the sky | The authors of MuJoCo. The package does not say where the picture was taken | The Python package `mujoco` 4.2.0, folder `assets` | Apache 2.0, as the package | None. It is not copied into this folder |
 | Recordings of trials | Our own trials of the table | This task | `env/recording.py`. Not public yet | Apache 2.0 | |
 

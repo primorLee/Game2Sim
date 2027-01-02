@@ -4,7 +4,7 @@ For the next person or assistant who works on this folder.
 
 ## The brief
 
-Not shown to a maintainer yet. The proposal is a draft, and it waits for the owner of the task.
+The proposal is [issue #259](https://github.com/primorLee/Game2Sim/issues/259). No maintainer has answered it yet.
 
 ## Two versions
 
@@ -52,7 +52,8 @@ This comes from 20 days for each robot, which were played before the table with 
 ## Open
 
 - A model that plays with `interface.py`
-- A person who checks the rules in the game, the pictures, and the videos
+- A person who checks the rules in the game. The author has watched the videos and looked at the pictures of this version, and both have to be looked at again after the changes below
+- The newest rules of the project: a weight and contact for the travellers, the walls, and everything at the walls and outside, papers that bend, two models that play, and the seven items of the self-check
 
 ## Failed, and why
 

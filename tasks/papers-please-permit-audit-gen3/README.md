@@ -42,7 +42,9 @@ The passport hides the second paper completely, and every other second paper is 
   - Papers are stiff boards in the physics, and a passport is always open. The pictures show a booklet with hard covers and a creased sheet, but nothing bends when it is touched. The robot holds only the passport, by its covers
   - Gravity does not pull on the arm, as if its motors always held it up. The joint torques that we report include the weight of the arm. The grip is set to 40 N
   - The travellers are figures without weight or contact behind the glass. A force of 12 N at most pushes the drawer in, and the program puts the papers of the next traveller into the drawer on the far side of the glass
-  - The props on the desk have simple contact shapes, and those at the walls have none
+  - The things on the desk have simple contact shapes that are fixed to it, so they can be hit but not knocked over. The rule book, the bulletin, the pen, the citation slips, and the upper half of the case of the stamps have none
+  - The walls, the ceiling, everything at the walls and under the ceiling, and everything outside the window are only drawn. Nothing can touch them
+- What does not meet the newest rules of the project yet, and will be changed: they ask for a weight and for contact on everything that can be seen, and for soft things that are computed as soft, see [what has to be modelled](https://github.com/primorLee/Game2Sim/blob/main/skills/game2sim/references/objects.md). Here, the travellers and the surroundings have neither weight nor contact, and the papers are stiff
 
 ### Your own policy
 
@@ -179,15 +181,15 @@ With the times of the TidyBot, every one of these numbers stays within one point
   - `papers_panda_lose.mp4`: `85b9f9a3094be7384ab9844aa409fc2e6c4b942e19ec53d5e74ae9a813ec314d`
   - `papers_ur5e_win.mp4`: `85465c19d4f2db3330ba8a6d13a6f0d323c91bf54058d711956a365358bcf375`
   - `papers_tidybot_win.mp4`: `8d35439bf3189dcf5d40d2dd8b12a0cc88c1dffc0abbaea3bbfeb0c69492e55e`
-- Recordings: every winning day in the tables of the three robots was recorded, one for each seed, and the recordings are not public yet. [env/recording.py](env/recording.py) says what is in them. The seed and the version of the layout give back the day, and the joint positions of a row give back every pose in it. Of the contacts, a recording keeps which things touch, and no points or forces
+- Recordings: every winning day in the tables of the three robots was recorded, one for each seed. They will be published together with the final version of this task. [env/recording.py](env/recording.py) says what is in them. The seed and the version of the layout give back the day, and the joint positions of a row give back every pose in it. Of the contacts, a recording keeps which things touch, and no points or forces
 - What was checked in the original game, and what only in simulation: @ChenYX24 has played the game. For this task, the rules were taken from a recording of the game and from pages, not from memory: an AI assistant watched day 4 in the recording, picture by picture, and read the pages, see [RULES.md](RULES.md#sources). Everything else was seen in simulation only
-- Checks that do not pass or do not apply, and why: the script of the Skill says that no videos are linked, because they are not public yet
+- Checks that do not pass or do not apply, and why: none of the script of the Skill. The seven items of the [self-check](https://github.com/primorLee/Game2Sim/blob/main/skills/game2sim/references/self-check.md) are newer than this version and are not done yet. Item 4, real things, will not pass before the travellers, the surroundings, and the papers are changed, and for item 5, two models still have to play
 - What was not tested: a model or a learned policy, a real robot, and the check on GitHub
 
 ## Work record
 
-- Human hours: to be filled in by the author before this leaves draft
-- AI assistant and model, what it did, and who verified it: Claude (Claude Opus 5.6, in Claude Code) watched the recording, read the pages, wrote the code, the tests, and these pages, played the first rounds on a server, and wrote the script that plays the tables and draws the pictures on a Mac. Gemini, another AI assistant, wrote a first draft of the idea and checked the earlier version, a shift of six travellers, which stands in the history of this folder up to commit `72e4719`. It has not checked this version. **No person has verified any of it yet**
+- Human hours: not recorded
+- AI assistant and model, what it did, and who verified it: Claude (Claude Opus 5.6, in Claude Code) watched the recording, read the pages, wrote the code, the tests, and these pages, played the first rounds on a server, and wrote the script that plays the tables and draws the pictures on a Mac. Gemini, another AI assistant, wrote a first draft of the idea and checked the earlier version, a shift of six travellers, which stands in the history of this folder up to commit `72e4719`. It has not checked this version. What the author has looked at stands in the pull request
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed-and-why)
 - Help from the core team: none, apart from the Skill and its scripts
 - Known limits: every traveller asks for the same movements, so the level asks little of grasping. Talking, faces, seals, and the story are left out
