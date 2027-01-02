@@ -52,7 +52,7 @@ The tested rule is `impostor`. When the trials switch it off, the impostor does 
 | The impostor kills somebody whom it meets alone | Changed. The robot is switched off | Combat is left out. It is the other half of the decision |
 | The round goes on after the first victim | Changed. It ends, and the crew has lost | One robot alone cannot save the reactor |
 | The other rooms, such as MedBay, Security, Weapons, Navigation, Shields, and the engines | Left out | Four tasks fill one round |
-| Meetings and votes, which can also win the round | Left out | They need speech, and not hands |
+| Meetings and votes, which can also win the round | Left out | They are talk. They give the hands of a robot nothing to do, and a robot policy does not need to have language |
 | Reports of a victim | Left out | The round ends with the first one |
 | Vents | Left out | A robot on wheels does not fit |
 | Sabotage of the lights | Left out | One alarm is enough to force the decision |

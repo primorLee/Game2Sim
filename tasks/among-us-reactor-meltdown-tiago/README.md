@@ -106,7 +106,7 @@ Pictures need a graphics card. The first one in a trial takes about 20 s, becaus
 ## Work record
 
 - Human hours: about 1.5 for this robot, by Liangqi Yuan on 1 January 2027, on top of the 3.5 for the level with Stretch 3. This includes waiting for the assistant
-- AI assistant and model, what it did, and who verified it: Claude Code (Claude Opus 5.6) proposed TIAGo with the Hey5 hand, and Liangqi Yuan agreed. It wrote the code and these documents, searched for the arm postures, made the video, and checked the code with the tests and the trials. Liangqi Yuan reviewed the level with Stretch 3. His review of this folder is still open
+- AI assistant and model, what it did, and who verified it: Claude Code (Claude Opus 5.6) proposed TIAGo with the Hey5 hand, and Liangqi Yuan agreed. It wrote the code and these documents, searched for the arm postures, and made the video. It also checked the code, with the tests and the trials. Liangqi Yuan gave the direction, reviewed the level and its rules, and watched the video of this robot
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed-and-why)
 - Help from the core team: none so far
 - Known limits:
