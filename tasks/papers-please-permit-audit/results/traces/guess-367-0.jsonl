@@ -1,0 +1,66 @@
+{"t": 1.8, "event": "called", "traveller": 1, "score": 0, "right": 0}
+{"t": 16.18, "event": "papers_arrive", "traveller": 1, "score": 0, "right": 0}
+{"t": 20.57, "event": "stamped", "traveller": 1, "color": "green", "x_mm": 0.1, "y_mm": -31.3, "score": 0, "right": 0}
+{"t": 26.81, "event": "citation", "traveller": 1, "stamps": ["green"], "reason": "card_name", "costs": 0, "score": 0, "right": 0}
+{"t": 28.96, "event": "called", "traveller": 2, "score": 0, "right": 0}
+{"t": 43.34, "event": "papers_arrive", "traveller": 2, "score": 0, "right": 0}
+{"t": 47.71, "event": "stamped", "traveller": 2, "color": "green", "x_mm": -2.5, "y_mm": -31.4, "score": 0, "right": 0}
+{"t": 53.95, "event": "citation", "traveller": 2, "stamps": ["green"], "reason": "card_born", "costs": 0, "score": 0, "right": 0}
+{"t": 56.1, "event": "called", "traveller": 3, "score": 0, "right": 0}
+{"t": 70.48, "event": "papers_arrive", "traveller": 3, "score": 0, "right": 0}
+{"t": 74.33, "event": "stamped", "traveller": 3, "color": "red", "x_mm": -2.6, "y_mm": -31.4, "score": 0, "right": 0}
+{"t": 80.07, "event": "citation", "traveller": 3, "stamps": ["red"], "reason": "the papers were in order", "costs": 5, "score": -5, "right": 0}
+{"t": 82.22, "event": "called", "traveller": 4, "score": -5, "right": 0}
+{"t": 96.6, "event": "papers_arrive", "traveller": 4, "score": -5, "right": 0}
+{"t": 100.41, "event": "stamped", "traveller": 4, "color": "red", "x_mm": -1.2, "y_mm": -31.4, "score": -5, "right": 0}
+{"t": 106.15, "event": "judged_right", "traveller": 4, "stamps": ["red"], "score": 0, "right": 1}
+{"t": 108.3, "event": "called", "traveller": 5, "score": 0, "right": 1}
+{"t": 122.68, "event": "papers_arrive", "traveller": 5, "score": 0, "right": 1}
+{"t": 126.49, "event": "stamped", "traveller": 5, "color": "red", "x_mm": 1.5, "y_mm": -31.3, "score": 0, "right": 1}
+{"t": 132.21, "event": "judged_right", "traveller": 5, "stamps": ["red"], "score": 5, "right": 2}
+{"t": 134.36, "event": "called", "traveller": 6, "score": 5, "right": 2}
+{"t": 148.74, "event": "papers_arrive", "traveller": 6, "score": 5, "right": 2}
+{"t": 152.57, "event": "stamped", "traveller": 6, "color": "red", "x_mm": -0.3, "y_mm": -31.3, "score": 5, "right": 2}
+{"t": 158.31, "event": "judged_right", "traveller": 6, "stamps": ["red"], "score": 10, "right": 3}
+{"t": 160.46, "event": "called", "traveller": 7, "score": 10, "right": 3}
+{"t": 174.84, "event": "papers_arrive", "traveller": 7, "score": 10, "right": 3}
+{"t": 179.19, "event": "stamped", "traveller": 7, "color": "green", "x_mm": -0.5, "y_mm": -31.3, "score": 10, "right": 3}
+{"t": 185.41, "event": "judged_right", "traveller": 7, "stamps": ["green"], "score": 15, "right": 4}
+{"t": 187.56, "event": "called", "traveller": 8, "score": 15, "right": 4}
+{"t": 201.94, "event": "papers_arrive", "traveller": 8, "score": 15, "right": 4}
+{"t": 205.77, "event": "stamped", "traveller": 8, "color": "red", "x_mm": -1.5, "y_mm": -31.4, "score": 15, "right": 4}
+{"t": 211.51, "event": "judged_right", "traveller": 8, "stamps": ["red"], "score": 20, "right": 5}
+{"t": 213.66, "event": "called", "traveller": 9, "score": 20, "right": 5}
+{"t": 228.04, "event": "papers_arrive", "traveller": 9, "score": 20, "right": 5}
+{"t": 232.43, "event": "stamped", "traveller": 9, "color": "green", "x_mm": -4.0, "y_mm": -31.2, "score": 20, "right": 5}
+{"t": 238.69, "event": "citation", "traveller": 9, "stamps": ["green"], "reason": "card_born", "costs": 5, "score": 15, "right": 5}
+{"t": 240.84, "event": "called", "traveller": 10, "score": 15, "right": 5}
+{"t": 255.22, "event": "papers_arrive", "traveller": 10, "score": 15, "right": 5}
+{"t": 259.05, "event": "stamped", "traveller": 10, "color": "red", "x_mm": -0.1, "y_mm": -31.3, "score": 15, "right": 5}
+{"t": 264.79, "event": "citation", "traveller": 10, "stamps": ["red"], "reason": "the papers were in order", "costs": 10, "score": 5, "right": 5}
+{"t": 266.94, "event": "called", "traveller": 11, "score": 5, "right": 5}
+{"t": 281.32, "event": "papers_arrive", "traveller": 11, "score": 5, "right": 5}
+{"t": 285.15, "event": "stamped", "traveller": 11, "color": "red", "x_mm": -0.2, "y_mm": -31.3, "score": 5, "right": 5}
+{"t": 290.89, "event": "citation", "traveller": 11, "stamps": ["red"], "reason": "the papers were in order", "costs": 15, "score": -10, "right": 5}
+{"t": 293.04, "event": "called", "traveller": 12, "score": -10, "right": 5}
+{"t": 307.42, "event": "papers_arrive", "traveller": 12, "score": -10, "right": 5}
+{"t": 311.23, "event": "stamped", "traveller": 12, "color": "red", "x_mm": -0.1, "y_mm": -31.3, "score": -10, "right": 5}
+{"t": 316.95, "event": "judged_right", "traveller": 12, "stamps": ["red"], "score": -5, "right": 6}
+{"t": 319.1, "event": "called", "traveller": 13, "score": -5, "right": 6}
+{"t": 333.48, "event": "papers_arrive", "traveller": 13, "score": -5, "right": 6}
+{"t": 337.83, "event": "stamped", "traveller": 13, "color": "green", "x_mm": -0.1, "y_mm": -31.3, "score": -5, "right": 6}
+{"t": 344.05, "event": "judged_right", "traveller": 13, "stamps": ["green"], "score": 0, "right": 7}
+{"t": 346.2, "event": "called", "traveller": 14, "score": 0, "right": 7}
+{"t": 360.58, "event": "papers_arrive", "traveller": 14, "score": 0, "right": 7}
+{"t": 364.99, "event": "stamped", "traveller": 14, "color": "green", "x_mm": -3.1, "y_mm": -31.3, "score": 0, "right": 7}
+{"t": 371.25, "event": "citation", "traveller": 14, "stamps": ["green"], "reason": "card_name", "costs": 20, "score": -20, "right": 7}
+{"t": 373.4, "event": "called", "traveller": 15, "score": -20, "right": 7}
+{"t": 387.78, "event": "papers_arrive", "traveller": 15, "score": -20, "right": 7}
+{"t": 391.59, "event": "stamped", "traveller": 15, "color": "red", "x_mm": 0.4, "y_mm": -31.3, "score": -20, "right": 7}
+{"t": 397.31, "event": "judged_right", "traveller": 15, "stamps": ["red"], "score": -15, "right": 8}
+{"t": 399.46, "event": "called", "traveller": 16, "score": -15, "right": 8}
+{"t": 413.84, "event": "papers_arrive", "traveller": 16, "score": -15, "right": 8}
+{"t": 417.67, "event": "stamped", "traveller": 16, "color": "red", "x_mm": -0.7, "y_mm": -31.3, "score": -15, "right": 8}
+{"t": 420.0, "event": "booth_closes", "score": -15, "right": 8}
+{"t": 423.41, "event": "citation", "traveller": 16, "stamps": ["red"], "reason": "the papers were in order", "costs": 25, "score": -40, "right": 8}
+{"t": 423.41, "event": "day_over", "citations": 8, "needed": 50, "clock": "18:00, and the last traveller has left", "score": -40, "right": 8}

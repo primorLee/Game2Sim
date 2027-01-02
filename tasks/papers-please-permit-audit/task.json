@@ -1,0 +1,15 @@
+{
+  "id": "papers-please-permit-audit",
+  "game": "Papers, Please",
+  "part": "Day 4, 26 November 1982: work at the border window from 6:00 to 18:00. Call each traveller with the horn, read the passport, lift it off the entry permit or ID card, compare both, stamp the visa, and push the papers back, until the day has paid for rent, food, and heat",
+  "ability": "Understanding mechanisms",
+  "robot": {"base": "fixed", "hand": "gripper", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315],
+  "plans": {"win": "win", "lose": "lose", "shortcut": "deny_all"},
+  "tested_rule": "second_paper_must_agree",
+  "why_no_rule_off": "",
+  "prohibited_events": ["handed_back_unstamped"],
+  "on_github": {"python": "3.12", "setup": ["pip install -r env/requirements.txt", "python env/get_robot.py"]}
+}
