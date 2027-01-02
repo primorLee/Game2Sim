@@ -1,0 +1,15 @@
+{
+  "id": "job-simulator-breakfast-gen3",
+  "game": "Job Simulator",
+  "part": "Cook the Classic Breakfast: pull the ticket, fry one strip of bacon and one egg on the grill, plate them, ring the bell",
+  "ability": "Basic manipulation",
+  "robot": {"base": "fixed", "hand": "dexterous hand", "robots": 1, "model": "Kinova Gen3 with Wonik Allegro Hand (right), from MuJoCo Menagerie"},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "plans": {"win": "win", "shortcut": "shortcut"},
+  "tested_rule": null,
+  "why_no_rule_off": "Basic manipulation: the game has no clock and no way to lose this order, so working slowly is enough and there is no losing plan. The shortcut tests the rule cooked_first instead",
+  "prohibited_events": [],
+  "on_github": {"python": "3.12", "setup": ["pip install -r env/requirements.txt", "python env/get_assets.py"]}
+}
