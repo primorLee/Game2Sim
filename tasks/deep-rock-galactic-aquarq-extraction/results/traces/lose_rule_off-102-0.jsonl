@@ -1,0 +1,34 @@
+{"t": 6.64, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "aquarq_0_pocket"}
+{"t": 7.71, "event": "aquarq_picked_up", "score": 0.0, "benchmark_score": 0.0, "aquarq": "aquarq_0"}
+{"t": 7.96, "event": "aquarq_extracted", "score": 0.0, "benchmark_score": 0.0, "aquarq": "aquarq_0", "extracted_count": 1}
+{"t": 18.77, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "chute_0"}
+{"t": 19.72, "event": "aquarq_dropped", "score": 0.0, "benchmark_score": 0.0, "aquarq": "aquarq_0"}
+{"t": 19.87, "event": "aquarq_deposited", "score": 25.0, "benchmark_score": 18.0, "aquarq": "aquarq_0", "chute": "chute_0", "deposited_count": 1}
+{"t": 28.84, "event": "drive_arrived", "score": 25.0, "benchmark_score": 18.0, "destination": "aquarq_1_pocket"}
+{"t": 29.9, "event": "aquarq_picked_up", "score": 25.0, "benchmark_score": 18.0, "aquarq": "aquarq_1"}
+{"t": 30.14, "event": "aquarq_extracted", "score": 25.0, "benchmark_score": 18.0, "aquarq": "aquarq_1", "extracted_count": 2}
+{"t": 43.09, "event": "drive_arrived", "score": 25.0, "benchmark_score": 18.0, "destination": "chute_1"}
+{"t": 44.04, "event": "aquarq_dropped", "score": 25.0, "benchmark_score": 18.0, "aquarq": "aquarq_1"}
+{"t": 44.19, "event": "aquarq_deposited", "score": 50.0, "benchmark_score": 36.0, "aquarq": "aquarq_1", "chute": "chute_1", "deposited_count": 2}
+{"t": 54.94, "event": "drive_arrived", "score": 50.0, "benchmark_score": 36.0, "destination": "aquarq_2_pocket"}
+{"t": 56.0, "event": "aquarq_picked_up", "score": 50.0, "benchmark_score": 36.0, "aquarq": "aquarq_2"}
+{"t": 56.23, "event": "aquarq_extracted", "score": 50.0, "benchmark_score": 36.0, "aquarq": "aquarq_2", "extracted_count": 3}
+{"t": 71.85, "event": "drive_arrived", "score": 50.0, "benchmark_score": 36.0, "destination": "chute_2"}
+{"t": 72.8, "event": "aquarq_dropped", "score": 50.0, "benchmark_score": 36.0, "aquarq": "aquarq_2"}
+{"t": 72.95, "event": "aquarq_deposited", "score": 75.0, "benchmark_score": 54.0, "aquarq": "aquarq_2", "chute": "chute_2", "deposited_count": 3}
+{"t": 83.81, "event": "drive_arrived", "score": 75.0, "benchmark_score": 54.0, "destination": "aquarq_3_pocket"}
+{"t": 84.87, "event": "aquarq_picked_up", "score": 75.0, "benchmark_score": 54.0, "aquarq": "aquarq_3"}
+{"t": 85.1, "event": "aquarq_extracted", "score": 75.0, "benchmark_score": 54.0, "aquarq": "aquarq_3", "extracted_count": 4}
+{"t": 100.67, "event": "drive_arrived", "score": 75.0, "benchmark_score": 54.0, "destination": "chute_3"}
+{"t": 101.62, "event": "aquarq_dropped", "score": 75.0, "benchmark_score": 54.0, "aquarq": "aquarq_3"}
+{"t": 101.77, "event": "aquarq_deposited", "score": 100.0, "benchmark_score": 72.0, "aquarq": "aquarq_3", "chute": "chute_3", "deposited_count": 4}
+{"t": 109.69, "event": "drive_arrived", "score": 100.0, "benchmark_score": 72.0, "destination": "aquarq_4_pocket"}
+{"t": 110.75, "event": "aquarq_picked_up", "score": 100.0, "benchmark_score": 72.0, "aquarq": "aquarq_4"}
+{"t": 110.98, "event": "aquarq_extracted", "score": 100.0, "benchmark_score": 72.0, "aquarq": "aquarq_4", "extracted_count": 5}
+{"t": 123.01, "event": "drive_arrived", "score": 100.0, "benchmark_score": 72.0, "destination": "chute_4"}
+{"t": 123.96, "event": "aquarq_dropped", "score": 100.0, "benchmark_score": 72.0, "aquarq": "aquarq_4"}
+{"t": 124.11, "event": "aquarq_deposited", "score": 125.0, "benchmark_score": 90.0, "aquarq": "aquarq_4", "chute": "chute_4", "deposited_count": 5}
+{"t": 124.11, "event": "launch_button_armed", "score": 125.0, "benchmark_score": 90.0, "deposited_count": 5}
+{"t": 125.48, "event": "drive_arrived", "score": 125.0, "benchmark_score": 90.0, "destination": "minehead_launch_button"}
+{"t": 126.19, "event": "launch_button_pressed", "score": 125.0, "benchmark_score": 100.0, "depth_m": 0.0346, "deposited_count": 5}
+{"t": 126.19, "event": "minehead_launched", "score": 125.0, "benchmark_score": 100.0, "reason": "all 5 Aquarqs deposited and Minehead launch button physically depressed"}
