@@ -1,0 +1,23 @@
+# Says under each pull request which lines of its form have no answer yet, see .github/form.py. GitHub skips some of these times when it is busy.
+# It takes the code of main and never that of a pull request, of which it reads only the text.
+name: Form
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: write
+concurrency: form
+jobs:
+  form:
+    if: github.repository == 'primorLee/Game2Sim'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 .github/form.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
