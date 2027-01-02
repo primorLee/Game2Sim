@@ -1,0 +1,138 @@
+<mujoco model="UR5e with closed Robotiq 2F-85">
+  <compiler angle="radian" autolimits="true" />
+  <asset>
+    <material name="black" rgba="0.033 0.033 0.033 1" specular="0.42" shininess=".3" />
+    <material name="jointgray" rgba="0.278 0.278 0.278 1" specular="0.42" shininess=".3" />
+    <material name="linkgray" rgba="0.82 0.82 0.82 1" specular="0.42" shininess=".3" />
+    <material name="urblue" rgba="0.49 0.678 0.8 1" specular="0.42" shininess=".3" />
+    <mesh name="base_0" file="base_0.msh" inertia="shell" />
+    <mesh name="base_1" file="base_1.msh" inertia="shell" />
+    <mesh name="shoulder_0" file="shoulder_0.msh" inertia="shell" />
+    <mesh name="shoulder_1" file="shoulder_1.msh" inertia="shell" />
+    <mesh name="shoulder_2" file="shoulder_2.msh" inertia="shell" />
+    <mesh name="upperarm_0" file="upperarm_0.msh" inertia="shell" />
+    <mesh name="upperarm_1" file="upperarm_1.msh" inertia="shell" />
+    <mesh name="upperarm_2" file="upperarm_2.msh" inertia="shell" />
+    <mesh name="upperarm_3" file="upperarm_3.msh" inertia="shell" />
+    <mesh name="forearm_0" file="forearm_0.msh" inertia="shell" />
+    <mesh name="forearm_1" file="forearm_1.msh" inertia="shell" />
+    <mesh name="forearm_2" file="forearm_2.msh" inertia="shell" />
+    <mesh name="forearm_3" file="forearm_3.msh" inertia="shell" />
+    <mesh name="wrist1_0" file="wrist1_0.msh" inertia="shell" />
+    <mesh name="wrist1_1" file="wrist1_1.msh" inertia="shell" />
+    <mesh name="wrist1_2" file="wrist1_2.msh" inertia="shell" />
+    <mesh name="wrist2_0" file="wrist2_0.msh" inertia="shell" />
+    <mesh name="wrist2_1" file="wrist2_1.msh" inertia="shell" />
+    <mesh name="wrist2_2" file="wrist2_2.msh" inertia="shell" />
+    <mesh name="wrist3" file="wrist3.msh" inertia="shell" />
+    <material name="rg_metal" rgba="0.58 0.58 0.58 1" specular="0.42" shininess=".3" />
+    <material name="rg_silicone" rgba="0.1882 0.1882 0.1882 1" specular="0.42" shininess=".3" />
+    <material name="rg_gray" rgba="0.4627 0.4627 0.4627 1" specular="0.42" shininess=".3" />
+    <material name="rg_black" rgba="0.149 0.149 0.149 1" specular="0.42" shininess=".3" />
+    <mesh name="rg_base_mount" file="rg_base_mount.msh" inertia="shell" />
+    <mesh name="rg_base" file="rg_base.msh" inertia="shell" />
+    <mesh name="rg_driver" file="rg_driver.msh" inertia="shell" />
+    <mesh name="rg_coupler" file="rg_coupler.msh" inertia="shell" />
+    <mesh name="rg_follower" file="rg_follower.msh" inertia="shell" />
+    <mesh name="rg_pad" file="rg_pad.msh" inertia="shell" />
+    <mesh name="rg_silicone_pad" file="rg_silicone_pad.msh" inertia="shell" />
+    <mesh name="rg_spring_link" file="rg_spring_link.msh" inertia="shell" />
+  </asset>
+  <worldbody>
+    <body name="base" gravcomp="1">
+      <inertial mass="4.0" pos="0 0 0" diaginertia="0.00443333156 0.00443333156 0.0072" />
+      <geom mesh="base_0" material="black" type="mesh" contype="0" conaffinity="0" group="2" />
+      <geom mesh="base_1" material="jointgray" type="mesh" contype="0" conaffinity="0" group="2" />
+      <body name="shoulder_link" pos="0 0 0.163" gravcomp="1">
+        <inertial mass="3.7" pos="0 0 0" diaginertia="0.0102675 0.0102675 0.00666" />
+        <joint name="shoulder_pan_joint" axis="0 0 1" type="hinge" range="-6.28319 6.28319" armature=".1" />
+        <geom mesh="shoulder_0" material="urblue" type="mesh" contype="0" conaffinity="0" group="2" />
+        <geom mesh="shoulder_1" material="black" type="mesh" contype="0" conaffinity="0" group="2" />
+        <geom mesh="shoulder_2" material="jointgray" type="mesh" contype="0" conaffinity="0" group="2" />
+        <geom size="0.06 0.06" pos="0 0 -0.04" type="capsule" group="3" rgba="0 0 0 0" />
+        <body name="upper_arm_link" pos="0 0.138 0" quat="1 0 1 0" gravcomp="1">
+          <inertial mass="8.393" pos="0 0 0.2125" diaginertia="0.133886 0.133886 0.0151074" />
+          <joint name="shoulder_lift_joint" axis="0 1 0" type="hinge" range="-6.28319 6.28319" armature=".1" />
+          <geom mesh="upperarm_0" material="linkgray" type="mesh" contype="0" conaffinity="0" group="2" />
+          <geom mesh="upperarm_1" material="black" type="mesh" contype="0" conaffinity="0" group="2" />
+          <geom mesh="upperarm_2" material="jointgray" type="mesh" contype="0" conaffinity="0" group="2" />
+          <geom mesh="upperarm_3" material="urblue" type="mesh" contype="0" conaffinity="0" group="2" />
+          <geom pos="0 -0.04 0" quat="1 1 0 0" size="0.06 0.06" type="capsule" group="3" rgba="0 0 0 0" />
+          <geom size="0.05 0.2" pos="0 0 0.2" type="capsule" group="3" rgba="0 0 0 0" />
+          <body name="forearm_link" pos="0 -0.131 0.425" gravcomp="1">
+            <inertial mass="2.275" pos="0 0 0.196" diaginertia="0.0311796 0.0311796 0.004095" />
+            <joint name="elbow_joint" axis="0 1 0" type="hinge" range="-3.1415 3.1415" armature=".1" />
+            <geom mesh="forearm_0" material="urblue" type="mesh" contype="0" conaffinity="0" group="2" />
+            <geom mesh="forearm_1" material="linkgray" type="mesh" contype="0" conaffinity="0" group="2" />
+            <geom mesh="forearm_2" material="black" type="mesh" contype="0" conaffinity="0" group="2" />
+            <geom mesh="forearm_3" material="jointgray" type="mesh" contype="0" conaffinity="0" group="2" />
+            <geom pos="0 0.08 0" quat="1 1 0 0" size="0.055 0.06" type="capsule" group="3" rgba="0 0 0 0" />
+            <geom size="0.038 0.19" pos="0 0 0.2" type="capsule" group="3" rgba="0 0 0 0" />
+            <body name="wrist_1_link" pos="0 0 0.392" quat="1 0 1 0" gravcomp="1">
+              <inertial mass="1.219" pos="0 0.127 0" diaginertia="0.0025599 0.0025599 0.0021942" />
+              <joint name="wrist_1_joint" axis="0 1 0" type="hinge" range="-6.28319 6.28319" armature=".1" />
+              <geom mesh="wrist1_0" material="black" type="mesh" contype="0" conaffinity="0" group="2" />
+              <geom mesh="wrist1_1" material="urblue" type="mesh" contype="0" conaffinity="0" group="2" />
+              <geom mesh="wrist1_2" material="jointgray" type="mesh" contype="0" conaffinity="0" group="2" />
+              <geom pos="0 0.05 0" quat="1 1 0 0" size="0.04 0.07" type="capsule" group="3" rgba="0 0 0 0" />
+              <body name="wrist_2_link" pos="0 0.127 0" gravcomp="1">
+                <inertial mass="1.219" pos="0 0 0.1" diaginertia="0.0025599 0.0025599 0.0021942" />
+                <joint name="wrist_2_joint" axis="0 0 1" type="hinge" range="-6.28319 6.28319" armature=".1" />
+                <geom mesh="wrist2_0" material="black" type="mesh" contype="0" conaffinity="0" group="2" />
+                <geom mesh="wrist2_1" material="urblue" type="mesh" contype="0" conaffinity="0" group="2" />
+                <geom mesh="wrist2_2" material="jointgray" type="mesh" contype="0" conaffinity="0" group="2" />
+                <geom size="0.04 0.06" pos="0 0 0.04" type="capsule" group="3" rgba="0 0 0 0" />
+                <geom pos="0 0.02 0.1" quat="1 1 0 0" size="0.04 0.04" type="capsule" group="3" rgba="0 0 0 0" />
+                <body name="wrist_3_link" pos="0 0 0.1" gravcomp="1">
+                  <inertial mass="0.1889" pos="0 0.0771683 0" quat="1 0 0 1" diaginertia="0.000132134 9.90863e-05 9.90863e-05" />
+                  <joint name="wrist_3_joint" axis="0 1 0" type="hinge" range="-6.28319 6.28319" armature=".1" />
+                  <geom material="linkgray" mesh="wrist3" type="mesh" contype="0" conaffinity="0" group="2" />
+                  <geom pos="0 0.08 0" quat="1 1 0 0" size="0.04 0.02" type="cylinder" group="3" rgba="0 0 0 0" />
+                  <body name="robotiq" pos="0 .1 0" quat="1 -1 0 0" gravcomp="1">
+                    <inertial mass="1.05260834" pos="-7.1331499e-05 1.21646917e-05 0.0481041267" fullinertia="0.00108573775 0.00121362021 0.000361298487 1.58371043e-09 -2.63232343e-06 5.28357385e-07" />
+                    <geom type="mesh" mesh="rg_base_mount" pos="0 0 0.007" quat="1 0 0 0" group="2" contype="0" conaffinity="0" material="rg_black" />
+                    <geom type="mesh" mesh="rg_base" pos="0 0 0.0108" quat="0.707106781 0 0 -0.707106781" group="2" contype="0" conaffinity="0" material="rg_black" />
+                    <geom type="mesh" mesh="rg_driver" pos="0.0306011 0 0.065704" quat="0.653902373 0.269094197 -0.269094197 -0.653902373" group="2" contype="0" conaffinity="0" material="rg_gray" />
+                    <geom type="mesh" mesh="rg_coupler" pos="0.0558629933 0 0.0849626798" quat="0.653832927 0.269262889 -0.269262889 -0.653832927" group="2" contype="0" conaffinity="0" material="rg_black" />
+                    <geom type="mesh" mesh="rg_spring_link" pos="0.0132 0 0.0717" quat="0.654025694 0.268794329 -0.268794329 -0.654025694" group="2" contype="0" conaffinity="0" material="rg_black" />
+                    <geom type="mesh" mesh="rg_follower" pos="0.0267191379 0 0.12294165" quat="0.707054523 0.0085965906 -0.0085965906 -0.707054523" group="2" contype="0" conaffinity="0" material="rg_black" />
+                    <geom type="mesh" mesh="rg_pad" pos="0.00749601262 0 0.135998137" quat="0.707054523 0.0085965906 -0.0085965906 -0.707054523" group="2" contype="0" conaffinity="0" material="rg_metal" />
+                    <geom type="mesh" mesh="rg_silicone_pad" pos="0.00749601262 0 0.135998137" quat="0.707054523 0.0085965906 -0.0085965906 -0.707054523" group="2" contype="0" conaffinity="0" material="rg_black" />
+                    <geom type="mesh" mesh="rg_driver" pos="-0.0306011 0 0.065704" quat="0.653902217 0.269094575 0.269094575 0.653902217" group="2" contype="0" conaffinity="0" material="rg_gray" />
+                    <geom type="mesh" mesh="rg_coupler" pos="-0.0558629711 0 0.084962709" quat="0.653833133 0.269262388 0.269262388 0.653833133" group="2" contype="0" conaffinity="0" material="rg_black" />
+                    <geom type="mesh" mesh="rg_spring_link" pos="-0.0132 0 0.0717" quat="0.654024476 0.268797292 0.268797292 0.654024476" group="2" contype="0" conaffinity="0" material="rg_black" />
+                    <geom type="mesh" mesh="rg_follower" pos="-0.0267189637 0 0.122942641" quat="0.707054278 0.00861671732 0.00861671732 0.707054278" group="2" contype="0" conaffinity="0" material="rg_black" />
+                    <geom type="mesh" mesh="rg_pad" pos="-0.00749509512 0 0.135998034" quat="0.707054278 0.00861671732 0.00861671732 0.707054278" group="2" contype="0" conaffinity="0" material="rg_metal" />
+                    <geom type="mesh" mesh="rg_silicone_pad" pos="-0.00749509512 0 0.135998034" quat="0.707054278 0.00861671732 0.00861671732 0.707054278" group="2" contype="0" conaffinity="0" material="rg_black" />
+                    <geom type="cylinder" group="3" rgba="0 0 0 0" pos="0 0 0.033" size="0.038 0.032" />
+                    <geom type="capsule" group="3" rgba="0 0 0 0" fromto="0.029 0 0.054 0.054 0 0.084" size="0.0105" />
+                    <geom type="capsule" group="3" rgba="0 0 0 0" fromto="0.054 0 0.084 0.024 0 0.124" size="0.011" />
+                    <geom type="capsule" group="3" rgba="0 0 0 0" fromto="0.012 0 0.07 0.027 0 0.123" size="0.011" />
+                    <geom type="box" group="3" rgba="0 0 0 0" pos="0.013 0 0.132" size="0.0115 0.01 0.009" />
+                    <geom type="box" group="3" rgba="0 0 0 0" pos="0.0046 0 0.145" size="0.004 0.011 0.01" />
+                    <geom type="box" group="3" rgba="0 0 0 0" name="tip_r" pos="0.0042 0 0.16425" size="0.004 0.011 0.00925" friction=".9 .002 .0001" />
+                    <geom type="capsule" group="3" rgba="0 0 0 0" fromto="-0.029 0 0.054 -0.054 0 0.084" size="0.0105" />
+                    <geom type="capsule" group="3" rgba="0 0 0 0" fromto="-0.054 0 0.084 -0.024 0 0.124" size="0.011" />
+                    <geom type="capsule" group="3" rgba="0 0 0 0" fromto="-0.012 0 0.07 -0.027 0 0.123" size="0.011" />
+                    <geom type="box" group="3" rgba="0 0 0 0" pos="-0.013 0 0.132" size="0.0115 0.01 0.009" />
+                    <geom type="box" group="3" rgba="0 0 0 0" pos="-0.0046 0 0.145" size="0.004 0.011 0.01" />
+                    <geom type="box" group="3" rgba="0 0 0 0" name="tip_l" pos="-0.0042 0 0.16425" size="0.004 0.011 0.00925" friction=".9 .002 .0001" />
+                    <site name="tcp" pos="0 0 .1735" size=".001" rgba="0 0 0 0" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="shoulder_pan" joint="shoulder_pan_joint" kp="6800" kv="220" ctrlrange="-6.28319 6.28319" forcerange="-150 150" />
+    <position name="shoulder_lift" joint="shoulder_lift_joint" kp="9600" kv="340" ctrlrange="-6.28319 6.28319" forcerange="-150 150" />
+    <position name="elbow" joint="elbow_joint" kp="7200" kv="185" ctrlrange="-3.1415 3.1415" forcerange="-150 150" />
+    <position name="wrist_1" joint="wrist_1_joint" kp="1600" kv="36" ctrlrange="-6.28319 6.28319" forcerange="-28 28" />
+    <position name="wrist_2" joint="wrist_2_joint" kp="1500" kv="36" ctrlrange="-6.28319 6.28319" forcerange="-28 28" />
+    <position name="wrist_3" joint="wrist_3_joint" kp="1200" kv="25" ctrlrange="-6.28319 6.28319" forcerange="-28 28" />
+  </actuator>
+</mujoco>

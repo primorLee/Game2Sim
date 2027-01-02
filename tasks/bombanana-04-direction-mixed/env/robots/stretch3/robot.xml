@@ -1,0 +1,388 @@
+<mujoco model="stretch">
+  <compiler angle="radian" autolimits="true" balanceinertia="true" />
+  <default>
+    <default class="B_stretch">
+      <geom mass="0" solref="0.005 1" />
+      <general biastype="affine" />
+      <default class="B_wheel">
+        <joint axis="0 0 1" damping=".015" frictionloss=".01" armature=".003" stiffness="0" />
+        <velocity gear="3" kv="100" ctrlrange="-6 6" forcerange="-100 100" />
+      </default>
+      <default class="B_lift">
+        <joint type="slide" axis="0 0 1" damping="35" stiffness="0.03" armature="0.01" range="0.0 1.1" frictionloss="1.5" />
+        <general ctrlrange="0.0 1.1" gainprm="400" biasprm="0 -200 -100" forcerange="-70 70" />
+      </default>
+      <default class="B_telescope">
+        <joint type="slide" axis="0 0 1" damping="50" stiffness="0.02" armature="0.01" range="0 0.13" frictionloss="1.5" />
+        <general ctrlrange="0 0.52" gainprm="150" biasprm="0 -100 -10" forcerange="-56 56" />
+      </default>
+      <default class="B_head">
+        <joint axis="0 0 1" damping="1" />
+        <position kp="10" />
+        <default class="B_head_pan">
+          <joint range="-4.04 1.73" />
+          <position ctrlrange="-4.04 1.73" />
+        </default>
+        <default class="B_head_tilt">
+          <joint range="-1.53 0.79" />
+          <position ctrlrange="-1.53 0.79" />
+        </default>
+      </default>
+      <default class="B_wrist">
+        <joint axis="0 0 1" damping="1" />
+        <position kp="10" />
+        <default class="B_wrist_yaw">
+          <joint axis="0 0 -1" range="-1.39 4.42" armature="0.01" damping="7" frictionloss=".1" />
+          <position ctrlrange="-1.39 4.42" kp="20" />
+        </default>
+        <default class="B_wrist_pitch">
+          <joint axis="0 0 1" range="-1.57 0.56" armature="0.01" frictionloss=".1" />
+          <position ctrlrange="-1.57 0.56" kp="50" />
+        </default>
+        <default class="B_wrist_roll">
+          <joint axis="0 0 1" range="-3.14 3.14" armature="0.01" frictionloss=".1" />
+          <position ctrlrange="-3.14 3.14" kp="20" />
+        </default>
+        <default class="B_finger_open">
+          <joint axis="0 -1 0" range="-0.6 0.6" damping="0.0001" armature="0.01" frictionloss=".1" />
+          <position ctrlrange="-0.6 0.6" kp="4000" kv="124" />
+        </default>
+        <default class="B_finger_slide">
+          <joint type="slide" axis="0 0 1" range="-0.02 .04" armature="0.1" damping="0.0001" />
+          <position ctrlrange="-0.02 .04" kp="4000" kv="124" />
+        </default>
+      </default>
+      <default class="B_visual">
+        <geom group="2" type="mesh" contype="0" conaffinity="0" />
+      </default>
+      <default class="B_collision">
+        <geom group="3" type="mesh" />
+        <default class="B_caster">
+          <geom type="sphere" size=".02" pos="-0.24 0 .02" condim="1" priority="1" />
+        </default>
+        <default class="B_rubber">
+          <geom condim="6" friction="2 0.02 0.1" priority="1" solref="0.02 1" solimp="0.99 0.99 0.01" conaffinity="1" />
+        </default>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="B_Caster_Rollers_Red" rgba="0.8 0.001381 0 1" />
+    <material name="B_Generic_Black" rgba="0.036889 0.036889 0.036889 1" />
+    <material name="B_3D_Print_Black" rgba="0.114435 0.114435 0.114435 1" />
+    <material name="B_Pantone_Black_6_U" rgba="0.072272 0.076185 0.093059 1" />
+    <material name="B_Plug_White" rgba="1 1 1 1" />
+    <material name="B_Pure_Black" rgba="0 0 0 1" />
+    <material name="B_Gray_Lens" rgba="0.3 0.3 0.3 1" reflectance="0.3" />
+    <material name="B_Reflective_Metal" rgba="0.8 0.8 0.8 1" reflectance="0.3" specular="0.5" shininess="0.25" />
+    <material name="B_Respeaker_Blue_Glow" rgba="0.006995 0.054480 0.799103 1" />
+    <material name="B_Runstop_White_Glow" rgba="0.8 0.8 0.8 1" />
+    <material name="B_Speaker_Housing_Black" rgba="0.003642 0.003642 0.003642 1" />
+    <material name="B_Wheel_Rubber_Gray" rgba="0.418986 0.424087 0.429225 1" />
+    <material name="B_Lightbar_Green" rgba="0.0 0.8 0.002964 1" />
+    <material name="B_Pantone_705_U" rgba="1 0.723054 0.760525 1" />
+    <material name="B_Pantone_Cool_Gray_4_U" rgba="0.473531 0.479320 0.485150 1" />
+    <material name="B_Power_Button_Green" rgba="0.010852 0.023650 0.002724 1" />
+    <material name="B_USB_Blue" rgba="0.000557 0.010166 0.8 1" />
+    <material name="B_White_Plastic" rgba="1 1 1 1" specular="0.5" shininess="0.25" />
+    <material name="B_Laser_Black" rgba="0.03741 0.03741 0.03741 1" />
+    <material name="B_Hand_Crush_Sticker" rgba=".3 .31 .31 1" />
+    <material name="B_Stretch_Serial_Sticker" rgba=".3 .31 .31 1" />
+    <material name="B_Aruco_Right_Base_Sticker" rgba=".3 .31 .31 1" />
+    <material name="B_Aruco_Left_Base_Sticker" rgba=".3 .31 .31 1" />
+    <material name="B_Hand_Pinch_Sticker" rgba=".3 .31 .31 1" />
+    <material name="B_Carbon_Fiber" rgba="0.061246 0.061246 0.061246 1" />
+    <material name="B_Aruco_Inner_Wrist_Sticker" rgba=".3 .31 .31 1" />
+    <material name="B_Aruco_Top_Wrist_Sticker" rgba=".3 .31 .31 1" />
+    <material name="B_suction_rubber" rgba="0.25098 0.25098 0.25098 1" />
+    <material name="B_Aruco_Shoulder_Sticker" rgba=".3 .31 .31 1" />
+    <material name="B_Aruco_right_finger_Sticker" rgba=".3 .31 .31 1" />
+    <material name="B_Aruco_left_finger_Sticker" rgba=".3 .31 .31 1" />
+    <material name="B_Aruco_gripper_cam_Sticker" rgba=".3 .31 .31 1" />
+    <mesh name="B_base_link_0" file="base_link_0.msh" inertia="shell" />
+    <mesh name="B_base_link_2" file="base_link_2.msh" inertia="shell" />
+    <mesh name="B_base_link_3" file="base_link_3.msh" inertia="shell" />
+    <mesh name="B_base_link_4" file="base_link_4.msh" inertia="shell" />
+    <mesh name="B_base_link_5" file="base_link_5.msh" inertia="shell" />
+    <mesh name="B_base_link_6" file="base_link_6.msh" inertia="shell" />
+    <mesh name="B_base_link_7" file="base_link_7.msh" inertia="shell" />
+    <mesh name="B_base_link_8" file="base_link_8.msh" inertia="shell" />
+    <mesh name="B_base_link_collision" file="base_link_collision.msh" inertia="shell" />
+    <mesh name="B_link_aruco_right_base" file="link_aruco_right_base.msh" inertia="shell" />
+    <mesh name="B_link_aruco_left_base" file="link_aruco_left_base.msh" inertia="shell" />
+    <mesh name="B_link_mast" file="link_mast.msh" inertia="shell" />
+    <mesh name="B_link_head_0" file="link_head_0.msh" inertia="shell" />
+    <mesh name="B_link_head_1" file="link_head_1.msh" inertia="shell" />
+    <mesh name="B_link_head_2" file="link_head_2.msh" inertia="shell" />
+    <mesh name="B_link_head_3" file="link_head_3.msh" inertia="shell" />
+    <mesh name="B_link_head_4" file="link_head_4.msh" inertia="shell" />
+    <mesh name="B_link_head_5" file="link_head_5.msh" inertia="shell" />
+    <mesh name="B_link_head_6" file="link_head_6.msh" inertia="shell" />
+    <mesh name="B_link_head_7" file="link_head_7.msh" inertia="shell" />
+    <mesh name="B_link_head_8" file="link_head_8.msh" inertia="shell" />
+    <mesh name="B_link_head_9" file="link_head_9.msh" inertia="shell" />
+    <mesh name="B_link_head_10" file="link_head_10.msh" inertia="shell" />
+    <mesh name="B_link_head_11" file="link_head_11.msh" inertia="shell" />
+    <mesh name="B_link_head_pan_0" file="link_head_pan_0.msh" inertia="shell" />
+    <mesh name="B_link_head_pan_1" file="link_head_pan_1.msh" inertia="shell" />
+    <mesh name="B_link_head_tilt_0" file="link_head_tilt_0.msh" inertia="shell" />
+    <mesh name="B_link_head_tilt_1" file="link_head_tilt_1.msh" inertia="shell" />
+    <mesh name="B_link_right_wheel_0" file="link_right_wheel_0.msh" inertia="shell" />
+    <mesh name="B_link_right_wheel_1" file="link_right_wheel_1.msh" inertia="shell" />
+    <mesh name="B_link_left_wheel_0" file="link_left_wheel_0.msh" inertia="shell" />
+    <mesh name="B_link_left_wheel_1" file="link_left_wheel_1.msh" inertia="shell" />
+    <mesh name="B_link_lift_0" file="link_lift_0.msh" inertia="shell" />
+    <mesh name="B_link_lift_2" file="link_lift_2.msh" inertia="shell" />
+    <mesh name="B_link_lift_3" file="link_lift_3.msh" inertia="shell" />
+    <mesh name="B_link_lift_4" file="link_lift_4.msh" inertia="shell" />
+    <mesh name="B_link_lift_5" file="link_lift_5.msh" inertia="shell" />
+    <mesh name="B_link_lift_6" file="link_lift_6.msh" inertia="shell" />
+    <mesh name="B_link_lift_7" file="link_lift_7.msh" inertia="shell" />
+    <mesh name="B_link_lift_8" file="link_lift_8.msh" inertia="shell" />
+    <mesh name="B_link_lift_9" file="link_lift_9.msh" inertia="shell" />
+    <mesh name="B_link_aruco_shoulder" file="link_aruco_shoulder.msh" inertia="shell" />
+    <mesh name="B_link_arm_l4_0" file="link_arm_l4_0.msh" inertia="shell" />
+    <mesh name="B_link_arm_l4_1" file="link_arm_l4_1.msh" inertia="shell" />
+    <mesh name="B_link_arm_l3_0" file="link_arm_l3_0.msh" inertia="shell" />
+    <mesh name="B_link_arm_l3_1" file="link_arm_l3_1.msh" inertia="shell" />
+    <mesh name="B_link_arm_l2_0" file="link_arm_l2_0.msh" inertia="shell" />
+    <mesh name="B_link_arm_l2_1" file="link_arm_l2_1.msh" inertia="shell" />
+    <mesh name="B_link_arm_l1_0" file="link_arm_l1_0.msh" inertia="shell" />
+    <mesh name="B_link_arm_l1_1" file="link_arm_l1_1.msh" inertia="shell" />
+    <mesh name="B_link_arm_l0_0" file="link_arm_l0_0.msh" inertia="shell" />
+    <mesh name="B_link_arm_l0_1" file="link_arm_l0_1.msh" inertia="shell" />
+    <mesh name="B_link_arm_l0_2" file="link_arm_l0_2.msh" inertia="shell" />
+    <mesh name="B_link_aruco_inner_wrist" file="link_aruco_inner_wrist.msh" inertia="shell" />
+    <mesh name="B_link_aruco_top_wrist" file="link_aruco_top_wrist.msh" inertia="shell" />
+    <mesh name="B_laser" file="laser.msh" inertia="shell" />
+    <mesh name="B_link_wrist_yaw" file="link_wrist_yaw.msh" inertia="shell" />
+    <mesh name="B_link_DW3_wrist_pitch" file="link_DW3_wrist_pitch.msh" inertia="shell" />
+    <mesh name="B_link_DW3_wrist_quick_connect" file="link_DW3_wrist_quick_connect.msh" inertia="shell" />
+    <mesh name="B_link_DW3_wrist_yaw_bottom" file="link_DW3_wrist_yaw_bottom.msh" inertia="shell" />
+    <mesh name="B_link_SE3_head_nav_cam" file="link_SE3_head_nav_cam.msh" inertia="shell" />
+    <mesh name="B_link_SG3_aruco_d405" file="link_SG3_aruco_d405.msh" inertia="shell" />
+    <mesh name="B_link_SG3_gripper_body" file="link_SG3_gripper_body.msh" inertia="shell" />
+    <mesh name="B_link_d405" file="link_d405.msh" inertia="shell" />
+    <mesh name="B_link_d405_lens" file="link_d405_lens.msh" inertia="shell" />
+    <mesh name="B_link_d405_front_plate" file="link_d405_front_plate.msh" inertia="shell" />
+    <mesh name="B_link_SG3_gripper_left_finger_0" file="link_SG3_gripper_left_finger_0.msh" inertia="shell" />
+    <mesh name="B_link_SG3_gripper_right_finger_0" file="link_SG3_gripper_right_finger_0.msh" inertia="shell" />
+    <mesh name="B_link_SG3_gripper_left_finger_1" file="link_SG3_gripper_left_finger_1.msh" inertia="shell" />
+    <mesh name="B_link_SG3_gripper_right_finger_1" file="link_SG3_gripper_right_finger_1.msh" inertia="shell" />
+    <mesh name="B_link_SG3_gripper_inner_finger" file="link_SG3_gripper_inner_finger.msh" inertia="shell" />
+    <mesh name="B_link_SG3_gripper_left_finger_aruco" file="link_SG3_gripper_left_finger_aruco.msh" inertia="shell" />
+    <mesh name="B_link_SG3_gripper_right_finger_aruco" file="link_SG3_gripper_right_finger_aruco.msh" inertia="shell" />
+    <mesh name="B_link_SG3_gripper_right_fingertip" file="link_SG3_gripper_right_fingertip.msh" inertia="shell" />
+    <mesh name="B_link_SG3_gripper_left_fingertip" file="link_SG3_gripper_left_fingertip.msh" inertia="shell" />
+  </asset>
+  <worldbody>
+    <body name="B_base_link" childclass="B_stretch">
+      <inertial pos="-0.1080575735 0.001727525932 0.09253103341" quat="0.4934094543 0.4946308858 -0.505268156 0.5065486035" mass="15" diaginertia="0.2286275027 0.1381520732 0.1320525031" />
+      <freejoint name="B_chassis" />
+      <geom mesh="B_base_link_0" material="B_Caster_Rollers_Red" class="B_visual" name="B_geom_5" />
+      <geom mesh="B_base_link_2" material="B_Lightbar_Green" class="B_visual" name="B_geom_6" />
+      <geom mesh="B_base_link_3" material="B_Power_Button_Green" class="B_visual" name="B_geom_7" />
+      <geom mesh="B_base_link_4" material="B_USB_Blue" class="B_visual" name="B_geom_8" />
+      <geom mesh="B_base_link_5" material="B_Generic_Black" class="B_visual" name="B_geom_9" />
+      <geom mesh="B_base_link_6" material="B_Hand_Crush_Sticker" class="B_visual" name="B_geom_10" />
+      <geom mesh="B_base_link_7" material="B_Pantone_705_U" class="B_visual" name="B_geom_11" />
+      <geom mesh="B_base_link_8" material="B_Pantone_Cool_Gray_4_U" class="B_visual" name="B_geom_12" />
+      <geom class="B_collision" mesh="B_base_link_collision" mass="15.0" rgba="0 0 0 0" name="B_geom_13" />
+      <geom class="B_caster" rgba="0 0 0 0" size=".0208" pos="-.24 0 .020" name="B_geom_14" />
+      <body name="B_base_imu" pos="-0.12838 0.0031592 0.1474" euler="-3.1416 0 1.5708">
+        <site name="B_base_imu" pos="0 0 0" />
+      </body>
+      <body name="B_link_mast" pos="-0.067 0.135 0.0284" quat="1 1 0 0">
+        <inertial pos="-6.987405805e-20 0.7075000107 -8.838430829e-20" quat="0.7071067812 0.7071067812 0 0" mass="1.8285" diaginertia="0.2518181569 0.2518181569 0.0004254745317" />
+        <geom material="B_Generic_Black" mesh="B_link_mast" class="B_visual" name="B_geom_15" />
+        <geom mesh="B_link_mast" class="B_collision" mass="1.8285" rgba="0 0 0 0" name="B_geom_16" />
+      </body>
+      <body name="B_link_head" pos="-0.067 0.134995 1.3584" quat="-1 0 0 1">
+        <inertial pos="0.04060257174 0.03996450893 0.03124785802" quat="-0.1615405249 0.6914951222 0.1567234091 0.6864232862" mass="0.8330272367" diaginertia="0.00327885383 0.002710999671 0.0007922807291" />
+        <geom mesh="B_link_head_0" material="B_Runstop_White_Glow" class="B_visual" name="B_geom_17" />
+        <geom mesh="B_link_head_1" material="B_Generic_Black" class="B_visual" name="B_geom_18" />
+        <geom mesh="B_link_head_2" material="B_Speaker_Housing_Black" class="B_visual" name="B_geom_19" />
+        <geom mesh="B_link_head_3" material="B_Reflective_Metal" class="B_visual" name="B_geom_20" />
+        <geom mesh="B_link_head_4" material="B_Reflective_Metal" class="B_visual" name="B_geom_21" />
+        <geom mesh="B_link_head_5" material="B_Pure_Black" class="B_visual" name="B_geom_22" />
+        <geom mesh="B_link_head_6" material="B_Reflective_Metal" class="B_visual" name="B_geom_23" />
+        <geom mesh="B_link_head_7" material="B_Plug_White" class="B_visual" name="B_geom_24" />
+        <geom mesh="B_link_head_8" material="B_3D_Print_Black" class="B_visual" name="B_geom_25" />
+        <geom mesh="B_link_head_9" material="B_Respeaker_Blue_Glow" class="B_visual" name="B_geom_26" />
+        <geom mesh="B_link_head_10" material="B_Pantone_Black_6_U" class="B_visual" name="B_geom_27" />
+        <geom mesh="B_link_head_11" material="B_Generic_Black" class="B_visual" name="B_geom_28" />
+        <geom mesh="B_link_head_10" class="B_collision" mass="0.833027236718691" rgba="0 0 0 0" name="B_geom_29" />
+      </body>
+      <body name="B_link_aruco_right_base" pos="-0.0015028 -0.130497 0.159748" quat="1 0 0 -1">
+        <inertial pos="-1.401460928e-19 2.197102189e-19 -0.0001250000059" quat="0.5 0.5 -0.5 0.5" mass="3.6e-06" diaginertia="2.173064043e-09 1.086587966e-09 1.086587966e-09" />
+        <geom material="B_Aruco_Right_Base_Sticker" mesh="B_link_aruco_right_base" class="B_visual" mass="3.6E-06" name="B_geom_30" />
+      </body>
+      <body name="B_link_aruco_left_base" pos="-0.0015028 0.130497 0.159748" quat="1 0 0 -1">
+        <inertial pos="-1.401460928e-19 2.197102189e-19 -0.0001250000059" quat="0.5 0.5 -0.5 0.5" mass="3.6e-06" diaginertia="2.173064043e-09 1.086587966e-09 1.086587966e-09" />
+        <geom material="B_Aruco_Left_Base_Sticker" mesh="B_link_aruco_left_base" class="B_visual" mass="3.6E-06" name="B_geom_31" />
+      </body>
+      <body name="B_laser" pos="0.004 0 0.1664" quat="0 0 0 1">
+        <inertial pos="-4.69716624e-19 -5.020356401e-19 -0.0007513812768" quat="0.05317538422 0.705104516 -0.05317538422 0.705104516" mass="0.24" diaginertia="0.000146570109 8.087814049e-05 8.087758134e-05" />
+        <geom material="B_Laser_Black" mesh="B_laser" class="B_visual" mass="0.24" name="B_geom_32" />
+      </body>
+      <body name="B_link_right_wheel" pos="0 -0.17035 0.0508" quat="1 -1 0 0">
+        <inertial pos="-6.06224225e-09 -2.774128762e-09 0.01270000082" quat="0.371713406 0.6015223552 -0.371713406 0.6015223552" mass="0.15" diaginertia="0.0002052195147 0.00010773092 0.0001077306939" />
+        <joint name="B_joint_right_wheel" class="B_wheel" />
+        <geom mesh="B_link_right_wheel_0" material="B_Wheel_Rubber_Gray" class="B_visual" mass="0.15" name="B_geom_33" />
+        <geom mesh="B_link_right_wheel_1" material="B_Generic_Black" class="B_visual" name="B_geom_34" />
+        <geom class="B_collision" type="cylinder" size=".0508 .0125" pos="0 0 0.0125" rgba="0 0 0 0" condim="4" friction="1.45 .002 .00001" name="B_geom_35" />
+      </body>
+      <body name="B_link_left_wheel" pos="0 0.17035 0.0508" quat="1 -1 0 0">
+        <inertial pos="2.77412876e-09 6.062242249e-09 -0.01270000082" quat="0.1624994663 0.6881816064 -0.1624994663 0.6881816064" mass="0.15" diaginertia="0.0002052195147 0.00010773092 0.0001077306939" />
+        <joint name="B_joint_left_wheel" class="B_wheel" />
+        <geom mesh="B_link_left_wheel_0" material="B_Wheel_Rubber_Gray" class="B_visual" mass="0.15" name="B_geom_36" />
+        <geom mesh="B_link_left_wheel_1" material="B_Generic_Black" class="B_visual" name="B_geom_37" />
+        <geom class="B_collision" type="cylinder" size=".0508 .0125" pos="0 0 -0.0125" rgba="0 0 0 0" condim="4" friction="1.45 .002 .00001" name="B_geom_38" />
+      </body>
+      <body name="B_link_lift" gravcomp="1" pos="-0.104385 0.134999 0.498" quat="1 0 0 1">
+        <inertial pos="-0.02979253126 0.03579792771 0.006475277557" quat="0.1367444695 0.4405297158 -0.5365999206 0.7066081268" mass="3" diaginertia="0.01671019542 0.01548207293 0.005840821219" />
+        <geom mesh="B_link_lift_0" material="B_Pantone_705_U" class="B_visual" name="B_geom_39" />
+        <geom mesh="B_link_lift_2" material="B_Pure_Black" class="B_visual" name="B_geom_40" />
+        <geom mesh="B_link_lift_3" material="B_Reflective_Metal" class="B_visual" name="B_geom_41" />
+        <geom mesh="B_link_lift_4" material="B_Plug_White" class="B_visual" name="B_geom_42" />
+        <geom mesh="B_link_lift_5" material="B_Pantone_Black_6_U" class="B_visual" name="B_geom_43" />
+        <geom mesh="B_link_lift_6" material="B_Generic_Black" class="B_visual" name="B_geom_44" />
+        <geom mesh="B_link_lift_7" material="B_Generic_Black" class="B_visual" name="B_geom_45" />
+        <geom mesh="B_link_lift_8" material="B_3D_Print_Black" class="B_visual" name="B_geom_46" />
+        <geom mesh="B_link_lift_9" material="B_Pantone_Black_6_U" class="B_visual" name="B_geom_47" />
+        <body name="B_link_arm_l4" gravcomp="1">
+          <inertial pos="-0.1375815559 -8.805248665e-20 7.568117661e-20" quat="0.5 0.5 -0.5 -0.5" mass="0.168095" diaginertia="0.0004279432258 0.0004279432258 6.603641926e-05" />
+          <geom mesh="B_link_arm_l4_0" pos="-0.2547 0 0" quat="0.5 0.5 -0.5 -0.5" material="B_Carbon_Fiber" class="B_visual" name="B_geom_48" />
+          <geom mesh="B_link_arm_l4_1" pos="-0.2547 0 0" quat="0.5 0.5 -0.5 -0.5" material="B_3D_Print_Black" class="B_visual" name="B_geom_49" />
+          <geom mesh="B_link_arm_l4_0" pos="-0.2547 0 0" quat="0.5 0.5 -0.5 -0.5" class="B_collision" mass="0.168095" rgba="0 0 0 0" name="B_geom_50" />
+          <geom mesh="B_link_arm_l4_1" pos="-0.2547 0 0" quat="0.5 0.5 -0.5 -0.5" class="B_collision" rgba="0 0 0 0" name="B_geom_51" />
+          <body name="B_link_arm_l3" pos="-0.2677 0 0" quat="0.5 0.5 -0.5 -0.5" gravcomp="1">
+            <inertial pos="-1.634319487e-19 -5.603566568e-20 -0.1192735118" quat="1 0 0 0" mass="0.162893" diaginertia="0.0004249339176 0.0004249339176 5.32053029e-05" />
+            <geom mesh="B_link_arm_l3_0" material="B_Carbon_Fiber" class="B_visual" mass="0.162893" name="B_geom_52" />
+            <geom mesh="B_link_arm_l3_1" material="B_3D_Print_Black" class="B_visual" name="B_geom_53" />
+            <body name="B_link_arm_l2" pos="0 0 0.013" gravcomp="1">
+              <inertial pos="6.050027857e-22 -7.875825413e-20 -0.1194342878" quat="1 0 0 0" mass="0.157139" diaginertia="0.0004065482196 0.0004065482196 4.186766531e-05" />
+              <geom mesh="B_link_arm_l2_0" material="B_Carbon_Fiber" class="B_visual" mass="0.157139" name="B_geom_54" />
+              <geom mesh="B_link_arm_l2_1" material="B_3D_Print_Black" class="B_visual" name="B_geom_55" />
+              <body name="B_link_arm_l1" pos="0 0 0.013" gravcomp="1">
+                <inertial pos="1.525543601e-19 1.580273463e-19 -0.1196352093" quat="1 0 0 0" mass="0.151382" diaginertia="0.0003891642435 0.0003891642435 3.212677729e-05" />
+                <geom mesh="B_link_arm_l1_0" material="B_Carbon_Fiber" class="B_visual" mass="0.151382" name="B_geom_56" />
+                <geom mesh="B_link_arm_l1_1" material="B_3D_Print_Black" class="B_visual" name="B_geom_57" />
+                <body name="B_link_arm_l0" pos="0 0 -0.01375" quat="1 0 0 0" gravcomp="1">
+                  <inertial pos="-2.692172678e-09 2.692172678e-09 -0.09513352777" quat="1 0 0 0" mass="0.28501" diaginertia="0.0007044257557 0.0007044257557 4.692434061e-05" />
+                  <geom mesh="B_link_arm_l0_0" material="B_3D_Print_Black" class="B_visual" name="B_geom_58" />
+                  <geom mesh="B_link_arm_l0_1" material="B_Carbon_Fiber" class="B_visual" mass="0.28501" name="B_geom_59" />
+                  <geom mesh="B_link_arm_l0_2" material="B_Generic_Black" class="B_visual" name="B_geom_60" />
+                  <body name="B_link_aruco_top_wrist" pos="0.04725 0.029285 0" quat="0 0 1 1">
+                    <inertial pos="-3.947811799e-20 -2.52810728e-20 -0.0001250000059" quat="0.5 0.5 -0.5 0.5" mass="3.6e-06" diaginertia="5.442912316e-10 2.722012663e-10 2.722012663e-10" />
+                    <geom material="B_Aruco_Top_Wrist_Sticker" mesh="B_link_aruco_top_wrist" class="B_visual" mass="3.6E-06" name="B_geom_61" />
+                  </body>
+                  <body name="B_link_aruco_inner_wrist" pos="0.04725 -0.0119 -0.02725" quat="0 0 1 0">
+                    <inertial pos="-2.52810728e-20 3.947811799e-20 -0.0001250000059" quat="0.5 0.5 -0.5 0.5" mass="3.6e-06" diaginertia="5.442912316e-10 2.722012663e-10 2.722012663e-10" />
+                    <geom material="B_Aruco_Inner_Wrist_Sticker" mesh="B_link_aruco_inner_wrist" class="B_visual" mass="3.6E-06" name="B_geom_62" />
+                  </body>
+                  <body name="B_link_wrist_yaw" pos="0.083 -0.03075 0" quat="0 0 -1 1" gravcomp="1">
+                    <inertial pos="-3.849929869e-08 -7.618496772e-05 -0.01904528445" quat="0.9999926247 0.003705610972 1.743078046e-05 -0.001009298812" mass="0.1445" diaginertia="2.057840948e-05 2.053711431e-05 1.097844911e-05" />
+                    <geom material="B_Generic_Black" mesh="B_link_wrist_yaw" mass="0.1445" class="B_visual" name="B_geom_63" />
+                    <geom quat="0 1 1 0" pos="0 0 0" mesh="B_link_DW3_wrist_yaw_bottom" material="B_Generic_Black" class="B_visual" name="B_geom_64" />
+                    <body name="B_link_DW3_wrist_pitch" pos="-0.01946 0 0.0305" euler="0 1.57 -1.57" gravcomp="1">
+                      <inertial pos="-0.003282344967 -0.01890606408 0.0189543986" quat="0.5400213639 0.4654944678 -0.5131710308 0.4778570081" mass="0.1165" diaginertia="6.457243094e-05 5.694093043e-05 3.414280484e-05" />
+                      <geom material="B_Generic_Black" mesh="B_link_DW3_wrist_pitch" mass="0.1165" class="B_visual" name="B_geom_65" />
+                      <geom pos="-0.0265 -0.024 0.0196" quat="1 0 0 1" mesh="B_link_DW3_wrist_quick_connect" material="B_Generic_Black" class="B_visual" name="B_geom_66" />
+                      <body name="B_link_SG3_gripper_body" pos="-0.0399 -0.024 0.0196" quat="1 0 -1 0" gravcomp="1">
+                        <inertial pos="0.0008395441305 0.01765462976 0.04515495435" quat="0.7032918986 0.7105289715 -0.0164676171 -0.01605937421" mass="0.29" diaginertia="0.0004355241319 0.0003834907122 0.0001693904411" />
+                        <geom material="B_Generic_Black" mesh="B_link_SG3_gripper_body" mass="0.29" class="B_visual" name="B_geom_67" />
+                        <geom mesh="B_link_SG3_gripper_body" class="B_collision" rgba="0 0 0 0" name="B_geom_68" />
+                        <body name="B_link_SG3_aruco_d405" pos="0 0.0671264013906604 0.0297716109784749" euler="-1.397059993 3.139694278 -0.001741181" gravcomp="1">
+                          <inertial pos="1.075055232e-20 -8.299999899e-05 9.89565521e-20" quat="0.7071067812 0 0 0.7071067812" mass="3.6e-06" diaginertia="9.631821589e-10 4.816157454e-10 4.816157454e-10" />
+                          <geom material="B_Aruco_gripper_cam_Sticker" mesh="B_link_SG3_aruco_d405" class="B_visual" mass="3.6E-06" name="B_geom_69" />
+                          <body name="B_link_d405" pos="0 -0.03068 0" euler="1.57 0 0">
+                            <inertial pos="5.839985098e-05 6.797248318e-06 -0.01112979278" quat="0.003746106434 0.7080611733 -0.003890871067 0.7061304431" mass="0.2900072" diaginertia="8.094897406e-05 5.346553265e-05 5.307067225e-05" />
+                            <geom material="B_Reflective_Metal" mesh="B_link_d405" mass="0.29" class="B_visual" name="B_geom_70" />
+                            <geom material="B_Gray_Lens" mesh="B_link_d405_lens" pos="0 0 0" euler="0 0 0" mass="3.6E-06" class="B_visual" name="B_geom_71" />
+                            <geom material="B_Pantone_Black_6_U" mesh="B_link_d405_front_plate" pos="0 0 0" euler="0 0 0" mass="3.6E-06" class="B_visual" name="B_geom_72" />
+                            <body name="B_d405_cam" pos="0 0 0" euler="0 0 3.14">
+                              </body>
+                          </body>
+                        </body>
+                        <body name="B_link_grasp_center" pos="0 0 0.23" euler="-1.5707963267949 -1.5707963267948 0" />
+                        <body name="B_link_gripper_slider" euler="0 0 0" pos="0 0 0" gravcomp="1">
+                          <inertial pos="0 0 0" quat="1 0 0 0" mass="0.05" diaginertia="8.333333333e-07 1.541666667e-05 1.541666667e-05" />
+                          <geom type="box" size=".03 .005 .005" mass=".05" class="B_visual" rgba="0 0 0 0" name="B_geom_73" />
+                          <body name="B_link_gripper_finger_left" pos="0.02292 0.0020217 0.035297" euler="0 -1.57 3.1416" gravcomp="1">
+                            <inertial pos="-0.1406469581 0.001930900526 -0.002549003588" quat="0.5449476513 0.4491824384 0.4435788239 0.5518197363" mass="0.1" diaginertia="0.0001549350877 0.0001533952377 5.489565357e-06" />
+                            <geom mesh="B_link_SG3_gripper_left_finger_0" euler="1.57 0 0" material="B_Generic_Black" mass="0.05" class="B_visual" name="B_geom_74" />
+                            <geom mesh="B_link_SG3_gripper_left_finger_1" euler="1.57 0 0" material="B_White_Plastic" class="B_visual" name="B_geom_75" />
+                            <geom mesh="B_link_SG3_gripper_inner_finger" pos="-0.17777 0.0018452 -0.011272" euler="3.1416 0.28 0" material="B_Reflective_Metal" mass="0.05" class="B_visual" name="B_geom_76" />
+                            <body name="B_rubber_tip_left" pos="-0.17777 0.0018452 -0.011272" euler="0 -0.2618 -0.010379">
+                              <inertial pos="7.618761508e-08 -1.045711817e-07 0.01036839617" quat="0.3462241692 0.6165423663 -0.3462251367 0.6165488545" mass="0.005" diaginertia="7.856472835e-07 4.481050702e-07 4.480877052e-07" />
+                              <geom class="B_visual" mesh="B_link_SG3_gripper_left_fingertip" mass="0.005" material="B_suction_rubber" name="B_geom_77" />
+                            </body>
+                            <body name="B_link_SG3_gripper_left_finger_aruco" pos="-0.14425 0.0014877 -0.005189" euler="0.19199 0.95993 3.1312">
+                              <geom material="B_Aruco_left_finger_Sticker" mesh="B_link_SG3_gripper_left_finger_aruco" class="B_visual" mass="3.6E-06" name="B_geom_78" />
+                            </body>
+                          </body>
+                          <body name="B_link_gripper_finger_right" pos="-0.023281 0 0.035287" euler="-3.1416 -1.57 3.1416" gravcomp="1">
+                            <inertial pos="0.1211190271 -0.0001293660592 0.005390972835" quat="0.5167193446 0.4834970584 0.4862392051 0.5126432959" mass="0.15" diaginertia="0.0003801003717 0.0003706952159 1.431894574e-05" />
+                            <geom mesh="B_link_SG3_gripper_right_finger_0" euler="1.57 0 0" material="B_Generic_Black" mass="0.05" class="B_visual" name="B_geom_79" />
+                            <geom mesh="B_link_SG3_gripper_right_finger_1" euler="1.57 0 0" material="B_White_Plastic" mass="0.05" class="B_visual" name="B_geom_80" />
+                            <geom mesh="B_link_SG3_gripper_inner_finger" pos="0.17778 0 0.011272" euler="3.1416 -2.8616 0" material="B_Reflective_Metal" mass="0.05" class="B_visual" name="B_geom_81" />
+                            <body name="B_rubber_tip_right" pos="0.17778 0 0.011272" euler="-3.1416 0.2618 -3.1416" gravcomp="1">
+                              <inertial pos="-7.496989732e-08 1.054454589e-07 0.01036839617" quat="0.349738464 0.6145627084 -0.3497375345 0.6145562148" mass="0.005" diaginertia="7.856472832e-07 4.481050694e-07 4.480877054e-07" />
+                              <geom class="B_visual" material="B_suction_rubber" mesh="B_link_SG3_gripper_right_fingertip" mass="0.005" name="B_geom_82" />
+                            </body>
+                            <body name="B_link_SG3_gripper_right_finger_aruco" pos="0.14426 0 0.005189" euler="-2.9496 -0.95993 3.1416">
+                              <geom material="B_Aruco_right_finger_Sticker" mesh="B_link_SG3_gripper_right_finger_aruco" class="B_visual" mass="3.6E-06" name="B_geom_83" />
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="B_link_aruco_shoulder" pos="-0.0133769 0.0558541 0.0865" quat="1 0 0 0">
+          <inertial pos="4.823009726e-20 -7.026718123e-21 -0.0001250000059" quat="0.5 0.5 -0.5 0.5" mass="3.6e-06" diaginertia="9.671799869e-10 4.836457895e-10 4.836457895e-10" />
+          <geom material="B_Aruco_Shoulder_Sticker" mesh="B_link_aruco_shoulder" class="B_visual" mass="3.6E-06" name="B_geom_84" />
+        </body>
+      </body>
+      <body name="B_link_head_pan" pos="0.00610002 0 1.3552" quat="-1 0 0 0">
+        <inertial pos="-0.0003713599629 0.008691000374 -0.002694394113" quat="0.9680553184 0.2084490499 -0.02003050359 0.1379009534" mass="0.127376" diaginertia="9.704257516e-05 9.656901265e-05 1.344479034e-05" />
+        <joint name="B_joint_head_pan" class="B_head_pan" armature=".016" />
+        <geom mesh="B_link_head_pan_0" material="B_3D_Print_Black" class="B_visual" name="B_geom_85" />
+        <geom mesh="B_link_head_pan_1" material="B_Generic_Black" class="B_visual" mass="0.127376" name="B_geom_86" />
+        <body name="B_link_head_tilt" pos="-0.0013 0.0277625 -0.0533108" quat="1 1 0 0">
+          <inertial pos="0.01538563051 -0.02515119181 0.03157309418" quat="0.4880864433 0.4969929566 -0.500106868 0.5144538322" mass="0.262217" diaginertia="0.0003583088193 0.0003320964753 0.0001736312844" />
+          <joint name="B_joint_head_tilt" class="B_head_tilt" armature=".016" />
+          <geom mesh="B_link_head_tilt_0" material="B_Pantone_Cool_Gray_4_U" class="B_visual" mass="0.1311085" name="B_geom_87" />
+          <geom mesh="B_link_head_tilt_1" material="B_3D_Print_Black" class="B_visual" mass="0.1311085" name="B_geom_88" />
+          <geom mesh="B_link_head_tilt_0" class="B_collision" rgba="0 0 0 0" name="B_geom_89" />
+          <geom mesh="B_link_head_tilt_1" class="B_collision" rgba="0 0 0 0" name="B_geom_90" />
+          <body name="B_realsense" pos="0.0406 0.0053 0.0307">
+            <camera name="B_d435i_camera_rgb" pos="0 0.015 0" quat=".5 -.5 -.5 .5" fovy="58" />
+          </body>
+          <body name="B_link_SE3_head_nav_cam" pos="0.04 -0.0412 -0.0246" euler="0 1.5707963 0">
+            <inertial pos="-0.003518230083 -0.0008487695072 -0.01760222156" quat="-0.170533728 0.4740795001 0.1002473104 0.8579728154" mass="0.02834616983" diaginertia="9.277231664e-06 7.965279575e-06 5.796368832e-06" />
+            <geom mesh="B_link_SE3_head_nav_cam" material="B_Generic_Black" class="B_visual" mass="0.028346169831483" name="B_geom_91" />
+            <body name="B_head_nav_cam" pos="0 0 0">
+              </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="B_link_head_pan" body2="B_link_head" />
+    <exclude body1="B_link_left_wheel" body2="B_base_link" />
+    <exclude body1="B_link_right_wheel" body2="B_base_link" />
+  </contact>
+  <actuator>
+    <velocity name="B_left_wheel_vel" joint="B_joint_left_wheel" class="B_wheel" gear="1" kv="7" ctrlrange="-6 6" forcerange="-8 8" />
+    <velocity name="B_right_wheel_vel" joint="B_joint_right_wheel" class="B_wheel" gear="1" kv="7" ctrlrange="-6 6" forcerange="-8 8" />
+    <position name="B_head_pan" joint="B_joint_head_pan" class="B_head_pan" kp="55" kv="2.9" forcerange="-4 4" />
+    <position name="B_head_tilt" joint="B_joint_head_tilt" class="B_head_tilt" kp="55" kv="2.9" forcerange="-4 4" />
+  </actuator>
+</mujoco>

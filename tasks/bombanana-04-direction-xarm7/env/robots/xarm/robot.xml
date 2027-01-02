@@ -1,0 +1,108 @@
+<mujoco model="xarm7">
+  <compiler angle="radian" autolimits="true" />
+  <asset>
+    <material name="white" rgba=".89 .91 .94 1" specular=".39" shininess=".32" />
+    <material name="gray" rgba=".44 .49 .54 1" specular=".39" shininess=".32" />
+    <material name="black" rgba=".10 .13 .155 1" specular=".39" shininess=".32" />
+    <mesh file="link_base.stl" name="link_base" />
+    <mesh file="link1.stl" name="link1" />
+    <mesh file="link2.stl" name="link2" />
+    <mesh file="link3.stl" name="link3" />
+    <mesh file="link4.stl" name="link4" />
+    <mesh file="link5.stl" name="link5" />
+    <mesh file="link6.stl" name="link6" />
+    <mesh file="end_tool.stl" name="end_tool" />
+    <mesh file="base_link.stl" name="base_link" />
+    <mesh file="left_outer_knuckle.stl" name="left_outer_knuckle" />
+    <mesh file="left_finger.stl" name="left_finger" />
+    <mesh file="left_inner_knuckle.stl" name="left_inner_knuckle" />
+    <mesh file="right_outer_knuckle.stl" name="right_outer_knuckle" />
+    <mesh file="right_finger.stl" name="right_finger" />
+    <mesh file="right_inner_knuckle.stl" name="right_inner_knuckle" />
+  </asset>
+  <worldbody>
+    <body name="link_base" pos="0 0 0">
+      <inertial pos="-0.021131 -0.0016302 0.056488" quat="0.696843 0.20176 0.10388 0.680376" mass="0.88556" diaginertia="0.00382023 0.00335282 0.00167725" />
+      <geom mesh="link_base" type="mesh" material="white" />
+      <body name="link1" pos="0 0 0.267" gravcomp="1">
+        <inertial pos="-0.0002 0.02905 -0.01233" quat="0.978953 -0.202769 -0.00441617 -0.0227264" mass="2.382" diaginertia="0.00569127 0.00533384 0.00293865" />
+        <joint name="joint1" frictionloss="1" armature="0.1" damping="10" range="-6.28319 6.28319" limited="true" />
+        <geom mesh="link1" type="mesh" material="white" />
+        <body name="link2" quat="1 -1 0 0" gravcomp="1">
+          <inertial pos="0.00022 -0.12856 0.01735" quat="0.50198 0.86483 -0.00778841 0.00483285" mass="1.869" diaginertia="0.00959898 0.00937717 0.00201315" />
+          <joint name="joint2" range="-2.059 2.0944" frictionloss="1" armature="0.1" damping="10" limited="true" />
+          <geom mesh="link2" type="mesh" material="white" />
+          <body name="link3" pos="0 -0.293 0" quat="1 1 0 0" gravcomp="1">
+            <inertial pos="0.0466 -0.02463 -0.00768" quat="0.913819 0.289775 0.281481 -0.0416455" mass="1.6383" diaginertia="0.00351721 0.00294089 0.00195868" />
+            <joint name="joint3" frictionloss="1" armature="0.1" damping="5" range="-6.28319 6.28319" limited="true" />
+            <geom mesh="link3" type="mesh" material="white" />
+            <body name="link4" pos="0.0525 0 0" quat="1 1 0 0" gravcomp="1">
+              <inertial pos="0.07047 -0.11575 0.012" quat="0.422108 0.852026 -0.126025 0.282832" mass="1.7269" diaginertia="0.00657137 0.00647948 0.00186763" />
+              <joint name="joint4" range="-0.19198 3.927" frictionloss="1" armature="0.1" damping="5" limited="true" />
+              <geom mesh="link4" type="mesh" material="white" />
+              <body name="link5" pos="0.0775 -0.3425 0" quat="1 1 0 0" gravcomp="1">
+                <inertial pos="-0.00032 0.01604 -0.026" quat="0.999311 -0.0304457 0.000577067 0.0212082" mass="1.3203" diaginertia="0.00534729 0.00499076 0.0013489" />
+                <joint name="joint5" frictionloss="1" armature="0.1" damping="5" range="-6.28319 6.28319" limited="true" />
+                <geom mesh="link5" type="mesh" material="white" />
+                <body name="link6" quat="1 1 0 0" gravcomp="1">
+                  <inertial pos="0.06469 0.03278 0.02141" quat="-0.217672 0.772419 0.16258 0.574069" mass="1.325" diaginertia="0.00245421 0.00221646 0.00107273" />
+                  <joint name="joint6" range="-1.69297 3.14159" frictionloss="1" armature="0.1" damping="2" limited="true" />
+                  <geom mesh="link6" type="mesh" material="white" />
+                  <body name="link7" pos="0.076 0.097 0" quat="1 -1 0 0" gravcomp="1">
+                    <inertial pos="0 -0.00677 -0.01098" quat="0.487612 0.512088 -0.512088 0.487612" mass="0.17" diaginertia="0.000132176 9.3e-05 5.85236e-05" />
+                    <joint name="joint7" frictionloss="1" armature="0.1" damping="2" range="-6.28319 6.28319" limited="true" />
+                    <geom material="gray" mesh="end_tool" type="mesh" />
+                    <body name="xarm_gripper_base_link" quat="0 0 0 1" gravcomp="1">
+                      <inertial pos="-0.00065489 -0.0018497 0.048028" quat="0.997403 -0.0717512 -0.0061836 0.000477479" mass="0.54156" diaginertia="0.000471093 0.000332307 0.000254799" />
+                      <geom mesh="base_link" type="mesh" material="white" />
+                      <body name="left_outer_knuckle" pos="0 0.035 0.059098" gravcomp="1" quat="0.9110387330 0.4123207817 0 0">
+                        <inertial pos="0 0.021559 0.015181" quat="0.47789 0.87842 0 0" mass="0.033618" diaginertia="1.9111e-05 1.79089e-05 1.90167e-06" />
+                        <geom material="black" mesh="left_outer_knuckle" type="mesh" />
+                        <body name="left_finger" pos="0 0.035465 0.042039" gravcomp="1" quat="0.9110387330 -0.4123207817 0 0">
+                          <inertial pos="0 -0.016413 0.029258" quat="0.697634 0.115353 -0.115353 0.697634" mass="0.048304" diaginertia="1.88037e-05 1.7493e-05 3.56792e-06" />
+                          <geom material="black" mesh="left_finger" type="mesh" contype="0" conaffinity="0" group="2" />
+                          <geom type="box" name="tip_l" size=".015 .0068 .0075" pos="0 -0.019203204 .053503204" solref=".004 1" solimp=".95 .99 .001" friction=".8 .005 .0001" priority="1" mass="0" group="3" rgba="0 0 0 0" />
+                          <geom type="box" size=".015 .0068 .012" pos="0 -0.019203204 .034003204" mass="0" group="3" rgba="0 0 0 0" />
+                          <geom type="capsule" fromto="0 0 0 0 -0.0192 .026" size=".007" mass="0" group="3" rgba="0 0 0 0" />
+                        </body>
+                      </body>
+                      <body name="left_inner_knuckle" pos="0 0.02 0.074098" gravcomp="1" quat="0.9110387330 0.4123207817 0 0">
+                        <inertial pos="1.86601e-06 0.0220468 0.0261335" quat="0.664139 -0.242732 0.242713 0.664146" mass="0.0230126" diaginertia="8.34216e-06 6.0949e-06 2.75601e-06" />
+                        <geom material="black" mesh="left_inner_knuckle" type="mesh" />
+                      </body>
+                      <body name="right_outer_knuckle" pos="0 -0.035 0.059098" gravcomp="1" quat="0.9110387330 -0.4123207817 0 0">
+                        <inertial pos="0 -0.021559 0.015181" quat="0.87842 0.47789 0 0" mass="0.033618" diaginertia="1.9111e-05 1.79089e-05 1.90167e-06" />
+                        <geom material="black" mesh="right_outer_knuckle" type="mesh" />
+                        <body name="right_finger" pos="0 -0.035465 0.042039" gravcomp="1" quat="0.9110387330 0.4123207817 0 0">
+                          <inertial pos="0 0.016413 0.029258" quat="0.697634 -0.115356 0.115356 0.697634" mass="0.048304" diaginertia="1.88038e-05 1.7493e-05 3.56779e-06" />
+                          <geom material="black" mesh="right_finger" type="mesh" contype="0" conaffinity="0" group="2" />
+                          <geom type="box" name="tip_r" size=".015 .0068 .0075" pos="0 0.019203204 .053503204" solref=".004 1" solimp=".95 .99 .001" friction=".8 .005 .0001" priority="1" mass="0" group="3" rgba="0 0 0 0" />
+                          <geom type="box" size=".015 .0068 .012" pos="0 0.019203204 .034003204" mass="0" group="3" rgba="0 0 0 0" />
+                          <geom type="capsule" fromto="0 0 0 0 0.0192 .026" size=".007" mass="0" group="3" rgba="0 0 0 0" />
+                        </body>
+                      </body>
+                      <body name="right_inner_knuckle" pos="0 -0.02 0.074098" gravcomp="1" quat="0.9110387330 -0.4123207817 0 0">
+                        <inertial pos="1.866e-06 -0.022047 0.026133" quat="0.66415 0.242702 -0.242721 0.664144" mass="0.023013" diaginertia="8.34209e-06 6.0949e-06 2.75601e-06" />
+                        <geom material="black" mesh="right_inner_knuckle" type="mesh" />
+                      </body>
+                      <site name="tcp" pos="0 0 0.1744903950" quat="1 0 0 -1" size=".001" rgba="0 0 0 0" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="act1" joint="joint1" ctrlrange="-6.28319 6.28319" ctrllimited="true" kp="2600" kv="100" forcelimited="true" forcerange="-50 50" />
+    <position name="act2" joint="joint2" ctrlrange="-2.059 2.0944" ctrllimited="true" kp="2600" kv="100" forcelimited="true" forcerange="-50 50" />
+    <position name="act3" joint="joint3" ctrlrange="-6.28319 6.28319" ctrllimited="true" kp="2200" kv="67" forcelimited="true" forcerange="-30 30" />
+    <position name="act4" joint="joint4" ctrlrange="-0.19198 3.927" ctrllimited="true" kp="2200" kv="67" forcelimited="true" forcerange="-30 30" />
+    <position name="act5" joint="joint5" ctrlrange="-6.28319 6.28319" ctrllimited="true" kp="2200" kv="67" forcelimited="true" forcerange="-30 30" />
+    <position name="act6" joint="joint6" ctrlrange="-1.69297 3.14159" ctrllimited="true" kp="1600" kv="35" forcelimited="true" forcerange="-20 20" />
+    <position name="act7" joint="joint7" ctrlrange="-6.28319 6.28319" ctrllimited="true" kp="1600" kv="35" forcelimited="true" forcerange="-20 20" />
+  </actuator>
+</mujoco>
