@@ -13,12 +13,11 @@ One fixed arm lays track on a small board so that three numbered cars reach the 
 - **The shortcut lifts cars.** The first draft held one car back with the fingers. Where the order is fully reversed, one hand cannot hold two cars. Lifting them over works for any order, and wins when its rule is off.
 - **A habit must not win.** See below.
 - **The cars are driven.** Each has a small motor that holds 0.10 m/s, as in a model train. They stand on four steel balls each, which roll. The bogies are low discs between the rails, and the rails push against them. So the track steers a car, and nothing else does.
-- **The hand looks once more before it sets a piece down.** A piece slips by 2 or 3 mm in the fingers on the way, and the cells leave 1 mm. So the skill stops 12 mm above the cell, reads where the piece is, and moves over by what is missing. **It reads the true pose from the simulator, and not from a camera.** All plans and the tools of a model use this skill.
 - **Switches lie across in the tray.** In half of the other headings, joint 7 could not turn a switch into every cell. Straight pieces and curves lie in any of four headings.
 
 - **A level of the game, and not only boards like it.** Seed 113 is level 1-13A, see [RULES.md](RULES.md#kept-changed-left-out). We looked at level 1-15 first, the last one of its world without a letter. With its 8 pieces only one complete layout exists, and it is right, so a plan that takes the smallest track wins there. 1-13A has short tracks that are wrong.
 - **The hand no longer looks before it sets a piece down.** Until commit `4b54e49`, the skill read the true pose of the piece 12 mm above the cell and moved over by what was missing. Now it trusts its grasp, and the strips between the cells guide the last millimeter. It works because the fingers close at the speed of the data sheet, which is half of what we asked for before, and the hand waits until the piece hangs still.
-- **The table is low, 40 cm.** The front of a robot on wheels goes below its top. The two arms that are bolted down stand on a pillar of steel beside it.
+- **The table is low, 40 cm.** The front of a robot on wheels goes below its top. The two arms that are bolted down stand on a post beside it. In the trials it is a plain box, and the pictures show wood between two plates of steel. The TidyBot parks with the foot of its arm 24 mm from the edge of the table.
 
 ## The robots
 
@@ -92,7 +91,9 @@ Not tried: pieces that lie as badly as the rules still allow, to slow down one c
 
 **Earlier tables.** An earlier version of this task, with the Panda alone, without level 1-13A, and with a hand that looked at the true pose, played 400 rounds on seeds 300 to 379. They are in the history of this repository at commit `6cef686`, with the fingerprint `d992ab9643`, and nobody should compare them with the ones of today. That version won 80 of 80 with the winning plan and lost 80 of 80 with the losing one. We have not deleted that commit.
 
-TODO: the tables of today.
+TODO: the tables of this version.
+
+**A check that did not pass.** The small check of commit `782d80b` on a Mac went well for the Panda and the UR5e, with 20 of 20 movements and 15 of 15 rounds each, and at most 0.01 s away from the server. The TidyBot stood still for ever at its second movement, see [Failed, and why](#failed-and-why). No table was played with that commit.
 
 ## Pictures and videos
 

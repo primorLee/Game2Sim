@@ -40,11 +40,11 @@ The page of the makers, afterburn.games, did not let us read it (error 429). So 
 | The train has to stand | all three cars slower than 0.01 m/s for 0.3 s | The round ends with a train, and not with a bump |
 | A limit of time | 240 s | It only stops a round that never ends. A winning round on seed 113 takes 122 to 161 s, which depends on the robot |
 
-**This robot takes 1.3 times as long.** Every time in its skills is multiplied by 1.3, because the joints of the Gen3 turn more slowly than those of the other two arms. The cars, the detectors, and the limit of 240 s are the same as for them. Its round begins with a drive of about 4 s to the table.
+**This robot takes 1.3 times as long.** Every time in its skills is multiplied by 1.3, because the joints of the Gen3 turn more slowly than those of the other two arms. The cars, the detectors, and the limit of 240 s are the same as for them. So the limit was not loosened for it, and it has less time to spare. Its round begins with a drive of about 4 s to the table.
 
 ## Kept, changed, left out
 
-The level is **1-13A** of the game. It is seed 113 here, the first one of every table. We read it from a picture of the solved level in two guides (F, H) and from the data of a solver (G), and compared both cell by cell. We have not watched a video of it yet, so no line names a second of one.
+The level is **1-13A** of the game. It is seed 113 here, the first one of every table. We read it from a picture of the solved level in two guides (F, H) and from the data of a solver (G), and compared both cell by cell. We searched for a video of this level on 2 January 2027 and found none, so no line names a second of one.
 
 | | In level 1-13A | Here | Source |
 |---|---|---|---|
@@ -66,7 +66,8 @@ The level is **1-13A** of the game. It is seed 113 here, the first one of every 
 | **Added** | No hand can touch a car | the rule `hands_off`, because a robot could carry the cars | |
 | **Added** | A piece is always in its cell | the rule about loose pieces | |
 | **Added** | No clock is on the screen | a round ends after 240 s | F |
-| **Left out** | The forest, the river, and the buttons for the menu | a room with a table | F |
+| **Left out** | The forest, the river, and the buttons for the menu | a room with a table. Its top is only 40 cm above the floor, so that a robot on wheels can park with its front below it. This is our choice for all three robots | F |
+| **Left out** | Both switches of the solution carry a white double arrow. We take it for a sign that a player can set them | a switch here only joins two tracks. In the solution, every car comes from an end where the tracks join, so nothing has to be set | F. What the arrow does is our guess |
 | **Left out** | Other levels have tunnels, gates, switches that a car flips, and stations | none of them is in level 1-13A | A |
 
 The other seeds are not levels of the game. They are drawn at random after the same rules, on a board of 5 columns and 4 rows with one or two ponds, and with at most 12 pieces.

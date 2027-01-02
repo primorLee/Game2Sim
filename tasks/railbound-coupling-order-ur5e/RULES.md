@@ -42,7 +42,7 @@ The page of the makers, afterburn.games, did not let us read it (error 429). So 
 
 ## Kept, changed, left out
 
-The level is **1-13A** of the game. It is seed 113 here, the first one of every table. We read it from a picture of the solved level in two guides (F, H) and from the data of a solver (G), and compared both cell by cell. We have not watched a video of it yet, so no line names a second of one.
+The level is **1-13A** of the game. It is seed 113 here, the first one of every table. We read it from a picture of the solved level in two guides (F, H) and from the data of a solver (G), and compared both cell by cell. We searched for a video of this level on 2 January 2027 and found none, so no line names a second of one.
 
 | | In level 1-13A | Here | Source |
 |---|---|---|---|
@@ -64,7 +64,8 @@ The level is **1-13A** of the game. It is seed 113 here, the first one of every 
 | **Added** | No hand can touch a car | the rule `hands_off`, because a robot could carry the cars | |
 | **Added** | A piece is always in its cell | the rule about loose pieces | |
 | **Added** | No clock is on the screen | a round ends after 240 s | F |
-| **Left out** | The forest, the river, and the buttons for the menu | a room with a table | F |
+| **Left out** | The forest, the river, and the buttons for the menu | a room with a table. Its top is only 40 cm above the floor, so that a robot on wheels can park with its front below it. This is our choice for all three robots | F |
+| **Left out** | Both switches of the solution carry a white double arrow. We take it for a sign that a player can set them | a switch here only joins two tracks. In the solution, every car comes from an end where the tracks join, so nothing has to be set | F. What the arrow does is our guess |
 | **Left out** | Other levels have tunnels, gates, switches that a car flips, and stations | none of them is in level 1-13A | A |
 
 The other seeds are not levels of the game. They are drawn at random after the same rules, on a board of 5 columns and 4 rows with one or two ponds, and with at most 12 pieces.

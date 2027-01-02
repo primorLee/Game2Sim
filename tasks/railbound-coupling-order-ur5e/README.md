@@ -22,19 +22,20 @@ Each of 8 sub-goals gives the same share of 100 points, and `completed` in the t
 
 - Game and the part chosen: *Railbound*, [level 1-13A](https://gameplay.tips/wp-content/uploads/2022/09/1-13A.jpg), which is seed 113, and boards that we drew after its rules, with three numbered cars, straight pieces, curves, and switches that join two tracks
 - Three robots play the same task: a [Franka Panda](../railbound-coupling-order), a [UR5e with a Robotiq 2F-85](../railbound-coupling-order-ur5e), and a [TidyBot, a Kinova Gen3 with the same hand on a base with wheels](../railbound-coupling-order-gen3). Scene, rules, seeds, score, and plans are the same in all three folders
-- Ability: thinking ahead
+- Ability: basic manipulation. Apart from grasping and placing, the robot has one kind of action, which is pulling a lever
 - Decision being tested: whether the robot compares how long the way of each car will be, and lays a longer track on which car 1 arrives first, then car 2, then car 3, or lays the smallest track that links every car
-- Length: 8 scored sub-goals in a winning round: three cars linked to the engine, the start, three cars coupled in order, and the train at rest. On the way, the robot lays 14 pieces in level 1-13A, and 10 to 12 on the other seeds of the table. **Basic manipulation:** apart from grasping and placing, there is one kind of action, which is pulling a lever. The task has a plan that loses all the same, because the thinking lies in which track to lay
+- Length: 8 scored sub-goals in a winning round: three cars linked to the engine, the start, three cars coupled in order, and the train at rest. On the way, the robot lays 14 pieces in level 1-13A, and 10 to 12 on the other seeds of the table. The task has a plan that loses all the same, because what it lays decides the round, and not how it grasps
 - Changes to the rules of the game: a curve is shorter than a straight piece, there is one start, and no hand may touch the cars. See [RULES.md](RULES.md#kept-changed-left-out)
 
 ## Environment
 
-- Simulator and version, hardware, dependencies: MuJoCo 4.2.0 and NumPy 2.4.6, with Python 3.11 or later. One processor core and TODO MB of memory for a trial. No graphics card. On another kind of processor, the same round has the same events in the same order, but they can come some seconds earlier or later: we compared 15 rounds on an AMD EPYC 9754 and on an Apple M5 Pro, and the largest difference was 1.5 s. We had asked for 0.1 s at first, and allowed 3 s after we saw this. All rounds of the table come from one and the same Mac, and there a replay has to repeat every number. Pictures and videos need Python 3.12 or later, because the renderer of MuJoCo does
+- Simulator and version, hardware, dependencies: MuJoCo 4.2.0 and NumPy 2.4.6, with Python 3.11 or later. One processor core and TODO MB of memory for a trial. No graphics card. On another kind of processor, the same round has the same events in the same order, but they can come some seconds earlier or later: with an earlier version we compared 15 rounds on an AMD EPYC 9754 and on an Apple M5 Pro, and the largest difference was 1.5 s. We had asked for 0.1 s at first, and allowed 3 s after we saw this. TODO: the same for this version. All rounds of the table come from one and the same Mac, and there a replay has to repeat every number. Pictures and videos need Python 3.12 or later, because the renderer of MuJoCo does
 - Robot: one Universal Robots UR5e with a Robotiq 2F-85, on a pillar at the table, from MuJoCo Menagerie. What the makers allow for speed, torque, and load, and where we read it, is in [NOTES.md](NOTES.md#the-robots)
+- **The table is low.** Its top is 40 cm above the floor, for all three robots, so that the base of the TidyBot can park with its front below it. We chose this, and it has nothing to do with the game. An arm that is bolted down stands beside the table on a post of wood
 - What the policy sees: a model gets two pictures, from a camera above the board and from the one beside the hand, the time left, and whether the robot is busy. The numbers of the cars, the kinds of the pieces, and the ponds are in the pictures. `look()` names no length, no order, and no score. **Our own plans take the board and the tray from the simulator and not from a picture.** They show that a round can be won, and not that everything needed can be seen
 - What the policy controls: a model starts tools, which are `lay`, `put_back`, `rest`, and `pull_lever`. Below them, a policy sets the place of the fingertips, the heading of the hand, and the opening of the fingers, 50 times a second. The physics runs in steps of 2 ms
 - **The hand sets pieces down without looking.** No skill reads from the simulator where the piece in the hand is. The hand goes where the cell is, and the strips between the cells guide the last millimeter. It only waits until the piece hangs still, and for that it does read whether it moves
-- Start and seeds: seed 113 is level 1-13A, and only what lies where in its tray is drawn. Every other seed decides where the cars stand, where they look and which number each one has, the row of the station, the ponds, and what lies where in the tray. Seeds 0 to 9 were used while building, and 113, 300, 301, and 302 for the last trials before the tables. The table uses 113 and 300 to 314, and 315 to 378 as new seeds. **These boards are not untouched.** An earlier version of this task has played seeds 300 to 379 twice, see [NOTES.md](NOTES.md#the-tables). Since then, level 1-13A came in, the hand no longer looks where a piece is, the fingers close half as fast, and the tray, the table, and the robot stand a little differently. The boards, the rules, and the plans stayed the same. Seeds from 1000 on are free for training, but some of them have a board of the table, see the known limits. Finding the level of a new one takes half a minute on average, and several minutes for a few. With a C compiler, [fast_draw.py](fast_draw.py) does it in about a second
+- Start and seeds: seed 113 is level 1-13A, and only what lies where in its tray is drawn. Every other seed decides where the cars stand, where they look and which number each one has, the row of the station, the ponds, and what lies where in the tray. Seeds 0 to 9 were used while building, and 113, 300, 301, and 302 for the last trials before the tables. The table uses 113 and 300 to 314, and 315 to 378 as new seeds. Together, these 80 seeds have 71 different boards, and the first 16 have 16. **These boards are not untouched.** An earlier version of this task has played seeds 300 to 379 twice, see [NOTES.md](NOTES.md#the-tables). Since then, level 1-13A came in, the hand no longer looks where a piece is, the fingers close half as fast, and the tray, the table, and the robot stand a little differently, and two more robots play. The boards, the rules, and the plans stayed the same. Seeds from 1000 on are free for training, but some of them have a board of the table, see the known limits. Finding the level of a new one takes half a minute on average, and several minutes for a few. With a C compiler, [fast_draw.py](fast_draw.py) does it in about a second
 - What is simplified:
   - Each car rolls on four steel balls and is pushed by a small motor that holds its speed. It has no wheels with flanges. Discs under the car run between the rails and steer it
   - Cars do not hook into each other. A car counts as coupled when it touches the engine or the last car of the train
@@ -73,7 +74,7 @@ python tasks/railbound-coupling-order-ur5e/luck.py
 python skills/game2sim/scripts/check_task.py tasks/railbound-coupling-order-ur5e
 ```
 
-The third command repeats one row of the table, and the fifth one the first row of `extra.csv`. With `--endings`, a round has to end as it did in the table, and may take a little more or less time. On our server, seed 300 took 89.12 s in place of 88.95 s. Without `--endings`, every number has to be the same, and that holds only on a processor of the same kind as in [results/machine.json](results/machine.json). On one core of our server, which had other work to do, a winning round of seeds 1 to 3 took 17 to 31 s. Every round leaves a recording in `recordings/`, which git ignores.
+The third command repeats one row of the table, and the fifth one the first row of `extra.csv`. The same commands work for the other two robots, with the name of their folder. With `--endings`, a round has to end as it did in the table, and may take a little more or less time. Without `--endings`, every number has to be the same, and that holds only on a processor of the same kind as in [results/machine.json](results/machine.json). On one core of our server, which had other work to do, the winning round of seed 113 took about 40 to 60 s. Every round leaves a recording in `recordings/`, which git ignores.
 
 | Plan | What it does |
 |---|---|
@@ -94,36 +95,37 @@ python film.py results/rounds/win-113.npz --out downloads/win.mp4 --seconds 5
 
 ## Results
 
-<!-- results -->
-| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+TODO: all numbers of this section. The tables of this version are being played.
+
+All three robots, with the same seeds, rules, and plans. Each cell says how many of 80 rounds were won:
+
+| Robot | `win` | `lose` | `lose`, order of no matter | `swap_cars` | `swap_cars`, hands allowed | Rounds in which the robot failed |
 |---|---|---|---|---|---|---|
-| Winning plan | `win` | 16/16 | 0 | 92.18 | 1 | 100 |
-| Losing plan | `lose` | 0/16 | 0 | 64.88 | 0 | 53.12 |
-| Losing plan, tested rule off | `lose` | 16/16 | 0 | 66.72 | 1 | 100 |
-| Shortcut | `swap_cars` | 0/16 | 0 | 59.89 | 0 | 37.5 |
-| Winning plan, new seeds | `win` | 64/64 | 0 | 91.81 | 1 | 100 |
-| Losing plan, new seeds | `lose` | 0/64 | 0 | 63.14 | 0 | 53.12 |
-| Losing plan, tested rule off, new seeds | `lose` | 64/64 | 0 | 64.85 | 1 | 100 |
-| Shortcut, new seeds | `swap_cars` | 0/64 | 0 | 58.14 | 0 | 37.5 |
+| [Franka Panda](../railbound-coupling-order) | TODO | TODO | TODO | TODO | TODO | TODO |
+| [UR5e with a 2F-85](../railbound-coupling-order-ur5e) | TODO | TODO | TODO | TODO | TODO | TODO |
+| [TidyBot](../railbound-coupling-order-gen3) | TODO | TODO | TODO | TODO | TODO | TODO |
+
+**A round in which the robot fails is not won.** If a movement takes more than four times as long as it should, the round ends with `robot_failed`. It stays in the number of rounds, and the last column counts it apart.
+
+<!-- numbers of this robot -->
+The robot of this folder:
+
+<!-- results -->
 <!-- /results -->
 
 One more condition, from `results/extra.csv`, on all 80 seeds:
 
 | Condition | Plan | Rule off | Completed | Timeouts | Mean time (s) | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Shortcut, its rule off | `swap_cars` | `hands_off` | 80/80 | 0 | 92.07 | 100 |
+| Shortcut, its rule off | `swap_cars` | `hands_off` | TODO | TODO | TODO | TODO |
 
-All 400 trials were played once, on a Mac with an Apple M5 Pro, see [results/machine.json](results/machine.json). They took 24.4 minutes of processor time in all, and no process used more than 105 MB. They were played with commit `ada1e99`, which the tables name.
+TODO: when and where the 400 trials were played, the time and the memory they took, how the losing plan lost, how many pieces each plan laid, and the replay.
+<!-- /numbers of this robot -->
 
-- **What the table shows.** The two plans have the same skills and differ in one thing: the winning plan asks who will arrive first. With that question, all 80 rounds are won. Without it, all 80 end with `wrong_coupling_order`. In 60 of them, the wrong car reached the engine first: car 2 in 40, and car 3 in 20. In the other 20, car 1 was right, and then car 3 came before car 2. When the order does not matter, the same plan wins all 80
-- **What the right order costs.** The winning plan laid 10 to 12 pieces and took 74 to 107 s. The losing plan laid 5 to 9 pieces
-- **The shortcut loses by its own rule.** Lifting the cars over ends all 80 rounds with `car_touched`. With this rule off, it wins all 80
-- **New seeds.** 316 to 379 are new for the table, but not untouched, see [Environment](#environment)
-- **Repeats.** On the Mac, 12 trials of the table were played again, its four conditions on seeds 300, 340, and 379, and all came out the same. Before the table, the Mac played all five conditions on seeds 1, 2, and 3. These 15 trials had the same events in the same order as on the server with its other kind of processor, and came at most about 1.5 s earlier or later
-- **Rounds that end with the clock.** None
-- Videos: the winning plan, 106 s (TODO link), and the losing plan, 77 s (TODO link), both on seed 300, at real speed. Both stop for 7 s at the beginning, and again before the lever is pulled, where they show the three ways and say who will be first. The loss stops once more when the wrong car reaches the engine. They were drawn from the recordings of the table with commit `d5fb9d6`, see [NOTES.md](NOTES.md#pictures-and-videos)
-- **Recordings:** the winning and the losing trial of every seed from 300 to 379, 160 files, 26.9 MB, in [results/rounds/](results/rounds). [env/recording.py](env/recording.py) says what is in them
-- **What was checked in the original game, and what only in simulation:** nobody has played the game for this task. The rules come from web pages, and level 1-13A from a picture of it and from the data of a solver. Everything else was seen in simulation only
+- **New seeds.** 315 to 378 are new for the table, but not untouched, see [Environment](#environment)
+- Videos, all of seed 113 and at real speed: the Panda [wins](TODO), [loses](TODO), and [tries the shortcut](TODO), the UR5e [wins](TODO), and the TidyBot [wins](TODO). Each one stops for 7 s at the beginning, and again before the lever is pulled, where it shows the three ways and says who will be first. A loss stops once more where it is decided
+- **Recordings:** the winning and the losing trial of each of the 80 seeds, TODO files, in [results/rounds/](results/rounds). [env/recording.py](env/recording.py) says what is in them
+- **What was checked in the original game, and what only in simulation:** nobody has played the game for this task. The rules come from web pages, and level 1-13A from a picture of it and from the data of a solver. We searched for a video of this level and found none. Everything else was seen in simulation only
 - **What was not tested:** a comparison with the original game, a model or a learned policy, whether a model can read everything it needs from the pictures, a real robot, and the check on GitHub
 
 ### How far luck and habits get
@@ -150,7 +152,7 @@ The draw of a puzzle allows luck at most 8 % on any board. **The best fixed habi
 - Proposal: not posted yet
 - Author: [ChenYX24](https://github.com/ChenYX24), who is responsible for the task
 - Human hours: not counted yet. The author will add the number
-- What an AI assistant did, and who verified it: Gemini, an AI assistant, wrote the first draft of the idea. Claude (Claude Opus 5.6, in Claude Code) read the sources, changed the design, wrote the code, the tests, and these pages, played the first rounds on a server, and wrote the script that played the tables and drew the pictures on a Mac. Gemini then read the rules and the code, and counted the chances of luck and habits again. It found three faults, which Claude reproduced and fixed, see [NOTES.md](NOTES.md#played-against-our-own-rules). Before this was published, it read the fixes, counted all 400 rows anew, compared 20 traces with the tables and every file with the ones from the Mac, and looked at the four pictures. It has played no round. No person has checked the rules in the game yet
+- What an AI assistant did, and who verified it: Gemini, an AI assistant, wrote the first draft of the idea. Claude (Claude Opus 5.6, in Claude Code) read the sources, changed the design, wrote the code, the tests, and these pages, played the first rounds on a server, and wrote the script that plays the tables and draws the pictures on a Mac. **The checks of Gemini that follow belong to an earlier version**, commit `6cef686`, with the Panda alone and without level 1-13A. There, Gemini read the rules and the code, and counted the chances of luck and habits again. It found three faults, which Claude reproduced and fixed, see [NOTES.md](NOTES.md#played-against-our-own-rules). It also read the fixes, counted the 400 rows of that version anew, compared 20 traces with its tables, and looked at its four pictures. For the version with three robots, Gemini read commit `782d80b` on 2 January 2027. It compared level 1-13A with its two sources, looked for ways to win against the rules, in the rules alone and in short rounds of the Panda, compared the three folders, and compared speeds and forces with the manuals. It found no way to win against the rules, and five faults in the pages, which were corrected. The movement of the hand was changed after that, see [NOTES.md](NOTES.md#failed-and-why), and the tables of this version were not there yet. No person has checked the rules in the game yet, and no person has verified this version yet
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed-and-why)
 - Help from the core team: none, apart from the Skill and its scripts
-- Known limits: the search that our plans use knows every layout, and a model has to find one by looking. The plans read the level from the simulator. A player who counts the cells of each way, as the game does, and forgets that a curve is shorter, does compare the ways, but not well enough: the smallest layout that looks right by this count is right on 72 % of the boards of the table. **A light touch goes unpunished.** The rules let a hand touch a car for less than 0.03 s in the whole round, because contacts in a simulation flicker, and let a running car gain or lose up to 6 mm by touches. Before the start, a car may be pushed by up to 4 mm. To change who comes first without a crash, a car has to lose at least its own length, 54 mm. Nobody has tried whether pieces that lie as badly as the rules still allow slow a car down. **Boards repeat.** The tests of a puzzle are so strict that only a few hundred boards pass, about 250 by a rough count. TODO: how many different boards the 80 seeds have. The tray differs every time. Whoever trains on many seeds will meet most boards of the table. The best fixed habit wins on 16 % of the boards, see [How far luck and habits get](#how-far-luck-and-habits-get)
+- Known limits: the search that our plans use knows every layout, and a model has to find one by looking. The plans read the level from the simulator. A player who counts the cells of each way, as the game does, and forgets that a curve is shorter, does compare the ways, but not well enough: the smallest layout that looks right by this count is right on 72 % of the boards of the table. **A light touch goes unpunished.** The rules let a hand touch a car for less than 0.03 s in the whole round, because contacts in a simulation flicker, and let a running car gain or lose up to 6 mm by touches. Before the start, a car may be pushed by up to 4 mm. To change who comes first without a crash, a car has to lose at least its own length, 54 mm. Nobody has tried whether pieces that lie as badly as the rules still allow slow a car down. **Boards repeat.** The tests of a puzzle are so strict that only a few hundred boards pass, about 250 by a rough count. The 80 seeds of the table have 71 different ones. The tray differs every time. Whoever trains on many seeds will meet most boards of the table. **The limit of 240 s is the same for all robots**, also for the TidyBot, which moves 1.3 times as slowly and has to drive to the table first. So it has less time to spare than the others, and nothing was made easier for it. The best fixed habit wins on 16 % of the boards, see [How far luck and habits get](#how-far-luck-and-habits-get)
