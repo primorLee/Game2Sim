@@ -113,7 +113,7 @@ The game counts portions, and the benchmark score is the share of the six dishes
 ## Work record
 
 - Human hours: 38, of which 14 for the first version
-- AI assistant and model, what it did, and who verified it: the design, the code, the tests, and these pages were written and the trials were run with Claude Code (Claude Opus 5.6), under the supervision of Liankang Zhou, who decides what is published
+- AI assistant and model, what it did, and who verified it: AI tools (Claude Code with Claude Opus 5.6) helped with the design, the code, the tests, the trials, and the text, under the supervision of Liankang Zhou, who made the decisions named above, verified the work, and decides what is published
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed-and-why)
 - Help from the core team: none
 - Known limits: one kitchen with 3 stoves and 6 pots. The losing plan takes its latest pot 1.3 to 41.4 s too late, 4.3 s in the middle, and the winning plan takes every pot at least 3.0 s before it goes cold. The sixth joint of the arm reaches its limit of 12 Nm in about 1% of the time. The sources differ on the cold dish, see [RULES.md](RULES.md#not-found-or-sources-disagree). Not tested: the two plans side by side in the original game, a learned policy, and a real robot. Models have played no round with this robot
