@@ -1,4 +1,4 @@
-"""Needs MuJoCo and the Panda in downloads/. The start of a round, and the tools for a model."""
+"""Needs MuJoCo and the robot of env/robot.py in downloads/. The start of a round, and the tools for a model."""
 
 import importlib.util
 import os

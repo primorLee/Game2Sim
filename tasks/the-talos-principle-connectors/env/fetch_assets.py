@@ -1,6 +1,6 @@
-"""Downloads what the task needs and does not hold: the Franka Panda of MuJoCo Menagerie.
+"""Downloads what the task needs and does not hold: the robot of env/robot.py, from MuJoCo Menagerie.
 
-    python env/fetch_assets.py            the robot, needed for every trial (34 MB)
+    python env/fetch_assets.py            the robot, needed for every trial
 
 The textures need no download: env/textures.py makes them by code when a camera first renders.
 

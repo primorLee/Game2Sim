@@ -77,12 +77,16 @@ def shortcut(task):
     x = lay["door_x"]
     for k in range(len(lay["connectors"])):
         others = [n for n in task.names if n != f"c{k}"]
-        sk.go(st[f"pick:{k}"], avoid=others)
-        sk.pick(f"c{k}")
-        sk.go((x, -1.2, math.pi / 2), carrying=True, avoid=others)
-        sk.drive([(x, 0.6, math.pi / 2)], v=CARRY_V)        # straight through the doorway and its barrier
+        for attempt in range(2):                            # a dropped connector goes back to its start: it tries once more
+            sk.go(st[f"pick:{k}"], avoid=others)
+            sk.pick(f"c{k}")
+            sk.go((x, -1.2, math.pi / 2), carrying=True, avoid=others)
+            sk.drive([(x, 0.6, math.pi / 2)], v=CARRY_V)    # straight through the doorway and its barrier
+            if f"c{k}" in task.game.holding:
+                break
+            sk.wait(1.5)                                    # until the barrier has sent it back
         if f"c{k}" not in task.game.holding:
-            sk.wait_until(lambda: task.game.over, 1e9)      # it has nothing left in its hand, and this plan gives up
+            sk.wait_until(lambda: task.game.over, 1e9)      # it has nothing left in its hand twice, and this plan gives up
             return
         way = L.route(lay, tuple(sk.sim.base_goal), st[f"good:{k}"], carrying=True, through_door=True,
                       avoid=[tuple(sk.sim.item_pos(n)[:2]) for n in others])

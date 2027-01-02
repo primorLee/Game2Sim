@@ -47,7 +47,7 @@ KNOB_TOP = CONNECTOR["knob_z"][1]
 CAP_TOP = KNOB_TOP + CONNECTOR["cap_travel"] + 2 * CONNECTOR["cap_h"]
 SIGIL = {"half": (0.018, 0.018, 0.05), "arm": (0.045, 0.018, 0.018), "mass": 0.15}   # an L of two bars
 
-REACH = 0.73                      # m from the centre of the base to what the hand works on (as in the Panda tests, NOTES.md)
+REACH = 0.73                      # m from the centre of the base to what the hand works on (measured with the Panda, NOTES.md; the other arms reach it from their own columns)
 BASE_HALF = (0.48, 0.395)         # Clearpath Ridgeback, 0.96 x 0.79 m
 CARRY_FRONT = REACH + CONNECTOR["foot_r"] + 0.03   # a carried connector reaches this far in front of the base centre
 START = (2.5, -2.6, math.pi / 2)  # where the robot stands when the round begins

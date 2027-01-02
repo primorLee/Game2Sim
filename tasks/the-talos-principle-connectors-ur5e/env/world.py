@@ -5,7 +5,7 @@ Geom groups matter here, because beams are rays (mujoco.mj_ray) that see group 0
     group 0   stone that stops beams and the robot: walls, the ruined block, the bay wall, pedestals below the lenses
     group 1   what is only drawn (contype 0): the paving pattern, rubble, plants, the purple barrier, the far hills
     group 2   what beams pass: the robot (with Menagerie's own visual geoms), the connectors, the lenses, the sigil, the gate field
-    group 3   Menagerie's collision geoms of the Panda
+    group 3   Menagerie's collision geoms of the arm and its hand
 Every body that can be touched has a contact shape. The look (textures) changes only the materials, so the trials of
 the table, which run with plain colours, are the same with and without it.
 """

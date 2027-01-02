@@ -15,7 +15,7 @@ Written by an assistant on 1 January 2027 and posted as proposal #183. No person
 
 | Measure | Value | Compared with |
 |---|---|---|
-| Connector | 0.86 m mast on a round foot of 0.16 m radius, lens at 0.70 m, handle with a link button on top | the hand reaches the handle from the arm on its 0.30 m column |
+| Connector | 0.86 m mast on a round foot of 0.16 m radius, lens at 0.70 m, handle with a link button on top | the hand reaches the handle from the arm on its 0.50 m column |
 | Where a connector is set down | within about 1 cm of the chosen spot in the trials of seed 0 | the good spots keep a margin from the stone, so 1 cm does not change a line of sight |
 | Base speed | 0.8 m/s empty, 0.5 m/s carrying (own choice) | Ridgeback 1.1 m/s |
 | Gripper | the 2F-85 servo of Menagerie, about 45 N on each pad | connector and sigil of well below 4 kg, the payload of the Gen3 |

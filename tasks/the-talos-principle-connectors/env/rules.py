@@ -109,9 +109,13 @@ class Game:
                 self.standing.add(c)
             self.tell(event, **facts)
             return
+        if event == "returned_by_barrier":
+            self.holding.discard(c)
+            self.standing.add(c)
+            self._drop_links(c, "the purple barrier sent the connector back")
+            self.tell(event, **facts)
+            return
         if event == "crossed_barrier":
-            if c not in self.holding:
-                return
             if "purple_drops_items" in self.off:
                 self.tell("carried_through_barrier", rule_off="purple_drops_items", **facts)
             else:
@@ -123,6 +127,9 @@ class Game:
             return
         if event == "sigil_lifted":
             self.tell(event, **facts)
+            if not self.gate_open and "gate_needs_receivers" not in self.off:
+                self.tell("sigil_behind_shut_gate", why="the sigil was lifted while the gate was shut, which does not count")
+                return
             if not self.sigil_taken:
                 self.sigil_taken = True
                 self._point("sigil", "sigil_taken")

@@ -100,6 +100,20 @@ class Rules(unittest.TestCase):
         g.happen("crossed_barrier", connector="c0")
         self.assertEqual(g.events[-1]["event"], "carried_through_barrier")
 
+    def test_the_barrier_sends_a_connector_back(self):
+        g = game()
+        g.happen("crossed_barrier", connector="c0", held=True)       # also when it was never lifted high enough to count
+        self.assertEqual(g.events[-1]["event"], "barrier_drops")
+        g.happen("returned_by_barrier", connector="c0")
+        self.assertIn("c0", g.standing)
+        self.assertNotIn("c0", g.holding)
+
+    def test_the_sigil_behind_a_shut_gate_does_not_count(self):
+        g = game()
+        g.happen("sigil_lifted")
+        self.assertFalse(g.over)
+        self.assertEqual(g.events[-1]["event"], "sigil_behind_shut_gate")
+
     def test_colours_must_match(self):
         g = Game({"emitter": "blue"}, {"receiver1": "red"}, ["c0"])
         link(g, "c0", sees_from([("emitter", "c0"), ("c0", "receiver1")]))

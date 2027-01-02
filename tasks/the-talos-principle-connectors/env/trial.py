@@ -56,6 +56,9 @@ class Task:
         self.cap = {n: D.Held(start_s=0.05, end_s=0.1) for n in self.names}
         self.last_pos = {n: None for n in self.names}
         self.sim.reset(L.START)
+        # where each connector stands at the start: the purple barrier sends a connector back there (RULES.md)
+        self.start_q = {n: self.sim.data.qpos[self.sim.item_q[n]:self.sim.item_q[n] + 7].copy() for n in self.names}
+        self.barred = {}                  # connectors that the barrier made the hand drop, and how long ago they were let go
         self.sim.set_gate(shut=not self.game.gate_open)
         self._gate_drawn = self.game.gate_open
         self.sim.hooks.append(self._after_step)
@@ -89,11 +92,14 @@ class Task:
                 continue
             if change == "began":
                 g.happen("picked_up", connector=n)
-            # a carried connector that passes the purple barrier
-            if grip.on and self.last_pos[n] is not None and D.crossed(self.last_pos[n], pos, self.layout["door_x"]):
-                g.happen("crossed_barrier", connector=n, at=[round(v, 3) for v in pos])
+            # a connector that passes the purple barrier, in the hand (lifted or not) or pushed
+            if self.last_pos[n] is not None and D.crossed(self.last_pos[n], pos, self.layout["door_x"]):
+                in_hand = bool(grip.on or sim.held(n))
+                g.happen("crossed_barrier", connector=n, at=[round(v, 3) for v in pos], held=in_hand)
                 if "purple_drops_items" not in g.off:
-                    sim.force_open_s = 1.5
+                    if in_hand:
+                        sim.force_open_s = 1.5
+                    self.barred[n] = 0.0
             self.last_pos[n] = pos
             if change == "ended" and n in g.holding:
                 up = sim.item_up(n)
@@ -101,6 +107,17 @@ class Task:
                     g.happen("set_down", connector=n, at=[round(v, 3) for v in pos])
                 else:
                     g.happen("dropped", connector=n, at=[round(v, 3) for v in pos], up=round(float(up), 3))
+            if n in self.barred and not grip.on:
+                # a connector that the barrier made the hand drop does not stay beyond it: once it lies still, or
+                # after 3 s, it goes back to where it stood at the start, as the game returns an item (own choice)
+                self.barred[n] += dt
+                if (self.barred[n] >= 1.0 and sim.item_speed(n) < 0.05) or self.barred[n] >= 3.0:
+                    del self.barred[n]
+                    q, v = sim.item_q[n], sim.item_v[n]
+                    sim.data.qpos[q:q + 7] = self.start_q[n]
+                    sim.data.qvel[v:v + 6] = 0.0
+                    self.last_pos[n] = None
+                    g.happen("returned_by_barrier", connector=n, at=[round(float(x), 3) for x in self.start_q[n][:3]])
             if self.cap[n].step(dt, D.pressed(sim.cap_depth(n))) == "began":
                 g.happen("pressed", connector=n, sees=sees, distance=dist)
         self._since_check += dt
