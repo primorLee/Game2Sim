@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import robot_contacts
+from . import link_shells, robot_contacts
 
 _ROOT = Path(__file__).resolve().parent / "robots"
 _DIRS = {"panda": "panda", "xarm7": "xarm", "ur5e": "ur5e"}
@@ -59,6 +59,7 @@ def _parts(model, role, origin, yaw):
         if not g.get("name"):
             g.set("name", f"{prefix}shape_{i}")
     robot_contacts.fixed(body, model, role)
+    link_shells.install(robot, path, role)
     if model == "ur5e":
         # Rotating shoulder and fixed base share the mounting face. Like
         # Panda link0/link1, these adjacent meshes are one bearing assembly.

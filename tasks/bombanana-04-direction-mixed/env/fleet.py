@@ -8,7 +8,7 @@ from xml.etree import ElementTree as E
 import mujoco as mj
 import numpy as np
 
-from . import robot_contacts
+from . import link_shells, robot_contacts
 
 HERE = Path(__file__).resolve().parent / "robots"
 C_POS = (-0.18, 0.862, 0.20)
@@ -268,6 +268,7 @@ def parts():
             robot_contacts.stretch(root, b)
         else:
             robot_contacts.humanoid(root, b)
+        link_shells.install(root, folder, "B" if key == "stretch3" else "C")
         ret[0] += _xml(root.find("asset"))
         ret[1] += _xml(root.find("worldbody"))
         ret[2] += _xml(root.find("actuator"))
