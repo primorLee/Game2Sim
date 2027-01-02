@@ -8,7 +8,7 @@ Can two mobile arms agree on how much to lift **each end** of a hanging cart? In
 
 - Videos: [Full run, seed 52000](results/media/win.mp4) · [End-effector swap](results/media/hand.mp4) · [Matched decisions on Panda](../chariot-twin-hoist/results/media/paired.mp4)
 - Ability: cooperation. Two actors take up different lengths of slack, balance the load, brake together to suppress swing and catch a falling payload. One team controller coordinates both actors. Learned communication remains untested.
-- Length: about 46 simulated seconds in this example. Six stones and a loaded landing give seven goals. Every counted stone has to enter the cart, touch it and stay there.
+- Length: about 46 simulated seconds in this example. Six catches and one loaded landing give **7 scored sub-goals**. The **3 kinds of action** are pulling under tension, driving and catching a falling load in the suspended tray. Grasping, placing and opening the hand are excluded from the action count. Every counted stone has to enter the cart, touch it and stay there.
 - Source: the two-player rope collectible in [Chariot](https://store.steampowered.com/app/319450/Chariot/). The mine, apparatus, route, timing and score here are original. [Rules and differences](RULES.md) · [Review](REVIEW.md) · [Provenance](ASSETS.md).
 
 On 52000 the plate at A calls for 331 mm at both ends. The two lines read 218 and 270 mm. Add 58 mm from axle to eye and 32 mm from the bottom of a handle to its centre. The targets are **639 and 691 mm**. Sending both handles to **665 mm** keeps the sum unchanged. It leaves one axle end high and the other low. Swap the lines with seed 52001 and the required split reverses. The scoring code never sees which plan ran.
@@ -57,6 +57,14 @@ Each start appears under four decisions. Equal-height arms use equal shares of t
 
 Eight mirrored pairs constitute the test set. A second run from an independent copy matched all 64 archived files by SHA-256 on the same host and build. These are scripted trials with shared randomness within a pair. On an AMD EPYC 9354 the [second-host audit](results/cross_host.csv) matched outcomes, points and opened bins on **64/64**. 19 event traces matched exactly. The largest change in end time was 14 ms. No full numeric file matched across CPUs.
 
+## Review limits
+
+All three strict folder checks pass. See the shared [seven-item self-check](../chariot-twin-hoist/results/self-check.md) for the evidence and the checks that remain open.
+
+- **4. Physical objects.** The loaded lines transmit tension. Each visible span lacks its own mass, contact and bending. Rigid tyres and pads approximate compliant material. Some of the mine set and machine trim is visual only.
+- **5. Independent play.** The trusted callback and measured scripted controls are available. The project was limited to one development model. Two independent blind model trials have yet to be run.
+- **6. Source scope.** The full task video covers the new mine from pickup to landing. Only the cooperative collectible interaction was compared with the source game. The path, two stations and scoring are specific to this benchmark.
+
 ## Work record
 
-@Diffire selected the multi-embodiment and tool comparison and requested human review before submission. The Codex assistant built the simulation and original set, implemented the controls and scoring, ran the tests and renders and prepared the report. Physics code for this folder was measured at revision 7133100. A task-specific human time total and final sign-off have yet to be recorded.
+@Diffire selected the multi-embodiment and tool comparison and requested human review before submission. The OpenAI Codex assistant (client setting GPT-6.3 Astra) built the simulation and original set, implemented the controls and scoring, ran the tests and renders and prepared the report. Physics code for this folder was measured at revision 7133100. Human time was about two hours. @Diffire reviewed the full footage, images, implementation, evidence and attribution and approved release under Apache-2.0 on 2 January 2027. Third-party assets retain their stated notices.
