@@ -7,7 +7,9 @@ A wheeled Universal Robots UR5e 6-DoF arm equipped with a 16-DoF Wonik Allegro f
 ## Task
 
 - **Task ID**: `zelda-totk-shrine-bridge-ur5e-allegro`
-- **Companion robot folder**: [`tasks/zelda-totk-shrine-bridge/`](../zelda-totk-shrine-bridge/README.md) (Wheeled Franka Emika Panda, 2-finger parallel gripper)
+- **Companion robot folders**:
+  - Robot 1: [`tasks/zelda-totk-shrine-bridge/`](../zelda-totk-shrine-bridge/README.md) (Wheeled Franka Emika Panda, 7-DoF arm + 2-finger parallel gripper)
+  - Robot 3: [`tasks/zelda-totk-shrine-bridge-tidybot/`](../zelda-totk-shrine-bridge-tidybot/README.md) (Stanford TidyBot — native holonomic wheeled base + Kinova Gen3 7-DoF arm + Robotiq 2F-85 2-finger parallel gripper)
 - **Proposal**: [primorLee/Game2Sim#119](https://github.com/primorLee/Game2Sim/issues/119)
 - **Authors**: `@yisuanwang` (Junhao Chen) — task design, MuJoCo physics & procedural shrine scene, UR5e + Allegro integration, multi-finger friction skills, verification, live EGL media, and full-state recordings.
 - **Others who helped**: None.
@@ -73,9 +75,9 @@ python skills/game2sim/scripts/run_trials.py tasks/zelda-totk-shrine-bridge-ur5e
 - **Pictures & Videos (single live MuJoCo EGL renderer, release `v2-zelda-totk-shrine-bridge`)**:
   - Whole scene: [scene.png](https://github.com/yisuanwang/Game2Sim/releases/download/v2-zelda-totk-shrine-bridge/scene.png)
   - Close-up of handled objects (counterweight + energy orb): [closeup.png](https://github.com/yisuanwang/Game2Sim/releases/download/v2-zelda-totk-shrine-bridge/closeup.png)
-  - Robot 2 at work (UR5e + Allegro 4-finger bilateral grasp): [robot2_work.png](https://github.com/yisuanwang/Game2Sim/releases/download/v2-zelda-totk-shrine-bridge/robot2_work.png) (compare Robot 1 Franka Panda: [robot1_work.png](https://github.com/yisuanwang/Game2Sim/releases/download/v2-zelda-totk-shrine-bridge/robot1_work.png))
+  - Robot 2 at work (UR5e + Allegro 4-finger bilateral grasp): [robot2_work.png](https://github.com/yisuanwang/Game2Sim/releases/download/v2-zelda-totk-shrine-bridge/robot2_work.png) (compare Robot 1 Franka Panda: [robot1_work.png](https://github.com/yisuanwang/Game2Sim/releases/download/v2-zelda-totk-shrine-bridge/robot1_work.png) and Robot 3 Stanford TidyBot: [robot3_work.png](https://github.com/yisuanwang/Game2Sim/releases/download/v3-zelda-totk-shrine-bridge/robot3_work.png))
   - Model view (`main_cam` + `wrist_cam` + public HUD): [model_view.png](https://github.com/yisuanwang/Game2Sim/releases/download/v2-zelda-totk-shrine-bridge/model_view.png)
-  - Robot 2 winning video (`stabilize_then_cross`, seed 100, `7/7` sub-goals, `100/100` benchmark points, `5x` speed): [win_ur5e_allegro.mp4 (1280x720, H.264, wrist_cam PiP + HUD)](https://github.com/yisuanwang/Game2Sim/releases/download/v2-zelda-totk-shrine-bridge/win_ur5e_allegro.mp4)
+  - Robot 2 winning video (`stabilize_then_cross`, seed 100, `7/7` sub-goals, `100/100` benchmark points, `5x` speed): [win_ur5e_allegro.mp4 (1280x720, H.264, wrist_cam PiP + HUD)](https://github.com/yisuanwang/Game2Sim/releases/download/v2-zelda-totk-shrine-bridge/win_ur5e_allegro.mp4) (compare Robot 3 Stanford TidyBot: [win_tidybot.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/v3-zelda-totk-shrine-bridge/win_tidybot.mp4))
   - Robot 2 full-state 20 Hz recordings (`16` evaluation wins `100..115` + seed `100` loss): [recordings_ur5e_allegro.zip](https://github.com/yisuanwang/Game2Sim/releases/download/v2-zelda-totk-shrine-bridge/recordings_ur5e_allegro.zip) (SHA-256 verified against `results/artifacts.sha256`; see [ASSETS.md](ASSETS.md)).
 - **Shortcut proof (`throw_and_parapet_enforcement` switched off)**: Verified via `run_trials.py tasks/zelda-totk-shrine-bridge-ur5e-allegro --try hurl_orbs_across --off throw_and_parapet_enforcement --seeds 100-103`: all 4 seeds launch energy orbs across the `2.24 m` chasm onto the far altar without stabilizing or crossing the bridge, scoring `45/100` (seed 100), `15/100` (seed 101), `30/100` (seed 102), and `15/100` (seed 103), whereas with enforcement ON `hurl_orbs_across` scores `0/100` on `16/16` trials (`orb_thrown` at `~11.6 s`).
 - **What was checked in the original game, and what only in simulation**:

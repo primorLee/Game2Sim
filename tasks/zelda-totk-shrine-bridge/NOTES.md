@@ -43,7 +43,7 @@ Measured directly in MuJoCo 4.2.0 (`dt = 0.002 s`, `cone = elliptic`, `impratio 
 
 ## Open
 
-- Companion Robot 2 (`tasks/zelda-totk-shrine-bridge-ur5e-allegro/`, Wheeled UR5e + Wonik Allegro 16-DoF 4-finger dexterous hand) and the full 10-question self-audit (`skills/game2sim/references/review.md`) are documented in [`../zelda-totk-shrine-bridge-ur5e-allegro/NOTES.md`](../zelda-totk-shrine-bridge-ur5e-allegro/NOTES.md). A third robot model (per PR #218) is queued as the next commit to PR #128.
+- Companion Robot 2 (`tasks/zelda-totk-shrine-bridge-ur5e-allegro/`, Wheeled UR5e + Wonik Allegro 16-DoF 4-finger dexterous hand) and Companion Robot 3 (`tasks/zelda-totk-shrine-bridge-tidybot/`, Stanford TidyBot with Kinova Gen3 7-DoF arm + Robotiq 2F-85 2-finger parallel gripper) — together with the full 10-question self-audit (`skills/game2sim/references/review.md`) across all three robots — are documented in [`../zelda-totk-shrine-bridge-ur5e-allegro/NOTES.md`](../zelda-totk-shrine-bridge-ur5e-allegro/NOTES.md) and [`../zelda-totk-shrine-bridge-tidybot/NOTES.md`](../zelda-totk-shrine-bridge-tidybot/NOTES.md).
 
 ## Failed, and why
 
