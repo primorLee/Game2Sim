@@ -45,12 +45,12 @@ CARRY_R = 0.36
 MAX_ARM_V = 2.4
 MAX_BASE_V = 0.62
 MAX_YAW_V = 1.3
-GRASP_Z_OFF = 0.027
-GRASP_MIN_GRILL_Z = 0.036
-GRASP_MIN_COUNTER_Z = 0.040
+GRASP_Z_OFF = 0.025
+GRASP_MIN_GRILL_Z = 0.038
+GRASP_MIN_COUNTER_Z = 0.038
 DROP_Z_OFF = 0.050
-# Measured ALLEGRO_PINCH_TIGHT closed-hand item center relative to open grasp_site in tool-down frame (X forward, Y right).
-PLACE_OFFSET_LOCAL = (0.021, 0.019)
+# Measured ALLEGRO_PINCH_TIGHT closed-hand item center relative to open grasp_site in tool-down frame (X forward, Y right) at GRASP_Z_OFF=0.025.
+PLACE_OFFSET_LOCAL = (0.016, 0.011)
 BELL_PRESS_Z = 0.000
 CLOSE_STEPS = 55
 OPEN_STEPS = 36
@@ -607,8 +607,8 @@ class BurgeriaWorld:
         drop_z = max(tz + DROP_Z_OFF, surf_z + min_z + 0.008)
         yield from self.drive_to(sx, sy, yaw)
         self.active_action = "place"
-        yield from self._move_ee(sx, sy, yaw, ex, ey, max(CARRY_Z, drop_z + 0.09), GRIP_FLIP_ARR, hold=2, max_steps=130)
-        yield from self._move_ee(sx, sy, yaw, ex, ey, drop_z, GRIP_FLIP_ARR, hold=3, max_steps=130, max_arm_v=1.4)
+        yield from self._move_ee(sx, sy, yaw, ex, ey, max(CARRY_Z, drop_z + 0.09), GRIP_FLIP_ARR, hold=2, max_steps=160, max_arm_v=1.0)
+        yield from self._move_ee(sx, sy, yaw, ex, ey, drop_z, GRIP_FLIP_ARR, hold=3, max_steps=160, max_arm_v=1.0)
         yield from self._set_grip(GRIP_OPEN_ARR, OPEN_STEPS, max_hand_v=6.0)
         yield from self._move_ee(sx, sy, yaw, ex, ey, CARRY_Z, GRIP_OPEN_ARR, hold=2, max_steps=110)
         yield from self._retract()
@@ -629,14 +629,20 @@ class BurgeriaWorld:
         yield from self._move_ee(sx, sy, eyaw, ix, iy, GRILL_Z + 0.036, GRIP_OPEN_ARR, hold=4, max_steps=140, max_arm_v=1.4)
         yield from self._set_grip(GRIP_FLIP_ARR, 55)
         yield from self._move_ee(sx, sy, eyaw, ix, iy, fz, GRIP_FLIP_ARR, hold=2, max_steps=120, max_arm_v=1.8)
-        for deg in (-30.0, -60.0, -90.0, -122.0):
+        for deg in (-30.0, -60.0, -90.0, -110.0):
             yield from self._move_ee(sx, sy, eyaw, ix, 1.01, fz, GRIP_FLIP_ARR, roll=math.radians(deg), hold=1, max_steps=100, max_arm_v=1.6)
-        yield from self._move_ee(sx, sy, eyaw, ix, 1.01, GRILL_Z + 0.125, GRIP_FLIP_ARR, roll=math.radians(-122.0), hold=2, max_steps=120, max_arm_v=1.4)
+        yield from self._move_ee(sx, sy, eyaw, ix, 1.01, GRILL_Z + 0.145, GRIP_FLIP_ARR, roll=math.radians(-110.0), hold=2, max_steps=120, max_arm_v=1.4)
         yield from self._set_grip(GRIP_RELEASE_ARR, 36, max_hand_v=9.0)
-        yield from self._move_ee(sx, sy, eyaw, ix, 0.94, GRILL_Z + 0.30, GRIP_RELEASE_ARR, roll=math.radians(-122.0), hold=2, max_steps=120, max_arm_v=2.0)
+        yield from self._move_ee(sx, sy, eyaw, ix, 0.94, GRILL_Z + 0.30, GRIP_RELEASE_ARR, roll=math.radians(-110.0), hold=2, max_steps=120, max_arm_v=2.0)
         yield from self.wait_s(0.20, label="flip_settle")
         yield from self._move_ee(sx, sy, eyaw, ix, 0.94, GRILL_Z + 0.30, GRIP_OPEN_ARR, roll=math.radians(-60.0), hold=1, max_steps=120, max_arm_v=2.0, use_down_seed=False)
         yield from self._move_ee(sx, sy, yaw, ix, 0.94, GRILL_Z + 0.30, GRIP_OPEN_ARR, roll=0.0, hold=2, max_steps=140, max_arm_v=2.0, use_down_seed=False)
+        # Open-loop finishing sweep 30 mm above flat patties to tip any edge-balanced rigid box flat onto its flipped face.
+        dx, dy = -math.sin(eyaw), math.cos(eyaw)
+        yield from self._move_ee(sx, sy, yaw, ix - 0.08 * dx, 1.01 - 0.08 * dy, GRILL_Z + 0.068, GRIP_PLUNGER_ARR, hold=1, max_steps=100, max_arm_v=2.0)
+        yield from self._move_ee(sx, sy, yaw, ix + 0.08 * dx, 1.01 + 0.08 * dy, GRILL_Z + 0.068, GRIP_PLUNGER_ARR, hold=1, max_steps=100, max_arm_v=2.0)
+        yield from self._move_ee(sx, sy, yaw, ix + 0.08 * dx, 0.94, GRILL_Z + 0.24, GRIP_OPEN_ARR, hold=1, max_steps=100, max_arm_v=2.0)
+        yield from self.wait_s(0.15, label="flip_settle")
         yield from self._retract()
 
     def press_bell(self):

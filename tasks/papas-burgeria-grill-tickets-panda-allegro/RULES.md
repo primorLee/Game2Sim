@@ -12,14 +12,14 @@ Identical game rules, kitchen geometry, scoring, seeds (`0-15`, held-out `100-11
 | `bell_pressed` | Spring-loaded service bell plunger depresses past threshold for 0.06 s | Evaluates the lowest open ticket with a 4-layer tray stack (or lowest open ticket if none has 4 layers) | Ticket slot submission at Build Station | [Flipline Fandom](https://fliplinefandom.fandom.com/wiki/Papa%27s_Burgeria) + own choice | 0.012 m travel, 0.06 s hold | Physical plunger replaces dragging a paper ticket |
 | `stack_order` | Bell evaluated on a tray | Requires exactly one `bbun`, `patty`, matching `topping`, `tbun` in ascending Z order within 8.5 cm of tray center | Bottom bun, patty, topping, top bun | [Flipline Fandom](https://fliplinefandom.fandom.com/wiki/Papa%27s_Burgeria) | 0.085 m radius, 4 layers | Rigid cuboid stack with deterministic order check |
 | `cook_check` | Validly stacked burger is submitted at the bell | Rejects undercooked (`undercooked_patty_served`) or burned (`burned_patty_served`) patties with zero credit | Grill Station score drops sharply for raw/burnt meat | [Flipline Studios Wiki](https://fliplinestudios.fandom.com/wiki/Papa%27s_Burgeria_To_Go!) | Both faces >= 16.0 s and < 90.0 s | Binary gate blocking raw-patty shortcuts; toggleable via `rules_off=("cook_check",)` |
-| `order_deadline` | Shift clock reaches the deadline | Ends shift immediately (`timed_out=True`, `order_deadline_expired`) | Waiting/lobby patience drives day score | [Flipline Studios Wiki](https://fliplinestudios.fandom.com/wiki/Papa%27s_Burgeria_To_Go!) + measured | 242.0 s | Measured midway between Panda+Allegro dev seeds 16-23 slowest win (201.03 s) and fastest serial loss (283.01 s) |
+| `order_deadline` | Shift clock reaches the deadline | Ends shift immediately (`timed_out=True`, `order_deadline_expired`) | Waiting/lobby patience drives day score | [Flipline Studios Wiki](https://fliplinestudios.fandom.com/wiki/Papa%27s_Burgeria_To_Go!) + measured | 243.0 s | Measured midway between Panda+Allegro dev seeds 16-23 slowest win (203.15 s) and fastest serial loss (282.03 s) |
 
 ## Kept, changed, left out
 
 | Mechanic of the game | Kept, changed, or left out | Reason |
 |---|---|---|
 | Three stations (prep, grill, build/serve) | Kept | Core spatial multitasking loop |
-| Flipping patties to cook both sides evenly | Kept | Physical wrist roll (`-122°`) with yaw-aligned Allegro pinch grasp and controlled drop |
+| Flipping patties to cook both sides evenly | Kept | Physical wrist roll (`-110°`) with yaw-aligned Allegro pinch grasp, controlled drop, and open-loop finishing sweep |
 | Ticket-specific topping matching | Kept | Permuted across trays per seed (`cheese`, `tomato`, `lettuce`) |
 | Exact rare/medium/well-done grading and sauces | Changed | Simplified to binary cooked-both-sides vs raw/burned; sauces left out |
 | Continuous drag/drop UI controls | Changed | Replaced by wheeled pedestal, 7-DoF Panda arm, and 16-DoF Wonik Allegro dexterous hand |
@@ -33,7 +33,7 @@ Identical game rules, kitchen geometry, scoring, seeds (`0-15`, held-out `100-11
 - Start of a level: robot parked near `(0, -0.42)` with open Allegro hand at `CARRY_Z = 0.800 m`; 12 ingredients placed on West prep counter in shuffled per-group slots; 3 burners jittered on North griddle; 3 trays and service bell jittered on East counter.
 - The level is completed when: all 3 tickets are validly served (`source_score == 3`).
 - The level is lost when: the shift hits `order_deadline` (timeout), or all 3 tickets are resolved with at least one rejected (`shift_failed_bad_orders`).
-- Time limit: `242.0 s`, calibrated on held-out dev seeds `16-23` before running reported seeds `0-15`.
+- Time limit: `243.0 s`, calibrated on held-out dev seeds `16-23` before running reported seeds `0-15`.
 
 ## Other characters
 

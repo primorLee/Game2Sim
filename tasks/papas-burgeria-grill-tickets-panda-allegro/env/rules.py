@@ -10,9 +10,9 @@ NUMBERS: Dict[str, Tuple[Optional[float], float, str, str]] = {
     "burn_s": (None, 90.0, "s", "own choice, patty face burns after this much grill contact"),
     "order_deadline": (
         None,
-        242.0,
+        243.0,
         "s",
-        "measured on dev seeds 16-23: slowest win 201.03 s, fastest serial loss 283.01 s",
+        "measured on dev seeds 16-23: slowest win 203.15 s, fastest serial loss 282.03 s",
     ),
     "settle_s": (None, 0.20, "s", "own choice, settling dwell for stack checks and bell trigger"),
     "bell_press_m": (None, 0.012, "m", "own choice, downward travel required on service bell"),
