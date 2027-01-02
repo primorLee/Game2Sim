@@ -4,6 +4,19 @@
 
 Sources checked on 1–2 January 2027. The client version was not independently verified. This is an isolated order at a receiving station. It is possible to recover from a full silo in the full game. The station has no market, planting, upgrades, cancellation or discard actions.
 
+| Feature in the crop and feed cycle | Status | Treatment |
+|---|---|---|
+| Separate storage for crops | Kept | Both grains draw on one silo. |
+| Full silo stops intake | Kept | No additional lot can enter without space. |
+| Wheat and corn recipe | Kept | Each start consumes two wheat and one corn. |
+| Repeated mill orders | Kept | Each admission debits ingredients once. |
+| Inventory visibility | Kept | Lamps and the fill needle report stock. |
+| Transfer after harvest | Changed | Sealed, indivisible two-unit tins permit physical pickup and weighing. |
+| Free capacity | Changed | A four-unit window isolates the choice between crops. |
+| Mill controls and objective | Changed | A push button admits batches. Four admissions finish the experiment. |
+| Wait and collect | Left out | The experiment ends at the queue. |
+| Sell or plant to free space | Left out | These would provide a separate way around the storage constraint. |
+
 ## Rules
 
 | Mechanic | Evidence | Simulation and rationale |
@@ -26,5 +39,5 @@ The source measure is orders queued, not finished bags, coins or XP. The benchma
 - A 44 × 44 × 60 mm, 80 g lot must be held between both fingers above a 95 mm centre height for 30 ms. A shove across the bench cannot earn credit.
 - The scale needs support contact, horizontal centre offsets within 35 and 32 mm, speed below 20 mm/s and angular speed below 0.3 rad/s for 80 ms with neither finger touching. Intake consumes the whole released packet once, parking its body in a bin under the bench. Interior processing is abstracted. A held packet must never earn `unreleased_credit`. Switching off `release` is a diagnostic only.
 - A finger must depress the sprung key by 6 mm for 20 ms. A new order needs a return below 2 mm without finger contact. Holding the key cannot repeat an order. Insufficient inventory gives no credit.
-- Each 80 g sack uses a rigid 44 × 44 × 60 mm contact box. Curved cloth, woven print, folded seams and stitches are visual geometry only. The simulation does not model cloth deformation or individual grains.
-- Mechanical tolerances and the watchdog are design choices. The controller drives the unmodified Panda actuators, including their force limits. No grasp constraints attach packets to the hand.
+- Each sealed 80 g metal tin uses a rigid 44 × 44 × 60 mm collision box. Its crimped edges and screw cap share this body. Lids never open and the grain stays inside. No soft object is handled.
+- Mechanical tolerances and the watchdog are design choices. The controller retains the Panda arm actuators and force limits. The Allegro configuration adds 16 bounded finger actuators. A thumb and another digit must oppose each other for a lift. No grasp constraints attach packets to the hand.

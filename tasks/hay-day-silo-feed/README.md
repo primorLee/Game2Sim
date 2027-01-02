@@ -4,15 +4,21 @@ A fixed Franka Emika Panda receives five crop lots for a feed mill. The two plan
 
 [Proposal #106](https://github.com/primorLee/Game2Sim/issues/106) · `hay-day-silo-feed` · Thinking ahead requested, classification pending. Submitted for maintainer review.
 
-![Robot at work, lifting the front middle corn sack](media/preview/fabric.jpg)
+![Robot at work, lifting the front middle corn tin](media/preview/closeup.jpg)
 
 | Receiving station | Wrist camera |
 | --- | --- |
-| ![Angled view of all five sacks](media/preview/overview.jpg) | ![Gripper view](media/preview/wrist.jpg) |
+| ![Angled view of all five tins](media/preview/overview.jpg) | ![Gripper view](media/preview/wrist.jpg) |
 
-All three cameras show seed 22 at 2.75 s (sample 55). Both fingertips touch the yellow corn sack. The front middle pad is empty and four sacks remain on the bench.
+All three cameras show seed 22 at 2.75 s (sample 55). Opposing fingers touch the yellow corn tin. The front middle pad is empty and four tins remain on the bench.
 
 [Bench detail](media/preview/detail.jpg) · [Front view](media/preview/front.jpg) · [Wrist at the same instant](media/preview/wrist.jpg) · [Policy station view](media/preview/station.jpg)
+
+## Paired robots
+
+This folder uses the Panda parallel gripper. See [the other configuration](../hay-day-silo-feed-allegro/README.md) and the [ten-question review](SELF_REVIEW.md).
+
+The second configuration replaces the stock parallel jaws with the 16-joint right Wonik Allegro Hand V3. The [Panda and Allegro combination](https://tml.stanford.edu/safe-pbds/) has been used on hardware. This simulation uses the Menagerie link geometry and joint limits. The 60 g adapter, position gains (14 N m/rad, 0.10 N m s/rad), 0.42 N m actuator bound, joint armature and pad friction are simulation choices. No hardware match is claimed. Independent joint targets bring the thumb against the index and middle fingers. Credit requires opposed contacts, and any digit or the palm touching prevents release. Both robots use the same rule code, seeds, object poses and reference decisions. Each runs alone.
 
 ## Task
 
@@ -22,7 +28,7 @@ All three cameras show seed 22 at 2.75 s (sample 55). Both fingertips touch the 
 ## Environment
 
 - MuJoCo 3.13.0, Python 3.12, CPU. Development seeds 0–399, reserved training range 400–999, paired evaluation 1000–1015. The preload alternates, crop labels shuffle and the packets start up to 4 mm off centre on each axis.
-- Add `def my_plan(tools):` in `policies/plans.py`. Read `tools.picture("station")` or `tools.picture("wrist")` for 640 × 360 RGB and `tools.display()` for wheat, corn and admitted orders. Call `take(slot)` for front row slots 0–2 or rear slots 3–4, left to right in the station view. Wheat sacks have a red seam and a wheat stamp. Corn sacks have a green seam and a corn stamp. Side marks read W or C. Call `place()`, `press()` or `wait(seconds)`. All methods are on tools. Return when finished. Only the three reference functions get the crop labels as a string. No controller uses the randomized packet coordinates to aim.
+- Add `def my_plan(tools):` in `policies/plans.py`. Read `tools.picture("station")` or `tools.picture("wrist")` for 640 × 360 RGB and `tools.display()` for wheat, corn and admitted orders. Call `take(slot)` for front row slots 0–2 or rear slots 3–4, left to right in the station view. Wheat tins have a red lid and a wheat stamp. Corn tins have a green lid and a corn stamp. Side marks read W or C. Call `place()`, `press()` or `wait(seconds)`. All methods are on tools. Return when finished. Only the three reference functions get the crop labels as a string. No controller uses the randomized packet coordinates to aim.
 - Actions block while MuJoCo steps at 400 Hz. The watchdog is 120 simulated seconds. Each recording in `recordings/` holds 20 Hz state samples and the terminal state, controls, contacts, gripper flags, inventory and event times.
 
 ## Run it
@@ -61,8 +67,8 @@ After three deliveries the silo contains two wheat and the machine has queued tw
 
 The rule-only test enumerates every distinct crop order with immediate processing. Starting with wheat, 2 of 10 orders succeed. Starting with corn, 2 of 5 succeed. All 15 succeed without the capacity check. These are logical cases, separate from the physical trials.
 
-The [work log](NOTES.md) distinguishes development runs from the comparison. No game client or trained agent was run. Source mechanics are documented from published references. The arm handles rigid sacks. Cloth deformation, grain spillage and production after queue admission are outside the simulation.
+The [work log](NOTES.md) distinguishes development runs from the comparison. No game client or trained agent was run. Source mechanics are documented from published references. The arm handles sealed rigid tins. Opening the lids, grain spillage and production after queue admission are outside the simulation.
 
 ## Work record
 
-ymping666 selected the task, directed development and reviewed the preview and results. Estimated human effort was about one hour, separate from simulation and rendering. Codex assisted with research, physics, scripts, tests and documentation. The contributor verified the AI-assisted work and agreed to release it under Apache 2.0. Maintainer review remains open.
+ymping666 selected the task, directed development and reviewed the preview and results. Estimated human effort was about one hour, separate from simulation and rendering. Codex assisted with research, physics, scripts, tests and documentation. The contributor reviewed the earlier gripper submission and agreed to Apache 2.0. The new two-hand evidence was checked programmatically. Maintainer review remains open.

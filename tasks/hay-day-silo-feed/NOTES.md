@@ -18,8 +18,14 @@
 - Rendering previously assumed the existence of the recordings folder. The film script creates it and verifies the encoded frame count before replacing an existing film.
 - Machine work is separate from the contributor's estimate. The 64 paired trials contain about 44 minutes of simulated time. The two seed 1000 videos contain 912 and 669 frames including the end holds. No core-team implementation help was used.
 
-## Grain sack and preview review
+## Superseded grain sack and preview review
 
 - The rectangular packets were hard to identify from the gripper. Each sack now carries a crop print on both faces and a letter on each side. The cloth and thread add no collision surfaces or mass. In all 17 packaged archives the poses, control samples, contacts and events matched the earlier run. Only camera metadata and geometry names changed.
 - The earlier preview mixed a starting layout and a later lift. The preview script now selects one recorded lift with contact on both fingers, freezes the state and switches cameras. Seed 22 shows the first corn sack above the middle pad at tick 1100. The comparison panel and videos use a separate evaluation seed, 1000.
 - A test with damaged camera metadata passed the earlier audit. The audit now checks the sensor column names, identifies which slots had a two-finger grasp and compares camera poses, parents and geometry names with the model under `--physics`. Only in-memory copies were damaged. The published trajectories did not need changes.
+
+## Two hand configurations, 2 January 2027
+
+- A cloth-looking rigid packet was a poor material match. Both hands now handle sealed steel sample tins with the same mass and grip width. Taking a lid off and dispensing grain are outside the task. Real-time MuJoCo draws every camera.
+- The Allegro fingers can touch a tilted tin while it settles. Trying higher release targets of 84 and 96 mm increased rotation and at 96 mm lost a delivery on seed 1005. We retained 76 mm. The audit distinguishes a transient held contact followed by 32 free ticks from the shortcut's final tin, which never receives credit. The game rules are unchanged.
+- The preview uses the first lift of seed 22 and the comparison uses seed 1000. Use the paired folder to compare hands. The times and files described above in the prototype history refer to earlier models.
