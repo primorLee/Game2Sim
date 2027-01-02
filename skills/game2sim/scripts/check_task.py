@@ -191,9 +191,10 @@ def main():
         look_at_git(folder, known, problems)
     look_at_files(folder, known, problems)
     look_at_pages(folder, problems)
-    verdicts, rows, summary = [], trials.read_rows(folder / "results" / "trials.csv"), ""
+    verdicts, rows, summary = [], [], ""
     if (folder / "task.json").exists():
         task = trials.load_task(folder)
+        rows = trials.read_rows(folder / "results" / "trials.csv", task.get("id"))
         if task.get("id") != folder.name:
             problems.append(f"task.json says {task.get('id')!r}, and the folder is called {folder.name!r}")
         look_at_plans(task, problems, remarks)

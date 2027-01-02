@@ -82,6 +82,35 @@ class Scripts(unittest.TestCase):
         self.assertIn("| 3/3 |", (self.toy / "README.md").read_text(encoding="utf-8"))
         self.assertEqual(self.check()[0], 0, "the table in the README now agrees with the trials")
 
+    def test_trials_of_another_robot_do_not_count(self):
+        self.assertEqual(self.play()[0], 0)
+        self.assertEqual(self.check("--write")[0], 0)
+        results = self.toy / "results"
+        table = results / "trials.csv"
+        rows = trials.read_rows(table)
+        rows[-1]["task_id"] = "parcels-toy-ur5e"
+        trials.write_rows(table, rows)
+        before = table.read_bytes()
+        for code, said in (self.check(), self.play(), self.play("--replay")):
+            self.assertNotEqual(code, 0, said)
+            self.assertIn("parcels-toy-ur5e", said)
+            self.assertIn("trials.csv", said)
+            self.assertNotIn("Traceback", said)
+        self.assertEqual(table.read_bytes(), before)
+
+    def test_a_foreign_share_is_neither_resumed_nor_merged(self):
+        self.assertEqual(self.play("--only", "win")[0], 0)
+        self.assertEqual(self.play("--part", "1/2")[0], 0)
+        share = self.toy / "results" / "trials.part-1-of-2.csv"
+        self.swap(share, "parcels-toy,", "parcels-toy-ur5e,")
+        before = self.table(), share.read_bytes()
+        for args in (("--part", "1/2"), ("--merge",)):
+            code, said = self.play(*args)
+            self.assertNotEqual(code, 0, said)
+            self.assertIn(share.name, said)
+            self.assertIn("parcels-toy-ur5e", said)
+            self.assertEqual((self.table(), share.read_bytes()), before)
+
     def test_shares_give_the_same_table_as_one_run(self):
         self.play()
         whole = self.table()

@@ -202,7 +202,7 @@ def play(folder):
     elif idle[1] == "completed":
         faults.append("A policy that does nothing completes the level.")
 
-    rows, plans = trials.read_rows(place / "results" / "trials.csv"), trials.conditions_of(task)
+    rows, plans = trials.read_rows(place / "results" / "trials.csv", task["id"]), trials.conditions_of(task)
     jobs = list(dict.fromkeys((row["condition"], row["seed"]) for row in rows if row["condition"] in plans))
     told = play_all(jobs)
     blind = [job for job in jobs if "graphics" in why(told[job])[0]]
