@@ -3,6 +3,7 @@
 import math
 import random
 
+PITCH = 1.5  # separation of the three work areas in metres
 BASE = 0.716
 GRIP = 0.120
 LANE = 0.162

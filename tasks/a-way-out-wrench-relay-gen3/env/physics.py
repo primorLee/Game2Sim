@@ -6,7 +6,7 @@ from copy import deepcopy
 import mujoco as mj
 
 from env.arm import box, robot_xml, vec
-from env.layout import BASE, BIN_X, GRIP, LANE, layout
+from env.layout import BASE, BIN_X, GRIP, LANE, PITCH, layout
 
 
 def pair(visual=False):
@@ -40,6 +40,40 @@ def pair(visual=False):
             copy = deepcopy(node)
             rename(copy)
             parent.append(copy)
+    # Independent, force-limited prismatic drives. Keep both arm trees intact.
+    for i, child in enumerate((first, second)):
+        world.remove(child)
+        drive = f"drive{i}"
+        carriage = ET.SubElement(world, "body", name=f"carriage{i}")
+        ET.SubElement(
+            carriage,
+            "joint",
+            name=drive,
+            type="slide",
+            axis="0 -1 0",
+            range=f"0 {2 * PITCH}",
+            damping="2500",
+            armature="35",
+        )
+        ET.SubElement(
+            root.find("actuator"),
+            "position",
+            name=drive,
+            joint=drive,
+            kp="42000",
+            ctrlrange=f"0 {2 * PITCH}",
+            forcerange="-2200 2200",
+        )
+        x = BASE if i else -BASE
+        box(
+            carriage,
+            f"bogie{i}",
+            (x, 0, -0.033),
+            (0.127, 0.14, 0.031),
+            28,
+            (0.19, 0.23, 0.24),
+        )
+        carriage.append(child)
     return root
 
 
@@ -47,7 +81,23 @@ def model(seed, visual=False):
     sign, start, tray = layout(seed)
     root = pair(visual)
     w = root.find("worldbody")
-    box(w, "worktop", (0, 0, -0.028), (0.85, 0.52, 0.028))
+    for bay in range(3):
+        y = -bay * PITCH
+        box(
+            w,
+            "worktop" if not bay else f"station{bay}",
+            (0, y, -0.028),
+            (0.58, 0.52, 0.028),
+        )
+    tray = (tray[0], tray[1] - 2 * PITCH)
+    # The wrench must fit behind the cistern, out of sight from the aisle.
+    box(
+        w,
+        "cistern",
+        (tray[0], tray[1] - 0.126, 0.037),
+        (0.209, 0.026, 0.037),
+        color=(0.72, 0.76, 0.72),
+    )
     box(w, "tray", (*tray, 0.002), (0.208, 0.073, 0.002))
     for i, (y, width) in enumerate(((0, 0.035), (0.304, 0.010), (-0.304, 0.010))):
         box(w, "divider" + str(i), (0, y, 0.119), (0.012, width, 0.119))
@@ -60,10 +110,25 @@ def model(seed, visual=False):
                 "geom",
                 type="capsule",
                 name=f"bar{side}_{j}",
-                fromto=vec((0, LANE * side + delta, 0.055, 0, LANE * side + delta, 0.214)),
+                fromto=vec(
+                    (0, LANE * side + delta, 0.055, 0, LANE * side + delta, 0.214)
+                ),
                 size=".004",
                 rgba="0 0 0 0",
             )
+    for bay in (1, 2):
+        # Separate barred partitions. The first station keeps its moving grille.
+        for g in list(w.findall("geom")):
+            if not g.get("name", "").startswith(("bar", "divider", "lintel", "sill")):
+                continue
+            copy = deepcopy(g)
+            copy.set("name", f"bay{bay}_" + g.get("name"))
+            key = "pos" if g.get("pos") else "fromto"
+            xyz = list(map(float, g.get(key).split()))
+            for j in range(1, len(xyz), 3):
+                xyz[j] -= bay * PITCH
+            copy.set(key, vec(xyz))
+            w.append(copy)
     b = ET.SubElement(w, "body", name="cart", pos=vec([BIN_X, sign * LANE, 0.099]))
     ET.SubElement(
         b,
@@ -81,6 +146,11 @@ def model(seed, visual=False):
     box(tool, "shank", (0, 0, 0.006), (0.151, 0.015, 0.006), 0.012)
     for key, x in (("west", -GRIP), ("east", GRIP)):
         box(tool, key, (x, 0, 0.035), (0.026, 0.019, 0.023), 0.014)
+    # Rubber gripping collars: torsional friction at a 12 mm contact scale.
+    for grip in ("west", "east"):
+        tool.find(f'geom[@name="{grip}"]').attrib.update(
+            condim="4", friction="1.3 .012 .0001"
+        )
     # Lightweight replica with a ring end and a fork end.
     ET.SubElement(
         tool,
@@ -100,7 +170,9 @@ def model(seed, visual=False):
             0.0005,
         )
     # A sliding shutter on the workshop side, parked by dry friction.
-    grille = ET.SubElement(w, "body", name="grille", pos=vec([-0.026, sign * LANE, 0.132]))
+    grille = ET.SubElement(
+        w, "body", name="grille", pos=vec([-0.026, sign * LANE, 0.132])
+    )
     ET.SubElement(
         grille,
         "joint",
@@ -112,13 +184,27 @@ def model(seed, visual=False):
         frictionloss=".3",
     )
     box(grille, "screen", (0, 0, 0), (0.006, 0.115, 0.077), 0.035, (0.22, 0.27, 0.27))
-    box(grille, "bracket", (-0.096, 0, -0.005), (0.097, 0.009, 0.006), 0.012, (0.52, 0.58, 0.59))
     box(
-        grille, "grille_handle", (-0.190, 0, 0.024), (0.016, 0.016, 0.022), 0.018, (0.81, 0.4, 0.11)
+        grille,
+        "bracket",
+        (-0.096, 0, -0.005),
+        (0.097, 0.009, 0.006),
+        0.012,
+        (0.52, 0.58, 0.59),
+    )
+    box(
+        grille,
+        "grille_handle",
+        (-0.190, 0, 0.024),
+        (0.016, 0.016, 0.022),
+        0.018,
+        (0.81, 0.4, 0.11),
     )
     files = {}
     if visual:
         from env.appearance import dress
 
         files = dress(root, sign, tray)
-    return mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"), assets=files)
+    return mj.MjModel.from_xml_string(
+        ET.tostring(root, encoding="unicode"), assets=files
+    )

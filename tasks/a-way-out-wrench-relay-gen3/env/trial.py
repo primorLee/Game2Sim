@@ -1,7 +1,7 @@
 """Paired control loop and Game2Sim adapter."""
 
 from env.layout import describe as describe
-from env.layout import free_cell, layout
+from env.layout import PITCH, free_cell, layout
 from env.rules import Game
 
 
@@ -42,7 +42,7 @@ def build(seed, plan="interactive", rules_off=(), record=True):
             x, y = self.d.xpos[self.detector.idx, :2]
             return tuple(
                 max(-0.032, min(0.032, target - actual))
-                for target, actual in zip(self.tray, (x, y))
+                for target, actual in zip(self.tray, (x, y + 2 * PITCH))
             )
 
         def after_step(self, action):

@@ -5,6 +5,8 @@ from env.rules import Game
 
 def feed(game, t, **updates):
     inp = dict(
+        bay=game.stage,
+        diversion=True,
         clear=True,
         opened=True,
         raised=False,
@@ -67,6 +69,17 @@ class Rules(unittest.TestCase):
         self.assertTrue(g.over)
         self.assertNotIn("presented", g.marks)
 
+    def test_visible_pickup_and_wrong_station_fail(self):
+        g = Game()
+        feed(g, 1, raised=True, diversion=False)
+        self.assertTrue(g.alarm)
+        g = offer()
+        feed(g, 3, opening="vent", shared=True)
+        feed(g, 4, sole=True)
+        feed(g, 5, left_free=True, bay=1)
+        feed(g, 6, opening="scanner", shared=True, bay=0)
+        self.assertEqual(g.events[-2]["event"], "wrong_station")
+
     def test_direct(self):
         game = offer()
         feed(game, 3, opening="vent", shared=True)
@@ -93,7 +106,9 @@ class Rules(unittest.TestCase):
             finish(g)
             self.assertEqual(g.completed, relaxed)
             self.assertEqual(g.score, 11 if relaxed else 3)
-            self.assertEqual(any(e["event"] == "no_handoff" for e in g.events), not relaxed)
+            self.assertEqual(
+                any(e["event"] == "no_handoff" for e in g.events), not relaxed
+            )
 
     def test_no_credit_for_touch_before_offer(self):
         g = Game()

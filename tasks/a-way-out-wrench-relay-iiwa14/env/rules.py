@@ -22,6 +22,7 @@ class Game:
         self.opening = None
         self.opened = False
         self.sill_seen = False
+        self.diverted = False
         self.happen("reset")
 
     @property
@@ -29,7 +30,9 @@ class Game:
         return len(self.marks)
 
     def happen(self, event, **kwargs):
-        self.events.append(dict(t=self.seconds, event=event, score=self.score, **kwargs))
+        self.events.append(
+            dict(t=self.seconds, event=event, score=self.score, **kwargs)
+        )
 
     def mark(self, event):
         if event not in self.marks:
@@ -47,6 +50,7 @@ class Game:
             int("first_clear" in self.marks),
             int("second_clear" in self.marks),
             int(self.stage == 2 and self.free == "vent"),
+            int(self.diverted),
         ]
 
     def finish(self, reason, success=False):
@@ -70,6 +74,8 @@ class Game:
         rest,
         lost,
         unattended,
+        bay,
+        diversion,
         left_free=False,
         right_free=False,
         back=False,
@@ -88,11 +94,21 @@ class Game:
         if self.opened != opened:
             self.opened = opened
             self.happen("grille_open" if opened else "grille_closed")
-        if raised:
+        if diversion and not self.diverted:
+            self.diverted = True
+            self.happen("lookout_diverted")
+        if raised and "sender_lift" not in self.marks:
+            if not diversion:
+                self.alarm = True
+                self.happen("spotted")
+                return self.finish("lookout saw the pickup")
             self.mark("sender_lift")
         if opening == "outside":
             self.happen("outside_port")
             return self.finish("tool crossed outside either opening")
+        if opening and self.stage < 3 and bay != self.stage:
+            self.happen("wrong_station")
+            return self.finish("crossing outside the current zone")
         if self.stage == 0 and opening == "scanner" and "scanner" not in self.off:
             self.alarm = True
             self.happen("alarm")
@@ -148,4 +164,4 @@ class Game:
                 self.happen("no_handoff")
                 return self.finish("incomplete relay at the tray")
             self.mark("delivered")
-            self.finish("wrench secured after three crossings", True)
+            self.finish("wrench hidden behind the cistern", True)

@@ -28,4 +28,4 @@ class Layouts(unittest.TestCase):
         self.assertEqual(a.start, b.start)
         a.wait(0.7)
         self.assertEqual(a.game.score, 0)
-        np.testing.assert_allclose(a.d.qpos[18:], b.d.qpos[18:], atol=0.0005)
+        np.testing.assert_allclose(a.d.qpos[20:], b.d.qpos[20:], atol=0.0005)

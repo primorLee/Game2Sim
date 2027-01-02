@@ -24,13 +24,17 @@ def open_grille(robot):
     robot.move(0, None, 0.5, "release handle", 230)
     robot.move(0, (-0.216, y, 0.239), 0.72, "clear grille")
     robot.move(0, (-0.32, 0, 0.238), 1.55, "return to bench")
-    robot.move(0, (robot.pickup[0] - GRIP, robot.pickup[1], 0.178), 0.95, "approach wrench")
+    robot.move(
+        0, (robot.pickup[0] - GRIP, robot.pickup[1], 0.178), 0.95, "approach wrench"
+    )
     robot.wait(0.25)
 
 
 def relay(robot, gate=False, drop=False, wrong_cell=False, skip_check=False):
     clear(robot)
     open_grille(robot)
+    robot.move(1, (0.335, -robot.sign * 0.26, 0.19), 1.45, "distract lookout", 230)
+    robot.wait(0.35)
     h = 0.149
     y = robot.sign * LANE * (-1 if gate else 1)
     x0, y0 = robot.pickup
@@ -39,6 +43,7 @@ def relay(robot, gate=False, drop=False, wrong_cell=False, skip_check=False):
     robot.wait(0.4)
     robot.move(0, None, 0.55, "grasp", 0)
     robot.move(0, (x0 - GRIP, y0, h), 1.0, "lift")
+    robot.move(1, (0.265, 0, 0.261), 1.35, "return from lookout")
     robot.move(0, (-0.387, y, h), 1.15, "choose opening")
     robot.wait(0.25)
     robot.move(0, (-GRIP, y, h), 1.4, "offer")
@@ -56,19 +61,23 @@ def relay(robot, gate=False, drop=False, wrong_cell=False, skip_check=False):
         robot.move(1, (GRIP, y, h), 0.8, "lift from sill")
     else:
         robot.move(1, (GRIP, y, 0.236), 1.25, "reach across")
-        robot.move(1, (GRIP, y, h - 0.011), 0.7, "align")
+        robot.move(1, (GRIP, y, h - 0.006), 0.7, "align")
         robot.wait(0.33)
         robot.move(1, None, 0.6, "receive", 0)
         robot.move(0, None, 0.5, "let go", 230)
         robot.move(0, (-GRIP, y, 0.235), 0.75, "withdraw")
         robot.move(0, (-0.28, 0, 0.228), 1.2, "clear wall")
     robot.move(1, (0.387, y, h), 1.4, "pull through")
+    robot.move(1, (0.365, y, 0.266), 1.1, "raise above bin")
+    robot.travel(1)
+    robot.move(1, (0.387, y, h), 1.0, "approach bars")
     # A must clear inspection empty-handed before B can offer the tool back.
     if not skip_check:
         inspect_empty(robot, 0, -robot.sign)
     bars = -robot.sign * LANE
     transfer(robot, 1, bars, h)
     inspect_empty(robot, 1, -robot.sign)
+    robot.travel(2)
     # A's hand now carries the wrench. The occupied cell varies independently.
     free = robot.free * LANE * (-1 if wrong_cell else 1)
     transfer(robot, 0, free, h)
@@ -100,7 +109,7 @@ def transfer(robot, source, y, h):
     robot.move(source, (s * GRIP, y, h), 1.6, "offer through bars")
     robot.wait(0.4)
     robot.move(dest, (-s * GRIP, y, 0.236), 1.4, "reach across")
-    robot.move(dest, (-s * GRIP, y, h - 0.019), 0.78, "align with grip")
+    robot.move(dest, (-s * GRIP, y, h - 0.010), 0.78, "align with grip")
     robot.wait(0.35)
     robot.move(dest, None, 0.65, "take load", 0)
     robot.move(source, None, 0.55, "release after overlap", 230)
@@ -141,6 +150,10 @@ class OneSide:
         self.robot = robot
         self.active = active
         self.sign, self.pickup, self.tray = robot.sign, robot.pickup, robot.tray
+
+    def travel(self, bay):
+        # A solo controller cannot issue commands to the partner's rail.
+        self.robot.wait(4.95)
 
     def delivery_offset(self):
         return self.robot.delivery_offset()

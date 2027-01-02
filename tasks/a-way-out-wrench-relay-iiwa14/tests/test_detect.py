@@ -17,11 +17,23 @@ class Measurements(unittest.TestCase):
         return self.r.detector.sample(self.r.d)
 
     def test_real_tray_contact_and_duration(self):
-        pos = (*self.r.tray, 0.00399)
+        self.r.d.qpos[[0, 10]] = 3.0
+        pos = (self.r.tray[0], self.r.tray[1] - 3.0, 0.00399)
         for _ in range(19):
             self.assertFalse(self.sample(pos)["rest"])
         self.assertTrue(self.sample(pos)["rest"])
-        self.assertFalse(self.sample((*self.r.tray, 0.005))["rest"])
+        self.assertFalse(
+            self.sample((self.r.tray[0], self.r.tray[1] - 3, 0.005))["rest"]
+        )
+
+    def test_aisle_visibility(self):
+        x, y = self.r.tray
+        self.sample((x, y - 3, 0.004))
+        self.assertTrue(self.r.detector.concealed(self.r.d))
+        self.sample((x, y - 3, 0.09))
+        self.assertFalse(self.r.detector.concealed(self.r.d))
+        self.sample((x, y - 3.22, 0.004))
+        self.assertFalse(self.r.detector.concealed(self.r.d))
 
     def test_ports_follow_layout(self):
         from env.layout import LANE

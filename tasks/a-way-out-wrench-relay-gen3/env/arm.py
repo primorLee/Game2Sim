@@ -20,7 +20,7 @@ def vec(v):
 def robot_xml(visual=False):
     root = ET.parse(ASSETS / "gen3.xml").getroot()
     root.find("compiler").set("meshdir", str(ASSETS))
-    root.find("option").attrib.update(cone="elliptic", impratio="10", timestep=str(DT))
+    root.find("option").attrib.update(cone="elliptic", impratio="35", timestep=str(DT))
     if not visual:
         for body in root.iter("body"):
             for g in body.findall("geom"):
@@ -32,7 +32,9 @@ def robot_xml(visual=False):
             if mesh.get("name", Path(mesh.get("file")).stem) not in used:
                 assets.remove(mesh)
     hand = root.find('.//body[@name="hand"]')
-    ET.SubElement(hand, "site", name="tcp", pos="0 0 0.1029", size=".002", rgba="0 0 0 0")
+    ET.SubElement(
+        hand, "site", name="tcp", pos="0 0 0.1029", size=".002", rgba="0 0 0 0"
+    )
     ET.SubElement(
         hand,
         "camera",
@@ -66,22 +68,23 @@ class Pair:
         self.m = model
         self.d = mj.MjData(model)
         self.ik = mj.MjData(model)
+        self.rail = np.zeros(2)
         self.targets = np.zeros((2, 7))
         self.fingers = [OPEN, OPEN]
         for k, point in enumerate(
             ((start[0] - GRIP, start[1], 0.178), (BIN_X, self.sign * 0.037, 0.24))
         ):
             self.targets[k] = self.solve(k, point)
-            self.d.qpos[9 * k : 9 * k + 7] = self.targets[k]
-            self.d.qpos[9 * k + 7 : 9 * k + 9] = 0.036
+            self.d.qpos[10 * k + 1 : 10 * k + 8] = self.targets[k]
+            self.d.qpos[10 * k + 8 : 10 * k + 10] = 0.036
         mj.mj_forward(model, self.d)
 
     def solve(self, side, position):
-        sl = slice(9 * side, 9 * side + 7)
+        sl = slice(10 * side + 1, 10 * side + 8)
         rot_goal = DOWN if not side else np.diag([-1.0, -1.0, 1.0]) @ DOWN
         m, d = self.m, self.ik
         q = HOME.copy()
-        d.qpos[9 * side + 7 : 9 * side + 9] = 0.036
+        d.qpos[10 * side + 8 : 10 * side + 10] = 0.036
         jac = np.zeros((6, m.nv))
         for _ in range(100):
             d.qpos[sl] = q
@@ -115,10 +118,11 @@ class Pair:
     def step(self, targets, fingers, action):
         d, m = self.d, self.m
         for k in (0, 1):
-            q = slice(9 * k, 9 * k + 7)
+            q = slice(10 * k + 1, 10 * k + 8)
             act = slice(8 * k, 8 * k + 7)
             d.ctrl[act] = targets[k] + d.qfrc_bias[q] / m.actuator_gainprm[act, 0]
             d.ctrl[8 * k + 7] = fingers[k]
+        d.ctrl[16:18] = self.rail
         mj.mj_step(m, d)
         self.after_step(action)
 
@@ -133,7 +137,12 @@ class Pair:
         if position is not None:
             seconds = max(
                 seconds,
-                3.8 * np.linalg.norm(self.d.site("B_tcp" if side else "tcp").xpos - position),
+                3.8
+                * np.linalg.norm(
+                    self.d.site("B_tcp" if side else "tcp").xpos
+                    + (0, self.rail[side], 0)
+                    - position
+                ),
             )
         n = max(1, int(max(seconds, np.max(abs(goal - initial)) * 2.25) / DT))
         for i in range(n):
@@ -142,6 +151,24 @@ class Pair:
             f = (i + 1) / n
             self.targets[side] = initial + (goal - initial) * (f * f * (3 - 2 * f))
             self.step(self.targets, self.fingers, action)
+
+    def travel(self, bay):
+        from env.layout import PITCH
+
+        start = self.rail.copy()
+        # 4.5 s per 1.5 m, peak command velocity 0.5 m/s. No state assignment.
+        n = int(4.5 / DT)
+        for i in range(n):
+            if self.game.over:
+                return
+            f = (i + 1) / n
+            self.rail[:] = start + (bay * PITCH - start) * f * f * (3 - 2 * f)
+            self.step(
+                self.targets,
+                self.fingers,
+                "drive to checkpoint" if bay == 1 else "drive to cells",
+            )
+        self.wait(0.45)
 
     def wait(self, seconds):
         self.move(0, None, seconds, "wait")

@@ -1,4 +1,4 @@
-"""Synchronous 10 Hz visual interface. Supply one eight-vector per arm."""
+"""Synchronous 10 Hz visual interface. Supply one nine-vector per arm."""
 
 import numpy as np
 
@@ -15,10 +15,11 @@ class Environment:
         r = self._robot
 
         def channel(i, overview, wrist):
-            idx = slice(9 * i, 9 * i + 9)
+            idx = slice(10 * i + 1, 10 * i + 10)
             return dict(
                 rgb=self._camera.frame(r.d.qpos, r.game.view(), overview),
                 wrist=self._camera.frame(r.d.qpos, r.game.view(), wrist),
+                rail_m=float(r.d.qpos[10 * i]),
                 joints=r.d.qpos[idx].copy(),
                 velocity=r.d.qvel[idx].copy(),
             )
@@ -36,16 +37,19 @@ class Environment:
 
     def step(self, action):
         a = np.asarray(action, dtype=float)
-        if a.shape != (2, 8) or not np.isfinite(a).all():
-            raise ValueError("Need two rows of seven joint angles and one aperture")
+        if a.shape != (2, 9) or not np.isfinite(a).all():
+            raise ValueError(
+                "Need two rows of seven joint angles , one aperture and a rail target in metres"
+            )
         r = self._robot
-        limits = r.m.jnt_range[:7]
+        limits = r.m.jnt_range[1:8]
         goals = np.clip(a[:, :7], limits[:, 0], limits[:, 1])
         widths = np.clip(a[:, 7], 0, 0.08) * 255 / 0.08
         for _ in range(50):
             if r.game.over:
                 break
             r.targets += np.clip(goals - r.targets, -0.004, 0.004)
+            r.rail += np.clip(np.clip(a[:, 8], 0, 3) - r.rail, -0.001, 0.001)
             r.step(r.targets, widths, "policy")
         return self.observe()
 
