@@ -1,0 +1,13 @@
+{"t": 4.47, "event": "drive_arrived", "score": 0.0, "flood_pct": 5.6, "destination": "pickup_charged_1"}
+{"t": 5.5, "event": "item_picked_up", "score": 0.0, "flood_pct": 6.9, "item": "charged_1", "kind": "charged_cell", "left_con": 8, "right_con": 8}
+{"t": 19.24, "event": "drive_arrived", "score": 0.0, "flood_pct": 24.0, "destination": "engine_bay_0"}
+{"t": 20.02, "event": "item_dropped", "score": 0.0, "flood_pct": 25.0, "item": "charged_1", "kind": "charged_cell"}
+{"t": 20.16, "event": "charged_cell_seated", "score": 1.0, "flood_pct": 25.2, "bay": "bay_0", "cell": "charged_1", "points": 1.0}
+{"t": 31.76, "event": "drive_arrived", "score": 1.0, "flood_pct": 39.7, "destination": "pickup_charged_3"}
+{"t": 32.79, "event": "item_picked_up", "score": 1.0, "flood_pct": 41.0, "item": "charged_3", "kind": "charged_cell", "left_con": 7, "right_con": 8}
+{"t": 44.96, "event": "drive_arrived", "score": 1.0, "flood_pct": 56.2, "destination": "engine_bay_3"}
+{"t": 45.74, "event": "item_dropped", "score": 1.0, "flood_pct": 57.2, "item": "charged_3", "kind": "charged_cell"}
+{"t": 45.88, "event": "charged_cell_seated", "score": 2.0, "flood_pct": 57.4, "bay": "bay_3", "cell": "charged_3", "points": 1.0}
+{"t": 53.23, "event": "drive_arrived", "score": 2.0, "flood_pct": 66.5, "destination": "propulsion_breaker"}
+{"t": 54.59, "event": "premature_breaker_flip", "score": 1.0, "flood_pct": 68.2, "angle_rad": 1.064, "penalty_pts": 1.0, "fault_count": 1, "missing": "hull_breach_unpatched,depleted_discharged=0/2,charged_bays=2/4", "reason": "Main Propulsion Breaker tripped back on interlock fault: prerequisites incomplete (hull_breach_unpatched, depleted_discharged=0/2, charged_bays=2/4)."}
+{"t": 80.0, "event": "hull_flood_critical", "score": 1.0, "flood_pct": 100.0, "hull_patched": false, "depleted_discharged": 0, "charged_bays": 2, "reason": "Cyclops engine room reached 100% critical flooding at 80.0 s because the bulkhead hull breach remained unpatched (0/2 depleted cleared, 2/4 charged bays seated)."}

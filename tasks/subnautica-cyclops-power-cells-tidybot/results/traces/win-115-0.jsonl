@@ -1,0 +1,39 @@
+{"t": 3.44, "event": "drive_arrived", "score": 0.0, "flood_pct": 4.3, "destination": "pickup_hull_patch"}
+{"t": 4.47, "event": "item_picked_up", "score": 0.0, "flood_pct": 5.6, "item": "hull_patch", "kind": "hull_patch", "left_con": 4, "right_con": 7}
+{"t": 14.06, "event": "drive_arrived", "score": 0.0, "flood_pct": 17.6, "destination": "hull_breach_frame"}
+{"t": 14.85, "event": "item_dropped", "score": 0.0, "flood_pct": 18.6, "item": "hull_patch", "kind": "hull_patch"}
+{"t": 14.99, "event": "hull_breach_sealed", "score": 1.0, "flood_pct": 18.7, "item": "hull_patch", "points": 1.0, "reason": "Bulkhead hull breach sealed at 18.7% flood level; engine-room flooding halted."}
+{"t": 26.73, "event": "drive_arrived", "score": 1.0, "flood_pct": 18.7, "destination": "pickup_depleted_0"}
+{"t": 27.76, "event": "item_picked_up", "score": 1.0, "flood_pct": 18.7, "item": "depleted_0", "kind": "depleted_cell", "left_con": 5, "right_con": 8}
+{"t": 27.99, "event": "depleted_bay_cleared", "score": 1.0, "flood_pct": 18.7, "bay": "bay_0", "cell": "depleted_0"}
+{"t": 33.73, "event": "drive_arrived", "score": 1.0, "flood_pct": 18.7, "destination": "discharge_bin_slot_0"}
+{"t": 34.48, "event": "item_dropped", "score": 1.0, "flood_pct": 18.7, "item": "depleted_0", "kind": "depleted_cell"}
+{"t": 34.62, "event": "depleted_cell_discharged", "score": 2.0, "flood_pct": 18.7, "cell": "depleted_0", "origin_bay": "bay_0", "points": 1.0}
+{"t": 41.37, "event": "drive_arrived", "score": 2.0, "flood_pct": 18.7, "destination": "pickup_depleted_1"}
+{"t": 42.4, "event": "item_picked_up", "score": 2.0, "flood_pct": 18.7, "item": "depleted_1", "kind": "depleted_cell", "left_con": 7, "right_con": 8}
+{"t": 42.64, "event": "depleted_bay_cleared", "score": 2.0, "flood_pct": 18.7, "bay": "bay_3", "cell": "depleted_1"}
+{"t": 49.89, "event": "drive_arrived", "score": 2.0, "flood_pct": 18.7, "destination": "discharge_bin_slot_1"}
+{"t": 50.64, "event": "item_dropped", "score": 2.0, "flood_pct": 18.7, "item": "depleted_1", "kind": "depleted_cell"}
+{"t": 50.78, "event": "depleted_cell_discharged", "score": 3.0, "flood_pct": 18.7, "cell": "depleted_1", "origin_bay": "bay_3", "points": 1.0}
+{"t": 59.66, "event": "drive_arrived", "score": 3.0, "flood_pct": 18.7, "destination": "pickup_charged_0"}
+{"t": 60.69, "event": "item_picked_up", "score": 3.0, "flood_pct": 18.7, "item": "charged_0", "kind": "charged_cell", "left_con": 8, "right_con": 8}
+{"t": 72.26, "event": "drive_arrived", "score": 3.0, "flood_pct": 18.7, "destination": "engine_bay_0"}
+{"t": 73.04, "event": "item_dropped", "score": 3.0, "flood_pct": 18.7, "item": "charged_0", "kind": "charged_cell"}
+{"t": 73.18, "event": "charged_cell_seated", "score": 4.0, "flood_pct": 18.7, "bay": "bay_0", "cell": "charged_0", "points": 1.0}
+{"t": 83.34, "event": "drive_arrived", "score": 4.0, "flood_pct": 18.7, "destination": "pickup_charged_3"}
+{"t": 84.37, "event": "item_picked_up", "score": 4.0, "flood_pct": 18.7, "item": "charged_3", "kind": "charged_cell", "left_con": 8, "right_con": 7}
+{"t": 97.09, "event": "drive_arrived", "score": 4.0, "flood_pct": 18.7, "destination": "engine_bay_1"}
+{"t": 97.87, "event": "item_dropped", "score": 4.0, "flood_pct": 18.7, "item": "charged_3", "kind": "charged_cell"}
+{"t": 98.01, "event": "charged_cell_seated", "score": 5.0, "flood_pct": 18.7, "bay": "bay_1", "cell": "charged_3", "points": 1.0}
+{"t": 108.91, "event": "drive_arrived", "score": 5.0, "flood_pct": 18.7, "destination": "pickup_charged_2"}
+{"t": 109.94, "event": "item_picked_up", "score": 5.0, "flood_pct": 18.7, "item": "charged_2", "kind": "charged_cell", "left_con": 8, "right_con": 8}
+{"t": 124.33, "event": "drive_arrived", "score": 5.0, "flood_pct": 18.7, "destination": "engine_bay_2"}
+{"t": 125.11, "event": "item_dropped", "score": 5.0, "flood_pct": 18.7, "item": "charged_2", "kind": "charged_cell"}
+{"t": 125.25, "event": "charged_cell_seated", "score": 6.0, "flood_pct": 18.7, "bay": "bay_2", "cell": "charged_2", "points": 1.0}
+{"t": 137.21, "event": "drive_arrived", "score": 6.0, "flood_pct": 18.7, "destination": "pickup_charged_1"}
+{"t": 138.24, "event": "item_picked_up", "score": 6.0, "flood_pct": 18.7, "item": "charged_1", "kind": "charged_cell", "left_con": 8, "right_con": 7}
+{"t": 153.69, "event": "drive_arrived", "score": 6.0, "flood_pct": 18.7, "destination": "engine_bay_3"}
+{"t": 154.47, "event": "item_dropped", "score": 6.0, "flood_pct": 18.7, "item": "charged_1", "kind": "charged_cell"}
+{"t": 154.61, "event": "charged_cell_seated", "score": 7.0, "flood_pct": 18.7, "bay": "bay_3", "cell": "charged_1", "points": 1.0}
+{"t": 163.43, "event": "drive_arrived", "score": 7.0, "flood_pct": 18.7, "destination": "propulsion_breaker"}
+{"t": 164.79, "event": "propulsion_restored", "score": 8.0, "flood_pct": 18.7, "angle_rad": 1.066, "points": 1.0, "hull_patched": true, "depleted_discharged": 2, "charged_bays": 4, "reason": "Sealed hull breach at 18.7% flood, discharged 2/2 depleted cells, seated 4/4 charged power cells, and engaged Main Propulsion Breaker (8/8 pts)."}

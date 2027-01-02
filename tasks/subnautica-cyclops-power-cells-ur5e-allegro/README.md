@@ -8,7 +8,7 @@ A wheeled Alterra **Universal Robots UR5e + Wonik Allegro 16-DOF 4-finger dexter
 
 ## Task
 
-- Task ID: `subnautica-cyclops-power-cells-ur5e-allegro` (Robot 2 dexterous-hand variant of [`subnautica-cyclops-power-cells`](../subnautica-cyclops-power-cells/))
+- Task ID: `subnautica-cyclops-power-cells-ur5e-allegro` (Robot 2 dexterous-hand variant of [`subnautica-cyclops-power-cells`](../subnautica-cyclops-power-cells/); see also Robot 3 Stanford TidyBot variant [`tasks/subnautica-cyclops-power-cells-tidybot`](../subnautica-cyclops-power-cells-tidybot/))
 - Proposal: [#170](https://github.com/primorLee/Game2Sim/issues/170)
 - Authors, three at most, and what each one did:
   - Junhao Chen — game rule extraction, MuJoCo 4.2.0 Cyclops engine-room scene, UR5e + Wonik Allegro 16-DOF bilateral-contact controller, procedural layout generator & invariant scanner, plans, unit tests, trial verification, and live MuJoCo media rendering
@@ -73,6 +73,7 @@ python skills/game2sim/scripts/check_task.py tasks/subnautica-cyclops-power-cell
 - Videos & recordings:
   - Robot 2 (UR5e + Wonik Allegro): [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v2-subnautica-cyclops-power-cells/win_ur5e_allegro.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/v2-subnautica-cyclops-power-cells/recordings_ur5e_allegro.zip)
   - Robot 1 (Franka Emika Panda): [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v2-subnautica-cyclops-power-cells/win.mp4) · [Losing trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v2-subnautica-cyclops-power-cells/lose.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/v2-subnautica-cyclops-power-cells/recordings.zip)
+  - Robot 3 (Stanford TidyBot — Kinova Gen3 7-DOF + Robotiq 2F-85, [`tasks/subnautica-cyclops-power-cells-tidybot`](../subnautica-cyclops-power-cells-tidybot/)): [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v3-subnautica-cyclops-power-cells/win_tidybot.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/v3-subnautica-cyclops-power-cells/recordings_tidybot.zip)
 - What was checked in the original game, and what only in simulation:
   - Checked in simulation only: all 80 trials (64 declared across seeds `100..115` + 16 unseen `win` trials across seeds `200..215`), deterministic replay, shortcut rule-off ablation (`breaker_interlock_enforcement`), electrical arc hazard baseline (`arc_reckless`), 216-seed layout invariant scan, and 60 s idle physical stability test.
   - Not tested: playing the winning/losing plans inside the commercial *Subnautica* client, training or evaluating a learned/VLM policy, or deploying onto a physical UR5e + Allegro rover.
