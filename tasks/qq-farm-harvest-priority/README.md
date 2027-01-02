@@ -6,20 +6,24 @@ A mobile Panda harvests five ripe plots along a greenhouse aisle. A friend can t
 
 ![Greenhouse overview](media/preview/greenhouse.jpg)
 
-## Paired robots
+## Three arm models
 
-This folder uses the parallel gripper. See [the other configuration](../qq-farm-harvest-priority-allegro/README.md) and the [ten-question review](SELF_REVIEW.md).
+[Franka Emika Panda](media/win.mp4) · [Panda with Allegro V3](../qq-farm-harvest-priority-allegro/README.md) · [KUKA LBR iiwa 14](../qq-farm-harvest-priority-iiwa14/README.md) · [Franka Research 3 (FR3)](../qq-farm-harvest-priority-fr3/README.md)
 
-The second configuration replaces the stock parallel jaws with the 16-joint right Wonik Allegro Hand V3. The [Panda and Allegro combination](https://tml.stanford.edu/safe-pbds/) has been used on hardware. This simulation uses the Menagerie link geometry and joint limits. The 60 g adapter, position gains (14 N m/rad, 0.10 N m s/rad), 0.42 N m actuator bound, joint armature and pad friction are simulation choices. No hardware match is claimed. Independent joint targets bring the thumb against the index and middle fingers. Credit requires opposed contacts, and any digit or the palm touching prevents release. Both robots use the same rule code, seeds, object poses and reference decisions. Each runs alone.
+This folder runs the Franka Emika Panda with a parallel gripper. The two Panda hands count as one arm model. Each configuration plays alone with identical seeds, scoring and decisions. See the [self-review](SELF_REVIEW.md).
+
+The optional Panda configuration replaces the stock parallel jaws with the 16-joint right Wonik Allegro Hand V3. The [Panda and Allegro combination](https://tml.stanford.edu/safe-pbds/) has been used on hardware. This simulation uses the Menagerie link geometry and joint limits. The 60 g adapter, position gains (14 N m/rad, 0.10 N m s/rad), 0.42 N m actuator bound, joint armature and pad friction are simulation choices. No hardware match is claimed. Independent joint targets bring the thumb against the index and middle fingers. Credit requires opposed contacts, and any digit or the palm touching prevents release. All configurations use the same rule code, seeds, object poses and reference decisions. Each runs alone.
 
 ## Task
 
 - Task ID: `qq-farm-harvest-priority`. [Proposal #60](https://github.com/primorLee/Game2Sim/issues/60).
 - Lead and contact: [@ymping666](https://github.com/ymping666), task selection and scope. See the work record for AI assistance.
 - Ability: time pressure. Compare protecting expensive produce first with a near-to-far sweep. Both orders use the same motion routines. Neither the number of pickups nor the length of the route determines success by itself.
-- Each win needs five separately credited deliveries. The three physical actions are driving, grasping and placing. [Rules and adaptations](RULES.md) include the timing, value scale and the extra storage check.
+- Each win needs five separately credited deliveries. The three actions are pressing the dispatch key, driving along the rail and pulling fruit from its stem. [Rules and adaptations](RULES.md) include the timing, value scale and the extra storage check.
 
 ## Environment
+
+First dock dispatches the cart. The hand must depress a 60 g spring key by more than 6 mm before leaving the end post. This takes 0.82 s including retraction and counts against the visit clock. The pull against a stem must exceed 1 N upward.
 
 MuJoCo 3.13.0, NumPy 2.5.3, Python 3.12. CPU trials on Windows with an Intel i7-13700H. Rendering additionally requires a working OpenGL context. [Model provenance](ASSETS.md).
 
@@ -54,10 +58,10 @@ python skills/game2sim/scripts/check_task.py tasks/qq-farm-harvest-priority --st
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `win` | 16/16 | 0 | 40.22 | 22 | 32 |
-| Losing plan | `lose` | 0/16 | 0 | 38.08 | 22 | 30.75 |
-| Losing plan, tested rule off | `lose` | 16/16 | 0 | 38.08 | 25 | 35 |
-| Shortcut | `shortcut` | 0/16 | 0 | 39.85 | 18 | 28 |
+| Winning plan | `win` | 16/16 | 0 | 41.04 | 22 | 32 |
+| Losing plan | `lose` | 0/16 | 0 | 38.9 | 22 | 30.75 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 38.9 | 25 | 35 |
+| Shortcut | `shortcut` | 0/16 | 0 | 40.67 | 18 | 28 |
 <!-- /results -->
 
 The reported score is normalized value. See `source_score` in [trials.csv](results/trials.csv) for the item count. The matched plans can deliver the same number of units and still differ in value. No original-game outcome has been verified.

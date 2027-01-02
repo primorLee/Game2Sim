@@ -35,7 +35,7 @@ def main():
     target = (X, y - OFFSET, Z + 0.101)
     with np.load("dataset/win-6.npz", allow_pickle=False) as data:
         poses = data["qpos"]
-        high = poses[:, -35 + 7 * 2 + 2] > Z + 0.16
+        high = poses[:, m.jnt_qposadr[m.body("crop2").jntadr[0]] + 2] > Z + 0.16
         lifted = int(np.flatnonzero(high & data["bilateral"][:, 2])[0])
         print("Recorded lift", lifted, float(data["tick"][lifted] / 100))
     with mj.Renderer(m, args.width * 9 // 16, args.width, max_geom=5000) as r:

@@ -1,16 +1,16 @@
 # Notes
 
-The [suspended-fruit scene](SCENE.md) is awaiting scene review. Local runs at `08f0a7c` used the same 16 layouts and the same 14.10 s visit as the previous version. All 64 runs produced five detachments, each followed by a credited lift. The 16 release-off probes and the ten paired camera checks were regenerated separately. The new trajectories contained 50,083 samples in total across the four main conditions.
+The [suspended-fruit scene](SCENE.md) is awaiting scene review. Local runs at `08f0a7c` used the same 16 layouts and the same 14.10 s visit as the previous version. All 64 runs produced five detachments, each followed by a credited lift. The 16 release-off probes and the ten paired camera checks were regenerated separately. Those earlier trajectories contained 50,083 samples in total across the four main conditions.
 
 ## Brief
 
 [Issue #60](https://github.com/primorLee/Game2Sim/issues/60) defines a single-aisle harvest under one simulated friend visit. The contributor chose this scope. One side-by-side tray per bed lets the carriage move empty. This removes the need to model a loaded moving bin.
 
-## Measurements of the robot
+## Measurements of the parallel gripper baseline
 
 | Quantity | Value | Interpretation |
 |---|---|---|
-| Target reach | 490 mm forward, 92 mm to either side, 139 mm lift command | Four Cartesian IK targets relative to the trolley. |
+| Target reach | 490 mm forward, 92 mm to either side, 139 mm lift command | Five Cartesian IK targets relative to the trolley. |
 | Width | 80 mm maximum opening, 52 mm crop across the fingers | Menagerie finger ranges and box collider. |
 | Load | 86 g per grasp | One free body carrying the harvest of one plot. |
 | Trolley | 72 kg chassis, bounded traction ±310 N | Planar guide. Peak sampled speed below 0.94 m/s on development harvesting runs. No turns. |
@@ -47,10 +47,18 @@ The scripted visit and value scale are controlled benchmark choices. Only one cr
 
 ## Visit timing
 
-The final parallel gripper had its latest second harvest at 12.93 s and earliest third at 19.28 s. For the Allegro hand these were 12.98 s and 19.30 s. The visit remains at 14.10 s. For each hand, advancing the visit to 10 s would make both orders fail on all layouts, and delaying it to 32 s would make both succeed. This sensitivity calculation fixes the recorded lift times.
+In this folder, the latest second harvest was 13.80 s and the earliest third was 20.12 s with dispatch included. The 14.10 s visit remains between the two across all 16 layouts.
+
+Before the dispatch key was added, the parallel gripper had its latest second harvest at 12.93 s and earliest third at 19.28 s. For the Allegro hand these were 12.98 s and 19.30 s. The visit remains at 14.10 s. For each hand, advancing the visit to 10 s would make both orders fail on all layouts, and delaying it to 32 s would make both succeed. This sensitivity calculation fixes the recorded lift times.
 
 ## Second hand and contact evidence
 
 The first side grip rotated a fruit against the tray lip and only three deliveries counted on development seed 102. Turning the palm to approach across the longer tray dimension restored all five. On seed 15 the thumb then lost contact during the deliberate held-fruit probe. A 35 mm drop reference and a slightly closer tripod pinch kept the thumb opposed under both detector settings. Neither the tray nor the visit or release rules changed.
 
 For both hands, save-time contacts are evaluated on a separate state after integration. All packaged poses are double precision. A headless model contains the same moving bodies as the visual model. Use the headless model for recorded geometry indices. Development and rendering took machine time distinct from human review.
+
+## Three-model revision
+
+First dock dispatches the cart. The hand must depress a 60 g spring key by more than 6 mm before leaving the end post. This takes 0.82 s including retraction and counts against the visit clock. The pull against a stem must exceed 1 N upward.
+
+In a development check the iiwa and FR3 held fruit just above the tray at a 29 mm target. The final target for these two arms is 25 mm. This restores tray contact during the held-fruit control. The bilateral contact, rest and release requirements are unchanged. No extra human time has been estimated for this automated pass.

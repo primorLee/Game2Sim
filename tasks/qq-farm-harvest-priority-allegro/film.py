@@ -104,7 +104,7 @@ def render(plan, seed, preview):
     if not src.is_file():
         raise FileNotFoundError(f"Replay {plan} seed {seed} first")
     data = np.load(src, allow_pickle=False)
-    if data["qpos"][0, -33] < Z + 0.09:
+    if data["qpos"].shape[1] != 60 or data["qpos"][0, -34] < Z + 0.09:
         raise ValueError(
             "This recording predates the suspended fruit. Use the original renderer at 6cf29fe."
         )

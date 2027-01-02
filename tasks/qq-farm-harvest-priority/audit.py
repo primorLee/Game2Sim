@@ -66,6 +66,15 @@ def check_file(path, row):
             json.loads(line) for line in Path(row["trace_ref"]).read_text().splitlines()
         ]
         assert json.loads(str(f["events"])) == events
+        # Match dispatch travel to actual spring-key contact before driving.
+        assert events[0]["event"] == "dispatch" and events[0]["travel_mm"] >= 6
+        assert events[0]["t"] < next(e["t"] for e in events if e["event"] == "dock")
+        before = np.flatnonzero((ticks <= 82) & (f["qpos"][:, -1] > 0.006))
+        assert len(before) and any(
+            "start_key"
+            in f["geom_names"][f["contact_pairs"][offsets[i] : offsets[i + 1]]]
+            for i in before
+        )
         scores = np.zeros_like(ticks)
         units = np.full((len(ticks), 5), 5)
         for event in events:

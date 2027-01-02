@@ -44,3 +44,7 @@ Win on five deliveries worth at least 32. Five deliveries below 32 end in a loss
 - Seeds 9000–9099 put both premium plots first. This is a separate control where a row sweep is also appropriate. Evaluation seeds use the remaining nine pairs, deliberately testing disagreement between the orderings.
 
 The source material supports the motivation. No matched runs in the commercial game or tests on hardware have been performed.
+
+## Station controls
+
+First dock dispatches the cart. The hand must depress a 60 g spring key by more than 6 mm before leaving the end post. This takes 0.82 s including retraction and counts against the visit clock. The pull against a stem must exceed 1 N upward. These physical interfaces are additions to the benchmark. Neither grasping nor placing is counted as an action kind.
