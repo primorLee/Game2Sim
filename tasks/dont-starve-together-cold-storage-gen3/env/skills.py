@@ -4,7 +4,8 @@ All calls consume simulated time. No skill writes a body transform, chooses an
 ingredient, infers storage priorities, or reports whether the game awarded credit.
 """
 
-from math import acos, atan2, ceil, hypot, pi, sqrt
+from . import hand as tool
+from math import acos, atan2, ceil, pi, sqrt
 from .rules import DT
 
 
@@ -12,7 +13,7 @@ def ik(point):
     """Vertical wrist with joints three and five neutral. SI units.
 
     Solve the shoulder-elbow triangle using the model's joint centres.
-    The tool target lies 103.4 mm past the nominal gripper flange.
+    Use the installed tool centre beyond the gripper flange.
     """
     import numpy as np
 
@@ -23,7 +24,7 @@ def ik(point):
     if r2 <= 0:
         raise ValueError("inside shoulder")
     r = sqrt(r2)
-    h = z + 0.1034 + 0.10593 + 0.061525 - 0.28481
+    h = z + (tool.TCP if tool.DEX3 else 0.1034) + 0.10593 + 0.061525 - 0.28481
     cos_b = (r * r + h * h - a * a - b * b) / (2 * a * b)
     if abs(cos_b) > 1:
         raise ValueError("outside vertical workspace")
@@ -50,12 +51,18 @@ class Motion:
         self.read = sense
         self._mark = mark
         self._jaw = 0.080
+        self._angles = None
         self._force = 6.0
         self._prev = self.read()["q"][:7].copy()
         self._target = None
 
     def _drive(self, q):
-        self._step(q, (q - self._prev) / self.dt, self._jaw, self._force)
+        self._step(
+            q,
+            (q - self._prev) / self.dt,
+            self._angles if self._angles is not None else self._jaw,
+            self._force,
+        )
         self._prev = q
 
     def _hold(self, seconds):
@@ -81,9 +88,27 @@ class Motion:
         self._hold(seconds)
         return self.read()
 
+    def fingers(self, positions, force=6.0, duration=0.32):
+        """Command seven right-hand angles in radians with capped motor torques."""
+        new = tool.check(positions)
+        if not (0 < force <= 10 and 0.02 <= duration <= 2):
+            raise ValueError("invalid force or duration")
+        old = self._angles if self._angles is not None else tool.targets(self._jaw)
+        self._mark("fingers", rad=new, force=float(force), duration=float(duration))
+        self._force = float(force)
+        n = ceil(duration / self.dt)
+        for k in range(1, n + 1):
+            f = blend(min(1.0, k / (n * 0.72)))
+            self._angles = tuple(a + f * (b - a) for a, b in zip(old, new))
+            self._drive(self._prev)
+        return self.read()
+
     def grip(self, width, force=6.0, duration=0.32):
         if not (0 <= width <= 0.080 and 0 < force <= 10 and 0.02 <= duration <= 2):
             raise ValueError("invalid gripper stroke, per-finger limit or time")
+        if self._angles is not None:
+            self._jaw = float(width)
+            return self.fingers(tool.targets(width), force, duration)
         self._mark("grip", width=float(width), force=float(force), duration=float(duration))
         self._force = float(force)
         # Slew the requested jaw opening to avoid an impulsive contact.

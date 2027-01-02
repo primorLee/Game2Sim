@@ -1,6 +1,7 @@
 """RTX observing stage, linked to measured PhysX poses. No scripted motion."""
 
 from pathlib import Path
+from env import hand as tool
 import numpy as np
 from pxr import Gf, UsdGeom as G
 import omni.usd
@@ -37,6 +38,11 @@ class Cameras:
         s.GetRootLayer().subLayerPaths = [
             str(ASSETS / (n + ".usdc")) for n in ["room", "robot", "carrier"]
         ]
+        if tool.DEX3:
+            s.GetRootLayer().subLayerPaths = [
+                str(ASSETS / "dex3.usdc"),
+                *s.GetRootLayer().subLayerPaths,
+            ]
         G.SetStageUpAxis(s, "Z")
         G.SetStageMetersPerUnit(s, 1.0)
         root = G.Xform.Define(s, "/Props")
@@ -51,7 +57,7 @@ class Cameras:
             for p in root.GetPrim().GetChildren()
             if p.GetName() in ("berries", "carrot", "pumpkin", "monster", "meat", "button")
         }
-        assert len(self.arm) == 11 and len(self.items) == 6
+        assert len(self.arm) == (16 if tool.DEX3 else 11) and len(self.items) == 6
         from dressing import counter, carrier
 
         counter(s)

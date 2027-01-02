@@ -6,6 +6,7 @@ import numpy as np
 import omni.physics.tensors as tensors
 from omni.physx import get_physx_simulation_interface
 from pxr import UsdUtils, PhysicsSchemaTools
+from . import hand as tool
 from .stage import make
 from .platform import ARM, ROOT, FINGERS, NAMES, KP, HUBS, WHEEL
 from .rules import FOOD, TOP, DT
@@ -18,7 +19,7 @@ def _path(code):
 
 def pad_center(p):
     x, y, z, w = p[3:]
-    return p[:3] + 0.1034 * np.array(
+    return p[:3] + (tool.TCP if tool.DEX3 else 0.1034) * np.array(
         [2 * (x * z + w * y), 2 * (y * z - w * x), 1 - 2 * (x * x + y * y)]
     )
 
@@ -58,13 +59,14 @@ class World:
             names = [p.split("/")[-1] for p in self.food.prim_paths]
             self.indices = np.array([names.index(x) for x in FOOD])
             self.index = np.array([0], dtype=np.int32)
-            self.target = np.zeros((1, 13), np.float32)
+            self.target = np.zeros((1, len(NAMES) + 4), np.float32)
             self.vel = np.zeros_like(self.target)
             self.kp = np.array(KP)
             self.limit = self.arm.get_dof_max_forces().copy()
             self.effort = None
             self.n = 0
             self.hits = {}
+            self.pad_log = []
             self.handle = np.zeros(2)
             self.touch = np.zeros((7, 2))
             self.support = np.zeros((5, 3))
@@ -88,22 +90,27 @@ class World:
             velocity=float(self.arm.get_root_velocities()[0, 1]),
             q=self.q.copy(),
             tcp=tcp,
-            width=float(sum(self.q[7:])),
+            width=self.opening(),
             touch=tuple(map(float, self.touch.sum(axis=0))),
             seconds=self.n * self.dt,
         )
 
+    def opening(self):
+        return tool.aperture(self.q[7:]) if tool.DEX3 else float(sum(self.q[7:]))
+
     def tick(self, q, vel, width, limit):
         a, idx = self.arm, self.joints
         g = a.get_gravity_compensation_forces()[0]
-        if g.shape != (19,):
-            raise RuntimeError("Expected six floating-base and thirteen joint entries")
+        if g.shape != (10 + len(NAMES),):
+            raise RuntimeError("Expected floating-base, wheel and arm joint entries")
         self.target[0, idx[:7]] = q + g[6:][idx[:7]] / self.kp
         self.vel[0, self.wheels] = -self.speed / WHEEL
-        self.target[0, idx[7:]] = width / 2
+        self.target[0, idx[7:]] = (
+            (width if isinstance(width, tuple) else tool.targets(width)) if tool.DEX3 else width / 2
+        )
         self.vel[0, idx[:7]] = vel
         if self.effort != limit:
-            self.limit[0, idx[7:]] = limit
+            self.limit[0, idx[7:]] = tool.caps(limit) if tool.DEX3 else limit
             a.set_dof_max_forces(self.limit, self.index)
             self.effort = limit
         a.set_dof_position_targets(self.target, self.index)
@@ -134,10 +141,15 @@ class World:
             if a in FINGERS:
                 a, b = b, a
             if b in FINGERS:
+                side = min(FINGERS.index(b), 1)
+                if tool.DEX3 and a in FINGERS:
+                    continue
                 if a == "lid":
-                    self.handle[FINGERS.index(b)] += force
+                    self.handle[side] += force
                 row = FOOD.index(a) if a in FOOD else (5 if a == "button" else 6)
-                self.touch[row, FINGERS.index(b)] += force
+                self.touch[row, side] += force
+                if tool.DEX3 and (row < 6 or a == "lid"):
+                    self.pad_log.append((self.n, row, FINGERS.index(b), force * self.dt))
             elif a in FOOD or b in FOOD:
                 item, base = (a, b) if a in FOOD else (b, a)
                 if base in ("rack", "salt", "ice"):

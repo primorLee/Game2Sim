@@ -4,7 +4,8 @@ import argparse
 import json
 import os
 from pathlib import Path
-from .rules import DT, FOOD, SLOTS, TASK, WATCHDOG, layout, stable, zone, conclude
+from . import hand as tool
+from .rules import DT, FOOD, SLOTS, WATCHDOG, layout, stable, zone, conclude
 
 
 class Finished(Exception):
@@ -155,7 +156,7 @@ class Episode:
         dy = w.slide - self.previous
         self.previous = w.slide
         if self.record:
-            self.rail.append((w.slide, *w.handle, float(sum(w.q[7:]))))
+            self.rail.append((w.slide, *w.handle, w.opening()))
         if not self.opened:
             if min(w.handle) > 0.10:
                 self.pull += dy
@@ -166,7 +167,7 @@ class Episode:
                 )
                 self.capture()
         elif not self.sealed:
-            if max(w.handle) > 0.05 and sum(w.q[7:]) < 0.012:
+            if max(w.handle) > 0.05 and w.opening() < 0.012:
                 self.push -= dy
             if w.slide < 0.008 and self.push >= 0.16:
                 self.sealed = True
@@ -250,6 +251,8 @@ class Episode:
         }
         data["sample_step"] = self.np.asarray([n for n, v in self.samples], dtype="i4")
         data["samples"] = self.np.asarray([v for n, v in self.samples], dtype="f4")
+        if tool.DEX3:
+            data["pad_hits"] = self.np.asarray(self.world.pad_log, "f4").reshape(-1, 4)
         self.np.savez_compressed(
             path,
             **data,
