@@ -8,13 +8,14 @@ A wheeled Alterra Franka Emika Panda maintenance rover must execute an emergency
 
 ## Task
 
-- Task ID: `subnautica-cyclops-power-cells`
+- Task ID: `subnautica-cyclops-power-cells` (Robot 1 parallel-gripper variant; see Robot 2 dexterous-hand variant [`tasks/subnautica-cyclops-power-cells-ur5e-allegro`](../subnautica-cyclops-power-cells-ur5e-allegro/))
 - Proposal: [#170](https://github.com/primorLee/Game2Sim/issues/170)
 - Authors, three at most, and what each one did:
   - Junhao Chen — game rule extraction, MuJoCo 4.2.0 Cyclops engine-room scene & pure-physics robot controller, procedural layout generator & invariant scanner, plans, unit tests, trial verification, and video rendering
 - Others who helped: None
 - Ability: Time pressure
 - Decision being tested: Triaging the active leaking bulkhead hull breach **first** (`win`, freezing engine-room flooding at `~19%` in `~15 s`) before executing the multi-stage depleted-cell extraction, 4-bay charged-cell swap, and hinged propulsion breaker restoration — instead of deferring the hull patch until after swapping power cells (`lose`, flooding to `100%` at `80.0 s`).
+- Kinds of action (excluding grasping and placing): wheeled obstacle-avoidance driving along the turbine-shielded bypass corridor (`drive_to`), hull-breach sealing against active seawater flooding (`seat_hull_patch`), vertical socket extraction from walled engine bays (`depleted_bay_cleared`), upright socket insertion (`seat_charged_cell`), and hinged breaker-lever pulling against mechanical interlock trip-back (`flip_propulsion_breaker`).
 - Changes to the rules of the game: Keeps *Subnautica*'s Cyclops hull-breach flooding triage, blocked-socket depleted Power Cell removal, bilateral port/starboard charged Power Cell installation, interior electrical hazard avoidance, and Main Propulsion power restoration (scaling a `~16.7`-minute emergency reserve window by $\lambda = 0.20$ to `200.0 s`); replaces Repair Tool beams and inventory clicks with six continuous pure-contact manipulation actions (`drive_to`, `grasp_item`, `seat_hull_patch`, `deposit_depleted_cell`, `seat_charged_cell`, `flip_propulsion_breaker`); leaves out exterior ocean diving, Leviathan combat, fire extinguisher spray, survival stat bars, and helm piloting. See [RULES.md](RULES.md).
 
 ## Environment
@@ -69,7 +70,9 @@ python skills/game2sim/scripts/check_task.py tasks/subnautica-cyclops-power-cell
 | Winning plan, new seeds | `win` | 16/16 | 0 | 158.1 | 8 | 100 |
 <!-- /results -->
 
-- Videos: [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/subnautica-cyclops-power-cells-v1/win.mp4) · [Losing trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/subnautica-cyclops-power-cells-v1/lose.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/subnautica-cyclops-power-cells-v1/recordings.zip)
+- Videos & recordings:
+  - Robot 1 (Franka Emika Panda): [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v2-subnautica-cyclops-power-cells/win.mp4) · [Losing trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v2-subnautica-cyclops-power-cells/lose.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/v2-subnautica-cyclops-power-cells/recordings.zip)
+  - Robot 2 (UR5e + Wonik Allegro 16-DOF Hand, [`tasks/subnautica-cyclops-power-cells-ur5e-allegro`](../subnautica-cyclops-power-cells-ur5e-allegro/)): [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v2-subnautica-cyclops-power-cells/win_ur5e_allegro.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/v2-subnautica-cyclops-power-cells/recordings_ur5e_allegro.zip)
 - What was checked in the original game, and what only in simulation:
   - Checked in simulation only: all 80 trials (64 declared across seeds `100..115` + 16 unseen `win` trials across seeds `200..215`), deterministic replay, shortcut rule-off ablation (`breaker_interlock_enforcement`), electrical arc hazard baseline (`arc_reckless`), 216-seed layout invariant scan, and 60 s idle physical stability test.
   - Not tested: playing the winning/losing plans inside the commercial *Subnautica* client, training or evaluating a learned/VLM policy, or deploying onto a physical Franka Panda rover.

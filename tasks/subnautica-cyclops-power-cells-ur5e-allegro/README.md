@@ -61,6 +61,13 @@ python skills/game2sim/scripts/check_task.py tasks/subnautica-cyclops-power-cell
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 171.4 | 8 | 100 |
+| Losing plan | `lose` | 0/16 | 16 | 80 | 3 | 37.5 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 169.18 | 8 | 100 |
+| Shortcut | `shortcut` | 0/16 | 16 | 80 | 1 | 12.5 |
+| Winning plan, new seeds | `win` | 16/16 | 0 | 170.74 | 8 | 100 |
 <!-- /results -->
 
 - Videos & recordings:
