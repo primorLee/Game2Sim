@@ -126,6 +126,9 @@ def build(cfg):
     from env import mill
 
     mill.configure(root, cfg)
+    from env.guards import guards
+
+    guards(world, box, vec)
     model = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
     mill.finish(model)
     mill.status(

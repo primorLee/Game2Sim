@@ -94,7 +94,7 @@ class Sim:
             self.evidence.append(
                 (g.tick, -1, 0, 0, 0, self.key.down, depth, 0, 0, 0, 0)
             )
-        if pressed:
+        if pressed and d.joint("latch").qpos[0] >= 0.11:
             g.log("button", down_ticks=self.key.down, travel_mm=round(depth * 1000, 2))
             g.press()
         for i, lot in enumerate(self.lots):
@@ -103,7 +103,7 @@ class Sim:
             others = touch.get(i, ())
             fingers = self.fingers.all.intersection(m.geom_bodyid[j] for j in others)
             z = d.qpos[26 + 7 * i]
-            on = self.pad in others
+            on = self.pad in others and d.joint("shutter").qpos[0] >= 0.11
             centered = still = False
             if on:
                 x, y = d.qpos[24 + 7 * i : 26 + 7 * i]
@@ -203,6 +203,10 @@ class Tools:
         if type(slot) is not int or not 0 <= slot < len(SLOTS):
             raise ValueError(slot)
         s = self._s
+        from env.guards import prepare
+
+        if not s.game.admitted:
+            prepare(s)
         xy = SLOTS[slot]
         s.grip = 255
         s.move(xy, 0.195, 0.84, "approach")
