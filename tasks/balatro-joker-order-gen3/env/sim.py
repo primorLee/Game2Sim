@@ -17,7 +17,7 @@ CONTROL_S = 0.01
 BASE_KP = 2.0
 SUBSTEPS = 5
 HOME, TCP = np.array(R.HOME), np.array(R.TCP)                                        # the carrying pose of the arm, and the point between the finger pads
-GRIP_OPEN, GRIP_CLOSED, GRIP_WIDE, GRIP_LOOSE = R.GRIP_OPEN, R.GRIP_CLOSED, R.GRIP_WIDE, R.GRIP_LOOSE
+GRIP_OPEN, GRIP_CLOSED, GRIP_WIDE = R.GRIP_OPEN, R.GRIP_CLOSED, R.GRIP_WIDE
 DRIVE_V, DRIVE_A, TURN_V, TURN_A = 0.8, 0.5, 0.8, 1.0               # m/s, m/s^2, rad/s, rad/s^2 (Ridgeback: 1.1 m/s, 2 rad/s)
 
 

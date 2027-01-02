@@ -28,8 +28,7 @@ HOME = (0.0, -0.6, 0.0, -2.3, 0.0, 1.75, 0.785)   # the carrying pose of the arm
 WRIST_FROM = -2.2                          # rad: the last joint can turn the hand from this far off straight, up to 2 pi more
 
 GRIP_OPEN, GRIP_CLOSED = 255.0, 0.0        # commands of the gripper actuator
-GRIP_WIDE = GRIP_OPEN                      # how far the hand opens above a peg before it goes down: 80 mm
-GRIP_LOOSE = 255.0 * 0.016 / 0.04          # each finger 9 mm off the peg: enough to let go, and clear of the pegs beside it
+GRIP_WIDE = GRIP_OPEN                      # how far the hand opens above a card before it goes down, and to let go: 80 mm
 GRIP_FORCE_N = 70.0                        # what the hand squeezes with (Franka data sheet, continuous force)
 
 
