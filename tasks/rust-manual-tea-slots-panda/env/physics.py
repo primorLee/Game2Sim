@@ -205,9 +205,17 @@ class Bench:
         self.aim(src, UP, CLOSE)
         if cup is not None and not self.game.over:
             initial_z = h - 0.006
-            held = all((cup, f) in self.contacts for f in self.fingers)
+            # Require both pads at the diagnostic instant AND the full Bench
+            # lift window. A transient force dropout can end during a short
+            # stationary hold. Do not change the thresholds or reseat the tin.
+            for attempt in range(21):
+                if attempt:
+                    self.stay(STEP)
+                held = all((cup, f) in self.contacts for f in self.fingers)
+                lift_check = lifted(self.sample_rows, initial_z - DECK, self.settings)
+                if (held and lift_check["passed"]) or self.game.over:
+                    break
             dz = self.d.xpos[self.cups[cup], 2] - initial_z
-            lift_check = lifted(self.sample_rows, initial_z - DECK, self.settings)
             if held and lift_check["passed"]:
                 self.game.tell("grasp", portion=cup, lift_m=round(float(dz), 4))
             else:

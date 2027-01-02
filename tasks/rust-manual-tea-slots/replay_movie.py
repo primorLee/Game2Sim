@@ -126,7 +126,12 @@ def run(folder, plan, seed):
             line(1080, 14, f"LEFT   {remaining:06.2f} s", 18, "white", True)
             line(987, 250, "WRIST CAMERA", 14, "#b4d9cf", True)
             pattern = "----"
-            msg = "Slide cover open"
+            opened = selected = False
+            msg = (
+                "Slide cover open"
+                if plan in ("win", "lose")
+                else "Set recipe and open cover"
+            )
             progress = 0
             for e in events:
                 if e["t"] > row["t"]:
@@ -134,9 +139,15 @@ def run(folder, plan, seed):
                 pattern = e.get("pattern", pattern)
                 z = e["event"]
                 if z == "opened":
-                    msg = "Turn selector to " + L["request"].upper()
+                    opened = True
+                    msg = (
+                        "Picking portion"
+                        if selected
+                        else "Turn selector to " + L["request"].upper()
+                    )
                 if z == "selected":
-                    msg = "Picking portion"
+                    selected = e["product"] == L["request"]
+                    msg = "Picking portion" if opened else "Slide cover open"
                 progress = e.get("progress", progress)
                 if z == "grasp":
                     msg = "Portion lifted"
