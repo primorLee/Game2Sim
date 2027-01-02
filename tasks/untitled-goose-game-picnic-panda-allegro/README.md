@@ -41,6 +41,11 @@ python skills/game2sim/scripts/check_task.py tasks/untitled-goose-game-picnic-pa
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
+| Winning plan | `lure_and_steal` | 16/16 | 0 | 107.16 | 5 | 100 |
+| Losing plan | `ignore_gardener` | 0/16 | 0 | 6.2 | 0 | 16.67 |
+| Losing plan, tested rule off | `ignore_gardener` | 16/16 | 0 | 85.37 | 5 | 100 |
+| Shortcut | `pass_over_hedge` | 0/16 | 0 | 56.63 | 0 | 0 |
+| Winning plan, new seeds | `lure_and_steal` | 16/16 | 0 | 107.15 | 5 | 100 |
 <!-- /results -->
 
 - Preview images: [whole scene](results/media/preview/1_whole_scene.png) · [handled items](results/media/preview/2_handled_items.png) · [robot at work](results/media/preview/3_robot_at_work.png) · [head camera](results/media/preview/4_robot_camera.png) · [wrist camera](results/media/preview/5_wrist_camera.png)
