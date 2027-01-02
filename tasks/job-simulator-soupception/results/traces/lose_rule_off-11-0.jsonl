@@ -4,26 +4,26 @@
 {"t": 14.1, "event": "pitcher_filled", "score": 0}
 {"t": 20.48, "event": "dispense", "score": 0, "already_full": false}
 {"t": 20.48, "event": "initial_fill", "score": 1}
-{"t": 27.31, "event": "pitcher_filled", "score": 1}
-{"t": 33.67, "event": "dispense", "score": 1, "already_full": true}
-{"t": 40.0, "event": "grip_change", "score": 1, "object": "tomato"}
-{"t": 44.27, "event": "grip_change", "score": 1, "object": ""}
-{"t": 44.41, "event": "pot_tomato", "score": 2}
-{"t": 47.29, "event": "grip_change", "score": 2, "object": "mushroom"}
-{"t": 51.57, "event": "grip_change", "score": 2, "object": ""}
-{"t": 51.71, "event": "pot_mushroom", "score": 3}
-{"t": 51.71, "event": "heating", "score": 3, "foods": ["tomato", "mushroom"]}
-{"t": 52.91, "event": "soup_made", "score": 4}
-{"t": 56.24, "event": "grip_change", "score": 4, "object": "soup"}
-{"t": 58.43, "event": "can_removed", "score": 5}
-{"t": 60.81, "event": "can_staged", "score": 6}
-{"t": 60.82, "event": "grip_change", "score": 6, "object": ""}
-{"t": 64.68, "event": "grip_change", "score": 6, "object": "corn"}
-{"t": 68.95, "event": "grip_change", "score": 6, "object": ""}
-{"t": 69.09, "event": "pot_corn", "score": 7}
-{"t": 72.28, "event": "grip_change", "score": 7, "object": "soup"}
-{"t": 76.56, "event": "grip_change", "score": 7, "object": ""}
-{"t": 76.69, "event": "pot_soup", "score": 8}
-{"t": 76.69, "event": "heating", "score": 8, "foods": ["corn", "soup"]}
-{"t": 77.89, "event": "nested_soup_made", "score": 9}
-{"t": 77.89, "event": "success", "score": 9, "reason": "soup made with the first can"}
+{"t": 28.46, "event": "pitcher_filled", "score": 1}
+{"t": 34.82, "event": "dispense", "score": 1, "already_full": true}
+{"t": 41.86, "event": "grip_change", "score": 1, "object": "tomato"}
+{"t": 46.14, "event": "grip_change", "score": 1, "object": ""}
+{"t": 46.27, "event": "pot_tomato", "score": 2}
+{"t": 49.16, "event": "grip_change", "score": 2, "object": "mushroom"}
+{"t": 53.44, "event": "grip_change", "score": 2, "object": ""}
+{"t": 53.57, "event": "pot_mushroom", "score": 3}
+{"t": 53.57, "event": "heating", "score": 3, "foods": ["tomato", "mushroom"]}
+{"t": 54.77, "event": "soup_made", "score": 4}
+{"t": 58.11, "event": "grip_change", "score": 4, "object": "soup"}
+{"t": 60.29, "event": "can_removed", "score": 5}
+{"t": 62.68, "event": "grip_change", "score": 5, "object": ""}
+{"t": 62.68, "event": "can_staged", "score": 6}
+{"t": 66.54, "event": "grip_change", "score": 6, "object": "corn"}
+{"t": 70.82, "event": "grip_change", "score": 6, "object": ""}
+{"t": 70.96, "event": "pot_corn", "score": 7}
+{"t": 74.15, "event": "grip_change", "score": 7, "object": "soup"}
+{"t": 78.43, "event": "grip_change", "score": 7, "object": ""}
+{"t": 78.56, "event": "pot_soup", "score": 8}
+{"t": 78.56, "event": "heating", "score": 8, "foods": ["corn", "soup"]}
+{"t": 79.76, "event": "nested_soup_made", "score": 9}
+{"t": 79.76, "event": "success", "score": 9, "reason": "soup made with the first can"}
