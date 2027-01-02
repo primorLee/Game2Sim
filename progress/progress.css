@@ -58,7 +58,7 @@ span.view { display: grid; place-items: center; padding: 6px; text-align: center
 .states { display: grid; grid-template-columns: var(--pill) var(--pill); gap: 20px }
 .cell { display: grid; justify-items: start; align-content: center; gap: 4px } .cell time { font-size: var(--f5); line-height: 1.3; color: var(--soft); padding-left: 13px; white-space: nowrap } .kind { display: none }
 .is { display: inline-block; font-size: var(--f5); font-weight: 500; line-height: 1.3; padding: 5px 13px; border-radius: 99px; white-space: nowrap; text-decoration: none; background: var(--tint); color: #4b5661 } .is span { font-weight: 400; margin-left: 2px } .is:hover { box-shadow: inset 0 0 0 1.5px currentColor }
-.needs-changes { background: #fdeedd; color: #98490a } .claimed { background: #ddf3ed; color: #09624f } .in-review { background: #e0edf8; color: #1b5588 }
+.needs-changes, .incomplete { background: #fdeedd; color: #98490a } .claimed { background: #ddf3ed; color: #09624f } .in-review { background: #e0edf8; color: #1b5588 }
 .needs-review { background: var(--blue); color: #fff } .merged, .accepted { background: var(--gain); color: #fff }
 .none { color: #9aa5b0; padding-left: 13px }
 

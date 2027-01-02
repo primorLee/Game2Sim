@@ -1,5 +1,5 @@
 // The board: from GitHub's list of issues and pull requests, and the comments on them, to the page.
-// Used in the browser with the newest lists, and by .github/progress/update.mjs of the branch main, which renews the saved copy in the page every hour. Titles and texts are written by other people, so everything shown goes through esc.
+// Used in the browser with the newest lists, and by .github/progress/update.mjs of the branch main, which renews the saved copy in the page. Titles and texts are written by other people, so everything shown goes through esc.
 const board = (() => {
   const repo = 'https://github.com/primorLee/Game2Sim', lead = login => /^(primorLee|xdotej)$/i.test(login)
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
@@ -7,11 +7,14 @@ const board = (() => {
   const propose = name => `${repo}/issues/new?template=propose-task.md&title=${encodeURIComponent(`[Proposal] ${name ? name + ': ' : ''}`)}`
   const theirs = login => `${repo}/issues?q=${encodeURIComponent('author:' + login)}`
 
-  // The words on the pills. "Needs review" is our turn, and "Needs changes" the turn of the author. On a proposal the last word decides, so nobody has to move a label. On a pull request the label "revise" says it, until its author has answered.
-  // A pull request is only "Open" while its proposal still needs changes, because we look at it after that.
-  const asked = (i, theirs) => has(i, 'accepted') ? 'Accepted' : has(i, 'claimed') ? 'Claimed' : has(i, 'deferred') ? 'Deferred' : theirs ? 'Needs changes' : 'Needs review'
-  const pulled = (i, theirs, ask) => i.pull_request.merged_at ? 'Merged' : has(i, 'deferred') ? 'Deferred' : theirs ? 'Needs changes' : has(i, 'in-review') ? 'In review' : i.draft ? 'Draft' : /changes|Deferred/.test(ask) ? 'Open' : 'Needs review'
-  const steps = ['Deferred', 'Open', 'Draft', 'Needs changes', 'Needs review', 'In review', 'Merged']
+  // The words on the pills. "Needs review" is our turn. "Incomplete" and "Needs changes" are the turn of the author: parts are missing, or one of us has answered.
+  // The automatic check (.github/gate.py of the branch main) knows whose turn it is, and says it with the labels "needs review" and "incomplete". It leaves drafts alone, and it has not been everywhere yet, so without its labels the last word decides on a proposal, and the label "revise" on a pull request.
+  // While a proposal has a pull request, only the pull request counts. The proposal is "Open" then, until we confirm it.
+  const own = /^(proposed|needs review|incomplete)$/ // labels that nobody has to put on by hand
+  const turn = (i, theirs) => !i.draft && has(i, 'needs review') ? 'Needs review' : !i.draft && has(i, 'incomplete') ? 'Incomplete' : theirs ? 'Needs changes' : ''
+  const asked = (i, theirs, pull) => has(i, 'accepted') ? 'Accepted' : has(i, 'claimed') ? 'Claimed' : has(i, 'deferred') ? 'Deferred' : pull ? 'Open' : turn(i, theirs) || 'Needs review'
+  const pulled = (i, theirs) => i.pull_request.merged_at ? 'Merged' : has(i, 'deferred') ? 'Deferred' : /Incomplete|changes/.test(turn(i, theirs)) ? turn(i, theirs) : has(i, 'in-review') ? 'In review' : i.draft ? 'Draft' : 'Needs review'
+  const steps = ['Deferred', 'Draft', 'Incomplete', 'Needs changes', 'Needs review', 'In review', 'Merged']
   const rank = t => t.ask && t.ask.says === 'Deferred' ? -1 : (t.pull ? 20 * steps.indexOf(t.pull.says) : 0) + (t.ask ? /Claimed|Accepted/.test(t.ask.says) ? 15 : 5 : 0)
 
   // "[Proposal] Stardew Valley: water and harvest one field" is a game and a part of it
@@ -60,13 +63,13 @@ const board = (() => {
     const add = (from, ask, pull, again) => {
       const [game, part, icon] = split(from.title, games), { login, avatar_url } = from.user, both = [ask, pull].filter(Boolean), talk = notes.filter(c => both.some(i => i.number === c.n))
       const last = who => Math.max(0, ...talk.filter(c => who(c.who)).map(c => time(c.at))), ours = last(lead), answer = Math.max(last(w => w === login), ask && pull ? time(pull.created_at) : 0)
-      const says = ask && asked(ask, ours > answer || (!ours && !answer && has(ask, 'revise')))
-      const back = pull && ours && (answer > ours || (!pull.draft && time(pull.updated_at) > ours + 6e5)) // a comment, or a change ten minutes or more after ours while it is marked ready
+      const says = ask && asked(ask, ours > answer || (!ours && !answer && has(ask, 'revise')), pull)
+      const back = ours && answer > ours // its author has written after us. The automatic check sees a change of the files too
       const posts = [...both.map(i => [first(i.body), i.posted || i.created_at]), ...talk.filter(c => c.who === login).map(c => [first(c.body), c.at])]
       tasks.push({
         first: from.number, game, icon, part: part.charAt(0).toUpperCase() + part.slice(1), name: login, link: `https://github.com/${encodeURIComponent(login)}`, people: [{ login, face: avatar_url }],
-        ask: ask && { says, number: ask.number, href: `${repo}/issues/${ask.number}`, at: ask.created_at }, pull: pull && { says: pulled(pull, has(pull, 'revise') && !back, says), number: pull.number, href: `${repo}/pull/${pull.number}`, at: pull.pull_request.merged_at || pull.created_at },
-        worth: again ? 0 : basic(from.body) ? 3 : 6, answered: !!ours || both.some(i => i.labels.some(l => l.name !== 'proposed')),
+        ask: ask && { says, number: ask.number, href: `${repo}/issues/${ask.number}`, at: ask.created_at }, pull: pull && { says: pulled(pull, has(pull, 'revise') && !back), number: pull.number, href: `${repo}/pull/${pull.number}`, at: pull.pull_request.merged_at || pull.created_at },
+        worth: again ? 0 : basic(from.body) ? 3 : 6, answered: !!ours || both.some(i => i.labels.some(l => !own.test(l.name))),
         posts: posts.filter(p => p[0]).map(([url, at]) => ({ url, at, fresh: have[from.number] !== url })).sort((a, b) => a.url.startsWith('clip ') - b.url.startsWith('clip ') || time(b.at) - time(a.at)), // a still of a video only if there is no picture
       })
     }
@@ -128,7 +131,7 @@ const board = (() => {
 
   // a button for each word on the pills that matters, with the number of rows that carry it, and a way down to the games that are left
   const free = (groups, games, taken) => { const on = new Set(groups.map(g => g[0].game)); return games.filter(g => !on.has(g.name) && !taken.includes(g.icon)) }
-  const chips = (groups, now, left) => ['', 'Merged', 'Claimed', 'In review', 'Needs review', 'Needs changes'].map(name => { const k = name.toLowerCase().replace(' ', '-'), n = groups.flat().filter(t => !k || pills(t).includes(k)).length; return !n && name === 'In review' ? '' : `<button type="button" data-k="${k}" aria-pressed="${k === now}">${name || 'All'} <b>${n}</b></button>` }).join('') + (left ? `<a href="#free">Still free <b>${left} ↓</b></a>` : '')
+  const chips = (groups, now, left) => ['', 'Merged', 'Claimed', 'In review', 'Needs review', 'Needs changes', 'Incomplete'].map(name => { const k = name.toLowerCase().replace(' ', '-'), n = groups.flat().filter(t => !k || pills(t).includes(k)).length; return !n && /^In/.test(name) ? '' : `<button type="button" data-k="${k}" aria-pressed="${k === now}">${name || 'All'} <b>${n}</b></button>` }).join('') + (left ? `<a href="#free">Still free <b>${left} ↓</b></a>` : '')
   const crowd = (groups, pics) => { const met = new Map(); for (const p of groups.flat().flatMap(t => t.people)) if (!met.has(p.login)) met.set(p.login, p); return [...met.values()].map(p => `<li><a href="${theirs(p.login)}" title="${esc(p.login)}" aria-label="${esc(p.login)}">${face(p, pics)}</a></li>`).join('') + `<li class="many">${met.size} people</li>` }
   const open = (left, pics) => left.map(g => `<li><a href="${esc(propose(g.name.replace(/’/g, "'")))}">${pics.icons[g.icon] ? `<img src="${pics.icons[g.icon]}" alt="" width="176" height="176" loading="lazy">` : `<i aria-hidden="true">${esc(g.name.charAt(0))}</i>`}<span>${esc(g.name)}</span></a></li>`).join('') + `<li><a href="${esc(propose(''))}"><i aria-hidden="true">+</i><span>Another game</span></a></li>`
 
