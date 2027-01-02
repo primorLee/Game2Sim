@@ -103,6 +103,8 @@ Not tried: pieces that lie as badly as the rules still allow, to slow down one c
 
 Seven rounds on four seeds had a piece that did not lie in its cell: 315, 356, and 365 with the winning plan, and 369 with all others. Then its arm was changed once, see [Failed, and why](#failed-and-why), and all 400 rounds were played again. README.md shows only the second table. Nobody should add the two up.
 
+**Seeds 380 to 459, for the TidyBot after the change.** No robot had played them before, and only the winning plan plays them. They are not all new boards: 20 of these 80 seeds have a board that is also in the table, each with another tray, and the 80 have 70 different boards among them. They were not untouched either. `luck.py` counts layouts on seeds 300 to 499, and `tests/test_grasps.py` walks through the grasps of these seeds without physics.
+
 TODO: the second table of the TidyBot, 80 more rounds on seeds that no robot had played before, and how far the pieces slid.
 
 **A check that did not pass.** The small check of commit `782d80b` on a Mac went well for the Panda and the UR5e, with 20 of 20 movements and 15 of 15 rounds each, and at most 0.01 s away from the server. The TidyBot stood still for ever at its second movement, see [Failed, and why](#failed-and-why). No table was played with that commit.
