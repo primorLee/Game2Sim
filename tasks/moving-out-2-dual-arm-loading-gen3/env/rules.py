@@ -2,8 +2,8 @@
 
 from .layout import DT, ITEMS
 
-DEADLINE = 92.0
-LIMIT = 135.0
+DEADLINE = 105.0
+LIMIT = 175.0
 DWELL = round(0.250 / DT)
 
 

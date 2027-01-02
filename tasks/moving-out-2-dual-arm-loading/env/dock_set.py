@@ -12,28 +12,27 @@ def decorate(root, world, bases, cargo, boxes, native):
     make = Maker(root, native)
     b, c = make.bind(world)
     trailer(b, c)
+    from .room import pickup_room
+
+    pickup_room(b, c)
     cb, cc = make.bind(cargo)
-    # A compact two-drawer cabinet, end protectors and two transport cleats.
-    cb(None, (0, 0.009, 0), (0.745, 0.26, 0.161), "walnut", 0.005)
+    # Cabinet packed in a rigid transport case with flush front and fixed cleats.
+    cb(None, (0, 0, 0), (0.772, 0.282, 0.18), "oak")
     for s in (-1, 1):
-        cb(None, (0, 0, s * 0.081), (0.772, 0.282, 0.018), "oak", 0.004)
-        cb(None, (s * 0.375, 0, 0), (0.020, 0.277, 0.15), "oak", 0.003)
-        cb(None, (s * 0.182, -0.132, 0), (0.36, 0.018, 0.139), "oak", 0.003)
+        cb(None, (s * 0.35, 0, 0), (0.025, 0.283, 0.181), "walnut")
+        cb(None, (s * 0.26, -0.1413, 0), (0.05, 0.0006, 0.178), "band")
+        cb(None, (s * GRIP, 0, 0.115), (0.070, 0.042, 0.05), "charcoal", 0.002)
+        cb(None, (s * GRIP, 0, 0.094), (0.105, 0.072, 0.008), "darksteel", 0.003, True)
+        cb(None, (s * GRIP, 0, 0.140), (0.064, 0.038, 0.0006), "yellow", 0.0002)
         for a in (-1, 1):
             cc(
                 None,
-                (s * 0.182 + a * 0.053, -0.147, 0.01),
-                0.005,
-                0.017,
-                "darksteel",
-                "y",
+                (s * GRIP + a * 0.043, 0, 0.098),
+                0.004,
+                0.002,
+                "silver",
+                coll=True,
             )
-        cc(None, (s * 0.182, -0.155, 0.01), 0.006, 0.12, "darksteel", "x", coll=True)
-        cb(None, (s * GRIP, 0, 0.115), (0.070, 0.042, 0.05), "charcoal", 0.002)
-        cb(None, (s * GRIP, 0, 0.094), (0.105, 0.072, 0.008), "darksteel", 0.003)
-        cb(None, (s * GRIP, 0, 0.140), (0.064, 0.038, 0.0006), "yellow", 0.0002)
-        for a in (-1, 1):
-            cc(None, (s * GRIP + a * 0.043, 0, 0.098), 0.004, 0.002, "silver")
     for i, (s, o) in enumerate(zip((-1, 1), ("L", "R"))):
         mb, mc = make.bind(bases[i])
         chassis(mb, mc, o)
@@ -69,7 +68,7 @@ def decorate(root, world, bases, cargo, boxes, native):
         hw, _ = make.bind(world.find(".//body[@name='" + o + "hand']"))
         hw(None, (-0.064, 0, 0.026), (0.04, 0.037, 0.018), "charcoal")
         hw(None, (-0.039, 0, 0.017), (0.05, 0.025, 0.009), "steel")
-        hw(None, (-0.074, 0, 0.036), (0.012, 0.012, 0.002), "glass")
+        hw(None, (-0.074, 0, 0.036), (0.012, 0.012, 0.002), "glass", coll=True)
     for j, body in enumerate(boxes):
         ab, _ = make.bind(body)
         ab(None, (0, 0, 0), (0.216, 0.162, 0.162), "carton2" if j % 2 else "carton")
@@ -203,8 +202,8 @@ def decorate(root, world, bases, cargo, boxes, native):
                     c(None, (s * a + xx, 0.65 + yy, 0.028), 0.012, 0.014, "galv")
         # Painted traffic lines stop at the dock plate.
         for dx, width, tag in [(1.168, 0.072, "yellow"), (1.236, 0.018, "paint")]:
-            b(None, (s * dx, -3.43, 0.00025), (width, 8.26, 0.0005), tag, 0.0001)
-        for k in range(12):
+            b(None, (s * dx, -0.185, 0.00025), (width, 1.77, 0.0005), tag, 0.0001)
+        for k in range(2):
             b(
                 None,
                 (s * 1.525, -0.108 - k * 0.45, 0.0003),
@@ -244,8 +243,13 @@ def decorate(root, world, bases, cargo, boxes, native):
     for x in [-4, -2, 0, 2, 4]:
         c(None, (x, 1.261, 3.536), 0.061, 0.099, "darksteel", "x")
     # Main work lamps and a tall industrial window to camera left.
-    for x in [-2.45, 0, 2.45]:
+    for y in (-2.85, 0.10):
+        b(None, (0.3, y, 5.02), (10.59, 0.116, 0.135), "steel", coll=True)
+    for x in [-2.65, 2.65]:
         for y in (-2.85, 0.10):
+            # Pendant supports terminate in an overhead channel at the cutaway.
+            for offset in [-0.59, 0.59]:
+                c(None, (x + offset, y, 4.63), 0.015, 0.72, "galv", coll=True)
             b(None, (x, y, 4.24), (1.5, 0.38, 0.092), "steel", 0.007)
             b(None, (x, y, 4.183), (1.42, 0.303, 0.035), "light", 0.008)
     b(None, (-4.938, -2.32, 0.7), (0.11, 7.86, 1.4), "wall", 0.004, True)

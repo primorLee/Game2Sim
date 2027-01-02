@@ -82,7 +82,7 @@ def scene(visual=False):
             specular=".035 .038 .04",
             castshadow="true" if not i else "false",
         )
-    cam(world, "player", (1.55, -5.7, 3.15), (0, -0.04, 0.80), 43)
+    cam(world, "player", (0.65, -6.75, 3.44), (0, -0.95, 0.64), 51)
     cam(world, "truck", (-0.16, -1.8, 2.55), (0, 2.2, 0.80), 37)
     bases = []
     for tag in ["worldbody", "tendon", "equality", "actuator", "contact"]:
@@ -186,6 +186,8 @@ def scene(visual=False):
             if name in ("shell", "target")
             else ".86 .005 .0001",
             solref=".013 1" if name in ("shell", "target") else ".006 1",
+            contype="4" if name == "apron" else "1",
+            conaffinity="1",
         )
 
     solid(cargo, "shell", (0, 0, 0), (0.772, 0.282, 0.18))

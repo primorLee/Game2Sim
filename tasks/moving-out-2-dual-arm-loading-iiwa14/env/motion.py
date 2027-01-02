@@ -28,6 +28,8 @@ class Request:
     reverse: bool = False
     park: bool = False
     skip_push: bool = False
+    left: tuple | None = None
+    right: tuple | None = None
 
 
 class Path:
@@ -90,7 +92,7 @@ def smooth(u):
     return t * t * t * (10 + t * (-15 + 6 * t))
 
 
-def route(m, i, src, dst):
+def route(m, i, src, dst, orders=None):
     side = 2 * i - 1
 
     def hand(x, h):
@@ -119,7 +121,7 @@ def route(m, i, src, dst):
             phase = 1 - phase
         robot.extend(zip(x + (end_x - x) * phase, yy))
 
-    for j in (0, 1 + i, 3 + i):
+    for j in (0, 1 + i, 3 + i) if orders is None else orders:
         x, y, _ = src[j]
         u, v, _ = dst[j]
         if j == 0:
@@ -154,7 +156,11 @@ def route(m, i, src, dst):
             go("withdraw", back + [0, advance - 0.067, 0], 0.027, 0.72)
             go("raise", high, 0.038, 1.26)
         go("tuck", hand(side * (X - 0.41), top + 0.206), 0.038, 0.98)
-        parts[j] = (start, len(robot) - 1, path.windows)
+        parts[len(parts) if orders is not None else j] = (
+            start,
+            len(robot) - 1,
+            path.windows,
+        )
     a = np.array(robot) - [side * X, START]
     return np.c_[path.solve(m, i), a, np.gradient(a, DT, axis=0)], parts
 
@@ -166,6 +172,8 @@ def routes(seed):
 
 
 def schedule(seed, request):
+    if request.left is not None or request.right is not None:
+        return dispatch(seed, request.left, request.right)
     plans = routes(seed)
     shared = plans[0][1][0][1]
     assert shared == plans[1][1][0][1]
@@ -225,3 +233,67 @@ def schedule(seed, request):
         plans[0][1][0][2]["drive"],
         delays,
     )
+
+
+def dispatch(seed, left, right):
+    """Two player-written queues. No strategy, synchronization or reward logic here.
+
+    A tool issues exactly one continuous stretch of servo references. Tool
+    preconditions depend on the robot pose, never on the result of an action.
+    A failed pickup therefore does not stop the drive or award a delivery.
+    """
+    src, dst = layout(seed)
+    events = {}
+    tracks = []
+    witness = None
+    for i, queue in enumerate((left, right)):
+        if not isinstance(queue, (tuple, list)) or len(queue) > 24:
+            raise ValueError("Supply two queues of at most 24 commands")
+        bins = {ITEMS[j]: j for j in (1 + i, 3 + i)}
+        order = [0] + [bins[c] for c in queue if c in bins]
+        if len(order) > 6:
+            raise ValueError("At most five carton trips per side")
+        ref, parts = route(scene(), i, src, dst, order)
+        first = parts[0][2]
+        pick = first["line_up"][0]
+        fold = first["tuck"][0]
+        at = elapsed = nbox = 0
+        state = "home"
+        pieces = []
+        for c in queue:
+            if isinstance(c, (int, float)) and 0 <= c <= 175:
+                n = ticks(c)
+                if elapsed + n > ticks(350):
+                    raise ValueError("Queue too long")
+                pieces.append(np.repeat(ref[at : at + 1], n, axis=0))
+                elapsed += n
+                continue
+            if c == "carry" and state == "home":
+                lo, hi, phases, j = 0, pick, first, 0
+                state = "lip"
+                if witness is None:
+                    witness = i, tuple(elapsed + x for x in first["drive"])
+            elif c == "slide" and state == "lip":
+                lo, hi, phases, j = pick, fold, first, 0
+                state = "clear"
+            elif c == "fold" and state in ("lip", "clear"):
+                lo, hi, phases, j = fold, parts[0][1], first, 0
+                state = "travel"
+            elif c in bins and state == "travel":
+                nbox += 1
+                lo, hi, phases = parts[nbox]
+                j = bins[c]
+            else:
+                raise ValueError((i, state, c))
+            for name, (a, _) in phases.items():
+                if lo <= a < hi and (j or i == witness[0]):
+                    events.setdefault(elapsed + a - lo, []).append((ITEMS[j], name))
+            pieces.append(ref[lo:hi])
+            elapsed += hi - lo
+            at = hi
+        tracks.append(np.vstack([*pieces, ref[at : at + 1]]))
+    end = max(map(len, tracks))
+    out = np.hstack(
+        [np.pad(v, ((0, end - len(v)), (0, 0)), mode="edge") for v in tracks]
+    )
+    return out, events, witness[1] if witness else (0, 0), [0, 0]

@@ -198,9 +198,39 @@ class Maker:
             kw["size"] = (
                 fmt(np.array(dim) / 2) if kind == "box" else fmt([dim[0], dim[1] / 2])
             )
-            if coll:
+            # Include projecting details even in headless physics. Flush graphics
+            # and the explicitly modelled decks, floor and cargo use their substrate.
+            fixed = parent.tag == "worldbody"
+            cart = parent.get("name", "").endswith("cart")
+            skin = (
+                (mat == "floor" or (mat == "ply" and not coll and dim[2] == 0.036))
+                if fixed and kind == "box"
+                else False
+            )
+            layer = kind == "box" and min(dim) <= 0.0011
+            if coll or ((fixed or cart) and not skin and not layer):
+                # A planar drive replaces wheel-ground rolling only. Both carts
+                # collide with each other, the arms, goods and all obstacles.
+                road = (
+                    fixed
+                    and xyz[2] <= 0.006
+                    and (
+                        kind == "cylinder"
+                        or dim[2] < 0.012
+                        or name in ("tr_bed", "tr_sill")
+                    )
+                )
+                mask = ("2", "3") if cart else (("4", "1") if road else ("1", "1"))
                 ET.SubElement(
-                    parent, "geom", **dict(kw, name=name + "_hull", group="3")
+                    parent,
+                    "geom",
+                    **dict(
+                        kw,
+                        name=name + "_hull",
+                        group="3",
+                        contype=mask[0],
+                        conaffinity=mask[1],
+                    ),
                 )
             if not self.native:
                 return

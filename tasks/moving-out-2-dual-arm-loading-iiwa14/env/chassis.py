@@ -1,7 +1,6 @@
-"""AMR chassis and raised Panda mount, in metres relative to the floor.
+"""AMR chassis and raised arm mount, in metres relative to the floor.
 
-The parent owns the planar drive, inertias and arm.  Wheels and trim here are
-visuals.  The 315 mm deck is clear for a mast near (+/-190, -310) mm.
+The parent owns the planar drive, inertias and arm.  Rigid wheel envelopes ride the planar constraint.  The 315 mm deck is clear for a mast near (+/-190, -310) mm.
 """
 
 from math import cos, pi, sin
@@ -91,7 +90,7 @@ def chassis(b, c, side):
                 0.016,
             )
 
-        # A louvred vent on the rear module and a recessed drawer pull on
+        # A louvred vent on the rear module and a bolted nameplate on
         # the front battery cassette, visible on the outer side of each AMR.
         for j in range(4):
             box(
@@ -102,14 +101,14 @@ def chassis(b, c, side):
                 0.002,
             )
         box(
-            tag + "_drawer",
+            tag + "_cover",
             (sx * 0.260, 0.209, 0.159),
             (0.007, 0.151, 0.074),
             "darksteel",
             0.003,
         )
         box(
-            tag + "_pull",
+            tag + "_nameplate",
             (sx * 0.264, 0.209, 0.174),
             (0.009, 0.086, 0.013),
             "silver",
@@ -188,14 +187,12 @@ def chassis(b, c, side):
             0.001,
         )
 
-    # Yellow legend plate, safety switch collar, plunger and mushroom cap.
+    # Sealed amber indicator on a black bezel.
     for part, z, radius, height, mat, bevel in (
-        ("legend", 0.321, 0.042, 0.012, "yellow", 0.003),
-        ("collar", 0.332, 0.023, 0.012, "black", 0.002),
-        ("plunger", 0.345, 0.014, 0.018, "red", 0.002),
-        ("stop", 0.361, 0.029, 0.023, "red", 0.007),
+        ("seat", 0.321, 0.034, 0.012, "black", 0.003),
+        ("lens", 0.334, 0.028, 0.016, "amber", 0.004),
     ):
-        cyl("estop_" + part, (0.185, -0.206, z), radius, height, mat, r=bevel)
+        cyl("beacon_" + part, (0.185, -0.206, z), radius, height, mat, r=bevel)
 
     # A serviceable pedestal rather than a bare spacer. The foot is bolted
     # through the deck, while the upper register centres the arm at z=.715.

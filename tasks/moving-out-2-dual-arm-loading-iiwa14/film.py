@@ -90,7 +90,7 @@ def draw(job):
     t = ts[j]
     plan = meta["plan"]
     crash = plan == "simultaneous"
-    first = plan == "win"
+    first = meta["summary"]["completed"]
     seed = meta["seed"]
     count = int(sum(credits[j]))
     final = j == len(ts) - 1
@@ -112,7 +112,7 @@ def draw(job):
     active = left if hand == "L" else right
     centre = (left + right) / 2
     gap = abs(left - right)
-    follow = np.clip((gap - 1.7) / 2, 0, 1) if plan == "lose" else 0.0
+    follow = np.clip((gap - 1.7) / 2, 0, 1) if plan != "win" else 0.0
     cam = mj.MjvCamera()
     cam.type = mj.mjtCamera.mjCAMERA_FREE
     cam.lookat[:] = [0.12, centre * (1 - follow) + active * follow, 0.84]
@@ -120,7 +120,10 @@ def draw(job):
     cam.elevation = -28
     cam.distance = 3.85 + min(gap, 2) * 0.52
     # Follow the independent push from the loading lip to the stripe.
-    focus = float(np.clip(min((t - 12.0) / 1.5, (20.4 - t) / 1.6), 0.0, 1.0))
+    push = next((e["t"] for e in meta["events"] if e.get("phase") == "push"), -999)
+    focus = float(
+        np.clip(min((t - push + 3.7) / 1.5, (push + 4.7 - t) / 1.6), 0.0, 1.0)
+    )
     focus = focus * focus * (3 - 2 * focus)
     cam.distance -= 1.40 * focus
     cam.lookat[2] -= 0.035 * focus
@@ -150,9 +153,9 @@ def draw(job):
         16,
         MINT,
     )
-    tag = {"win": "STAGGERED", "lose": "SERIAL", "simultaneous": "COLLISION PROBE"}[
-        plan
-    ]
+    tag = {"win": "STAGGERED", "lose": "SERIAL", "simultaneous": "COLLISION PROBE"}.get(
+        plan, plan.upper()
+    )
     accent = MINT if first else ORANGE
     d.rectangle((0, 0, 10, 71), fill=accent)
     label(28, 25, "BAY 04    /    " + tag, 24)

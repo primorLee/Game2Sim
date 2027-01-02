@@ -30,8 +30,8 @@ class Detector:
             else:
                 tag = "scene"
             self.kind.append(tag)
-        # Conservative local envelope includes both drawer pulls and lifting tabs.
-        self.half = np.array([[0.386, 0.161, 0.14]] + [[0.108, 0.081, 0.131]] * 4)
+        # Conservative local envelope includes the lifting tabs.
+        self.half = np.array([[0.386, 0.141, 0.14]] + [[0.108, 0.081, 0.131]] * 4)
 
     def sense(self, d, vel):
         np = self.np

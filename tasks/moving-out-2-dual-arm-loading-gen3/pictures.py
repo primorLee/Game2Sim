@@ -42,10 +42,12 @@ def render(path, out):
         print(label, ts[j])
 
     with mj.Renderer(m, width=1440, height=900, max_geom=3000) as view:
-        shot("scene", 0, (0.0, -0.14, 0.94), 103, 5.78, -28)
+        shot("scene", 0, (0.0, -0.88, 0.64), 97, 6.69, -38)
         shot("close", 1.80, (-0.155, qpos[0, 25], 0.762), 74, 1.08, -27)
-        shot("carry", 6.4, (0.0, qpos[128, 25], 0.91), 107, 3.35, -22)
-        shot("push", 17.40, (0.0, 3.09, 0.77), 82, 1.84, -26)
+        j = int(np.argmin(abs(qpos[:, 25] - 0.045)))
+        shot("carry", ts[j], (0.0, qpos[j, 25], 0.91), 101, 3.35, -22)
+        push = next(e["t"] for e in meta["events"] if e.get("phase") == "push")
+        shot("push", push + 1.65, (0.0, 3.09, 0.77), 82, 1.84, -26)
         shot("finish", ts[-1], (0.0, 2.04, 0.93), 90, 3.26, -32)
     cameras = Cameras()
 

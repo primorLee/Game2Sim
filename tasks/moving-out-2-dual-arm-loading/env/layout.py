@@ -6,14 +6,14 @@ from random import Random
 DT = 0.002
 H = 0.535
 Z = 0.715
-START = -1.45
+START = -2.68
 GOAL = 3.17
 X = 0.76
 GRIP = 0.26
 ITEMS = ("cabinet", "L1", "R1", "L2", "R2")
 # centre X,Y and full deck width/length. The shelf only fits a single row.
 DECKS = {
-    "source": (0.0, -1.87, 0.838, 1.43),
+    "source": (0.0, START - 0.42, 0.838, 2.18),
     "target": (0.0, GOAL, 0.836, 0.54),
     "shelf": (0.0, 2.108, 0.336, 1.222),
 }
@@ -26,14 +26,15 @@ LIP = 2.950
 
 def layout(seed):
     u = Random(seed).uniform
-    src = [[u(-0.009, 0.009), START + u(-0.075, 0.075), H + 0.09]]
+    row = START + u(-0.325, 0.325)
+    src = [[u(-0.009, 0.009), row + u(-0.075, 0.075), H + 0.09]]
     dst = [[u(-0.009, 0.009), GOAL + u(-0.036, 0.036), H + 0.09]]
     for j in range(4):
         side = (j % 2) * 2 - 1
         src.append(
             [
                 side * u(0.147, 0.212),
-                -1.91 - 0.39 * (j // 2) + u(-0.077, 0.077),
+                row - 0.46 - 0.39 * (j // 2) + u(-0.077, 0.077),
                 H + 0.081,
             ]
         )
@@ -52,7 +53,7 @@ def describe(seed):
         reach.append(X - GRIP + side * src[0][0])
     for group, pts in enumerate((src, dst)):
         for j, (x, y, z) in enumerate(pts):
-            w, h = (0.108, 0.081) if j else (0.386, 0.161)
+            w, h = (0.108, 0.081) if j else (0.386, 0.141)
             deck = ("shelf" if j else "target") if group else "source"
             _, cy, width, length = DECKS[deck]
             if abs(x) + w > width / 2 or abs(y - cy) + h > length / 2:
@@ -67,7 +68,7 @@ def describe(seed):
                 reach.append(r)
                 dest = r + abs(dst[j][0])
                 gap.extend((dest - 0.27 - 0.168, GOAL - 0.27 - dst[j][1] - 0.358))
-    gap.extend((X - 0.27 - 0.419, 1.18 - X - 0.27, 3.79 - dst[0][1] - 0.358))
+    gap.extend((X - 0.27 - 0.419, 1.13 - X - 0.27, 3.79 - dst[0][1] - 0.358))
     if min(gap) < 0.015 or max(reach) > 0.62:
         errors.append("approach or aisle")
     return {
