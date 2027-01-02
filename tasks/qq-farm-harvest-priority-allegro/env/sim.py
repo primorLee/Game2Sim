@@ -33,6 +33,7 @@ class Sim:
         self.stems = [m.equality(f"stem{i}").id for i in range(5)]
         self.renderer = None
         self.visual = visual
+        self.started = False
         self.save("start")
 
     def save(self, action):
@@ -71,6 +72,9 @@ class Sim:
 
     def detect(self):
         d, g = self.d, self.game
+        if not self.started and d.joint("dispatch").qpos[0] > 0.006:
+            self.started = True
+            g.log("dispatch", travel_mm=round(1000 * d.joint("dispatch").qpos[0], 2))
         self.release_stems()
         contacts = [set() for _ in range(5)]
         bodies = self.m.geom_bodyid
@@ -149,6 +153,12 @@ class Tools:
 
     def dock(self, i):
         s = self._sim
+        if not s.started:
+            s.move("press", 0.34, pose="key")
+            s.move("confirm", 0.12)
+            s.move("retract", 0.36, pose="ready")
+            if not s.started:
+                raise RuntimeError("dispatch key did not travel 6 mm")
         y = s.beds[i][0]
         distance = abs(y - s.d.ctrl[7])
         s.move(

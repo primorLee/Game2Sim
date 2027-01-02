@@ -142,6 +142,9 @@ def build(beds, visual=False):
     from env.allegro import mount
 
     mount(root)
+    from env.dispatch import dispatch
+
+    dispatch(world, box, vec)
     if visual:
         from env.garden import decorate
 

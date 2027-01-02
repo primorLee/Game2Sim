@@ -148,6 +148,9 @@ def build(beds, visual=False):
             solref=".005 1",
             friction="1 .003 .0001",
         )
+    from env.dispatch import dispatch
+
+    dispatch(world, box, vec)
     if visual:
         from env.garden import decorate
 
