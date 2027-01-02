@@ -101,8 +101,8 @@ class World:
             raise Over
 
     def _touching(self):
-        """What the robot touches, what else each thing touches, and which steaks lie on which hob."""
-        robot, support, hot, pressed = set(), set(), [set() for _ in range(self.hobs)], set()
+        """What the robot touches, what is held up by anything else, which steaks lie on which hob, and which buttons the robot touches."""
+        robot, support, hot, pressed, leaning = set(), set(), [set() for _ in range(self.hobs)], set(), set()
         geoms = self.d.contact.geom
         for (a, b), (p, q) in zip(geoms.tolist(), self.m.geom_bodyid[geoms].tolist()):
             for geom, body, other in ((b, p, q), (a, q, p)):
@@ -110,12 +110,18 @@ class World:
                     name = self._name[body]
                     if other in self._mine:
                         robot.add(name)
-                    elif not (name.startswith("dish") and self._name.get(other, "").startswith("steak")):
+                    elif other in self._name:
+                        leaning.add((name, self._name[other]))
+                    else:
                         support.add(name)
                     if geom in self._hot and name.startswith("steak"):
                         hot[self._hot[geom]].add(int(name[5:]))
                 elif body in self._buttons and other in self._mine:
                     pressed.add(self._buttons[body])
+        # things that fly together do not hold each other up, and a steak does not hold up the dish in which it lies
+        leaning = {(a, b) for a, b in leaning if not (a.startswith("dish") and b.startswith("steak") and int(b[5:]) in self._lying_in(int(a[4:])))}
+        while held := {a for a, b in leaning if b in robot | support} - support:
+            support |= held
         return robot, support, hot, pressed
 
     def _watch(self):
@@ -347,9 +353,9 @@ class World:
         """The whole trial, 20 times a second, for videos and for finding faults. Git ignores this folder.
 
         rows: the time and all joints, those of steaks and dishes are their poses. names: what stands in which column. control: what the motors
-        get. touching: what the robot touches, in the order of `things`. resting: which steaks and dishes, in the same order, touch anything
-        else. A steak in a dish counts for the steak, not for the dish. stages: how far each steak is cooked, a number of `cooked`. score: that of the game. doing: a
-        number of `actions`. events: the trace, as JSON."""
+        get. touching: what the robot touches, in the order of `things`. resting: which steaks and dishes, in the same order, are held up by
+        anything but the robot itself, such as a steak by its dish. stages: how far each steak is cooked, a number of `cooked`. score: that of
+        the game. doing: a number of `actions`. events: the trace, as JSON."""
         if self.rows:
             RECORDINGS.mkdir(exist_ok=True)
             rows, control, touching, resting, stages, score, doing = (np.array(part) for part in zip(*self.rows))

@@ -60,7 +60,7 @@ class Flight:
         return self._hand + 1e-9 >= self.LIFT_S
 
     def step(self, dt, robot, support):
-        """`robot`: the robot touches it. `support`: anything else does, but not what lies in it. Returns True once for each throw."""
+        """`robot`: the robot touches it. `support`: anything else holds it up, but not what lies in it. Returns True once for each throw."""
         self._air = 0.0 if robot or support else self._air + dt
         self._hand = self._hand + dt if robot and not support else 0.0
         if self.lifted:

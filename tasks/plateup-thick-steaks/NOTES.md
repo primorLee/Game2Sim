@@ -35,11 +35,13 @@ Other ways, on the same seeds:
 
 No dish or steak was dropped in the 80 trials of the first table. A scan of seeds 0 to 159 found no layout with a problem.
 
-Tests of the detectors: two independent reviews, and 17 faults put in on purpose. Three of them are not caught, because they change nothing that can happen here: no check that a dish is upright (its height shows it too), a steak that counts as a support of its dish, and a table twice as large (nothing else stands at its height).
+Tests of the detectors: two independent reviews, and 17 faults put in on purpose. Three of them were not caught, because they changed nothing that could happen in the tests: no check that a dish is upright (its height shows it too), a steak that counts as a support of its dish, and a table twice as large (nothing else stands at its height).
+
+A third review found that a dish standing on a steak was reported as thrown. Looking into it showed the opposite fault too: two things that touch each other in the air held each other up, so a stack that flies was not reported. Now a thing is held up only by what is itself held up or in the hand. Both have a test.
 
 ## Rounds played by a model
 
-Claude Sonnet 5.6 through `python -m env.tools`, a new player for every round, with the section "A model as the player" of the README, the help, the answers, and the pictures. One round was played with the times from `RULES.md` in addition. Nobody corrected a player, and no round was left out.
+Claude Sonnet 5.6 through `python -m env.tools`, a new player for every round, with the section "A model as the player" of the README, the help, the answers, and the pictures. One round was played with the times from `RULES.md` in addition. Nobody corrected a player, and no round was left out. The calls and answers are in `rounds/`, without the pictures, and `tools/play_round.py` makes the calls again.
 
 | Seed | Times | Tools at | Ended | Cooking |
 |---|---|---|---|---|

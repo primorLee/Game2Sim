@@ -6,6 +6,8 @@ The player runs a small restaurant alone: takes orders, cooks, and carries dishe
 
 Game times are for one player. All times here are 4 times as long, because the robot is slower than the cook of the game.
 
+The round stands for a later day of a run that began with steaks: the two starter hobs are those of the first day and were never replaced, and thick cut steaks come from a card that is chosen later. Here they are the only dish.
+
 | Rule | When this happens | This changes | Number in the game | Source | Number here | Why it differs |
 |---|---|---|---|---|---|---|
 | `thinking` | A group sits down | It can order after this time | 2.5 s | [wiki, Customers](https://wiki.plateupgame.com/gameplay/Customers) | 10 s | one factor |
@@ -31,7 +33,7 @@ One player, 30 pictures a second. From the picture in which the first of two gue
 | [IhjplyK7c-M](https://archive.org/details/youtube-IhjplyK7c-M), about 1:34:10 | 1, dumplings | 23.1 |
 | [DHmn6cFGJyI](https://archive.org/details/youtube-DHmn6cFGJyI), about 23:55 | 3, dumplings | 21.0, the reason is not known |
 
-Raw meat turned rare after 6.67 s and 6.66 s on a starter hob, and medium 2.70 s later. The wiki gives 5 s and 2 s at speed 1, which is 6.67 s and 2.67 s at 0.75.
+Raw meat of the plain kind turned rare after 6.67 s and 6.66 s on a starter hob, and medium 2.70 s later. This is in the second recording, [IhjplyK7c-M](https://archive.org/details/youtube-IhjplyK7c-M), day 1, two pieces that go on the hob at about 1:33:32 and 1:33:46. The wiki gives 5 s and 2 s at speed 1, which is 6.67 s and 2.67 s at 0.75.
 
 ## Kept, changed, left out
 

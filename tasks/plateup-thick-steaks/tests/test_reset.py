@@ -259,6 +259,22 @@ class Watching(unittest.TestCase):
         self.dish(0, z=0.785)
         self.assertEqual(self.told("served"), [])
 
+    def test_a_dish_that_stands_on_a_steak_is_not_thrown(self):
+        self.put("steak1", self.TABLE, self.y + self.SEAT, 0.7655)
+        self.put("dish0", self.TABLE, self.y + self.SEAT, 0.781)
+        self.assertEqual(self.told("served", "thrown"), [])
+
+    def test_things_that_fall_together_do_not_hold_each_other_up(self):
+        import mujoco
+
+        for below, above, high in (("steak0", "steak1", 0.0299), ("dish1", "dish0", 0.0299)):
+            self.put(below, self.TABLE, self.y + self.SEAT, 2.0)
+            self.put(above, self.TABLE, self.y + self.SEAT, 2.0 + high)
+            mujoco.mj_forward(self.world.m, self.world.d)
+            pairs = {frozenset(self.world.m.geom_bodyid[list(pair)].tolist()) for pair in self.world.d.contact.geom}
+            self.assertIn(frozenset(self.world.m.body(name).id for name in (below, above)), pairs)
+            self.assertFalse({below, above} & self.world._touching()[1])
+
     def test_a_dish_that_still_moves_is_not(self):
         self.dish(0)
         for _ in range(80):

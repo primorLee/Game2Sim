@@ -10,14 +10,14 @@ A wheeled robot with one manipulator runs a small restaurant alone. It takes the
 - Others who helped: none
 - Ability: Time pressure
 - Decision being tested: When both hobs are free, do both steaks of one table go on, or one steak for each table?
-- Length: the winning plan completes six scored sub-goals, two orders taken and four dishes served. It uses four kinds of action: driving, pressing, grasping, and placing. A round takes 6 to 8 minutes of simulated time
+- Length: the winning plan completes six scored sub-goals, two orders taken and four dishes served. It uses four kinds of action: driving, pressing, grasping, and placing. The traces list the sub-goals, and the recordings name the skill and what the robot touches 20 times a second. A round takes 6 to 8 minutes of simulated time
 - Changes to the rules of the game: all times are 4 times as long, two groups come at once, and nobody orders a rare steak, see [RULES.md](RULES.md#kept-changed-left-out)
 
 ## Environment
 
 - Simulator and version, hardware, dependencies: MuJoCo 4.1.0 and numpy 2.4.6 on Python 3.11 or later. It needs a processor and no graphics card. One round takes about half a minute
 - Robot: wheeled base, gripper, 1 in total. The [Stanford TidyBot](https://tidybot.cs.princeton.edu), a base that drives in every direction with a Kinova Gen3 manipulator and a Robotiq 2F-85 gripper, as published in [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/stanford_tidybot). Two things are ours. The motors of the published base have no limit, so here they push with at most 60 N and turn with at most 20 N m. And a camera stands on a thin mast at the back of the base. The joints of the manipulator get the peak torque of the manual, 54 and 34 N m, and the gripper is as published
-- What the policy sees: a plan gets the running trial, here called `world`. `world.seen(table)` gives what the game shows over a table: its phase, the patience that is left from 1 to 0, and the order once it is taken. `world.done(steak)` tells how far a steak is cooked, which the game shows by its color, and `world.on_hob` lists the steaks on the hobs. It may also read the pose and the joints of its own robot. The skills of our plans read the exact positions of steaks and dishes. `world.level` holds the orders before anybody has taken them, so a policy must not read it
+- What the policy sees: a plan gets the running trial, here called `world`. `world.seen(table)` gives what the game shows over a table: its phase, the patience that is left from 1 to 0, and the order once it is taken. `world.done(steak)` tells how far a steak is cooked, which the game shows by its color, and `world.on_hob` lists the steaks on the hobs. It may also read the pose and the joints of its own robot. The skills of our plans read the exact positions of steaks and dishes. A policy reads nothing else of `world`: `world.level`, `world.game`, and `world.start()` hold the orders before anybody has taken them
 - What the policy controls: either whole skills, `take_order(table)`, `cook(steak)`, `plate(steak)`, `serve(steak, table)`, and `wait(seconds)`, or the robot itself, `world.robot`: set its `goal` (x, y, and yaw of the base in m and rad), `speed` (m/s), `target` (seven joint angles in rad), and `grip` (0 open to 255 shut), and call `world.robot.tick()` once for every 10 ms
 - Start and seeds: a seed changes the orders, the places of the two tables, which end of the counter has the steaks and which the dishes, and by about 1 cm and 6 degrees where each thing lies. Seeds 0-15 are for the table. Seeds from 5000 on were used for building. None is set aside for training
 - Your own policy: see [below](#your-own-policy). The clock runs only while the policy calls `tick()` or a skill, so time to think is not counted
@@ -83,7 +83,9 @@ This starts a round and reads one call per line, such as `{"tool": "take_order",
 
 The clock runs only while a tool works, so time to think is not counted. Steaks count from 0 and start raw on the counter. The picture needs OpenGL. When the round or the input ends, the recording is in `recordings/model-5000.npz`, and `python tools/video.py model-5000 out.mp4` makes a video of it.
 
-A script that reads only these answers has played one whole round: seed 5000, completed, 20 coins, 408 s. A model, Claude Sonnet 5.6, has played five rounds, one call at a time, and completed four of them:
+Play one round at a time in a folder, because the names of the picture and of the recording stay the same.
+
+A script that reads only these answers has played one whole round, `python tools/play_round.py 5000`: completed, 20 coins, 408 s. A model, Claude Sonnet 5.6, has played five rounds, one call at a time, and completed four of them:
 
 | Seed | Told the times | Ended | Coins | Length |
 |---|---|---|---|---|
@@ -93,14 +95,16 @@ A script that reads only these answers has played one whole round: seed 5000, co
 | 5022, again by a new player | no | completed | 20 | 360 s |
 | 5023 | no | completed | 20 | 401 s |
 
-Every player read this section up to here, one also the times, and nothing else of the task. So even without the times it knew that a table waits a shorter time after its first dish, but not how long. The lost round was played before the answers counted the free hobs: the player believed that there was one hob. The last two rounds were played after that was repaired. Five rounds are too few to give a rate, see [NOTES.md](NOTES.md#rounds-played-by-a-model).
+Every player read this section up to here, one also the times, and nothing else of the task. So even without the times it knew that a table waits a shorter time after its first dish, but not how long. The lost round was played before the answers counted the free hobs: the player believed that there was one hob. The last two rounds were played after that was repaired. Every call and every answer of the five rounds is in `rounds/`, and `python tools/play_round.py 5020 rounds/5020.jsonl` makes the calls of one again. With the code of the table all five end again as recorded, to the hundredth of a second. What a player was told is our own report. Five rounds are too few to give a rate, see [NOTES.md](NOTES.md#rounds-played-by-a-model).
 
 ### Pictures and videos
 
-Every trial writes its motion into `recordings/`. `tools/picture.py` draws one moment of it and `tools/video.py` the whole round. Nothing is played again. They need Python 3.12, pillow, and a graphics card with Vulkan, and the videos also need ffmpeg.
+Every trial writes its motion into `recordings/`. `tools/picture.py` draws one moment of it and `tools/video.py` the whole round. Nothing is played again. They need Python 3.12, a graphics card with Vulkan, and for the videos ffmpeg.
 
 ```bash
 cd tasks/plateup-thick-steaks
+pip install -r tools/requirements.txt
+python tools/picture.py win-5000 100 pictures
 python tools/video.py win-5000 win.mp4
 ```
 
@@ -127,7 +131,7 @@ A winning round takes 367 to 423 s and a losing one 257 to 302 s. Every losing r
 ## Work record
 
 - Human hours: not recorded
-- What an AI assistant did, and who verified it: an AI assistant wrote the code, the tests, and the texts, measured in the recordings, and played the trials. Other AI assistants reviewed the rules, the detectors, and the tests in two rounds, the finished look and the videos in two more, and the tools for a model in a fifth. No person has verified it yet
+- What an AI assistant did, and who verified it: an AI assistant wrote the code, the tests, and the texts, measured in the recordings, and played the trials. Other AI assistants reviewed the rules, the detectors, and the tests in two rounds, the finished look and the videos in two more, the tools for a model in a fifth, and a fresh one reviewed the whole task in a sixth. No person has verified it yet
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed)
 - Help from the core team: none
 - Known limits: the right cooking order is the same on every seed. Seeds change the orders, the tables, and the places on the counter, and by the rules alone that gives 9 different rounds
