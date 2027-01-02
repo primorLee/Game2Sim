@@ -3,14 +3,27 @@
 {"t": 10.2, "event": "grille_open", "score": 1}
 {"t": 16.34, "event": "grip_change", "score": 1, "holders": "A"}
 {"t": 17.53, "event": "sender_lift", "score": 2}
-{"t": 20.47, "event": "entered", "score": 2, "lane": "vent"}
+{"t": 20.47, "event": "entered", "score": 2, "lane": "vent", "crossing": 1}
 {"t": 20.47, "event": "presented", "score": 3}
 {"t": 23.37, "event": "grip_change", "score": 3, "holders": "AB"}
 {"t": 23.46, "event": "shared_grip", "score": 4}
 {"t": 23.92, "event": "grip_change", "score": 4, "holders": "B"}
 {"t": 27.29, "event": "receiver_carry", "score": 5}
-{"t": 29.97, "event": "grip_change", "score": 5, "holders": ""}
-{"t": 30.28, "event": "grip_change", "score": 5, "holders": "B"}
-{"t": 30.36, "event": "grip_change", "score": 5, "holders": ""}
-{"t": 30.54, "event": "delivered", "score": 6}
-{"t": 30.54, "event": "success", "score": 6, "reason": "wrench delivered by the receiving arm"}
+{"t": 29.08, "event": "first_clear", "score": 6}
+{"t": 33.89, "event": "entered", "score": 6, "lane": "scanner", "crossing": 2}
+{"t": 37.07, "event": "grip_change", "score": 6, "holders": "A"}
+{"t": 37.14, "event": "grip_change", "score": 6, "holders": "AB"}
+{"t": 37.23, "event": "bars_grip", "score": 7}
+{"t": 37.67, "event": "grip_change", "score": 7, "holders": "A"}
+{"t": 41.25, "event": "return_carry", "score": 8}
+{"t": 41.25, "event": "inspection_started", "score": 8, "clear_port": "scanner"}
+{"t": 43.15, "event": "second_clear", "score": 9}
+{"t": 47.96, "event": "entered", "score": 9, "lane": "scanner", "crossing": 3}
+{"t": 51.12, "event": "grip_change", "score": 9, "holders": "B"}
+{"t": 51.16, "event": "grip_change", "score": 9, "holders": "AB"}
+{"t": 51.25, "event": "cell_grip", "score": 10}
+{"t": 51.73, "event": "grip_change", "score": 10, "holders": "B"}
+{"t": 55.29, "event": "cell_carry", "score": 11}
+{"t": 58.48, "event": "grip_change", "score": 11, "holders": ""}
+{"t": 58.75, "event": "delivered", "score": 12}
+{"t": 58.75, "event": "success", "score": 12, "reason": "wrench secured after three crossings"}

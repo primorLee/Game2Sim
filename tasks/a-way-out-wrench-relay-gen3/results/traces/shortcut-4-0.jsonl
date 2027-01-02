@@ -3,11 +3,10 @@
 {"t": 10.33, "event": "grille_open", "score": 1}
 {"t": 17.56, "event": "grip_change", "score": 1, "holders": "A"}
 {"t": 18.72, "event": "sender_lift", "score": 2}
-{"t": 22.24, "event": "entered", "score": 2, "lane": "vent"}
+{"t": 22.24, "event": "entered", "score": 2, "lane": "vent", "crossing": 1}
 {"t": 22.24, "event": "presented", "score": 3}
 {"t": 24.1, "event": "grip_change", "score": 3, "holders": ""}
 {"t": 24.17, "event": "sill_rest", "score": 3}
 {"t": 29.99, "event": "grip_change", "score": 3, "holders": "B"}
-{"t": 36.42, "event": "grip_change", "score": 3, "holders": ""}
-{"t": 36.6, "event": "no_handoff", "score": 3}
-{"t": 36.6, "event": "failure", "score": 3, "reason": "tray reached without a direct handoff"}
+{"t": 32.71, "event": "no_handoff", "score": 3}
+{"t": 32.71, "event": "failure", "score": 3, "reason": "no direct vent handoff"}

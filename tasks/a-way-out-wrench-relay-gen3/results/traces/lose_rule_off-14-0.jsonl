@@ -3,14 +3,28 @@
 {"t": 10.38, "event": "grille_open", "score": 1}
 {"t": 17.64, "event": "grip_change", "score": 1, "holders": "A"}
 {"t": 18.8, "event": "sender_lift", "score": 2}
-{"t": 22.32, "event": "entered", "score": 2, "lane": "scanner"}
+{"t": 22.32, "event": "entered", "score": 2, "lane": "scanner", "crossing": 1}
 {"t": 22.32, "event": "presented", "score": 3}
 {"t": 25.7, "event": "grip_change", "score": 3, "holders": "AB"}
 {"t": 25.79, "event": "shared_grip", "score": 4}
 {"t": 26.26, "event": "grip_change", "score": 4, "holders": "B"}
-{"t": 30.62, "event": "receiver_carry", "score": 5}
-{"t": 33.61, "event": "grip_change", "score": 5, "holders": ""}
-{"t": 33.71, "event": "grip_change", "score": 5, "holders": "B"}
-{"t": 34.02, "event": "grip_change", "score": 5, "holders": ""}
-{"t": 34.2, "event": "delivered", "score": 6}
-{"t": 34.2, "event": "success", "score": 6, "reason": "wrench delivered by the receiving arm"}
+{"t": 30.6, "event": "receiver_carry", "score": 5}
+{"t": 32.74, "event": "first_clear", "score": 6}
+{"t": 38.39, "event": "entered", "score": 6, "lane": "scanner", "crossing": 2}
+{"t": 42.45, "event": "grip_change", "score": 6, "holders": "A"}
+{"t": 42.49, "event": "grip_change", "score": 6, "holders": "AB"}
+{"t": 42.58, "event": "bars_grip", "score": 7}
+{"t": 43.05, "event": "grip_change", "score": 7, "holders": "A"}
+{"t": 47.58, "event": "return_carry", "score": 8}
+{"t": 47.58, "event": "inspection_started", "score": 8, "clear_port": "vent"}
+{"t": 49.77, "event": "second_clear", "score": 9}
+{"t": 55.98, "event": "entered", "score": 9, "lane": "vent", "crossing": 3}
+{"t": 59.99, "event": "grip_change", "score": 9, "holders": "AB"}
+{"t": 60.08, "event": "cell_grip", "score": 10}
+{"t": 60.6, "event": "grip_change", "score": 10, "holders": "B"}
+{"t": 65.11, "event": "cell_carry", "score": 11}
+{"t": 68.51, "event": "grip_change", "score": 11, "holders": ""}
+{"t": 68.65, "event": "grip_change", "score": 11, "holders": "B"}
+{"t": 69.01, "event": "grip_change", "score": 11, "holders": ""}
+{"t": 69.22, "event": "delivered", "score": 12}
+{"t": 69.22, "event": "success", "score": 12, "reason": "wrench secured after three crossings"}
