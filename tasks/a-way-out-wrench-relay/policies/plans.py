@@ -106,7 +106,10 @@ def transfer(robot, source, y, h):
     s = 1 if source else -1
     robot.move(source, (s * 0.402, y, h), 1.65, "line up with bars")
     robot.wait(0.28)
-    robot.move(source, (s * GRIP, y, h), 1.6, "offer through bars")
+    # Keep the fork clear of both jambs by following a straight approach.
+    for j in range(1, 5):
+        x = 0.402 + (GRIP - 0.402) * j / 4
+        robot.move(source, (s * x, y, h), 0.55, "offer through bars")
     robot.wait(0.4)
     robot.move(dest, (-s * GRIP, y, 0.236), 1.4, "reach across")
     robot.move(dest, (-s * GRIP, y, h - 0.010), 0.78, "align with grip")
