@@ -42,7 +42,7 @@ cd ../..
 python skills/game2sim/scripts/run_trials.py tasks/plateup-thick-steaks --try nothing --seeds 5000
 # one round of the winning plan: it ends "completed", score 100, after 406 s of simulated time
 python skills/game2sim/scripts/run_trials.py tasks/plateup-thick-steaks --try win --seeds 5000
-# all trials of the table again, and the check of the task. Both need results/trials.csv, which does not exist before the trials are played
+# all trials of the table again, and the check of the task
 python skills/game2sim/scripts/run_trials.py tasks/plateup-thick-steaks --replay
 python skills/game2sim/scripts/check_task.py tasks/plateup-thick-steaks
 ```
@@ -70,7 +70,7 @@ Tables, steaks, and hobs count from 0. Play it from the root, as often as you li
 python skills/game2sim/scripts/run_trials.py tasks/plateup-thick-steaks --try one_guest --seeds 5000
 ```
 
-It prints how the round ended: one guest eats, the partner gets nothing, and the patience of the table runs out. Once the table is played, and while your function is in the file, `check_task.py` says that the code has changed since the trials. That is expected: do not play the table with `--again`, take the function out again.
+It prints how the round ended: one guest eats, the partner gets nothing, and the patience of the table runs out. While your function is in the file, `check_task.py` says that the code has changed since the trials. That is expected: do not play the table with `--again`, take the function out again.
 
 ### A model as the player
 
@@ -83,7 +83,17 @@ This starts a round and reads one call per line, such as `{"tool": "take_order",
 
 The clock runs only while a tool works, so time to think is not counted. Steaks count from 0 and start raw on the counter. The picture needs OpenGL. When the round or the input ends, the recording is in `recordings/model-5000.npz`, and `python tools/video.py model-5000 out.mp4` makes a video of it.
 
-A script that reads only these answers has played one whole round: seed 5000, completed, 20 coins, 408 s. No model has played it yet.
+A script that reads only these answers has played one whole round: seed 5000, completed, 20 coins, 408 s. A model, Claude Sonnet 5.6, has played five rounds, one call at a time, and completed four of them:
+
+| Seed | Told the times | Ended | Coins | Length |
+|---|---|---|---|---|
+| 5020 | no | completed | 20 | 341 s |
+| 5021 | yes | completed | 20 | 360 s |
+| 5022 | no | lost: the second table ran out of patience for its first dish | 10 | 513 s |
+| 5022, again by a new player | no | completed | 20 | 360 s |
+| 5023 | no | completed | 20 | 401 s |
+
+Every player read this section up to here, one also the times, and nothing else of the task. So even without the times it knew that a table waits a shorter time after its first dish, but not how long. The lost round was played before the answers counted the free hobs: the player believed that there was one hob. The last two rounds were played after that was repaired. Five rounds are too few to give a rate, see [NOTES.md](NOTES.md#rounds-played-by-a-model).
 
 ### Pictures and videos
 
@@ -97,16 +107,22 @@ python tools/video.py win-5000 win.mp4
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 401.4 | 20 | 100 |
+| Losing plan | `lose` | 0/16 | 16 | 285.04 | 0 | 66.7 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 403.49 | 20 | 100 |
+| Shortcut | `shortcut` | 0/16 | 16 | 496.74 | 0 | 33.3 |
 <!-- /results -->
 
-The trials of the table are not played yet. What the plans did on the seeds for building is in [NOTES.md](NOTES.md#done).
+A winning round takes 367 to 423 s and a losing one 257 to 302 s. Every losing round ends because a table that has its first dish waits in vain for the second. Nothing was thrown, and no plan stopped. What the plans did on the seeds for building is in [NOTES.md](NOTES.md#done).
 
 - Videos: TODO links to one trial that wins and one that loses
-- Recordings of one trial for every seed: TODO link, after the trials of the table
+- Recordings of one trial for every seed: TODO link
 - What was checked in the original game, and what only in simulation: the short patience after the first dish and the speed of the starter hob were measured in recordings of other players. The times of the thick steak come from the wiki alone. Nobody played this part in the original game
 - Two other ways also win, and the game allows both: holding the first dish of a table back until its partner is done, and cooking ahead of the orders. They are `hold_back` and `cook_ahead` in `policies/plans.py`, and `--try hold_back` plays one. So the losing plan loses by its cooking order together with the habit of serving at once, which both plans share
-- What was not tested: a learned policy, a model as the player, a real robot, and a comparison with a round in the original game
-- Checks that do not pass or do not apply, and why: TODO after the trials of the table
+- What was not tested: a learned policy, a model that moves the robot itself instead of using the skills, a real robot, and a comparison with a round in the original game
+- Checks that do not pass or do not apply, and why: none, all three pass. The shortcut, raw steaks, gets 33.3 of 100 for the two orders it takes
 
 ## Work record
 

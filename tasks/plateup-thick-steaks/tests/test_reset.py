@@ -407,7 +407,7 @@ class Model(unittest.TestCase):
             said = [tools.call("look"), tools.call("wait", seconds=11), tools.call("plate", steak=0)]
             told.append(json.dumps([said, tools.state()]))
         self.assertEqual(*told)
-        self.assertEqual(set(tools.state()), {"seconds", "score", "over", "completed", "tables", "steaks", "on_hobs", "in_dishes", "eaten", "base", "hand", "happened"})
+        self.assertEqual(set(tools.state()), {"seconds", "score", "over", "completed", "tables", "steaks", "on_hobs", "free_hobs", "in_dishes", "eaten", "base", "hand", "happened"})
 
     def test_a_skill_that_fails_does_not_say_why(self):
         tools = self.tools()

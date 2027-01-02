@@ -4,6 +4,7 @@
 
 - Rules as code with tests, and the three plans by the rules alone. That there are two hobs is kept by the scene, not by the rules.
 - Both plans serve a finished dish before they put the next steak on. With the other habit, hob first, the result is the same: win 64 of 64, lose 0 of 64, at three paces of the hands. By the rules alone only the orders differ between seeds, and that gives 9 different rounds.
+- The final trials on seeds 0 to 15, which were not used for building, code ce60352: all three checks pass, see the README.
 - The timer and the speed of the hob measured in recordings of the original, see `RULES.md`.
 - The kitchen from plain boxes (`env/scene.py`), the detectors, and `env/trial.py`. Nothing is glued, and no position is written after the reset.
 - All four conditions in this kitchen, see the table below.
@@ -36,6 +37,23 @@ No dish or steak was dropped in the 80 trials of the first table. A scan of seed
 
 Tests of the detectors: two independent reviews, and 17 faults put in on purpose. Three of them are not caught, because they change nothing that can happen here: no check that a dish is upright (its height shows it too), a steak that counts as a support of its dish, and a table twice as large (nothing else stands at its height).
 
+## Rounds played by a model
+
+Claude Sonnet 5.6 through `python -m env.tools`, a new player for every round, with the section "A model as the player" of the README, the help, the answers, and the pictures. One round was played with the times from `RULES.md` in addition. Nobody corrected a player, and no round was left out.
+
+| Seed | Times | Tools at | Ended | Cooking |
+|---|---|---|---|---|
+| 5020 | no | bb6b12d | completed, 20 coins, 340.67 s | Both steaks of a table together, both in dishes before the first was served |
+| 5021 | yes | bb6b12d | completed, 20 coins, 360.34 s | The same |
+| 5022 | no | bb6b12d | lost at 512.85 s with 10 coins, patience for the first dish of the second table | One steak at a time, and by its own report two steaks taken off 0.2 s and 2 s too early |
+| 5022 | no | ce60352 | completed, 20 coins, 360.28 s | Both steaks of a table together, served one right after the other |
+| 5023 | no | ce60352 | completed, 20 coins, 401.17 s | The same |
+
+- The player who lost believed in one hob. The other one was not in its first picture, and no answer named the number. Now the answers count the free hobs, and the help names the goal and says what the lists and the patience mean. Whether that made the difference on seed 5022 is not shown by one round.
+- The same players found that the heading of the robot counted past a full turn, and that a table with everything showed a full patience. Both are repaired.
+- No player chose the order of the losing plan. Four of the five put a steak on before they knew an order, which the game allows.
+- They played with the skills. One player called `drive` once, and nobody used `hand` or `grip`.
+
 ## The robot
 
 The Stanford TidyBot of MuJoCo Menagerie: a base that drives sideways and a Kinova Gen3 arm with a Robotiq 2F-85 gripper.
@@ -53,7 +71,6 @@ The Stanford TidyBot of MuJoCo Menagerie: a base that drives sideways and a Kino
 
 ## Open
 
-- The final trials, and their videos, with seeds that were not used for building.
 - The times of the thick steak rest on the wiki alone.
 - The handle turns a little in the fingers: the dish leans up to 12 degrees on the way. A faster lift or a heavier steak would need another handle.
 
