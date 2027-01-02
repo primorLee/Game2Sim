@@ -198,7 +198,7 @@ With the times of the TidyBot, every one of these numbers stays within one point
 ## Work record
 
 - Human hours: not recorded
-- AI assistant and model, what it did, and who verified it: Claude (Claude Opus 5.6, in Claude Code) watched the recording, read the pages, wrote the code, the tests, and these pages, played the first rounds on a server, and wrote the script that plays the tables and draws the pictures on a Mac. Gemini, another AI assistant, wrote a first draft of the idea and checked the earlier version, a shift of six travellers, which stands in the history of this folder up to commit `72e4719`. It has not checked this version. What the author has looked at stands in the pull request
+- AI assistant and model, what it did, and who verified it: Claude (Claude Opus 5.6, in Claude Code) watched the recording, read the pages, wrote the code, the tests, and these pages, played the first rounds on a server, and wrote the script that plays the tables and draws the pictures on a Mac. Gemini, another AI assistant, wrote a first draft of the idea and checked the earlier version, a shift of six travellers, which stands in the history of this folder up to commit `72e4719`. For this version, it worked out the numbers in the proposal again from the tables of results. It has not checked the code. What the author has looked at stands in the pull request
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed-and-why)
 - Help from the core team: none, apart from the Skill and its scripts
 - Known limits: every traveller asks for the same movements, so the level asks little of grasping. Talking, faces, seals, and the story are left out
