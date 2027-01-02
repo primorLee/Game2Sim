@@ -47,7 +47,7 @@ HEAD_PAN_WORK = -1.5708
 HEAD_TILT_WORK = -0.82
 
 MAX_VX = 1.15
-MAX_YAW = 3.0
+MAX_YAW = 1.2
 MAX_LIFT = 0.65
 MAX_REACH = 0.80
 MAX_FINGER = 0.22
@@ -735,12 +735,12 @@ class HarborWorld:
             if contact_steps >= 4 or cur_z <= drop_z + 0.006:
                 break
         cur_z = self.joint("joint_lift") + WRIST_BASE_Z
-        for _ in range(36):
+        for _ in range(30):
             if self.game.over:
                 return
-            self.step_ctrl(sx, sy, yaw, cur_z, reach, 0.036)
+            self.step_ctrl(sx, sy, yaw, cur_z, reach, 0.030)
             yield
-        yield from self._move_until(sx, sy, yaw, CARRY_Z, reach, 0.036, tol_finger=0.02, hold_steps=2)
+        yield from self._move_until(sx, sy, yaw, CARRY_Z, reach, 0.030, tol_finger=0.02, hold_steps=2)
         yield from self._move_until(sx, sy, yaw, CARRY_Z, 0.0, FINGER_OPEN, tol_finger=0.02, hold_steps=2)
 
     def press_latch(self) -> Generator[None, None, None]:

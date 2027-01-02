@@ -11,7 +11,7 @@ Hello Robot Stretch 3 opens a real-gravity hinged cargo hatch, loads six oddly s
 - Ability: Thinking ahead
 - Decision being tested: packing order in a tight grid (`pack_large_first` seats the `2x2`, `3x1`, and `2x1` pieces first so all 12 cells tile flat; `pack_small_first` places the three `1x1` pieces awkwardly first so the `2x2` `crab_pot` physically stacks above the rim)
 - Sub-goals and action kinds: 8 scored sub-goals per trial (`hatch_opened`, 6x `item_packed`, `hatch_latched`) and 4 non-grasp/place action kinds (`drive`, `open_hatch`, `close_hatch`, `press_latch`)
-- Changes to the rules of the game: `6x2` single-layer hold (`cell_m = 0.15 m`) instead of the game's `5x3` starter grid, physical top handle cleats on items, vaulted real-gravity hinged cargo hatch (`>= 70°` open, `<= 12°` closed before latching), spring-loaded brass hatch latch (`12 mm` press), and a `185.0 s` time limit measured from dev seeds `16-23`; see [RULES.md](RULES.md)
+- Changes to the rules of the game: `6x2` single-layer hold (`cell_m = 0.15 m`) instead of the game's `5x3` starter grid, physical top handle cleats on items, vaulted real-gravity hinged cargo hatch (`>= 70°` open, `<= 12°` closed before latching), spring-loaded brass hatch latch (`12 mm` press), and a `200.0 s` time limit measured from dev seeds `16-23`; see [RULES.md](RULES.md)
 
 ## Environment
 

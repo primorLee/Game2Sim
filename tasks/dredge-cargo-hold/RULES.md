@@ -18,7 +18,7 @@ No commercial game code, meshes, or textures are used.
 | Packing order determines whether all catch fits | Kept | `pack_large_first` fits flat; `pack_small_first` forces stacking |
 | Physical hinged trawler hatch opened before packing and closed before latching | Kept | Real-gravity vaulted lid (`hatch_hinge`, `>= 70°` open, `<= 12°` closed) |
 | `6x2` single-layer hold (`cell_m = 0.15 m`) instead of `5x3` | Changed | Lets all 3 robots reach south and north rows cleanly |
-| Physical top handle cleats (`+0.020..+0.064 m`) and `185.0 s` deadline | Changed | Overhead gripper clearance; `185.0 s` calibrated on dev seeds `16-23` |
+| Physical top handle cleats (`+0.020..+0.064 m`) and `200.0 s` deadline | Changed | Overhead gripper clearance; `200.0 s` calibrated on dev seeds `16-23` |
 | Item rotation, hull upgrades, wave roll, sanity/night timers, fish spoilage | Left out | Outside the single harbor packing puzzle |
 
 Counts: **4 kept, 2 changed, 1 left out**.
@@ -35,7 +35,7 @@ Counts: **4 kept, 2 changed, 1 left out**.
 | `latch_press_m` | — | 0.012 | m | own choice, downward spring travel on the brass hatch latch |
 | `flat_z_tol_m` | — | 0.018 | m | own choice, items resting >18 mm above flat deck height count as stacked over rim |
 | `settle_s` | — | 0.20 | s | own choice, settling dwell after releasing an item in the cargo hold |
-| `time_limit` | — | 185.0 | s | measured from dev seeds `16-23` (`1.5x` slowest win `123.21 s` = `184.82 s`, rounded up) |
+| `time_limit` | — | 200.0 | s | measured from dev seeds `16-23` (`1.5x` slowest win `130.89 s` = `196.34 s`, rounded up) |
 
 ## Items and footprints
 
