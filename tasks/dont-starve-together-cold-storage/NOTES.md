@@ -1,51 +1,42 @@
-# Examining the cold-storage task
+# Checking contact and allocation
 
 ## Reproduction
 
-Use the variables and installation in [the quick start](README.md#run-it). Run from the repository root. The trial program uses Isaac's AppFramework with its own PhysX and tensor extensions. The renderer runs in SimulationApp. The online client and offline replay both use the same supplied geometry. A renderer never supplies body poses to the dynamics solver.
-
-The recorded host used an AMD EPYC 9354. A fresh Kit process took about 11 wall seconds for seed 0 of `win` in a prepared installation with warm caches. That includes startup and excludes setup, rendering and encoding. The durations in the score table are simulated seconds. With `on_github` set to null a reviewer runs the full simulation manually. The rules and evidence tests run without Kit on plain Python 3.9 and 3.13.
+Begin with the Linux setup in [the README](README.md#run-it). One warm win including process launch took 26.35 wall seconds on the Xeon host. Concurrent work can affect this time. Use a fresh directory on a writable volume.
 
 ```bash
 OUT="$PWD/$T/recordings/check"
 mkdir -p "$OUT"
-G2S_RECORD="$OUT/official" "$I" "$PWD/$S/run_trials.py" "$PWD/$T" --replay
-python "$T/audit.py" --all --folder "$OUT/official"
-"$I" "$PWD/$T/play.py" win lose lose:ice_penalty shortcut --seed 0 --verbose
-"$I" "$PWD/$S/run_trials.py" "$PWD/$T" --try shortcut --off full_load --seeds 0-15
-"$I" "$PWD/$T/extras.py" run --folder "$OUT/extra"
-python "$T/extras.py" summarize --folder "$OUT/extra" --csv "$OUT/robustness.csv"
-"$I" "$PWD/$T/stress.py" --out "$OUT/stress" --start 100 --count 3
+python "$S/scan_layouts.py" "$T" --seeds 0-159
+G2S_RECORD="$OUT/first" "$I" "$PWD/$S/run_trials.py" "$PWD/$T" --replay
+G2S_RECORD="$OUT/second" "$I" "$PWD/$S/run_trials.py" "$PWD/$T" --replay
+python "$T/audit.py" --folder "$OUT/first" --all
+python "$T/repeat.py" "$OUT/first" "$OUT/second"
+"$I" "$PWD/$T/stress.py" --out "$OUT/stress" --start 100 --count 2
+"$I" "$PWD/$T/extras.py" "$OUT/extra"
+python "$T/extras.py" "$OUT/extra" --collect "$OUT/robustness.csv"
 ```
 
-Use an empty output directory. The included [state files](results/states/) cover all 16 winning episodes and all three other seed-0 conditions plus a separate slip test. Run `python "$T/audit.py"` with NumPy 1.26.4 to verify the embedded official trials. The complete [manifest](results/audit.json) covers all 64 primary episodes. The audit checks event values, trajectory evidence, metrics and bytes. To write fresh hashes after the numerical checks, add `--write "$OUT/audit.json"`. The checks still compare with the trial table and events. On a different platform report discrepancies, including the first divergent seed. The upstream `--replay --endings` option checks only outcomes when diagnosing drift.
+[Audit](results/audit.json) stores hashes for the 64 official recordings plus minima, medians and maxima across the wins. The smaller [shipped subset](results/states/) contains all 16 wins, the seed 12000 loss and matched control, and an independent slip recording. The default audit checks the 18 formal files. With `--all` it also reconstructs all plate assignments, recomputes the food clock and verifies equal physical measurements across all loss and rate-control pairs. The [repeat report](results/repeat.json) uses two passes on the same build and host. An exact digest is more restrictive than a matching verdict. Retain any discrepancies on another machine.
 
-## Cameras and video
+## Movement and evidence
 
-Use [demo.py](demo.py) as a complete client. Observation calls do not advance the simulation. The seed-0 online smoke test captured mast and wrist RGB at the same instant after homing, waited 0.1 s, read again and completed in 28.954 simulated seconds. That episode includes extra actions and is separate from the official trial. Players may react to each new observation. Treat arbitrary Python policies as trusted code or isolate them in a separate process. The callback provides no process isolation.
+[Motion](env/skills.py) uses a downward tool with opposing pads along y. `move_to(xyz, speed=.48, stop_n=None)` uses a quintic path with joint and Cartesian limits. Supply metres and m/s, with an optional summed fingertip guard in newtons. The controller checks inverse kinematics at waypoints. `grip(width, force=6, duration=.32)` requests 0–80 mm in metres with a force limit per finger up to 10 N. Zero width requests closure. `wait(seconds)` holds the joint targets. Joint torque caps from base to wrist are 87, 87, 87, 87, 12, 12, 12 N·m. Self-contact is enabled. The fixed gains, mounts and force thresholds are engineering assumptions.
 
-To rebuild a film, use Isaac's Python for capture and a separate environment with NumPy 1.26.4, Pillow 11.3.0, FFmpeg with libx264 and system DejaVu Sans and Mono for encoding. The camera scripts also use Pillow. Install it into the Isaac Python environment if absent. The included 1280×720 video samples measured states at 20 fps, with the terminal picture held for three seconds. The inset shows the wrist perspective. Frames are rendered from measured states after the run, without motion interpolation. Rendering and font rasterization can vary between machines.
+The station and mount frames coincide. The seven joints follow gravity-compensated drive targets. The fixed flange and counter cannot tip.
 
-```bash
-LOG="$PWD/$T/results/states/win-0.npz"
-"$I" "$PWD/$T/capture.py" "$LOG" --out "$OUT/frames" --movie --samples 4
-python "$T/movie.py" "$LOG" "$OUT/frames/win-0" "$OUT/win.mp4" --crf 21
-```
+A pick approaches the rack, descends, closes and lifts. A place approaches, lowers, opens, retracts and waits for settling. A press uses a 3.4 N guard and retracts. Opening requires opposing contact on the lid. The return pushes its handle with closed fingers and slows near the seat. The controller uses the public inventory, nominal cell centres and proprioception. Only the detector reads item positions and assigns events. The reference plan never snaps an object into place.
 
-## What the controller can do
+Each case weighs about 0.441 N. At a conservative assumed coefficient of 1.0, a static two-pad estimate with the 6 N limit gives 12 N of friction capacity before acceleration and torque effects. Contact is solved, so that estimate is only a bound. Pad, case, bench and lid coefficients are 1.1, 1.0, 0.64 and 0.92. The 20 g departure cap has a 400 N/m spring, 2 N·s/m damping, 52 mm diameter and 12 mm travel. The contact sensor sums norms of normal impulses divided by the physics step. The 32 mm handle and 38 mm cases fit between the same 80 mm open pads.
 
-[Motion](env/skills.py) accepts Cartesian targets in metres in the base frame. The tool points down with its fingers opposing along world y. `move_to(xyz, speed=.48, stop_n=None)` uses a quintic path and a constrained inverse-kinematics branch. Its optional guard stops on summed fingertip force and reports residual error. Targets outside the permitted workspace or joint limits raise an error. `grip(width, force=6, duration=.32)` requests a gap of 0–80 mm, with a positive limit up to 10 N per finger. Zero width requests closure. `wait(seconds)` maintains the drive targets. The four proximal joints are limited to 87 N·m, the other three to 12 N·m. Self-collision is enabled.
+For `numpy.load(path, allow_pickle=False)`, multiply `step` and `sample_step` by `dt_s`. `links`, `joints`, `velocity`, `target`, `food`, `motion`, `touch`, `support`, `stroke`, score and action index are sampled at 20 Hz and key events. Quaternions are xyzw. `samples` contains per-item xyz, upright cosine, speed, spin, three support loads and two finger loads at 100 Hz and switch edges. At the physics rate `button` gives stroke and force and `rail` gives displacement, both pad loads and width. Row zero follows the first substep. Poses are in metres and loads in N. `commands`, `report` and `disabled` are JSON.
 
-A pick approaches, descends, closes and lifts. A place approaches, lowers, opens, retracts and waits for settling. A press closes the hand, descends slowly with a 3.4 N guard and retracts. Neither opening the jaws nor invoking a macro earns credit. The detector checks lift, support, movement, stroke and release independently. The scripts know the nominal rack and tray centres, but receive only the inventory panel and the same motion API. No item pose is written during an episode.
+## Negative controls
 
-Use `numpy.load(path, allow_pickle=False)`. Multiply `step` and `sample_step` by 0.002 to obtain seconds. `links`, `joints`, `velocity`, `target`, `food`, `motion`, `touch`, `support`, `stroke` and the index into `commands` are sampled at 20 Hz and at detector events. Quaternions are xyzw. `samples` contains per-item xyz, upright cosine, speed, spin, three support forces and two fingertip forces at 100 Hz and switch checks. `button` stores stroke in metres and contact in N at 500 Hz, starting at the end of step one. `report` and `disabled` are JSON.
-
-## Additional checks
-
-- Run `python "$S/scan_layouts.py" "$T" --seeds 0-511` to regenerate [the layout scan](results/layouts.csv). It enumerates all ten choices of two salt positions. The tested layouts each have one viable pair at the watchdog time, with at least 0.1219 days to spare. This scan checks inventory and initial spacing. It makes no reachability claim. The 64 additional physical runs use the same generator.
-- [Stress tests](results/stress.json) on seeds 100–102 separate acquisition and retention. At 6 N per finger the case remains near 165 mm. Starting at 0.10 N fails to lift. Reducing the limit to 0.06 N after a good lift makes the case drop to 34 mm even with target width zero. A 58 mm offset misses the button. Pressing correctly with an empty tray is rejected. The `nothing` policy reaches the 75 s limit.
-- An early unguarded press bottomed out with a force spike. The final approach runs at 0.045 m/s with force feedback. The 16 wins show peak forces of 3.418–3.442 N, peak strokes of 9.035–9.094 mm and worst placement error of 3.94 mm. The [audit](audit.py) checks the switch trace and reconstructs the final assignment and game outcome.
-- The reference agent has a fixed fixture and text inventory. This benchmark does not establish food recognition, transport of soft objects, grasping of arbitrary shapes or transfer to physical hardware. No independent original-game or external reviewer result is claimed.
+- At normal force a lift holds. Starting at 0.10 N per finger fails. Lowering the limit to 0.06 N after acquisition drops a case without an opening request. See [stress results](results/stress.json), seeds 100 and 101.
+- A 58 mm offset misses the switch. A central press without opening and a press after opening without resealing both fail. An idle arm reaches the 75 s watchdog.
+- [Extra trials](results/robustness.csv) use seeds 13000–13119 for 120 new inventories, plus 16 swaps of percentages only, 16 omitted-load ablations and 32 repetitions of both allocation policies at a 1 ms step. The new inventories form 60 pairs. The 160 scanned layouts are a separate geometric and combinatorial check. The packed count tracks stable items and removes withdrawn credits. The revocations column counts each lost credit, even if an item settles again. Seed 13070 lost credit for meat at 33.110 s, 30 ms after first settling in cell 1 (zero-based). It qualified again at 33.300 s. Five items remained at departure.
+- Early closing motions hit the guide hard. We now slow the final approach and check loaded travel separately in each direction. On a previous build a final score could appear one frame late if release coincided with periodic capture. The fix replaces that sample on the same tick. Across the three robots 12 of 192 previous endings were affected. Regeneration preserved every event log and table outcome. During concurrent batches Kit can abort with a thread-local storage error. We resumed unfinished entries on the original seed schedule. CPU mode can log graphics or CUDA initialization warnings.
 
 ## Independent contact probe
 
@@ -64,25 +55,16 @@ python "$T/tests/contact_probe.py" newton "$OUT/newton.json"
 
 Both solvers repeat each condition twice at 2 ms and 1 ms. Newton's high-friction creep falls to 0.893 mm at 1 ms. The low-friction analytical result is 188.943 mm. The discrepancy in static contact is a reason to retain separate reports. Only PhysX runs a scored episode.
 
-## Matched inventory panels
+## Cameras and film
 
-At `d6715ee` the three six-day items and two ten-day items draw percentages from different ranges. The bands in [panels.py](panels.py) recover exactly the salt candidates in the first 4,096 integer seeds. This enumeration uses the scoring function on all ten allocations at 0 and 74.998 simulated seconds. For a fixed placement, the day-four margin is linear and decreases with packing time. The two endpoints therefore cover all permitted completion ticks. It is a check of the food clock only.
-
-The 32 pairs use seeds 0–15 and 7000–7015. The first 16 are the primary layouts and count again here as matched controls. Each pair keeps the same ordered percentages, positions and fixtures. For the alternate assignment swap the leftmost six-day item displaying 26–30% with the ten-day item displaying 22–24%. Only the reset provider is temporarily replaced, just while constructing the episode. It is restored before the first command and physics step. None of the three policies can see the assignment flag. They receive the normal inventory with names and readings. The band and lowest-percent selectors ignore names.
-
-Only one pair of rack positions is viable for each assignment. The two answers share one position and differ in the other. A deterministic selector of rack positions that sees only percentages gets identical input twice and cannot solve both. In the seed 0 swap, the 22% reading now denotes monster meat with 1.32 days left. The 28% reading now denotes pumpkin with 2.80 days left. Leaving the monster meat in ice gives a margin of −0.710056 days for the band policy. Its five deliveries and switch cycle still pass.
-
-All 192 trials use the same original pack, grasp and press routine in Isaac Sim 4.5.0 on a Xeon Platinum 8358P. The [collector](panels.py) calls [the independent inspector](audit.py) on each recording to recover the supported slots, arm release, switch travel and time of departure, and repeats the day-four calculation. `required` and `selected` name 1-based rack positions. `sha256` covers the state archive. `commands_sha256` includes timestamps. The day and band policies on the original assignments give 32 identical pairs of state archives. Across the label exchange, the band and the lowest-percent policies keep the same operations and parameters in all pairs. For each policy 28/32 command lists are byte-identical. In the other four only the last two command times change by one physics step (2 ms). The affected seeds are 1, 8, 7004 and 7005 for bands, and 4, 9, 11 and 7012 for lowest percentages. A different CPU may change low-order values. Compare placements and outcomes first.
-
-From the repository root with the same installation as the [quick start](README.md#run-it), select an unused data directory on a writable volume.
+Both [live interaction](demo.py) and [replay](capture.py) use the same Isaac RTX cameras, materials and poses in a separate display stage. Live observation was tested on seed 12000 with a 0.10 s extra wait. The run completed in 45.966 simulated seconds. The online callback is ordinary Python without process isolation. The main films use the elevated inventory view and wrist inset at 20 fps, 1280×720. The encoder holds the last state three seconds. Use Pillow in the simulator and NumPy, Pillow, system DejaVu fonts and FFmpeg with libx264 for the encoder.
 
 ```bash
-T=tasks/dont-starve-together-cold-storage
-I="$ISAAC_ROOT/python.sh"
-D="$PWD/$T/recordings/label-pairs"
-python -BS "$T/panels.py" check --task "$T"
-"$I" "$PWD/$T/panels.py" run --task "$PWD/$T" --folder "$D"
-python -B "$T/panels.py" collect --task "$T" --folder "$D" --csv "$D/panels.csv"
+for TAKE in win-12000 lose-12000 slip-100; do
+  LOG="$PWD/$T/results/states/$TAKE.npz"
+  "$I" "$PWD/$T/capture.py" "$LOG" --out "$OUT/frames" --movie --samples 4
+  python "$T/movie.py" "$LOG" "$OUT/frames/$TAKE" "$OUT/$TAKE.mp4" --crf 23
+done
 ```
 
-The unit tests include the 4,096-layout enumeration. The `check` command covers the 32 paired layouts. Parallel runs may use `--part K/N` with K from 1 to N. Collect after all workers print `PANELS_DONE`. These trials supplement the public comparison. Do not merge their rows into `results/trials.csv`.
+Press and slip are distinct tests. The food cases, switch and lid are rigid. Only the assembly pose is recorded for the lid. There is no wear, spoilage chemistry or refrigeration model.

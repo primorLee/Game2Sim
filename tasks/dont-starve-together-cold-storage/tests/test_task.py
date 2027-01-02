@@ -36,6 +36,43 @@ class Layout(unittest.TestCase):
                     self.assertNotIn(allocate(panel,True),pairs)
             self.assertFalse(describe(seed)['problems'])
 
+    def test_exchange_changes_both_answers_without_changing_readings(self):
+        card=json.loads((ROOT/"task.json").read_text())
+        for seed in list(range(0,1024,2))+card["seeds"][::2]:
+            a,b=r.layout(seed),r.layout(seed+1)
+            for field in ("positions","percent"):
+                self.assertEqual(list(a[field].values()),list(b[field].values()))
+            self.assertEqual(sum(x!=y for x,y in zip(a["percent"],b["percent"])),4)
+            choices=[]
+            for item in (a,b):
+                panel=tuple(item["percent"].items())
+                solution=viable(panel,r.WATCHDOG)
+                self.assertEqual(solution,[allocate(panel)])
+                self.assertNotEqual(allocate(panel,True),solution[0])
+                self.assertFalse(r.faults(item))
+                choices.append(solution[0])
+            self.assertTrue(choices[0].isdisjoint(choices[1]))
+
+    def test_faults_include_unsafe_resets(self):
+        scene=r.layout(12000)
+        name,other,*_=scene["positions"]
+        for modification,reason in (
+            ({name:(math.nan,0,0)},"invalid pose"),
+            ({name:(.312,-.238,.06)},"unsupported case"),
+            ({name:(.33,-.238,.034)},"outside grasp window"),
+            ({name:scene["positions"][other]},"overlapping reset"),
+        ):
+            changed=dict(scene,positions={**scene["positions"],**modification})
+            self.assertIn(reason,r.faults(changed))
+        self.assertIn("inventory mismatch",r.faults(dict(scene,percent={})))
+        for values,reason in (
+            ({name:101},"invalid percentage"),
+            (dict.fromkeys(r.FOOD,90),"expected one robust allocation"),
+            (dict(berries=22,meat=23,monster=80,carrot=30,pumpkin=32),"no decision conflict"),
+        ):
+            changed=dict(scene,percent={**scene["percent"],**values})
+            self.assertIn(reason,r.faults(changed))
+
     def test_twin_keeps_geometry_and_changes_answer(self):
         for seed in range(128):
             a,b=r.layout(seed),r.layout(seed,True)
@@ -157,15 +194,21 @@ class DataTest(unittest.TestCase):
 
     def test_failure_controls(self):
         rows=json.loads((ROOT/'results/stress.json').read_text())
-        self.assertEqual({p['case'] for p in rows},{'carry','weak','slip','center','offset','timeout'})
+        self.assertEqual({p['case'] for p in rows},{'carry','weak','slip','center','offset','timeout','unsealed'})
         for r0 in rows:
             case=r0['case']
             self.assertEqual('lift' in r0['events'],case in ('carry','slip'))
-            self.assertEqual('press' in r0['events'],case=='center')
+            self.assertEqual('press' in r0['events'],case in ('center','unsealed'))
             self.assertEqual(r0['terminal_height_mm']>120,case=='carry')
             if case=='slip':
                 self.assertGreater(r0['max_height_mm']-r0['terminal_height_mm'],110.)
+            if case=='unsealed':
+                self.assertIn('opened',r0['events'])
+                self.assertNotIn('sealed',r0['events'])
+                self.assertGreater(r0['final_lid_mm'],255.)
+                self.assertEqual(r0['end'],'open_box')
             if case=='center':
+                self.assertEqual(r0['end'],'open_box')
                 self.assertLess(r0['peak_normal_N'],5.)
                 self.assertGreater(r0['peak_button_mm'],7.)
             if case=='timeout':

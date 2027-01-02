@@ -2,10 +2,11 @@
   {
     "case": "carry",
     "seed": 100,
-    "item": "monster",
+    "item": "berries",
     "end": "stopped",
-    "max_height_mm": 165.948,
-    "terminal_height_mm": 165.039,
+    "max_height_mm": 165.947,
+    "terminal_height_mm": 165.044,
+    "final_lid_mm": -0.0,
     "peak_button_mm": 0.633,
     "peak_normal_N": 0.0,
     "events": [
@@ -17,10 +18,11 @@
   {
     "case": "weak",
     "seed": 100,
-    "item": "monster",
+    "item": "berries",
     "end": "stopped",
-    "max_height_mm": 34.012,
+    "max_height_mm": 34.009,
     "terminal_height_mm": 34.0,
+    "final_lid_mm": -0.0,
     "peak_button_mm": 0.633,
     "peak_normal_N": 0.0,
     "events": [
@@ -31,10 +33,11 @@
   {
     "case": "slip",
     "seed": 100,
-    "item": "monster",
+    "item": "berries",
     "end": "stopped",
-    "max_height_mm": 165.948,
+    "max_height_mm": 165.947,
     "terminal_height_mm": 34.0,
+    "final_lid_mm": -0.0,
     "peak_button_mm": 0.633,
     "peak_normal_N": 0.0,
     "events": [
@@ -46,40 +49,61 @@
   {
     "case": "center",
     "seed": 100,
-    "item": "monster",
-    "end": "incomplete_storage",
+    "item": "berries",
+    "end": "open_box",
     "max_height_mm": 34.0,
     "terminal_height_mm": 34.0,
+    "final_lid_mm": -0.0,
     "peak_button_mm": 9.043,
     "peak_normal_N": 3.422,
     "events": [
       "reset",
       "press",
       "release",
-      "incomplete_storage"
+      "open_box"
     ]
   },
   {
     "case": "offset",
     "seed": 100,
-    "item": "monster",
+    "item": "berries",
     "end": "stopped",
     "max_height_mm": 34.0,
     "terminal_height_mm": 34.0,
+    "final_lid_mm": -0.0,
     "peak_button_mm": 0.633,
     "peak_normal_N": 0.0,
     "events": [
       "reset",
       "stopped"
+    ]
+  },
+  {
+    "case": "unsealed",
+    "seed": 100,
+    "item": "berries",
+    "end": "open_box",
+    "max_height_mm": 34.0,
+    "terminal_height_mm": 34.0,
+    "final_lid_mm": 272.047,
+    "peak_button_mm": 9.04,
+    "peak_normal_N": 3.418,
+    "events": [
+      "reset",
+      "opened",
+      "press",
+      "release",
+      "open_box"
     ]
   },
   {
     "case": "carry",
     "seed": 101,
-    "item": "berries",
+    "item": "carrot",
     "end": "stopped",
-    "max_height_mm": 165.942,
-    "terminal_height_mm": 165.037,
+    "max_height_mm": 165.947,
+    "terminal_height_mm": 165.044,
+    "final_lid_mm": -0.0,
     "peak_button_mm": 0.633,
     "peak_normal_N": 0.0,
     "events": [
@@ -91,10 +115,11 @@
   {
     "case": "weak",
     "seed": 101,
-    "item": "berries",
+    "item": "carrot",
     "end": "stopped",
-    "max_height_mm": 34.006,
+    "max_height_mm": 34.009,
     "terminal_height_mm": 34.0,
+    "final_lid_mm": -0.0,
     "peak_button_mm": 0.633,
     "peak_normal_N": 0.0,
     "events": [
@@ -105,10 +130,11 @@
   {
     "case": "slip",
     "seed": 101,
-    "item": "berries",
+    "item": "carrot",
     "end": "stopped",
-    "max_height_mm": 165.942,
+    "max_height_mm": 165.947,
     "terminal_height_mm": 34.0,
+    "final_lid_mm": -0.0,
     "peak_button_mm": 0.633,
     "peak_normal_N": 0.0,
     "events": [
@@ -120,26 +146,28 @@
   {
     "case": "center",
     "seed": 101,
-    "item": "berries",
-    "end": "incomplete_storage",
+    "item": "carrot",
+    "end": "open_box",
     "max_height_mm": 34.0,
     "terminal_height_mm": 34.0,
+    "final_lid_mm": -0.0,
     "peak_button_mm": 9.043,
     "peak_normal_N": 3.422,
     "events": [
       "reset",
       "press",
       "release",
-      "incomplete_storage"
+      "open_box"
     ]
   },
   {
     "case": "offset",
     "seed": 101,
-    "item": "berries",
+    "item": "carrot",
     "end": "stopped",
     "max_height_mm": 34.0,
     "terminal_height_mm": 34.0,
+    "final_lid_mm": -0.0,
     "peak_button_mm": 0.633,
     "peak_normal_N": 0.0,
     "events": [
@@ -148,86 +176,31 @@
     ]
   },
   {
-    "case": "carry",
-    "seed": 102,
-    "item": "pumpkin",
-    "end": "stopped",
-    "max_height_mm": 165.94,
-    "terminal_height_mm": 165.036,
-    "peak_button_mm": 0.633,
-    "peak_normal_N": 0.0,
-    "events": [
-      "reset",
-      "lift",
-      "stopped"
-    ]
-  },
-  {
-    "case": "weak",
-    "seed": 102,
-    "item": "pumpkin",
-    "end": "stopped",
-    "max_height_mm": 34.006,
-    "terminal_height_mm": 34.0,
-    "peak_button_mm": 0.633,
-    "peak_normal_N": 0.0,
-    "events": [
-      "reset",
-      "stopped"
-    ]
-  },
-  {
-    "case": "slip",
-    "seed": 102,
-    "item": "pumpkin",
-    "end": "stopped",
-    "max_height_mm": 165.94,
-    "terminal_height_mm": 34.0,
-    "peak_button_mm": 0.633,
-    "peak_normal_N": 0.0,
-    "events": [
-      "reset",
-      "lift",
-      "stopped"
-    ]
-  },
-  {
-    "case": "center",
-    "seed": 102,
-    "item": "pumpkin",
-    "end": "incomplete_storage",
+    "case": "unsealed",
+    "seed": 101,
+    "item": "carrot",
+    "end": "open_box",
     "max_height_mm": 34.0,
     "terminal_height_mm": 34.0,
-    "peak_button_mm": 9.043,
-    "peak_normal_N": 3.422,
+    "final_lid_mm": 272.047,
+    "peak_button_mm": 9.04,
+    "peak_normal_N": 3.418,
     "events": [
       "reset",
+      "opened",
       "press",
       "release",
-      "incomplete_storage"
-    ]
-  },
-  {
-    "case": "offset",
-    "seed": 102,
-    "item": "pumpkin",
-    "end": "stopped",
-    "max_height_mm": 34.0,
-    "terminal_height_mm": 34.0,
-    "peak_button_mm": 0.633,
-    "peak_normal_N": 0.0,
-    "events": [
-      "reset",
-      "stopped"
+      "open_box"
     ]
   },
   {
     "case": "timeout",
     "seed": 100,
-    "item": "monster",
+    "item": "berries",
     "end": "safety_timeout",
     "max_height_mm": 34.0,
     "terminal_height_mm": 34.0,
+    "final_lid_mm": -0.0,
     "peak_button_mm": 0.633,
     "peak_normal_N": 0.0,
     "events": [

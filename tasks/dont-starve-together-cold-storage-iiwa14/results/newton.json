@@ -1,0 +1,75 @@
+{
+  "solver": "Newton 1.8.0 CPU XPBD, 8 iterations, Warp 1.19.0",
+  "mass_kg": 0.045,
+  "dimensions_m": [
+    0.042,
+    0.038,
+    0.048
+  ],
+  "duration": 0.5,
+  "repeats": 2,
+  "rows": [
+    {
+      "case": "drop",
+      "dt": 0.002,
+      "mu": 1.0,
+      "slope_deg": 0.0,
+      "ideal_x_mm": 0.0,
+      "x_mm": 0.0,
+      "z_mm": 23.99456,
+      "repeat_max_mm": 0.0,
+      "fall_100ms_mm": 50.03099
+    },
+    {
+      "case": "grip",
+      "dt": 0.002,
+      "mu": 1.0,
+      "slope_deg": 20.0,
+      "ideal_x_mm": 0.0,
+      "x_mm": 1.78782,
+      "z_mm": 23.99489,
+      "repeat_max_mm": 0.0
+    },
+    {
+      "case": "slide",
+      "dt": 0.002,
+      "mu": 0.2,
+      "slope_deg": 20.0,
+      "ideal_x_mm": 188.94259,
+      "x_mm": 189.70372,
+      "z_mm": 23.99489,
+      "repeat_max_mm": 0.0
+    },
+    {
+      "case": "drop",
+      "dt": 0.001,
+      "mu": 1.0,
+      "slope_deg": 0.0,
+      "ideal_x_mm": 0.0,
+      "x_mm": 0.0,
+      "z_mm": 23.99864,
+      "repeat_max_mm": 0.0,
+      "fall_100ms_mm": 49.54047
+    },
+    {
+      "case": "grip",
+      "dt": 0.001,
+      "mu": 1.0,
+      "slope_deg": 20.0,
+      "ideal_x_mm": 0.0,
+      "x_mm": 0.89337,
+      "z_mm": 23.99872,
+      "repeat_max_mm": 0.0
+    },
+    {
+      "case": "slide",
+      "dt": 0.001,
+      "mu": 0.2,
+      "slope_deg": 20.0,
+      "ideal_x_mm": 188.94259,
+      "x_mm": 189.32243,
+      "z_mm": 23.99872,
+      "repeat_max_mm": 0.0
+    }
+  ]
+}
