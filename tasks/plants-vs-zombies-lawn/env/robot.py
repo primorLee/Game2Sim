@@ -6,8 +6,6 @@ far the hand opens, and how stiff the grip is. The task folders of the other rob
 in this file, in env/assets.json, in task.json, and in the pages that name the robot (see RULES.md).
 """
 
-import numpy as np
-
 NAME = "Franka Emika Panda with the Franka Hand"
 SHORT = "Panda"
 FOLDERS = ["franka_emika_panda"]          # the folders of MuJoCo Menagerie that env/fetch_assets.py downloads
@@ -25,8 +23,8 @@ FINGER_START = [0.04, 0.04]                # open, at the start of a trial
 HAND = "arm/hand"                          # the body whose frame points along the fingers (z) and their opening (y)
 LEFT, RIGHT = "arm/left_finger", "arm/right_finger"
 PAD_BODIES = [LEFT, RIGHT]                 # the bodies whose contact geoms get stiff, rough pads
-TCP = np.array([0.0, 0.0, 0.1034])         # the point between the finger pads, in the frame of HAND
-HOME = np.array([0.0, -0.6, 0.0, -2.3, 0.0, 1.75, 0.785])   # the carrying pose of the arm (own choice)
+TCP = (0.0, 0.0, 0.1034)         # the point between the finger pads, in the frame of HAND
+HOME = (0.0, -0.6, 0.0, -2.3, 0.0, 1.75, 0.785)   # the carrying pose of the arm (own choice)
 WRIST_FROM = -2.2                          # rad: the last joint can turn the hand from this far off straight, up to 2 pi more
 
 GRIP_OPEN, GRIP_CLOSED = 255.0, 0.0        # commands of the gripper actuator
