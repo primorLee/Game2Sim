@@ -87,7 +87,7 @@ Pictures need a graphics card. The first one in a trial takes about 20 s, becaus
 <!-- results -->
 <!-- /results -->
 
-- How they ended: ENDINGS
+- How they ended: the losing plan died of thirst 8 times and of hunger 8 times, after 396 s on average, because the shark took the purifier or the grill. With a loose plate, the shortcut survived the days in which the shark first took a foundation that is not needed, always with fewer points than the winning plan
 - Videos: not uploaded yet
 - What was checked in the original game, and what only in simulation: nothing was played in the original game for this task. All results come from the simulation, with plans that we wrote. No learned policy and no real robot was tested
 - Checks that do not pass or do not apply, and why: none
