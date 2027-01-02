@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
-SEEDS = range(16)
+SEEDS = json.loads((ROOT / "task.json").read_text())["seeds"]
 
 
 def require(condition, message):
@@ -56,7 +56,7 @@ def verify(folder, all_cases):
         for case, stem in CASES.items():
             if not all_cases and not (
                 case == "win"
-                or (seed == 0 and case in ("lose", "lose_rule_off"))
+                or (seed == SEEDS[0] and case in ("lose", "lose_rule_off"))
                 or (folder / f"{stem}-{seed}.npz").is_file()
             ):
                 continue
@@ -185,6 +185,7 @@ def inspect(d, r, case):
             "reserve integration",
         )
     require(abs(r["source_score"] - reserve) < 0.00051, "HUD reserve")
+    require(d["benchmark_score"][-1]==r["benchmark_score"],"recorded score")
     touched = set()
     pushes = []
     feet = {"left_ankle_roll_link", "right_ankle_roll_link"}

@@ -1,0 +1,24 @@
+# Asset inventory
+
+| File or folder | Source and terms | Changes and use |
+|---|---|---|
+| `assets/panda.json.gz`, `assets/arm.usdc.gz`, `assets/wrist.usdc.gz` | [Franka Emika Panda in MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/franka_emika_panda), [Apache-2.0 notice](assets/PANDA-LICENSE.txt) | Stored fixed frames, masses, inertia, limits and collision shapes in a compact parameter file. Converted display meshes into two USD layers split along the kinematic chain, in local link frames. Preserved notices apply to the modified model |
+| `assets/carrier.usdc`, `assets/build_carrier.py`, `assets/RIDGEBACK-LICENSE.txt` | [Clearpath Ridgeback description](https://github.com/ridgeback/ridgeback/tree/7f2489993f1369906e808402e8f45e4c2aebf5b3/ridgeback_description), [BSD-3-Clause notice](assets/RIDGEBACK-LICENSE.txt). Original Blender meshes under Apache-2.0 | Chassis dimensions, wheel stations, mass properties and radius informed a reduced contact model. Added the arm mount and visual roller assemblies. No Clearpath meshes included |
+| `assets/roof.usdc`, `assets/textures/`, `assets/build_roof.py` | Original Blender geometry and materials for this task, proposed under Apache-2.0 | Procedurally textured service roof, skyline, light fixtures, protective rails, marked bay, treads, sliding push faces, hinges and booms. Visual geometry is separate from [collision geometry](env/course.py) |
+| `results/media/` | Rendered by this task in Isaac RTX from the trial states. Original camera work, HUD and lighting. The robot retains the source notices | JPEG views and silent H.264 videos. [DejaVu](https://dejavu-fonts.github.io/License.html) is used for captions. No font files are included |
+| `results/states/`, `results/traces/`, `results/` | Measurements, events, score tables and audits produced by this implementation | Raw contact windows include paired, non-scoring runs with one selected obstacle disabled. Read NPZ recordings with pickle disabled |
+| `env/`, `policies/`, `tests/` and top-level scripts | Original task implementation proposed under the repository's Apache-2.0 license | The project supplies no copy of Isaac Sim or its extensions |
+
+All scenery is original. There are no game meshes, screenshots, voices, music, maps or source files in this folder. Obtain [Isaac Sim 4.5.0](https://docs.isaacsim.omniverse.nvidia.com/4.5.0/installation/install_workstation.html) separately under NVIDIA's license. The simulator loads the prepared data directly. Conversion tools are optional and run outside the scoring process.
+
+## Optional conversion
+
+A clean checkout already contains the display layers, textures and physical parameters. To inspect the conversion in a separate checkout, put the directories above from [Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a) under `$SRC`. Use MuJoCo 3.5.0 as an XML reader with NumPy, SciPy and usd-core 25.5.1. The assets intended for Blender were authored in 4.5.3. Run the following from the repository root with `T` set as in the README.
+
+```bash
+python "$T/assets/build_panda.py" "$SRC/franka_emika_panda"
+blender --background --factory-startup --python "$T/assets/build_carrier.py"
+blender --background --factory-startup --python "$T/assets/build_roof.py"
+```
+
+The two Panda display layers are supplied as finished meshes. Rebuilding these inputs is optional. Changing a physical input calls for new measurements. All dynamics in the table are computed by PhysX.

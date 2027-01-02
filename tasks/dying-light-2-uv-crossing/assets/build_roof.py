@@ -329,21 +329,118 @@ for s in [-1,1]:
         rod((x,4.83*s,-1.2),(x,4.83*s,4.62),.091,'iron',16)
         box(x,4.7*s,3.71,.13,1.21,.186,'primer',.009)
 
-for (group,c,r),(verts,faces) in geometry.items():
-    mesh=bpy.data.meshes.new('geo')
-    mesh.from_pydata(verts,[],faces)
-    mesh.update()
-    obj=bpy.data.objects.new(c+'_finish',mesh)
-    scene.collection.objects.link(obj)
-    obj.parent=parents[group]
-    obj.data.materials.append(colors[c])
-    if r:
-        bevel=obj.modifiers.new('Fillet','BEVEL')
-        bevel.width=r
-        bevel.segments=2
-        bevel.harden_normals=True
-        obj.modifiers.new('Normals','WEIGHTED_NORMAL')
-out=Path(__file__).resolve().parent/'roof.usdc'
-bpy.ops.wm.usd_export(filepath=str(out),export_animation=False,export_materials=True,
-                      generate_preview_surface=True,export_textures=False,root_prim_path='/Bridge')
-print(out,len(scene.objects),out.stat().st_size)
+
+# Galvanised deck and abraded construction materials. Tile in world metres.
+def weather(name, c, style="grain", N=256):
+    import numpy as np
+    import zlib
+    import struct
+
+    seed = sum((i + 1) * ord(a) for i, a in enumerate(name))
+    rng = np.random.default_rng(seed)
+
+    def lattice(nx, ny):
+        p = rng.uniform(-1.0, 1.0, (ny, nx))
+        x, y = np.meshgrid(np.arange(N) * nx / N, np.arange(N) * ny / N)
+        u = x.astype(int)
+        v = y.astype(int)
+        tx = x - u
+        ty = y - v
+        tx *= tx * (3 - 2 * tx)
+        ty *= ty * (3 - 2 * ty)
+        lo = p[v, u] * (1.0 - tx) + p[v, (u + 1) % nx] * tx
+        hi = p[(v + 1) % ny, u] * (1.0 - tx) + p[(v + 1) % ny, (u + 1) % nx] * tx
+        return lo * (1.0 - ty) + hi * ty
+
+    macro = lattice(4, 4) * 0.53 + lattice(12, 12) * 0.27 + lattice(34, 34) * 0.16
+    grain = rng.normal(0, 1, (N, N))
+    if style == "deck":
+        k=.88+.34*macro+.12*lattice(128,128)+.10*grain
+        u,v=np.meshgrid(np.arange(N),np.arange(N))
+        k[(u+2*v)%23<2]*=1.12
+        k[rng.uniform(0,1,(N,N))>.975]*=.66
+    elif style == "steel":
+        k = 0.80 + 0.14 * macro + 0.15 * lattice(9, 265) + 0.045 * grain
+        k[rng.uniform(0, 1, (N, N)) > 0.997] *= 0.30
+    else:
+        k = 0.91 + 0.35 * macro + 0.15 * lattice(88, 88) + 0.115 * grain
+        k[rng.uniform(0, 1, (N, N)) > 0.99] *= 0.48
+    rgb = np.clip(k[:, :, None] * np.array(c)[None, None, :], 0.001, 1.0)
+    rgb = np.where(rgb < 0.0031308, 12.92 * rgb, 1.055 * rgb ** (1 / 2.4) - 0.055)
+    image = (rgb * 255 + 0.5).astype("u1")
+
+    def chunk(tag, buf):
+        return (
+            struct.pack(">I", len(buf))
+            + tag
+            + buf
+            + struct.pack(">I", zlib.crc32(tag + buf))
+        )
+
+    folder = Path(__file__).resolve().parent / "textures"
+    folder.mkdir(exist_ok=True)
+    target = folder / (name + ".png")
+    target.write_bytes(
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", struct.pack(">IIBBBBB", N, N, 8, 2, 0, 0, 0))
+        + chunk(
+            b"IDAT", zlib.compress(b"".join(b"\0" + row.tobytes() for row in image), 8)
+        )
+        + chunk(b"IEND", b"")
+    )
+    m = colors[name]
+    nodes = m.node_tree.nodes
+    tex = nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(str(target))
+    m.node_tree.links.new(
+        tex.outputs["Color"], nodes.get("Principled BSDF").inputs["Base Color"]
+    )
+
+scale={"cold":.82,"slate":.73,"tarmac":1.22,"concrete":1.81,"iron":.38,
+       "silver":.32,"plaster":1.21,"teal":.83,"corn":.69,"shadow":1.64}
+for code in scale:
+    hue=tuple(colors[code].diffuse_color[:3])
+    style=("deck" if code in ("slate","cold") else
+           "steel" if code in ("iron","silver") else "grain")
+    weather(code,hue,style)
+def save_scene(filename, root, scale, smooth=()):
+    for (group, c, r), (verts, faces) in geometry.items():
+        mesh = bpy.data.meshes.new(group + "Geo")
+        mesh.from_pydata(verts, [], faces)
+        mesh.update()
+        if c in scale:
+            uv = mesh.uv_layers.new(name="st")
+            w = scale[c]
+            for f in mesh.polygons:
+                n = f.normal
+                i, j = max(
+                    ((1, 2), (0, 2), (0, 1)), key=lambda p: abs(n[3 - p[0] - p[1]])
+                )
+                for k in f.loop_indices:
+                    co = mesh.vertices[mesh.loops[k].vertex_index].co
+                    uv.data[k].uv = (co[i] / w, co[j] / w)
+        if group in smooth:
+            for face in mesh.polygons:
+                face.use_smooth = True
+        obj = bpy.data.objects.new(c + "_finish", mesh)
+        scene.collection.objects.link(obj)
+        obj.parent = parents[group]
+        obj.data.materials.append(colors[c])
+        if r:
+            bevel = obj.modifiers.new("Fillet", "BEVEL")
+            bevel.width = r
+            bevel.segments = 2
+            bevel.harden_normals = True
+            obj.modifiers.new("Normals", "WEIGHTED_NORMAL")
+    out = Path(__file__).resolve().parent / filename
+    bpy.ops.wm.usd_export(
+        filepath=str(out),
+        export_animation=False,
+        export_materials=True,
+        generate_preview_surface=True,
+        export_textures=False,
+        relative_paths=True,
+        root_prim_path="/" + root,
+    )
+    print("BLENDER_ASSET", out, len(scene.objects), out.stat().st_size)
+save_scene('roof.usdc','Bridge',scale)

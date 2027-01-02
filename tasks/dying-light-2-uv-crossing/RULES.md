@@ -13,6 +13,29 @@ The reference is the decision to spend limited time outside UV at night. [Gamepr
 
 ## Kept, changed, left out
 
+The two guides above cover the night mechanic. Reference scope is an outdoor trip between safety and a UV refuge. No guide specifies this invented maintenance deck. The last column identifies the implementation or the omission.
+
+| Element | Status | In the task |
+|---|---|---|
+| Night street and roof traversal | Kept | A dark rooftop trip under a visible skyline |
+| Immunity as time left | Kept | Seconds on the player HUD |
+| Darkness consumes immunity | Kept | Exposure advances with simulation time |
+| A finite reserve | Kept | Recovery stops at capacity |
+| Restoring immunity in UV | Kept | Enter a violet pool to recharge |
+| Taking a longer route for safety | Kept | Leaving the centreline costs walking or driving distance |
+| Health after depletion | Kept | Damage starts when the reserve runs out |
+| Death from continuous exposure | Kept | Zero health ends the attempt |
+| Capacity, refill and damage rates | Changed | Fixed at the values above for all three models |
+| Map, route and traversal | Changed | A single deck replaces the open city and parkour |
+| Required obstacles | Changed | Two loaded treads and two hand-operated gates |
+| Finish and points | Changed | A supported stop at a shelter line plus a 100-point diagnostic |
+| Consumable immunity boosters | Left out | No inventory |
+| Progression and inhibitors | Left out | No level or upgrades |
+| Infected and combat | Left out | No enemies |
+| Daylight and interior hazards | Left out | No daybreak or chemical zones |
+
+Eight kept, four changed and four left out. The clock models one resource decision. The layout, fixtures and point scale are original to this benchmark. A verified match to a named mission remains open.
+
 The scene, course dimensions, scoring thresholds and all numeric timer constants are benchmark choices. The level keeps the night travel decision and UV recovery. It uses a flat maintenance roof with rails. Climbing, jumps, enemies, progression, consumables, chemicals, combat and daylight are outside this task. The highlighted area is a game zone. Its radius comes from the same map as the detector. RTX brightness has no effect on the clock.
 
 The winning and losing plans share their gait, motor limits, departure, intermediate forward targets, speeds, dwell and brake. Only the first lateral waypoint differs. `win` aims at the marked bay while `lose` stays on the centreline. Both request 1.55 s of dwell, rounded to 50 Hz ticks. `dark_decay` off suspends reserve and health loss in darkness. The shortcut stays off centre to pass beside the second plate, slows to recover the centreline, pushes both gates and stops. `second_plate` off waives that one requirement. This separate control leaves the first plate and both gates active. The `sprint` control skips the initial wait and the UV dwell and requests 1 m/s on open stretches. The `bump` control runs the detour with the deliberate reach and hand opening disabled. Neither control can override the contact detector.

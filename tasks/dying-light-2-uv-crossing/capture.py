@@ -8,6 +8,15 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 
+def kit_args():
+    # An optional user-owned cache for read-only container installations.
+    import os
+    root=os.environ.get("G2S_KIT_CACHE")
+    return [] if not root else ["--portable-root",root,
+                      "--/plugins/carb.tasking.plugin/threadCount=12",
+                      "--/plugins/omni.tbb.globalcontrol/maxThreadCount=12"]
+
+
 def launch():
     from isaacsim import SimulationApp
 
@@ -19,7 +28,7 @@ def launch():
             width=1280,
             height=720,
             active_gpu=0,
-            physics_gpu=0,
+            physics_gpu=0,extra_args=kit_args(),
         )
     )
 

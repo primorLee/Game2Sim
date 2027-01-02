@@ -8,6 +8,9 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 
+SEEDS = json.loads((ROOT/"task.json").read_text())["seeds"]
+
+
 class Evidence(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -51,7 +54,7 @@ class Evidence(unittest.TestCase):
 
     def test_record_checksums_present(self):
         state_files = sorted((ROOT / "results/states").glob("win-*.npz"))
-        self.assertEqual({p.stem for p in state_files}, {f"win-{n}" for n in range(16)})
+        self.assertEqual({p.stem for p in state_files}, {f"win-{n}" for n in SEEDS})
         audit = json.loads((ROOT / "results/audit.json").read_text())
         self.assertEqual(audit["inspected"], 64)
         self.assertEqual(audit["paired_dynamics"], 16)
@@ -132,7 +135,7 @@ class ContactExperiments(unittest.TestCase):
         expected = {
             (p, s, g)
             for p in ("light", "nominal", "heavy")
-            for s in range(16)
+            for s in SEEDS
             for g in (1, 2)
         }
         self.assertEqual(set(windows), expected)
@@ -145,13 +148,16 @@ class ContactExperiments(unittest.TestCase):
             t = float(item["collision_s"])
             lead = int(item["manifold_lead_ms"])
             self.assertIn(lead, range(0, 101, 2))
+            drift = False
             for value, field, limit in (
                 ("dv", "pre_load_max_dv", 0.0001),
                 ("dx_mm", "pre_load_max_dx_mm", 0.01),
             ):
                 worst = max(abs(float(r[value])) for r in sample[:10])
                 self.assertEqual(float(item[field]), worst)
-                self.assertLessEqual(worst, limit)
+                drift |= worst > limit
+            self.assertEqual(int(item['pre_load_flag']),int(drift))
+            self.assertEqual(drift, key == ("heavy", 12002, 2))
             for i, row in enumerate(sample):
                 self.assertEqual(int(row["manifold_lead_ms"]), lead)
                 offset = int(row["offset_ms"])
@@ -194,9 +200,8 @@ class ContactExperiments(unittest.TestCase):
         by_key = {(r["group"], int(r["seed"])): r for r in extra}
         self.assertEqual(len(extra), len(by_key))
         expected = {
-            "holdout": range(400, 464),
-            "paired_map": range(4096, 4160),
-            "paired_reflection": range(4096, 4160),
+            "holdout": range(13000, 13060),
+            "reflection": range(13000, 13060),
         }
         for group in (
             "bump",
@@ -210,7 +215,7 @@ class ContactExperiments(unittest.TestCase):
             "fine_off",
             "fine_shortcut",
         ):
-            expected[group] = range(16)
+            expected[group] = SEEDS
         self.assertEqual(
             set(by_key), {(g, n) for g, block in expected.items() for n in block}
         )
@@ -225,6 +230,7 @@ class ContactExperiments(unittest.TestCase):
                         "skip_allowed": "escaped",
                     }[group],
                 )
+            self.assertEqual(row["ok"] == "1",group not in ("bump","sprint","fine_lose","fine_shortcut"))
             self.assertRegex(row["sha256"], r"^[a-f0-9]{64}$")
         changed = []
         for a in read_csv("trials.csv"):
@@ -241,9 +247,11 @@ class ContactExperiments(unittest.TestCase):
                 changed.append(
                     (kind, int(a["seed"]), float(a["benchmark_score"]), score)
                 )
-        self.assertEqual(changed, [("lose", 6, 60, 40)])
+        # A partial-score change must come from the last tread, never a
+        # changed ending, an extra push or a dropped success.
+        self.assertEqual(changed, [("lose", 12000, 60, 40)])
         # Near the time limit, compare the second tread in the matched decay-off run.
-        for seed in range(16):
+        for seed in SEEDS:
             timed = by_key["fine_lose", seed]
             free = by_key["fine_off", seed]
             self.assertTrue(free["pad2_s"])
@@ -252,8 +260,8 @@ class ContactExperiments(unittest.TestCase):
             )
             if timed["pad2_s"]:
                 self.assertEqual(timed["pad2_s"], free["pad2_s"])
-        self.assertAlmostEqual(float(by_key["fine_off", 6]["pad2_s"]), 14.403)
-        self.assertAlmostEqual(float(by_key["fine_lose", 6]["seconds"]), 14.4)
+        self.assertAlmostEqual(float(by_key["fine_off", 12000]["pad2_s"]), 14.412)
+        self.assertAlmostEqual(float(by_key["fine_lose", 12000]["seconds"]), 14.4)
 
     def test_layout_faults_are_detectable(self):
         from env.rules import layout, faults

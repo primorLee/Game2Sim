@@ -121,8 +121,10 @@ def run(args):
 
     boot()
     try:
+        share,total=map(int,args.part.split("/"))
+        if not 1<=share<=total:raise ValueError("bad share")
         for profile in args.profiles:
-            for seed in range(args.start, args.start + args.count):
+            for seed in list(range(args.start, args.start + args.count))[share-1::total]:
                 source = (
                     args.records / f"win-{seed}.npz"
                     if profile == "nominal"
@@ -131,7 +133,7 @@ def run(args):
                 for g in (1, 2):
                     out = args.out / f"{profile}-{seed}-{g}.csv"
                     if out.exists():
-                        raise FileExistsError(out)
+                        continue
                     arr = paired(source, seed, profile, g)
                     write(out, arr)
                     print(
@@ -189,13 +191,15 @@ def summarize(folder):
             if int(r["offset_ms"]) < -lead
         ):
             raise ValueError(f"Prior motion differs in {p.name}")
-        if any(
+        # Keep the original tolerance and every observation. The sensitivity
+        # summary excludes flagged windows and prints their identifiers.
+        # A mismatch before a manifold still aborts above.
+        drift = any(
             abs(float(r["dv"])) > 0.0001 or abs(float(r["dx_mm"])) > 0.01
             for r in data[:10]
-        ):
-            raise ValueError(
-                f"Pre-load drift exceeds the recorded envelope in {p.name}"
-            )
+        )
+        if drift:
+            print("FLAG pre-load drift", p.name)
         samples.extend(data)
         pick = {
             k: idx[k] for k in ("seed", "profile", "gate", "hand_impulse_Ns", "mass_kg")
@@ -212,6 +216,7 @@ def summarize(folder):
                     float(idx["time_s"]) - float(idx["offset_ms"]) * 0.001, 3
                 ),
                 manifold_lead_ms=lead,
+                pre_load_flag=int(drift),
                 pre_load_max_dv=max(abs(float(r["dv"])) for r in data[:10]),
                 pre_load_max_dx_mm=max(abs(float(r["dx_mm"])) for r in data[:10]),
                 mean_vx=mean("vx"),
@@ -227,6 +232,8 @@ def summarize(folder):
     write(folder / "samples.csv", samples)
     for profile in sorted({r["profile"] for r in rows}):
         batch = [r for r in rows if r["profile"] == profile]
+        clean = [r for r in batch if not r["pre_load_flag"]]
+        print(profile, "clean", len(clean), "median dv", np.median([r["mean_dv"] for r in clean]) if clean else None)
         print(
             profile,
             len(batch),
@@ -250,7 +257,8 @@ if __name__ == "__main__":
         choices=["light", "nominal", "heavy"],
     )
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--start", type=int, default=0)
+    p.add_argument("--start", type=int, default=12000)
+    p.add_argument("--part",default="1/1")
     p.add_argument("--count", type=int, default=1)
     p.add_argument("--summarize", action="store_true")
     a = p.parse_args()

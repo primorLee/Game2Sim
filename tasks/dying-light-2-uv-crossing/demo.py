@@ -30,7 +30,7 @@ def agent(observe, body, beacons):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--out", type=Path, default=Path("rendered/demo"))
-    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--seed", type=int, default=12000)
     opts = p.parse_args()
     out = opts.out
     out.mkdir(exist_ok=True, parents=True)

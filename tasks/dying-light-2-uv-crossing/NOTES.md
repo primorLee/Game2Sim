@@ -1,47 +1,36 @@
-# Replaying the rooftop crossing
+# Reproduction and physical controls
 
-## Reproduction
+## Repeat the measurements
 
-Use the variables and installation in [the quick start](README.md#run-it). Start at the Game2Sim repository root. Allow a warm Isaac Sim installation, driver 570.133.07, an RTX 4090 and the bundled Python 3.10. The corrected runs used PhysX CPU TGS on an Intel Xeon Platinum 8358P. The headless runner loads AppFramework, PhysX and tensor extensions. The online client and offline renderer use SimulationApp and the same USD assets. Offline rendering never supplies motion or poses to a scoring run.
-
-Run the following on a writable data volume. Choose a new output directory for each complete pass. The optional sweeps produce hundreds of megabytes. The checkout includes 19 state recordings and all 64 official traces. No remote recordings are needed.
+Follow [setup](README.md#run-it) first. The warm one-seed win took 20.43 wall seconds on the machine above, including process startup. This is one observation on that setup. Use a fresh output folder for each pass. The packaged 18 recordings cover 16 wins, a loss and the matching rule-off run. The full audit inspects all 64. The CSV records the code version used for measurements. Only the environment, policies and relevant task settings enter the runner’s code digest.
 
 ```bash
 OUT="$PWD/$T/recordings/check"
 mkdir -p "$OUT"
 G2S_RECORD="$OUT/official" "$I" "$PWD/$S/run_trials.py" "$PWD/$T" --replay
 python "$T/audit.py" --all --folder "$OUT/official"
-"$I" "$PWD/$S/run_trials.py" "$PWD/$T" --try shortcut --off second_plate --seeds 0-15
-"$I" "$PWD/$S/run_trials.py" "$PWD/$T" --try bump --seeds 0
-"$I" "$PWD/$T/stress.py" --out "$OUT/stress"
+python "$S/scan_layouts.py" "$T" --seeds 0-159
+"$I" "$PWD/$S/run_trials.py" "$PWD/$T" --try shortcut --off second_plate --seeds 12000-12015
 "$I" "$PWD/$T/extras.py" run --folder "$OUT/extra"
 python "$T/extras.py" summarize --folder "$OUT/extra" --csv "$OUT/robustness.csv"
-"$I" "$PWD/$T/response.py" --records "$OUT/official" --extra "$OUT/extra" \
-    --profiles nominal light heavy --count 16 --out "$OUT/pairs"
+"$I" "$PWD/$T/response.py" --records "$OUT/official" --extra "$OUT/extra" --profiles nominal light heavy --count 16 --out "$OUT/pairs"
 python "$T/response.py" --summarize --out "$OUT/pairs"
+"$I" "$PWD/$T/choice.py" "$OUT/budget"
+python "$T/choice.py" "$OUT/budget" --collect "$OUT/choice.csv"
+"$I" "$PWD/$T/stress.py" --out "$OUT/stress"
 ```
 
-The first command replays the four declared conditions. For a short motor comparison, run just `"$I" "$PWD/$T/response.py" --out "$OUT/quick"` followed by `python "$T/response.py" --summarize --out "$OUT/quick"`. This uses the included seed-0 state for both gates. The full sweep writes `summary.csv` and `samples.csv` for comparison with [the 96 summaries](results/response.csv) and [their time series](results/response_samples.csv).
+For a second pass, change the recording directory to `$OUT/repeat` when replaying. Compare with `python "$T/repeat.py" "$OUT/official" "$OUT/repeat"`.
 
-The default `audit.py` verifies the included states against the [manifest](results/audit.json), including all 16 wins and three seed-0 controls. It reconstructs hand and plate credit, samples, scores and the clock from measurements. The full audit checks all seeds, including exact comparisons between the losing plan and its rule-off control up to exhaustion. Add `--write "$OUT/audit.json"` to record hashes after the numerical checks. The public table and event checks still run. Report the first mismatch if a platform changes the trajectory. The upstream `--replay --endings` option isolates changes of outcome. With `on_github` set to null an equipped reviewer must repeat the physical tests.
+The default audit requires NumPy and verifies the shipped subset. It reconstructs the detector outcomes, clock and stop from physical samples, and checks each recording against its trace and digest. Full mode expects this build for byte comparison. Keep any new-platform mismatch, then compare the endpoint and contact logs before interpreting it. We repeated the complete official table in independent processes on the same host. See [the comparison](results/repeat.json). This is one software and CPU stack.
 
-## What slows the robot down?
+## What does the barrier change?
 
-The feedback policy reduces requested speed to 0.08 m/s for up to seven control ticks when hand load first exceeds 0.25 N. That intervention and ordinary footfall both affect the speed trace. A before-and-after graph alone cannot identify obstacle resistance.
+The controller itself slows to 0.08 m/s for up to seven ticks when load first exceeds 0.25 N. Velocity before contact and velocity after it would mix commanded braking with resistance.
 
-[response.py](response.py) replays the recorded 50 Hz gait outputs, arm requests and hand commands. Just before the 20 ms control interval containing the first recorded contact pair, it turns off collision on the selected boom and its face only. The run must record no contact with either disabled shape. The previous gate stays active when testing the second. Joint feedback, the 500 Hz torque loop, gravity and floor contacts remain enabled. Every 50 Hz sample before that interval must match torso pose, velocity, joint positions and joint velocities exactly. The replay keeps the motor requests fixed while feedback torques can change. These diagnostic replays cannot earn points.
+[response.py](response.py) replays the same 50 Hz gait outputs, arm requests and hand commands. At the last control boundary before the first reported contact pair, collision with the selected beam and face alone is disabled in the comparison run. The previous gate remains live. Gravity, ground contact and joint PD feedback stay active. Commands are matched, realized torques may differ. Each pre-intervention pose, velocity and joint sample must agree exactly. A contact on the disabled obstacle or earlier divergence aborts the comparison. No paired diagnostic scores a trial.
 
-An earlier control removed the shapes at reset. Heavy seed 13 then diverged 28 ms before the first reported pair at gate 2. We discarded that procedure for all 96 controls. All controls in the table use the late switch and pass the equality check. At most 84 ms separates the first pair, which can carry zero impulse, from the first loaded hand sample. Within that window the largest pre-load differences in the samples were 0.0000874 m/s and 0.009537 mm. The sample checks bound this pre-load drift by 0.0001 m/s and 0.01 mm. We retain both values per pair and the time offset in [the summary](results/response.csv).
-
-Define Δv as forward torso velocity with the gate minus velocity without the gate. Take the mean of the five 50 Hz samples in [40, 140) ms after the first loaded left-hand contact. For displacement, take the first sample at or after 200 ms, within 20 ms. Each row below summarizes 16 seeds × 2 gates. Gates in a trial share a route.
-
-| Beam wall | Mass excluding the face | Pairs with negative mean Δv | Median Δv | Median displacement difference |
-|---|---:|---:|---:|---:|
-| 0.8 mm | 1.797 kg | 32/32 | −0.0426 m/s | −7.34 mm |
-| 1.2 mm | 2.685 kg | 32/32 | −0.0695 m/s | −10.94 mm |
-| 1.8 mm | 4.002 kg | 32/32 | −0.0960 m/s | −14.30 mm |
-
-For the first nominal gate of seed 0 the speed 104 ms after contact was 0.217 m/s with contact and 0.341 m/s without. A temporary speed reduction is measurable. The detector never requires reversing and no recoil animation is applied. These are simulated responses under an assumed beam section and joint model, without force-plate calibration.
+[Raw samples](results/response_samples.csv) cover 36 frames per pair. Average the five samples 40–140 ms after first loaded touch, excluding 140 ms. Report the median across two gates on each of 16 seeds at each wall thickness. Positive x is forward. Negative `mean_dv` means slower with contact. `dx_200_ms` measures the lag at the first 50 Hz tick at or after 200 ms. A pair can enter the collision manifold before it carries a positive load. Flag differences above 0.0001 m/s or 0.01 mm in the ten preceding samples and retain all pairs. See [all 96 comparisons](results/response.csv) and [the three-model analysis](REVIEW.md). The two gates of a run are paired observations.
 
 ## Controller and state
 
@@ -56,32 +45,31 @@ For the first nominal gate of seed 0 the speed 104 ms after contact was 0.217 m/
 | `body.read()` | Read ideal planar odometry, velocity, joint positions, loads, wrist reach, time and game meters |
 | `body.pass_x(x, y, speed)` and `guide(body, x)` | Compose the controls into waypoint tracking and a contact-sensitive reach. Only the environment recognizes a successful press |
 
-The online callback [demo.py](demo.py) reads head RGB at 0 and 0.24 s, checks finger motion, restores the hand command, then runs the detour. With those extra commands seed 0 finished in 24.72 simulated seconds. Observation and model inference take no simulated time. The interface is a Python callback, with no process isolation. Run unfamiliar policies in isolation.
+The live [example](demo.py) samples RGB twice, moves the fingers and completes the detour. It took 24.64 simulated seconds on seed 12000 including the extra commands. The callback is ordinary Python with no process isolation. Run unfamiliar code in isolation.
 
-Read NPZ files with `numpy.load(path, allow_pickle=False)`. World poses use metres and xyzw quaternions. `t`, `base`, `velocity`, `q`, `dq`, `fixtures`, `feet`, `hand_N`, `reach_m`, `stroke_mm`, `incidental_Ns`, `immunity`, `health`, `actions` and `commands` use the 50 Hz clock. `actions` holds 29 gait outputs. The 13 command fields are three velocities, two hand commands, blend weight and seven arm targets. `links` contains the 44 link poses at 25 Hz plus the terminal sample, with `link_index` mapping into `t`. The six fixtures are pad 1, gate 1, pad 2, gate 2, face 1 and face 2. A contact row gives physics step, fixture index, robot link index into `names`, impulse magnitude divided by dt in N, and travel in mm or degrees. Ground loads are aggregated per foot. `report` and `off` contain JSON.
+Load recordings with `numpy.load(path, allow_pickle=False)`. Metres, seconds, newtons, radians and xyzw quaternions are used unless the key states another unit. At 50 Hz record root state, joints, commands, meters, benchmark score, hand signal, support loads and six fixtures (tread 1, beam 1, tread 2, beam 2, face 1, face 2). `links` is sampled at 25 Hz plus the final state. `link_index` indexes the 50 Hz trace. Contacts report the physical step, fixture index, robot link, impulse magnitude per second and travel in mm or degrees. `report` contains JSON events and the verdict. The 13 commands are three velocities, two hand fractions, arm weight and seven arm angles. The 29 gait outputs are in `actions`.
+
+## Decisions and limitations
+
+The formal schedule fixes the charge to isolate a same-dwell choice. The matched direct plan therefore pays for a wait outside UV. That design alone cannot show whether a faster direct trip could win. The 280 additional trials include a no-wait sprint, a body strike, a waived-plate control, reflected bays, thin and thick beams and four 1 ms repeats. Treat the 60 new layouts and their reflections as 60 pairs. Seeds 0–159 are for development scans. Seeds 12000–12015 are the public table and 13000–13059 test new geometry. The daylight cycle, boosting items, crowding and adversaries are omitted. We did not optimize a real game's fastest route.
+
+[choice.py](choice.py) separately pairs the UV route with a direct sprint. Rank a survival above any failure, then prefer the faster survival. This additional objective is explicitly local. The initial comparison uses 13.4, 18 and 26 s of immunity on the declared seeds. After looking at sprint durations, we added an exploratory 16 s setting on new seeds 13060–13075. The optional launcher sets only the initial charge and refill ceiling before reset, restores both after each run and never disables darkness loss. It runs one stage at a time. The collector reconstructs the game meters from the full paths. Unlike the formal causal comparison, this practical baseline also changes the pace and dwell.
+
+The first version used a torso strike. A later version indexed joint compensation without skipping the floating base wrench. [The regression test](tests/test_gravity.py) protects the six-entry offset. A reflected development run missed the earlier short stop window. The current plan permits three seconds to settle. Removing a gate at reset also changed motion before contact on an earlier heavy trial. The current control switches collision immediately before the contact interval. At 1 ms the seed 12000 loss no longer earned the second plate before expiry. At 2 ms that trigger came at 14.390 s, just before death at 14.400 s. The terminal verdict agrees but the partial score differs.
+
+The Isaac AppFramework sometimes aborted with a thread-local storage error during concurrent batches. The CPU-only process can also emit graphics and CUDA initialization warnings. We resumed missing trials on the same seeds, retained their originals where complete and checked the merged table. The GPU renderer ran separately.
 
 ## Cameras and video
 
-The main films are silent H.264 at 1280×720, 25 fps. A first-person view accompanies an onboard head view and an external inset that switches to the hand. The HUD and route diagram are drawn from the recording. The last state is held for three seconds. The contact film repeats each 25 Hz sample four times. It uses the nominal seed-0 traces in the supplied CSV. Camera sampling and font rasterization can vary across machines.
-
-Use Isaac's Python for capture and a separate environment with NumPy 1.26.4, Pillow 11.3.0, FFmpeg with libx264 and system DejaVu Sans and Mono for encoding. Capture also requires Pillow. Use the `OUT` directory above.
+Live and recorded modes share the Isaac RTX scene. Blender made meshes only. With Pillow available to Isaac and NumPy, Pillow, DejaVu fonts and FFmpeg with libx264 for the encoder, run the following.
 
 ```bash
 for PLAN in win lose; do
-    LOG="$PWD/$T/results/states/$PLAN-0.npz"
-    "$I" "$PWD/$T/capture.py" "$LOG" --out "$OUT/frames" --movie --samples 5
-    python "$T/movie.py" "$LOG" "$OUT/frames/$PLAN-0" "$OUT/$PLAN.mp4" --crf 23
+  LOG="$PWD/$T/results/states/$PLAN-12000.npz"
+  "$I" "$PWD/$T/capture.py" "$LOG" --out "$OUT/frames" --movie --samples 4
+  python "$T/movie.py" "$LOG" "$OUT/frames/$PLAN-12000" "$OUT/$PLAN.mp4" --crf 23
 done
-python "$T/contact_movie.py" "$T/results/states/win-0.npz" "$OUT/frames/win-0" \
-    "$T/results/response_samples.csv" "$OUT/push.mp4"
+python "$T/contact_movie.py" "$T/results/states/win-12000.npz" "$OUT/frames/win-12000" "$T/results/response_samples.csv" "$OUT/push.mp4"
 ```
 
-## Results and development failures
-
-- Revision `777d7e3` used joint indices directly in the gravity vector. The vector begins with six floating-base entries. The corrected controller offsets all joint indices by six. We kept the route, limits, seeds and scoring fixed, added a regression test and regenerated all outcomes, motor controls, plots and movies. The first version remains available in Git history.
-- [Seed 0](results/traces/win-0-0.jsonl) loaded the first plate at 2.120 s. The first left-hand load was at 3.836 s, the face compressed 11.279 mm and the gate cleared at 4.66 s. The UV interval was 9.92–13.06 s. The next plate fired at 14.808 s, the second hand load at 18.420 s and clearance at 19.44 s. The supported finish at 23.96 s left 2.48 s of immunity.
-- The first pilot allowed a torso push. We added the sprung face, inertial beam and body-contact check. A later pilot missed the stop on reflected seed 10 with a 1.5 s stop window. The controller now allows 3 s and groups foot reports by physics step. That reflection finished in 24.00 s.
-- The 16 official wins travelled 13.719–13.925 m, spent 2.86–3.24 s in UV and finished with 2.12–2.80 s left. All 32 openings required the left hand. Four wins had later right-elbow or upper-arm contact with the moving gate. Seed 4 registered 0.84124 N·s at the first gate, seed 8 registered 0.59770 N·s there, seed 10 registered 0.77987 N·s at the second and seed 12 registered 0.29771 N·s at the first. These contacts started at least 1.34 s after credit. This is a hand-opening test and does not require a contact-free exit.
-- In the [352 extra runs](results/robustness.csv) there were 37 post-clearance brushes, up to 1.96269 N·s. The column `later_brush_Ns` retains them. All 64 reserved seeds (400–463) and the 16 reflections of seeds 0–15 finished. In a separate test we ran 64 more maps (4096–4159) twice, reversing the bay's lateral coordinate. All 128 finished in 23.84–24.82 s. These form 64 matched pairs. The route and game parameters were fixed before these tests. The index correction followed the first evaluation, so these maps are reused tests of this revision.
-- Both alternative wall thicknesses passed 16/16. Halving the step to 1 ms preserved all 64 endings, completion and timeout flags. The scores matched in 63/64. The direct route on seed 6 exhausted health in both runs but scored 40 at 1 ms and 60 at 2 ms. The second tread at 2 ms fired at 14.324 s, before health ran out at 14.400 s. On the paired 1 ms decay-off route it fired at 14.403 s, three milliseconds too late for the timed route. Check `pad2_s` in the extra table. Durations differed by up to 0.38 s. A direct sprint without dwell failed 16/16. The unpowered body fell after 0.288 s. The [powered control](results/stress.json) stood, walked, turned and moved its fingers.
-- The timer and fixtures were chosen for this crossing. The controls test specific shortcuts. They cannot exclude every feasible direct route. The bay position is supplied and the solver consumes no simulation time while the policy thinks. The task does not measure blind search, climbing, pixel recognition, transfer to a real G1 or an original-game outcome.
+The player view includes an onboard head inset and external view. Films are silent H.264 at 1280×720 and 25 fps. The last pose is held for three seconds so the verdict is readable. The encoder and exposure can change pixels across machines.

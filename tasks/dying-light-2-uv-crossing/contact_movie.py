@@ -59,7 +59,7 @@ def painted(folder, j, k, d, table, hit, number):
     angle = np.degrees(2 * np.arctan2(abs(float(g[5])), abs(float(g[6]))))
     f.panel(20, 18, 474, 80, "f2", 8)
     f.text(38, 43, "G1    /    LEFT HAND      •      GATE  0" + str(number), 19, PAPER, True)
-    f.text(38, 76, f"WIN    SEED 0    0.25×    t = {t:05.2f} s", 16, MINT, True, True)
+    f.text(38, 76, f"WIN    SEED 12000    0.25×    t = {t:05.2f} s", 16, MINT, True, True)
     f.panel(844, 18, 416, 683, "f8", 12)
     f.text(870, 53, "Same motor targets", 24, PAPER, True)
     f.text(870, 85, "Only this gate’s collisions change", 16, MUTED)
@@ -99,7 +99,7 @@ def make(log, folder, paired, out):
     with np.load(log, allow_pickle=False) as z:
         d = {key: z[key] for key in z.files}
     report = json.loads(str(d["report"]))
-    assert report["completed"] and report["events"][0]["seed"] == 0
+    assert report["completed"] and report["events"][0]["seed"] == 12000
     rows = json.loads((folder / "rows.json").read_text())
     assert rows == d["link_index"].tolist()
     command = [
@@ -139,10 +139,10 @@ def make(log, folder, paired, out):
                 table = [
                     row
                     for row in csv.DictReader(f)
-                    if (row["profile"], row["seed"], row["gate"]) == ("nominal", "0", str(number))
+                    if (row["profile"], row["seed"], row["gate"]) == ("nominal", "12000", str(number))
                 ]
             if len(table) != 36:
-                raise ValueError("Missing seed 0 nominal contact data")
+                raise ValueError("Missing seed 12000 nominal contact data")
             hit = next(
                 e["t"]
                 for e in report["events"]

@@ -34,19 +34,19 @@ def lights(stage):
         return node
 
     sky = L.DomeLight.Define(stage, "/Lights/Sky")
-    sky.CreateColorAttr(Gf.Vec3f(0.53, 0.68, 1.0))
-    sky.CreateIntensityAttr(485.0)
+    sky.CreateColorAttr(Gf.Vec3f(0.15,0.225,0.40))
+    sky.CreateIntensityAttr(426.)
     sun = L.DistantLight.Define(stage, "/Lights/Sunset")
-    sun.CreateColorAttr(Gf.Vec3f(0.98, 0.60, 0.39))
+    sun.CreateColorAttr(Gf.Vec3f(.48,.60,1.))
     sun.CreateAngleAttr(3.8)
-    sun.CreateIntensityAttr(1560.0)
+    sun.CreateIntensityAttr(2180.)
     sun.AddRotateXYZOp().Set(Gf.Vec3f(74.0, 0.0, 55.0))
     for i, x in enumerate([-1.1, 3.55, 9.55, 13.9]):
         for s, name in ((-1, "right"), (1, "left")):
             lamp(name + str(i), (1.0, 0.63, 0.35), (x, 1.94 * s, 2.21), 0.087, 6500.0)
-        lamp("work" + str(i), (0.64, 0.80, 1.0), (x, 0.0, 2.48), 0.35, 1850.0)
+        lamp("work" + str(i), (0.64, 0.80, 1.0), (x, 0.0, 2.48), 0.35, 2950.0)
     for n, x in enumerate((1.86, 9.94)):
-        lamp("panel" + str(n), (0.83, 0.91, 1.0), (x, 1.00, 1.76), 0.145, 5200.0)
+        lamp("panel" + str(n), (0.83, 0.91, 1.0), (x, 1.00, 1.76), 0.219, 8700.0)
         lamp("rim" + str(n), (1.0, 0.66, 0.43), (x + 1.0, -0.79, 1.83), 0.13, 2850.0)
     lamp("landing", (0.11, 1.0, 0.67), (15.54, 0, 1.99), 0.28, 3600.0)
     uv = lamp("UV", (0.29, 0.032, 1.0), (6.0, 1.0, 0.82), 0.32, 7900.0)

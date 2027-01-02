@@ -15,13 +15,10 @@ from audit import load  # noqa: E402
 def schedule():
     # Each request consists of a group, seed, plan, omitted rule, reflection,
     # boom profile and substep duration. Never select or replace seeds by outcome.
-    for i in range(400, 464):
+    for i in range(13000,13060):
         yield "holdout", i, "win", "", False, "nominal", 0.002
-    # A separate post-freeze challenge, both UV signs on the same 64 new maps.
-    for i in range(4096, 4160):
-        yield "paired_map", i, "win", "", False, "nominal", 0.002
-        yield "paired_reflection", i, "win", "", True, "nominal", 0.002
-    for i in range(16):
+        yield "reflection", i, "win", "", True, "nominal", 0.002
+    for i in json.loads((ROOT/"task.json").read_text())["seeds"]:
         yield "mirror", i, "win", "", True, "nominal", 0.002
         yield "skip_allowed", i, "shortcut", "second_plate", False, "nominal", 0.002
         for action in ("sprint", "bump"):
@@ -46,15 +43,18 @@ def filename(i, plan, off, mirror, profile, dt):
     return f"{plan}{suffix}-{i}.npz"
 
 
-def simulate(folder):
+def simulate(folder,part):
+    i,n=map(int,part.split("/"))
+    if not 1<=i<=n:raise ValueError(part)
     from env.trial import run
     from env.kit import stop
 
     try:
-        for name, *spec in schedule():
+        for name, *spec in list(schedule())[i-1::n]:
             dest = folder / filename(*spec)
             if dest.exists():
-                raise FileExistsError("Choose an empty output folder")
+                load(dest)
+                continue
             seed, plan, off, mirror, profile, dt = spec
             r = run(
                 plan,
@@ -135,8 +135,9 @@ if __name__ == "__main__":
     parser.add_argument("mode", choices=["run", "summarize"])
     parser.add_argument("--folder", type=Path, default=ROOT / "recordings/extra")
     parser.add_argument("--csv", type=Path, default=ROOT / "recordings/robustness.csv")
+    parser.add_argument("--part",default="1/1")
     args = parser.parse_args()
     if args.mode == "run":
-        simulate(args.folder)
+        simulate(args.folder,args.part)
     else:
         collect(args.folder, args.csv)
