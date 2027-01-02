@@ -54,8 +54,8 @@ To try a new function replace `nothing` with its name, for example `from_rgb`. F
 | Shortcut | `shortcut` | 0/16 | 0 | 81.95 | 83 |  |
 <!-- /results -->
 
-- Videos: [Win · 41.10 s](https://github.com/Bobyue0118/Game2Sim/releases/download/fair-v1/win.mp4) · [Loss · 41.40 s](https://github.com/Bobyue0118/Game2Sim/releases/download/fair-v1/lose.mp4). Both are complete trials on seed 100, with a wrist inset. Playback slows for placements and decisions.
-- [Recordings for all 64 paired trials](https://github.com/Bobyue0118/Game2Sim/releases/download/fair-v1/evaluation.zip) · [60 new layouts](https://github.com/Bobyue0118/Game2Sim/releases/download/fair-v1/heldout.zip) · [16 RGB trials](https://github.com/Bobyue0118/Game2Sim/releases/download/fair-v1/camera.zip) · [Checksums](results/artifacts.sha256)
+- Videos: [Gen3 win](https://github.com/Bobyue0118/Game2Sim/releases/download/fair-gen3-v1/fair-gen3-win.mp4) · [Gen3 loss](https://github.com/Bobyue0118/Game2Sim/releases/download/fair-gen3-v1/fair-gen3-lose.mp4). Both are complete MuJoCo trials on seed 100 at 1280×720 with the player view and HUD.
+- The 60 held-out layouts were replayed locally with the same Gen3 controller and all reached first place. The paired recordings are in `recordings/` for local replay, and [checksums](results/artifacts.sha256) cover the published task artifacts.
 - All three project checks passed. On all 16 paired seeds the losing plan and its ablation have identical sampled physical trajectories. [Additional checks](EVIDENCE.md) cover the shortcut with its guard removed, a 1 ms integration step and a public camera policy. The latter completed all 16 paired layouts using one image per reset.
 
 ## Work record
