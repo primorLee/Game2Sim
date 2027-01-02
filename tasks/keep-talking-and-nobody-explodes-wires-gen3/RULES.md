@@ -1,4 +1,4 @@
-# Rules of Keep Talking and Nobody Explodes, keep-talking-and-nobody-explodes-wires
+# Rules of Keep Talking and Nobody Explodes, keep-talking-and-nobody-explodes-wires-gen3
 
 In the game one player holds a bomb with a countdown and several modules and cannot see the manual, and the other players read the Bomb Defusal Manual and cannot see the bomb. Each module is disarmed by the one action that the manual names. Here every module is a Wires module: 3 to 6 coloured wires, of which exactly one is to be cut, chosen by the first rule that holds. Some of these rules hold only when the last digit of the serial number on the casing is odd, so a player who never looks at the casing cuts the wrong wire. A wrong cut is a strike, and the round ends when all modules are disarmed, at the third strike, or when the countdown reaches 0:00.
 
