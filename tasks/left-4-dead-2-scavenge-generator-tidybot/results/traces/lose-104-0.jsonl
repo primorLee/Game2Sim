@@ -1,0 +1,19 @@
+{"t": 6.54, "event": "drive_arrived", "kind": "drive", "destination": "can_3_bay", "score": 0.0}
+{"t": 8.54, "event": "can_picked_up", "kind": "grasp", "can": "can_3", "score": 0.0}
+{"t": 18.01, "event": "drive_arrived", "kind": "drive", "destination": "generator_funnel", "score": 0.0}
+{"t": 18.99, "event": "pour_started", "kind": "pour", "can": "can_3", "score": 0.0}
+{"t": 22.48, "event": "can_poured", "kind": "pour", "can": "can_3", "cans_poured": 1, "clock_s": 157.5, "score": 1.0}
+{"t": 27.02, "event": "can_dropped", "can": "can_3", "score": 1.0}
+{"t": 35.61, "event": "drive_arrived", "kind": "drive", "destination": "can_2_bay", "score": 1.0}
+{"t": 37.61, "event": "can_picked_up", "kind": "grasp", "can": "can_2", "score": 1.0}
+{"t": 49.76, "event": "drive_arrived", "kind": "drive", "destination": "generator_funnel", "score": 1.0}
+{"t": 50.72, "event": "pour_started", "kind": "pour", "can": "can_2", "score": 1.0}
+{"t": 53.92, "event": "infected_alert", "reason": "sight", "score": 1.0}
+{"t": 54.21, "event": "can_poured", "kind": "pour", "can": "can_2", "cans_poured": 2, "clock_s": 157.5, "score": 2.0}
+{"t": 54.77, "event": "infected_chase_started", "score": 2.0}
+{"t": 57.08, "event": "infected_strike", "health": 75, "strikes": 1, "can_dropped": "can_2", "score": 2.0}
+{"t": 57.16, "event": "can_dropped", "can": "can_2", "score": 2.0}
+{"t": 59.05, "event": "infected_strike", "health": 50, "strikes": 2, "can_dropped": "", "score": 2.0}
+{"t": 61.02, "event": "infected_strike", "health": 25, "strikes": 3, "can_dropped": "", "score": 2.0}
+{"t": 62.99, "event": "infected_strike", "health": 0, "strikes": 4, "can_dropped": "", "score": 2.0}
+{"t": 62.99, "event": "incapacitated", "reason": "incapacitated by patrolling Infected", "score": 2.0}

@@ -82,6 +82,13 @@ To run the pure-Python unit tests without a simulator (matching CI) or the full 
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `flank_and_pour` | 16/16 | 0 | 271.68 | 6 | 100 |
+| Losing plan | `direct_run` | 0/16 | 0 | 27.17 | 0.44 | 4 |
+| Losing plan, tested rule off | `direct_run` | 16/16 | 0 | 165.52 | 6 | 100 |
+| Shortcut | `toss_and_skip` | 0/16 | 10 | 116.96 | 0 | 0 |
+| Winning plan, new seeds | `flank_and_pour` | 16/16 | 0 | 271.81 | 6 | 100 |
 <!-- /results -->
 
 - **Videos & 20 Hz full-state recordings** (verified by [`results/artifacts.sha256`](results/artifacts.sha256), hosted on GitHub Release [`v3-left-4-dead-2-scavenge-generator`](https://github.com/yisuanwang/Game2Sim/releases/tag/v3-left-4-dead-2-scavenge-generator)):
@@ -89,7 +96,7 @@ To run the pure-Python unit tests without a simulator (matching CI) or the full 
   - **20 Hz `.jsonl.gz` recordings (seeds `100–115` win + seed `100` lose)**: [`recordings_tidybot.zip`](https://github.com/yisuanwang/Game2Sim/releases/download/v3-left-4-dead-2-scavenge-generator/recordings_tidybot.zip).
   - **Live MuJoCo still (`v3-left-4-dead-2-scavenge-generator`)**: [`robot3_work.png`](https://github.com/yisuanwang/Game2Sim/releases/download/v3-left-4-dead-2-scavenge-generator/robot3_work.png).
   - **Drawn vs. simulated**: Every rigid-body contact, bilateral Robotiq 2F-85 silicone-pad friction grasp, jerrycan drop/throw trajectory, hinged lever pull, and ray-cast occlusion is simulated in MuJoCo `4.2.0`; the floor sight-cone arc, patrol lane floor lines, and generator status beacon color are visual indicators only (`contype="0" conaffinity="0"`).
-- **Shortcut rule-off proof (Check 3 enforcement)**: Running `toss_and_skip` with `pour_and_lock_enforcement` switched off (`python skills/game2sim/scripts/run_trials.py tasks/left-4-dead-2-scavenge-generator-tidybot --try toss_and_skip --off pour_and_lock_enforcement --seeds 100-103`) completes `4/4` trials (ending with `generator_started` after flinging the can onto the apron and pulling the unlocked lever).
+- **Shortcut rule-off proof (Check 3 enforcement)**: Running `toss_and_skip` with `pour_and_lock_enforcement` switched off (`python skills/game2sim/scripts/run_trials.py tasks/left-4-dead-2-scavenge-generator-tidybot --try toss_and_skip --off pour_and_lock_enforcement --seeds 100-103`) completes `4/4` trials (`source_score = 2`, `benchmark_score = 36`, `31.16–42.73 s`, ending with `generator_started` after flinging the can onto the apron and pulling the unlocked lever).
 - **What was checked in the original game, and what only in simulation**:
   - Verified from official L4D2 documentation and Valve console variables: `90 s` initial Scavenge clock, `+20 s` capped bonus per poured can, `2.0 s` continuous gas-can pour duration, and `100 HP` survivor health (see [RULES.md](RULES.md)).
   - **Not tested**: Direct side-by-side play-testing of these exact scripted plans inside the original *Left 4 Dead 2* game engine, training or evaluating a learned/VLM policy to completion, and deployment on physical Stanford TidyBot hardware.
