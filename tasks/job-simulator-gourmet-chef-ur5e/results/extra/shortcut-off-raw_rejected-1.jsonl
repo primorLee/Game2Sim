@@ -1,0 +1,12 @@
+{"t": 17.26, "event": "picked_up", "food": "patty", "score": 0}
+{"t": 35.6, "event": "placed_on_tray", "food": "patty", "score": 1}
+{"t": 55.25, "event": "picked_up", "food": "bun", "score": 1}
+{"t": 73.52, "event": "placed_on_tray", "food": "bun", "score": 2}
+{"t": 93.23, "event": "picked_up", "food": "cheese", "score": 2}
+{"t": 111.57, "event": "placed_on_tray", "food": "cheese", "score": 3}
+{"t": 131.25, "event": "picked_up", "food": "lettuce", "score": 3}
+{"t": 149.56, "event": "placed_on_tray", "food": "lettuce", "score": 4}
+{"t": 157.39, "event": "pressed", "button": "bell", "score": 4}
+{"t": 157.39, "event": "served_raw", "rule_off": "raw_rejected", "score": 4}
+{"t": 157.39, "event": "served", "tray": ["bun", "cheese", "lettuce", "patty"], "score": 5}
+{"t": 157.39, "event": "order_accepted", "score": 5}
