@@ -1,49 +1,76 @@
-# TODO name of the game: TODO title
+# Pipe Mania: lay the pipe before the flooz comes
 
-TODO: one paragraph. What the robot does, what makes it hard, and what a high score means.
+A wheeled robot with one arm plays one level of Pipe Mania at a workshop bench. A steel board of 5 x 5 sockets holds a fixed start piece on its west side and a fixed end piece on its east side. Pipe tiles of 54 mm lie in a dispenser rack in queue order, and together they make exactly one route from the start to the end. After a countdown of 25 s the flooz leaves the start piece and fills one piece every 20 s. The robot takes the tiles one by one, drives along the bench, and sets each into a socket without turning it, since pieces cannot be turned. A robot that builds outward from the start stays ahead of the flooz, presses the valve button for fast flow, and passes the level. One that lays the same tiles in the same order, but each into the matching cell nearest the end piece, leaves the cell next to the start empty, and the flooz spills there. A high score means the flooz reached the end piece: a benchmark score of 100.
 
 ## Task
 
 - Task ID: `pipe-mania-flooz`
-- Proposal: TODO link to the issue
-- Authors, three at most, and what each one did: TODO
-- Others who helped: TODO
-- Ability: TODO one of the seven abilities, or Basic manipulation
-- Decision being tested: TODO one sentence
-- Changes to the rules of the game: TODO, or see [RULES.md](RULES.md)
+- Proposal: [#181](https://github.com/primorLee/Game2Sim/issues/181)
+- Authors, three at most, and what each one did: Henry Shen, who asked for the task, set its limits, and is responsible for it. An AI assistant chose the game and built the task, see the work record
+- Others who helped: none
+- Ability: Thinking ahead
+- Length: in every trial of the winning plan, 9 to 11 scored sub-goals (each of the 8 to 10 pieces of the route that the flooz fills, and the level) and 4 kinds of action: driving, grasping, placing, and pressing a button
+- Decision being tested: with the same queue of tiles taken in the same order, whether the robot sets each tile into the free cell of the route that the flooz reaches first, or into the matching cell nearest the end piece
+- Changes to the rules of the game: a small board, a queue drawn to fit one route, no cross pieces, and own times. See [RULES.md](RULES.md)
 
 ## Environment
 
-- Simulator and version, hardware, dependencies: TODO
-- Robot: TODO wheeled or humanoid base, TODO gripper or dexterous, 1 in total. TODO model, and the reason if it differs from the catalog
-- What the policy sees: TODO
-- What the policy controls: TODO, with units and rate
-- Start and seeds: TODO what a seed changes, and which seeds are for building, training, and testing
-- Your own policy: TODO how somebody connects another policy or an agent, what it gets in each step, and what it returns. `run_trials.py tasks/pipe-mania-flooz --try <its name>` plays a function of `policies/plans.py` and leaves the table alone
-- What is simplified: TODO everything the simulation leaves out or makes easier
+- Simulator and version, hardware, dependencies: MuJoCo 4.2.0 and numpy 2.6.0 on Python 3.12 (`env/requirements.txt`). Trials need only a CPU, 10 to 45 s of wall time each on one core. Videos need OpenGL through EGL, and Pillow and imageio with ffmpeg
+- Robot: wheeled base, gripper, 1 in total. A Franka Emika Panda arm with its two-finger hand (the model of [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie)) on a Clearpath Ridgeback, an omnidirectional base of 0.96 x 0.79 m, with the arm on a column of 0.30 m so that it works at a bench of 0.90 m
+- What the policy sees: through `agent/tools.py`, the picture of a camera on the robot's head, of a player's camera over the bench, or of one over the board, and the screen of the game: the countdown, whether the flooz flows and how fast, the DIST counter (pieces still to fill before the minimum), the points, and the pieces waiting in the dispenser, front first. Which cells hold which piece and which hold flooz, a model has to see in the picture. Our scripted plans read the true state instead, see below
+- What the policy controls: through `agent/tools.py`, tools that take time in the simulation: `look`, `go` (to the start, a place of the rack, a column of the board, or the valve), `pick` (a row), `place` (a row, without turning), `press`, `release`, and `wait` (at most 30 s). They report only what a person would notice, such as whether the fingers closed on something. Underneath, the base follows velocity commands and the arm follows joint targets at 100 Hz, physics at 500 Hz
+- Start and seeds: a seed draws the rows of the start and end piece, a route of 8 to 10 cells between them whose first piece comes again at place 3 or later of the queue (so that the decision matters), and shifts each tile on the rack by up to 4 mm. Seeds 0 to 15 are the seeds of the table and were also used while building. Nothing is trained
+- Your own policy: add a function `def my_plan(task)` to `policies/plans.py`. It gets the running task (`env/trial.py`, class `Task`) and returns nothing. A policy for a model should only use `agent.tools.Tools(task)`. `task.skills`, `task.sim`, and `task.layout`, which holds the route, are for scripted plans. `agent/play.py` connects a function that gets an observation (instruction, picture, screen) and returns a tool call. `run_trials.py tasks/pipe-mania-flooz --try <its name>` plays a function of `policies/plans.py` and leaves the table alone
+- What is simplified:
+  - The flooz is not a fluid. The rules move it from piece to piece by the clock, and the video draws it green in every filled piece
+  - Tiles are boxes with a channel drawn on top. A tile counts as set into a socket when it rests on the plate within 15 mm of the socket's centre; the sockets have no walls
+  - The base slides and turns without wheels, with speed and acceleration limits of our own below those of the Ridgeback. It cannot tip
+  - The arm has gravity compensation, as the real Panda's controller does, within the torque limits of Menagerie. The gripper squeezes with up to 70 N, the finger pads have friction 2.0 and stiffer contacts
+  - The look is a workshop with brick and plaster walls, a wooden bench, a pegboard, cabinets, and lamps, textures made by code. It is drawn only, so the trials of the table run without it
 
 ## Run it
 
 ```bash
-TODO install
+cd tasks/pipe-mania-flooz
+pip install -r env/requirements.txt
+python env/fetch_assets.py        # the Panda of MuJoCo Menagerie, at a fixed commit, checked by SHA-256
+cd ../..
 python skills/game2sim/scripts/run_trials.py tasks/pipe-mania-flooz --try nothing  # one round in which nobody acts, to see that it works
 python skills/game2sim/scripts/run_trials.py tasks/pipe-mania-flooz --replay
 python skills/game2sim/scripts/check_task.py tasks/pipe-mania-flooz
 ```
 
+The fastest way to repeat one row: `python skills/game2sim/scripts/run_trials.py tasks/pipe-mania-flooz --replay --seeds 0 --only shortcut`, a few seconds on one CPU core. A winning trial takes about 40 s.
+
+Recordings and videos, from the task folder, with Pillow and imageio-ffmpeg installed:
+
+```bash
+python tools/record.py win 0                      # recordings/win-0.npz and .json: poses, joints, contacts, board, flooz, score, events, actions at 20 Hz
+MUJOCO_GL=egl python tools/render.py recordings/win-0.npz videos/win-0.mp4
+```
+
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 172.08 | 1934.38 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 45 | 0 | 0 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 186.79 | 2212.5 | 100 |
+| Shortcut | `shortcut` | 0/16 | 0 | 7.01 | 0 | 0 |
 <!-- /results -->
 
-- Videos: TODO links to one trial that wins and one that loses
-- What was checked in the original game, and what only in simulation: TODO
-- Checks that do not pass or do not apply, and why: TODO
+- Videos: [a win, seed 0](https://huggingface.co/datasets/HanyueShen/pipe-mania-flooz/resolve/v1/win-0.mp4), [a loss, seed 0](https://huggingface.co/datasets/HanyueShen/pipe-mania-flooz/resolve/v1/lose-0.mp4), and [the shortcut, seed 0](https://huggingface.co/datasets/HanyueShen/pipe-mania-flooz/resolve/v1/shortcut-0.mp4), 1280 x 720. The main picture is a player's view over the bench, with the robot's head camera and a view of the board from above in small pictures, and the countdown, DIST, points, queue, plan, seed, and speed factor on the screen. The recordings of all 16 seeds for the winning and the losing plan are in [the same dataset](https://huggingface.co/datasets/HanyueShen/pipe-mania-flooz/tree/v1/recordings), tag `v1`
+- What was checked in the original game, and what only in simulation: nothing was checked by playing the game. The rules rest on manuals and pages that a second assistant (Codex) found and quoted, see RULES.md, and no person has opened them for this task yet. Everything else was checked only in simulation
+- Checks that do not pass or do not apply, and why: all three pass
+- How the trials ended: the winning plan by `reached_end_piece` in all 16, with every piece of the route filled. The losing plan by `flooz_spilled` in all 16, at 45 s, when the flooz left the start piece into the empty cell next to it. With `flooz_countdown` off, the flooz waited for the valve and the losing plan reached the end piece in all 16. The shortcut by `level_failed` in all 16, when it lifted the end piece (`moved_fixed_piece`)
+- Shortcuts tried: moving the fixed end piece next to the start piece, so that no pipe is needed. It ends the level at the lift. With `fixed_pieces` off, the rules alone still fail it, because the flooz would pass fewer pieces than the minimum (`tests/test_rules.py`). By the rules alone, in the tests: taking a tile out of queue order, setting one in turned, and lifting a filled piece. Each ends the level. Not tried: pushing tiles along the bench, or pressing the valve before any tile lies
+- Does it matter how well the work is done: not measured. A tile must rest within 15 mm of its socket, and the time per tile decides how far ahead of the flooz the robot stays
 
 ## Work record
 
-- Human hours: TODO
-- What an AI assistant did, and who verified it: TODO
-- Attempts that failed, and what fixed them: TODO
-- Help from the core team: TODO
-- Known limits: TODO
+- Human hours: none recorded for the build. Henry Shen gave the assignment and has not yet checked the task by hand
+- What an AI assistant did, and who verified it: Claude Code (Claude Opus 5.5) chose the game and the part, and wrote the code, tests, and pages in unattended sessions; a first session stopped at a usage limit and a second one finished the trials, pages, and videos. It reused the robot, the controller, the recorder, and the renderer of our task `job-simulator-gourmet-chef` (#176). Codex (OpenAI) found and quoted the sources, read only. The assistant chose every number marked own choice, played the trials, and made the videos. No person has verified the work
+- Attempts that failed, and what fixed them: see NOTES.md
+- Help from the core team: none
+- Known limits: no person has checked the rules against the game. One level only, with a small board and no cross pieces. The queue always fits one route, so the game's choice of where to put an unneeded piece is gone. No model has played the tools. The decision is of the same kind on every seed: build from the start

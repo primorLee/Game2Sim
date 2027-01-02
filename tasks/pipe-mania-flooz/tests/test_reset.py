@@ -1,21 +1,33 @@
-"""The environment itself. The check on GitHub has no simulator, so these tests skip themselves there."""
+"""The environment itself. Needs MuJoCo and the Panda in downloads/. The check on GitHub has no simulator, so these tests skip themselves there."""
 
 import unittest
 from importlib.util import find_spec
 
-SIMULATOR = "TODO"  # the name you import, such as mujoco or isaaclab
+from env import world as W
+
+HAVE = find_spec("mujoco") is not None and (W.PANDA / "panda.xml").exists()
 
 
-@unittest.skipUnless(find_spec(SIMULATOR.partition(".")[0]), f"needs {SIMULATOR}")
+@unittest.skipUnless(HAVE, "needs mujoco and python env/fetch_assets.py")
 class Reset(unittest.TestCase):
     def test_the_same_seed_gives_the_same_start(self):
-        from env.trial import run  # imported here, so that this file loads without the simulator
+        from env.trial import Task
 
-        # Until the winning plan is written, play "nothing" here. The starts are compared as text, because == between two arrays gives one answer per number.
-        first, second = (str(run("win", 0)["start"]) for _ in range(2))
+        first, second = (str(Task(3).start) for _ in range(2))
         self.assertEqual(first, second)
 
-    # TODO let the level stand for a minute with the plan `nothing`. Nothing may move, break, or score.
+    def test_nothing_moves_or_scores_before_the_flooz_starts(self):
+        from env.trial import Task
+
+        task = Task(0)
+        sim = task.sim
+        start = {n: sim.tile_pos(n) for n in task.names}
+        for _ in range(1000):      # 10 s, within the countdown
+            task.skills.tick()
+        for n in task.names:
+            self.assertLess(max(abs(a - b) for a, b in zip(sim.tile_pos(n), start[n])), 0.002, n)
+        self.assertEqual(task.game.events, [])
+        self.assertEqual(task.game.score, 0)
 
 
 if __name__ == "__main__":
