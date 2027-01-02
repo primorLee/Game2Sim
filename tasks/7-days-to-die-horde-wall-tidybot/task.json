@@ -1,0 +1,15 @@
+{
+  "id": "7-days-to-die-horde-wall-tidybot",
+  "game": "7 Days to Die",
+  "part": "Reinforce five breached perimeter wall bays and lock their iron latches before the Day-7 22:00 Blood Moon horde",
+  "ability": "Time pressure",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115],
+  "plans": {"win": "win", "lose": "lose", "shortcut": "shortcut"},
+  "tested_rule": "blood_moon_deadline",
+  "why_no_rule_off": "",
+  "prohibited_events": ["bay_left_unlatched", "panel_shoved_on_floor", "panel_thrown"],
+  "on_github": {"python": "3.12", "setup": ["pip install --no-cache-dir -r env/requirements.txt"]}
+}
