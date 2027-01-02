@@ -1,0 +1,20 @@
+{"t": 9.88, "event": "round_started", "score": 0}
+{"t": 26.82, "event": "picked_up", "piece": "bush_2", "score": 0}
+{"t": 40.49, "event": "let_go", "piece": "bush_2", "score": 0}
+{"t": 41.31, "event": "laid", "piece": "bush_2", "cell": [3, 1], "score": 20}
+{"t": 56.38, "event": "picked_up", "piece": "grass_1", "score": 20}
+{"t": 70.06, "event": "let_go", "piece": "grass_1", "score": 20}
+{"t": 70.79, "event": "laid", "piece": "grass_1", "cell": [1, 2], "score": 25}
+{"t": 85.85, "event": "picked_up", "piece": "grass_2", "score": 25}
+{"t": 99.23, "event": "let_go", "piece": "grass_2", "score": 25}
+{"t": 99.96, "event": "laid", "piece": "grass_2", "cell": [2, 2], "score": 30}
+{"t": 114.87, "event": "picked_up", "piece": "tree_2", "score": 30}
+{"t": 127.64, "event": "let_go", "piece": "tree_2", "score": 30}
+{"t": 128.46, "event": "laid", "piece": "tree_2", "cell": [3, 0], "score": 130}
+{"t": 143.35, "event": "picked_up", "piece": "grass_3", "score": 130}
+{"t": 156.54, "event": "let_go", "piece": "grass_3", "score": 130}
+{"t": 157.27, "event": "laid", "piece": "grass_3", "cell": [2, 1], "score": 135}
+{"t": 157.87, "event": "merged", "kind": "grass", "group": [[1, 2], [2, 1], [2, 2]], "into": "bush", "cell": [2, 1], "score": 155}
+{"t": 158.47, "event": "merged", "kind": "bush", "group": [[1, 1], [2, 1], [3, 1]], "into": "tree", "cell": [2, 1], "score": 255}
+{"t": 159.07, "event": "merged", "kind": "tree", "group": [[2, 0], [2, 1], [3, 0]], "into": "hut", "cell": [2, 1], "score": 755}
+{"t": 159.07, "event": "hut_built", "score": 755}

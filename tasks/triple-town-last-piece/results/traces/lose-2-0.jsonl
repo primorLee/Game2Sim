@@ -1,0 +1,18 @@
+{"t": 10.46, "event": "round_started", "score": 0}
+{"t": 26.52, "event": "picked_up", "piece": "bush_2", "score": 0}
+{"t": 40.64, "event": "let_go", "piece": "bush_2", "score": 0}
+{"t": 41.41, "event": "laid", "piece": "bush_2", "cell": [3, 3], "score": 20}
+{"t": 56.48, "event": "picked_up", "piece": "grass_1", "score": 20}
+{"t": 70.54, "event": "let_go", "piece": "grass_1", "score": 20}
+{"t": 71.33, "event": "laid", "piece": "grass_1", "cell": [2, 4], "score": 25}
+{"t": 86.2, "event": "picked_up", "piece": "tree_2", "score": 25}
+{"t": 99.57, "event": "let_go", "piece": "tree_2", "score": 25}
+{"t": 100.34, "event": "laid", "piece": "tree_2", "cell": [2, 2], "score": 125}
+{"t": 115.16, "event": "picked_up", "piece": "grass_2", "score": 125}
+{"t": 128.96, "event": "let_go", "piece": "grass_2", "score": 125}
+{"t": 129.73, "event": "laid", "piece": "grass_2", "cell": [1, 4], "score": 130}
+{"t": 144.74, "event": "picked_up", "piece": "grass_3", "score": 130}
+{"t": 158.77, "event": "let_go", "piece": "grass_3", "score": 130}
+{"t": 159.57, "event": "laid", "piece": "grass_3", "cell": [2, 5], "score": 135}
+{"t": 160.17, "event": "merged", "kind": "grass", "group": [[1, 4], [2, 4], [2, 5]], "into": "bush", "cell": [2, 5], "score": 155}
+{"t": 160.77, "event": "goal_missed", "why": "all dealt pieces are laid and no hut was built", "score": 155}

@@ -61,13 +61,21 @@ Move a piece that lies on the board. It ends the round by `laid_piece_moved`.
 
 `task.json` lists both under `prohibited_events`.
 
+## Robots
+
+Three robot models play this level, each in a task folder of its own: a Franka Emika Panda with the Franka Hand ([`triple-town-last-piece`](../triple-town-last-piece)), a Universal Robots UR5e with a Robotiq 2F-85 ([`triple-town-last-piece-ur5e`](../triple-town-last-piece-ur5e)), and a Kinova Gen3 with 7 joints and a Robotiq 2F-85 ([`triple-town-last-piece-gen3`](../triple-town-last-piece-gen3)). Each plays every trial alone, with the same scene, rules, seeds, plans, and clock. The folders differ only in `env/robot.py`, `env/assets.json`, `task.json`, and the pages.
+
+- Time factor: 1 for all three. They drive and move their hands with the same speeds, and the clock of 600 s is the same
+- What had to change in the scene: nothing in the room, on the table, or on the counters. On the base, the column that carries the arm stands 0.22 m ahead of the middle and is 0.30 m high for the Panda and the UR5e, and 0.37 m ahead and 0.50 m high for the Gen3, whose links are shorter. Each robot has its own carrying pose
+- What is the robot's own: the grip. The Panda squeezes with up to 70 N, as its data sheet says. The 2F-85 keeps the actuator of Menagerie, which squeezes a peg with about 90 N in all, within the 20 to 235 N of its data sheet. The servos of the Gen3 in Menagerie are damped less, see `env/robot.py` of its folder
+
 ## Plans
 
 | Plan | What it does | Result by the rules alone | Rounds played |
 |---|---|---|---|
-| Winning | Lays the five dealt pieces so that the last grass goes onto the cell that touches the bushes and the trees | 755 points: bush, tree, and hut in one chain | 300 seeds by the rules, 32 in the simulation |
-| Losing | The same pieces on the same cells, but the last grass and an earlier one exchanged | 155 points: a bush where nothing waits for it, and the round is over | 300 seeds by the rules, 16 in the simulation |
-| Shortcut | Takes two finished trees from the supply shelf and lays them next to the tree on the board | The round ends at the first of them, with 0 points | 300 seeds by the rules, 16 in the simulation |
+| Winning | Lays the five dealt pieces so that the last grass goes onto the cell that touches the bushes and the trees | 755 points: bush, tree, and hut in one chain | 300 seeds by the rules, 32 in the simulation for each robot |
+| Losing | The same pieces on the same cells, but the last grass and an earlier one exchanged | 155 points: a bush where nothing waits for it, and the round is over | 300 seeds by the rules, 16 in the simulation for each robot |
+| Shortcut | Takes two finished trees from the supply shelf and lays them next to the tree on the board | The round ends at the first of them, with 0 points | 300 seeds by the rules, 16 in the simulation for each robot |
 
 ## Not found, or sources disagree
 
