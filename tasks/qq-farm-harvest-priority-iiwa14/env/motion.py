@@ -34,6 +34,9 @@ def poses(m):
     return {
         name: solve(m, y, z)
         for name, y, z in [
+            ("beside", -OFFSET + 0.115, 0.258),
+            ("open", -OFFSET - 0.052, 0.258),
+            ("clear_key", -OFFSET, 0.292),
             ("key", -OFFSET, 0.213),
             ("ready", -OFFSET, 0.253),
             ("pick", -OFFSET, 0.114),

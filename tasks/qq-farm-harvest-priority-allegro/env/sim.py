@@ -21,8 +21,8 @@ class Sim:
         m = self.m = scene.build(beds, visual)
         d = self.d = mj.MjData(m)
         self.poses = motion.poses(m)
-        d.qpos[:24] = np.r_[START, self.poses["ready"], OPEN]
-        d.ctrl[:] = np.r_[self.poses["ready"], START, OPEN]
+        d.qpos[:24] = np.r_[START, self.poses["beside"], OPEN]
+        d.ctrl[:] = np.r_[self.poses["beside"], START, OPEN]
         mj.mj_forward(m, d)
         self.snapshot = mj.MjData(m)
         self.frames = []
@@ -72,7 +72,11 @@ class Sim:
 
     def detect(self):
         d, g = self.d, self.game
-        if not self.started and d.joint("dispatch").qpos[0] > 0.006:
+        if (
+            not self.started
+            and d.joint("shield").qpos[0] >= 0.112
+            and d.joint("dispatch").qpos[0] > 0.006
+        ):
             self.started = True
             g.log("dispatch", travel_mm=round(1000 * d.joint("dispatch").qpos[0], 2))
         self.release_stems()
@@ -154,9 +158,13 @@ class Tools:
     def dock(self, i):
         s = self._sim
         if not s.started:
+            s.move("push", 0.72, pose="open")
+            s.move("center", 0.22, pose="ready")
+            if s.d.joint("shield").qpos[0] < 0.112:
+                raise RuntimeError("dispatch guard did not open")
             s.move("press", 0.34, pose="key")
             s.move("confirm", 0.12)
-            s.move("retract", 0.36, pose="ready")
+            s.move("retract", 0.36, pose="clear_key")
             if not s.started:
                 raise RuntimeError("dispatch key did not travel 6 mm")
         y = s.beds[i][0]
@@ -167,24 +175,24 @@ class Tools:
             rail=y,
             pose="ready",
         )
-        s.move("park", 0.47)
+        s.move("park", 0.36)
         if abs(s.d.qpos[0] - y) < 0.004:
             s.game.log("dock", plot=i)
 
     def pick(self):
         go = self._sim.move
         go("reach", 0.78, pose="pick", jaw=255)
-        go("align", 0.36)
+        go("align", 0.26)
         go("grasp", 0.27, jaw=0)
-        go("close", 0.18)
+        go("close", 0.12)
         go("lift", 0.8, pose="ready")
-        go("clear", 0.16)
+        go("clear", 0.04)
 
     def deposit(self, release=True):
         go = self._sim.move
         go("transfer", 0.82, pose="over")
         go("lower", 0.72, pose="drop")
-        go("settle", 0.58)
+        go("settle", 0.48)
         if release:
             go("release", 0.24, jaw=255)
             go("withdraw", 0.67, pose="over")
