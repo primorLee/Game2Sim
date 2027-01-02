@@ -1,0 +1,20 @@
+supermarket-simulator-rush-shelf-recovery-tidybot-leap
+
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `urgent_first` | 16/16 | 0 | 699.44 | 9.48 |  |
+| Losing plan | `bulk_first` | 0/16 | 0 | 699.44 | 5.49 |  |
+| Losing plan, tested rule off | `bulk_first` | 16/16 | 0 | 699.44 | 9.48 |  |
+| Shortcut | `direct_scan` | 0/16 | 0 | 699.44 | 5.49 |  |
+
+PASS  The winning plan completes every trial, and the losing plan none
+PASS  With the tested rule off, the losing plan completes the trials it lost
+PASS  The shortcut scores no more than the winning plan
+
+ended    win: day_complete × 16
+ended    lose: day_closed_incomplete × 16
+ended    lose_rule_off: day_complete × 16
+ended    shortcut: day_closed_incomplete × 16
+tests    not run
+
+The folder is ready for a review.

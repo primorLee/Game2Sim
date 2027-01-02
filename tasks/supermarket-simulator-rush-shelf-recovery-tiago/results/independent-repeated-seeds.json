@@ -1,0 +1,127 @@
+{
+  "role": "tiago",
+  "code": "6180a36ac3",
+  "actual_run": "53314292477",
+  "reference_run": 53309586623,
+  "separate_actual_calls": [
+    0,
+    9
+  ],
+  "source_receipts": [
+    "market-day-tiago-independent-repeats-53314292477.json"
+  ],
+  "compared": [
+    {
+      "seed": 0,
+      "condition": "win",
+      "source_score": "9.48",
+      "completed": "1",
+      "start": "24c280f319",
+      "actual_trace_sha256": "6c4c7191aa6d4cc591b3ef30f8e428137aab480ac70d0c3c28859fd342c29a8f",
+      "semantic_game_events_equal": true,
+      "full_dicts_exact_equal": true,
+      "event_count": 649,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    },
+    {
+      "seed": 0,
+      "condition": "lose",
+      "source_score": "5.49",
+      "completed": "0",
+      "start": "24c280f319",
+      "actual_trace_sha256": "5372186e27ce1b905df27fa0c7d8b6a6bd5009afd89fc90d3a16f6cc2f0b8fb3",
+      "semantic_game_events_equal": true,
+      "full_dicts_exact_equal": true,
+      "event_count": 619,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    },
+    {
+      "seed": 0,
+      "condition": "lose_rule_off",
+      "source_score": "9.48",
+      "completed": "1",
+      "start": "24c280f319",
+      "actual_trace_sha256": "7c6b054bd6331aa9b4ed1f9b70d6564d7c1db4d86ab1939c776959e3eabc0064",
+      "semantic_game_events_equal": true,
+      "full_dicts_exact_equal": true,
+      "event_count": 607,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    },
+    {
+      "seed": 0,
+      "condition": "shortcut",
+      "source_score": "5.49",
+      "completed": "0",
+      "start": "24c280f319",
+      "actual_trace_sha256": "5a60c2de50daa65dc9f0adcd604a0519a304bdd6f2f47157eb3358537c1c6246",
+      "semantic_game_events_equal": true,
+      "full_dicts_exact_equal": true,
+      "event_count": 591,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    },
+    {
+      "seed": 9,
+      "condition": "win",
+      "source_score": "9.48",
+      "completed": "1",
+      "start": "b2e01cbf44",
+      "actual_trace_sha256": "c3ac9dda5cbd9ffa4d8a90630474c807c46763b924da81f1f11448c64579a89d",
+      "semantic_game_events_equal": true,
+      "full_dicts_exact_equal": true,
+      "event_count": 631,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    },
+    {
+      "seed": 9,
+      "condition": "lose",
+      "source_score": "5.49",
+      "completed": "0",
+      "start": "b2e01cbf44",
+      "actual_trace_sha256": "6b5eec215792fd8dc05ed150a4bf7b21f67193f909c040c2fe6edc05d32a3a7c",
+      "semantic_game_events_equal": true,
+      "full_dicts_exact_equal": true,
+      "event_count": 685,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    },
+    {
+      "seed": 9,
+      "condition": "lose_rule_off",
+      "source_score": "9.48",
+      "completed": "1",
+      "start": "b2e01cbf44",
+      "actual_trace_sha256": "7a5f2b9d335760aec5aa4291ec63cca9717e6027a304314cbb8e7dfa5fde78e8",
+      "semantic_game_events_equal": true,
+      "full_dicts_exact_equal": true,
+      "event_count": 639,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    },
+    {
+      "seed": 9,
+      "condition": "shortcut",
+      "source_score": "5.49",
+      "completed": "0",
+      "start": "b2e01cbf44",
+      "actual_trace_sha256": "1e039bdcb1eccf6c1c1bd889bff6432cb31765da5822525d1e0acf0eefcecfa5",
+      "semantic_game_events_equal": true,
+      "full_dicts_exact_equal": true,
+      "event_count": 595,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    }
+  ]
+}

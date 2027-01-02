@@ -1,0 +1,118 @@
+[
+  {
+    "file": "stretch-whole-scene.png",
+    "sha256": "72dd93b6c58056276db5d050fa5c2eff5dee3b4180eb279ef0a50c7d8f98e5f9",
+    "raw_line_sha256": "26403958ec72f9ad661d66e12086c64ac961d8f7ad17336c3ff778ca57e947ec",
+    "frame_index": 0,
+    "t": 0.0,
+    "camera": "overview",
+    "camera_parameters": null,
+    "events": [],
+    "actual_held_skus": [],
+    "sku0_position": [
+      -1.399888,
+      0.06777,
+      0.784884
+    ],
+    "source_candidate_file": "whole-scene.png"
+  },
+  {
+    "file": "stretch-handled-object.png",
+    "sha256": "63963d006f7b728a4ede7dd45d3fa6b5b250dc3c325f67095850d454b1cefa45",
+    "raw_line_sha256": "2d8acc07aa9744ec8684af910e3337eae72b5ba3157b910b6c9e9fcefbffe27c",
+    "frame_index": 2225,
+    "t": 106.8,
+    "camera": "free",
+    "camera_parameters": {
+      "lookat": [
+        0.124336,
+        0.795098,
+        1.119086
+      ],
+      "distance": 0.78,
+      "azimuth": 0,
+      "elevation": -10
+    },
+    "events": [],
+    "actual_held_skus": [
+      0
+    ],
+    "sku0_position": [
+      0.124336,
+      0.795098,
+      1.119086
+    ],
+    "source_candidate_file": "handled-object-0.png"
+  },
+  {
+    "file": "stretch-robot-working.png",
+    "sha256": "a860cb6787cd1c778f8be1d66c1b13cced1251b5a7d65cbfd2d388cbde6737be",
+    "raw_line_sha256": "c5bb7230b74930e699d9d1bea7000a79f387565834e7fa223501000d888752af",
+    "frame_index": 2412,
+    "t": 115.776,
+    "camera": "free",
+    "camera_parameters": {
+      "lookat": [
+        0.180366,
+        1.761313,
+        0.88
+      ],
+      "distance": 2.0,
+      "azimuth": 45,
+      "elevation": -18
+    },
+    "events": [
+      {
+        "t": 115.776,
+        "event": "checkout_scanned",
+        "sku": 0,
+        "scored_subgoal": true
+      }
+    ],
+    "actual_held_skus": [
+      0
+    ],
+    "sku0_position": [
+      0.180366,
+      2.111313,
+      1.005393
+    ],
+    "source_candidate_file": "robot-working-45.png"
+  },
+  {
+    "file": "stretch-model-camera.png",
+    "sha256": "f8c66a8eb786f5d474f13ced07c86be031d0dda3bf9fd78db1800627ac9298d3",
+    "raw_line_sha256": "89ebaa9e18e1f8a9cb8e670de93fa3a07f11ea09fa575564a306667192292c3f",
+    "frame_index": 3017,
+    "t": 144.816,
+    "camera": "wrist",
+    "camera_parameters": null,
+    "events": [
+      {
+        "t": 144.784,
+        "event": "card_terminal_pressed",
+        "travel_m": 0.011217,
+        "normal_contact_n": 0.84182,
+        "contact_names": [
+          "finger_left",
+          "finger_right"
+        ],
+        "dwell_s": 0.064
+      },
+      {
+        "t": 144.784,
+        "event": "checkout_paid",
+        "sku": 0,
+        "cents": 399,
+        "scored_subgoal": true
+      }
+    ],
+    "actual_held_skus": [],
+    "sku0_position": [
+      -0.379316,
+      2.240951,
+      0.78491
+    ],
+    "source_candidate_file": "model-camera-pay-wrist.png"
+  }
+]

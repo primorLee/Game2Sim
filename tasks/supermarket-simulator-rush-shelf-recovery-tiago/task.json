@@ -1,0 +1,49 @@
+{
+  "id": "supermarket-simulator-rush-shelf-recovery-tiago",
+  "game": "Supermarket Simulator",
+  "part": "One complete adapted early supermarket business day, from physical opening through stock and cashier service to physical closing and daily ledger",
+  "ability": "Time pressure",
+  "robot": {
+    "base": "wheeled",
+    "hand": "gripper",
+    "robots": 1,
+    "model": "PAL Robotics TIAGo (single arm)"
+  },
+  "simulator": "MuJoCo 3.3.7",
+  "trial": "env.trial:run",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "plans": {
+    "win": "urgent_first",
+    "lose": "bulk_first",
+    "shortcut": "direct_scan"
+  },
+  "tested_rule": "urgent_customer_deadline",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "checkout_credit_without_shelf"
+  ],
+  "on_github": {
+    "python": "3.12",
+    "setup": [
+      "pip install -r env/requirements.txt",
+      "python -m env.fetch_tiago"
+    ]
+  }
+}

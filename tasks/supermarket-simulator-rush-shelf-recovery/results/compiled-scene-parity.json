@@ -1,0 +1,25 @@
+{
+  "models": {
+    "stretch": {
+      "actual_compiled_world_geoms": 467,
+      "total_geoms": 641,
+      "shared_shape_count": 514,
+      "shared_shape_sha256": "5cd28f42549e349003dd077afa6f2faf5f64c501d4fa956d590f177098ee196d"
+    },
+    "tiago": {
+      "actual_compiled_world_geoms": 467,
+      "total_geoms": 555,
+      "shared_shape_count": 514,
+      "shared_shape_sha256": "5cd28f42549e349003dd077afa6f2faf5f64c501d4fa956d590f177098ee196d"
+    },
+    "leap": {
+      "actual_compiled_world_geoms": 467,
+      "total_geoms": 628,
+      "shared_shape_count": 514,
+      "shared_shape_sha256": "5cd28f42549e349003dd077afa6f2faf5f64c501d4fa956d590f177098ee196d"
+    }
+  },
+  "shared_seed": 0,
+  "native_non_robot_shape_parity": true,
+  "description": "Compiled native model world, six loose SKU, two customer, day sign and terminal geometry/contact/mass/joints byte-identical across all three models. Robot-specific native joints excluded."
+}

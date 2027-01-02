@@ -1,0 +1,106 @@
+[
+  {
+    "file": "tiago-whole-scene.png",
+    "sha256": "c5e38044c833798c2a58264a520d2fe747e26f6a54c7faca8b067bcedb222ec7",
+    "raw_line_sha256": "11c330dbca203f8408942a90e764197922e66df791c04047019a4a92297ee319",
+    "frame_index": 0,
+    "t": 0.0,
+    "camera": "overview",
+    "camera_parameters": null,
+    "events": [],
+    "actual_held_skus": [],
+    "sku0_position": [
+      -1.399888,
+      0.06777,
+      0.784884
+    ],
+    "source_candidate_file": "whole-scene.png"
+  },
+  {
+    "file": "tiago-handled-object.png",
+    "sha256": "7c7aedffcd1deefd5f43478495b3e874d513025df435a4ecadcebb5b34b03fa1",
+    "raw_line_sha256": "2806c9b8e6d7ea068bafb9a8a52800061e8e83da93c64696cc0120d1e7873b81",
+    "frame_index": 1226,
+    "t": 58.848,
+    "camera": "free",
+    "camera_parameters": {
+      "lookat": [
+        -0.002174,
+        0.692709,
+        0.930916
+      ],
+      "distance": 0.78,
+      "azimuth": 180,
+      "elevation": -10
+    },
+    "events": [],
+    "actual_held_skus": [
+      0
+    ],
+    "sku0_position": [
+      -0.002174,
+      0.692709,
+      0.930916
+    ],
+    "source_candidate_file": "handled-object-180.png"
+  },
+  {
+    "file": "tiago-robot-working.png",
+    "sha256": "185f2ed06d5290912330d0323f45558e9f55a9e02150931d7e6d7419aed9f6a1",
+    "raw_line_sha256": "0ad258c2f05f2fc7d1efe8fc7b935badacb9b21306c6c574d8bdd9cdfaafedf9",
+    "frame_index": 2546,
+    "t": 122.208,
+    "camera": "free",
+    "camera_parameters": {
+      "lookat": [
+        0.183291,
+        1.772939,
+        0.88
+      ],
+      "distance": 2.0,
+      "azimuth": 45,
+      "elevation": -18
+    },
+    "events": [
+      {
+        "t": 122.16,
+        "event": "action",
+        "action": "scan"
+      },
+      {
+        "t": 122.208,
+        "event": "checkout_scanned",
+        "sku": 0,
+        "scored_subgoal": true
+      }
+    ],
+    "actual_held_skus": [
+      0
+    ],
+    "sku0_position": [
+      0.183291,
+      2.122939,
+      0.922889
+    ],
+    "source_candidate_file": "robot-working-45.png"
+  },
+  {
+    "file": "tiago-model-camera.png",
+    "sha256": "7e932c3aad90492155281a4e0585b05f930da11d2010c73bb686411494476f69",
+    "raw_line_sha256": "2806c9b8e6d7ea068bafb9a8a52800061e8e83da93c64696cc0120d1e7873b81",
+    "frame_index": 1226,
+    "t": 58.848,
+    "camera": "nav",
+    "camera_parameters": null,
+    "events": [],
+    "actual_held_skus": [
+      0
+    ],
+    "sku0_position": [
+      -0.002174,
+      0.692709,
+      0.930916
+    ],
+    "source_candidate_file": "model-camera-aisle-nav.png"
+  }
+]

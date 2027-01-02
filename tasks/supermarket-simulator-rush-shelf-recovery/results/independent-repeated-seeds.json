@@ -1,0 +1,127 @@
+{
+  "role": "stretch",
+  "code": "0c0ef0517d",
+  "actual_run": "53314292477",
+  "reference_run": 53309586623,
+  "separate_actual_calls": [
+    0,
+    9
+  ],
+  "source_receipts": [
+    "market-day-stretch-independent-repeats-53314292477.json"
+  ],
+  "compared": [
+    {
+      "seed": 0,
+      "condition": "win",
+      "source_score": "9.48",
+      "completed": "1",
+      "start": "a0a01e52f2",
+      "actual_trace_sha256": "0c25d24f487bf278b14e4b0c95781bacfda3691817992f6614045849b6a21766",
+      "semantic_game_events_equal": true,
+      "full_dicts_exact_equal": true,
+      "event_count": 221,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    },
+    {
+      "seed": 0,
+      "condition": "lose",
+      "source_score": "5.49",
+      "completed": "0",
+      "start": "a0a01e52f2",
+      "actual_trace_sha256": "c8611c6c14e1340697d673d7f78a98663e723054f0d433cb4002491a5fdfbc53",
+      "semantic_game_events_equal": true,
+      "full_dicts_exact_equal": true,
+      "event_count": 223,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    },
+    {
+      "seed": 0,
+      "condition": "lose_rule_off",
+      "source_score": "9.48",
+      "completed": "1",
+      "start": "a0a01e52f2",
+      "actual_trace_sha256": "1d91fa6328afef63687b7d30f1da361aacfe015bda86bcf71378a903df9a38a8",
+      "semantic_game_events_equal": true,
+      "full_dicts_exact_equal": true,
+      "event_count": 223,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    },
+    {
+      "seed": 0,
+      "condition": "shortcut",
+      "source_score": "5.49",
+      "completed": "0",
+      "start": "a0a01e52f2",
+      "actual_trace_sha256": "93cbb310dd43436db00af2a9415adbcf62a45f5d433fc243fe1a22ba8a4ab153",
+      "semantic_game_events_equal": true,
+      "full_dicts_exact_equal": true,
+      "event_count": 203,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    },
+    {
+      "seed": 9,
+      "condition": "win",
+      "source_score": "9.48",
+      "completed": "1",
+      "start": "8bb71fe08c",
+      "actual_trace_sha256": "d105eaf062e24b55db6097c84a0755e78649b886446dbdfe02fb56ee671a5b60",
+      "semantic_game_events_equal": true,
+      "full_dicts_exact_equal": true,
+      "event_count": 221,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    },
+    {
+      "seed": 9,
+      "condition": "lose",
+      "source_score": "5.49",
+      "completed": "0",
+      "start": "8bb71fe08c",
+      "actual_trace_sha256": "0b67d6580450f448ed84e12be501d74ffceb5cd111ea8e9656ba8f1a294031fc",
+      "semantic_game_events_equal": true,
+      "full_dicts_exact_equal": true,
+      "event_count": 223,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    },
+    {
+      "seed": 9,
+      "condition": "lose_rule_off",
+      "source_score": "9.48",
+      "completed": "1",
+      "start": "8bb71fe08c",
+      "actual_trace_sha256": "b0ccfe84d713845677d72d7516ad186c0ff4765b7503d34875681b99225faa91",
+      "semantic_game_events_equal": true,
+      "full_dicts_exact_equal": true,
+      "event_count": 223,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    },
+    {
+      "seed": 9,
+      "condition": "shortcut",
+      "source_score": "5.49",
+      "completed": "0",
+      "start": "8bb71fe08c",
+      "actual_trace_sha256": "95cfb3f24a938b9019a94ccea3b9d34e332365fd63ec1c46d6ef4f8ed946bdf5",
+      "semantic_game_events_equal": true,
+      "full_dicts_exact_equal": true,
+      "event_count": 203,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    }
+  ]
+}

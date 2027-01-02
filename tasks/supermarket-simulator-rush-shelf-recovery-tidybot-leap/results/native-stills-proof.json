@@ -1,0 +1,101 @@
+[
+  {
+    "file": "leap-whole-scene.png",
+    "sha256": "e99e3f65d34451f681aeeafb53405051cb41be22de1210cdcb0d6dc3a3c057c9",
+    "raw_line_sha256": "44f2b007251cd684e16649e3ca79b65676c4c6d82985d00a4eb190573cbb2616",
+    "frame_index": 0,
+    "t": 0.0,
+    "camera": "overview",
+    "camera_parameters": null,
+    "events": [],
+    "actual_held_skus": [],
+    "sku0_position": [
+      -1.399888,
+      0.06777,
+      0.784884
+    ],
+    "source_candidate_file": "whole-scene.png"
+  },
+  {
+    "file": "leap-handled-object.png",
+    "sha256": "d89b5f0d43247cdb35f3f475a93696a31cb62b12311ccf67aa7d492cc77d2518",
+    "raw_line_sha256": "af471f30edd039e16440a451e133da3a5a2e05c7115dc79f87e57a40f87b99da",
+    "frame_index": 1186,
+    "t": 56.928,
+    "camera": "free",
+    "camera_parameters": {
+      "lookat": [
+        0.000962,
+        0.33172,
+        0.915378
+      ],
+      "distance": 0.78,
+      "azimuth": 0,
+      "elevation": -10
+    },
+    "events": [],
+    "actual_held_skus": [
+      0
+    ],
+    "sku0_position": [
+      0.000962,
+      0.33172,
+      0.915378
+    ],
+    "source_candidate_file": "handled-object-0.png"
+  },
+  {
+    "file": "leap-robot-working.png",
+    "sha256": "296a406dd03c63b2bc8ae8fee7046eeb18e7ca2189a25589d01d325fc2a8fc0d",
+    "raw_line_sha256": "45572ee4f66be675e25eddea7bc1bd3f74f2290e8e233301551d3bec70e2710c",
+    "frame_index": 2397,
+    "t": 115.056,
+    "camera": "free",
+    "camera_parameters": {
+      "lookat": [
+        0.175282,
+        1.763767,
+        0.88
+      ],
+      "distance": 2.0,
+      "azimuth": 45,
+      "elevation": -18
+    },
+    "events": [
+      {
+        "t": 115.024,
+        "event": "checkout_scanned",
+        "sku": 0,
+        "scored_subgoal": true
+      }
+    ],
+    "actual_held_skus": [
+      0
+    ],
+    "sku0_position": [
+      0.175282,
+      2.113767,
+      0.910965
+    ],
+    "source_candidate_file": "robot-working-45.png"
+  },
+  {
+    "file": "leap-model-camera.png",
+    "sha256": "50a41bb5ed93a544f768bf37d233bf5637c7ad52c0e2c5932bfbc526ee52016d",
+    "raw_line_sha256": "af471f30edd039e16440a451e133da3a5a2e05c7115dc79f87e57a40f87b99da",
+    "frame_index": 1186,
+    "t": 56.928,
+    "camera": "head",
+    "camera_parameters": null,
+    "events": [],
+    "actual_held_skus": [
+      0
+    ],
+    "sku0_position": [
+      0.000962,
+      0.33172,
+      0.915378
+    ],
+    "source_candidate_file": "model-camera-aisle-head.png"
+  }
+]

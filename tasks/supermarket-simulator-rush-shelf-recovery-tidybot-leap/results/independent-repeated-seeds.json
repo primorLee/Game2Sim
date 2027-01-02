@@ -1,0 +1,469 @@
+{
+  "role": "leap",
+  "code": "b233ade1c0",
+  "actual_run": "53314924340",
+  "reference_run": 53309586623,
+  "separate_actual_calls": [
+    0,
+    9
+  ],
+  "source_receipts": [
+    "market-day-leap-independent-repeats-0-53314924340.json",
+    "market-day-leap-independent-repeats-9-53314924340.json"
+  ],
+  "compared": [
+    {
+      "seed": 0,
+      "condition": "win",
+      "source_score": "9.48",
+      "completed": "1",
+      "start": "fbf1c0ef35",
+      "actual_trace_sha256": "7a3c5c3ddc9ff6c19382cdf31f3a71d1691e88667e564a8af9fe9cbbc6cd7bb6",
+      "semantic_game_events_equal": true,
+      "actual_transient_contact_differences": {
+        "new_extra": [
+          {
+            "signature": "(('event', 'grip_contact'), ('sku', '0'))",
+            "n": 1
+          },
+          {
+            "signature": "(('event', 'grip_contact_lost'), ('sku', '0'))",
+            "n": 1
+          },
+          {
+            "signature": "(('event', 'grip_contact'), ('sku', '2'))",
+            "n": 2
+          },
+          {
+            "signature": "(('event', 'grip_contact_lost'), ('sku', '2'))",
+            "n": 2
+          },
+          {
+            "signature": "(('event', 'grip_contact'), ('sku', '3'))",
+            "n": 1
+          },
+          {
+            "signature": "(('event', 'grip_contact_lost'), ('sku', '3'))",
+            "n": 1
+          },
+          {
+            "signature": "(('event', 'grip_contact'), ('sku', '5'))",
+            "n": 1
+          },
+          {
+            "signature": "(('event', 'grip_contact_lost'), ('sku', '5'))",
+            "n": 1
+          }
+        ],
+        "old_extra": [
+          {
+            "signature": "(('event', 'grip_contact'), ('sku', '1'))",
+            "n": 2
+          },
+          {
+            "signature": "(('event', 'grip_contact_lost'), ('sku', '1'))",
+            "n": 2
+          },
+          {
+            "signature": "(('event', 'grip_contact'), ('sku', '4'))",
+            "n": 1
+          },
+          {
+            "signature": "(('event', 'grip_contact_lost'), ('sku', '4'))",
+            "n": 1
+          }
+        ]
+      },
+      "full_dicts_exact_equal": false,
+      "event_count": 245,
+      "max_event_time_delta_s": 0.031999999999996476,
+      "differing_event_dicts": 158,
+      "example_differences": [
+        {
+          "index": 7,
+          "new": {
+            "t": 18.992,
+            "event": "day_sign_physically_pressed",
+            "travel_m": 0.014317453721683181,
+            "contact_n": 1.5932961472871692,
+            "dwell_s": 0.064
+          },
+          "old": {
+            "t": 18.992,
+            "event": "day_sign_physically_pressed",
+            "travel_m": 0.014317453721683554,
+            "contact_n": 1.5932961472873626,
+            "dwell_s": 0.064
+          }
+        },
+        {
+          "index": 31,
+          "new": {
+            "t": 73.312,
+            "event": "shelf_stocked",
+            "sku": 0,
+            "slot": 0,
+            "scored_subgoal": true
+          },
+          "old": {
+            "t": 73.28,
+            "event": "shelf_stocked",
+            "sku": 0,
+            "slot": 0,
+            "scored_subgoal": true
+          }
+        },
+        {
+          "index": 43,
+          "new": {
+            "t": 91.912,
+            "event": "action",
+            "action": "drive"
+          },
+          "old": {
+            "t": 91.92,
+            "event": "action",
+            "action": "drive"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 0,
+      "condition": "lose",
+      "source_score": "5.49",
+      "completed": "0",
+      "start": "fbf1c0ef35",
+      "actual_trace_sha256": "aed97aa6b5282e459439bb31fbb4345ddef3dba0ccd38d9654ece6d8cc591044",
+      "semantic_game_events_equal": true,
+      "actual_transient_contact_differences": {
+        "new_extra": [],
+        "old_extra": [
+          {
+            "signature": "(('event', 'grip_contact'), ('sku', '0'))",
+            "n": 1
+          },
+          {
+            "signature": "(('event', 'grip_contact_lost'), ('sku', '0'))",
+            "n": 1
+          },
+          {
+            "signature": "(('event', 'grip_contact'), ('sku', '1'))",
+            "n": 1
+          },
+          {
+            "signature": "(('event', 'grip_contact_lost'), ('sku', '1'))",
+            "n": 1
+          },
+          {
+            "signature": "(('event', 'grip_contact'), ('sku', '4'))",
+            "n": 1
+          },
+          {
+            "signature": "(('event', 'grip_contact_lost'), ('sku', '4'))",
+            "n": 1
+          },
+          {
+            "signature": "(('event', 'grip_contact'), ('sku', '5'))",
+            "n": 1
+          },
+          {
+            "signature": "(('event', 'grip_contact_lost'), ('sku', '5'))",
+            "n": 1
+          }
+        ]
+      },
+      "full_dicts_exact_equal": false,
+      "event_count": 239,
+      "max_event_time_delta_s": 0.031999999999996476,
+      "differing_event_dicts": 68,
+      "example_differences": [
+        {
+          "index": 7,
+          "new": {
+            "t": 18.992,
+            "event": "day_sign_physically_pressed",
+            "travel_m": 0.014317453721683181,
+            "contact_n": 1.5932961472871692,
+            "dwell_s": 0.064
+          },
+          "old": {
+            "t": 18.992,
+            "event": "day_sign_physically_pressed",
+            "travel_m": 0.014317453721683554,
+            "contact_n": 1.5932961472873626,
+            "dwell_s": 0.064
+          }
+        },
+        {
+          "index": 31,
+          "new": {
+            "t": 73.312,
+            "event": "shelf_stocked",
+            "sku": 0,
+            "slot": 0,
+            "scored_subgoal": true
+          },
+          "old": {
+            "t": 73.28,
+            "event": "shelf_stocked",
+            "sku": 0,
+            "slot": 0,
+            "scored_subgoal": true
+          }
+        },
+        {
+          "index": 50,
+          "new": {
+            "t": 127.744,
+            "event": "shelf_stocked",
+            "sku": 1,
+            "slot": 1,
+            "scored_subgoal": true
+          },
+          "old": {
+            "t": 127.728,
+            "event": "shelf_stocked",
+            "sku": 1,
+            "slot": 1,
+            "scored_subgoal": true
+          }
+        }
+      ]
+    },
+    {
+      "seed": 0,
+      "condition": "lose_rule_off",
+      "source_score": "9.48",
+      "completed": "1",
+      "start": "fbf1c0ef35",
+      "actual_trace_sha256": "91e2271e645894176a0fe1441f6d865407b11dcbc8ac9894a6060260079adb6f",
+      "semantic_game_events_equal": true,
+      "actual_transient_contact_differences": {
+        "new_extra": [],
+        "old_extra": [
+          {
+            "signature": "(('event', 'grip_contact'), ('sku', '1'))",
+            "n": 1
+          },
+          {
+            "signature": "(('event', 'grip_contact_lost'), ('sku', '1'))",
+            "n": 1
+          }
+        ]
+      },
+      "full_dicts_exact_equal": false,
+      "event_count": 243,
+      "max_event_time_delta_s": 0.031999999999996476,
+      "differing_event_dicts": 68,
+      "example_differences": [
+        {
+          "index": 7,
+          "new": {
+            "t": 18.992,
+            "event": "day_sign_physically_pressed",
+            "travel_m": 0.014317453721683181,
+            "contact_n": 1.5932961472871692,
+            "dwell_s": 0.064
+          },
+          "old": {
+            "t": 18.992,
+            "event": "day_sign_physically_pressed",
+            "travel_m": 0.014317453721683554,
+            "contact_n": 1.5932961472873626,
+            "dwell_s": 0.064
+          }
+        },
+        {
+          "index": 31,
+          "new": {
+            "t": 73.312,
+            "event": "shelf_stocked",
+            "sku": 0,
+            "slot": 0,
+            "scored_subgoal": true
+          },
+          "old": {
+            "t": 73.28,
+            "event": "shelf_stocked",
+            "sku": 0,
+            "slot": 0,
+            "scored_subgoal": true
+          }
+        },
+        {
+          "index": 50,
+          "new": {
+            "t": 127.744,
+            "event": "shelf_stocked",
+            "sku": 1,
+            "slot": 1,
+            "scored_subgoal": true
+          },
+          "old": {
+            "t": 127.728,
+            "event": "shelf_stocked",
+            "sku": 1,
+            "slot": 1,
+            "scored_subgoal": true
+          }
+        }
+      ]
+    },
+    {
+      "seed": 0,
+      "condition": "shortcut",
+      "source_score": "5.49",
+      "completed": "0",
+      "start": "fbf1c0ef35",
+      "actual_trace_sha256": "cb37a00622b0e0580414faee9819129298555e97f8bd8c617a0e8d87b5fcfe87",
+      "semantic_game_events_equal": true,
+      "actual_transient_contact_differences": {
+        "new_extra": [
+          {
+            "signature": "(('event', 'grip_contact'), ('sku', '1'))",
+            "n": 1
+          },
+          {
+            "signature": "(('event', 'grip_contact_lost'), ('sku', '1'))",
+            "n": 1
+          }
+        ],
+        "old_extra": []
+      },
+      "full_dicts_exact_equal": false,
+      "event_count": 223,
+      "max_event_time_delta_s": 0.015999999999991132,
+      "differing_event_dicts": 7,
+      "example_differences": [
+        {
+          "index": 7,
+          "new": {
+            "t": 18.992,
+            "event": "day_sign_physically_pressed",
+            "travel_m": 0.014317453721683181,
+            "contact_n": 1.5932961472871692,
+            "dwell_s": 0.064
+          },
+          "old": {
+            "t": 18.992,
+            "event": "day_sign_physically_pressed",
+            "travel_m": 0.014317453721683554,
+            "contact_n": 1.5932961472873626,
+            "dwell_s": 0.064
+          }
+        },
+        {
+          "index": 67,
+          "new": {
+            "t": 146.064,
+            "event": "shelf_stocked",
+            "sku": 1,
+            "slot": 1,
+            "scored_subgoal": true
+          },
+          "old": {
+            "t": 146.048,
+            "event": "shelf_stocked",
+            "sku": 1,
+            "slot": 1,
+            "scored_subgoal": true
+          }
+        },
+        {
+          "index": 83,
+          "new": {
+            "t": 189.04,
+            "event": "customer_exited",
+            "sku": 0,
+            "native_xy": [
+              -0.8242418428609872,
+              -2.7950886972121705
+            ]
+          },
+          "old": {
+            "t": 189.04,
+            "event": "customer_exited",
+            "sku": 0,
+            "native_xy": [
+              -0.8242418553485162,
+              -2.79508873921802
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "seed": 9,
+      "condition": "win",
+      "source_score": "9.48",
+      "completed": "1",
+      "start": "4dac072530",
+      "actual_trace_sha256": "cfda393056c35f8cadbeeeeff50d08474fa0c5d178ae013d9695d03651d29490",
+      "semantic_game_events_equal": true,
+      "actual_transient_contact_differences": {
+        "new_extra": [],
+        "old_extra": []
+      },
+      "full_dicts_exact_equal": true,
+      "event_count": 247,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    },
+    {
+      "seed": 9,
+      "condition": "lose",
+      "source_score": "5.49",
+      "completed": "0",
+      "start": "4dac072530",
+      "actual_trace_sha256": "db5781180c3bbf6b3561d9ab9e1a735689335187c2bfa14f9160877fbbb06f21",
+      "semantic_game_events_equal": true,
+      "actual_transient_contact_differences": {
+        "new_extra": [],
+        "old_extra": []
+      },
+      "full_dicts_exact_equal": true,
+      "event_count": 251,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    },
+    {
+      "seed": 9,
+      "condition": "lose_rule_off",
+      "source_score": "9.48",
+      "completed": "1",
+      "start": "4dac072530",
+      "actual_trace_sha256": "fcb23b47fb88348b17778709af44d64c0765eefa5399bf93d34f42f840390836",
+      "semantic_game_events_equal": true,
+      "actual_transient_contact_differences": {
+        "new_extra": [],
+        "old_extra": []
+      },
+      "full_dicts_exact_equal": true,
+      "event_count": 251,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    },
+    {
+      "seed": 9,
+      "condition": "shortcut",
+      "source_score": "5.49",
+      "completed": "0",
+      "start": "4dac072530",
+      "actual_trace_sha256": "537c9455d30b64b3fcbbe0f2fc5ca810cd1f00b534abcfcdd2ef78326bc51d0c",
+      "semantic_game_events_equal": true,
+      "actual_transient_contact_differences": {
+        "new_extra": [],
+        "old_extra": []
+      },
+      "full_dicts_exact_equal": true,
+      "event_count": 223,
+      "max_event_time_delta_s": 0.0,
+      "differing_event_dicts": 0,
+      "example_differences": []
+    }
+  ]
+}
