@@ -4,31 +4,46 @@ A cook makes soup and then cooks a new batch containing the first can. Two indep
 
 ## Rules
 
-The [Steam achievement list](https://steamcommunity.com/achievements/448280) specifies the nested recipe. The [Steam walkthrough](https://steamcommunity.com/sharedfiles/filedetails/?id=1424715695) and [trophy guide](https://www.playstationtrophies.org/game/job-simulator-na/trophy/156346-soupception.html) describe filling, heating, adding ingredients, refilling and using the can. The guides vary on whether a second ingredient is always necessary. The benchmark consistently requires it.
+The [Steam achievement list](https://steamcommunity.com/achievements/448280) specifies the nested recipe. The [Steam walkthrough](https://steamcommunity.com/sharedfiles/filedetails/?id=1424715695) describes filling, heating, adding ingredients, refilling and using the can. The walkthrough treats a second ingredient as a possible aid. The benchmark consistently requires it.
 
 | Trigger | Effect | Game evidence | Simulation and rationale |
 |---|---|---|---|
-| Fill a heated pot | Water becomes available | Both guides describe heating water before cooking | One metered dose fills the pot. Pressing again while full stores no additional dose. This capacity is our choice to test planning across two cooks. |
+| Select pot mode | Enable filling and cooking | The walkthrough calls for switching the stove to a pot | A 64 mm passive selector needs 55 mm of travel and 30 ms of simultaneous finger contacts. This models the appliance mode, without swapping the vessel mesh. |
+| Turn up the burner | Enable cooking | The walkthrough calls for high heat | A 1.24 rad control needs at least 1.04 rad and 30 ms of both fingers on the crank. Leaving a stop deactivates its control. Heating and filling can occur in either order before cooking. |
+| Fill a pot | Water becomes available | The walkthrough requires water and heat | One metered dose fills the pot. Pressing again while full stores no additional dose. This capacity is our choice to test planning across two cooks. |
 | Press the tap | Dispense once | Robot adaptation of carrying water from the sink | Finger contact with over 6 mm travel for 30 ms. The spring must rise below 2 mm depression before another press. |
-| Release two items inside | Start cooking with water present | The trophy guide uses a pair of foods, then the can and another food | A supported base within 82 mm of the centre, within 2 mm of the floor height, free of both fingers for 150 ms. The limits allow for the footprint and exclude items on the rim. |
-| Maintain a recipe for 1.2 s | Replace its contents with a can | Guides describe a cooked can | Our interval lets the arm retract. A changed ingredient set restarts the timer. The burner stays hot. |
-| Cooking finishes | Empty the water supply | Both guides refill for the next batch | The binary reservoir is our abstraction of the refill step. Disabling `consume_water` retains the dose and changes nothing else. |
-| First can removed and reused | Second recipe can earn the achievement | Steam achievement and both guides | The first can must move more than 131 mm horizontally from the pot centre with its base at or above counter level (1 mm tolerance) and be returned as an ingredient. A plate earns a progress mark but is optional for completion. |
+| Release two items inside | Start cooking with water present | The walkthrough suggests another ingredient if the can alone does not cook | A supported base within 82 mm of the centre, within 2 mm of the floor height, free of both fingers for 150 ms. The limits allow for the footprint and exclude items on the rim. |
+| Maintain a recipe for 1.2 s | Replace its contents with a can | The recipe yields a can | Our interval lets the arm retract. A changed ingredient set restarts the timer. Turning heat off also resets the timer. |
+| Cooking finishes | Empty the water supply | The walkthrough refills for the next batch | The binary reservoir is our abstraction of the refill step. Disabling `consume_water` retains the dose and changes nothing else. |
+| First can removed and reused | Second recipe can earn the achievement | Steam achievement and walkthrough | The first can must move more than 131 mm horizontally from the pot centre with its base at or above counter level (1 mm tolerance) and be returned as an ingredient. A plate earns a progress mark but is optional for completion. |
 
 ## Kept, changed, left out
 
-| Mechanic | Treatment | Reason |
+| In the Gourmet Chef achievement | In this kitchen | Result |
 |---|---|---|
-| A cooked can becomes an ingredient | Kept | Identity survives transfer, so two fresh meals cannot substitute. |
-| Pot filling | Changed | A spring-loaded pot filler replaces a trip to the sink. Fill state and bubbles are drawn from the recipe state. There are no fluid forces. |
-| Creation and consumption | Rule event | The five free bodies exist from reset. A cook parks the consumed ingredients on an inaccessible shelf underneath the work area and releases the resulting can at the centre of the pot. Only this recipe event swaps poses. All other transfers use contact. |
-| Other appliances, orders and customers | Left out | The burner is already on. No other characters or score systems participate. |
+| Select the pot on the stove | Slide the selector into pot mode on a fixed appliance | Changed |
+| Draw water at the sink | Use a spring-loaded pot filler | Changed |
+| Carry the water in a vessel and pour | No vessel transport or fluid solver | Left out |
+| Turn up the burner | Rotate the burner crank to enable heat | Kept |
+| Add ingredients | Release two supported food pieces inside the pot | Kept |
+| Heat ingredients in water | Dwell for 1.2 seconds with heat and water | Kept |
+| Receive soup in a can | The first recipe yields a red can | Kept |
+| Take the soup out of the pot | The arm removes and temporarily stages the can | Kept |
+| Fill again before making more soup | A one-dose reservoir must be replenished | Kept |
+| Choose from the kitchen inventory | Three rigid toy foods replace the full selection | Changed |
+| Reuse the first soup as an ingredient | Return that particular free body | Kept |
+| Optionally add another ingredient | Require a second item for each cook | Changed |
+| Unlock Soupception | A second can containing the first completes the trial | Kept |
+
+This is a free-play achievement, independent of the restaurant's other orders. The game achievement is binary. The staging bonus and the water capacity are benchmark choices.
+
+The food pieces are rigid play-kitchen replicas. The pot filler displays a rule state. Liquid is never grasped. At the recipe event only, `env/physics.py::transform` parks consumed items below the counter and brings out a can. All five bodies already exist at reset. No tool or ingredient is fixed to a jaw.
 
 ## Scoring, start, and end
 
 The achievement is binary. `source_score` is 1 for a nested recipe and 0 otherwise. Ten separate marks give 10 benchmark points each. They are initial fill, tomato, mushroom and corn deposited separately, first cook, can removal, can on the plate, refill, first can returned, and nested cook. Each mark counts only once. The control retaining water needs no refill and can therefore finish with 90 points.
 
-The kitchen starts dry with three loose foods and an empty plate. Seeds permute the foods and jitter each location and the staging plate by up to 11 mm per axis. Cooking the first can again with another food completes the trial. Returning control without a nested recipe is a failed attempt, including a dry pot. A separate simulator watchdog marks a timeout at 180 seconds. The original game has no such deadline for this achievement.
+The kitchen starts in griddle mode with the heat off and a dry pot with three loose foods and an empty plate. Seeds permute the foods and jitter each location and the staging plate by up to 11 mm per axis. Cooking the first can again with another food completes the trial. Returning control without a nested recipe is a failed attempt, including a dry pot. A separate simulator watchdog marks a timeout at 180 seconds. The original game has no such deadline for this achievement.
 
 ## What the player cannot do
 
@@ -44,3 +59,7 @@ The task ends on `part_lost` if an active part falls more than 50 mm below the c
 | shortcut | One fill per batch | Hold the can above the pot | No second cook |
 
 No original gameplay was recorded in this contribution. The volume cap, timing, geometry, staging mark and tolerances are benchmark choices. The comparison establishes the effect of the proposed water-state model.
+
+## Robot variants
+
+All three folders use the same seeds, physical task layout, rule timers, success thresholds and simulator clock (time factor 1.0). Policy computation pauses that clock. A model can take longer to reach a waypoint. The minimum commanded duration is the larger of the scripted duration and the largest absolute joint displacement times 0.92 s/rad. The seven arm servos use the Menagerie limits of 87 Nm on joints 1–4 and 12 Nm on joints 5–7. The native Panda hand uses its coupled finger tendon.
