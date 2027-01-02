@@ -1,0 +1,71 @@
+{
+  "exact_runtime_by_variant": {
+    "panda": "62a50ed2db",
+    "iiwa": "3c7a4a7c64",
+    "xarm6": "4a1f6b91fc"
+  },
+  "shared_modules": {
+    "layout.py": {
+      "all_identical": true,
+      "sha256_by_variant": {
+        "panda": "a37aa756742fbbd0621c0d84aa3f6e51468b8f49210d6326ef9bf7bfed4a9247",
+        "iiwa": "a37aa756742fbbd0621c0d84aa3f6e51468b8f49210d6326ef9bf7bfed4a9247",
+        "xarm6": "a37aa756742fbbd0621c0d84aa3f6e51468b8f49210d6326ef9bf7bfed4a9247"
+      }
+    },
+    "rules.py": {
+      "all_identical": true,
+      "sha256_by_variant": {
+        "panda": "a1a5c46e90dc34a91eaf838d6c7e05e7f605cc86a7de1cb0900989b71013977c",
+        "iiwa": "a1a5c46e90dc34a91eaf838d6c7e05e7f605cc86a7de1cb0900989b71013977c",
+        "xarm6": "a1a5c46e90dc34a91eaf838d6c7e05e7f605cc86a7de1cb0900989b71013977c"
+      }
+    },
+    "mechanisms.py": {
+      "all_identical": true,
+      "sha256_by_variant": {
+        "panda": "d6771ee83d1e601c64e338216ed41cecf2c118d8cc03e142548971fcc492b48f",
+        "iiwa": "d6771ee83d1e601c64e338216ed41cecf2c118d8cc03e142548971fcc492b48f",
+        "xarm6": "d6771ee83d1e601c64e338216ed41cecf2c118d8cc03e142548971fcc492b48f"
+      }
+    },
+    "physical_switch.py": {
+      "all_identical": true,
+      "sha256_by_variant": {
+        "panda": "ef24336a3c5f717ae27fb4fffc2787589daa53b451fb1018c8edbaa86ffac45f",
+        "iiwa": "ef24336a3c5f717ae27fb4fffc2787589daa53b451fb1018c8edbaa86ffac45f",
+        "xarm6": "ef24336a3c5f717ae27fb4fffc2787589daa53b451fb1018c8edbaa86ffac45f"
+      }
+    },
+    "compliance.py": {
+      "all_identical": true,
+      "sha256_by_variant": {
+        "panda": "a4e63da6e76dd6ec0b66b23aef54f7dcf8da78ed999debc776106d5f9094d2fc",
+        "iiwa": "a4e63da6e76dd6ec0b66b23aef54f7dcf8da78ed999debc776106d5f9094d2fc",
+        "xarm6": "a4e63da6e76dd6ec0b66b23aef54f7dcf8da78ed999debc776106d5f9094d2fc"
+      }
+    },
+    "visuals.py": {
+      "all_identical": true,
+      "sha256_by_variant": {
+        "panda": "ec36162cf6066abe4fc5c55f0052daee40f7f836d0edd855c783fe09838b8967",
+        "iiwa": "ec36162cf6066abe4fc5c55f0052daee40f7f836d0edd855c783fe09838b8967",
+        "xarm6": "ec36162cf6066abe4fc5c55f0052daee40f7f836d0edd855c783fe09838b8967"
+      }
+    },
+    "detect.py": {
+      "all_identical": true,
+      "sha256_by_variant": {
+        "panda": "39a4a340eb85ed3812ba8060f8ac661749ac7e4bdb8f72f36b11bd7a949056dd",
+        "iiwa": "39a4a340eb85ed3812ba8060f8ac661749ac7e4bdb8f72f36b11bd7a949056dd",
+        "xarm6": "39a4a340eb85ed3812ba8060f8ac661749ac7e4bdb8f72f36b11bd7a949056dd"
+      }
+    }
+  },
+  "scope": "shared game-visible scene modules, not model-specific wrapper/controller",
+  "task_folders": {
+    "panda": "car-mechanic-simulator-2021-airbox-service",
+    "iiwa": "car-mechanic-simulator-2021-airbox-service-iiwa",
+    "xarm6": "car-mechanic-simulator-2021-airbox-service-xarm6"
+  }
+}

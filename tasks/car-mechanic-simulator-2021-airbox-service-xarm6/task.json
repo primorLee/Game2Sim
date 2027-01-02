@@ -1,0 +1,48 @@
+{
+  "id": "car-mechanic-simulator-2021-airbox-service-xarm6",
+  "game": "Car Mechanic Simulator 2021",
+  "part": "Complete an authored small Normal Order: accept the live engine-repair offer, physically diagnose and replace the worn air filter, restore the bonnet/cover/retainers, finish and receive the credit payout.",
+  "ability": "Understanding mechanisms",
+  "robot": {
+    "base": "Fixed-base UFACTORY xArm6 (6 articulated revolute joints)",
+    "hand": "Franka Hand (native 2 force-limited prismatic fingers; mechanical 30mm adapter)",
+    "robots": 1
+  },
+  "simulator": "PyBullet 3.2.7 CPU DIRECT",
+  "trial": "env.trial:run",
+  "seeds": [
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96
+  ],
+  "plans": {
+    "win": "qualifying_spare",
+    "lose": "under_condition_spare",
+    "shortcut": "submit_untouched"
+  },
+  "tested_rule": "job_minimum",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "under_condition_submission",
+    "incomplete_assembly_submission"
+  ],
+  "on_github": {
+    "python": "3.11",
+    "setup": [
+      "pip install -r env/requirements.txt"
+    ]
+  }
+}

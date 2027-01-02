@@ -1,0 +1,1763 @@
+{
+  "models": [
+    {
+      "source_commit": "540a16657b017193444f96066a1568c65475edc5",
+      "task_folder": "tasks/car-mechanic-simulator-2021-airbox-service",
+      "exact_runtime": "62a50ed2db",
+      "actual_solver_ticks": 3462245,
+      "actual_rows": 64,
+      "wins": {
+        "win-81.jsonl.gz": {
+          "file": "win-81.jsonl.gz",
+          "frames": 6243,
+          "sha256": "17947f7b61273a77097ac14bc5e585e55e6c2132b7b9b6f3861afe95080298f1",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-82.jsonl.gz": {
+          "file": "win-82.jsonl.gz",
+          "frames": 6216,
+          "sha256": "26499de500a4c2ae0df7810b8894eab707227bdf802cb09131e73bb461ddaadf",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-83.jsonl.gz": {
+          "file": "win-83.jsonl.gz",
+          "frames": 5943,
+          "sha256": "cd5443fd32432b3d42d122b01f20ab12b61203b47ed4199b3764ab1f36e3bfa1",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-84.jsonl.gz": {
+          "file": "win-84.jsonl.gz",
+          "frames": 6204,
+          "sha256": "488493e58b9943f40587eed3e0bc41b53250adfc3057c1e45a2384037c578356",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-85.jsonl.gz": {
+          "file": "win-85.jsonl.gz",
+          "frames": 5721,
+          "sha256": "6ce4b580829d14a3c898c016024d03d74f168fec391b0dbcf4b4904b0b0d7f4c",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-86.jsonl.gz": {
+          "file": "win-86.jsonl.gz",
+          "frames": 5112,
+          "sha256": "562107602b9b331df014037c6ee3103f31245330153c731dc5b1450851c2c360",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-87.jsonl.gz": {
+          "file": "win-87.jsonl.gz",
+          "frames": 6062,
+          "sha256": "e10de020b064b7b95db0c2f16b3dd2fbb6af17e7c2169c83b770e5978120cf60",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-88.jsonl.gz": {
+          "file": "win-88.jsonl.gz",
+          "frames": 5733,
+          "sha256": "46130fa1f981047569f017a7b63c20918a0271998308d6ca2cf16698825e010b",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-89.jsonl.gz": {
+          "file": "win-89.jsonl.gz",
+          "frames": 5734,
+          "sha256": "e12e8948fecc03771115b4d15f55bf1fa631e4ac15d5c749151a7728b5ad8e4e",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-90.jsonl.gz": {
+          "file": "win-90.jsonl.gz",
+          "frames": 6096,
+          "sha256": "1a6e95e505d3461ed7b8c6c92a8fc72634008ff01b32471a20d1a85026376da1",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-91.jsonl.gz": {
+          "file": "win-91.jsonl.gz",
+          "frames": 5629,
+          "sha256": "68d7618697771bd4e6b58ca46e252ef081506868df10a68b9be7bd69c99acf50",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-92.jsonl.gz": {
+          "file": "win-92.jsonl.gz",
+          "frames": 6256,
+          "sha256": "111c06fc894a163841e57ad50c2aaf593300938d106ea9acd2b3c998771da4e4",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-93.jsonl.gz": {
+          "file": "win-93.jsonl.gz",
+          "frames": 5345,
+          "sha256": "558360cf0831f6f5d408666c93cfac1548ff5e18a6968d96bc24f997edd5700e",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-94.jsonl.gz": {
+          "file": "win-94.jsonl.gz",
+          "frames": 5441,
+          "sha256": "17853b21aa56ae02a41c9495a063c3a190c6b99b869978751c9fe834305c180d",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-95.jsonl.gz": {
+          "file": "win-95.jsonl.gz",
+          "frames": 5846,
+          "sha256": "f382767fa5671406888719c23bd4006e617753571e90c1f24d142a871436f260",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-96.jsonl.gz": {
+          "file": "win-96.jsonl.gz",
+          "frames": 5941,
+          "sha256": "9864d780d8a4260728ff69b52fb9c4927acad81df859a0bf27db01c68a9495a0",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        }
+      }
+    },
+    {
+      "source_commit": "960d7d9f6a0b2272827095d396676a41284b7232",
+      "task_folder": "tasks/car-mechanic-simulator-2021-airbox-service-iiwa",
+      "exact_runtime": "3c7a4a7c64",
+      "actual_solver_ticks": 2939364,
+      "actual_rows": 64,
+      "wins": {
+        "win-81.jsonl.gz": {
+          "file": "win-81.jsonl.gz",
+          "frames": 4797,
+          "sha256": "b4a548c2d3b77589258f57fa51960cd95ad592f0dd2f71847ce3644bac27bbc6",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-82.jsonl.gz": {
+          "file": "win-82.jsonl.gz",
+          "frames": 4947,
+          "sha256": "0f7813a1b423e6e0f0d546f6020cdd518dcf6ec73cc0711178512002892ca56b",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-83.jsonl.gz": {
+          "file": "win-83.jsonl.gz",
+          "frames": 4874,
+          "sha256": "dba27ecef9287ab62c108813ac8010b8faea851dd389f3e24ea0b12fcc489f14",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-84.jsonl.gz": {
+          "file": "win-84.jsonl.gz",
+          "frames": 4847,
+          "sha256": "458bc5b1389c6867111bbb51d09cb363241941a8f2cdb9ff0480d71e0a92c650",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-85.jsonl.gz": {
+          "file": "win-85.jsonl.gz",
+          "frames": 4893,
+          "sha256": "494b93eac804241caf842799fa9c1ef987b5355cd55f0299fe5cde24c1a7fb6d",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-86.jsonl.gz": {
+          "file": "win-86.jsonl.gz",
+          "frames": 4925,
+          "sha256": "eddf21f2c8749fe1e035c5d6a9f9f3b209ceb38dd19171c36916ffec15f9db2f",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-87.jsonl.gz": {
+          "file": "win-87.jsonl.gz",
+          "frames": 4887,
+          "sha256": "8691cf69cc198a668e0070a34a42949049bdb1d645fb5c55a8eb0753f1ac69a3",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-88.jsonl.gz": {
+          "file": "win-88.jsonl.gz",
+          "frames": 4887,
+          "sha256": "2dbb82d88caf378a696e9287e2c8ad8a60582867f6db00b3b42f66f251b25226",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-89.jsonl.gz": {
+          "file": "win-89.jsonl.gz",
+          "frames": 5288,
+          "sha256": "494a784e8e874fee45b4b125ae9d2f5a9897c839af68ee03b5c2411c9e801341",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-90.jsonl.gz": {
+          "file": "win-90.jsonl.gz",
+          "frames": 4919,
+          "sha256": "e1c3f533f2cceeb4206abd36462f3e40446e3751f7633b4cb074096f137f029d",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-91.jsonl.gz": {
+          "file": "win-91.jsonl.gz",
+          "frames": 4916,
+          "sha256": "5691c16ed1bacd45a8626562a86f88574d2f984e89c330fff6aba62f80efec1c",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-92.jsonl.gz": {
+          "file": "win-92.jsonl.gz",
+          "frames": 4921,
+          "sha256": "dca96eed1fca34ebae0bb2ae1073daa09a569b492e2afb8e7535191d5b530c89",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-93.jsonl.gz": {
+          "file": "win-93.jsonl.gz",
+          "frames": 4860,
+          "sha256": "85295f2660d4a0747ab8fbfc827b50ef481940178efe4a88de9d86c114fc1348",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-94.jsonl.gz": {
+          "file": "win-94.jsonl.gz",
+          "frames": 4945,
+          "sha256": "2f7777a8b41eeb26e06164d04c629eb8537c2041701656a7c96d51b0b4d3372b",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-95.jsonl.gz": {
+          "file": "win-95.jsonl.gz",
+          "frames": 4821,
+          "sha256": "7110fbf28517973e181b15dee28c67dd76161cd402502695ab3cc4c7c8945979",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-96.jsonl.gz": {
+          "file": "win-96.jsonl.gz",
+          "frames": 4886,
+          "sha256": "ec1fa50da902c464dbfecec490c2a3c6743831c2f98bdd4f9b5bfad1d52a55b8",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        }
+      }
+    },
+    {
+      "source_commit": "3880fdad3cb1f865cf261f3dc232fbc39fd4bdcb",
+      "task_folder": "tasks/car-mechanic-simulator-2021-airbox-service-xarm6",
+      "exact_runtime": "4a1f6b91fc",
+      "actual_solver_ticks": 3159709,
+      "actual_rows": 64,
+      "wins": {
+        "win-87.jsonl.gz": {
+          "file": "win-87.jsonl.gz",
+          "frames": 5031,
+          "sha256": "9d689266dedf895d3f0092b2c9f31e4e1dcc1b8ecbf8796c3603d0f38f84e211",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-88.jsonl.gz": {
+          "file": "win-88.jsonl.gz",
+          "frames": 5047,
+          "sha256": "613711ae1171538d83dbbfd1699bec6d4b2f0617c1d75af410709a19de43f93b",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-81.jsonl.gz": {
+          "file": "win-81.jsonl.gz",
+          "frames": 5138,
+          "sha256": "376f31e72335d22440c4ded5d9a33ac636fe935b2ad0b3fa79c5278464a4966d",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-82.jsonl.gz": {
+          "file": "win-82.jsonl.gz",
+          "frames": 5282,
+          "sha256": "6c9f89caa72dfb0064aaf2a83ab98c8b37dcbfe0c1dbb5e4d3d05411f9ac08f4",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-83.jsonl.gz": {
+          "file": "win-83.jsonl.gz",
+          "frames": 5304,
+          "sha256": "fc565c36029f7be6533fe11e6ee7950574370fe7a908674b387984addd3f845f",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-84.jsonl.gz": {
+          "file": "win-84.jsonl.gz",
+          "frames": 5520,
+          "sha256": "69aa53f0ad03fb8960d7e82a2c3f0c8ac930ebed348371366974818834c9b83e",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-85.jsonl.gz": {
+          "file": "win-85.jsonl.gz",
+          "frames": 5345,
+          "sha256": "387bf5448f0b12955e75972098772978355cd18a7d6482c76b6ec0ba632f583c",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-86.jsonl.gz": {
+          "file": "win-86.jsonl.gz",
+          "frames": 5471,
+          "sha256": "e94a9f076fecb133603a9ffb181950d2828402ec2ee645fb8399429b56210aee",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-89.jsonl.gz": {
+          "file": "win-89.jsonl.gz",
+          "frames": 5335,
+          "sha256": "813e17428ea8ade8aaae30e9fc307a70c70d4998a92c148543226487d97eab30",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-90.jsonl.gz": {
+          "file": "win-90.jsonl.gz",
+          "frames": 5059,
+          "sha256": "c720435edd58db050aa7508dac9a3551e46b36ae5a01a39de9f8644114bb4bac",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-91.jsonl.gz": {
+          "file": "win-91.jsonl.gz",
+          "frames": 5246,
+          "sha256": "82af75402c8efee4b0adc35b3546da51e39a4d74f6f36b9411ab7fd21459b8bf",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-92.jsonl.gz": {
+          "file": "win-92.jsonl.gz",
+          "frames": 5298,
+          "sha256": "6549232efd8cd1caeb6238b9d30d919dc0a846604a6336b42df43f7967a609b7",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-93.jsonl.gz": {
+          "file": "win-93.jsonl.gz",
+          "frames": 5496,
+          "sha256": "fa44a222f775bd0e93dd0bcc20e6aa68aedce4c9e0e8bd9929702b20dfa0f7a0",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-94.jsonl.gz": {
+          "file": "win-94.jsonl.gz",
+          "frames": 5189,
+          "sha256": "12db1c6c352d3359eca9c72bd1d633815b55fe88a9b63f7ce2c9a5ee9e93893e",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-95.jsonl.gz": {
+          "file": "win-95.jsonl.gz",
+          "frames": 5198,
+          "sha256": "4eb62281af2425af490fe66cb45b90f5233a217c62804e21cce6274e1fe39785",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        },
+        "win-96.jsonl.gz": {
+          "file": "win-96.jsonl.gz",
+          "frames": 5222,
+          "sha256": "13b6f98754c720a8064c5a44267312525cc5529035efb22d175ff18c06e5700a",
+          "scored_goals": [
+            "filter_examined",
+            "hood_closed_after_service",
+            "hood_opened",
+            "lid_installed",
+            "lid_parked",
+            "lock_left",
+            "lock_right",
+            "old_removed",
+            "order_accepted",
+            "order_complete",
+            "spare_installed",
+            "unlock_left",
+            "unlock_right"
+          ],
+          "non_grasp_place_kinds": [
+            "opening",
+            "pulling",
+            "pressing"
+          ],
+          "witnesses": [
+            "accept",
+            "close",
+            "credits",
+            "inspect",
+            "open",
+            "pin",
+            "press",
+            "pull:left",
+            "pull:right"
+          ]
+        }
+      }
+    }
+  ],
+  "actual_rows": 192,
+  "actual_solver_ticks": 9561318,
+  "actual_win_count": 48,
+  "all_wins_13_goals_and_3_non_grasp_action_kinds": true
+}

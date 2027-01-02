@@ -1,0 +1,218 @@
+{
+  "panda": {
+    "robot": "panda",
+    "native_recorded_frames": 5474,
+    "positive_contact_samples_by_object": {
+      "submit": 155,
+      "hood": 1318,
+      "franka_panda": 1067,
+      "left": 750,
+      "lid": 2491,
+      "right": 568,
+      "old": 1090,
+      "spare1": 708,
+      "prop_release": 86
+    },
+    "nonfinger_positive_contacts_by_object": {
+      "hood": 426,
+      "lid": 794
+    },
+    "max_contact_N_by_object": {
+      "submit": 20.306957621298146,
+      "hood": 118.59739304336549,
+      "franka_panda": 3.2764610296624017,
+      "left": 64.81371717547567,
+      "lid": 119.73491454094423,
+      "right": 64.81658544411046,
+      "old": 7.38983718109968,
+      "spare1": 7.933468424294639,
+      "prop_release": 22.80251777965983
+    },
+    "robot_case_contact_examples": [
+      {
+        "time_s": 23.65,
+        "link": 8,
+        "object": "hood",
+        "normal_force_N": 0.19149193962521793
+      },
+      {
+        "time_s": 23.7,
+        "link": 8,
+        "object": "hood",
+        "normal_force_N": 20.017665662769534
+      },
+      {
+        "time_s": 23.75,
+        "link": 8,
+        "object": "hood",
+        "normal_force_N": 23.65771898001965
+      },
+      {
+        "time_s": 23.8,
+        "link": 8,
+        "object": "hood",
+        "normal_force_N": 31.275982433617425
+      },
+      {
+        "time_s": 23.85,
+        "link": 8,
+        "object": "hood",
+        "normal_force_N": 38.92260846656444
+      },
+      {
+        "time_s": 23.9,
+        "link": 8,
+        "object": "hood",
+        "normal_force_N": 40.87145444537374
+      }
+    ],
+    "archive_sha256": "db34ce7cad3e66b5ddd4a5a8afd4d0ff7b8203f273f71360bb0d2960e689abc8"
+  },
+  "iiwa": {
+    "robot": "iiwa",
+    "native_recorded_frames": 6000,
+    "positive_contact_samples_by_object": {
+      "submit": 472,
+      "static:172": 92,
+      "iiwa_franka_hand": 807,
+      "hood": 1518,
+      "left": 1116,
+      "lid": 1568,
+      "right": 794,
+      "old": 746,
+      "spare1": 799,
+      "prop_release": 281,
+      "static:179": 93
+    },
+    "nonfinger_positive_contacts_by_object": {
+      "iiwa_franka_hand": 760,
+      "hood": 364,
+      "lid": 161
+    },
+    "max_contact_N_by_object": {
+      "submit": 22.61280352274362,
+      "static:172": 61.52610366961654,
+      "iiwa_franka_hand": 1030.993719889767,
+      "hood": 92.78593955909294,
+      "left": 62.22087133117372,
+      "lid": 93.94710761249584,
+      "right": 55.47976102480256,
+      "old": 7.316232422916461,
+      "spare1": 7.354919170998597,
+      "prop_release": 17.921543266708483,
+      "static:179": 67.51470320152366
+    },
+    "robot_case_contact_examples": [
+      {
+        "time_s": 44.2,
+        "link": 8,
+        "object": "hood",
+        "normal_force_N": 6.356140234244327
+      },
+      {
+        "time_s": 44.25,
+        "link": 8,
+        "object": "hood",
+        "normal_force_N": 16.732372338581406
+      },
+      {
+        "time_s": 44.3,
+        "link": 8,
+        "object": "hood",
+        "normal_force_N": 20.22702161838253
+      },
+      {
+        "time_s": 44.35,
+        "link": 8,
+        "object": "hood",
+        "normal_force_N": 22.42120847720888
+      },
+      {
+        "time_s": 44.4,
+        "link": 8,
+        "object": "hood",
+        "normal_force_N": 22.31883046509048
+      },
+      {
+        "time_s": 44.45,
+        "link": 8,
+        "object": "hood",
+        "normal_force_N": 21.187997576358775
+      }
+    ],
+    "archive_sha256": "7799f7de0e56cc559f30fda30a7cfa1104a262a6a8ff4bfdfb30a7188ae9c1e7"
+  },
+  "xarm6": {
+    "robot": "xarm6",
+    "native_recorded_frames": 4913,
+    "positive_contact_samples_by_object": {
+      "submit": 103,
+      "static:172": 57,
+      "hood": 4391,
+      "xarm6_franka_hand": 1040,
+      "left": 704,
+      "right": 695,
+      "lid": 766,
+      "old": 416,
+      "spare1": 456,
+      "prop_release": 68,
+      "static:179": 61
+    },
+    "nonfinger_positive_contacts_by_object": {
+      "hood": 2553,
+      "lid": 81
+    },
+    "max_contact_N_by_object": {
+      "submit": 26.065996184099536,
+      "static:172": 65.32769736940075,
+      "hood": 143.14843085175698,
+      "xarm6_franka_hand": 1.5991651924358048,
+      "left": 69.73181236355023,
+      "right": 72.47111244573911,
+      "lid": 47.2122914395474,
+      "old": 5.587959207468121,
+      "spare1": 5.883753301514854,
+      "prop_release": 30.25507541147435,
+      "static:179": 63.02040108919857
+    },
+    "robot_case_contact_examples": [
+      {
+        "time_s": 24.55,
+        "link": 7,
+        "object": "hood",
+        "normal_force_N": 4.216977378836048
+      },
+      {
+        "time_s": 24.6,
+        "link": 7,
+        "object": "hood",
+        "normal_force_N": 18.854712253576007
+      },
+      {
+        "time_s": 24.65,
+        "link": 7,
+        "object": "hood",
+        "normal_force_N": 31.574849747442805
+      },
+      {
+        "time_s": 24.7,
+        "link": 7,
+        "object": "hood",
+        "normal_force_N": 41.63230813413822
+      },
+      {
+        "time_s": 24.75,
+        "link": 7,
+        "object": "hood",
+        "normal_force_N": 49.6402729628859
+      },
+      {
+        "time_s": 24.8,
+        "link": 7,
+        "object": "hood",
+        "normal_force_N": 55.14005775265568
+      }
+    ],
+    "archive_sha256": "99404b06d3d9b76d1854d7ccb6b083c49a221c754f0678c031d9dd161667a8e5"
+  }
+}

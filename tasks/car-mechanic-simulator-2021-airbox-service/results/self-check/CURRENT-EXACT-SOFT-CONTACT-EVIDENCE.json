@@ -1,0 +1,71 @@
+{
+  "panda": {
+    "exact_runtime": "62a50ed2db",
+    "actual_native_run": 53322134508,
+    "native_unit_tests": 18,
+    "compliance": {
+      "paper_slotted_filter_top": {
+        "pre_m": -0.0003270000017216143,
+        "largest_compression_m": 0.003771781672779732,
+        "post_m": -0.00032699999948001044,
+        "return_error_m": 2.2416038751756073e-12,
+        "peak_actual_normal_force_N": 1.1873439793322698,
+        "native_contact_samples": 600
+      },
+      "mounted_tire_radial_sector": {
+        "pre_m": -0.000508676271558531,
+        "largest_compression_m": 0.004331894245908332,
+        "post_m": -0.0005086657222723326,
+        "return_error_m": 1.0549286198389095e-08,
+        "peak_actual_normal_force_N": 1.1864252368845007,
+        "native_contact_samples": 568
+      }
+    }
+  },
+  "iiwa": {
+    "exact_runtime": "3c7a4a7c64",
+    "actual_native_run": 53317119801,
+    "native_unit_tests": 18,
+    "compliance": {
+      "paper_slotted_filter_top": {
+        "pre_m": -0.0003270000017216143,
+        "largest_compression_m": 0.003771781672779732,
+        "post_m": -0.00032699999948001044,
+        "return_error_m": 2.2416038751756073e-12,
+        "peak_actual_normal_force_N": 1.1873439793322698,
+        "native_contact_samples": 600
+      },
+      "mounted_tire_radial_sector": {
+        "pre_m": -0.000508676271558531,
+        "largest_compression_m": 0.004331894245908332,
+        "post_m": -0.0005086657222723326,
+        "return_error_m": 1.0549286198389095e-08,
+        "peak_actual_normal_force_N": 1.1864252368845007,
+        "native_contact_samples": 568
+      }
+    }
+  },
+  "xarm6": {
+    "exact_runtime": "4a1f6b91fc",
+    "actual_native_run": 53321572292,
+    "native_unit_tests": 18,
+    "compliance": {
+      "paper_slotted_filter_top": {
+        "pre_m": -0.0003270000021623125,
+        "largest_compression_m": 0.003771845473314869,
+        "post_m": -0.0003269999996178788,
+        "return_error_m": 2.544433739225249e-12,
+        "peak_actual_normal_force_N": 1.1873025682537508,
+        "native_contact_samples": 600
+      },
+      "mounted_tire_radial_sector": {
+        "pre_m": -0.000508676271558531,
+        "largest_compression_m": 0.004331894245908332,
+        "post_m": -0.0005086657222723326,
+        "return_error_m": 1.0549286198389095e-08,
+        "peak_actual_normal_force_N": 1.1864252368845007,
+        "native_contact_samples": 568
+      }
+    }
+  }
+}

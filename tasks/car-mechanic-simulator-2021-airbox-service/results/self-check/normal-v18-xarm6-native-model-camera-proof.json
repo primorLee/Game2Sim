@@ -1,0 +1,155 @@
+{
+  "source_runtime": "4a1f6b91fc",
+  "seed": 81,
+  "native_record_sha256": "376f31e72335d22440c4ded5d9a33ac636fe935b2ad0b3fa79c5278464a4966d",
+  "native_record_uncompressed_sha256": "ddc6a0987d1b20d5c6f4006961b5616d5dad5209beb319b10332763d1c9512ea",
+  "renderer": "PyBullet TinyRenderer same public observation API",
+  "frames": [
+    {
+      "sim_t": 0.0,
+      "actual_events": [],
+      "view": "overview",
+      "public_api_verbatim_jpeg": true,
+      "sha256": "87625f9fa7c3ddc76c796e2754b7edb08104007f385013a35e92aac2d8db7dbb",
+      "native_record_line_sha256": "523f8dfd4f9e0145597e47c8c80054cc8fbdaca411adedb03dc3304bc2d30f89",
+      "native_camera_parameters": [
+        [
+          0,
+          -0.23,
+          1.95
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        45
+      ],
+      "size": [
+        512,
+        320
+      ],
+      "held": [],
+      "visibility_signal": 56.84114583333333,
+      "filename": "normal-v18-xarm6-native-model-camera-0-overview.jpg"
+    },
+    {
+      "sim_t": 157.2,
+      "actual_events": [],
+      "view": "wrist",
+      "public_api_verbatim_jpeg": true,
+      "sha256": "bfb002f2899b3e31dcfc3e037be7bfec17dcf659e49dac562739f80d8bf74f9e",
+      "native_record_line_sha256": "d36fcb9af44a8ebf5f4e505e760b7e86adb27cb435bd529a21718206249ecadf",
+      "native_camera_parameters": [
+        [
+          -0.09898670017719269,
+          -0.12199562042951584,
+          0.5699771046638489
+        ],
+        [
+          -0.258989155292511,
+          0.08800353854894638,
+          0.3699782192707062
+        ],
+        65
+      ],
+      "size": [
+        512,
+        320
+      ],
+      "held": [],
+      "visibility_signal": 151.42079264322916,
+      "filename": "normal-v18-xarm6-native-model-camera-1-wrist.jpg"
+    },
+    {
+      "sim_t": 151.2,
+      "actual_events": [],
+      "view": "wrist",
+      "public_api_verbatim_jpeg": true,
+      "sha256": "f7ab3dc9c4451072ca3bac3fd246c3ac3038a56bdc8e1e3a718dcf0e23b78217",
+      "native_record_line_sha256": "ea2bcb44efd24e57cc88f14bb406e9e83104e0858e62cd470cd8fe18e292aeb5",
+      "native_camera_parameters": [
+        [
+          -0.09915049374103546,
+          -0.1220686063170433,
+          0.4599267542362213
+        ],
+        [
+          -0.2612284719944,
+          0.08723326772451401,
+          0.2608703076839447
+        ],
+        65
+      ],
+      "size": [
+        512,
+        320
+      ],
+      "held": [
+        "old"
+      ],
+      "visibility_signal": 147.5823541259762,
+      "filename": "normal-v18-xarm6-native-model-camera-2-wrist.jpg"
+    },
+    {
+      "sim_t": 149.2,
+      "actual_events": [],
+      "view": "wrist",
+      "public_api_verbatim_jpeg": true,
+      "sha256": "9078a2fe958ed3a622cb0cf678f69072d903530d07cedb5c629baed6304e81e9",
+      "native_record_line_sha256": "be321a019833d30f5d8bb9d7c80eed65d0803c93f2355f54296eb3fbc1560734",
+      "native_camera_parameters": [
+        [
+          0.06658770889043808,
+          -0.2920113801956177,
+          0.5668907761573792
+        ],
+        [
+          -0.09333263337612152,
+          -0.08114094287157059,
+          0.3677447438240051
+        ],
+        65
+      ],
+      "size": [
+        512,
+        320
+      ],
+      "held": [
+        "old"
+      ],
+      "visibility_signal": 147.4577453613281,
+      "filename": "normal-v18-xarm6-native-model-camera-3-wrist.jpg"
+    },
+    {
+      "sim_t": 139.1667,
+      "actual_events": [
+        "filter_examined"
+      ],
+      "view": "wrist",
+      "public_api_verbatim_jpeg": true,
+      "sha256": "8b2e150f2ec513d6dc1560c1b607a8d82d63b99a1c7b9040a8f2516e2c479fb3",
+      "native_record_line_sha256": "af5cff994276e0fbcd08eb34a8124591294513a6dcc044beaf03e6f2792915b4",
+      "native_camera_parameters": [
+        [
+          0.15992732346057892,
+          -0.3434907793998718,
+          0.3487030267715454
+        ],
+        [
+          -7.234957593027502e-05,
+          -0.13240450620651245,
+          0.1498495638370514
+        ],
+        65
+      ],
+      "size": [
+        512,
+        320
+      ],
+      "held": [],
+      "visibility_signal": 104.88894653320312,
+      "filename": "normal-v18-xarm6-native-model-camera-4-wrist.jpg"
+    }
+  ]
+}

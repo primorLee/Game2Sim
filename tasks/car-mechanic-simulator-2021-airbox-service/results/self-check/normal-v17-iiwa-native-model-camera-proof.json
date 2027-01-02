@@ -1,0 +1,151 @@
+{
+  "source_runtime": "3c7a4a7c64",
+  "seed": 81,
+  "native_record_sha256": "b4a548c2d3b77589258f57fa51960cd95ad592f0dd2f71847ce3644bac27bbc6",
+  "native_record_uncompressed_sha256": "28e3f60b01b454cd6c88071d4d8d8e8456a477dd4bcbbdcca7c5ca98c8c524af",
+  "renderer": "PyBullet TinyRenderer same public observation API",
+  "frames": [
+    {
+      "sim_t": 0.0,
+      "actual_events": [],
+      "view": "overview",
+      "public_api_verbatim_jpeg": true,
+      "sha256": "dd2f03ef0dfb43501836a8c0495e2d0902a40afa468ebb811b1ba2eba3f575bc",
+      "native_record_line_sha256": "d1d41197c4e9a4cebe96effe54154cec81d929368b57f1ff40ce3d0bd519849d",
+      "native_camera_parameters": [
+        [
+          0,
+          -0.23,
+          1.95
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        45
+      ],
+      "size": [
+        512,
+        320
+      ],
+      "held": [],
+      "visibility_signal": 60.230859375,
+      "filename": "normal-v17-iiwa-native-model-camera-0-overview.jpg"
+    },
+    {
+      "sim_t": 144.8,
+      "actual_events": [],
+      "view": "wrist",
+      "public_api_verbatim_jpeg": true,
+      "sha256": "42b5f05f6d81ad138f1cb57863388dbb6a303bf650fe7ba8912d8eb222c007a9",
+      "native_record_line_sha256": "7cdfdf3b4cfbe52702e1194e546e8f04f631f723e32b5788672524c4ba20075d",
+      "native_camera_parameters": [
+        [
+          -0.09898136556148529,
+          -0.1219865083694458,
+          0.5699812173843384
+        ],
+        [
+          -0.2589854300022125,
+          0.08801008760929108,
+          0.36998090147972107
+        ],
+        65
+      ],
+      "size": [
+        512,
+        320
+      ],
+      "held": [],
+      "visibility_signal": 114.47138671875,
+      "filename": "normal-v17-iiwa-native-model-camera-1-wrist.jpg"
+    },
+    {
+      "sim_t": 146.8,
+      "actual_events": [],
+      "view": "wrist",
+      "public_api_verbatim_jpeg": true,
+      "sha256": "420a3ffbc1a90a5177ffeab2c0fb7f8ff056953f167052d26af9fbf62521c43a",
+      "native_record_line_sha256": "f135c521e9d1c5a5ca6acb63a0ff97bce8a67dcd7448d7023dd0c30124337bf6",
+      "native_camera_parameters": [
+        [
+          0.18186093866825104,
+          -0.18674293160438538,
+          0.5701096057891846
+        ],
+        [
+          0.02121831476688385,
+          0.022727657109498978,
+          0.3700695335865021
+        ],
+        65
+      ],
+      "size": [
+        512,
+        320
+      ],
+      "held": [],
+      "visibility_signal": 109.29292399088543,
+      "filename": "normal-v17-iiwa-native-model-camera-2-wrist.jpg"
+    },
+    {
+      "sim_t": 130.8,
+      "actual_events": [],
+      "view": "wrist",
+      "public_api_verbatim_jpeg": true,
+      "sha256": "4cf1eabe052796a5f80143f740c55aee7db58f74b63bd506d6538dcdd514079e",
+      "native_record_line_sha256": "e8e6a3ded5f40a88d5c0d067bbf8eb1ac2af5dfe856caf6fff0425a7f2945c59",
+      "native_camera_parameters": [
+        [
+          0.16037315130233765,
+          -0.39196738600730896,
+          0.5210641622543335
+        ],
+        [
+          0.0003869281499646604,
+          -0.18215639889240265,
+          0.3208548426628113
+        ],
+        65
+      ],
+      "size": [
+        512,
+        320
+      ],
+      "held": [],
+      "visibility_signal": 106.54224853515625,
+      "filename": "normal-v17-iiwa-native-model-camera-3-wrist.jpg"
+    },
+    {
+      "sim_t": 126.7833,
+      "actual_events": [
+        "filter_examined"
+      ],
+      "view": "wrist",
+      "public_api_verbatim_jpeg": true,
+      "sha256": "505159c5deef40acc5b210a2c7d3ba4bb630170bfd65880d48bbee7d7829ad60",
+      "native_record_line_sha256": "481e07370d5b48395ac3c7e787a1e3fbb1c0bb3d3443d2be507ec8cad4d0fff7",
+      "native_camera_parameters": [
+        [
+          0.1599721610546112,
+          -0.34447360038757324,
+          0.3522971570491791
+        ],
+        [
+          -7.822507177479565e-05,
+          -0.13462381064891815,
+          0.15217986702919006
+        ],
+        65
+      ],
+      "size": [
+        512,
+        320
+      ],
+      "held": [],
+      "visibility_signal": 90.65283203125001,
+      "filename": "normal-v17-iiwa-native-model-camera-4-wrist.jpg"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Independent actual model play results
+
+The actual scripts here were authored in separate public-player-only model sessions. Each receipt identifies the precise source runtime, script SHA, actual scored goals and native outcome. Historical attempts are explicitly not counted as current-source evidence. The initial Sol round1 drafts were not executed and are not included as trials. The current exact full raw recordings are available through the current release links in the main task self-check and README. Historical actual results remain recorded, including incomplete and unsafe trajectories. These scripts are evidence, not policies imported by the native runtime.

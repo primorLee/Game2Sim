@@ -1,0 +1,224 @@
+{
+  "panda": {
+    "replays": [
+      {
+        "archive": "car-normal-panda-v21-independent-replay-81-53323237674-1.tar.gz",
+        "result": "All 4 trials came out the same."
+      },
+      {
+        "archive": "car-normal-panda-v21-independent-replay-83-53323237674-1.tar.gz",
+        "result": "All 4 trials came out the same."
+      },
+      {
+        "archive": "car-normal-panda-v21-independent-replay-81-83-96-53323237674-1.tar.gz",
+        "result": "All 12 trials came out the same."
+      }
+    ],
+    "causal": [
+      {
+        "archive": "car-normal-panda-v21-causal-terminal-53323237674-1.tar.gz",
+        "probe": "noop",
+        "source_score": 0,
+        "benchmark_score": 0.0,
+        "credits": 100,
+        "native_hardware_clean": true
+      },
+      {
+        "archive": "car-normal-panda-v21-causal-terminal-53323237674-1.tar.gz",
+        "probe": "double-job",
+        "source_score": 0,
+        "benchmark_score": 7.6923076923076925,
+        "credits": 100,
+        "native_hardware_clean": true
+      },
+      {
+        "archive": "car-normal-panda-v21-causal-terminal-53323237674-1.tar.gz",
+        "probe": "hover",
+        "source_score": 0,
+        "benchmark_score": 0.0,
+        "credits": 100,
+        "native_hardware_clean": true
+      },
+      {
+        "archive": "car-normal-panda-v21-causal-payout-53323237674-1.tar.gz",
+        "probe": "repeat-payout",
+        "source_score": 1,
+        "benchmark_score": 100.0,
+        "credits": 220,
+        "native_hardware_clean": true
+      },
+      {
+        "archive": "car-normal-panda-v21-causal-incomplete-53323237674-1.tar.gz",
+        "probe": "locked-lid",
+        "source_score": 0,
+        "benchmark_score": 15.384615384615385,
+        "credits": 100,
+        "native_hardware_clean": true
+      },
+      {
+        "archive": "car-normal-panda-v21-causal-incomplete-53323237674-1.tar.gz",
+        "probe": "incomplete-off-minimum",
+        "source_score": 0,
+        "benchmark_score": 61.53846153846154,
+        "credits": 100,
+        "native_hardware_clean": true
+      },
+      {
+        "archive": "car-normal-panda-v21-causal-incomplete-53323237674-1.tar.gz",
+        "probe": "incomplete",
+        "source_score": 0,
+        "benchmark_score": 61.53846153846154,
+        "credits": 100,
+        "native_hardware_clean": true
+      }
+    ]
+  },
+  "xarm6": {
+    "replays": [
+      {
+        "archive": "car-normal-xarm6-v18-independent-replay-83-53322959415-1.tar.gz",
+        "result": "All 4 trials came out the same."
+      },
+      {
+        "archive": "car-normal-xarm6-v18-independent-replay-81-53322959415-1.tar.gz",
+        "result": "All 4 trials came out the same."
+      },
+      {
+        "archive": "car-normal-xarm6-v18-independent-replay-81-83-96-53322959415-1.tar.gz",
+        "result": "All 12 trials came out the same."
+      }
+    ],
+    "causal": [
+      {
+        "archive": "car-normal-xarm6-v18-causal-terminal-53322959415-1.tar.gz",
+        "probe": "noop",
+        "source_score": 0,
+        "benchmark_score": 0.0,
+        "credits": 100,
+        "native_hardware_clean": true
+      },
+      {
+        "archive": "car-normal-xarm6-v18-causal-terminal-53322959415-1.tar.gz",
+        "probe": "double-job",
+        "source_score": 0,
+        "benchmark_score": 7.6923076923076925,
+        "credits": 100,
+        "native_hardware_clean": true
+      },
+      {
+        "archive": "car-normal-xarm6-v18-causal-terminal-53322959415-1.tar.gz",
+        "probe": "hover",
+        "source_score": 0,
+        "benchmark_score": 0.0,
+        "credits": 100,
+        "native_hardware_clean": true
+      },
+      {
+        "archive": "car-normal-xarm6-v18-causal-incomplete-53322959415-1.tar.gz",
+        "probe": "locked-lid",
+        "source_score": 0,
+        "benchmark_score": 15.384615384615385,
+        "credits": 100,
+        "native_hardware_clean": true
+      },
+      {
+        "archive": "car-normal-xarm6-v18-causal-incomplete-53322959415-1.tar.gz",
+        "probe": "incomplete",
+        "source_score": 0,
+        "benchmark_score": 61.53846153846154,
+        "credits": 100,
+        "native_hardware_clean": true
+      },
+      {
+        "archive": "car-normal-xarm6-v18-causal-incomplete-53322959415-1.tar.gz",
+        "probe": "incomplete-off-minimum",
+        "source_score": 0,
+        "benchmark_score": 61.53846153846154,
+        "credits": 100,
+        "native_hardware_clean": true
+      },
+      {
+        "archive": "car-normal-xarm6-v18-causal-payout-53322959415-1.tar.gz",
+        "probe": "repeat-payout",
+        "source_score": 1,
+        "benchmark_score": 100.0,
+        "credits": 220,
+        "native_hardware_clean": true
+      }
+    ]
+  },
+  "iiwa": {
+    "replays": [
+      {
+        "archive": "car-normal-iiwa-v17-independent-replay-83-53318002256-1.tar.gz",
+        "result": "All 4 trials came out the same."
+      },
+      {
+        "archive": "car-normal-iiwa-v17-independent-replay-81-53318002256-1.tar.gz",
+        "result": "All 4 trials came out the same."
+      },
+      {
+        "archive": "car-normal-iiwa-v17-independent-replay-81-83-96-53318002256-1.tar.gz",
+        "result": "All 12 trials came out the same."
+      }
+    ],
+    "causal": [
+      {
+        "archive": "car-normal-iiwa-v17-causal-safe-incomplete-53319809734-1.tar.gz",
+        "probe": "incomplete",
+        "source_score": 0,
+        "benchmark_score": 61.53846153846154,
+        "credits": 100,
+        "native_hardware_clean": true
+      },
+      {
+        "archive": "car-normal-iiwa-v17-causal-terminal-53318002256-1.tar.gz",
+        "probe": "noop",
+        "source_score": 0,
+        "benchmark_score": 0.0,
+        "credits": 100,
+        "native_hardware_clean": true
+      },
+      {
+        "archive": "car-normal-iiwa-v17-causal-terminal-53318002256-1.tar.gz",
+        "probe": "double-job",
+        "source_score": 0,
+        "benchmark_score": 7.6923076923076925,
+        "credits": 100,
+        "native_hardware_clean": true
+      },
+      {
+        "archive": "car-normal-iiwa-v17-causal-terminal-53318002256-1.tar.gz",
+        "probe": "hover",
+        "source_score": 0,
+        "benchmark_score": 0.0,
+        "credits": 100,
+        "native_hardware_clean": true
+      },
+      {
+        "archive": "car-normal-iiwa-v17-causal-payout-53318002256-1.tar.gz",
+        "probe": "repeat-payout",
+        "source_score": 1,
+        "benchmark_score": 100.0,
+        "credits": 220,
+        "native_hardware_clean": true
+      },
+      {
+        "archive": "car-normal-iiwa-v17-causal-safe-locked-lid-53319809734-1.tar.gz",
+        "probe": "locked-lid",
+        "source_score": 0,
+        "benchmark_score": 15.384615384615385,
+        "credits": 100,
+        "native_hardware_clean": true
+      },
+      {
+        "archive": "car-normal-iiwa-v17-causal-safe-incomplete-off-minimum-53319809734-1.tar.gz",
+        "probe": "incomplete-off-minimum",
+        "source_score": 0,
+        "benchmark_score": 61.53846153846154,
+        "credits": 100,
+        "native_hardware_clean": true
+      }
+    ]
+  }
+}
