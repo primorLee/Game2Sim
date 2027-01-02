@@ -1,8 +1,8 @@
 # Check a task
 
-Use this page before somebody hands in a task, and again when somebody reviews it. You look at the pictures and the videos, compare the level with the game, read the form and the code, and write a short report. You do not accept or decline a task. A person does.
+Use this page to compare a task with its game: for [item 6 of the self-check](self-check.md#6-it-is-like-the-game), for a proposal, and for the task of somebody else. You look at the pictures and the videos, list the level, answer ten questions, and write down what you found. You do not accept or decline a task. A person does.
 
-Asked whether a task is good, an assistant finds little. It finds far more when it answers fixed questions one by one, and when it looks for faults that people have already found in other tasks. This page has both.
+Asked whether a task is good, an assistant finds little. It finds far more when it answers fixed questions one by one, and when it looks for faults that people have already found in other tasks.
 
 ## What you need
 
@@ -31,7 +31,7 @@ Take the part of the game that the form names, such as one level, one day, or on
 - **Changed:** it is there, but it works in another way.
 - **Missing:** it is not there.
 
-Count a kept line as one and a changed line as a half. With 10 kept, 5 changed, and 5 missing lines, 12.5 of 20 are still there, or 63%. This number says how close the level is to the game.
+Count a kept line as one and a changed line as a half. With 10 kept, 5 changed, and 5 missing lines, 12.5 of 20 are still there, or 63%. This number says how close the level is to the game. **A task needs at least 40%.** Write the list and the sum down, and give one number.
 
 Compare your list with the table "Kept, changed, left out" in `RULES.md`, and name what is missing there.
 
@@ -42,7 +42,7 @@ Answer each one with yes, no, or not shown, and name the picture, the second of 
 | | The level | It is a yes if |
 |---|---|---|
 | 1 | Would a player recognize it? | You named the game, and the level if the game has levels, from the pictures alone. A sign with words is not enough, and neither is a guess |
-| 2 | Is it complete? | It can be played from the start of the level to its end, and no part that a player has to pass is missing. In a game without levels, it is one whole round, such as a day, an order, or a contest |
+| 2 | Is it complete? **A task needs a yes here** | It can be played from the start of the level to its end, and no part that a player has to pass is missing. In a game without levels, it is one whole round, such as a day, an order, or a contest |
 | 3 | Is everything there that matters? | At least half of your list is still there, and nothing that ends the level with a win or a loss is missing |
 | 4 | Does the robot do the real work? | It does what the player spends most of the time on, with its own hands. If that is moving through the level, it moves through it too |
 | 5 | Does it count like the game? | Points are won and lost as in the game, and the two videos show both. Numbers written over the picture are fine |
@@ -59,29 +59,11 @@ Give two numbers, such as level 3 of 5 and pictures 4 of 5.
 
 ## Faults that people have found
 
-Look for each of them, one by one. When a person finds a new kind of fault, add a line here, and look for it in every other open task too.
-
-| Fault | Where it shows |
-|---|---|
-| Only the title names the game, or a sign in the scene. Without it, nobody would know which one it is | Question 1 |
-| An arm on a table picks up a few blocks and puts them down, although the game is about something else. This is what an assistant tends to build when it gets only the name of the level | Question 4, and the kinds of action in the README |
-| The robot does not exist: a gantry, a hand that floats, or arms without a model name. A named arm on a plain wheeled base is fine if the README says so | The pictures, and the robot file in `env/` |
-| Fewer than [three robots of different models](robot.md#three-robots) play the level. The same arm on another base or with another hand is still one model | The README and the results table of each folder |
-| The gripper does not touch what it carries, or the thing is fastened to it | The video at each grasp. In the code, a weld, an attachment, or a position that is set during a trial |
-| The robot uses a tool without holding it | The video at each use |
-| Something counts that nobody can see, such as warmth or a fill level. A number on the screen is fine if the model gets it too | The events of the trace next to the video |
-| Something soft, such as cloth or dough, is a stiff body | If the level has something soft: `env/` uses neither deformables nor flex |
-| The video was drawn by another program than the pictures for the model, or by Blender | The line about the renderer in the form, and the code that writes each of them |
-| Plain boxes, flat colors, jagged shadows, an empty window, things without labels, wrong proportions, or a scene that is too dark | Questions 6 to 9 |
-| Simple grasping or placing, or a part of it, such as lowering the arm or lifting, is counted as a kind of action. None of these counts | The README |
-| The seeds change almost nothing, such as a few millimeters | `describe(seed)`, or the starts in the traces |
-| The trials were played with older code | `check_task.py` |
-| The recordings hold only a list of events | One of the uploaded files |
-| A source does not say what `RULES.md` says | Open each link |
+Each item of the [self-check](self-check.md) lists the faults that it should find. Look for each of them, one by one, and write down only those that you found. When a person finds a new kind of fault, add it to the item that should find it, and look for it in every other open task too.
 
 ## The report
 
-Keep it to one page, in this order:
+If you review the task of somebody else, go through [the seven items of the self-check](self-check.md) first. Repair nothing, and write "not checked" where you could not do a step. Keep the report to one page, in this order:
 
 ```
 Level 3 of 5. Pictures 4 of 5. Close to the game: 63% (10 lines kept, 5 changed, 5 missing).
@@ -89,10 +71,12 @@ Robots: the model, the base, and the hand of each, and whether it played all tri
 What is good: one to three sentences.
 What to change first: at most three points, the most important one first. For each, what you see, where, and what it takes for a yes.
 
+| Item of the self-check | Yes, no, or not checked | What shows it |
+|---|---|---|
+
 | Question | Yes or no | What shows it |
 |---|---|---|
 
-Faults found:
 Missing in the table of RULES.md:
 Not shown, or not checked:
 ```
@@ -105,5 +89,5 @@ Not shown, or not checked:
 
 - [ ] You looked at the pictures before you read the title, or asked an assistant that did not know it.
 - [ ] Every answer names a picture, a second, or a line.
-- [ ] Every fault in the table was looked for.
+- [ ] The known faults of every item were looked for.
 - [ ] The report says what you could not check.

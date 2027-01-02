@@ -15,7 +15,7 @@ If a level needs one fixed layout, plan many and choose by measurement. See [sca
 
 ## What is seen and what is touched
 
-Give every object two shapes: one for the cameras and one for contact. You can then change the look as often as you like, and the trials give the same numbers. The checker cannot tell a new look from new physics, because it counts every file in `env/` as code. So finish the look first, and then play all trials once more with `--again`.
+Everything that can be seen [is modelled](objects.md), and only the sky and the far view are left out. Give every object two shapes: one for the cameras and one for contact. You can then change the look as often as you like, and the trials give the same numbers. The checker cannot tell a new look from new physics, because it counts every file in `env/` as code. So finish the look first, and then play all trials once more with `--again`.
 
 - Build the contact shape from the same parts that are drawn. A table that is one solid block is an invisible wall for a policy that sees only pictures.
 - Keep the two close. Aim for 3 mm where fingers hold, and about 1 cm on other things that move. Furniture may differ by a few centimeters.
