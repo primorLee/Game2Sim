@@ -25,8 +25,20 @@ class Panda(unittest.TestCase):
         mujoco.mj_forward(world.m, world.d)
         return world
 
+    def outline(self, kind, size):
+        """Points on the surface of a box, a capsule, or a cylinder. Those on a round one lie close enough to miss its edge by less than 0.1 mm."""
+        import numpy as np
+
+        if kind == 6:
+            return size * [(a, b, c) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)]
+        self.assertIn(kind, (3, 5))
+        around = np.linspace(0, 2 * math.pi, 120, endpoint=False)
+        ring = np.stack([np.cos(around), np.sin(around), 0 * around], 1)
+        ends = [(ring, size[1])] if kind == 5 else [(ring * (c, c, 0) + (0, 0, s), size[1]) for c, s in ((math.cos(t), math.sin(t)) for t in np.linspace(0, math.pi / 2, 31))]
+        return np.concatenate([(points * (size[0], size[0], size[0]) + (0, 0, half)) * (1, 1, way) for points, half in ends for way in (-1, 1)])
+
     def parts(self, world):
-        """The corners of every shape of the robot that can touch, in front of the middle of its base."""
+        """Points on the outline of every shape of the robot that can touch, in front of the middle of its base."""
         import numpy as np
 
         m, d, found = world.m, world.d, []
@@ -36,10 +48,7 @@ class Panda(unittest.TestCase):
                     first = m.mesh_vertadr[m.geom_dataid[g]]
                     points = m.mesh_vert[first:first + m.mesh_vertnum[m.geom_dataid[g]]]
                 else:
-                    size = m.geom_size[g].copy()
-                    if m.geom_type[g] in (3, 5):  # a capsule and a cylinder have a radius and half a length, and round ends add to that of a capsule
-                        size = np.array([size[0], size[0], size[1] + (size[0] if m.geom_type[g] == 3 else 0)])
-                    points = size * [(a, b, c) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)]
+                    points = self.outline(m.geom_type[g], m.geom_size[g])
                 found.append((m.body(m.geom_bodyid[g]).name, points @ d.geom_xmat[g].reshape(3, 3).T + d.geom_xpos[g] - (*world.robot.base()[:2], 0)))
         return found
 
@@ -77,6 +86,8 @@ class Panda(unittest.TestCase):
             for k in range(theirs.body_jntnum[i]):
                 joint = theirs.joint(theirs.body_jntadr[i] + k)
                 for field in ("range", "limited", "axis", "stiffness", "damping", "armature", "frictionloss"):
+                    if field == "damping" and joint.name.startswith("finger"):  # it limits the speed of the fingers
+                        continue
                     np.testing.assert_array_equal(getattr(ours.joint(joint.name), field), getattr(joint, field), f"{joint.name} {field}")
         for i in range(7):
             motor = models[0].actuator(i)
@@ -89,6 +100,36 @@ class Panda(unittest.TestCase):
         most = {m.actuator(i).name: m.actuator_forcerange[i].tolist() for i in range(m.nu)}
         self.assertEqual(most, {name: [-limit, limit] for name, limit in {"joint_x": 60, "joint_y": 60, "joint_th": 20, **{f"actuator{i}": 87 if i < 5 else 12 for i in range(1, 8)}, "actuator8": 100}.items()})
         self.assertEqual(m.opt.timestep, 0.002)
+
+    def test_the_fingers_close_gently_and_hold_a_handle(self):
+        import mujoco
+        import numpy as np
+
+        world, fastest, depth = self.world([(1, 2)], (0, 2)), [0.0], [0.0]
+        robot, after = world.robot, world.robot.after_tick
+        fingers = [world.m.joint(name).dofadr[0] for name in ("finger_joint1", "finger_joint2")]
+
+        def watch():
+            fastest[0] = max(fastest[0], abs(world.d.qvel[fingers]).max())
+            depth[0] = max([depth[0], *(-contact.dist for contact in world.d.contact if robot.grip)])
+            after()
+
+        robot.after_tick = watch
+        self.assertIsNone(world._grab(0, (-1, 0)))
+        robot.wait(0.5)
+        pressed = {}
+        for i, contact in enumerate(world.d.contact):
+            for shape in contact.geom:
+                name = world.m.body(world.m.geom_bodyid[shape]).name
+                if name.endswith(("_finger", "_pad")):
+                    force = np.zeros(6)
+                    mujoco.mj_contactForce(world.m, world.d, i, force)
+                    pressed[name] = pressed.get(name, 0) + force[0]
+        self.assertEqual(len(pressed), 2, pressed)
+        for force in pressed.values():
+            self.assertTrue(40 < force < 55, pressed)
+        self.assertLess(depth[0], 0.004)
+        self.assertLess(fastest[0], 0.055)  # m/s, the real ones move at 0.05
 
     def test_the_fingertips_lead_when_it_pushes(self):
         from env.arm import TIP

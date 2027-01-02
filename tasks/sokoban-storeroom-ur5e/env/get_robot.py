@@ -13,13 +13,14 @@ VERSION = "75baad4273c9baa79bbafd158a96098831a96b3a"
 SOURCE = f"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/{VERSION}/"
 FOLDER = Path(__file__).resolve().parents[1] / "downloads"
 MODELS = {"stanford_tidybot": "tidybot.xml", "universal_robots_ur5e": "ur5e.xml"}
-DIGEST = "9fa8e72fe20fd0f68f6f6634b063cfdfece80871f06f4d2078017d4fac0b922a"  # of the names and the contents of all files
+LICENSES = {"stanford_tidybot/LICENSE-arm": "kinova_gen3/LICENSE", "stanford_tidybot/LICENSE-gripper": "robotiq_2f85/LICENSE"}  # of the parts of the TidyBot
+DIGEST = "8d4b2b1b770c06f0abe3fc7e390d0452db5c187710874b3d682e5fa9e57d9ee6"  # of the names and the contents of all files
 
 
 def fetch(name):
     path = FOLDER / name
     if not path.exists():
-        with urllib.request.urlopen(SOURCE + name, timeout=60) as page:
+        with urllib.request.urlopen(SOURCE + LICENSES.get(name, name), timeout=60) as page:
             data = page.read()
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
@@ -27,7 +28,7 @@ def fetch(name):
 
 
 def main():
-    told = []
+    told = [fetch(name) for name in LICENSES]
     for folder, model in MODELS.items():
         told += [fetch(f"{folder}/LICENSE"), fetch(f"{folder}/{model}")]
         meshes = sorted(set(re.findall(r'file="([^"]+)"', (FOLDER / folder / model).read_text(encoding="utf-8"))))

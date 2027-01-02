@@ -24,14 +24,30 @@ All sources were read on 2027-01-01. H is the [manual of Soko-Ban by Spectrum Ho
 
 ## Kept, changed, left out
 
-| Mechanic of the game | Kept, changed, or left out | Reason |
+One line for every area, thing, goal, and mechanic of Sokoban that touches this part, and then what is ours.
+
+| Area, thing, or mechanic of the game | Kept, changed, or left out | Reason |
 |---|---|---|
-| Pushing, one crate, four directions, no pulling | Kept | This is the game |
-| Crates are all alike | Kept | |
+| A warehouse of walls and floor cells | Kept | |
+| Passages one cell wide, in which the player can only push ahead | Kept | The three aisles and the doorway |
+| Crates, all alike | Kept | |
+| Storage places marked on the floor, as many as crates | Kept | |
+| The player walks over free cells in four directions | Kept | A robot drives instead of a person |
+| Pushing, one crate at a time, in four directions | Kept | This is the game |
+| No pulling | Kept | It is the tested rule |
+| A wall or a second crate stops a push | Kept | |
+| A push can be final, and the level is then lost without a word | Kept | |
+| The level ends when every crate is stored | Kept | |
+| Points for stored crates, for the level, and for pushes | Kept, as in H | Other versions count moves, pushes, or time |
+| The whole level is seen from above | Changed | A model gets the cells as numbers, as the screen shows them, and a picture from the camera of the robot. The videos look from above |
+| The storeroom is open | Changed | It has a sliding door, which is opened once |
+| A crate goes through any opening of one cell | Changed | A frame in the doorway holds it, see the table above |
+| Maps | Changed | No map of the game is used. Ours has the structure of its storage rooms, in small |
 | Undo and restart | Left out | H and T allow one step back, S any number. With undo, no mistake is final, and a robot cannot undo a push |
 | Limit on steps | Left out | Only S has one |
-| Points | Kept, as in H | Other versions count moves, pushes, or time |
-| Maps | Own maps | No map of the game is used |
+| A series of levels that get harder | Left out | This is one level, in another layout for every seed |
+
+That is 11 kept, 4 changed, and 3 left out. The handles on the crates are an addition and stand in the table above.
 
 ## Scoring, start, and end
 

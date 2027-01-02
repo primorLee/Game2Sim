@@ -11,26 +11,26 @@ For the next person or assistant who works on this folder.
 
 ## The robot
 
-The Stanford TidyBot of MuJoCo Menagerie. It is the simplest robot I found that can do the work: the cells are narrow, so the base has to drive sideways, and a gripper is enough for the handles. Stretch 3 and the one-armed TIAGo cannot drive sideways. PandaOmron can, but its base is 0.7 m long, and it was not needed.
+A Franka Panda on the wheeled base of the Stanford TidyBot. This folder is a copy of [`sokoban-storeroom`](../sokoban-storeroom), and its `NOTES.md` has the history of the level. What differs is in `env/arm.py`, in the files of the robot that `env/get_robot.py` downloads, and in the tests and pages that name the robot.
 
 | Measure | Value | Compared with |
 |---|---|---|
-| Push | at most 60 N, our limit. The published model has none | 39 N for one crate, 78 N for two (16 kg, friction 0.25). From a standing start against two crates it moves them 1 cm and stops. With a run-up it moves the second one by up to 14 cm, and `pushed two at once` reports it |
-| Grip | 52 N per finger on a handle, friction 0.7, both as published | 39 N to pull one crate. By these numbers the grip gives way at 73 N. In a test it held 61 N |
+| Push | at most 60 N, our limit for the motors of the base | 39 N for one crate, 78 N for two (16 kg, friction 0.25). From a standing start against two crates it moves them by less than 5 cm and stops |
+| Grip | 49 N per finger on a handle, friction 1.0 as published | 39 N to pull one crate. With the friction lowered in a test, the pull still worked at 0.85 in both trials, at 0.7 in one of two, and at 0.6 in none. The handle slips by about 2 cm in a pull |
+| Fingers | at most 5 cm/s, and at most 50 N each | [manual of the Franka Hand](https://franka.de/hubfs/Product%20Manual%20Franka%20Hand_R50010_1.2_EN.pdf), section 5.1: 5 cm/s, and 30 to 70 N |
 | Width | 0.48 m | 0.56 m between the posts of the door frame, 0.616 m in the doorway |
 | Height | 1.15 m with the camera | 1.18 m under the rail of the door |
-| Reach | the fingertips get to 0.36 m (pushing), 0.78 m (handle of a crate), and 0.97 m (handle of the door), each from 0.36 to 0.7 m in front of the middle of the base | the hand is used at 0.42 to 0.5 m |
-| Speed of the base | 0.6 m/s free, 0.3 m/s pushing, 0.25 m/s pulling | 1 m/s, the top speed that the paper on its successor [TidyBot++](https://arxiv.org/abs/2412.10447) gives. I found no number for the TidyBot itself |
-| Joints of the arm, over 352 trials | at most 50 N m and 0.6 rad/s in joints 1 to 4, 22 N m and 1.0 rad/s in joints 5 to 7 | [user guide of the Gen3](https://csis.pace.edu/robotlab/papers/Gen3Manual.pdf), actuator specifications: 54 N m at the peak, 32 N m all the time, 1.36 rad/s. Small joints 34, 13, and 2.6. The published model allows 105 and 52 N m |
-| Turning force of the base | at most 20 N m, our limit | too little to hold its heading while the arm drags a crate sideways |
+| Reach in front of the middle of the base | 0.32 to 0.80 m at 0.5 m height (pushing), 0.12 to 0.78 m at 0.78 m (handle of a crate), 0.10 to 0.76 m at 0.97 m (handle of the door) | the hand is used at 0.42 to 0.5 m |
+| Joints of the arm, over 8 trials | at most 55 N m in joints 1 to 4 and 9 N m in joints 5 to 7, 0.6 rad/s | limits of the published model: 87 and 12 N m |
+| Turning force of the base | at most 20 N m, our limit | 8.5 N m was needed |
 
-- The camera under the wrist sticks out. With the hand pointing nearly straight down it touches the crate before the fingertips do. At a lean of 40 degrees the fingertips lead by 2 cm.
-- The published model has two cameras. One looks at the floor in front of the base, the other at the hand, which pushes against a crate. Neither shows the way, so there is a third one on a mast.
-- The gripper counts the other way round than that of the Panda: 0 is open, 255 is shut.
+- The hand may reach at most 0.45 m ahead while the robot pushes. Farther out it drags the open door shut again.
+- The gripper command of the task is 0 for open and 255 for shut. The model of the Franka Hand counts the other way round, and `env/arm.py` turns it.
+- The camera on the mast is ours, for the reason given in the notes of the first robot.
 
 ## Done
 
-- Scene, robot, detectors, three plans, tools for a model, tests, the finished look, and the results table.
+- Robot, skills, tests, and the results table. The scene, the rules, the detectors, the plans, and the look are those of the first robot.
 
 ## The look
 
@@ -42,20 +42,12 @@ The Stanford TidyBot of MuJoCo Menagerie. It is the simplest robot I found that 
 
 ## Open
 
-- Attacks on the detectors with the TidyBot, with no rule enforced. Blocked doorway, seeds 900-959: random strokes freed the crate in 60 of 60 levels, each time after `pulled` was reported. Two crates at once, seeds 700-779: it happened in 57 of 80 trials and was reported in all of them. Past the side of a crate, seeds 740-779: 40 of 40, all reported before 10 cm. Across the grid by 15 cm, seeds 740-779: 14 of 40. `moved diagonally` reported 12. In the other two the crate stayed within the 12 cm that it allows, and `pulled` was reported.
+- The attacks on the detectors that the notes of the first robot list were made with that robot. With this one, a second assistant dragged a crate by its handle backward, sideways, and with the arm alone, and `pulled` was reported each time. It could not get the hand onto the top of a crate so that it drags, so this way is not tested.
+- Nobody sells this arm on this base. How the real parts would be bolted together is not worked out: the arm stands 10 cm behind the middle of the plate, and its foot has no screws.
 
 ## Failed, and why
 
-- A Franka Panda on a box of our own, the first robot: no such robot exists, so it was replaced.
-- A camera mast of 1.35 m: it went through the rail of the door, which was only drawn, so nothing stopped it. Now the mast is lower, and the rail can be touched.
-- A hand that could not come back: from about a quarter of the poses that a policy can send it to, the search for joint angles got stuck on the way to the pushing pose. Now it starts again from the home pose.
-- Two or three crates and no door: too short, with 3 or 4 sub-goals and only driving and pushing.
-- A door handle at 0.56 m: the lowered hand ran into it whenever the robot stood before the open door. At 0.97 m it is above the handles of the crates and above the hand.
-- A straight bay instead of a storeroom behind a doorway: a crate on the front place can be pushed one place deeper, so nothing was final. A search over all pushes found it.
-- A doorway without a frame: the robot pushed the crate through and dragged it aside with its fingertips.
-- A ceiling over the doorway, so that no arm reaches the top of a crate: with a gap of 2 cm the fingers still got in and dragged the crate back by 2 to 3 cm per stroke. It was taken out. The detector `pulled` stops the trial instead.
-- Handles only when the rule is off: then two things change at once, the rule and the crates. Now they are always there.
-- Counting steps before pushes in the search: the shortest walk pushed a crate into a dead corner.
-- A losing plan that pulls whenever it may: with the rule off it walked inside first and never made the mistake. Now it pulls only where no push helps.
-- A detector `pulled` that counted only the way toward the robot: with the hand on the handle the base drove past the side of the crate and dragged it 0.3 m off a wall, and nothing was reported. Counting every motion more than 45 degrees off "away" was not enough either: slanted strokes from two sides in turn carried a crate a whole cell off a wall. Now only motion along the grid, away from a robot in line behind the crate, is a push, and all the rest counts.
-- Shortcuts that take a crate across the hall at a slant: pushing at the middle of the face turns the crate, a grip on the handle is too small to stop that, and a press from above turns the base. None completed a slanted way even with `no diagonals` switched off, so they prove nothing.
+- The published spring of the gripper: it holds a bar of 4 cm with about 1 N a finger, and the handle slipped out. Now it is stiffer, with the same limit of force.
+- A stiff spring without a limit of speed: the fingers closed at 1.7 m/s, hit the bar with up to 2.8 kN, and sank 12 mm into it. At the 5 cm/s of the real hand they sink 3 mm.
+- The arm in the middle of the plate: it could not fold far enough to push. It stands 10 cm farther back.
+- A lower hand while pushing: the flange above it pushed on the handle of the crate, at 0.58 m height.

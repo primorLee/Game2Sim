@@ -28,6 +28,7 @@ VIEWS = {  # the point it looks at, from the doorway; distance, direction, and h
     "work": ((-0.9, 0, 0.5), 3.3, 50, -22),
 }
 WIDE, HIGH = 1280, 720
+NEAR = 0.02  # m, what is closer to a camera is not drawn
 
 
 class Painter:
@@ -35,6 +36,7 @@ class Painter:
 
     def __init__(self, model):
         self.model, self.data = model, mujoco.MjData(model)
+        model.vis.map.znear = NEAR / model.stat.extent  # MuJoCo measures it in sizes of the whole hall, and then the arm in front of the camera is cut open
         self.renderer = Renderer(mjrf.Context(mjrf.ContextConfig(graphics_api=mjrf.GraphicsApi.GRAPHICS_API_VULKAN)))
         self.room = ModelScene(self.renderer.context, model, self.renderer.scene("room"))
         self.picture = np.zeros((HIGH, WIDE, 3), np.uint8)

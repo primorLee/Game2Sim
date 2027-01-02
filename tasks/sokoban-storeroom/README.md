@@ -10,14 +10,16 @@ A wheeled robot with one arm opens a storeroom and pushes four crates onto stora
 - Others who helped: none
 - Ability: Thinking ahead
 - Decision being tested: Which storage place is filled first, when the nearest one blocks the others and a push cannot be taken back
-- Length: in every trial the winning plan completes five scored sub-goals, the opened door and four stored crates, and then the level itself. It uses four kinds of action: driving, grasping, opening, and pushing
+- Length: in every trial the winning plan completes five scored sub-goals, the opened door and four stored crates, and then the level itself. It uses three kinds of action: driving, opening, and pushing. Taking the handle of the door is not counted
 - Changes to the rules of the game: no undo, no restart, and a sliding door, a door frame, and handles of our own, see [RULES.md](RULES.md)
 
 ## Environment
 
 - Simulator and version, hardware, dependencies: MuJoCo 4.1.0 and numpy 2.4.6 on Python 3.11 or later. It needs a processor and no graphics card. One trial takes 5 to 30 s
 - Robot: wheeled base, gripper, 1 in total. The [Stanford TidyBot](https://tidybot.cs.princeton.edu), a base that drives in every direction with a Kinova Gen3 arm and a Robotiq 2F-85 gripper, as published in [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/stanford_tidybot). Two things are ours. The motors of the published base have no limit, so here they push with at most 60 N and turn with at most 20 N m. One crate needs 39 N and two need 78 N. And a camera stands on a thin mast at the back of the base. The joints of the arm get the peak torque of the manual, 54 and 34 N m, and the gripper is as published
+- The other robots that play this level: [Franka Panda](../sokoban-storeroom-panda) and [UR5e with a Robotiq 2F-85 gripper](../sokoban-storeroom-ur5e), each in a folder of its own with the same level, rules, seeds, and plans
 - What the policy sees: a plan gets the running trial, here called `world`. It may read `world.level` (the map), `world.crates` and `world.man` (the cells of the crates and of the robot), because the screen of the game shows them, and the pose and the joints of its own robot. Our plans also read the exact positions of the crates, through the skills in `env/world.py`. A model gets a picture from the camera on the mast of the robot, see [A model as the player](#a-model-as-the-player)
+- Renderer: Filament, the second renderer that MuJoCo installs. It draws live, and it draws everything: the picture for a model (`tools/play.py`), the videos (`tools/video.py`), and single pictures (`tools/picture.py`)
 - What the policy controls: either whole skills, `world.open_door()` and `world.play(moves)`, or the robot itself, `world.robot`: set its `goal` (x, y, and yaw of the base in m and rad), `speed` (m/s), `target` (seven joint angles in rad), and `grip` (0 open to 255 shut), and call `world.robot.tick()` once for every 10 ms
 - Start and seeds: a seed moves the doorway, the lengths of the aisles, the crates, the robot, and the side to which the door slides. The door is shut at the start. Seeds 800-831 are the table. Other seeds below 1000 and from 5000 on were used for building. None is set aside for training
 - Your own policy: see [below](#your-own-policy). The clock runs only while the policy calls `tick()` or a skill, so time to think is not counted
@@ -65,10 +67,10 @@ It prints how each trial ended. While your function is in the file, `check_task.
 
 ```bash
 cd tasks/sokoban-storeroom
-python -m env.tools 800
+python tools/play.py 800
 ```
 
-This starts a trial and reads one call per line, such as `{"tool": "open_door"}` or `{"tool": "push", "direction": "east", "cells": 2}`. After every call it answers with one line of JSON: what happened, the score, the cells of crates, places, and robot, and the path of a picture from the camera of the robot. `{"tool": "help"}` lists the tools. The picture needs OpenGL. When the input ends, the recording is in `recordings/model-800.npz`, and `tools/video.py model 800 out.mp4` makes a video of it.
+This starts a trial and reads one call per line, such as `{"tool": "open_door"}` or `{"tool": "push", "direction": "east", "cells": 2}`. After every call it answers with one line of JSON: what happened, the score, the cells of crates, places, and robot, and the path of a picture from the camera of the robot. `{"tool": "help"}` lists the tools. The picture needs Python 3.12, pillow, and a graphics card with Vulkan. Without them, `python -m env.tools 800` plays the same tools with a plain picture from the classic renderer of MuJoCo, which is enough to try the calls. When the input ends, the recording is in `recordings/model-800.npz`, and `tools/video.py model 800 out.mp4` makes a video of it.
 
 ## Results
 
@@ -90,7 +92,7 @@ This starts a trial and reads one call per line, such as `{"tool": "open_door"}`
 ## Work record
 
 - Human hours: not recorded
-- What an AI assistant did, and who verified it: an AI assistant wrote the code, the tests, and the texts, and played the trials. A second assistant reviewed the rules, the tests, and the detectors. Ruslan Rakhimov verified it
+- AI assistant and model, what it did, and who verified it: Claude Code with Claude Opus 5.6 wrote the code, the tests, and the texts, and played the trials. A second assistant reviewed the rules, the tests, and the detectors. Ruslan Rakhimov verified it
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md)
 - Help from the core team: none
 - Known limits: the task asks for one decision, and the right order is the same on every seed. The arm opens the door and pushes, and nothing is lifted. No learned policy, no model, and no real robot was tried
