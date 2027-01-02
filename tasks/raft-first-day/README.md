@@ -89,9 +89,9 @@ Pictures need a graphics card. The first one in a trial takes about 20 s, becaus
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `protect` | 16/16 | 0 | 480.02 | 13.88 |  |
-| Losing plan | `nearest` | 0/16 | 0 | 365.57 | 5.69 |  |
-| Losing plan, tested rule off | `nearest` | 16/16 | 0 | 480.02 | 13.56 |  |
+| Winning plan | `protect` | 16/16 | 0 | 480.02 | 13.94 |  |
+| Losing plan | `nearest` | 0/16 | 0 | 359.44 | 5.62 |  |
+| Losing plan, tested rule off | `nearest` | 16/16 | 0 | 480.02 | 13.5 |  |
 | Shortcut | `loose` | 8/16 | 0 | 427.88 | 7.75 |  |
 <!-- /results -->
 
