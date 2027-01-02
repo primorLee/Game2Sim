@@ -193,9 +193,9 @@ def main(src, dst, view="track", stills=()):
         lines = [
             (f"Papers, Please: inspection booth  |  plan: {meta['plan']}{' (rule off: ' + ', '.join(off) + ')' if off else ''}"
              f"  |  seed {meta['seed']}  |  speed x{speed:.3g}", big, (255, 255, 255)),
-            (f"date {lay['date']}   banned: {lay['banned']}   clock {float(rec['clock'][i]):5.1f} / {shift_s:.0f} s   "
-             f"credits {int(rec['credits'][i])}   citations {int(rec['citations'][i])}   score {int(rec['score'][i])}/6", big, (255, 235, 120)),
-            (booth, small, (170, 255, 170)),
+            (f"date {lay['date']}   banned: {lay['banned']}  clock {float(rec['clock'][i]):5.1f} / {shift_s:.0f} s   "
+             f"credits {int(rec['credits'][i])}   citations {int(rec['citations'][i])}", big, (255, 235, 120)),
+            (f"{booth}   |   processed correctly {int(rec['score'][i])}/6", small, (170, 255, 170)),
             (f"robot: {rec['action'][i]}   sim time {float(t[i]):6.1f} s", small, (255, 255, 255)),
         ]
         y = 8
