@@ -50,9 +50,13 @@ python capture.py render shortcut 0 results/media/shortcut.mp4 --speed 8
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `sweep_and_seal` | 16/16 | 0 | 48.07 | 327.38 | 100 |
+| Shortcut | `direct_dust_shortcut` | 0/16 | 16 | 180 | 0 | 0 |
 <!-- /results -->
 
-See [QUALITY.md](QUALITY.md) for the exact local verification ledger and limitations. The six review stills are in [results/media/preview](results/media/preview): whole cell, handled objects close-up, robot at work, wrist observation at 7 s (five pucks visible), lunar window and canister latch. The winning and shortcut films, when present, are rendered at 1920×1080 from recorded physics states.
+See [QUALITY.md](QUALITY.md) for the exact local verification ledger and limitations. The repository tightened its rules on 2 January after this task was built: three different robot models in separate folders, three non-grasp/place action kinds, soft-body handling when applicable and the new form are now required. This single-robot, rigid-puck recovery is therefore a **blocked draft baseline for rework**, not an accepted submission. The six review stills are in [results/media/preview](results/media/preview): whole cell, handled objects close-up, robot at work, wrist observation at 7 s (five pucks visible), lunar window and canister latch. The winning film is 1920×1080 and the shortcut is 1280×720; both are live MuJoCo renders from recorded physics states, with HUD and wrist inset. Full recordings are in `results/games/` (16 win seeds plus representative shortcut, rule-off and idle runs).
 
 ## Work record
 
