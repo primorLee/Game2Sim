@@ -99,6 +99,17 @@ def _render(fd):
             app.close()
 
 
+def scoreboard(row, score):
+    """Numbers visible on the player HUD, with no object poses or future outcomes."""
+    return dict(
+        retained=bin(int(score.collected)).count("1"),
+        hold_ms=[int(t) for t in score.total],
+        supports=bin(int(row[9])).count("1"),
+        travel_mm=abs(int(row[1])),
+        axle_mm=[int(row[2]), int(row[3])],
+    )
+
+
 def play_agent(agent, seed=0, record=None):
     """agent(observe, team). RGB is sampled at the current physics tick on demand."""
     import socket, subprocess
@@ -141,12 +152,18 @@ def play_agent(agent, seed=0, record=None):
                         slide=world.slide,
                     )
                     _send(local, buf.getvalue())
-                return {
+                from env.detect import measure
+
+                signals = measure(world.objects, world.slide, world.hits)
+                images = {
                     key: np.frombuffer(_receive(src), dtype=np.uint8)
                     .reshape(360, 640, 3)
                     .copy()
                     for key in ("left", "right")
                 }
+
+                images["scoreboard"] = scoreboard(signals, score)
+                return images
 
             def play(team):
                 def observe():
