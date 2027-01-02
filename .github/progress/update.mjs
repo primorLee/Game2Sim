@@ -5,6 +5,8 @@ import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'
 const at = f => path.join(process.argv[2], f), here = path.dirname(fileURLToPath(import.meta.url)), temp = path.join(process.env.RUNNER_TEMP || os.tmpdir(), 'picture'), start = new Date().toISOString()
 const board = new Function(fs.readFileSync(at('board.js'), 'utf8') + ';return board')(), page = fs.readFileSync(at('index.html'), 'utf8')
 const json = v => JSON.stringify(v).replace(/</g, '\\u003c'), data = id => JSON.parse(page.match(new RegExp(`<script type="application/json" id="${id}">(.*?)</script>`, 's'))[1]), facts = data('facts'), pics = data('pics'), before = data('saved')
+// The automatic check has a round after almost everything that happens. Then a copy that is younger than half an hour stays, because GitHub builds the site only about ten times an hour.
+if (process.env.GITHUB_EVENT_NAME === 'workflow_run' && Date.now() - Date.parse(before.at) < 18e5) { console.log('the copy is younger than half an hour'); process.exit() }
 
 const get = async (url, headers) => {
   for (let n = 1; ; n++) try {

@@ -26,7 +26,7 @@ Credit is counted in points.
 Round 1 has lower bars. They hold for the points you have when it closes.
 
 - **Robots of different types** have different hands, such as a gripper and a dexterous hand, or different bodies: an arm on a table, a wheeled robot, or a humanoid.
-- **An excellent task** goes well beyond [what a task needs](CONTRIBUTING.md#what-a-task-needs). For example, it is a complete level that comes very close to its game, or it also runs in a second simulator.
+- **An excellent task** goes well beyond [what a task needs](CONTRIBUTING.md#what-a-task-needs). For example, it comes very close to its game, or it also runs in a second simulator.
 - **Nobody loses points** for a task that we do not accept.
 - **The three people per task** are those who designed it, built it, or tested it. The README of the task names them and says what each one did. It also names everybody else who helped.
 - **If two teams build the same part,** the one that [finishes it first](CONTRIBUTING.md#1-claim-one-part-of-a-game) gets it. The other one can turn its work into another part or into a level that is hard in a new way, and that counts as a task of its own.
@@ -58,7 +58,7 @@ After the merge, send the name, affiliation, and email address of every author t
 
 You confirm your name, your affiliation, and what you did, correct what is wrong, and agree to the upload. Every author has to agree, so nobody is listed without it. If you have not agreed within two weeks, that version goes out without your name, and you can join the next one.
 
-The list of authors of round 1 closes one day after the round. For this round, send your details with your pull request, answer within a day, and create a profile on [OpenReview](https://openreview.net/) now, because a new profile can take two weeks to be activated.
+The list of authors of round 1 closes one day after the round. For this round, send your details with your pull request, answer within a day, and create a profile on [OpenReview](https://openreview.net/signup) now, because a new profile can take two weeks to be activated. Its ID, such as `~First_Last1`, goes into the form of your proposal and of your pull request, so that we can match your GitHub name with your real name.
 
 The newest version of this page applies to every task, also to those proposed earlier. It last changed on 2 January 2027, when the extra points came in.
 

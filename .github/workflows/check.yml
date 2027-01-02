@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  check:
+  skill:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
@@ -20,12 +20,29 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Scripts of the Skill
         run: python -m unittest discover tests
-      - name: Worked example and task folders
+  tasks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: |  # the last one is used where a task names none
+            3.9
+            3.10
+            3.11
+            3.13
+            3.14
+            3.15
+            3.12
+      - name: Worked example and task folders, each with the Python that it names
         run: |
           failed=0
           for card in examples/*/task.json tasks/*/task.json; do
             [ -e "$card" ] || continue
-            python skills/game2sim/scripts/check_task.py "$(dirname "$card")" || failed=1
+            named=$(grep -oP '"python"\s*:\s*"\K3\.\d+' "$card" | head -n 1)
+            python=$(command -v "python$named") || { python=$(command -v python); echo "There is no Python $named here, so the next folder gets $("$python" --version)."; }
+            "$python" skills/game2sim/scripts/check_task.py "$(dirname "$card")" || failed=1
             echo
           done
           exit $failed
