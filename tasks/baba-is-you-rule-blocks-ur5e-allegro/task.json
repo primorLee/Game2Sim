@@ -1,0 +1,27 @@
+{
+  "id": "baba-is-you-rule-blocks-ur5e-allegro",
+  "game": "Baba Is You",
+  "part": "Physical Word-Block Rule Manipulation Chamber with spring-loaded floor rule-slot pedestals (WALL IS STOP, DOOR IS OPEN, FLAG IS WIN), retracting brick barrier wall, locked vault door, patrolling SKULL IS DEFEAT hazard monolith, and Baba Token victory flag delivery",
+  "ability": "Understanding mechanisms",
+  "robot": {"base": "wheeled", "hand": "dexterous", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115],
+  "plans": {
+    "win": "win",
+    "lose": "lose",
+    "shortcut": "shortcut"
+  },
+  "tested_rule": "skull_defeat_enforcement",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "unpowered_flag_delivery_attempt",
+    "arm_slot_nudge_attempt",
+    "block_thrown",
+    "block_shoved_on_floor"
+  ],
+  "on_github": {
+    "python": "3.12",
+    "setup": ["pip install --no-cache-dir -r env/requirements.txt"]
+  }
+}
