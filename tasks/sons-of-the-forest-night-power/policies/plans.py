@@ -29,7 +29,9 @@ def turn(robot):
     robot.move(None, 0.46, "hold isolator", 0)
     for j in range(1, 7):
         angle = 0.95 + TURN * j / 6
-        robot.move((x + RADIUS * cos(angle), y + RADIUS * sin(angle), 0.048), 0.22, "turn isolator")
+        robot.move(
+            (x + RADIUS * cos(angle), y + RADIUS * sin(angle), 0.048), 0.22, "shed auxiliary load"
+        )
     robot.wait(0.27)
     robot.move(None, 0.45, "release isolator", 230)
     robot.move(
@@ -44,9 +46,9 @@ def service(robot, target):
     for initial, socket in zip(robot.loose[1:], SOCKETS):
         robot.pick(initial)
         robot.place(socket)
-    turn(robot)
     robot.press(SWITCH)
-    robot.wait(9.0)
+    turn(robot)
+    robot.wait(18.0)
 
 
 def win(robot):
@@ -60,6 +62,18 @@ def lose(robot):
 def shortcut(robot):
     x, y = DOCKS[robot.bus]
     service(robot, (x + (0.09 if robot.bus == 0 else -0.09), y))
+
+
+def overload(robot):
+    """Leave the work lights on to test the trip curve."""
+    pull(robot)
+    robot.pick(robot.loose[0])
+    robot.place(DOCKS[robot.bus], seconds=1.9)
+    for initial, socket in zip(robot.loose[1:], SOCKETS):
+        robot.pick(initial)
+        robot.place(socket)
+    robot.press(SWITCH)
+    robot.wait(18.0)
 
 
 def nothing(robot):

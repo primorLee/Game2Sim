@@ -247,7 +247,56 @@ def dress(root, bus):
     a.mat("opal", "e0e8df", 0.54, 0.6)
     a.mat("hot", "ffd67b", 0.14, 0.2, emission="1")
     a.mat("closed", "76ff9d", emission=".9")
+    a.mat("low", "b85c22", emission=".38")
+    a.mat("fault", "ff391a", emission=".9")
+    a.mat("amber", "ff9819", emission=".72")
+    a.mat("cool", "78dfdb", emission=".48")
     camp(a)
+    # A separate string of three utility lights along the log rail.
+    for y in (-0.765, 0.765):
+        a.line((-0.285, y, -0.83), (-0.285, y, 0.374), 0.023, "rough_wood")
+        a.cyl((-0.285, y, 0.349), 0.024, 0.017, "rubber")
+
+    def wire(y):
+        return (-0.285, y, 0.235 + 0.116 * (y / 0.765) ** 2)
+
+    a.cable([wire(i * 0.0765) for i in range(-10, 11)], 0.004, "rubber")
+    for i, y in enumerate((-0.53, -0.325, 0.51)):
+        x, y, z = wire(y)
+        a.line((x, y, z), (x, y, z - 0.035), 0.005, "rubber")
+        a.cyl((x, y, z - 0.032), 0.013, 0.012, "metal")
+        a.oval((x, y, z - 0.065), (0.024, 0.024, 0.03), "opal", name=f"aux{i}")
+        a.cyl((x, y, z - 0.035), 0.037, 0.004, "brass")
+        a.ring((x, y, z - 0.095), 0.023, 0.0018, "metal", n=12)
+        for j in (-1, 1):
+            a.line((x, y + j * 0.028, z - 0.038), (x, y + j * 0.024, z - 0.094), 0.0013, "metal")
+    a.cable(
+        [
+            wire(-0.765),
+            (-0.27, -0.765, -0.1),
+            (0.68, -0.485, -0.038),
+            (0.68, 0.098, 0.004),
+            (0.644, 0.098, 0.007),
+        ],
+        0.005,
+        "rubber",
+    )
+    # The segmented gauge is wired to the pack. Three warning beacons
+    # correspond to the auxiliary devices that can overload the main rail.
+    a.block((0.595, 0.215, 0.009), (0.042, 0.062, 0.008), "rubber")
+    a.block((0.595, 0.215, 0.017), (0.036, 0.056, 0.001), "metal")
+    a.block((0.595, 0.215, 0.019), (0.032, 0.052, 0.001), "rubber")
+    for j in range(5):
+        a.block(
+            (0.606, 0.175 + 0.019 * j, 0.0205), (0.009, 0.0075, 0.0015), "cool", name=f"charge{j}"
+        )
+    for j in range(3):
+        a.cyl((0.58, 0.185 + 0.028 * j, 0.021), 0.009, 0.002, "brass", name=f"warn{j}")
+    for x, y in SOCKETS:
+        a.ring((x, y, 0.0018), 0.019, 0.0015, "metal", n=16)
+        for side in (-1, 1):
+            a.cyl((x + 0.023 * side, y - 0.023 * side, 0.003), 0.003, 0.001, "brass")
+
     hardware(a, bus)
     a.camera("player", (1.27, -0.261, 0.830), (0.247, 0.025, 0.105), 48)
     a.camera("scene", (1.80, -0.86, 1.08), (0.145, 0.048, 0.315), 47)
@@ -301,14 +350,32 @@ def dress(root, bus):
 
 
 def update(m, view):
-    _on, dark, *bulbs = view[:7]
-    for j, live in enumerate(view[7:]):
+    on, _dark, *bulbs = view[:7]
+    lead, isolated, _load, dim, tripped, reserve, twilight = view[7:]
+    for j, live in enumerate((lead, isolated)):
         m.geom("live" + str(j)).matid[0] = m.mat("closed" if live else "brass").id
-    m.light("clearing").diffuse[:] = (0.055, 0.074, 0.103) if dark else (0.22, 0.21, 0.19)
-    m.light("clearing").ambient[:] = (0.056, 0.065, 0.09) if dark else (0.14, 0.14, 0.135)
-    m.light("sun").diffuse[:] = (0.16, 0.19, 0.28) if dark else (0.43, 0.37, 0.295)
-    m.light("sun").ambient[:] = (0.091, 0.119, 0.182) if dark else (0.27, 0.31, 0.34)
-    m.light("sky").diffuse[:] = (0.09, 0.14, 0.21) if dark else (0.32, 0.39, 0.45)
+    for j in range(5):
+        m.geom(f"charge{j}").matid[0] = m.mat(
+            ("amber" if reserve <= 20 else "cool") if on and reserve > j * 20 else "metal"
+        ).id
+    for j in range(3):
+        m.geom(f"warn{j}").matid[0] = m.mat(
+            "fault" if dim or tripped else ("closed" if isolated else "brass")
+        ).id
+        m.geom(f"aux{j}").matid[0] = m.mat("low" if dim and not tripped else "opal").id
+    # Compress a warm sunset and a cool night into twelve shared lighting states.
+    t = twilight / 12
+
+    def blend(day, night, gold=(0, 0, 0)):
+        return [a * (1 - t) + b * t + 4 * c * t * (1 - t) for a, b, c in zip(day, night, gold)]
+
+    m.light("clearing").diffuse[:] = blend((0.22, 0.21, 0.19), (0.055, 0.074, 0.103))
+    m.light("clearing").ambient[:] = blend((0.14, 0.14, 0.135), (0.056, 0.065, 0.09))
+    m.light("sun").diffuse[:] = blend((0.43, 0.37, 0.295), (0.16, 0.19, 0.28), (0.33, 0.03, -0.11))
+    m.light("sun").ambient[:] = blend((0.27, 0.31, 0.34), (0.091, 0.119, 0.182), (0.16, 0, -0.05))
+    m.light("sky").diffuse[:] = blend((0.32, 0.39, 0.45), (0.09, 0.14, 0.21))
     for i, b in enumerate(bulbs):
-        m.geom(f"globe{i + 1}").matid[0] = m.mat("hot" if b else "opal").id
-        m.light(f"lamp{i}").diffuse[:] = (0.50, 0.29, 0.092) if b else (0.0, 0.0, 0.0)
+        m.geom(f"globe{i + 1}").matid[0] = m.mat(("low" if dim else "hot") if b else "opal").id
+        m.light(f"lamp{i}").diffuse[:] = (
+            ((0.07, 0.028, 0.009) if dim else (0.50, 0.29, 0.092)) if b else (0, 0, 0)
+        )

@@ -26,6 +26,7 @@ def play(job):
 if __name__ == "__main__":
     jobs = [("win", seed, ()) for seed in range(1000, 1016)]
     jobs.extend(("shortcut", seed, (RELAX,)) for seed in range(16))
+    jobs.extend(("overload", seed, ()) for seed in range(16))
     jobs.append(("nothing", 0, ()))
     with ProcessPoolExecutor(max_workers=3) as pool:
         rows = list(pool.map(play, jobs))
@@ -35,6 +36,8 @@ if __name__ == "__main__":
         writer.writeheader()
         writer.writerows(rows)
     for row in rows:
-        if row["completed"] != (row["plan"] != "nothing"):
+        if row["plan"] == "overload":
+            assert row["note"] == "auxiliary load tripped the grid"
+        if row["completed"] != (row["plan"] not in ("nothing", "overload")):
             raise RuntimeError(row)
     print(f"Passed {len(rows)} additional checks")

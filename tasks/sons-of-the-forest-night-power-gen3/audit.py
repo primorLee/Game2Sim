@@ -45,6 +45,17 @@ def check(row, path):
         assert sum(e["event"] == "lamp_on" for e in events) == 5
         assert sum(e["event"] == "switch_closed" for e in events) == 1
         assert len({e["socket"] for e in events if e["event"] == "socket_seated"}) == 5
+        names = [e["event"] for e in events]
+        assert (
+            names.index("lights_dimmed")
+            < names.index("isolator_closed")
+            < names.index("load_restored")
+            < names.index("sunset")
+        )
+        assert int(f["view"][:, 9].max()) == 8 and f["view"][-1, 9] == 5
+        assert np.any(f["view"][:, 10]) and not f["view"][-1, 10]
+        assert not np.any(f["view"][:, 11])
+        assert int(f["view"][-1, 12]) == (17 if row["condition"] == "win" else 100)
         dusk = next(e["t"] for e in events if e["event"] == "sunset")
         assert abs(events[-1]["t"] - dusk - (5 if success else 0)) < 1e-5
         assert np.any(f["view"][:, 2:7].sum(axis=1) == 5)

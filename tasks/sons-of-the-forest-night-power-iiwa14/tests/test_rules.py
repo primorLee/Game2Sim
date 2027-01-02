@@ -10,18 +10,18 @@ class PowerTests(unittest.TestCase):
         g = Game(bus, off)
         g.tick(1, ALL, dock, near, True, True, True)
         self.assertEqual(g.score, 5)
-        g.tick(3.99, ALL, dock, near, False, True, True)
+        g.tick(12.99, ALL, dock, near, False, True, True)
         self.assertFalse(g.dark)
-        g.tick(4, ALL, dock, near, False, True, True)
+        g.tick(13, ALL, dock, near, False, True, True)
         self.assertTrue(g.dark)
         return g
 
     def test_full_dark_interval_required(self):
         for bus in (0, 1):
             g = self.exercise(bus, bus)
-            g.tick(8.99, ALL, bus, None, False, True, True)
+            g.tick(17.99, ALL, bus, None, False, True, True)
             self.assertFalse(g.over)
-            g.tick(9, ALL, bus, None, False, True, True)
+            g.tick(18, ALL, bus, None, False, True, True)
             self.assertTrue(g.completed)
             self.assertEqual(sum(e["event"] == "lamp_on" for e in g.events), 5)
 
@@ -31,7 +31,7 @@ class PowerTests(unittest.TestCase):
         self.assertEqual(g.score, 0)
         self.assertFalse(g.timed_out)
         g = self.exercise(1, 0, ("sunset",))
-        g.tick(9, ALL, 0, None, False, True, True)
+        g.tick(18, ALL, 0, None, False, True, True)
         self.assertTrue(g.completed)
 
     def test_near_is_not_seated(self):
@@ -39,7 +39,7 @@ class PowerTests(unittest.TestCase):
         self.assertEqual(g.score, 0)
         self.assertIn("unseated_test", [e["event"] for e in g.events])
         diagnostic = self.exercise(0, None, ("terminals",), near=0)
-        diagnostic.tick(9, ALL, None, 0, False, True, True)
+        diagnostic.tick(18, ALL, None, 0, False, True, True)
         self.assertTrue(diagnostic.completed)
 
     def test_missing_socket_or_lost_contact_fails(self):
@@ -48,18 +48,43 @@ class PowerTests(unittest.TestCase):
         self.assertTrue(g.over)
         self.assertEqual(g.score, 4)
         g = self.exercise()
-        g.tick(6, ALL, None, None, False, True, True)
-        g.tick(9, ALL, 0, 0, True, True, True)
+        g.tick(15, ALL, None, None, False, True, True)
+        g.tick(18, ALL, 0, 0, True, True, True)
         self.assertTrue(g.over)
         self.assertFalse(g.completed)
 
-    def test_either_break_in_series_keeps_lamps_dark(self):
-        for controls in ((False, True), (True, False)):
-            g = Game(0)
-            g.tick(1, ALL, 0, 0, True, *controls)
-            self.assertTrue(g.over)
-            self.assertFalse(g.completed)
-            self.assertEqual(g.score, 0)
+    def test_dimming_and_trip(self):
+        g = Game(1)
+        g.tick(1, ALL, 1, 1, True, True, False)
+        self.assertEqual(g.load, 8)
+        self.assertTrue(g.dim)
+        g.tick(10.99, ALL, 1, 1, False, True, False)
+        self.assertFalse(g.over)
+        g.tick(11, ALL, 1, 1, False, True, False)
+        self.assertTrue(g.tripped)
+        self.assertTrue(g.over)
+        self.assertEqual(g.score, 0)
+
+    def test_disconnect_load_before_deadline(self):
+        g = Game(0)
+        g.tick(1, ALL, 0, 0, True, True, False)
+        g.tick(8, ALL, 0, 0, False, True, True)
+        self.assertFalse(g.dim)
+        self.assertEqual(g.load, 5)
+        g.tick(13, ALL, 0, 0, False, True, True)
+        g.tick(18, ALL, 0, 0, False, True, True)
+        self.assertTrue(g.completed)
+        self.assertEqual(g.remaining, 5)
+
+    def test_empty_storage_and_broken_cable(self):
+        g = self.exercise()
+        g.remaining = 3
+        g.tick(14, ALL, 0, 0, False, True, True)
+        self.assertEqual(g.reason, "battery exhausted")
+        g = Game(0)
+        g.tick(1, ALL, 0, 0, True, False, True)
+        self.assertEqual(g.score, 0)
+        self.assertFalse(g.completed)
 
     def test_idle_and_timeout(self):
         g = Game(0)

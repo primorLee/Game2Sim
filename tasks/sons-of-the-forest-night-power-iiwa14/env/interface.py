@@ -20,7 +20,7 @@ class Environment:
             velocity=arm.d.qvel[:9].copy(),
             seconds=arm.game.seconds,
             score=arm.game.score,
-            goal="Keep all five lamps on for five seconds after sunset.",
+            goal="Isolate the extra load and keep five lamps on for five seconds after sunset.",
             display=tuple(arm.game.view()),
             remaining=max(0.0, 180.0 - arm.game.seconds),
             done=arm.game.over,

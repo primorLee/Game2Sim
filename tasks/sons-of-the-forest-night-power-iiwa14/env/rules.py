@@ -1,6 +1,14 @@
 """Event-driven electrical model. No physics or policy imports."""
 
-NUMBERS = {"day_s": 3.0, "night_s": 5.0, "watchdog_s": 180.0, "bulbs": 5}
+NUMBERS = {
+    "day_s": 12.0,
+    "fuse_s": 10.0,
+    "capacity": 5,
+    "reserve": 30.0,
+    "night_s": 5.0,
+    "watchdog_s": 180.0,
+    "bulbs": 5,
+}
 RULES = {
     "sunset": "Panels stop generating at night",
     "terminals": "Only a seated battery can supply a circuit",
@@ -20,6 +28,12 @@ class Game:
         self.reason = ""
         self.pressed_at = None
         self.dark = False
+        self.dim = False
+        self.overload_at = None
+        self.remaining = NUMBERS["reserve"]
+        self.twilight = 0
+        self.load = 0
+        self.tripped = False
         self.battery = None
         self.seats = (False,) * 5
         self.lit = (False,) * 5
@@ -45,11 +59,17 @@ class Game:
             *map(int, self.lit),
             int(self.lead_connected),
             int(self.isolator_closed),
+            self.load,
+            int(self.dim),
+            int(self.tripped),
+            round(100 * self.remaining / NUMBERS["reserve"]),
+            self.twilight,
         ]
 
     def tick(self, seconds, seats, battery, near, press, lead_connected, isolator_closed):
         if self.over:
             return
+        last = self.seconds
         self.seconds = round(seconds, 6)
         if self.lead_connected != lead_connected:
             self.lead_connected = lead_connected
@@ -80,21 +100,46 @@ class Game:
         if self.pressed_at is None:
             return
         elapsed = round(self.seconds - self.pressed_at, 6)
+        self.twilight = min(12, max(0, int((elapsed - NUMBERS["day_s"] + 3.0) * 4)))
         if not self.dark and elapsed >= NUMBERS["day_s"]:
             self.dark = True
             self.happen("sunset")
         supply = not self.dark or "sunset" in self.off
         connected = self.near if "terminals" in self.off else self.battery
-        powered = self.lead_connected and self.isolator_closed and (supply or connected == self.bus)
+        # The branch switch disconnects three optional work lights. A live,
+        # overloaded grid first dims, then trips if left unattended.
+        self.load = sum(seats) + (0 if self.isolator_closed else 3)
+        if not supply and connected == self.bus and self.lead_connected:
+            dt = max(0.0, self.seconds - max(last, self.pressed_at + NUMBERS["day_s"]))
+            self.remaining = max(0.0, round(self.remaining - dt * self.load, 6))
+        powered = self.lead_connected and (supply or (connected == self.bus and self.remaining > 0))
+        if powered and self.load > NUMBERS["capacity"]:
+            if not self.dim:
+                self.overload_at = self.seconds
+                self.dim = True
+                self.happen("lights_dimmed", demand=self.load, capacity=NUMBERS["capacity"])
+            if round(self.seconds - self.overload_at, 6) >= NUMBERS["fuse_s"]:
+                self.tripped = True
+                self.happen("overload_trip")
+                powered = False
+        elif self.dim:
+            self.dim = False
+            if powered:
+                self.happen("load_restored", demand=self.load)
+            self.overload_at = None
         new_lit = tuple(bool(seated and powered) for seated in self.seats)
         self.score = sum(new_lit)
         for i, (before, after) in enumerate(zip(self.lit, new_lit)):
             if before != after:
                 self.happen("lamp_on" if after else "lamp_off", lamp=i + 1)
         self.lit = new_lit
-        if not self.lead_connected or not self.isolator_closed:
-            self.finish("open circuit at the plug or isolator")
+        if self.tripped:
+            self.finish("auxiliary load tripped the grid")
+        elif not self.lead_connected:
+            self.finish("lamp lead disconnected")
+        elif not supply and self.remaining <= 0:
+            self.finish("battery exhausted")
         elif not all(self.lit):
             self.finish("no storage on the lamp circuit" if not powered else "missing lamp")
-        elif elapsed >= NUMBERS["day_s"] + NUMBERS["night_s"]:
+        elif elapsed >= NUMBERS["day_s"] + NUMBERS["night_s"] and not self.dim:
             self.finish("five lamps stayed on after dusk", True)

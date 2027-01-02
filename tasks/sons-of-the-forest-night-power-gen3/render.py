@@ -11,17 +11,21 @@ from PIL import Image, ImageDraw, ImageFont
 
 from env.camera import Camera
 
-TITLE = "Night power"
+TITLE = "Camp power"
 MAXIMUM = 5
 SLOW_EVENTS = {"lead_connected", "isolator_closed", "switch_closed", "sunset", "success", "failure"}
 
 
 def subtitle(state):
+    if state[11]:
+        return "TRIPPED  /  8 loads"
+    if state[10]:
+        return "DIM  /  8 loads on 5"
     if state[1]:
-        return "Night   /   storage test"
-    if not state[-2]:
-        return "Open circuit"
-    return "Day   /   circuit on" if state[-1] else "Lead in   /   isolator off"
+        return "Night  /  pack %d%%" % state[12] if sum(state[2:7]) else "Night  /  no supply"
+    if state[0]:
+        return "Dusk  /  5 loads" if state[13] else "Day  /  5 loads"
+    return "Lead connected" if state[7] else "Open circuit"
 
 
 def font(size, bold=False):
@@ -100,9 +104,24 @@ def render(source, output, limit=None):
                     fill=accent,
                 )
                 draw.text(
-                    (37, 95), "Keep all 5 lamps lit through the night", font=label, fill="white"
+                    (37, 95), "Shed extra load and keep 5 lamps lit", font=label, fill="white"
                 )
                 draw.text((438, 38), model, font=small, fill=accent, anchor="ra")
+                if state[0]:
+                    draw.rounded_rectangle((20, 137, 310, 212), radius=10, fill=(10, 24, 30, 217))
+                    draw.text(
+                        (36, 146),
+                        "GRID    %d / 5" % state[9],
+                        font=small,
+                        fill=("#ff886f" if state[10] else "#8de7be"),
+                    )
+                    draw.text((180, 146), "PACK  %d%%" % state[12], font=small, fill="white")
+                    for j in range(8):
+                        color = ("#ff7257" if j >= 5 else "#75dab9") if j < state[9] else "#41525a"
+                        draw.rounded_rectangle(
+                            (37 + j * 31, 173, 63 + j * 31, 185), radius=2, fill=color
+                        )
+                    draw.rectangle((37, 194, 37 + int(242 * state[12] / 100), 198), fill=accent)
                 draw.rectangle((936, 18, 1261, 228), fill=(9, 20, 26, 235))
                 picture.paste(inset, (939, 21))
                 draw.text((947, 205), "ROBOT   /   OVERHEAD RGB", font=small, fill="white")

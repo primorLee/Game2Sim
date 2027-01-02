@@ -26,7 +26,7 @@ class Art:
         vis = ET.SubElement(root, "visual")
         ET.SubElement(vis, "global", offwidth="1600", offheight="900", fovy="42")
         ET.SubElement(
-            vis, "quality", offsamples="4", shadowsize="3072", numslices="32", numstacks="16"
+            vis, "quality", offsamples="4", shadowsize="2048", numslices="32", numstacks="16"
         )
         ET.SubElement(vis, "map", znear=".007", zfar="50", shadowscale="1", shadowclip="1.12")
         ET.SubElement(vis, "headlight", active="0")
