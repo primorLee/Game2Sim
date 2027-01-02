@@ -1,5 +1,6 @@
-"""All ornaments have zero mass and contact masks. Dynamics use the original solid faces."""
+"""Furniture and fittings have contact. Inlaid graphics use the underlying solid."""
 
+import math
 import xml.etree.ElementTree as ET
 
 from env.layout import KEY, PIVOT, SLIDER
@@ -77,8 +78,8 @@ def decorate(p):
     for name, sz, rep in [
         ("oak", 1024, "2 2"),
         ("walnut", 512, "1 1"),
-        ("cloth", 1536, "1 1"),
-        ("paper", 256, "1 1"),
+        ("enamel", 1536, "1 1"),
+        ("plaque", 256, "1 1"),
         ("shut", 256, "1 1"),
     ] + [("ivory" + str(n), 256, "1 1") for n in range(1, 10)]:
         ET.SubElement(
@@ -96,10 +97,10 @@ def decorate(p):
             name=name,
             texture=name,
             texrepeat=rep,
-            specular=".09" if name == "cloth" else ".23",
+            specular=".09" if name == "enamel" else ".23",
             shininess=".38",
         )
-    for name, mat in [("surface", "cloth"), ("table", "oak")] + [
+    for name, mat in [("surface", "enamel"), ("table", "oak")] + [
         (f"piece{n}", "walnut") for n in range(1, 10)
     ]:
         g = p.find(f".//geom[@name='{name}']")
@@ -113,7 +114,7 @@ def decorate(p):
         ("tea", ".18 .07 .028", 0.82),
         ("red", ".68 .105 .05", 0.42),
         ("porcelain", ".71 .81 .78", 0.65),
-        ("rubber", ".07 .065 .047", 0.12),
+        ("ebony", ".07 .065 .047", 0.12),
     ]:
         ET.SubElement(
             assets,
@@ -128,6 +129,9 @@ def decorate(p):
         def v(a):
             return " ".join(str(k) for k in a)
 
+        # Printed skins are flush with their parent solid. Fixed fittings
+        # share the exact render mesh with the collision solver.
+        solid = attr.pop("solid", False)
         return ET.SubElement(
             parent,
             "geom",
@@ -136,8 +140,8 @@ def decorate(p):
             pos=v(xyz),
             size=v(sz),
             mass="0",
-            contype="0",
-            conaffinity="0",
+            contype="1" if solid else "0",
+            conaffinity="1" if solid else "0",
             group="2",
             **attr,
         )
@@ -154,9 +158,14 @@ def decorate(p):
         box("shut", -0.036, 0, -0.00605, 0.032, 0.020, 0.00015, t)
     for i in range(-5, 5):
         y = (i + 0.5) * 0.056
-        box("rim", PIVOT, y, 0.032, 0.008, 0.004, 0.006)
+        box("rim", PIVOT, y, 0.032, 0.008, 0.004, 0.006, solid=True)
         shape(
-            "cylinder", "brass", (PIVOT, y, 0.034), (0.004, 0.027), euler="1.5708 0 0"
+            "cylinder",
+            "brass",
+            (PIVOT, y, 0.034),
+            (0.004, 0.0065),
+            solid=True,
+            euler="1.5708 0 0",
         )
     for sign in (-1, 1):
         box("brass", SLIDER - 0.025, sign * 0.033, 0.0266, 0.035, 0.008, 0.0005)
@@ -176,7 +185,7 @@ def decorate(p):
                 0.00035,
                 euler=f"0 0 {sign * 0.62}",
             )
-    # Walnut case, mitred rail caps, brass hardware and felt liner.
+    # Walnut case, mitred rail caps, brass hardware and enamel deck.
     # Identical outer rail volumes constrain the arm in the rendered and replayed scene.
     for j, (x, y, a, b) in enumerate(
         [
@@ -195,7 +204,7 @@ def decorate(p):
             size=f"{a} {b} .019",
             group="3",
         )
-    box("rubber", 0.47, 0, 0.002, 0.209, 0.293, 0.002)
+    box("ebony", 0.47, 0, 0.002, 0.209, 0.293, 0.002)
     for sign in (-1, 1):
         x = 0.47 + sign * 0.200
         y = sign * 0.283
@@ -226,9 +235,25 @@ def decorate(p):
         shape("cylinder", "brass", (0, y, 0), (0.0093, 0.0024), bar, euler="1.5708 0 0")
     shape("cylinder", "walnut", (0, 0, 0), (0.0092, 0.0265), bar, euler="1.5708 0 0")
     # Plunger flange, moving key cap and two electronic dice.
-    disc("rim", *KEY, 0.029, 0.036, 0.003)
-    disc("brass", *KEY, 0.032, 0.034, 0.0015)
-    disc("ink", *KEY, 0.0335, 0.030, 0.0006)
+    # An open annulus lets the key descend without striking a solid disk.
+    for j in range(32):
+        theta = j * math.tau / 32
+        for mat, r, dz, half_width, half_height in [
+            ("rim", 0.032, 0.029, 0.004, 0.003),
+            ("brass", 0.031, 0.032, 0.003, 0.0015),
+            ("ink", 0.029, 0.0335, 0.001, 0.0006),
+        ]:
+            box(
+                mat,
+                KEY[0] + r * math.cos(theta),
+                KEY[1] + r * math.sin(theta),
+                dz,
+                half_width,
+                r * 0.099,
+                half_height,
+                solid=True,
+                euler=f"0 0 {theta}",
+            )
     for dx in [-0.022, 0.022]:
         for dy in [-0.022, 0.022]:
             disc("rim", KEY[0] + dx, KEY[1] + dy, 0.0339, 0.0018, 0.0002)
@@ -238,11 +263,11 @@ def decorate(p):
     disc("red", 0, 0, 0.0064, 0.0198, 0.0001, key)
     for dx, dy in [(-0.008, -0.008), (0, 0), (0.008, 0.008)]:
         disc("bone", dx, dy, 0.0066, 0.003, 0.0002, key)
-    box("rim", 0.546, 0.149, 0.027, 0.029, 0.056, 0.001)
-    box("brass", 0.546, 0.149, 0.028, 0.027, 0.054, 0.0005)
-    box("ink", 0.546, 0.149, 0.029, 0.026, 0.053, 0.0005)
+    box("rim", 0.546, 0.149, 0.027, 0.029, 0.056, 0.001, solid=True)
+    box("brass", 0.546, 0.149, 0.028, 0.027, 0.054, 0.0005, solid=True)
+    box("ink", 0.546, 0.149, 0.029, 0.026, 0.053, 0.0005, solid=True)
     for side, y in enumerate((0.124, 0.174)):
-        box("bone", 0.546, y, 0.0298, 0.020, 0.020, 0.0004)
+        box("bone", 0.546, y, 0.0298, 0.020, 0.020, 0.0004, solid=True)
         for i in range(9):
             disc(
                 "ink",
@@ -256,60 +281,46 @@ def decorate(p):
     # Panelled back wall and wainscot behind the desk, outside the arm workspace.
     for i in range(-6, 7):
         y = i * 0.20
-        box("walnut", -0.602, y, 0.19, 0.016, 0.0995, 0.81)
-        box("oak", -0.58, y + 0.095, 0.19, 0.012, 0.009, 0.81)
+        box("walnut", -0.602, y, 0.19, 0.016, 0.0995, 0.81, solid=True)
+        box("oak", -0.58, y + 0.095, 0.19, 0.012, 0.009, 0.81, solid=True)
     for h in (-0.14, 0.32, 0.82):
-        box("oak", -0.573, 0, h, 0.018, 1.29, 0.018)
-        box("brass", -0.554, 0, h - 0.012, 0.001, 1.29, 0.002)
-    box("walnut", 0.12, 0.99, 0.19, 0.8, 0.022, 0.81)
-    box("oak", 0.12, 0.955, 0.32, 0.8, 0.018, 0.018)
-    box("walnut", 0.12, -0.99, 0.19, 0.8, 0.022, 0.81)
-    box("oak", 0.12, -0.955, 0.32, 0.8, 0.018, 0.018)
-    box("walnut", 0.12, 0, -0.601, 1.4, 1.25, 0.02)
+        box("oak", -0.573, 0, h, 0.018, 1.29, 0.018, solid=True)
+        box("brass", -0.554, 0, h - 0.012, 0.001, 1.29, 0.002, solid=True)
+    box("walnut", 0.12, 0.99, 0.19, 0.8, 0.022, 0.81, solid=True)
+    box("oak", 0.12, 0.955, 0.32, 0.8, 0.018, 0.018, solid=True)
+    box("walnut", 0.12, -0.99, 0.19, 0.8, 0.022, 0.81, solid=True)
+    box("oak", 0.12, -0.955, 0.32, 0.8, 0.018, 0.018, solid=True)
+    box("walnut", 0.12, 0, -0.601, 1.4, 1.25, 0.02, solid=True)
     for x in (-0.46, 1.05):
         for y in (-0.84, 0.84):
-            box("walnut", x, y, -0.32, 0.042, 0.042, 0.26)
+            box("walnut", x, y, -0.32, 0.042, 0.042, 0.26, solid=True)
     # Desk dressing stays outside the robot tools' swept region.
     for y in [-0.766, -0.554, -0.342, -0.13, 0.082, 0.294, 0.506, 0.718]:
-        box("rubber", 0.31, y, 0.0001, 0.848, 0.00045, 0.00009)
-    mug = ET.SubElement(w, "body", name="mug", pos=".345 -.378 0")
+        box("ebony", 0.31, y, 0.0001, 0.848, 0.00045, 0.00009)
+    # A brass die emblem and a screwed-down rules plaque are parts of the desk.
     for mat, z, r, h in [
-        ("walnut", 0.004, 0.074, 0.004),
-        ("brass", 0.008, 0.071, 0.0006),
-        ("walnut", 0.009, 0.069, 0.0005),
-        ("porcelain", 0.011, 0.045, 0.002),
-        ("porcelain", 0.053, 0.052, 0.041),
-        ("bone", 0.094, 0.052, 0.001),
-        ("tea", 0.095, 0.048, 0.0005),
-        ("rim", 0.0956, 0.046, 0.0001),
-        ("tea", 0.0959, 0.045, 0.0001),
+        ("walnut", 0.005, 0.068, 0.005),
+        ("brass", 0.011, 0.062, 0.001),
+        ("rim", 0.0125, 0.056, 0.0005),
     ]:
-        disc(mat, 0, 0, z, r, h, mug)
-    import math
-
-    for j in range(15):
-        a = (j + 0.5) * math.pi / 15
-        shape(
-            "capsule",
-            "porcelain",
-            (0, -0.05 - 0.031 * math.sin(a), 0.054 + 0.031 * math.cos(a)),
-            (0.006, 0.0034),
-            mug,
-            euler=f"{a - math.pi / 2} 0 0",
+        disc(mat, 0.345, -0.378, z, r, h, solid=True)
+    box("ink", 0.345, -0.378, 0.013, 0.034, 0.034, 0.001, solid=True, euler="0 0 -.22")
+    for i, j in [(0, 0), (-1, -1), (1, 1), (1, -1), (-1, 1)]:
+        disc(
+            "brass",
+            0.345 + 0.0195 * i + 0.0044 * j,
+            -0.378 + 0.0195 * j - 0.0044 * i,
+            0.0142,
+            0.005,
+            0.0003,
         )
-    book = ET.SubElement(w, "body", name="ledger", pos=".516 .421 0", euler="0 0 -.14")
-    box("ink", 0, 0, 0.009, 0.125, 0.086, 0.009, book)
-    box("bone", 0, 0, 0.018, 0.121, 0.081, 0.003, book)
-    box("paper", 0, 0, 0.021, 0.120, 0.080, 0.0004, book)
-    for j in range(14):
-        xx = (j - 6.5) * 0.016
-        disc("ink", xx, -0.073, 0.0215, 0.0027, 0.0002, book)
-        disc("brass", xx, -0.080, 0.0225, 0.0015, 0.009, book, euler="1.570796 0 0")
-    for x, mat, r, h in [
-        (0.016, "ink", 0.005, 0.066),
-        (-0.053, "brass", 0.0055, 0.003),
-        (-0.062, "ink", 0.005, 0.006),
-        (0.085, "brass", 0.0035, 0.005),
-        (0.091, "ink", 0.001, 0.002),
-    ]:
-        disc(mat, x, 0.044 - x * 0.23, 0.027, r, h, book, zaxis="1 -.23 0")
+    plaque = ET.SubElement(
+        w, "body", name="rule_plate", pos=".516 .421 0", euler="0 0 -.14"
+    )
+    box("walnut", 0, 0, 0.009, 0.125, 0.086, 0.009, plaque, solid=True)
+    box("brass", 0, 0, 0.018, 0.121, 0.081, 0.002, plaque, solid=True)
+    box("plaque", 0, 0, 0.020, 0.116, 0.076, 0.001, plaque, solid=True)
+    for x in [-0.109, 0.109]:
+        for y in [-0.069, 0.069]:
+            disc("rim", x, y, 0.021, 0.003, 0.0006, plaque, solid=True)
+            box("brass", x, y, 0.02165, 0.0004, 0.0024, 0.0001, plaque, euler="0 0 .63")

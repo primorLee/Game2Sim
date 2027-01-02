@@ -5,7 +5,7 @@ from functools import lru_cache
 
 import mujoco as mj
 
-from env.layout import CLOSED, FELT, KEY, OPEN, PIVOT, SLIDER, STEP, lane
+from env.layout import CLOSED, DECK, KEY, OPEN, PIVOT, SLIDER, STEP, lane
 from env.robot import assembly
 
 
@@ -24,7 +24,7 @@ def model(order):
     ET.SubElement(
         w, "geom", name="table", type="box", size=".85 .94 .045", pos=".31 0 -.045"
     )
-    key = ET.SubElement(w, "body", name="key", pos=vec((*KEY, FELT + 0.017)))
+    key = ET.SubElement(w, "body", name="key", pos=vec((*KEY, DECK + 0.017)))
     ET.SubElement(
         key,
         "joint",

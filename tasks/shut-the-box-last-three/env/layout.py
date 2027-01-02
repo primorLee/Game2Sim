@@ -5,7 +5,7 @@ from random import Random
 
 STEP = 0.002
 LIMIT = 120
-FELT = 0.026
+DECK = 0.026
 KEY = (0.546, -0.149)
 PIVOT = 0.396
 SLIDER = 0.572

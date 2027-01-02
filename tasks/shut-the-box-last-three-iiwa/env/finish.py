@@ -38,10 +38,10 @@ def make(name, n):
             [(59, 133), (110, 175), (197, 86)], fill="#ffe3a1", width=14, joint="curve"
         )
         return np.rot90(np.asarray(a)[::-1])
-    if name == "paper":
-        return pad(n)
-    if name == "cloth":
-        return felt(n, rng)
+    if name == "plaque":
+        return plaque(n)
+    if name == "enamel":
+        return enamel(n, rng)
     if name.startswith("ivory"):
         a = Image.fromarray(wood(rng, n, [218, 178, 115]))
         dr = ImageDraw.Draw(a)
@@ -73,17 +73,13 @@ def paint(m):
     return m
 
 
-def felt(n, rng):
+def enamel(n, rng):
     # Draw directly in millimetres in the player plane and convert to box UVs.
     xsize = 2184
     ysize = 1520
-    z = rng.normal(1, 0.115, (ysize, xsize))
-    z[::2, ::2] *= 0.82
-    z[1::2, 1::2] *= 0.86
-    z[::3] += 0.05
-    y, x = np.ogrid[-1 : 1 : ysize * 1j, -1 : 1 : xsize * 1j]
-    z *= 1 - 0.2 * (x * x + y * y)
-    a = Image.fromarray(np.clip(z[..., None] * [33, 105, 89], 0, 255).astype("uint8"))
+    # Stained hardwood sealed with a green lacquer.
+    panel = wood(rng, 1024, [34, 100, 84])
+    a = Image.fromarray(panel).resize((xsize, ysize))
     dr = ImageDraw.Draw(a)
     brass = "#d4b882"
 
@@ -133,12 +129,11 @@ def felt(n, rng):
     return np.rot90(np.asarray(a.resize((n, n))))
 
 
-def pad(n):
-    a = Image.new("RGB", (n, n), "#f2dfb7")
+def plaque(n):
+    a = Image.fromarray(wood(np.random.default_rng(743), n, [45, 66, 63]))
     dr = ImageDraw.Draw(a)
-    for y in range(16, 255, 16):
-        dr.line((15, y, 240, y), fill="#b7b19c")
-    dr.line((45, 10, 45, 250), fill="#c98c7d")
+    dr.rounded_rectangle((6, 6, 249, 249), 10, outline="#deb478", width=2)
+    dr.line((36, 70, 220, 70), fill="#deb478", width=2)
     for j, msg in enumerate(
         (
             "TABLE RULES",
@@ -149,6 +144,10 @@ def pad(n):
         )
     ):
         dr.text(
-            (54, 19 + j * 48), msg, font=ImageFont.load_default(size=17), fill="#354554"
+            (128, 44 + j * 41),
+            msg,
+            font=ImageFont.load_default(size=20 if j else 24),
+            fill="#ffedc6" if j else "#ffd381",
+            anchor="mm",
         )
     return np.rot90(np.asarray(a))

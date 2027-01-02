@@ -98,6 +98,8 @@ def run(plan, seed, rules_off=(), *, faces=None, images=False, archive=None):
                 "total": game.roll,
                 "dice": game.last,
                 "penalty": game.penalty,
+                "seconds": game.seconds,
+                "score": 45 - game.penalty,
             }
             if images:
                 mj.mj_forward(m, d)

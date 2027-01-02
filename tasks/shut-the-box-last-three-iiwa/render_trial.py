@@ -51,7 +51,10 @@ def frame(images, rec, i, plan, seed):
     }[ROBOT]
     label(716, 45, robot, 23, MINT)
     label(969, 45, f"SEED {seed}", 19)
-    label(1097, 45, f"PLAN {plan.upper()}", 19, GOLD)
+    name = {"vl3": "Qwen3-VL 4B", "vl25": "Qwen2.5-VL 3B"}.get(
+        plan, f"PLAN {plan.upper()}"
+    )
+    label(1095, 45, name, 17, GOLD)
     label(1241, 45, "1x", 19)
     label(1440, 45, "WRIST CAMERA", 20, GREY, "mm")
     label(1304, 373, "LAST ROLL", 18, GREY)
@@ -88,12 +91,16 @@ def frame(images, rec, i, plan, seed):
         if left == [4, 5, 9] and sum(dice) == 9:
             keep = "4 and 5" if tool[1:] == [9] else "9"
             msg = f"Both choices total 9. Close {take} and leave {keep} open."
+    if tool[0] == "wait":
+        msg = "Wait one second."
     if act == "end":
         act = end.replace("_", " ")
         if end == "shut":
             msg = "All nine tiles are closed. The penalty is zero."
         elif end == "no_move":
             msg = f"No open combination totals {sum(dice)}. Final penalty {penalty}."
+        else:
+            msg = f"Trial stopped. Final penalty {penalty}."
     dr.rectangle((0, 810, round(1599 * t / rec["time"][-1]), 814), fill=GOLD)
     label(
         32,
@@ -213,7 +220,7 @@ def render(plan, seed, output, seconds, pictures=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("plan", choices=["win", "lose"])
+    parser.add_argument("plan", choices=["win", "lose", "vl3", "vl25"])
     parser.add_argument("--seed", type=int, default=100)
     parser.add_argument("--seconds", type=int)
     parser.add_argument(
