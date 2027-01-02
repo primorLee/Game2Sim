@@ -1,0 +1,35 @@
+{"t": 5.18, "event": "drive_arrived", "kind": "drive", "destination": "can_3_bay", "score": 0.0}
+{"t": 7.37, "event": "can_picked_up", "kind": "grasp", "can": "can_3", "score": 0.0}
+{"t": 16.82, "event": "pour_started", "kind": "pour", "can": "can_3", "score": 0.0}
+{"t": 16.88, "event": "drive_arrived", "kind": "drive", "destination": "generator_funnel", "score": 0.0}
+{"t": 20.31, "event": "can_poured", "kind": "pour", "can": "can_3", "cans_poured": 1, "clock_s": 157.5, "score": 1.0}
+{"t": 23.55, "event": "can_dropped", "can": "can_3", "score": 1.0}
+{"t": 33.72, "event": "drive_arrived", "kind": "drive", "destination": "can_0_bay", "score": 1.0}
+{"t": 35.68, "event": "can_picked_up", "kind": "grasp", "can": "can_0", "score": 1.0}
+{"t": 44.57, "event": "pour_started", "kind": "pour", "can": "can_0", "score": 1.0}
+{"t": 45.37, "event": "drive_arrived", "kind": "drive", "destination": "generator_funnel", "score": 1.0}
+{"t": 45.92, "event": "pour_interrupted", "can": "can_0", "score": 1.0}
+{"t": 46.6, "event": "pour_started", "kind": "pour", "can": "can_0", "score": 1.0}
+{"t": 50.09, "event": "can_poured", "kind": "pour", "can": "can_0", "cans_poured": 2, "clock_s": 157.5, "score": 2.0}
+{"t": 53.52, "event": "can_dropped", "can": "can_0", "score": 2.0}
+{"t": 63.19, "event": "drive_arrived", "kind": "drive", "destination": "can_4_bay", "score": 2.0}
+{"t": 65.14, "event": "can_picked_up", "kind": "grasp", "can": "can_4", "score": 2.0}
+{"t": 76.05, "event": "pour_started", "kind": "pour", "can": "can_4", "score": 2.0}
+{"t": 77.28, "event": "drive_arrived", "kind": "drive", "destination": "generator_funnel", "score": 2.0}
+{"t": 79.54, "event": "can_poured", "kind": "pour", "can": "can_4", "cans_poured": 3, "clock_s": 157.5, "score": 3.0}
+{"t": 83.3, "event": "can_dropped", "can": "can_4", "score": 3.0}
+{"t": 96.1, "event": "drive_arrived", "kind": "drive", "destination": "can_2_bay", "score": 3.0}
+{"t": 98.04, "event": "can_picked_up", "kind": "grasp", "can": "can_2", "score": 3.0}
+{"t": 109.97, "event": "pour_started", "kind": "pour", "can": "can_2", "score": 3.0}
+{"t": 111.2, "event": "drive_arrived", "kind": "drive", "destination": "generator_funnel", "score": 3.0}
+{"t": 113.46, "event": "can_poured", "kind": "pour", "can": "can_2", "cans_poured": 4, "clock_s": 157.5, "score": 4.0}
+{"t": 116.74, "event": "can_dropped", "can": "can_2", "score": 4.0}
+{"t": 125.68, "event": "drive_arrived", "kind": "drive", "destination": "can_1_bay", "score": 4.0}
+{"t": 127.57, "event": "can_picked_up", "kind": "grasp", "can": "can_1", "score": 4.0}
+{"t": 138.46, "event": "drive_arrived", "kind": "drive", "destination": "generator_funnel", "score": 4.0}
+{"t": 139.16, "event": "pour_started", "kind": "pour", "can": "can_1", "score": 4.0}
+{"t": 142.65, "event": "can_poured", "kind": "pour", "can": "can_1", "cans_poured": 5, "clock_s": 157.5, "score": 5.0}
+{"t": 146.28, "event": "can_dropped", "can": "can_1", "score": 5.0}
+{"t": 149.06, "event": "drive_arrived", "kind": "drive", "destination": "generator_lever", "score": 5.0}
+{"t": 152.69, "event": "lever_pulled", "kind": "pull", "angle_rad": 0.819, "score": 5.0}
+{"t": 152.69, "event": "generator_started", "kind": "pull", "cans_poured": 5, "score": 6.0}
