@@ -1,10 +1,11 @@
 """Reduced Ridgeback running gear and a seven-axis Gen3 in its mount frame."""
 
+from . import hand as tool
 import gzip
 import json
 from math import pi
 from pathlib import Path
-from pxr import Gf, PhysxSchema as P, Usd, UsdGeom as G, UsdPhysics as U, UsdShade
+from pxr import Gf, PhysxSchema as P, UsdGeom as G, UsdPhysics as U, UsdShade
 
 PX = 0.103
 PZ = 0.677
@@ -23,6 +24,9 @@ NAMES = tuple("joint" + str(i) for i in range(1, 8)) + (
     "finger_joint1",
     "finger_joint2",
 )
+if tool.DEX3:
+    NAMES = NAMES[:7] + tool.fit(ARM, ASSETS)
+    FINGERS = tool.TIPS
 KP = (4500.0, 4500.0, 3500.0, 3500.0, 2000.0, 2000.0, 2000.0)
 KD = tuple(k * 0.1 for k in KP)
 MAX = (105.0, 105.0, 105.0, 105.0, 52.0, 52.0, 52.0)
@@ -117,6 +121,10 @@ def arm(stage, pad):
         path = ROOT + "/" + name
         x0, y0, z0 = b["xyz"]
         p = pose(G.Xform.Define(stage, path), (x0 + PX, y0, z0 + PZ + 0.0001), b["quat"])
+        # The thumb roll and bend share the same recessed knuckle.
+        # The convex palm envelope spans the recess in the source mesh.
+        if tool.DEX3 and name == "right_hand_thumb_1_link":
+            U.FilteredPairsAPI.Apply(p).CreateFilteredPairsRel().SetTargets([ROOT + "/hand"])
         m = dynamic(p, b["mass"], name in FINGERS)
         m.CreateCenterOfMassAttr(Gf.Vec3f(*b["center"]))
         m.CreateDiagonalInertiaAttr(Gf.Vec3f(*b["inertia"]))
@@ -154,25 +162,41 @@ def arm(stage, pad):
             continue
         i = NAMES.index(b["joint"])
         jpath = ROOT + "/" + b["joint"]
-        rotary = i < 7
+        dex = tool.DEX3 and i >= 7
+        rotary = i < 7 or dex
         j = (U.RevoluteJoint if rotary else U.PrismaticJoint).Define(stage, jpath)
         connect(j, parent, path, b["offset"], b["orientation"])
-        axis = "Z" if rotary else "Y"
-        assert b["axis"] == ([0, 0, 1] if rotary else [0, 1, 0])
+        axis = "Y" if dex and b["axis"][1] else ("Z" if rotary else "Y")
+        assert b["axis"] == ([0, 0, 1] if axis == "Z" else [0, 1, 0])
         j.CreateAxisAttr(axis)
         scale = 180 / pi if rotary else 1.0
         j.CreateLowerLimitAttr(b["limits"][0] * scale)
         j.CreateUpperLimitAttr(b["limits"][1] * scale)
         home = ARM["home"][i] * scale
         kind = "angular" if rotary else "linear"
-        if rotary:
+        if dex:
+            drive(
+                j,
+                kind,
+                tool.FLEX[i - 7] / scale,
+                tool.DAMP[i - 7] / scale,
+                min(b["effort"], tool.caps(10)[i - 7]),
+                home,
+            )
+        elif rotary:
             drive(j, kind, KP[i] / scale, KD[i] / scale, MAX[i], home)
         else:
             drive(j, kind, 260.0, 6.0, 10.0, home)
         api = P.PhysxJointAPI.Apply(j.GetPrim())
-        api.CreateMaxJointVelocityAttr((1.395 if i < 4 else 1.74) * scale if rotary else 0.20)
+        api.CreateMaxJointVelocityAttr(
+            (b["velocity"] * scale)
+            if dex
+            else (1.395 if i < 4 else 1.74) * scale
+            if rotary
+            else 0.20
+        )
         if hasattr(api, "CreateArmatureAttr"):
-            api.CreateArmatureAttr(0.10 if rotary else 0.005)
+            api.CreateArmatureAttr(0.00035 if dex else (0.10 if rotary else 0.005))
         if hasattr(P, "JointStateAPI"):
             P.JointStateAPI.Apply(j.GetPrim(), kind).CreatePositionAttr(home)
 

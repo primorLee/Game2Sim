@@ -111,6 +111,11 @@ def capture(app, args):
 
 
 if __name__ == "__main__":
+    import sys
+    if "--dex3" in sys.argv:
+        from env.hand import select_dex3
+        select_dex3()
+        sys.argv.remove("--dex3")
     p = argparse.ArgumentParser()
     p.add_argument("log", nargs="+", type=Path)
     p.add_argument("--out", type=Path, default=Path("rendered"))

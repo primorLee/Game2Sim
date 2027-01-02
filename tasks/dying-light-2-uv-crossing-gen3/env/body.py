@@ -8,6 +8,7 @@ from pxr import PhysxSchema as P
 from pxr import UsdGeom as G
 from pxr import UsdPhysics as U
 
+from . import hand as tool
 from .platform import arm, ROOT, HUBS, material, KP, NAMES, ARM, WHEEL, AXLE, HALF
 
 DT = 0.002
@@ -93,7 +94,7 @@ class Body:
         self.view_order = np.argsort(self.hub_order)
         self.index = np.array([0], dtype=np.int32)
         self.hub_ids = np.arange(4, dtype=np.int32)
-        self.target = np.zeros((1, 9), np.float32)
+        self.target = np.zeros((1, len(NAMES)), np.float32)
         self.vel = np.zeros_like(self.target)
         self.reaction = np.zeros((1, len(meta.link_names), 3), np.float32)
         self.drive = np.zeros(4)
@@ -152,7 +153,7 @@ class Body:
         )
         a.apply_forces_and_torques_at_position(None, self.reaction, None, self.index, True)
         g = a.get_gravity_compensation_forces()[0]
-        if g.shape != (15,):
+        if g.shape != (6 + len(NAMES),):
             raise RuntimeError("Expected a floating arm")
         j = self.order[:7]
         rate = np.array([1.38] * 4 + [1.72] * 3) * self.dt
@@ -161,7 +162,7 @@ class Body:
         delta = np.asarray(cmd[3:10]) - self.prev
         q = self.prev + delta / max(1.0, np.max(np.abs(delta) / rate))
         self.target[0, j] = q + g[6:][j] / self.kp
-        self.target[0, self.order[7:]] = cmd[10] / 2
+        self.target[0, self.order[7:]] = cmd[10:] if tool.DEX3 else cmd[10] / 2
         self.vel[0, j] = (q - self.prev) / self.dt
         self.prev = q
         a.set_dof_position_targets(self.target, self.index)

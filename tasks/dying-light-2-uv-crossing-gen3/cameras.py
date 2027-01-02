@@ -1,6 +1,7 @@
 """Observer-only RTX stage. Physical motion is always read from PhysX."""
 
 from pathlib import Path
+from env import hand as tool
 from math import atan2, cos, sin, pi
 import numpy as np
 from pxr import Gf, UsdGeom as G, UsdLux as L, Sdf
@@ -61,13 +62,15 @@ class Cameras:
         s = ctx.get_stage()
         from dressing import carrier
         s.GetRootLayer().subLayerPaths=[str(ASSETS/(n+".usdc")) for n in ("carrier","roof","robot")]
+        if tool.DEX3:
+            s.GetRootLayer().subLayerPaths=[str(ASSETS/"dex3.usdc"),*s.GetRootLayer().subLayerPaths]
         G.SetStageUpAxis(s, "Z")
         G.SetStageMetersPerUnit(s, 1.0)
         self.links={p.GetName().split("_",1)[1]:G.Xformable(p).MakeMatrixXform()
                     for p in s.GetPrimAtPath("/World/Bodies").GetChildren()
                     if not p.GetName().endswith("_world")}
         self.links.update(carrier(s))
-        if len(self.links)!=16:
+        if len(self.links)!=(21 if tool.DEX3 else 16):
             raise ValueError("Missing mobile arm display links")
         self.props = {
             n: G.Xformable(s.GetPrimAtPath("/Bridge/" + n)).MakeMatrixXform()

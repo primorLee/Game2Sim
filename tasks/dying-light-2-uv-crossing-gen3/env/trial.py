@@ -93,7 +93,7 @@ class Crossing:
         self.note("reset", seed=seed, mirror=mirror, dt_s=dt)
         self.sense_arm()
         self.agent = Rover(self.step, self.read)
-        self.capture((0.0, 0.0, 0.0, *self.agent.goal, 0.08))
+        self.capture((0.0, 0.0, 0.0, *self.agent.goal, *self.agent.tool_target()))
 
     @property
     def now(self):
@@ -196,7 +196,7 @@ class Crossing:
                     plates.setdefault(a, []).append((imp, b, travel))
                 continue
             name = self.face_index.get(j, a)
-            hand = b in ("hand", "left_finger", "right_finger")
+            hand = b.startswith("right_hand_") or b in ("hand", "left_finger", "right_finger")
             if hand:
                 self.hand_N += imp / 0.02
             elif name not in self.trips:
