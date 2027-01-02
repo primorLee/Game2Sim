@@ -25,6 +25,7 @@ def describe(seed):
 def run(plan, seed, rules_off=()):
     from env.arms import this_robot
     from env.recording import save  # imported here, because both need packages that the check on GitHub lacks
+    from env.robot import RobotFailed
     from env.world import World
 
     gc.collect()
@@ -38,10 +39,13 @@ def run(plan, seed, rules_off=()):
             next(moves, None)  # a finished plan does nothing more, and the clock runs on
             if not game.over:
                 level.step()
+    except RobotFailed as fault:  # the day counts, and it is not won. Its last event tells it from a day that was lost by the rules
+        game.end("robot_failed", reason=str(fault))
     finally:
         name = plan if isinstance(plan, str) else plan.__name__
         save(ROUNDS / ("-".join([name, *(f"no_{rule}" for rule in rules_off), str(seed)]) + ".npz"), level, name, seed, rules_off)
     return {
         "completed": game.completed, "timed_out": game.timed_out, "seconds": round(game.seconds, 3),
         "source_score": game.score, "benchmark_score": game.benchmark(), "start": start, "events": game.events,
+        "notes": f"robot failed: {game.events[-1]['reason']}" if game.events[-1]["event"] == "robot_failed" else "",
     }

@@ -30,7 +30,7 @@ GREEN, RED, WHITE, GRAY, DARK = (70, 205, 105), (255, 92, 80), (255, 255, 255), 
 WORDS = {
     "called": "the horn calls the next one", "papers_arrive": "papers arrive", "paper_uncovered": "the second paper lies open", "passport_back": "the passport lies on it again", "stamped": "{color} stamp on the visa page",
     "stamp_missed": "{color} stamp beside the visa page", "papers_refused": "papers come back: {reason}", "judged_right": "traveller {traveller}: judged right", "citation": "traveller {traveller}: CITATION",
-    "booth_closes": "18:00, nobody more is called", "day_over": "the day is over", "day_cut_off": "stopped: the last one took too long",
+    "booth_closes": "18:00, nobody more is called", "day_over": "the day is over", "day_cut_off": "stopped: the last one took too long", "robot_failed": "stopped: the robot could not finish a movement",
 }
 SAYS = {"passport_expired": "the passport has expired", "passport_city": "the city does not belong to the country", "passport_unknown": "the rule book knows no such country",
         "permit_expired": "the permit has expired", "permit_number": "the number on the permit is another one", "permit_name": "the name on the permit is another one",
@@ -109,7 +109,7 @@ def caption(image, film, plan, now, row, speed, lesson=()):
     # how each traveller was judged
     verdicts = {e["traveller"]: e["event"] for e in past if e["event"] in ("judged_right", "citation")}
     score = int(film["score"][row])
-    over = any(e["event"] in ("day_over", "day_cut_off") for e in past)
+    over = any(e["event"] in ("day_over", "day_cut_off", "robot_failed") for e in past)
     turn = int(film["turn"][row])
     for k in range(1, 21):
         x, said = 16 + 31 * (k - 1), verdicts.get(k)
@@ -161,7 +161,7 @@ def sheet_of(past, score):
     """The sheet at the end of the day."""
     fines = sum(e.get("costs", 0) for e in past if e["event"] == "citation")
     return [f"End of day 4.  Pay {score + fines}, penalties -{fines}", "Rent -%d, food -%d, heat -%d" % tuple(NUMBERS[name][1] for name in ("rent", "food", "heat")),
-            f"Left: {score - NEEDED}", "The day has paid for itself." if score >= NEEDED else "Not enough to live on. The day is lost."]
+            f"Left: {score - NEEDED}", "The robot failed, and the day ends here." if past[-1]["event"] == "robot_failed" else "The day has paid for itself." if score >= NEEDED else "Not enough to live on. The day is lost."]
 
 
 def frames(film, plan, draw_level, speed, seconds, hold_s=6.0, begin=0.0):

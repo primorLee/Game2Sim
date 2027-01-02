@@ -19,14 +19,15 @@ import numpy as np
 from env import layout as lay
 from env.arms import CONTROL_S, this_robot
 from env.papers import COUNTRIES, HOME, TODAY
-from env.robot import REST
+from env.robot import REST, RobotFailed
 from env.rules import NEEDED, NUMBERS, Game
 from env.world import World
 
 WIDE, HIGH = 1280, 720
 CAMERAS = {"desk": "desk", "wrist": "robot/wrist"}
 NEEDS = {"look_at": ("x", "y"), "pick_up": ("x", "y", "z"), "put_down": ("x", "y", "z"), "stamp": ("color", "y")}  # what a tool cannot do without
-REACH = ((0.30, 0.62), (-0.12, 0.36))  # m, the part of the desk in which pick_up, put_down, and look_at work, along x and along y
+REACH = ((0.47, 0.535), (-0.04, 0.18))  # m, the part of the desk in which pick_up, put_down, and look_at work, along x and along y: the drawer, and the free desk to the left of it
+TURNED = 0.1  # rad, how far the hand turns for a passport that lies askew. Each of the three robots reaches all of this, as tests/test_ways.py checks
 # a robot on wheels starts at the back of the booth, and its first tool, whichever it is, begins with the way to the desk
 TOOLS = {
     "call_next": "Presses the button of the horn. The next traveller walks up and pushes the papers in, which takes about 14 s, and 18 s with a robot on wheels",
@@ -100,7 +101,7 @@ class Session:
         robot = self.level.robot
         if tool in ("look_at", "pick_up", "put_down"):
             x, y, z, heading = numbers["x"], numbers["y"], numbers.get("z", 0.0), numbers.get("heading", 0.0)
-            if not (REACH[0][0] <= x <= REACH[0][1] and REACH[1][0] <= y <= REACH[1][1] and 0 <= z <= 0.05 and abs(heading) <= 0.8):
+            if not (REACH[0][0] <= x <= REACH[0][1] and REACH[1][0] <= y <= REACH[1][1] and 0 <= z <= 0.05 and abs(heading) <= TURNED):
                 return "refused: the hand does not go there"
             move = {"look_at": lambda: robot.look_at(x, y), "pick_up": lambda: self._pick_up(x, y, z, heading), "put_down": lambda: robot.put_passport(x, y, z, heading)}[tool]()
         elif tool == "stamp":
@@ -142,6 +143,10 @@ class Session:
                     next(self.task[1])
                 except StopIteration:
                     self.said, self.task, done = f"{self.task[0]}: the movement is complete", None, True
+                except RobotFailed as fault:
+                    self.said, self.task = f"{self.task[0]}: the robot failed", None
+                    self.game.end("robot_failed", reason=str(fault))
+                    break
             self.level.step()
             if done:
                 break

@@ -139,6 +139,12 @@ class TheDay(unittest.TestCase):
         run(game, DAY + NUMBERS["overtime"][1])
         self.assertEqual((game.over, game.completed, game.events[-1]["event"]), (True, False, "day_cut_off"))
 
+    def test_a_robot_that_fails_does_not_win_whatever_it_has_earned(self):
+        game = play([foreigner()] * 12, [["green"]] * 11)
+        self.assertEqual((game.over, game.score), (False, 55))
+        game.end("robot_failed", reason="out of reach")
+        self.assertEqual((game.over, game.completed, game.timed_out), (True, False, False))
+
     def test_the_day_has_to_pay_for_rent_food_and_heat(self):
         self.assertEqual(NEEDED, 50)
         for good, bad, wins in ((9, 0, False), (10, 0, True), (10, 2, True), (10, 3, False), (11, 3, True), (11, 4, False), (12, 4, True)):

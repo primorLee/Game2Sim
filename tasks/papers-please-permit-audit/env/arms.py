@@ -87,6 +87,8 @@ PRESS = 1.0  # rad, the angle that CLOSED asks for. The pads meet at 0.78, so th
 STIFF_85, DAMP_85 = 100.0, 10.0  # Nm/rad and Nm s/rad, as in the model
 ARM_85 = 0.056  # Nm of the motor for each N of both fingers together. Measured on blocks 4 to 40 mm wide, where it is right within 4%. At 76 mm the fingers press 20% harder
 DAMPING = 1e-5  # for the solver, near poses in which two joints turn about one line
+EDGE, STIFFER = 0.03, 0.05  # where the smallest singular value is below EDGE, as with a straight elbow, the solver gets up to STIFFER more damping. The hand then comes late, and the joints do not race
+CLOSE = 2e-4  # m and rad together. So near to its goal, the solver takes every step
 CALM = 0.003  # the share of the way back to its bent pose that an arm with seven joints goes in each round of the solver, where the hand does not notice it
 SMOOTH = 0.03  # s. Between two control steps, a target does not jump but runs to its new value, as in the controller of a real arm. With jumps, a light arm shakes things loose
 LAG = 0.1 + SMOOTH  # s. All motors of the arms here follow a moving target this much later. The first part is damping over stiffness
@@ -262,16 +264,19 @@ class Drive:
         """Whether the last joint can hold this heading there. The first joint turns the whole arm toward the place."""
         return self.kind.low < math.atan2(y - self.stand[1], x - self.stand[0]) - turn < self.kind.high
 
-    def solve(self, q, place, turn, half, rounds=4, calm=0.05, still_last=True, data=None):
+    def solve(self, q, place, turn, half, rounds=5, calm=0.05, still_last=True, data=None):
         """The angles of the joints that bring the fingertips to `place` with the hand pointing down. `turn` is the heading of the side with the camera, or the three axes of the hand.
 
-        `data` tells where a base on wheels really is, as its odometry does. Without it, the base is where it should be."""
+        `data` tells where a base on wheels really is, as its odometry does. Without it, the base is where it should be.
+
+        Where the arm is nearly straight, a whole step can land on the other side of the goal, and the next one goes back, for ever. So a step that leads farther away is halved,
+        and the angles that come back are the last ones that were no worse than those before. The second result is how far the hand is off with them."""
         if np.ndim(turn) == 2:
             goal = np.asarray(turn, float)
         else:
             c, s = math.cos(turn), math.sin(turn)
             goal = np.array([[c, s, 0.0], [s, -c, 0.0], [0.0, 0.0, -1.0]])  # columns: the axes of the hand
-        q, long, off = np.array(q, float), self.hand.long(half), None
+        q, long, best, least = np.array(q, float), self.hand.long(half), None, np.inf
         if self.wheel_q:
             self.pose.qpos[self.own_wheels] = self.base if data is None else data.qpos[self.wheel_q]
         for _ in range(rounds):
@@ -282,14 +287,21 @@ class Drive:
             at = self.pose.xpos[self.own_hand] + long * turned[:, 2]
             twist = 0.5 * sum(np.cross(turned[:, i], goal[:, i]) for i in range(3))
             off = np.concatenate([np.subtract(place, at), twist])
+            far = float(np.linalg.norm(off))
+            if far > max(least, CLOSE):
+                q = (q + best) / 2
+                continue
+            best, least = q, far
             mujoco.mj_jac(self.alone, self.pose, self.jac[:3], self.jac[3:], at, self.own_hand)
             j = self.jac[:, self.own_v]
-            inverse = j.T @ np.linalg.inv(j @ j.T + DAMPING * np.eye(6))
+            square = j @ j.T
+            weak = math.sqrt(max(0.0, np.linalg.eigvalsh(square)[0]))  # the smallest singular value. It is 0 where the hand cannot move in some direction
+            inverse = j.T @ np.linalg.inv(square + (DAMPING + STIFFER**2 * max(0.0, 1 - (weak / EDGE) ** 2)) * np.eye(6))
             back = calm * (self.ready - q)
             if still_last:
                 back[-1] = 0.0
             q = np.clip(q + inverse @ off + (self.eye - inverse @ j) @ back, self.low, self.high)
-        return q, float(np.linalg.norm(off))
+        return best, least
 
     def reset(self, data, place, turn, half):
         """Puts the robot into its first pose at once, with the fingers `half` meters from the middle."""
@@ -333,6 +345,11 @@ class Drive:
         wanted, off = self.solve(self.joints, place, turn, self.soon(data), calm=CALM, data=data)
         self.ahead = self._key(data, place, turn), wanted, off  # so that `step` need not solve the same again
         return float((np.abs(wanted - self.joints) / self.most).max())
+
+    def ease(self, need):
+        """After `needs`: the joints go only so far toward what was found that none of them turns too fast. For a hand that stands still and waits for its arm."""
+        key, wanted, off = self.ahead
+        self.ahead = key, self.joints + (wanted - self.joints) * min(1.0, 0.95 / max(need, 1e-9)), off
 
     def _send(self, data, at_once=False):
         data.ctrl[self.motors] = self.joints

@@ -73,8 +73,9 @@ class Game:
         self.events.append({"t": round(self.seconds, 3), "event": event, **facts, "score": self.score, "right": self.right})
 
     def end(self, event, **facts):
-        self.over, self.timed_out = True, True  # a day ends by its clock and by nothing else
-        self.completed = self.score >= NEEDED
+        """A day ends by its clock. Only a robot that cannot finish a movement ends it earlier, and such a day is not won, whatever it has earned."""
+        self.over, self.timed_out = True, event != "robot_failed"
+        self.completed = self.timed_out and self.score >= NEEDED
         self.tell(event, citations=self.citations, needed=NEEDED, **facts)
 
     def call(self):

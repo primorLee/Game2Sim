@@ -12,6 +12,7 @@
     python extra.py --merge              puts the shares together
 
 A row that was played with other code, as its fingerprint in the column `code` tells, is played again.
+A day in which the robot could not finish a movement ends with the event `robot_failed`, with the reason in the column `notes`. It counts as a day that was not won.
 """
 
 import argparse
@@ -24,7 +25,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
 CONDITIONS = {"shortcut_rule_off": ("deny_all", "no_false_denial"), "guess": ("guess", ""), "paper_only": ("paper_only", ""), "both_stamps": ("both_stamps", ""), "approve_all": ("approve_all", "")}
-FIELDS = ["commit", "code", "condition", "plan", "rule_off", "seed", "completed", "timed_out", "seconds", "source_score", "benchmark_score", "last_event", "trace_ref"]
+FIELDS = ["commit", "code", "condition", "plan", "rule_off", "seed", "completed", "timed_out", "seconds", "source_score", "benchmark_score", "last_event", "trace_ref", "notes"]
 
 
 def read(path):
@@ -42,6 +43,11 @@ def write(path, rows):
         table.writeheader()
         table.writerows(sorted(rows, key=lambda row: (list(CONDITIONS).index(row["condition"]), int(row["seed"]))))
     os.replace(new, path)
+
+
+def save(path, row):
+    """Puts a row into the table, in the place of the one before with the same condition and seed."""
+    write(path, [*(old for old in read(path) if (old["condition"], old["seed"]) != (row["condition"], str(row["seed"]))), row])
 
 
 def main():
@@ -77,9 +83,9 @@ def main():
         told = run(plan, seed, (rule,) if rule else ())
         trace = f"results/traces/{name}-{seed}-0.jsonl"
         (HERE / trace).write_text("".join(json.dumps(e) + "\n" for e in told["events"]), encoding="utf-8", newline="\n")
-        row = {**version, "condition": name, "plan": plan, "rule_off": rule, "seed": seed, "completed": int(told["completed"]), "timed_out": int(told["timed_out"]), "seconds": told["seconds"],
-               "source_score": told["source_score"], "benchmark_score": round(told["benchmark_score"], 6), "last_event": told["events"][-1]["event"], "trace_ref": trace}
-        write(table, [*(old for old in read(table) if (old["condition"], old["seed"]) != (name, str(seed))), row])
+        row = {**version, "condition": name, "plan": plan, "rule_off": rule, "seed": seed, "completed": int(told["completed"]), "timed_out": int(told["timed_out"]), "seconds": told["seconds"], "source_score": told["source_score"],
+                "benchmark_score": round(told["benchmark_score"], 6), "last_event": told["events"][-1]["event"], "trace_ref": trace, "notes": told["notes"]}
+        save(table, row)
         print(f"{name} {seed}", "completed" if told["completed"] else "not completed", told["seconds"], told["events"][-1]["event"], flush=True)
 
 

@@ -94,7 +94,8 @@ Everything that day 4 has in the recording, as 23 lines: 10 kept, 6 changed, and
 - **Lines that are drawn again:** if somebody who treats all alike would have 50 credits at any moment of such a day, the seed draws another line. This happens to about every second line. All alike means: let in every good passport, let in everybody, turn everybody away, or go by the country and let in only the citizens, or only the foreigners, among those with a good passport.
 - **Completed:** the day is over, and there are 50 credits or more. In the game this pays for rent, food, and heat.
 - **Lost:** the day is over, and there are fewer.
-- **Time limit:** the clock of the game. Every day ends by it, so `timed_out` is always true here, also for a win. The last event is `day_over`, or `day_cut_off` if the last traveller took more than the 60 s.
+- **Time limit:** the clock of the game. Every day ends by it, so `timed_out` is true here, also for a win. The last event is `day_over`, or `day_cut_off` if the last traveller took more than the 60 s.
+- **The robot failed** (`robot_failed`): a movement took more than four times as long as it should, because the arm could not get there. This is no rule of the game. Such a day ends at once and is not won, whatever it has earned. It stays in the number of days, and the tables name it apart from the days that were lost by the rules.
 
 ## Other characters
 

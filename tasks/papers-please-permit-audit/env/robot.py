@@ -14,12 +14,20 @@ from env.arms import CLOSED, CONTROL_S
 
 FAST, SLOW, SWIFT = 0.55, 0.16, 2.2  # m/s, m/s, and m/s2
 DRIVE, SPIN = 0.45, 0.9  # m/s and rad/s, for a base on wheels
+THERE = 1e-3  # m and rad together: so near to the end of a way the angles of the joints have to bring the hand
+SLOWEST = 0.01  # of the usual pace. Below this, the hand stands still and waits for the arm
+LATE, LATE_S = 4, 5.0  # a movement may take so many times as long as it should, and so many seconds more
 REST = (0.285, 0.03, 0.33)  # back at the near edge of the desk, out of the picture of the camera under the ceiling
+HORN_TURN = 0.4  # heading of the hand over the horn. The button is round, and straight ahead the wrist of the Panda would be at the end of its range there
 SAFE = 0.235  # height at which the fingertips pass over everything on the desk
 SPARE = 0.005  # m, how much wider than a thing each finger opens before it closes on it
 OPEN, AJAR, NARROW = lay.PASSPORT[0] + SPARE, lay.KNOB[0] + SPARE, 0.004  # m, each finger from the middle: around a passport, around a stamp, and almost shut, to push with
 PAST = 0.024  # m, how much further the hand goes than the drawer. The fingers start a little before its edge, and the last of the way is slow
 GRIP_UP = 0.0105  # how far above the lower side of the passport the fingers hold it
+
+
+class RobotFailed(RuntimeError):
+    """The robot could not finish a movement. Such a day ends with the event "robot_failed". It is not won, and it is counted apart from the days that were lost by the rules."""
 
 
 class Robot:
@@ -55,25 +63,36 @@ class Robot:
         return bool(true())
 
     def move(self, x, y, z, turn=None, fast=FAST):
-        """Moves the fingertips in a straight line, and starts and stops gently."""
+        """Moves the fingertips in a straight line, and starts and stops gently.
+
+        If even a very small step asks too much of a joint, the hand stands still until the arm has caught up, and then tries again. At the end it waits until the
+        angles of the joints really bring it there. A movement that takes far longer than it should is a failure of the robot, and ends the trial."""
         begin, goal, first = self.place.copy(), np.array([x, y, z]), self.turn
         last = first if turn is None else turn
         far = float(np.linalg.norm(goal - begin))
         seconds = max(1.875 * far / fast, math.sqrt(5.78 * far / SWIFT), 1.875 * abs(last - first) / 1.5, CONTROL_S) * self.pace
-        steps, i, rate, drive = math.ceil(seconds / CONTROL_S), 0.0, 1.0, self.world.drive
-        while i < steps:
+        steps, i, rate, gone = math.ceil(seconds / CONTROL_S), 0.0, 1.0, 0
+        world, off = self.world, np.inf
+        while i < steps or off > THERE:
+            gone += 1
+            if gone > LATE * steps + LATE_S * self.pace / CONTROL_S:
+                raise RobotFailed(f"while {self.doing}, after {100 * i / steps:.0f} % of a way, the hand should be at {np.round(self.place, 3).tolist()} and is {1000 * off:.0f} mm off")
             while True:  # where a joint would have to turn too fast, the hand goes slower
                 k = min(steps, i + rate) / steps
                 k = k**3 * (10 - 15 * k + 6 * k * k)
                 place, angle = begin + k * (goal - begin), first + k * (last - first)
-                need = drive.needs(self.world.data, place, angle - math.pi / 2)
-                if need <= 0.95 or rate < 0.05:
+                need = world.drive.needs(world.data, place, angle - math.pi / 2)
+                if need <= 0.95:
                     break
                 rate *= min(0.8, 0.9 / need)
+                if rate < SLOWEST:
+                    rate, place, angle = 0.0, self.place, self.turn
+                    world.drive.ease(world.drive.needs(world.data, place, angle - math.pi / 2))
+                    break
             i = min(steps, i + rate)
-            self.place, self.turn = place, angle
+            self.place, self.turn, off = place, angle, world.drive.ahead[2]
             yield
-            rate = min(1.0, 0.9 * rate / max(need, 1e-6))
+            rate = min(1.0, 0.9 * rate / max(need, 1e-6)) if rate else 5 * SLOWEST
 
     def arrive(self):
         """Drives a robot on wheels from the back of the booth into the gap of the desk. The arm rides along. Every other robot stands there already."""
@@ -178,13 +197,13 @@ class Robot:
         self.doing = "pressing"
         self.fingers = NARROW
         x, y, _, high, deep = lay.HORN
-        yield from self.move(self.place[0], self.place[1], max(self.place[2], high + 0.06), 0.0)
-        yield from self.move(x, y, high + 0.022, fast=0.42)
+        yield from self.move(self.place[0], self.place[1], max(self.place[2], high + 0.06))
+        yield from self.move(x, y, high + 0.022, HORN_TURN, fast=0.42)  # it turns on the way, because at the rest the wrist of the Gen3 has no room for that
         yield from self.move(x, y, high - deep + 0.0095, fast=SLOW)  # the ends of the fingers are 9.5 mm below their place
         yield from self.wait(0.08)
         yield from self.move(x, y, high + 0.06)
         self.fingers, self.doing = OPEN, "waiting"
-        yield from self.move(*REST)
+        yield from self.move(*REST, 0.0)
 
     def hand_back(self):
         """Pushes the drawer out to the traveller with the fingers almost shut, until it is all the way out, and gets out of the way."""
