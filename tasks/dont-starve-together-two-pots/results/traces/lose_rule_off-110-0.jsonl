@@ -1,0 +1,41 @@
+{"event": "grasp", "t": 2.6, "score": 0.0, "item": 0}
+{"event": "lifted", "t": 3.55, "score": 0.0, "item": 0, "z_m": 0.1356}
+{"event": "release", "t": 6.7, "score": 0.0, "item": 0}
+{"event": "placed", "t": 6.81, "score": 0.0, "item": 0, "cell": 0, "name": "monster", "pot": 0}
+{"event": "grasp", "t": 10.88, "score": 0.0, "item": 4}
+{"event": "lifted", "t": 11.83, "score": 0.0, "item": 4, "z_m": 0.1364}
+{"event": "release", "t": 15.43, "score": 0.0, "item": 4}
+{"event": "placed", "t": 15.54, "score": 0.0, "item": 4, "cell": 1, "name": "monster", "pot": 0}
+{"event": "grasp", "t": 19.09, "score": 0.0, "item": 2}
+{"event": "lifted", "t": 20.04, "score": 0.0, "item": 2, "z_m": 0.1361}
+{"event": "release", "t": 22.58, "score": 0.0, "item": 2}
+{"event": "placed", "t": 22.69, "score": 0.0, "item": 2, "cell": 2, "name": "berries", "pot": 0}
+{"event": "grasp", "t": 25.95, "score": 0.0, "item": 3}
+{"event": "lifted", "t": 26.9, "score": 0.0, "item": 3, "z_m": 0.1377}
+{"event": "release", "t": 29.43, "score": 0.0, "item": 3}
+{"event": "placed", "t": 29.55, "score": 0.0, "item": 3, "cell": 3, "name": "berries", "pot": 0}
+{"event": "open_lid", "t": 32.242, "score": 0.0, "pot": 0}
+{"event": "stir", "t": 34.008, "score": 0.0, "pot": 0}
+{"event": "cooking", "t": 36.21, "score": 0.0, "pot": 0, "stroke_mm": 6.86, "ingredients": ["monster", "monster", "berries", "berries"], "units": [0, 4, 2, 3], "duration_s": 15.0}
+{"event": "grasp", "t": 40.49, "score": 0.0, "item": 1}
+{"event": "lifted", "t": 41.44, "score": 0.0, "item": 1, "z_m": 0.1374}
+{"event": "release", "t": 44.37, "score": 0.0, "item": 1}
+{"event": "placed", "t": 44.48, "score": 0.0, "item": 1, "cell": 4, "name": "morsel", "pot": 1}
+{"event": "grasp", "t": 48.0, "score": 0.0, "item": 5}
+{"event": "lifted", "t": 48.95, "score": 0.0, "item": 5, "z_m": 0.1372}
+{"event": "ready", "t": 51.21, "score": 62.5, "pot": 0, "dish": "Meatballs"}
+{"event": "release", "t": 52.09, "score": 62.5, "item": 5}
+{"event": "placed", "t": 52.2, "score": 62.5, "item": 5, "cell": 5, "name": "berries", "pot": 1}
+{"event": "grasp", "t": 55.74, "score": 62.5, "item": 6}
+{"event": "lifted", "t": 56.69, "score": 62.5, "item": 6, "z_m": 0.1379}
+{"event": "release", "t": 59.29, "score": 62.5, "item": 6}
+{"event": "placed", "t": 59.4, "score": 62.5, "item": 6, "cell": 6, "name": "berries", "pot": 1}
+{"event": "grasp", "t": 62.65, "score": 62.5, "item": 7}
+{"event": "lifted", "t": 63.6, "score": 62.5, "item": 7, "z_m": 0.1354}
+{"event": "release", "t": 66.22, "score": 62.5, "item": 7}
+{"event": "placed", "t": 66.33, "score": 62.5, "item": 7, "cell": 7, "name": "berries", "pot": 1}
+{"event": "open_lid", "t": 69.024, "score": 62.5, "pot": 1}
+{"event": "stir", "t": 70.744, "score": 62.5, "pot": 1}
+{"event": "cooking", "t": 72.95, "score": 62.5, "pot": 1, "stroke_mm": 7.07, "ingredients": ["morsel", "berries", "berries", "berries"], "units": [1, 5, 6, 7], "duration_s": 15.0}
+{"event": "ready", "t": 87.95, "score": 125.0, "pot": 1, "dish": "Meatballs"}
+{"event": "order_complete", "t": 87.95, "score": 125.0, "meals": ["Meatballs", "Meatballs"]}
