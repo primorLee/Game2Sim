@@ -1,238 +1,247 @@
-"""Measure contacts and support in the simulator. Poses are never set after reset."""
-
-import gzip
-import json
-import os
-from pathlib import Path
+"""Measure fire, grip, flex contact, exposure and collection in the same solve."""
 
 import mujoco as mj
-import numpy as np
 
-from .hearth import TRAY, Trial
-from .layout import layout
-from .rules import COOK, IDS, exclusive_slots
+from .cuts import SIZES, configure, flex
+from .layout import (
+    BOARD,
+    DRAWER,
+    FIRE,
+    GRATE,
+    ITEMS,
+    PLATE,
+    PORTIONS,
+    PREP_Y,
+    PRESS,
+    RACK_Y,
+    SERVE_Y,
+    X,
+    layout,
+)
+from .pipeline.hardware import DECK
+from .pipeline.session import Simulation
+from .pipeline.stage import Bench
+from .rules import STABLE
 
 
-class End(Exception):
-    pass
+def scene(key, cfg):
+    bench = Bench(key, cfg["base"])
+    configure(bench)
+    bench.drawer(DRAWER)
+    bench.plunger(PRESS)
+    bench.stock(
+        "wood",
+        cfg["initial"]["wood"],
+        (0.026, 0.035, 0.024),
+        0.128,
+        friction=0.31,
+        base=DECK + 0.016,
+    )
+    for name in PORTIONS:
+        flex(
+            bench.world,
+            name,
+            (*cfg["initial"][name], DECK + BOARD + SIZES[name[0]][2] / 2 + 0.00025),
+        )
+    bench.box("board", (X[2], PREP_Y, DECK + BOARD / 2), (0.568, 0.111, BOARD))
+    bench.box("pan", (X[2], SERVE_Y, DECK + PLATE / 2), (0.568, 0.101, PLATE))
+    for i, x in enumerate(X):
+        bench.box("grill" + str(i), (x, RACK_Y, DECK + GRATE - 0.0035), (0.101, 0.096, 0.007))
+    bench.box("firebed", (X[2], RACK_Y, DECK + 0.006), (0.564, 0.101, 0.012))
+    bench.box("firewall", (X[2], -0.694, DECK + 0.048), (0.61, 0.052, 0.096))
+    bench.box("fire_back", (X[2], -0.855, DECK + 0.34), (0.827, 0.258, 0.68))
+    bench.box("chimney", (X[2], -0.892, DECK + 0.945), (0.546, 0.23, 0.53))
+    bench.box("stone sill", (0, -1.106, 0.416), (3.4, 0.268, 0.832))
+    for sign in (-1, 1):
+        bench.cylinder(
+            "lantern" + str(sign), (sign * 0.579, -0.744, DECK + 0.126), 0.064, 0.252
+        )
+        bench.cylinder(
+            "pitcher" + str(sign), (sign * 0.593, -0.578, DECK + 0.128), 0.063, 0.256
+        )
+    bench.box("crossbar", (X[2], -0.705, DECK + 0.342), (0.69, 0.025, 0.025))
+    for i in (-1, 1):
+        bench.box(
+            "iron_leg" + str(i), (X[2] + 0.301 * i, -0.705, DECK + 0.19), (0.031, 0.035, 0.38)
+        )
+    for i, x in enumerate(X):
+        bench.box("hook" + str(i), (x - 0.013, -0.705, DECK + 0.282), (0.036, 0.014, 0.118))
+    bench.box("air pipe", (0.406, -0.539, DECK + 0.011), (0.020, 0.105, 0.018))
+    for i in (-1, 1):
+        bench.cylinder("bowl" + str(i), (i * 0.572, -0.403, DECK + 0.035), 0.075, 0.07)
+        bench.box("side_chest" + str(i), (i * 1.475, -0.25, 0.32), (0.45, 1.207, 0.64))
+        bench.box("woodpile" + str(i), (i * 1.49, -0.315, 0.783), (0.326, 0.741, 0.257))
+    return bench
 
 
-class Batch(Trial):
-    def __init__(self, seed, game):
-        super().__init__(seed)
-        self.game = game
-        self.seed = seed
-        self.dx = layout(seed)["tray"]
-        self.ids = {self.m.geom(n).id: i for i, n in enumerate(IDS)}
-        self.names = [
+class Hearth(Simulation):
+    instruction = (
+        "Pull the log drawer, push one log into the firebox and press the bellows. "
+        "Cook two boar and three lox portions on the five-bay iron rack. "
+        "Serve all five together on the long platter. Do not let them turn to coal."
+    )
+
+    def __init__(self, key, seed, game):
+        cfg = layout(seed)
+        super().__init__(key, seed, game, cfg, scene(key, cfg))
+        self.bodies = dict.fromkeys(ITEMS)
+        self.bodies["wood"] = self.d.body("wood")
+        self.log = self.m.geom("wood").id
+        self.feed = self.m.geom("bench").id
+        self.pan = self.m.geom("pan").id
+        self.grills = {self.m.geom("grill" + str(i)).id: i for i in range(5)}
+        self.contacts = {n: set() for n in ITEMS}
+        self.still = dict.fromkeys(PORTIONS, 0)
+        self.at_mouth = False
+        self.push_start = None
+        self.last_push_y = None
+        self.push_samples = 0
+        self.pushed = False
+        self.flanks = {}
+        self.flex_id = {}
+        for i, name in enumerate(PORTIONS):
+            j = mj.mj_name2id(self.m, mj.mjtObj.mjOBJ_FLEX, name)
+            assert j == i
+            self.flex_id[j] = name
+            start = self.m.flex_vertadr[j]
+            self.flanks[name] = self.d.flexvert_xpos[start : start + self.m.flex_vertnum[j]]
+        self.positions = lambda: self.d.flexvert_xpos.reshape(5, -1, 3).mean(axis=1)
+        self.previous = self.positions()
+
+    def at(self, n):
+        if n == "wood":
+            return self.bodies[n].xpos.copy()
+        return self.flanks[n].mean(axis=0)
+
+    def half_height(self, n):
+        return 0.024 if n == "wood" else SIZES[n[0]][2] / 2
+
+    def holding(self, n):
+        c = self.contacts[n]
+        return self.robot.has_both(c) and c <= self.fingers
+
+    def contact_names(self, n):
+        return sorted(
             self.m.geom(j).name or self.m.body(self.m.geom_bodyid[j]).name
-            for j in range(self.m.ngeom)
-        ]
-        self.tips_set = {self.names[j] for j in self.tips}
-        self.bodies = [self.d.body(n) for n in IDS]
-        self.in_transit = None
-        self.snapshots = []
-        self.record = os.getenv("RACK_TRACE")
-        self.labels = {}
+            if j >= 0
+            else "other portion"
+            for j in self.contacts[n]
+        )
 
-    def step(self, action, label="policy"):
-        """Advance 10 ms from a complete Stretch actuator vector."""
-        self.d.ctrl[:] = action
-        mj.mj_step(self.m, self.d, nstep=5)
-        self.observe(label)
-
-    def sensors(self, rgb=False):
-        """Only proprioception, score, elapsed time and optional slow onboard RGB."""
-        data = {
-            "t": self.game.ticks / 100,
-            "score": self.game.score,
-            "joints": self.d.qpos[:-35].copy(),
-            "velocity": self.d.qvel[:-30].copy(),
-        }
-        data["controls"] = self.d.ctrl.copy()
-        data["fingertips"] = self.tips_center().copy()
-        if rgb:
-            if self.camera is None:
-                from .camera import Camera
-
-                self.camera = Camera(self.m)
-            data["rgb"] = self.camera.capture(self.m, self.d, self.states())
-        return data
-
-    def states(self):
-        return [
-            (
-                "cooked"
-                if self.game.edible(i)
-                else "raw"
-                if self.game.heat[i] < COOK[i]
-                else "coal"
-            )
-            for i in range(5)
-        ]
-
-    def at(self, i):
-        return self.bodies[i].xpos.copy()
-
-    def observe(self, label):
-        g = self.game
-        g.ticks += 1
-        assert abs(self.d.time - g.ticks / 100) < 1e-6
-        c = [set() for _ in IDS]
-        for a, b in self.d.contact.geom:
-            if a in self.ids:
-                c[self.ids[a]].add(self.names[b])
-            if b in self.ids:
-                c[self.ids[b]].add(self.names[a])
-        self.contacts = c
-        slots, trays, held = [], [], []
-        for i, other in enumerate(c):
-            slot = None
-            tray = False
-            if other:
-                first = next(iter(other))
-                if first.startswith("grate_") or len(other) > 1:
-                    touched = {
-                        int(s.split("_")[1]) for s in other if s.startswith("grate_")
-                    }
-                    if len(touched) == 1:
-                        k = next(iter(touched))
-                        x, y, z = self.bodies[i].xpos
-                        if abs(x - 0.15 * k) < 0.066 and abs(y + 0.55) < 0.14:
-                            slot = k
-                if other == {"tray"}:
-                    x, y, z = self.bodies[i].xpos
-                    tray = (
-                        abs(x + 0.75 - self.dx) < 0.219
-                        and abs(y + 0.59) < 0.114
-                        and abs(z - TRAY - 0.031) < 0.004
-                        and np.linalg.norm(self.bodies[i].cvel) < 0.04
+    def feed_status(self):
+        c = self.contacts["wood"]
+        x, y, z = self.bodies["wood"].xpos
+        # Impacts occasionally lift the log a fraction of a millimetre.
+        # Keep the travel history only inside a 2 mm layer on the feed.
+        supported = self.feed in c
+        upright = self.bodies["wood"].xmat[8] > 0.994
+        in_lane = abs(x - FIRE) < 0.040 and abs(z - DECK - 0.024) < 0.002
+        jumped = self.last_push_y is not None and abs(self.last_push_y - y) > 0.005
+        self.last_push_y = float(y)
+        if not in_lane or not upright or jumped:
+            self.at_mouth = False
+            self.push_start = None
+            self.push_samples = 0
+            self.pushed = False
+            return False
+        if (
+            "wood" in self.game.lifted
+            and y > -0.447
+            and supported
+            and len(c) == 1
+            and not self.at_mouth
+        ):
+            self.at_mouth = True
+        if self.at_mouth and self.fingers.intersection(c) and not self.pushed:
+            if self.push_start is None and y > -0.448 and supported:
+                self.push_start = float(y)
+            if self.push_start is not None:
+                self.push_samples += 1
+                if self.push_start - y > 0.093 and self.push_samples >= 5 and supported:
+                    self.pushed = True
+                    self.game.tell(
+                        "push",
+                        item="wood",
+                        travel=round(self.push_start - float(y), 5),
+                        samples=self.push_samples,
                     )
-            slots.append(slot)
-            trays.append(tray)
-            held.append(other == self.tips_set and self.bodies[i].xpos[2] > 0.84)
-        for i, slot in enumerate(exclusive_slots(slots)):
-            g.sample(i, slot, trays[i], held[i])
-        if self.in_transit is not None and c[self.in_transit] != self.tips_set:
-            g.tell("lost_grip", self.in_transit, contacts=sorted(c[self.in_transit]))
-            raise End
-        if self.record and g.ticks % 5 == 0:
-            self.labels[label] = len(self.snapshots)
-            self.snapshots.append(
-                {
-                    "t": g.ticks / 100,
-                    "phase": label,
-                    "qpos": self.d.qpos.tolist(),
-                    "ctrl": self.d.ctrl.tolist(),
-                    "contact_pairs": self.d.contact.geom.tolist(),
-                    "camera": self.d.cam("d435i_camera_rgb").xpos.tolist()
-                    + self.d.cam("d435i_camera_rgb").xmat.tolist(),
-                    "contacts": list(map(sorted, c)),
-                    "heat": g.heat.copy(),
-                    "states": self.states(),
-                    "score": g.score,
-                    "benchmark_score": 20 * g.score,
-                }
-            )
-        if (g.score == 5 and label == "policy") or g.ticks >= 30000:
-            raise End
+        return bool(
+            self.pushed
+            and supported
+            and len(c) == 1
+            and abs(y + 0.581) < 0.042
+            and self.bodies["wood"].cvel @ self.bodies["wood"].cvel < 0.0025
+        )
 
-    def result(self, start):
+    def observe(self, pairs, finger_contacts, stroke):
+        for c in self.contacts.values():
+            c.clear()
+        for (a, b), (i, j) in zip(pairs, self.d.contact.flex):
+            if i >= 0:
+                self.contacts[self.flex_id[i]].add(int(b))
+            if j >= 0:
+                self.contacts[self.flex_id[j]].add(int(a))
+            if a == self.log:
+                self.contacts["wood"].add(int(b))
+            if b == self.log:
+                self.contacts["wood"].add(int(a))
         g = self.game
-        done = all(s >= 40 for s in g.settled)
-        timeout = g.ticks >= 30000 and g.score < 5
-        if timeout:
-            reason = "simulator time limit"
-        elif g.score == 5:
-            reason = "five servings"
-        elif not done:
-            reason = g.events[-1]["event"] if g.events else "unfinished"
-        else:
-            reason = "coal on tray" if "coal" in self.states() else "raw food on tray"
-        g.tell(
-            "timeout" if timeout else "end",
-            reason=reason,
-            heat=[x / 100 for x in g.heat],
-            settled=[x >= 40 for x in g.settled],
-        )
-        if self.record:
-            with gzip.open(Path(self.record), "wt") as f:
-                json.dump(
-                    {
-                        "seed": self.seed,
-                        "start": start,
-                        "frames": self.snapshots,
-                        "labels": self.labels,
-                        "events": g.events,
-                    },
-                    f,
-                )
-        return {
-            "completed": done and g.score == 5,
-            "timed_out": timeout,
-            "seconds": g.ticks / 100,
-            "source_score": g.score,
-            "benchmark_score": 20 * g.score,
-            "notes": reason,
-            "start": start,
-            "events": g.events,
-        }
+        if self.in_transit and not self.holding(self.in_transit):
+            g.tell(
+                "lost_grip", item=self.in_transit, contacts=self.contact_names(self.in_transit)
+            )
+            g.end("transport_failed")
+            return
+        if (
+            "wood" not in g.lifted
+            and self.holding("wood")
+            and self.bodies["wood"].xpos[2] > 0.812
+        ):
+            g.carry("wood")
+        g.stoke(self.feed_status(), self.opened, stroke)
+        contacts = {}
+        tray = set()
+        p = self.positions()
+        for index, n in enumerate(PORTIONS):
+            x, y, z = p[index]
+            c = self.contacts[n]
+            if z > 0.812 and self.holding(n):
+                g.carry(n)
+            hot = [self.grills[o] for o in c if o in self.grills]
+            if len(hot) == 1 and abs(x - X[hot[0]]) < 0.052 and abs(y - RACK_Y) < 0.049:
+                contacts[n] = hot[0]
+            if (
+                self.pan in c
+                and len(c) == 1
+                and abs(x - X[2]) < 0.269
+                and abs(y - SERVE_Y) < 0.043
+                and abs(z - DECK - PLATE - self.half_height(n)) < 0.005
+                and max(abs(p[index] - self.previous[index])) < 0.00038
+            ):
+                self.still[n] += 1
+            else:
+                self.still[n] = 0
+            if self.still[n] >= STABLE:
+                tray.add(n)
+        self.previous = p
+        g.tick(contacts)
+        if tray or g.on_tray:
+            g.plate(tray, len(tray) == 5 and self.robot.center()[2] > 0.812)
 
-    def travel(self, label, x, y):
-        self.move(
-            label,
-            max(1.30, abs(x - self.hold_x) / 0.093 + 0.94),
-            x=x,
-            y=y,
-            height=1.056,
-        )
-
-    def transfer(self, i, to, wait_for=None):
+    def hud(self):
         g = self.game
-        key = IDS[i] + "_" + to
-        x, y, z = self.at(i)
-        self.travel(key + "_ready", x, y)
-        if wait_for is not None:
-            j, threshold = wait_for
-            remain = threshold - g.heat[j] / 100
-            if remain > 0:
-                self.move(key + "_wait", remain)
-        self.move(key + "_lower", 1.40, height=z + 0.139)
-        self.move(key + "_close", 0.65, grip=0.002)
-        self.move(key + "_lift", 1.40, height=1.056)
-        if os.getenv("RACK_DEBUG"):
-            print(
-                key,
-                g.ticks / 100,
-                self.at(i).round(4),
-                self.contacts[i],
-                g.heat,
-                flush=True,
-            )
-        if self.contacts[i] != self.tips_set or self.at(i)[2] < 0.84:
-            g.tell("miss", i, contacts=sorted(self.contacts[i]))
-            raise End
-        g.tell("lift", i, from_xyz=[round(float(v), 4) for v in (x, y, z)])
-        self.in_transit = i
-        if to == "rack":
-            tx, ty, tz = [0.15, 0, 0, 0.30, 0.15][i], -0.534, 0.941
-        else:
-            tx, ty, tz = (
-                [-0.58, -0.75, -0.92, -0.58, -0.75][i] + self.dx,
-                (-0.634 if i < 3 else -0.493),
-                0.888,
-            )
-        self.travel(key + "_carry", tx, ty)
-        self.in_transit = None
-        self.move(key + "_place", 1.55, height=tz)
-        self.move(key + "_release", 0.65, grip=0.023)
-        self.move(key + "_clear", 1.35, height=1.056)
-        ok = i in g.on_rack if to == "rack" else g.settled[i] >= 40
-        g.tell(
-            "placed" if ok else "misplaced",
-            i,
-            destination=to,
-            contacts=sorted(self.contacts[i]),
+        return dict(
+            clock=round(g.ticks * 0.01, 2),
+            remaining=(g.limit - g.ticks) / 100,
+            score=g.score,
+            benchmark=g.benchmark,
+            drawer=self.opened,
+            fuel=g.ready,
+            fire=g.fire,
+            heat={n: v / 100 for n, v in g.heat.items()},
+            state=g.state.copy(),
+            bays=g.active.copy(),
+            plated=sorted(g.on_tray),
+            delivered=sorted(g.served),
+            reason=g.reason,
         )
-        if not ok:
-            raise End

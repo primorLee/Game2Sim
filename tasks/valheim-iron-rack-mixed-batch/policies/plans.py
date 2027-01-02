@@ -1,29 +1,92 @@
-"""Reference scripts use position feedback and simulator contact clocks."""
+"""Tend the fire and serve two waves. Only the first retrieval cue changes."""
+
+from env.layout import BAYS, DRAWER, FIRE, GRATE, PLATE, PORTIONS, PRESS, SERVE
+from env.pipeline.agent import Player
+from env.pipeline.hardware import DECK
+from env.pipeline.session import Controller
 
 
-def serve(r, wait):
-    r.move("reset", 1.5)
-    for group in ((0, 1), (2, 3, 4)):
-        for i in group:
-            r.transfer(i, "rack")
-        for i in group:
-            j = 1 if wait and i == 0 else i
-            r.transfer(i, "tray", (j, 25 if j in (0, 2) else 60))
+class Cook(Controller):
+    def move(self, phase, *args, **kwargs):
+        phase = phase.replace("the furnace", "the firebox").replace("the rim", "the log")
+        super().move(phase, *args, **kwargs)
+
+    def light(self):
+        self.pull(DRAWER)
+        self.transfer("wood", "feed", (FIRE, -0.406))
+        self.push(FIRE)
+        self.require(self.g.ready, "feed_missed", position=self.s.at("wood").round(4).tolist())
+        self.press(PRESS)
+        self.require(self.g.fire, "cold")
+        # A flex needs a gentler clamping target than a metal ingot.
+        self.r.grip_hold = {"panda": 99.0, "xarm": 132.0, "stretch": 0.003}[self.key]
+        if self.key == "stretch":
+            self.r.grip_open = 0.016
+
+    def take(self, name, plate=False):
+        slot = self.s.cfg["columns"][name]
+        if plate:
+            where = "platter"
+            xy = SERVE[slot]
+            h = PLATE
+        else:
+            where = "rack"
+            xy = BAYS[slot]
+            h = GRATE
+        self.transfer(name, where, xy, DECK + h, offset=-0.007 if self.key == "stretch" else 0)
+        ready = (name in self.g.on_tray) if plate else self.g.active.get(name) == slot
+        self.require(
+            ready,
+            "misplaced",
+            item=name,
+            goal=where,
+            location=self.s.at(name).round(4).tolist(),
+            contact=self.s.contact_names(name),
+        )
+
+    def wait_for(self, name):
+        self.require(name in self.g.active, "not_on_grate", item=name)
+        cmd = self.s.d.ctrl.copy()
+        if self.key == "stretch":
+            cmd[:2] = 0
+        while self.g.state[name] == "raw":
+            self.s.step(cmd, "Watch " + name)
 
 
-def win(r):
-    serve(r, False)
+def tend(sim, first, *, delay_before=0, delay_after=0):
+    c = Cook(sim)
+    c.light()
+    c.take("B1")
+    c.take("L1")
+    c.wait_for(first)
+    if delay_before:
+        Player(sim).hold(delay_before)
+    c.take("B1", True)
+    if delay_after:
+        Player(sim).hold(delay_after)
+    c.wait_for("L1")
+    c.take("L1", True)
+    for n in ("L2", "B2", "L3"):
+        c.take(n)
+    for n in ("B2", "L2", "L3"):
+        c.wait_for(n)
+        c.take(n, True)
 
 
-def lose(r):
-    serve(r, True)
+def win(sim):
+    tend(sim, "B1")
 
 
-def shortcut(r):
-    r.move("reset", 1.5)
-    for i in (0, 1, 2, 3, 4, 0):
-        r.transfer(i, "tray")
+def lose(sim):
+    tend(sim, "L1")
 
 
-def nothing(r):
-    r.hold(300)
+def shortcut(sim):
+    cook = Cook(sim)
+    cook.light()
+    for name in PORTIONS:
+        cook.take(name, True)
+
+
+def nothing(player):
+    player.hold(360)

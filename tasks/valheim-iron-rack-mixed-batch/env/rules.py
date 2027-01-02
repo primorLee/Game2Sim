@@ -1,83 +1,148 @@
-"""Independent heat clocks. A tick is one 10 ms control interval."""
+"""Discrete exposure clocks. Every state transition uses measured contact."""
+
+from .layout import PORTIONS
 
 RULES = {
-    "burn": "A cooked portion left on the grate becomes coal.",
-    "cooked_only": "Raw items do not count on the serving tray.",
+    "burn": "A cooked cut left over the fire turns to coal at twice its cooking time.",
+    "food_only": "Only edible portions count towards the serving goal.",
 }
+RECIPES = {"B": (2500, 5000), "L": (6000, 12000)}
 NUMBERS = {
     "boar": (25, 25, "s", "https://valheimcheats.com/item/rawmeat"),
-    "lox": (60, 60, "s", "https://valheimcheats.com/item/loxmeat"),
     "boar_coal": (50, 50, "s", "https://valheimcheats.com/item/rawmeat"),
+    "lox": (60, 60, "s", "https://valheimcheats.com/item/loxmeat"),
     "lox_coal": (120, 120, "s", "https://valheimcheats.com/item/loxmeat"),
-    "deadline": (None, 300, "s", "benchmark limit"),
+    "bays": (5, 5, "slots", "https://valheimdb.com/building/iron-cooking-station"),
+    "limit": (None, 360, "s", "stall guard for this order"),
 }
-IDS = ("boar", "lox", "boar2", "lox2", "lox3")
-COOK = tuple(NUMBERS[n.rstrip("23")][1] * 100 for n in IDS)
-BURN = tuple(NUMBERS[n.rstrip("23") + "_coal"][1] * 100 for n in IDS)
-
-
-def exclusive_slots(slots):
-    """Count no heat for a contested bay until the conflict clears."""
-    return [k if k is not None and slots.count(k) == 1 else None for k in slots]
+LIMIT = 36000
+STABLE = 40
 
 
 class Game:
+    limit = LIMIT
+
     def __init__(self, off=()):
         if set(off) - set(RULES):
             raise ValueError(off)
         self.burn = "burn" not in off
-        self.cooked_only = "cooked_only" not in off
-        self.ticks = 0
-        self.heat = [0] * 5
-        self.settled = [0] * 5
+        self.food_only = "food_only" not in off
         self.events = []
-        self.carried = set()
-        self.credited = set()
-        self.on_rack = set()
+        self.ticks = 0
+        self.over = self.completed = self.timed_out = False
+        self.reason = ""
+        self.ready = False
+        self.fire = False
+        self.heat = dict.fromkeys(PORTIONS, 0)
+        self.state = dict.fromkeys(PORTIONS, "raw")
+        self.active = {}
+        self.lifted = set()
+        self.on_tray = set()
+        self.served = set()
 
     @property
     def score(self):
-        return sum(
-            self.acceptable(i) and self.settled[i] >= 40 and i in self.carried
-            for i in range(5)
+        return len(self.served)
+
+    @property
+    def benchmark(self):
+        return 20 * (self.score if self.food_only else len(self.on_tray))
+
+    def tell(self, event, **kw):
+        self.events.append(dict(t=self.ticks / 100, event=event, score=self.score, **kw))
+
+    def end(self, reason):
+        if self.over:
+            return
+        self.over = True
+        self.reason = reason
+        self.completed = reason == "complete"
+        self.timed_out = reason == "timeout"
+        self.tell(
+            reason,
+            on_tray=sorted(self.on_tray),
+            served=sorted(self.served),
+            exposure=self.heat.copy(),
+            state=self.state.copy(),
         )
 
-    def acceptable(self, i):
-        # The raw-food exception is used only by the shortcut diagnostic.
-        return self.edible(i) or (not self.cooked_only and self.heat[i] < COOK[i])
+    def carry(self, name):
+        if name not in self.lifted:
+            self.lifted.add(name)
+            self.tell("carried", item=name)
 
-    def edible(self, i):
-        return self.heat[i] >= COOK[i] and (not self.burn or self.heat[i] < BURN[i])
+    def stoke(self, at_feed, opened, stroke):
+        eligible = at_feed and opened and "wood" in self.lifted
+        if eligible and not self.ready:
+            self.tell("fuel")
+        self.ready = eligible
+        if stroke:
+            if self.ready and not self.fire:
+                self.fire = True
+                self.tell("lit")
+            elif not self.fire:
+                self.tell("empty_hearth")
 
-    def tell(self, event, i=None, **kw):
-        if i is not None:
-            kw.update(item=IDS[i], heated=self.heat[i] / 100)
-        self.events.append(
-            dict(t=self.ticks / 100, event=event, score=self.score, **kw)
-        )
+    def tick(self, contacts):
+        # Even an unhandled cut can burn. Exclusive contact with a single hot bay
+        # determines its clock, independently of the order and the reference path.
+        busy = {}
+        for name, bay in contacts.items():
+            if name not in self.heat or bay not in range(5):
+                raise ValueError((name, bay))
+            busy[bay] = busy.get(bay, 0) + 1
+        now = {n: i for n, i in contacts.items() if self.fire and busy[i] == 1}
+        for n in PORTIONS:
+            before = self.active.get(n)
+            after = now.get(n)
+            if before != after:
+                if before is not None:
+                    self.tell(
+                        "off_heat",
+                        item=n,
+                        bay=before,
+                        exposure=self.heat[n],
+                        stage=self.state[n],
+                    )
+                if after is not None:
+                    self.tell("on_heat", item=n, bay=after, exposure=self.heat[n])
+            if after is None or self.state[n] == "coal":
+                continue
+            self.heat[n] += 1
+            cook, burn = RECIPES[n[0]]
+            if self.heat[n] == cook:
+                self.state[n] = "cooked"
+                self.tell("cooked", item=n, bay=after, exposure=cook)
+            if self.burn and self.heat[n] == burn:
+                self.state[n] = "coal"
+                self.tell("burn", item=n, bay=after, exposure=burn)
+        self.active = now
 
-    def sample(self, i, slot, tray, held):
-        if held and i not in self.carried:
-            self.carried.add(i)
-            self.tell("carried", i)
-        if slot is not None:
-            if i not in self.on_rack:
-                self.on_rack.add(i)
-                self.tell("rack", i, bay=slot)
-            self.heat[i] += 1
-            if self.heat[i] == COOK[i]:
-                self.tell("cooked", i)
-            if self.burn and self.heat[i] == BURN[i]:
-                self.tell("coal", i)
-        elif i in self.on_rack:
-            self.on_rack.remove(i)
-            self.tell("off_rack", i)
-        self.settled[i] = self.settled[i] + 1 if tray else 0
-        if (
-            self.settled[i] == 40
-            and self.acceptable(i)
-            and i in self.carried
-            and i not in self.credited
-        ):
-            self.credited.add(i)
-            self.tell("delivered", i)
+    def plate(self, settled, clear):
+        if self.over:
+            return
+        valid = set(settled) & self.lifted & set(PORTIONS)
+        arrived = valid - self.on_tray
+        removed = self.on_tray - valid
+        self.on_tray = valid
+        for name in sorted(removed):
+            self.served.discard(name)
+            self.tell("removed", item=name)
+        for name in sorted(arrived):
+            if self.state[name] == "cooked":
+                self.served.add(name)
+            self.tell(
+                "plated",
+                item=name,
+                stage=self.state[name],
+                exposure=self.heat[name],
+                points=self.benchmark,
+            )
+        if clear and len(valid) == 5 and self.fire:
+            self.end(
+                "complete"
+                if self.benchmark == 100
+                else "coal"
+                if "coal" in self.state.values()
+                else "shortcut"
+            )

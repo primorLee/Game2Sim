@@ -1,50 +1,63 @@
-"""All lengths are in metres, seeds choose positions only."""
+"""Five prep locations, five serving wells and five hot bays on a common worktop."""
 
+import math
 from random import Random
 
-START = (0.535, -0.495)
-HALF = (0.038, 0.064, 0.031)
-MEATS = [
-    ("boar", *START),
-    ("lox", 0.717, -0.495),
-    ("boar2", 0.90, -0.495),
-    ("lox2", 0.59, -0.636),
-    ("lox3", 0.77, -0.636),
-]
+PORTIONS = ("B1", "L1", "B2", "L2", "L3")
+KINDS = {"B": "Boar", "L": "Lox"}
+ITEMS = ("wood",) + PORTIONS
+DRAWER = -0.390
+FIRE = -0.260
+PRESS = (0.410, -0.470)
+X = (-0.139, -0.025, 0.089, 0.203, 0.317)
+PREP_Y = -0.374
+SERVE_Y = -0.482
+RACK_Y = -0.601
+BOARD = 0.007
+PLATE = 0.009
+GRATE = 0.037
+BAYS = tuple((x, RACK_Y) for x in X)
+SERVE = tuple((x, SERVE_Y) for x in X)
+PREP = tuple((x, PREP_Y) for x in X)
 
 
 def layout(seed):
-    rng = Random(seed)
+    order = Random(19 * seed + 451)
+    offset = Random(29 * seed + 197)
+    slots = list(range(5))
+    if seed:
+        order.shuffle(slots)
 
-    def delta(r):
-        return round(rng.uniform(-r, r), 5) if seed else 0
+    def jitter(width):
+        return offset.uniform(-width, width) if seed else 0.0
 
-    return {
-        "base": START[0] + 0.0215 + delta(0.017),
-        "tray": delta(0.025),
-        "raw": [
-            (n, round(x + delta(0.007), 5), round(y + delta(0.003), 5))
-            for n, x, y in MEATS
-        ],
-    }
+    starts = {"wood": [DRAWER, -0.665]}
+    for name, slot in zip(PORTIONS, slots):
+        x, y = PREP[slot]
+        starts[name] = [round(x + jitter(0.008), 4), round(y + jitter(0.007), 4)]
+    return dict(
+        version=2,
+        base=round(-0.24 + jitter(0.128), 4),
+        initial=starts,
+        columns=dict(zip(PORTIONS, slots)),
+    )
 
 
 def faults(cfg):
-    """Conservative tests on loaded geometry, separate from a dynamic trial."""
-    problems = []
-    raw = cfg["raw"]
-    if sorted(n for n, _, _ in raw) != sorted(n for n, _, _ in MEATS):
-        problems.append("inventory")
-    if not 0.50 <= cfg["base"] <= 0.62:
-        problems.append("base")
-    if abs(cfg["tray"]) > 0.065:
-        problems.append("tray support")
-    for j, (_, x, y) in enumerate(raw):
-        if not 0 <= -y - 0.121 <= 0.52:
-            problems.append("reach")
-        if abs(x - 0.75) + HALF[0] > 0.276 or abs(y + 0.607) + HALF[1] > 0.1885:
-            problems.append("board support")
-        for _, u, v in raw[j + 1 :]:
-            if abs(x - u) < 0.15 and abs(y - v) < 2 * HALF[1]:
-                problems.append("clearance")
-    return sorted(set(problems))
+    errors = []
+    if not -0.38 <= cfg["base"] <= -0.09:
+        errors.append("base")
+    start, columns = cfg["initial"], cfg["columns"]
+    if set(start) != set(ITEMS) or start.get("wood") != [DRAWER, -0.665]:
+        errors.append("stock")
+    if set(columns) != set(PORTIONS) or set(columns.values()) != set(range(5)):
+        return errors + ["columns"]
+    for name in PORTIONS:
+        if name not in start:
+            continue
+        p = start[name]
+        if math.dist(p, PREP[columns[name]]) > 0.013:
+            errors.append("prep")
+        if any(math.dist(p, q) < 0.096 for item, q in start.items() if item != name):
+            errors.append("gap")
+    return sorted(set(errors))
