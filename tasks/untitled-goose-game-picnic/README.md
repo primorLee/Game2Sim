@@ -4,13 +4,13 @@ One Hello Robot Stretch 3 steals five picnic items (`sandwich`, `apple`, `carrot
 
 ## Task
 
-- Task ID: `untitled-goose-game-picnic`
+- Task ID: `untitled-goose-game-picnic` (sibling robots in the same PR: `untitled-goose-game-picnic-google-robot`, `untitled-goose-game-picnic-panda-allegro`)
 - Proposal: https://github.com/primorLee/Game2Sim/issues/48
 - Authors: `hlguo1` (task design, rules, simulation verification, and review)
 - Others who helped: none
 - Ability: Awareness of others
 - Decision being tested: luring the gardener away before entering the yard (`lure_and_steal` presses the hose faucet and re-lures before his timer expires; `ignore_gardener` skips the lure and pushes straight through the gate)
-- Sub-goals and action kinds: 6 scored sub-goals per trial (1 opened gate + 5 validly delivered picnic items) and 5 action kinds (`drive`, `press_faucet`, `open_gate`, `grasp`, `place`)
+- Sub-goals and action kinds: 6 scored sub-goals per trial (1 opened gate + 5 validly delivered picnic items) and 5 action kinds total — 3 without grasping and placing (`drive`, `press_faucet`, `open_gate`) plus `grasp` and `place`
 - Changes to the rules of the game: 5 bench items instead of 8, single-strike catch on `gardener_spotted`, `gate_only_delivery` blocking over-hedge passes, raised potting bench (`0.56 m`) and deck (`0.16 m`) for Stretch 3 reach, and a 315.0 s time limit measured from dev seeds `16-23`; see [RULES.md](RULES.md)
 
 ## Environment
