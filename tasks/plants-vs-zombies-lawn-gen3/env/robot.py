@@ -15,8 +15,8 @@ ARM_FILE = ("kinova_gen3", "gen3.xml")
 GRIPPER_FILE = ("robotiq_2f85", "2f85.xml")
 ARM_ROOT = "base_link"                        # the body of the arm file that is fixed to the base
 MOUNT_QUAT = "1 0 0 0"                     # as Menagerie has it
-MOUNT_X = 0.37                             # m: how far ahead of the middle of the base the column carries the arm (own choice). 15 cm more than for the Panda, because the links of the Gen3 are shorter
-COLUMN = 0.50                              # m: how high the column on the base is, which carries the arm (own choice). 20 cm more than for the Panda, so that the wrist keeps away from its limits over the work
+MOUNT_X = 0.30                             # m: how far ahead of the middle of the base the column carries the arm (own choice), so that every point of the work is in reach
+COLUMN = 0.65                              # m: how high the column on the base is (own choice). 35 cm more than for the Panda, because the links of the Gen3 are shorter
 
 ARM_JOINTS = [f"arm/joint_{i}" for i in range(1, 8)]
 ARM_ACTUATORS = [f"arm/joint_{i}" for i in range(1, 8)]
@@ -27,7 +27,7 @@ HAND = "arm/grip/base"                     # the body whose frame points along t
 LEFT, RIGHT = "arm/grip/left_pad", "arm/grip/right_pad"
 PAD_BODIES = ["arm/grip/left_pad", "arm/grip/right_pad", "arm/grip/left_silicone_pad", "arm/grip/right_silicone_pad"]
 TCP = np.array([0.0, 0.0, 0.1414])         # 8 mm above the finger tips, as the point of the Panda is, in the frame of HAND
-HOME = np.array([0.0007, -0.328, 3.1466, -2.2471, 0.0017, -1.2224, -1.5659])   # the carrying pose (own choice): the same point as the Panda, 0.53 m ahead and 1.07 m up
+HOME = np.array([-0.0032, 0.1428, 3.1517, -2.4274, -0.0027, -0.5715, -1.5617])   # the carrying pose (own choice): the same point as the Panda, 0.53 m ahead and 1.07 m up
 WRIST_FROM = -3.0                          # rad: the last joint turns by a full turn either way, so any start is fine
 
 GRIP_OPEN, GRIP_CLOSED = 0.0, 255.0        # commands of the gripper actuator: 0 is open, 85 mm

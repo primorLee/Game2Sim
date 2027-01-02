@@ -15,8 +15,8 @@ ARM_FILE = ("universal_robots_ur5e", "ur5e.xml")
 GRIPPER_FILE = ("robotiq_2f85", "2f85.xml")
 ARM_ROOT = "base"                          # the body of the arm file that is fixed to the base
 MOUNT_QUAT = "0 0 0 1"                     # turned by half a turn against Menagerie, so that the arm works forward
-MOUNT_X = 0.15                             # m: how far ahead of the middle of the base the column carries the arm (own choice), as for the Panda
-COLUMN = 0.30                              # m: how high the column on the base is, which carries the arm (own choice)
+MOUNT_X = 0.30                             # m: how far ahead of the middle of the base the column carries the arm (own choice), so that every point of the work is in reach
+COLUMN = 0.45                              # m: how high the column on the base is (own choice). 15 cm more than for the Panda, so that the UR5e reaches the carrying point 1.36 m up
 
 ARM_JOINTS = [f"arm/{n}_joint" for n in ("shoulder_pan", "shoulder_lift", "elbow", "wrist_1", "wrist_2", "wrist_3")]
 ARM_ACTUATORS = [f"arm/{n}" for n in ("shoulder_pan", "shoulder_lift", "elbow", "wrist_1", "wrist_2", "wrist_3")]
@@ -27,7 +27,7 @@ HAND = "arm/grip/base"                     # the body whose frame points along t
 LEFT, RIGHT = "arm/grip/left_pad", "arm/grip/right_pad"
 PAD_BODIES = ["arm/grip/left_pad", "arm/grip/right_pad", "arm/grip/left_silicone_pad", "arm/grip/right_silicone_pad"]
 TCP = np.array([0.0, 0.0, 0.1414])         # 8 mm above the finger tips, as the point of the Panda is, in the frame of HAND
-HOME = np.array([-0.3605, -1.8383, 1.4858, -1.2184, -1.5708, -0.3605])   # the carrying pose (own choice): the same point as the Panda, 0.53 m ahead and 1.07 m up
+HOME = np.array([-0.6211, -2.3297, 2.0772, -1.3183, -1.5708, -0.621])   # the carrying pose (own choice): the same point as the Panda, 0.53 m ahead and 1.07 m up
 WRIST_FROM = -3.0                          # rad: the last joint turns by a full turn either way, so any start is fine
 
 GRIP_OPEN, GRIP_CLOSED = 0.0, 255.0        # commands of the gripper actuator: 0 is open, 85 mm
