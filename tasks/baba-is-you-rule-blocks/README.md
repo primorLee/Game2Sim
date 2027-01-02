@@ -12,10 +12,11 @@ All model observations, preview stills, and demonstration videos are rendered by
 
 *Robot wrist camera (`wrist_cam`, seed 100, MuJoCo `4.2.0`): close-up alignment of the two Franka Emika Panda fingertip pads over the golden `WIN` Word Block's rubberized lifting rail inside the East Vault.*
 
-## Sibling robot folders (same level, different robot kinds)
+## Sibling robot folders (same level, three distinct robot models)
 
 - **Robot 1 (this folder — wheeled + 2-finger parallel gripper):** `tasks/baba-is-you-rule-blocks/` — 7-DOF **Franka Emika Panda** arm + 2-finger parallel gripper (`{"base": "wheeled", "hand": "gripper", "robots": 1}`).
 - **Robot 2 (wheeled + 16-DOF 4-finger dexterous hand):** [`tasks/baba-is-you-rule-blocks-ur5e-allegro/`](../baba-is-you-rule-blocks-ur5e-allegro/) — 6-DOF **Universal Robots UR5e** arm + 16-DOF **Wonik Allegro Right Hand** (`{"base": "wheeled", "hand": "dexterous", "robots": 1}`).
+- **Robot 3 (wheeled + 2-finger parallel gripper, distinct manufacturer/arm/gripper):** [`tasks/baba-is-you-rule-blocks-tidybot/`](../baba-is-you-rule-blocks-tidybot/) — **Stanford TidyBot** (holonomic mobile base + **Kinova Gen3** 7-DOF arm + **Robotiq 2F-85** 2-finger parallel gripper, `{"base": "wheeled", "hand": "gripper", "robots": 1}`).
 
 ## Task
 
@@ -70,7 +71,8 @@ python skills/game2sim/scripts/check_task.py tasks/baba-is-you-rule-blocks --str
   - Winning trial (`win`, seed 100, `64.19 s`, `6/6` milestones, `100/100` benchmark score, 720p H.264 with `wrist_cam` PiP and live rule HUD): [win.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/baba-is-you-rule-blocks-v2/win.mp4)
   - Losing trial (`lose`, seed 100, `30.21 s`, `4/6` milestones, `35/100` benchmark score, showing real `skull_defeat_contact` collision): [lose.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/baba-is-you-rule-blocks-v2/lose.mp4)
   - 20 Hz `.jsonl.gz` full-state recordings for all 16 declared winning seeds (`100..115`) plus `lose-seed-100`: [recordings.zip](https://github.com/yisuanwang/Game2Sim/releases/download/baba-is-you-rule-blocks-v2/recordings.zip)
-  - Sibling Robot 2 (UR5e + Wonik Allegro 16-DOF hand) winning video & 16-seed recordings in the same `v2` release: [win_ur5e_allegro.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/baba-is-you-rule-blocks-v2/win_ur5e_allegro.mp4), [recordings_ur5e_allegro.zip](https://github.com/yisuanwang/Game2Sim/releases/download/baba-is-you-rule-blocks-v2/recordings_ur5e_allegro.zip)
+  - Sibling Robot 2 (UR5e + Wonik Allegro 16-DOF hand) winning video & 16-seed recordings in `v2`: [win_ur5e_allegro.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/baba-is-you-rule-blocks-v2/win_ur5e_allegro.mp4), [recordings_ur5e_allegro.zip](https://github.com/yisuanwang/Game2Sim/releases/download/baba-is-you-rule-blocks-v2/recordings_ur5e_allegro.zip)
+  - Sibling Robot 3 (Stanford TidyBot: Kinova Gen3 + Robotiq 2F-85) winning video, close-up still & 16-seed recordings in immutable release [baba-is-you-rule-blocks-v3](https://github.com/yisuanwang/Game2Sim/releases/tag/baba-is-you-rule-blocks-v3): [win_tidybot.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/baba-is-you-rule-blocks-v3/win_tidybot.mp4), [tidybot_at_work.png](https://github.com/yisuanwang/Game2Sim/releases/download/baba-is-you-rule-blocks-v3/tidybot_at_work.png), [recordings_tidybot.zip](https://github.com/yisuanwang/Game2Sim/releases/download/baba-is-you-rule-blocks-v3/recordings_tidybot.zip)
 - **Shortcut ablation (`rule_logic_enforcement` off):** Verified via `run_trials.py tasks/baba-is-you-rule-blocks --try shortcut --off rule_logic_enforcement --seeds 100`, where `shortcut` completes in `10.94 s` (`>5.8x` faster than `win`), confirming Check 3 actively blocks a working exploit.
 - **Exact replay & idle baseline:** `12/12` trials on seeds `100..102` repeated bit-for-bit identically (`All 12 trials came out the same.`), and headless CPU `--try nothing --seeds 100` scored `0/6 (0/100)` with `chamber_time_expired` at `105.0 s`.
 - **What was checked in the original game, and what only in simulation:** Rules and word-block mechanics were checked against public *Baba Is You* documentation ([RULES.md](RULES.md)); all trials, ablations, and scores were run in MuJoCo `4.2.0` simulation only. Not tested in the original game, not evaluated with a learned/VLM policy, and not deployed on a physical Franka Panda robot.
