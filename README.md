@@ -7,6 +7,7 @@
   <a href="CATALOG.md"><b>53 Games</b></a> ·
   <a href="https://game2sim.com/progress/"><b>Progress</b></a> ·
   <a href="CONTRIBUTING.md"><b>Contribute</b></a> ·
+  <a href="https://game2sim.com/qa/"><b>Q&amp;A</b></a> ·
   <b>Paper</b> (coming soon)
 </p>
 
@@ -28,13 +29,13 @@ New games bring their own goals and rules. New levels bring new difficulties. Ne
 
 **Turn your favorite video game into a robotics benchmark.**
 
-We invite researchers and developers to build tasks for Game2Sim. **If your task is accepted, you are a co-author of the paper.** Only a task of basic manipulation counts half. Credit is counted in points, and reviewing the tasks of others earns points too. Round 1 closes on 14 January 2027 and has lower bars. Round 2 closes on 31 January. The [authorship policy](AUTHORSHIP.md) has the details.
+We invite researchers and developers to build tasks for Game2Sim. **If your task is accepted, you are a co-author of the paper.** Only a task of basic manipulation counts half, and an excellent task earns more. Credit is counted in points, and reviewing the tasks of others earns points too. Round 1 closes on 14 January 2027 and has lower bars. Round 2 closes on 31 January. The [authorship policy](AUTHORSHIP.md) has the details.
 
 The [catalog](CATALOG.md) has 53 games to choose from. The [progress board](https://game2sim.com/progress/) shows which of them are still free, who is building what, how far each task is, and the points.
 
-1. **Claim.** Pick a game, or bring your own. Write down the rules of one part of it and choose a robot that exists, which are the first two steps of the [Skill](skills/game2sim/SKILL.md). Then [propose this part](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md), so that others see what you build. Several teams may build the same part, and the first to finish it gets it. One person can claim two parts at a time.
-2. **Build.** The other steps of the Skill lead you and your AI assistant to a tested task. A laptop is enough for many simulators, and you do not have to train a policy.
-3. **Review.** Open a pull request. GitHub plays your trials again by itself, and a reviewer checks what the task measures. We aim to give a first answer within three days. The [review criteria](REVIEW.md) say how.
+1. **Claim.** Pick a game, or bring your own. Write down the rules of one part of it and choose three robots of different models, which are the first two steps of the [Skill](skills/game2sim/SKILL.md). Then [propose this part](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md), so that others see what you build. Several teams may build the same part, and the first to finish it gets it.
+2. **Build.** Give your AI assistant a video of the level, and let it rebuild the level. The other steps of the Skill lead it to a tested task. A laptop is enough for many simulators, and you do not have to train a policy.
+3. **Review.** Open a pull request and fill in its form. GitHub plays your trials again by itself, an AI answers [ten questions](skills/game2sim/references/review.md#the-ten-questions) about the level and its pictures, and a reviewer decides. We aim to give a first answer within three days. The [review criteria](REVIEW.md) say how.
 4. **Merge.** The task joins the repository with your names on it, and you join the authors of the next version of the paper.
 
 The [contribution guide](CONTRIBUTING.md) goes through every step. If this is new to you, start with one of the [two starter ideas](STARTER_IDEAS.md).
@@ -60,11 +61,13 @@ git clone --single-branch https://github.com/primorLee/Game2Sim.git
 cd Game2Sim
 ```
 
-If you want to contribute a task, clone your own fork, as the [contribution guide](CONTRIBUTING.md) shows. Then say what you want to build:
+If you want to contribute a task, clone your own fork, as the [contribution guide](CONTRIBUTING.md) shows. In Claude Code, we recommend [ultracode mode](https://code.claude.com/docs/en/workflows#let-claude-decide-with-ultracode), which you turn on with `/effort ultracode`. It takes longer and uses more tokens.
 
-> Use the Game2Sim Skill to turn **the timed loading of furniture** in **Moving Out 2** into a robot task in **Isaac Lab**.
+Then say what you want to build, and give your assistant a video of the level if you can, above all if it is Codex:
 
-It takes you through eight steps: the rules, the robot, the physical actions, an original scene, the scoring, the plans that should win and lose, the tests, and the pull request. It stops three times to ask you. Then it helps you grow one level into many, with new layouts from random seeds and new levels with their own difficulties.
+> Use the Game2Sim Skill to turn **the timed loading of furniture** in **Moving Out 2** into a robot task in **Isaac Lab**. Rebuild the level in **this video**.
+
+You do not need a longer prompt, because it studies the level by itself. It takes you through eight steps: the rules, the robot, the physical actions, an original scene, the scoring, the plans that should win and lose, the tests, and the pull request. It stops three times to ask you. Then it helps you grow one level into many, with new layouts from random seeds and new levels with their own difficulties.
 
 To use it in another project, copy the folder `skills/game2sim` to `.claude/skills/` for Claude Code or to `.agents/skills/` for Codex.
 
@@ -93,7 +96,7 @@ So far only scripts have played our ten R.E.P.O. levels. All of them are in [`ta
 
 ## Contact
 
-- **Questions about a game, a task, or the Skill:** [ask in the discussions](https://github.com/primorLee/Game2Sim/discussions). Others can read the answer too.
+- **Questions about a game, a task, or the Skill:** look at the [questions and answers](https://game2sim.com/qa/) first, in English or Chinese, and [ask the rest in the discussions](https://github.com/primorLee/Game2Sim/discussions). Others can read the answer too.
 - **Authorship and other private matters:** write to [lwz2077950009@outlook.com](mailto:lwz2077950009@outlook.com).
 - **WeChat:** scan this code to add us.
 
