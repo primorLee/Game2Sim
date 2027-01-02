@@ -2,6 +2,8 @@
 
 --write reads joint frames from the pinned USD inside Kit. Later runs use those
 measurements with the 16 release recordings, NumPy and SciPy, without Isaac.
+--survey additionally checks the 144 other layouts after analysis.sweep.
+--rates checks 20 Hz samples from all 40 instrumented runs after analysis.rates.
 """
 
 import argparse
@@ -192,36 +194,14 @@ def measure(game, geometry):
     )
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--records", type=Path)
-    parser.add_argument("--write", action="store_true")
-    args = parser.parse_args()
-    public = ROOT / "downloads/kinova-jaco2/recordings"
-    records = args.records or (public if public.is_dir() else ROOT / "recordings")
-    with (OUT / "replay.csv").open(encoding="utf-8") as f:
-        hashes = {
-            int(r["seed"]): r["sha256"]
-            for r in csv.DictReader(f)
-            if r["condition"] == "win"
-        }
-    geometry = (
-        measure_frames() if args.write else json.loads(REPORT.read_text())["geometry"]
-    )
-    runs = []
-    for seed in TASK["seeds"]:
-        path = records / file_name("win", seed)
-        check(sha256(path) == hashes[seed], f"recording changed on seed {seed}")
-        run = measure(read(path), geometry)
-        check(run["seed"] == seed, "wrong seed")
-        runs.append(run)
-    report = dict(geometry=geometry, runs=runs)
-    if args.write:
-        REPORT.write_text(
-            json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8"
-        )
-    else:
-        check(report == json.loads(REPORT.read_text()), "pad measurements changed")
+def recorded_run(path, geometry, seed, digest, hz):
+    check(sha256(path) == digest, f"recording changed at {seed} {hz} Hz")
+    game = read(path)
+    check(game["seed"] == seed and game["physics_dt"] == 1 / hz, "wrong seed or rate")
+    return measure(game, geometry)
+
+
+def summarize(runs):
     bounds = np.array([r["signed_gap_mm"] for r in runs])
     margin = min(min(r["min_edge_margin_mm"]) for r in runs)
     offset = max(max(r["max_face_offset_mm"]) for r in runs)
@@ -232,6 +212,70 @@ def main():
     print(
         f"{count:,} pad samples. Signed gap {bounds.min():.5f} to {bounds.max():.5f} mm."
     )
+
+
+def compare_rates(records, geometry):
+    from analysis.rates import LOADS, RATES, SEEDS, TABLE, rows, validate
+
+    loads = rows(LOADS)
+    validate(rows(TABLE), loads)
+    hashes = {(int(r["seed"]), int(r["hz"])): r["sha256"] for r in loads}
+    for hz in RATES:
+        print(f"{hz} Hz physics, 20 Hz state log")
+        runs = []
+        for seed in SEEDS:
+            path = records / f"instrumented-{seed}-{hz}hz.json.gz"
+            runs.append(recorded_run(path, geometry, seed, hashes[seed, hz], hz))
+        summarize(runs)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--records", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--write", action="store_true")
+    mode.add_argument("--survey", action="store_true")
+    mode.add_argument("--rates", action="store_true")
+    args = parser.parse_args()
+    if args.rates:
+        geometry = json.loads(REPORT.read_text())["geometry"]
+        compare_rates(args.records or ROOT / "recordings", geometry)
+        return
+    public = ROOT / "downloads/kinova-jaco2/recordings"
+    default = public if public.is_dir() and not args.survey else ROOT / "recordings"
+    records = args.records or default
+    with (OUT / "replay.csv").open(encoding="utf-8") as f:
+        hashes = {
+            int(r["seed"]): r["sha256"]
+            for r in csv.DictReader(f)
+            if r["condition"] == "win"
+        }
+    seeds = TASK["seeds"]
+    if args.survey:
+        from analysis.sweep import SEEDS, TABLE, rows
+
+        ledger = {int(r["seed"]): r["sha256"] for r in rows(TABLE)}
+        check(ledger.keys() == set(SEEDS), "incomplete survey")
+        check(hashes.items() <= ledger.items(), "formal and survey hashes disagree")
+        seeds, hashes = SEEDS, ledger
+    geometry = (
+        measure_frames() if args.write else json.loads(REPORT.read_text())["geometry"]
+    )
+    runs = []
+    for seed in seeds:
+        path = records / file_name("win", seed)
+        runs.append(recorded_run(path, geometry, seed, hashes[seed], 200))
+    # The portable report covers only the recordings in the release.
+    report = dict(
+        geometry=geometry, runs=[r for r in runs if r["seed"] in TASK["seeds"]]
+    )
+    if args.write:
+        REPORT.write_text(
+            json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+        )
+    else:
+        check(report == json.loads(REPORT.read_text()), "pad measurements changed")
+    summarize(runs)
 
 
 if __name__ == "__main__":

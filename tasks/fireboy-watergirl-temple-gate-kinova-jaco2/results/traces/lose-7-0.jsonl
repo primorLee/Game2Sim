@@ -1,0 +1,22 @@
+{"t": 0.0, "event": "round_started", "revision": "17ea26eb74f413b130f5e1601f23cdf748cd2d2e", "off": [], "score": 0, "milestones": 0}
+{"t": 0.0, "event": "skill", "robot": "jaco_fire", "action": "drive", "score": 0, "milestones": 0}
+{"t": 0.0, "event": "skill", "robot": "jaco_water", "action": "drive", "score": 0, "milestones": 0}
+{"t": 0.63, "event": "pool_entered", "robot": "jaco_fire", "pool": "lava_pool", "score": 0, "milestones": 0}
+{"t": 0.73, "event": "pool_entered", "robot": "jaco_water", "pool": "water_pool", "score": 0, "milestones": 0}
+{"t": 3.37, "event": "skill", "robot": "jaco_fire", "action": "grasp red_gem_1", "score": 0, "milestones": 0}
+{"t": 3.47, "event": "skill", "robot": "jaco_water", "action": "grasp blue_gem_1", "score": 0, "milestones": 0}
+{"t": 7.21, "event": "gem_lifted", "gem": "red_gem_1", "robot": "jaco_fire", "height": 0.134114, "dwell": 0.3, "fingers_N": [9.216, 4.571, 4.675], "score": 0, "milestones": 0}
+{"t": 7.31, "event": "gem_lifted", "gem": "blue_gem_1", "robot": "jaco_water", "height": 0.13411, "dwell": 0.3, "fingers_N": [9.173, 4.478, 4.709], "score": 0, "milestones": 0}
+{"t": 8.35, "event": "skill", "robot": "jaco_fire", "action": "drive", "score": 0, "milestones": 0}
+{"t": 8.45, "event": "skill", "robot": "jaco_water", "action": "drive", "score": 0, "milestones": 0}
+{"t": 11.48, "event": "skill", "robot": "jaco_water", "action": "drive", "score": 0, "milestones": 0}
+{"t": 13.445, "event": "button_pressed", "plate": "hold_button_a", "force": 35.03659972921014, "stroke_mm": 28.029, "dwell": 0.0, "crate": false, "contact_N": [0.0, 43.57, 0.0], "score": 0, "milestones": 1}
+{"t": 13.445, "event": "gate_command", "gate": "gate_a", "direction": "raise", "score": 0, "milestones": 1}
+{"t": 14.14, "event": "gate_open", "gate": "gate_a", "height": 1.81598, "score": 0, "milestones": 1}
+{"t": 14.78, "event": "skill", "robot": "jaco_water", "action": "press hold_button_a", "score": 0, "milestones": 1}
+{"t": 16.87, "event": "skill", "robot": "jaco_water", "action": "drive", "score": 0, "milestones": 1}
+{"t": 18.165, "event": "button_released", "plate": "hold_button_a", "force": 34.96441291645169, "stroke_mm": 27.972, "dwell": 0.0, "crate": false, "contact_N": [0.0, 28.98, 0.0], "score": 0, "milestones": 1}
+{"t": 18.165, "event": "gate_command", "gate": "gate_a", "direction": "lower", "score": 0, "milestones": 1}
+{"t": 18.86, "event": "gate_closed", "gate": "gate_a", "height": 0.00402, "score": 0, "milestones": 1}
+{"t": 19.41, "event": "skill", "robot": "jaco_fire", "action": "drive blocked", "score": 0, "milestones": 1}
+{"t": 329.22, "event": "timed_out", "clock": "benchmark", "score": 0, "milestones": 1}

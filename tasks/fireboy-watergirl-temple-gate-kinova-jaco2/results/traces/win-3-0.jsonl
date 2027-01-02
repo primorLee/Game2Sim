@@ -1,0 +1,89 @@
+{"t": 0.0, "event": "round_started", "revision": "17ea26eb74f413b130f5e1601f23cdf748cd2d2e", "off": [], "score": 0, "milestones": 0}
+{"t": 0.0, "event": "skill", "robot": "jaco_fire", "action": "drive", "score": 0, "milestones": 0}
+{"t": 0.0, "event": "skill", "robot": "jaco_water", "action": "drive", "score": 0, "milestones": 0}
+{"t": 0.63, "event": "pool_entered", "robot": "jaco_water", "pool": "water_pool", "score": 0, "milestones": 0}
+{"t": 0.64, "event": "pool_entered", "robot": "jaco_fire", "pool": "lava_pool", "score": 0, "milestones": 0}
+{"t": 3.32, "event": "skill", "robot": "jaco_water", "action": "grasp blue_gem_1", "score": 0, "milestones": 0}
+{"t": 3.42, "event": "skill", "robot": "jaco_fire", "action": "grasp red_gem_1", "score": 0, "milestones": 0}
+{"t": 7.16, "event": "gem_lifted", "gem": "blue_gem_1", "robot": "jaco_water", "height": 0.134114, "dwell": 0.3, "fingers_N": [9.215, 4.587, 4.649], "score": 0, "milestones": 0}
+{"t": 7.26, "event": "gem_lifted", "gem": "red_gem_1", "robot": "jaco_fire", "height": 0.134113, "dwell": 0.3, "fingers_N": [9.229, 4.586, 4.664], "score": 0, "milestones": 0}
+{"t": 8.3, "event": "skill", "robot": "jaco_water", "action": "drive", "score": 0, "milestones": 0}
+{"t": 8.4, "event": "skill", "robot": "jaco_fire", "action": "drive", "score": 0, "milestones": 0}
+{"t": 11.41, "event": "skill", "robot": "jaco_water", "action": "drive", "score": 0, "milestones": 0}
+{"t": 13.34, "event": "button_pressed", "plate": "hold_button_a", "force": 35.33798735588789, "stroke_mm": 28.27, "dwell": 0.0, "crate": false, "contact_N": [0.0, 43.8, 0.0], "score": 0, "milestones": 1}
+{"t": 13.34, "event": "gate_command", "gate": "gate_a", "direction": "raise", "score": 0, "milestones": 1}
+{"t": 14.035, "event": "gate_open", "gate": "gate_a", "height": 1.81598, "score": 0, "milestones": 1}
+{"t": 14.66, "event": "skill", "robot": "jaco_water", "action": "press hold_button_a", "score": 0, "milestones": 1}
+{"t": 16.7, "event": "skill", "robot": "jaco_water", "action": "hold hold_button_a", "score": 0, "milestones": 1}
+{"t": 21.39, "event": "gate_a_crossed", "held_by": ["hold_button_a"], "robot": "jaco_fire", "score": 0, "milestones": 2}
+{"t": 27.49, "event": "button_pressed", "plate": "hold_button_b", "force": 35.21159291267395, "stroke_mm": 28.169, "dwell": 0.0, "crate": false, "contact_N": [44.68, 0.0, 0.0], "score": 0, "milestones": 3}
+{"t": 28.75, "event": "skill", "robot": "jaco_fire", "action": "press hold_button_b", "score": 0, "milestones": 3}
+{"t": 28.83, "event": "skill", "robot": "jaco_fire", "action": "hold hold_button_b", "score": 0, "milestones": 3}
+{"t": 28.83, "event": "skill", "robot": "jaco_water", "action": "drive", "score": 0, "milestones": 3}
+{"t": 30.13, "event": "button_released", "plate": "hold_button_a", "force": 34.6996053121984, "stroke_mm": 27.76, "dwell": 0.0, "crate": false, "contact_N": [0.0, 28.91, 0.0], "score": 0, "milestones": 3}
+{"t": 39.1, "event": "gate_a_crossed", "held_by": ["hold_button_b"], "robot": "jaco_water", "score": 0, "milestones": 4}
+{"t": 42.01, "event": "skill", "robot": "jaco_fire", "action": "drive", "score": 0, "milestones": 4}
+{"t": 43.35, "event": "button_released", "plate": "hold_button_b", "force": 34.549408592283726, "stroke_mm": 27.64, "dwell": 0.0, "crate": false, "contact_N": [28.6, 0.0, 0.0], "score": 0, "milestones": 4}
+{"t": 43.35, "event": "gate_command", "gate": "gate_a", "direction": "lower", "score": 0, "milestones": 4}
+{"t": 44.045, "event": "gate_closed", "gate": "gate_a", "height": 0.00402, "score": 0, "milestones": 4}
+{"t": 47.79, "event": "skill", "robot": "jaco_fire", "action": "deposit red_basin_1", "score": 0, "milestones": 4}
+{"t": 47.85, "event": "skill", "robot": "jaco_water", "action": "deposit blue_basin_1", "score": 0, "milestones": 4}
+{"t": 50.525, "event": "gem_released", "gem": "red_gem_1", "robot": "jaco_fire", "basin": "red_basin_1", "gap_mm": 2.253, "score": 0, "milestones": 4}
+{"t": 50.585, "event": "gem_released", "gem": "blue_gem_1", "robot": "jaco_water", "basin": "blue_basin_1", "gap_mm": 2.252, "score": 0, "milestones": 4}
+{"t": 50.795, "event": "gem_deposited", "gem": "red_gem_1", "basin": "red_basin_1", "dwell": 0.25, "error_mm": 0.115, "bed_N": 3.4336, "pad_N": 0.0, "speed_mm_s": 0.3358, "score": 1, "milestones": 5}
+{"t": 50.855, "event": "gem_deposited", "gem": "blue_gem_1", "basin": "blue_basin_1", "dwell": 0.25, "error_mm": 0.037, "bed_N": 3.4336, "pad_N": 0.0, "speed_mm_s": 0.3508, "score": 2, "milestones": 6}
+{"t": 54.32, "event": "skill", "robot": "jaco_fire", "action": "drive", "score": 2, "milestones": 6}
+{"t": 54.32, "event": "skill", "robot": "jaco_water", "action": "drive", "score": 2, "milestones": 6}
+{"t": 60.88, "event": "skill", "robot": "jaco_water", "action": "pull temple_lever", "score": 2, "milestones": 6}
+{"t": 64.57, "event": "lever_flipped", "angle": 45.14377, "score": 2, "milestones": 7}
+{"t": 64.57, "event": "gate_command", "gate": "gate_b", "direction": "raise", "score": 2, "milestones": 7}
+{"t": 65.265, "event": "gate_open", "gate": "gate_b", "height": 1.81598, "score": 2, "milestones": 7}
+{"t": 68.76, "event": "skill", "robot": "jaco_water", "action": "drive", "score": 2, "milestones": 7}
+{"t": 71.77, "event": "skill", "robot": "jaco_fire", "action": "drive", "score": 2, "milestones": 7}
+{"t": 77.985, "event": "pool_entered", "robot": "jaco_fire", "pool": "lava_wing", "score": 2, "milestones": 7}
+{"t": 78.4, "event": "pool_entered", "robot": "jaco_water", "pool": "water_wing", "score": 2, "milestones": 7}
+{"t": 83.73, "event": "skill", "robot": "jaco_fire", "action": "grasp red_gem_2", "score": 2, "milestones": 7}
+{"t": 84.02, "event": "skill", "robot": "jaco_water", "action": "grasp blue_gem_2", "score": 2, "milestones": 7}
+{"t": 87.57, "event": "gem_lifted", "gem": "red_gem_2", "robot": "jaco_fire", "height": 0.134112, "dwell": 0.3, "fingers_N": [9.229, 4.492, 4.706], "score": 2, "milestones": 7}
+{"t": 87.86, "event": "gem_lifted", "gem": "blue_gem_2", "robot": "jaco_water", "height": 0.134113, "dwell": 0.3, "fingers_N": [9.047, 4.485, 4.524], "score": 2, "milestones": 7}
+{"t": 88.71, "event": "skill", "robot": "jaco_fire", "action": "drive", "score": 2, "milestones": 7}
+{"t": 89.0, "event": "skill", "robot": "jaco_water", "action": "drive", "score": 2, "milestones": 7}
+{"t": 93.15, "event": "pool_entered", "robot": "jaco_fire", "pool": "lava_wing", "score": 2, "milestones": 7}
+{"t": 93.265, "event": "pool_entered", "robot": "jaco_water", "pool": "water_wing", "score": 2, "milestones": 7}
+{"t": 106.37, "event": "skill", "robot": "jaco_water", "action": "deposit blue_basin_2", "score": 2, "milestones": 7}
+{"t": 106.6, "event": "skill", "robot": "jaco_fire", "action": "deposit red_basin_2", "score": 2, "milestones": 7}
+{"t": 109.105, "event": "gem_released", "gem": "blue_gem_2", "robot": "jaco_water", "basin": "blue_basin_2", "gap_mm": 2.253, "score": 2, "milestones": 7}
+{"t": 109.335, "event": "gem_released", "gem": "red_gem_2", "robot": "jaco_fire", "basin": "red_basin_2", "gap_mm": 2.254, "score": 2, "milestones": 7}
+{"t": 109.375, "event": "gem_deposited", "gem": "blue_gem_2", "basin": "blue_basin_2", "dwell": 0.25, "error_mm": 0.141, "bed_N": 3.4334, "pad_N": 0.0, "speed_mm_s": 0.8467, "score": 3, "milestones": 8}
+{"t": 109.6, "event": "gem_deposited", "gem": "red_gem_2", "basin": "red_basin_2", "dwell": 0.25, "error_mm": 0.151, "bed_N": 3.4334, "pad_N": 0.0, "speed_mm_s": 0.3456, "score": 4, "milestones": 9}
+{"t": 113.07, "event": "skill", "robot": "jaco_fire", "action": "drive", "score": 4, "milestones": 9}
+{"t": 113.07, "event": "skill", "robot": "jaco_water", "action": "drive", "score": 4, "milestones": 9}
+{"t": 121.865, "event": "pool_entered", "robot": "jaco_fire", "pool": "lava_wing", "score": 4, "milestones": 9}
+{"t": 125.03, "event": "skill", "robot": "jaco_water", "action": "push stone_crate", "score": 4, "milestones": 9}
+{"t": 128.97, "event": "button_pressed", "plate": "plate_c", "force": 65.61343222856522, "stroke_mm": 26.781, "dwell": 0.0, "crate": false, "contact_N": [0.0, 0.0, 69.26], "score": 4, "milestones": 9}
+{"t": 131.515, "event": "plate_latched", "plate": "plate_c", "force": 72.62935470789671, "stroke_mm": 29.645, "dwell": 0.25, "crate": true, "contact_N": [0.0, 4.02, 68.61], "score": 4, "milestones": 10}
+{"t": 131.515, "event": "gate_command", "gate": "gate_c", "direction": "raise", "score": 4, "milestones": 10}
+{"t": 131.78, "event": "skill", "robot": "jaco_fire", "action": "grasp red_gem_3", "score": 4, "milestones": 10}
+{"t": 131.95, "event": "skill", "robot": "jaco_water", "action": "drive", "score": 4, "milestones": 10}
+{"t": 132.21, "event": "gate_open", "gate": "gate_c", "height": 1.81598, "score": 4, "milestones": 10}
+{"t": 135.62, "event": "gem_lifted", "gem": "red_gem_3", "robot": "jaco_fire", "height": 0.134118, "dwell": 0.3, "fingers_N": [9.555, 4.709, 4.85], "score": 4, "milestones": 10}
+{"t": 136.76, "event": "skill", "robot": "jaco_fire", "action": "drive", "score": 4, "milestones": 10}
+{"t": 146.95, "event": "pool_entered", "robot": "jaco_fire", "pool": "lava_wing", "score": 4, "milestones": 10}
+{"t": 149.24, "event": "pool_entered", "robot": "jaco_water", "pool": "water_wing", "score": 4, "milestones": 10}
+{"t": 158.34, "event": "skill", "robot": "jaco_water", "action": "grasp blue_gem_3", "score": 4, "milestones": 10}
+{"t": 162.18, "event": "gem_lifted", "gem": "blue_gem_3", "robot": "jaco_water", "height": 0.134117, "dwell": 0.3, "fingers_N": [9.325, 4.595, 4.729], "score": 4, "milestones": 10}
+{"t": 163.32, "event": "skill", "robot": "jaco_water", "action": "drive", "score": 4, "milestones": 10}
+{"t": 172.39, "event": "pool_entered", "robot": "jaco_water", "pool": "water_wing", "score": 4, "milestones": 10}
+{"t": 177.54, "event": "skill", "robot": "jaco_fire", "action": "drive", "score": 4, "milestones": 10}
+{"t": 205.14, "event": "skill", "robot": "jaco_water", "action": "deposit blue_basin_3", "score": 4, "milestones": 10}
+{"t": 205.8, "event": "skill", "robot": "jaco_fire", "action": "deposit red_basin_3", "score": 4, "milestones": 10}
+{"t": 207.875, "event": "gem_released", "gem": "blue_gem_3", "robot": "jaco_water", "basin": "blue_basin_3", "gap_mm": 2.256, "score": 4, "milestones": 10}
+{"t": 208.14, "event": "gem_deposited", "gem": "blue_gem_3", "basin": "blue_basin_3", "dwell": 0.25, "error_mm": 0.198, "bed_N": 3.4335, "pad_N": 0.0, "speed_mm_s": 0.8449, "score": 5, "milestones": 11}
+{"t": 208.535, "event": "gem_released", "gem": "red_gem_3", "robot": "jaco_fire", "basin": "red_basin_3", "gap_mm": 2.264, "score": 5, "milestones": 11}
+{"t": 208.8, "event": "gem_deposited", "gem": "red_gem_3", "basin": "red_basin_3", "dwell": 0.25, "error_mm": 0.344, "bed_N": 3.4332, "pad_N": 0.0, "speed_mm_s": 0.3748, "score": 6, "milestones": 12}
+{"t": 211.61, "event": "skill", "robot": "jaco_water", "action": "drive", "score": 6, "milestones": 12}
+{"t": 212.27, "event": "skill", "robot": "jaco_fire", "action": "drive", "score": 6, "milestones": 12}
+{"t": 216.465, "event": "exit_entered", "robot": "jaco_water", "score": 6, "milestones": 12}
+{"t": 217.3, "event": "skill", "robot": "jaco_water", "action": "hold water_exit", "score": 6, "milestones": 12}
+{"t": 217.435, "event": "exit_entered", "robot": "jaco_fire", "score": 6, "milestones": 12}
+{"t": 217.93, "event": "completed", "dwell": 0.5, "score": 8, "milestones": 13}

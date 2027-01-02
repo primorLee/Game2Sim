@@ -1,0 +1,274 @@
+{
+  "pad_geometry_sha256": "7ceab9c6b2c1e247f6463c9c45c22004694ca88bd46d5d066c61a89a5d028148",
+  "mount_depth_mm": {
+    "palm_in_saddle": 2.0589,
+    "saddle_in_flange": 0.7389,
+    "link_finger_tip_1": 4.9947,
+    "link_finger_tip_2": 4.7036,
+    "link_finger_tip_3": 4.7036
+  },
+  "win_sha256": "5c623a04480b5c3517cd279e36bf2830df731a04e752555eaa7aabb51bd60868",
+  "win_wrist": {
+    "windows": 12,
+    "camera_frames": 366,
+    "min_border_px": 84.62,
+    "min_depth_mm": 91.696,
+    "hand_above_support_mm": 35.768,
+    "min_rim_clearance_mm": 64.807,
+    "max_rest_offset_mm": 0.0001
+  },
+  "win_recording": {
+    "frames": 4377,
+    "rig_clearance": {
+      "between_robots_mm": 657.144,
+      "arm_to_head_rig_mm": 69.854
+    },
+    "loaded_samples": 5022,
+    "signed_gap_mm": [
+      [
+        -0.01232,
+        -0.00102
+      ],
+      [
+        -0.00976,
+        0.00109
+      ],
+      [
+        -0.0108,
+        0.00162
+      ]
+    ],
+    "min_edge_margin_mm": [
+      1.80185,
+      1.08466,
+      1.33413
+    ],
+    "max_face_offset_mm": [
+      0.00992,
+      0.00815,
+      0.00947
+    ],
+    "link_separation_mm": {
+      "link_7": 19.9572,
+      "link_finger_1": 4.4059,
+      "link_finger_tip_1": 2.7262,
+      "link_finger_2": 7.9287,
+      "link_finger_tip_2": 5.3432,
+      "link_finger_3": 7.8502,
+      "link_finger_tip_3": 5.1594
+    }
+  },
+  "win_film": {
+    "frames": 3667,
+    "rig_clearance": {
+      "between_robots_mm": 657.928,
+      "arm_to_head_rig_mm": 69.854
+    },
+    "loaded_samples": 3907,
+    "signed_gap_mm": [
+      [
+        -0.01215,
+        -0.00102
+      ],
+      [
+        -0.00976,
+        0.00045
+      ],
+      [
+        -0.01063,
+        0.00154
+      ]
+    ],
+    "min_edge_margin_mm": [
+      1.8019,
+      1.08929,
+      1.33466
+    ],
+    "max_face_offset_mm": [
+      0.00982,
+      0.00814,
+      0.00931
+    ],
+    "link_separation_mm": {
+      "link_7": 19.9583,
+      "link_finger_1": 4.4061,
+      "link_finger_tip_1": 2.7265,
+      "link_finger_2": 7.9289,
+      "link_finger_tip_2": 5.3433,
+      "link_finger_3": 7.8506,
+      "link_finger_tip_3": 5.1623
+    }
+  },
+  "lose_sha256": "e049502dd61a2b70bbefc1ac395d731f54691b7af2bd33ffebaa3fd32f7f75fb",
+  "lose_wrist": {
+    "windows": 2,
+    "camera_frames": 96,
+    "min_border_px": 84.62,
+    "min_depth_mm": 91.812,
+    "hand_above_support_mm": 35.772,
+    "min_rim_clearance_mm": null,
+    "max_rest_offset_mm": 5e-05
+  },
+  "lose_recording": {
+    "frames": 6586,
+    "rig_clearance": {
+      "between_robots_mm": 977.323,
+      "arm_to_head_rig_mm": 70.163
+    },
+    "loaded_samples": 12879,
+    "signed_gap_mm": [
+      [
+        -0.02106,
+        -0.0042
+      ],
+      [
+        -0.01049,
+        9e-05
+      ],
+      [
+        -0.01065,
+        -0.00444
+      ]
+    ],
+    "min_edge_margin_mm": [
+      1.74728,
+      1.24602,
+      1.16606
+    ],
+    "max_face_offset_mm": [
+      0.01507,
+      0.00908,
+      0.0068
+    ],
+    "link_separation_mm": {
+      "link_7": 19.9674,
+      "link_finger_1": 4.4152,
+      "link_finger_tip_1": 2.7292,
+      "link_finger_2": 7.9017,
+      "link_finger_tip_2": 5.1938,
+      "link_finger_3": 7.8976,
+      "link_finger_tip_3": 5.274
+    },
+    "gate_min_x_gap_mm": {
+      "jaco_fire": {
+        "link_1": 1550.0559,
+        "link_2": 1435.8444,
+        "link_3": 1299.1286,
+        "link_4": 1133.6087,
+        "link_5": 1047.7314,
+        "link_6": 1010.8309,
+        "link_7": 996.0812,
+        "link_finger_1": 1024.1475,
+        "link_finger_tip_1": 1020.9269,
+        "pad_1": 1025.5976,
+        "link_finger_2": 1005.8921,
+        "link_finger_tip_2": 1005.7621,
+        "pad_2": 1013.0734,
+        "link_finger_3": 1052.7441,
+        "link_finger_tip_3": 1053.7797,
+        "pad_3": 1048.0788,
+        "crystal": 1017.6332
+      },
+      "jaco_water": {
+        "link_1": 549.4149,
+        "link_2": 437.2868,
+        "link_3": 303.2729,
+        "link_4": 137.789,
+        "link_5": 51.5821,
+        "link_6": 15.4698,
+        "link_7": 2.4292,
+        "link_finger_1": 30.7141,
+        "link_finger_tip_1": 27.5239,
+        "pad_1": 32.1755,
+        "link_finger_2": 12.4611,
+        "link_finger_tip_2": 12.3651,
+        "pad_2": 19.6769,
+        "link_finger_3": 59.2865,
+        "link_finger_tip_3": 60.3877,
+        "pad_3": 54.6931,
+        "crystal": 24.0574
+      }
+    }
+  },
+  "lose_film": {
+    "frames": 718,
+    "rig_clearance": {
+      "between_robots_mm": 977.336,
+      "arm_to_head_rig_mm": 70.163
+    },
+    "loaded_samples": 1084,
+    "signed_gap_mm": [
+      [
+        -0.01888,
+        -0.00277
+      ],
+      [
+        -0.01049,
+        -0.00019
+      ],
+      [
+        -0.01166,
+        -0.00469
+      ]
+    ],
+    "min_edge_margin_mm": [
+      1.74779,
+      1.24653,
+      1.16627
+    ],
+    "max_face_offset_mm": [
+      0.01265,
+      0.00908,
+      0.00743
+    ],
+    "link_separation_mm": {
+      "link_7": 19.9674,
+      "link_finger_1": 4.4152,
+      "link_finger_tip_1": 2.7313,
+      "link_finger_2": 7.9017,
+      "link_finger_tip_2": 5.1938,
+      "link_finger_3": 7.898,
+      "link_finger_tip_3": 5.2743
+    },
+    "gate_min_x_gap_mm": {
+      "jaco_fire": {
+        "link_1": 1550.1471,
+        "link_2": 1435.9354,
+        "link_3": 1299.2193,
+        "link_4": 1133.6995,
+        "link_5": 1047.8221,
+        "link_6": 1010.9216,
+        "link_7": 996.172,
+        "link_finger_1": 1024.2383,
+        "link_finger_tip_1": 1021.0177,
+        "pad_1": 1025.6884,
+        "link_finger_2": 1005.9828,
+        "link_finger_tip_2": 1005.8528,
+        "pad_2": 1013.1642,
+        "link_finger_3": 1052.8348,
+        "link_finger_tip_3": 1053.8705,
+        "pad_3": 1048.1696,
+        "crystal": 1017.724
+      },
+      "jaco_water": {
+        "link_1": 549.4149,
+        "link_2": 437.2868,
+        "link_3": 303.2729,
+        "link_4": 137.789,
+        "link_5": 51.5821,
+        "link_6": 15.4698,
+        "link_7": 2.4326,
+        "link_finger_1": 30.7141,
+        "link_finger_tip_1": 27.5239,
+        "pad_1": 32.1755,
+        "link_finger_2": 12.4614,
+        "link_finger_tip_2": 12.3653,
+        "pad_2": 19.6771,
+        "link_finger_3": 59.2868,
+        "link_finger_tip_3": 60.3878,
+        "pad_3": 54.6931,
+        "crystal": 24.0583
+      }
+    }
+  }
+}
