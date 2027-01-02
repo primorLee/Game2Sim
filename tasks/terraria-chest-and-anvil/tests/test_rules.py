@@ -7,14 +7,14 @@ from env.rules import LIMIT, Game
 
 
 def stage(g, desk, forge=(), output=(), clear=True):
-    for n in desk:
+    for n in set(desk) | set(forge):
         g.carry(n)
-    return g.evaluate(desk, forge, output, clear)
+    return g.evaluate(desk, forge, output, clear, press=clear and g.score >= 3)
 
 
 def smelt(g):
     for ore in ORE:
-        assert stage(g, {ore}, {ore}) == ({ore}, INGOTS[ore])
+        assert stage(g, set(), {ore}) == ({ore}, INGOTS[ore])
     return g
 
 
@@ -29,12 +29,12 @@ class Ledger(unittest.TestCase):
     def test_smelting_requires_a_lift_a_clear_gripper_and_the_forge(self):
         g = Game()
         self.assertIsNone(g.evaluate({"ore1"}, {"ore1"}, (), True))
-        self.assertIsNone(stage(g, {"ore1"}, {"ore1"}, clear=False))
+        self.assertIsNone(stage(g, set(), {"ore1"}, clear=False))
         self.assertIsNone(stage(g, {"ore1"}))
         self.assertIsNone(stage(g, {"ore1", "Fe1"}, {"ore1"}))
         self.assertEqual(g.score, 0)
-        self.assertEqual(stage(g, {"ore1"}, {"ore1"}), ({"ore1"}, "Fe3"))
-        self.assertIsNone(stage(g, {"ore1"}, {"ore1"}))
+        self.assertEqual(stage(g, set(), {"ore1"}), ({"ore1"}, "Fe3"))
+        self.assertIsNone(stage(g, set(), {"ore1"}))
         self.assertNotIn("ore1", g.live)
         self.assertIn("Fe3", g.live)
         self.assertNotIn("Fe3", g.lifted)
@@ -122,7 +122,7 @@ class Ledger(unittest.TestCase):
         g.tick()
         self.assertTrue(g.timed_out)
         self.assertEqual(g.score, 0)
-        self.assertEqual(g.events[-1]["t"], 360)
+        self.assertEqual(g.events[-1]["t"], 420)
 
     def test_resets_and_faults(self):
         self.assertEqual(len({repr(layout(i)) for i in range(160)}), 160)
@@ -131,13 +131,29 @@ class Ledger(unittest.TestCase):
             self.assertFalse(faults(layout(seed)))
         cfg = layout(0)
         cfg["initial"]["Pb1"] = cfg["initial"]["Fe2"]
-        self.assertIn("clearance", faults(cfg))
+        self.assertIn("gap", faults(cfg))
         cfg["initial"]["Pb2"] = [1.3, -0.72]
-        cfg["desk"] = 0.05
-        self.assertTrue({"support", "work surfaces", "reach"} <= set(faults(cfg)))
+        self.assertIn("reach", faults(cfg))
         cfg["base"] = 8
         cfg["initial"].pop("Fe1")
-        self.assertTrue({"inventory", "base"} <= set(faults(cfg)))
+        cfg["initial"]["ore1"] = (-0.39, -0.54)
+        self.assertTrue({"stock", "base", "drawer"} <= set(faults(cfg)))
+
+    def test_press_is_needed_twice(self):
+        g = smelt(Game())
+        items = set(WOOD) | {"Pb1", "Pb2"}
+        for n in items:
+            g.carry(n)
+        g.evaluate(items, (), (), True)
+        self.assertEqual(g.score, 3)
+        g.evaluate(items, (), (), False, True)
+        self.assertEqual(g.score, 4)
+        for n in BARS[:5]:
+            g.carry(n)
+        g.evaluate(BARS[:5], (), (), True)
+        self.assertEqual(g.score, 4)
+        g.evaluate(BARS[:5], (), (), False, True)
+        self.assertEqual(g.score, 5)
 
     def test_every_chest_pair_gives_only_one_viable_allocation(self):
         from itertools import combinations

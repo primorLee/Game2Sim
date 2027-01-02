@@ -1,21 +1,22 @@
-"""Retrieve the robot and optional CC0 surfaces by digest, including cached files."""
+"""Download published models and optional visual maps. Verify cached bytes too."""
 
 import argparse
 import hashlib
 import json
 import time
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parent
-STRETCH = "71f066ad0be9cd271f7ed58c030243ef157af9f4"
-MODEL = "hello_robot_stretch_3"
 
 
 def ensure(entry):
     filename, url, digest = entry
+    if Path(filename).is_absolute() or ".." in Path(filename).parts:
+        raise ValueError("Use a relative asset name")
     dest = ROOT / "downloads" / filename
     if dest.is_file():
         if hashlib.sha256(dest.read_bytes()).hexdigest() == digest:
@@ -25,45 +26,56 @@ def ensure(entry):
         )
     dest.parent.mkdir(parents=True, exist_ok=True)
     request = urllib.request.Request(
-        url, headers={"User-Agent": "Game2Sim asset downloader/1.0"}
+        url, headers={"User-Agent": "Game2Sim asset downloader/2.0"}
     )
-    for attempt in range(3):
+    for attempt in range(4):
         try:
-            with urllib.request.urlopen(request, timeout=70) as response:
+            with urllib.request.urlopen(request, timeout=90) as response:
                 data = response.read()
             if hashlib.sha256(data).hexdigest() != digest:
                 raise ValueError(
-                    f"Unexpected download for {filename}. Check the upstream revision."
+                    f"Unexpected content for {filename}. Check the upstream revision."
                 )
             with NamedTemporaryFile(dir=dest.parent, delete=False) as f:
                 f.write(data)
             Path(f.name).replace(dest)
             return
         except OSError:
-            if attempt == 2:
+            if attempt == 3:
                 raise
-            time.sleep(attempt + 1)
+            time.sleep(1 + attempt * 2)
+
+
+def manifest(key, robot_only):
+    models = json.loads((ROOT / "env/robots.json").read_text())
+    spec = models[key]
+    folder = spec["directory"]
+    base = (
+        "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/"
+        + spec["revision"]
+        + "/"
+        + folder
+        + "/"
+    )
+    entries = [
+        (folder + "/" + name, base + urllib.parse.quote(name), sha)
+        for name, sha in spec["files"].items()
+    ]
+    if not robot_only:
+        materials = json.loads((ROOT / "env/materials.json").read_text())
+        entries.extend((p, v["url"], v["sha256"]) for p, v in materials.items())
+    return entries
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--robot-only", action="store_true", help="skip the surfaces used for RGB"
-    )
+    parser.add_argument("--robot-only", action="store_true", help="skip the maps used for RGB")
     args = parser.parse_args()
-    hashes = json.loads((ROOT / "robot.sha256.json").read_text())
-    prefix = f"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/{STRETCH}/{MODEL}/"
-    queue = [
-        (MODEL + "/" + path, prefix + path, digest) for path, digest in hashes.items()
-    ]
-    if not args.robot_only:
-        materials = json.loads((ROOT / "materials.json").read_text())
-        queue.extend(
-            (path, entry["url"], entry["sha256"]) for path, entry in materials.items()
-        )
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    robot = json.loads((ROOT / "env/variant.json").read_text())["model"]
+    queue = manifest(robot, args.robot_only)
+    with ThreadPoolExecutor(max_workers=6) as pool:
         list(pool.map(ensure, queue))
-    print(f"Verified {len(queue)} assets.")
+    print(f"Verified {len(queue)} assets for {robot}.")
 
 
 if __name__ == "__main__":

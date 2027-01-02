@@ -1,274 +1,211 @@
-"""Measurements at 100 Hz and atomic recipe changes at the bench."""
-
-import gzip
-import json
-import os
+"""From contact measurements to recipes. No actions are inferred from plan names."""
 
 import mujoco as mj
-import numpy as np
 
-from .hearth import Trial
-from .layout import FORGE, FORM, HALF, ITEMS, TOP, layout, park
+from .layout import (
+    BARS,
+    DRAWER,
+    FIRE,
+    FORM,
+    HALF,
+    ITEMS,
+    MASS,
+    ORE,
+    PRESS,
+    layout,
+    park,
+)
+from .pipeline.hardware import DECK
+from .pipeline.session import Simulation
+from .pipeline.stage import Bench
 from .rules import STABLE
 
 
-class End(Exception):
-    pass
+def scene(key, cfg):
+    s = Bench(key, cfg["base"])
+    s.drawer(DRAWER)
+    s.plunger(PRESS)
+    s.box("kiln", (FIRE, -0.815, DECK + 0.086), (0.130, 0.258, 0.172))
+    s.box("brick arch", (FIRE, -0.855, DECK + 0.353), (0.348, 0.271, 0.423))
+    s.box("flue", (FIRE, -0.929, DECK + 0.828), (0.268, 0.242, 0.533))
+    s.box("hearth", (FIRE, -0.865, DECK + 0.081), (0.310, 0.144, 0.162))
+    s.box("tools", (0.282, -0.892, DECK + 0.216), (0.455, 0.152, 0.228))
+    s.box("rock ledge", (0, -1.103, 0.413), (3.4, 0.275, 0.826))
+    for i in (-1, 1):
+        s.cylinder("lantern" + str(i), (i * 0.548, -0.77, DECK + 0.102), 0.052, 0.204)
+        s.cylinder("cup" + str(i), (i * 0.597, -0.898, 0.839), 0.047, 0.251)
+    for i, x in enumerate((0.055, 0.152, 0.233, 0.333, 0.430)):
+        s.cylinder(
+            "jar" + str(i),
+            (x, -0.761 - 0.033 * (i % 2), DECK + 0.037),
+            0.029 + 0.003 * i,
+            0.074,
+        )
+    for name in ITEMS:
+        active = name in cfg["initial"]
+        body = s.stock(
+            name,
+            cfg["initial"][name] if active else park(name),
+            HALF[name],
+            MASS[name],
+            active,
+            base=DECK + (0.016 if name == "ore1" else 0),
+        )
+        if name in ORE:
+            body.find("geom").attrib.update(priority="1", friction=".31 .003 .0005")
+        if name == "anvil":
+            body.remove(body.find("geom"))
+            for tag, size, z, mass in (
+                ("foot", (0.05, 0.068, 0.012), -0.024, 0.061),
+                ("waist", (0.031, 0.048, 0.020), -0.008, 0.046),
+                ("face", (0.050, 0.084, 0.028), 0.016, 0.083),
+            ):
+                s.box("anvil_" + tag, (0, 0, z), size, body, mass=mass)
+    return s
 
 
-class Forge(Trial):
-    def __init__(self, seed, game):
-        super().__init__(seed)
-        self.seed = seed
-        self.cfg = layout(seed)
-        self.game = game
+class Forge(Simulation):
+    instruction = (
+        "Smelt three bars, then craft a chest and an anvil. Deliver both to the blue shelf."
+    )
+
+    def __init__(self, key, seed, game):
+        cfg = layout(seed)
+        super().__init__(key, seed, game, cfg, scene(key, cfg))
         self.bodies = {n: self.d.body(n) for n in ITEMS}
         self.owners = {
             j: n
             for n, b in self.bodies.items()
             for j in range(
-                self.m.body(b.id).geomadr[0],
-                self.m.body(b.id).geomadr[0] + self.m.body(b.id).geomnum[0],
+                self.m.body_geomadr[b.id], self.m.body_geomadr[b.id] + self.m.body_geomnum[b.id]
             )
         }
-        self.names = [
-            self.m.geom(j).name or self.m.body(self.m.geom_bodyid[j]).name
-            for j in range(self.m.ngeom)
-        ]
-        self.pads = {self.names[j] for j in self.tips}
-        self.counts = {}
-        self.in_transit = None
-        self.record = None
+        self.contacts = {n: set() for n in ITEMS}
+        self.bench = self.m.geom("bench").id
+        self.still = {n: 0 for n in ITEMS}
         self.desk = set()
-        self.debug = bool(os.getenv("SMITH_DEBUG"))
-        self.joint_end = self.m.jnt_qposadr[self.m.joint(ITEMS[0] + "_joint").id]
-        self.vel_end = self.m.jnt_dofadr[self.m.joint(ITEMS[0] + "_joint").id]
+        self.pushed = set()
+        self.feeding = None
+        self.travel = 0.0
+        self.trace_y = None
 
-    def at(self, name):
-        return self.bodies[name].xpos.copy()
+    def at(self, n):
+        return self.bodies[n].xpos.copy()
 
-    def install(self, n, xyz, active):
-        """Used exclusively to despawn verified ingredients and create products."""
-        body = self.bodies[n]
-        self.m.body_gravcomp[body.id] = 0 if active else 1
+    def half_height(self, n):
+        return HALF[n][2]
+
+    def holding(self, n):
+        c = self.contacts[n]
+        return self.robot.has_both(c) and c <= self.fingers
+
+    def contact_names(self, n):
+        return sorted(
+            self.m.geom(j).name or self.m.body(self.m.geom_bodyid[j]).name
+            for j in self.contacts[n]
+        )
+
+    def materialize(self, n, xyz, active):
+        # Only called at an inventory transition. Inactive stock is under the floor.
+        body = self.bodies[n].id
+        self.m.body_gravcomp[body] = 0 if active else 1
         joint = self.d.joint(n + "_joint")
         joint.qpos[:] = [*xyz, 1, 0, 0, 0]
         joint.qvel[:] = 0
-        self.counts.pop(n, None)
+        self.still[n] = 0
         self.desk.discard(n)
 
     def recipe(self, inputs, result):
-        where = FORGE if len(inputs) == 1 else FORM
+        where = (FIRE, -0.581) if result in BARS else FORM
         for n in sorted(inputs):
-            self.install(n, park(n), False)
-        xyz = [where[0] + self.cfg["desk"], where[1], TOP + HALF[result][2] + 0.0004]
-        self.install(result, xyz, True)
+            self.materialize(n, park(n), False)
+        xyz = (*where, DECK + HALF[result][2] + 0.0004)
+        self.materialize(result, xyz, True)
         mj.mj_forward(self.m, self.d)
         self.game.tell("created", item=result, position=xyz)
 
-    def step(self, ctrl, phase="policy"):
+    def observe(self, pairs, finger_contacts, stroke):
         g = self.game
-        if g.over:
-            raise End
-        self.d.ctrl[:] = ctrl
-        mj.mj_step(self.m, self.d, nstep=5)
-        g.ticks += 1
-        assert abs(self.d.time - g.ticks / 100) < 1e-6
-        contacts = {n: set() for n in ITEMS}
-        for a, b in self.d.contact.geom:
+        for c in self.contacts.values():
+            c.clear()
+        for a, b in pairs:
             if a in self.owners:
-                contacts[self.owners[a]].add(self.names[b])
+                self.contacts[self.owners[a]].add(b)
             if b in self.owners:
-                contacts[self.owners[b]].add(self.names[a])
-        self.contacts = contacts
-        desk = set()
+                self.contacts[self.owners[b]].add(a)
+        if self.in_transit and not self.holding(self.in_transit):
+            g.tell(
+                "lost_grip", item=self.in_transit, contacts=self.contact_names(self.in_transit)
+            )
+            g.end("transport_failed")
+            return
         forge = set()
+        desk = set()
         output = set()
         for n in ITEMS:
             if n not in g.live:
                 continue
-            c = contacts[n]
-            b = self.bodies[n]
-            if c == self.pads and b.xpos[2] > 0.84:
+            body = self.bodies[n]
+            x, y, z = body.xpos
+            c = self.contacts[n]
+            if z > 0.812 and self.holding(n):
                 g.carry(n)
-            support = next(iter(c)) if len(c) == 1 else None
-            if support not in ("board", "tray", "output"):
-                self.counts.pop(n, None)
-                continue
-            x, y, z = b.xpos
+            if n in ORE and n in g.lifted and self.bench in c and abs(x - FIRE) < 0.040:
+                if y > -0.448 and len(c) == 1 and self.feeding != n:
+                    self.feeding = n
+                    self.travel = 0.0
+                    self.trace_y = None
+                if self.feeding == n and self.fingers.intersection(c):
+                    if self.trace_y is None:
+                        self.trace_y = float(y)
+                    self.travel = self.trace_y - float(y)
+                    if self.travel > 0.093 and n not in self.pushed:
+                        self.pushed.add(n)
+                        g.tell("push", item=n, travel=round(self.travel, 5))
             if (
-                abs(z - TOP - HALF[n][2]) > 0.004
-                or np.linalg.norm(b.cvel) > 0.045
-                or b.xmat[8] < 0.995
+                self.bench not in c
+                or len(c) != 1
+                or abs(z - DECK - HALF[n][2]) > 0.004
+                or body.xmat[8] < 0.995
+                or body.cvel @ body.cvel > 0.0025
             ):
-                self.counts.pop(n, None)
+                self.still[n] = 0
                 continue
-            old, count = self.counts.get(n, ("", 0))
-            count = count + 1 if old == support else 1
-            self.counts[n] = (support, count)
-            if count < STABLE:
+            self.still[n] += 1
+            if self.still[n] < STABLE:
                 continue
-            if (
-                support == "tray"
-                and abs(x + 0.052 - self.cfg["desk"]) < 0.194
-                and abs(y + 0.56) < 0.120
-            ):
+            if n in self.pushed and abs(x - FIRE) < 0.037 and abs(y + 0.581) < 0.042:
+                forge.add(n)
+            if abs(x) < 0.185 and -0.550 < y < -0.345:
                 desk.add(n)
-                if (
-                    abs(x - FORGE[0] - self.cfg["desk"]) < 0.042
-                    and abs(y - FORGE[1]) < 0.046
-                ):
-                    forge.add(n)
-            if (
-                support == "output"
-                and abs(x + 0.545 - self.cfg["output"]) < 0.194
-                and abs(y + 0.56) < 0.11
-            ):
+            if abs(x) < 0.177 and abs(y + 0.613) < 0.039:
                 output.add(n)
         self.desk = desk
-        if self.in_transit and contacts[self.in_transit] != self.pads:
-            g.tell(
-                "lost_grip",
-                item=self.in_transit,
-                contacts=sorted(contacts[self.in_transit]),
-            )
-            g.end("transport_failed")
-        if g.ticks % 5 == 0:
-            action = g.evaluate(desk, forge, output, self.tips_center()[2] > 0.88)
+        if g.ticks % 5 == 0 or stroke:
+            clear = self.robot.center()[2] > 0.808
+            if not self.opened:
+                return
+            action = g.evaluate(desk, forge, output, clear, stroke)
             if action:
                 self.recipe(*action)
-            g.tick()
-            if self.record:
-                self.labels[phase] = len(self.frames)
-                self.frames.append(
-                    {
-                        "t": g.ticks / 100,
-                        "phase": phase,
-                        "qpos": self.d.qpos.tolist(),
-                        "ctrl": self.d.ctrl.tolist(),
-                        "camera": self.d.cam("d435i_camera_rgb").xpos.tolist()
-                        + self.d.cam("d435i_camera_rgb").xmat.tolist(),
-                        "contact_pairs": self.d.contact.geom.tolist(),
-                        "contacts": {
-                            k: sorted(v)
-                            for k, v in contacts.items()
-                            if v and k in g.live
-                        },
-                        "desk": sorted(self.desk),
-                        "live": sorted(g.live),
-                        "outputs": list(g.outputs),
-                        "delivered": sorted(g.delivered),
-                        "score": g.score,
-                        "benchmark_score": g.benchmark,
-                    }
-                )
-        if g.over:
-            raise End
+            elif stroke and not g.over:
+                g.tell("incomplete", ready=sorted(desk))
+                if g.score == 4 and len(desk) == 4 and len(g.placements) >= 5:
+                    g.end("four_distinct")
 
-    def sensors(self, rgb=False):
-        data = {
-            "t": self.game.ticks / 100,
-            "recipes": self.game.score,
-            "joints": self.d.qpos[: self.joint_end].copy(),
-            "velocity": self.d.qvel[: self.vel_end].copy(),
-        }
-        data["controls"] = self.d.ctrl.copy()
-        data["fingertips"] = self.tips_center().copy()
-        if rgb:
-            if self.camera is None:
-                from .camera import Camera
-
-                self.camera = Camera(self.m)
-            data["rgb"] = self.camera.capture(self.m, self.d, None)
-        return data
-
-    def result(self):
+    def hud(self):
         g = self.game
-        if self.record:
-            with gzip.open(self.record, "wt") as f:
-                json.dump(
-                    {
-                        "seed": self.seed,
-                        "start": self.cfg,
-                        "frames": self.frames,
-                        "labels": self.labels,
-                        "events": g.events,
-                    },
-                    f,
-                )
-        return {
-            "completed": g.completed,
-            "timed_out": g.timed_out,
-            "seconds": g.ticks / 100,
-            "source_score": g.score,
-            "benchmark_score": g.benchmark,
-            "start": self.cfg,
-            "events": g.events,
-            "notes": g.reason,
-        }
-
-    def travel(self, label, x, y):
-        self.move(
-            label,
-            max(1.35, abs(x - self.hold_x) / 0.094 + 0.83),
-            x=x,
-            y=y,
-            height=1.056,
+        return dict(
+            clock=round(g.ticks * 0.01, 2),
+            remaining=(g.limit - g.ticks) / 100,
+            score=g.score,
+            benchmark=g.benchmark,
+            ingots=min(3, g.score),
+            stock=[sum(n.startswith(a) for n in g.live) for a in ("Fe", "Pb")],
+            chest=list(g.chest_metals),
+            anvil=list(g.anvil_metals),
+            workbench=sorted(self.desk),
+            delivered=sorted(g.delivered),
+            drawer=self.opened,
+            reason=g.reason,
         )
-
-    def transfer(self, n, dest, target):
-        g = self.game
-        label = n + "_" + dest
-        x, y, z = self.at(n)
-        offset = 0.021 if n == "anvil" else 0
-        self.travel(label + "_ready", x, y)
-        self.move(label + "_down", 1.32, height=z + 0.139 + offset)
-        self.move(label + "_close", 0.62, grip=0.002)
-        self.move(label + "_lift", 1.36, height=1.056)
-        if self.debug:
-            print(
-                label,
-                g.ticks / 100,
-                self.at(n).round(4),
-                self.contacts[n],
-                g.score,
-                flush=True,
-            )
-        if self.contacts[n] != self.pads or self.at(n)[2] < 0.84:
-            g.tell("miss", item=n, contacts=sorted(self.contacts[n]))
-            g.end("missed_grasp")
-            raise End
-        g.tell(
-            "lift",
-            item=n,
-            destination=dest,
-            position=[round(float(v), 4) for v in (x, y, z)],
-        )
-        tx, ty = target
-        if dest == "output":
-            tx += self.cfg["output"]
-        elif dest != "stock":
-            tx += self.cfg["desk"]
-        self.in_transit = n
-        self.travel(label + "_carry", tx, ty)
-        self.in_transit = None
-        self.move(label + "_place", 1.44, height=TOP + HALF[n][2] + 0.147 + offset)
-        self.move(label + "_release", 0.64, grip=0.023)
-        self.move(label + "_clear", 1.31, height=1.056)
-        if dest == "stock":
-            ok = (
-                self.counts.get(n, ("", 0))[0] == "board"
-                and self.counts[n][1] >= STABLE
-            )
-        elif dest == "output":
-            ok = n in g.delivered
-        elif dest == "forge":
-            ok = n in g.consumed
-        else:
-            ok = n in g.consumed or n in self.desk
-        g.tell("placed" if ok else "misplaced", item=n, destination=dest)
-        if not ok:
-            if self.debug:
-                print(self.at(n), self.contacts[n], self.desk, self.counts, flush=True)
-            g.end("placement_failed")
-            raise End
