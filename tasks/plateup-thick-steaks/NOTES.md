@@ -9,9 +9,9 @@
 - All four conditions in this kitchen, see the table below.
 - The finished look (`env/look.py`): the counter with hobs, steaks, and dishes, the tables under cloths, the guests on their chairs, the walls, and the lamps. It touches nothing: a test compares masses and contact shapes with the plain kitchen, and another one finds no plain shape left in the picture. The guests are of our own design, not those of the game.
 - A camera on a mast behind the manipulator, because the cameras of the model look at the floor and at the hand. In front of the counter it sees 1.4 m of the row of things to each side, without what the manipulator hides. The ends of the row can be outside the picture.
-- `tools/picture.py` and `tools/video.py` draw from the recordings.
+- `tools/picture.py` and `tools/video.py` draw from the recordings. When the two tables stand close together, as on seed 5001, the label of the far table covers a part of a guest at the near one.
 
-Seeds 5000 to 5015, which are for building only, code ad2599c. With the finished look, code 0f0353d, all 80 trials gave the same outcome, length, and coins again:
+Seeds 5000 to 5015, which are for building only, code ad2599c. With the finished look of the whole room, code 682be70, all 80 trials gave the same outcome, length, and coins again, and so did the first two of the other ways below:
 
 | Condition | Completed | Coins | Length | How it ended |
 |---|---|---|---|---|

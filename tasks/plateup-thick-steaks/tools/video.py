@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from picture import FOLDER, HIGH, VIEWS, WIDE, Painter  # makes the folder env/ known, so it comes first
-from env.level import COUNTER_X, DEEP, TABLE_X, TOP, make
+from env.level import COUNTER_X, DEEP, TABLE_LONG, TABLE_X, TOP, make
 from env.rules import NUMBERS, STAGES
 
 FPS, FAST, BEFORE_S, AFTER_S, END_S, INSET = 20, 6, 2, 1, 5, (352, 198)  # the last picture stands still for END_S
@@ -78,10 +78,10 @@ def hob_state(events, hob, now):
 
 
 def label(draw, x, y, title, line, part=None, rest=None, color=GOOD):
-    """A small panel with its top left corner at x, y."""
+    """A small panel with its top right corner at x, y."""
     told = f"{line}, {rest:.0f} s left" if rest is not None else line
     wide = max(draw.textlength(title, SMALL), draw.textlength(told, SMALL)) + 16
-    x, y = max(6, min(x, WIDE - wide - 6)), max(6, y)
+    x, y = max(6, min(x, WIDE - 6) - wide), max(6, y)
     draw.rounded_rectangle((x, y, x + wide, y + (56 if part is not None else 46)), 6, fill=PANEL)
     draw.text((x + 8, y + 3), title, "#ffd54f", SMALL)
     draw.text((x + 8, y + 23), told, "white", SMALL)
@@ -102,7 +102,7 @@ def told_by(e, first=False):
         "patience ran out": lambda: f"{table.capitalize()} waited too long for its second dish. The run is lost" if e.get("phase", "delivery") == "delivery" else f"{table.capitalize()} ran out of patience. The run is lost",
         "the plan stops": lambda: f"The plan stops: {e['reason']}",
         "stopped": lambda: f"Stopped: {e['reason']}",
-        "completed": lambda: "All guests have what they ordered. The round is won",
+        "completed": lambda: "All guests are served. The round is won",
     }.get(e["event"], lambda: None)()
 
 
@@ -133,9 +133,9 @@ def main(name, out):
         past = [line for e in events if e["t"] <= now and (line := told_by(e, e in first))]
         draw.text((16, 40), past[-1] if past else "", "#ffd54f", FONT)
         for i, ty in enumerate(level.tables):
-            sx, sy = on_screen((TABLE_X - 0.1, ty, TOP + 0.55))
+            sx, sy = on_screen((TABLE_X + DEEP / 2, ty - TABLE_LONG / 2, TOP))  # on the front of the cloth, where it hides no guest and no dish
             line, part, rest = table_state(events, i, now, off)
-            label(draw, sx - 110, sy - 28, f"Table {i + 1}", line, part, rest)
+            label(draw, sx, sy + 12, f"Table {i + 1}", line, part, rest)
         for i, hy in enumerate(level.hobs):
             done = hob_state(events, i, now)
             sx, sy = on_screen((COUNTER_X + DEEP / 2 + 0.05, hy, TOP))
