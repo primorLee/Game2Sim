@@ -1,0 +1,1135 @@
+{
+  "model": "panda",
+  "seed": 0,
+  "trials": [
+    {
+      "protocol": "delay_lox",
+      "extra_hold_s": 0.0,
+      "first_cue": "B1",
+      "edible": 5,
+      "points": 100,
+      "outcome": "complete",
+      "seconds": 190.62,
+      "lifts": 11,
+      "heat_s": {
+        "B1": 27.28,
+        "L1": 62.49,
+        "B2": 27.76,
+        "L2": 62.5,
+        "L3": 62.49
+      },
+      "states": {
+        "B1": "cooked",
+        "L1": "cooked",
+        "B2": "cooked",
+        "L2": "cooked",
+        "L3": "cooked"
+      },
+      "events": [
+        {
+          "t": 3.98,
+          "event": "pull",
+          "score": 0,
+          "stroke": 0.10018
+        },
+        {
+          "t": 15.14,
+          "event": "push",
+          "score": 0,
+          "item": "wood",
+          "travel": 0.09719,
+          "samples": 59
+        },
+        {
+          "t": 22.45,
+          "event": "press",
+          "score": 0,
+          "stroke": 0.01611
+        },
+        {
+          "t": 22.45,
+          "event": "lit",
+          "score": 0
+        },
+        {
+          "t": 30.93,
+          "event": "on_heat",
+          "score": 0,
+          "item": "B1",
+          "bay": 0,
+          "exposure": 0
+        },
+        {
+          "t": 38.04,
+          "event": "on_heat",
+          "score": 0,
+          "item": "L1",
+          "bay": 1,
+          "exposure": 0
+        },
+        {
+          "t": 55.92,
+          "event": "cooked",
+          "score": 0,
+          "item": "B1",
+          "bay": 0,
+          "exposure": 2500
+        },
+        {
+          "t": 58.21,
+          "event": "off_heat",
+          "score": 0,
+          "item": "B1",
+          "bay": 0,
+          "exposure": 2728,
+          "stage": "cooked"
+        },
+        {
+          "t": 61.25,
+          "event": "plated",
+          "score": 1,
+          "item": "B1",
+          "stage": "cooked",
+          "exposure": 2728,
+          "points": 20
+        },
+        {
+          "t": 98.03,
+          "event": "cooked",
+          "score": 1,
+          "item": "L1",
+          "bay": 1,
+          "exposure": 6000
+        },
+        {
+          "t": 100.53,
+          "event": "off_heat",
+          "score": 1,
+          "item": "L1",
+          "bay": 1,
+          "exposure": 6249,
+          "stage": "cooked"
+        },
+        {
+          "t": 103.57,
+          "event": "plated",
+          "score": 2,
+          "item": "L1",
+          "stage": "cooked",
+          "exposure": 6249,
+          "points": 40
+        },
+        {
+          "t": 110.33,
+          "event": "on_heat",
+          "score": 2,
+          "item": "L2",
+          "bay": 3,
+          "exposure": 0
+        },
+        {
+          "t": 117.42,
+          "event": "on_heat",
+          "score": 2,
+          "item": "B2",
+          "bay": 2,
+          "exposure": 0
+        },
+        {
+          "t": 124.8,
+          "event": "on_heat",
+          "score": 2,
+          "item": "L3",
+          "bay": 4,
+          "exposure": 0
+        },
+        {
+          "t": 142.41,
+          "event": "cooked",
+          "score": 2,
+          "item": "B2",
+          "bay": 2,
+          "exposure": 2500
+        },
+        {
+          "t": 145.18,
+          "event": "off_heat",
+          "score": 2,
+          "item": "B2",
+          "bay": 2,
+          "exposure": 2776,
+          "stage": "cooked"
+        },
+        {
+          "t": 148.22,
+          "event": "plated",
+          "score": 3,
+          "item": "B2",
+          "stage": "cooked",
+          "exposure": 2776,
+          "points": 60
+        },
+        {
+          "t": 170.32,
+          "event": "cooked",
+          "score": 3,
+          "item": "L2",
+          "bay": 3,
+          "exposure": 6000
+        },
+        {
+          "t": 172.83,
+          "event": "off_heat",
+          "score": 3,
+          "item": "L2",
+          "bay": 3,
+          "exposure": 6250,
+          "stage": "cooked"
+        },
+        {
+          "t": 175.87,
+          "event": "plated",
+          "score": 4,
+          "item": "L2",
+          "stage": "cooked",
+          "exposure": 6250,
+          "points": 80
+        },
+        {
+          "t": 184.79,
+          "event": "cooked",
+          "score": 4,
+          "item": "L3",
+          "bay": 4,
+          "exposure": 6000
+        },
+        {
+          "t": 187.29,
+          "event": "off_heat",
+          "score": 4,
+          "item": "L3",
+          "bay": 4,
+          "exposure": 6249,
+          "stage": "cooked"
+        },
+        {
+          "t": 190.3,
+          "event": "plated",
+          "score": 5,
+          "item": "L3",
+          "stage": "cooked",
+          "exposure": 6249,
+          "points": 100
+        }
+      ]
+    },
+    {
+      "protocol": "delay_lox",
+      "extra_hold_s": 57.5,
+      "first_cue": "B1",
+      "edible": 5,
+      "points": 100,
+      "outcome": "complete",
+      "seconds": 248.12,
+      "lifts": 11,
+      "heat_s": {
+        "B1": 27.28,
+        "L1": 119.99,
+        "B2": 27.76,
+        "L2": 62.5,
+        "L3": 62.49
+      },
+      "states": {
+        "B1": "cooked",
+        "L1": "cooked",
+        "B2": "cooked",
+        "L2": "cooked",
+        "L3": "cooked"
+      },
+      "events": [
+        {
+          "t": 3.98,
+          "event": "pull",
+          "score": 0,
+          "stroke": 0.10018
+        },
+        {
+          "t": 15.14,
+          "event": "push",
+          "score": 0,
+          "item": "wood",
+          "travel": 0.09719,
+          "samples": 59
+        },
+        {
+          "t": 22.45,
+          "event": "press",
+          "score": 0,
+          "stroke": 0.01611
+        },
+        {
+          "t": 22.45,
+          "event": "lit",
+          "score": 0
+        },
+        {
+          "t": 30.93,
+          "event": "on_heat",
+          "score": 0,
+          "item": "B1",
+          "bay": 0,
+          "exposure": 0
+        },
+        {
+          "t": 38.04,
+          "event": "on_heat",
+          "score": 0,
+          "item": "L1",
+          "bay": 1,
+          "exposure": 0
+        },
+        {
+          "t": 55.92,
+          "event": "cooked",
+          "score": 0,
+          "item": "B1",
+          "bay": 0,
+          "exposure": 2500
+        },
+        {
+          "t": 58.21,
+          "event": "off_heat",
+          "score": 0,
+          "item": "B1",
+          "bay": 0,
+          "exposure": 2728,
+          "stage": "cooked"
+        },
+        {
+          "t": 61.25,
+          "event": "plated",
+          "score": 1,
+          "item": "B1",
+          "stage": "cooked",
+          "exposure": 2728,
+          "points": 20
+        },
+        {
+          "t": 98.03,
+          "event": "cooked",
+          "score": 1,
+          "item": "L1",
+          "bay": 1,
+          "exposure": 6000
+        },
+        {
+          "t": 158.03,
+          "event": "off_heat",
+          "score": 1,
+          "item": "L1",
+          "bay": 1,
+          "exposure": 11999,
+          "stage": "cooked"
+        },
+        {
+          "t": 161.07,
+          "event": "plated",
+          "score": 2,
+          "item": "L1",
+          "stage": "cooked",
+          "exposure": 11999,
+          "points": 40
+        },
+        {
+          "t": 167.83,
+          "event": "on_heat",
+          "score": 2,
+          "item": "L2",
+          "bay": 3,
+          "exposure": 0
+        },
+        {
+          "t": 174.92,
+          "event": "on_heat",
+          "score": 2,
+          "item": "B2",
+          "bay": 2,
+          "exposure": 0
+        },
+        {
+          "t": 182.3,
+          "event": "on_heat",
+          "score": 2,
+          "item": "L3",
+          "bay": 4,
+          "exposure": 0
+        },
+        {
+          "t": 199.91,
+          "event": "cooked",
+          "score": 2,
+          "item": "B2",
+          "bay": 2,
+          "exposure": 2500
+        },
+        {
+          "t": 202.68,
+          "event": "off_heat",
+          "score": 2,
+          "item": "B2",
+          "bay": 2,
+          "exposure": 2776,
+          "stage": "cooked"
+        },
+        {
+          "t": 205.72,
+          "event": "plated",
+          "score": 3,
+          "item": "B2",
+          "stage": "cooked",
+          "exposure": 2776,
+          "points": 60
+        },
+        {
+          "t": 227.82,
+          "event": "cooked",
+          "score": 3,
+          "item": "L2",
+          "bay": 3,
+          "exposure": 6000
+        },
+        {
+          "t": 230.33,
+          "event": "off_heat",
+          "score": 3,
+          "item": "L2",
+          "bay": 3,
+          "exposure": 6250,
+          "stage": "cooked"
+        },
+        {
+          "t": 233.37,
+          "event": "plated",
+          "score": 4,
+          "item": "L2",
+          "stage": "cooked",
+          "exposure": 6250,
+          "points": 80
+        },
+        {
+          "t": 242.29,
+          "event": "cooked",
+          "score": 4,
+          "item": "L3",
+          "bay": 4,
+          "exposure": 6000
+        },
+        {
+          "t": 244.79,
+          "event": "off_heat",
+          "score": 4,
+          "item": "L3",
+          "bay": 4,
+          "exposure": 6249,
+          "stage": "cooked"
+        },
+        {
+          "t": 247.8,
+          "event": "plated",
+          "score": 5,
+          "item": "L3",
+          "stage": "cooked",
+          "exposure": 6249,
+          "points": 100
+        }
+      ]
+    },
+    {
+      "protocol": "delay_lox",
+      "extra_hold_s": 57.51,
+      "first_cue": "B1",
+      "edible": 4,
+      "points": 80,
+      "outcome": "coal",
+      "seconds": 248.13,
+      "lifts": 11,
+      "heat_s": {
+        "B1": 27.28,
+        "L1": 120.0,
+        "B2": 27.76,
+        "L2": 62.5,
+        "L3": 62.49
+      },
+      "states": {
+        "B1": "cooked",
+        "L1": "coal",
+        "B2": "cooked",
+        "L2": "cooked",
+        "L3": "cooked"
+      },
+      "events": [
+        {
+          "t": 3.98,
+          "event": "pull",
+          "score": 0,
+          "stroke": 0.10018
+        },
+        {
+          "t": 15.14,
+          "event": "push",
+          "score": 0,
+          "item": "wood",
+          "travel": 0.09719,
+          "samples": 59
+        },
+        {
+          "t": 22.45,
+          "event": "press",
+          "score": 0,
+          "stroke": 0.01611
+        },
+        {
+          "t": 22.45,
+          "event": "lit",
+          "score": 0
+        },
+        {
+          "t": 30.93,
+          "event": "on_heat",
+          "score": 0,
+          "item": "B1",
+          "bay": 0,
+          "exposure": 0
+        },
+        {
+          "t": 38.04,
+          "event": "on_heat",
+          "score": 0,
+          "item": "L1",
+          "bay": 1,
+          "exposure": 0
+        },
+        {
+          "t": 55.92,
+          "event": "cooked",
+          "score": 0,
+          "item": "B1",
+          "bay": 0,
+          "exposure": 2500
+        },
+        {
+          "t": 58.21,
+          "event": "off_heat",
+          "score": 0,
+          "item": "B1",
+          "bay": 0,
+          "exposure": 2728,
+          "stage": "cooked"
+        },
+        {
+          "t": 61.25,
+          "event": "plated",
+          "score": 1,
+          "item": "B1",
+          "stage": "cooked",
+          "exposure": 2728,
+          "points": 20
+        },
+        {
+          "t": 98.03,
+          "event": "cooked",
+          "score": 1,
+          "item": "L1",
+          "bay": 1,
+          "exposure": 6000
+        },
+        {
+          "t": 158.03,
+          "event": "burn",
+          "score": 1,
+          "item": "L1",
+          "bay": 1,
+          "exposure": 12000
+        },
+        {
+          "t": 158.04,
+          "event": "off_heat",
+          "score": 1,
+          "item": "L1",
+          "bay": 1,
+          "exposure": 12000,
+          "stage": "coal"
+        },
+        {
+          "t": 161.08,
+          "event": "plated",
+          "score": 1,
+          "item": "L1",
+          "stage": "coal",
+          "exposure": 12000,
+          "points": 20
+        },
+        {
+          "t": 167.84,
+          "event": "on_heat",
+          "score": 1,
+          "item": "L2",
+          "bay": 3,
+          "exposure": 0
+        },
+        {
+          "t": 174.93,
+          "event": "on_heat",
+          "score": 1,
+          "item": "B2",
+          "bay": 2,
+          "exposure": 0
+        },
+        {
+          "t": 182.31,
+          "event": "on_heat",
+          "score": 1,
+          "item": "L3",
+          "bay": 4,
+          "exposure": 0
+        },
+        {
+          "t": 199.92,
+          "event": "cooked",
+          "score": 1,
+          "item": "B2",
+          "bay": 2,
+          "exposure": 2500
+        },
+        {
+          "t": 202.69,
+          "event": "off_heat",
+          "score": 1,
+          "item": "B2",
+          "bay": 2,
+          "exposure": 2776,
+          "stage": "cooked"
+        },
+        {
+          "t": 205.73,
+          "event": "plated",
+          "score": 2,
+          "item": "B2",
+          "stage": "cooked",
+          "exposure": 2776,
+          "points": 40
+        },
+        {
+          "t": 227.83,
+          "event": "cooked",
+          "score": 2,
+          "item": "L2",
+          "bay": 3,
+          "exposure": 6000
+        },
+        {
+          "t": 230.34,
+          "event": "off_heat",
+          "score": 2,
+          "item": "L2",
+          "bay": 3,
+          "exposure": 6250,
+          "stage": "cooked"
+        },
+        {
+          "t": 233.38,
+          "event": "plated",
+          "score": 3,
+          "item": "L2",
+          "stage": "cooked",
+          "exposure": 6250,
+          "points": 60
+        },
+        {
+          "t": 242.3,
+          "event": "cooked",
+          "score": 3,
+          "item": "L3",
+          "bay": 4,
+          "exposure": 6000
+        },
+        {
+          "t": 244.8,
+          "event": "off_heat",
+          "score": 3,
+          "item": "L3",
+          "bay": 4,
+          "exposure": 6249,
+          "stage": "cooked"
+        },
+        {
+          "t": 247.81,
+          "event": "plated",
+          "score": 4,
+          "item": "L3",
+          "stage": "cooked",
+          "exposure": 6249,
+          "points": 80
+        }
+      ]
+    },
+    {
+      "protocol": "preload",
+      "extra_hold_s": 0,
+      "first_cue": "B1",
+      "edible": 5,
+      "points": 100,
+      "outcome": "complete",
+      "seconds": 134.34,
+      "lifts": 11,
+      "heat_s": {
+        "B1": 29.1,
+        "L1": 62.5,
+        "B2": 35.77,
+        "L2": 69.16,
+        "L3": 75.44
+      },
+      "states": {
+        "B1": "cooked",
+        "L1": "cooked",
+        "B2": "cooked",
+        "L2": "cooked",
+        "L3": "cooked"
+      },
+      "events": [
+        {
+          "t": 3.98,
+          "event": "pull",
+          "score": 0,
+          "stroke": 0.10018
+        },
+        {
+          "t": 15.14,
+          "event": "push",
+          "score": 0,
+          "item": "wood",
+          "travel": 0.09719,
+          "samples": 59
+        },
+        {
+          "t": 55.57,
+          "event": "press",
+          "score": 0,
+          "stroke": 0.01611
+        },
+        {
+          "t": 55.57,
+          "event": "lit",
+          "score": 0
+        },
+        {
+          "t": 55.57,
+          "event": "on_heat",
+          "score": 0,
+          "item": "B1",
+          "bay": 0,
+          "exposure": 0
+        },
+        {
+          "t": 55.57,
+          "event": "on_heat",
+          "score": 0,
+          "item": "L1",
+          "bay": 1,
+          "exposure": 0
+        },
+        {
+          "t": 55.57,
+          "event": "on_heat",
+          "score": 0,
+          "item": "B2",
+          "bay": 2,
+          "exposure": 0
+        },
+        {
+          "t": 55.57,
+          "event": "on_heat",
+          "score": 0,
+          "item": "L2",
+          "bay": 3,
+          "exposure": 0
+        },
+        {
+          "t": 55.57,
+          "event": "on_heat",
+          "score": 0,
+          "item": "L3",
+          "bay": 4,
+          "exposure": 0
+        },
+        {
+          "t": 80.56,
+          "event": "cooked",
+          "score": 0,
+          "item": "B1",
+          "bay": 0,
+          "exposure": 2500
+        },
+        {
+          "t": 80.56,
+          "event": "cooked",
+          "score": 0,
+          "item": "B2",
+          "bay": 2,
+          "exposure": 2500
+        },
+        {
+          "t": 84.67,
+          "event": "off_heat",
+          "score": 0,
+          "item": "B1",
+          "bay": 0,
+          "exposure": 2910,
+          "stage": "cooked"
+        },
+        {
+          "t": 87.71,
+          "event": "plated",
+          "score": 1,
+          "item": "B1",
+          "stage": "cooked",
+          "exposure": 2910,
+          "points": 20
+        },
+        {
+          "t": 91.34,
+          "event": "off_heat",
+          "score": 1,
+          "item": "B2",
+          "bay": 2,
+          "exposure": 3577,
+          "stage": "cooked"
+        },
+        {
+          "t": 94.38,
+          "event": "plated",
+          "score": 2,
+          "item": "B2",
+          "stage": "cooked",
+          "exposure": 3577,
+          "points": 40
+        },
+        {
+          "t": 115.56,
+          "event": "cooked",
+          "score": 2,
+          "item": "L1",
+          "bay": 1,
+          "exposure": 6000
+        },
+        {
+          "t": 115.56,
+          "event": "cooked",
+          "score": 2,
+          "item": "L2",
+          "bay": 3,
+          "exposure": 6000
+        },
+        {
+          "t": 115.56,
+          "event": "cooked",
+          "score": 2,
+          "item": "L3",
+          "bay": 4,
+          "exposure": 6000
+        },
+        {
+          "t": 118.07,
+          "event": "off_heat",
+          "score": 2,
+          "item": "L1",
+          "bay": 1,
+          "exposure": 6250,
+          "stage": "cooked"
+        },
+        {
+          "t": 121.11,
+          "event": "plated",
+          "score": 3,
+          "item": "L1",
+          "stage": "cooked",
+          "exposure": 6250,
+          "points": 60
+        },
+        {
+          "t": 124.73,
+          "event": "off_heat",
+          "score": 3,
+          "item": "L2",
+          "bay": 3,
+          "exposure": 6916,
+          "stage": "cooked"
+        },
+        {
+          "t": 127.77,
+          "event": "plated",
+          "score": 4,
+          "item": "L2",
+          "stage": "cooked",
+          "exposure": 6916,
+          "points": 80
+        },
+        {
+          "t": 131.01,
+          "event": "off_heat",
+          "score": 4,
+          "item": "L3",
+          "bay": 4,
+          "exposure": 7544,
+          "stage": "cooked"
+        },
+        {
+          "t": 134.02,
+          "event": "plated",
+          "score": 5,
+          "item": "L3",
+          "stage": "cooked",
+          "exposure": 7544,
+          "points": 100
+        }
+      ]
+    },
+    {
+      "protocol": "preload",
+      "extra_hold_s": 0,
+      "first_cue": "L1",
+      "edible": 3,
+      "points": 60,
+      "outcome": "coal",
+      "seconds": 148.92,
+      "lifts": 11,
+      "heat_s": {
+        "B1": 50.0,
+        "L1": 77.08,
+        "B2": 50.0,
+        "L2": 83.74,
+        "L3": 90.02
+      },
+      "states": {
+        "B1": "coal",
+        "L1": "cooked",
+        "B2": "coal",
+        "L2": "cooked",
+        "L3": "cooked"
+      },
+      "events": [
+        {
+          "t": 3.98,
+          "event": "pull",
+          "score": 0,
+          "stroke": 0.10018
+        },
+        {
+          "t": 15.14,
+          "event": "push",
+          "score": 0,
+          "item": "wood",
+          "travel": 0.09719,
+          "samples": 59
+        },
+        {
+          "t": 55.57,
+          "event": "press",
+          "score": 0,
+          "stroke": 0.01611
+        },
+        {
+          "t": 55.57,
+          "event": "lit",
+          "score": 0
+        },
+        {
+          "t": 55.57,
+          "event": "on_heat",
+          "score": 0,
+          "item": "B1",
+          "bay": 0,
+          "exposure": 0
+        },
+        {
+          "t": 55.57,
+          "event": "on_heat",
+          "score": 0,
+          "item": "L1",
+          "bay": 1,
+          "exposure": 0
+        },
+        {
+          "t": 55.57,
+          "event": "on_heat",
+          "score": 0,
+          "item": "B2",
+          "bay": 2,
+          "exposure": 0
+        },
+        {
+          "t": 55.57,
+          "event": "on_heat",
+          "score": 0,
+          "item": "L2",
+          "bay": 3,
+          "exposure": 0
+        },
+        {
+          "t": 55.57,
+          "event": "on_heat",
+          "score": 0,
+          "item": "L3",
+          "bay": 4,
+          "exposure": 0
+        },
+        {
+          "t": 80.56,
+          "event": "cooked",
+          "score": 0,
+          "item": "B1",
+          "bay": 0,
+          "exposure": 2500
+        },
+        {
+          "t": 80.56,
+          "event": "cooked",
+          "score": 0,
+          "item": "B2",
+          "bay": 2,
+          "exposure": 2500
+        },
+        {
+          "t": 105.56,
+          "event": "burn",
+          "score": 0,
+          "item": "B1",
+          "bay": 0,
+          "exposure": 5000
+        },
+        {
+          "t": 105.56,
+          "event": "burn",
+          "score": 0,
+          "item": "B2",
+          "bay": 2,
+          "exposure": 5000
+        },
+        {
+          "t": 115.56,
+          "event": "cooked",
+          "score": 0,
+          "item": "L1",
+          "bay": 1,
+          "exposure": 6000
+        },
+        {
+          "t": 115.56,
+          "event": "cooked",
+          "score": 0,
+          "item": "L2",
+          "bay": 3,
+          "exposure": 6000
+        },
+        {
+          "t": 115.56,
+          "event": "cooked",
+          "score": 0,
+          "item": "L3",
+          "bay": 4,
+          "exposure": 6000
+        },
+        {
+          "t": 119.67,
+          "event": "off_heat",
+          "score": 0,
+          "item": "B1",
+          "bay": 0,
+          "exposure": 5000,
+          "stage": "coal"
+        },
+        {
+          "t": 122.71,
+          "event": "plated",
+          "score": 0,
+          "item": "B1",
+          "stage": "coal",
+          "exposure": 5000,
+          "points": 0
+        },
+        {
+          "t": 126.34,
+          "event": "off_heat",
+          "score": 0,
+          "item": "B2",
+          "bay": 2,
+          "exposure": 5000,
+          "stage": "coal"
+        },
+        {
+          "t": 129.38,
+          "event": "plated",
+          "score": 0,
+          "item": "B2",
+          "stage": "coal",
+          "exposure": 5000,
+          "points": 0
+        },
+        {
+          "t": 132.65,
+          "event": "off_heat",
+          "score": 0,
+          "item": "L1",
+          "bay": 1,
+          "exposure": 7708,
+          "stage": "cooked"
+        },
+        {
+          "t": 135.69,
+          "event": "plated",
+          "score": 1,
+          "item": "L1",
+          "stage": "cooked",
+          "exposure": 7708,
+          "points": 20
+        },
+        {
+          "t": 139.31,
+          "event": "off_heat",
+          "score": 1,
+          "item": "L2",
+          "bay": 3,
+          "exposure": 8374,
+          "stage": "cooked"
+        },
+        {
+          "t": 142.35,
+          "event": "plated",
+          "score": 2,
+          "item": "L2",
+          "stage": "cooked",
+          "exposure": 8374,
+          "points": 40
+        },
+        {
+          "t": 145.59,
+          "event": "off_heat",
+          "score": 2,
+          "item": "L3",
+          "bay": 4,
+          "exposure": 9002,
+          "stage": "cooked"
+        },
+        {
+          "t": 148.6,
+          "event": "plated",
+          "score": 3,
+          "item": "L3",
+          "stage": "cooked",
+          "exposure": 9002,
+          "points": 60
+        }
+      ]
+    }
+  ]
+}

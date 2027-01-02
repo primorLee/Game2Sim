@@ -1,0 +1,43 @@
+{
+  "model": "panda",
+  "item": "L1",
+  "seed": 0,
+  "frames": [
+    {
+      "picture": "lox-start.jpg",
+      "frame": 668,
+      "tick": 3340,
+      "phase": "L1 to rack \u2022 approach",
+      "width_mm": 56.216,
+      "contacts_at_pads": [
+        0,
+        0
+      ],
+      "other_contacts": 3
+    },
+    {
+      "picture": "lox-grip.jpg",
+      "frame": 728,
+      "tick": 3640,
+      "phase": "L1 to rack \u2022 carry",
+      "width_mm": 49.055,
+      "contacts_at_pads": [
+        4,
+        6
+      ],
+      "other_contacts": 0
+    },
+    {
+      "picture": "lox-clear.jpg",
+      "frame": 782,
+      "tick": 3910,
+      "phase": "L1 to rack \u2022 clear",
+      "width_mm": 56.215,
+      "contacts_at_pads": [
+        0,
+        0
+      ],
+      "other_contacts": 3
+    }
+  ]
+}

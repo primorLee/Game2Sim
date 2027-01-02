@@ -1,0 +1,29 @@
+{"t": 0.0, "event": "reset", "score": 0, "layout": {"version": 2, "base": -0.24, "initial": {"wood": [-0.39, -0.665], "B1": [-0.139, -0.374], "L1": [-0.025, -0.374], "B2": [0.089, -0.374], "L2": [0.203, -0.374], "L3": [0.317, -0.374]}, "columns": {"B1": 0, "L1": 1, "B2": 2, "L2": 3, "L3": 4}}, "robot": "stretch"}
+{"t": 10.84, "event": "pull", "score": 0, "stroke": 0.10019}
+{"t": 17.05, "event": "carried", "score": 0, "item": "wood"}
+{"t": 17.53, "event": "lift", "score": 0, "item": "wood", "destination": "feed", "position": [-0.39, -0.54112, 0.75399]}
+{"t": 23.84, "event": "placed", "score": 0, "item": "wood", "destination": "feed", "position": [-0.26074, -0.40627, 0.73799]}
+{"t": 27.61, "event": "push", "score": 0, "item": "wood", "travel": 0.09426, "samples": 50}
+{"t": 29.3, "event": "fuel", "score": 0}
+{"t": 41.71, "event": "press", "score": 0, "stroke": 0.01603}
+{"t": 41.71, "event": "lit", "score": 0}
+{"t": 53.01, "event": "carried", "score": 0, "item": "B1"}
+{"t": 53.6, "event": "lift", "score": 0, "item": "B1", "destination": "platter", "position": [-0.14017, -0.37306, 0.74317]}
+{"t": 57.46, "event": "plated", "score": 0, "item": "B1", "stage": "raw", "exposure": 0, "points": 0}
+{"t": 58.88, "event": "placed", "score": 0, "item": "B1", "destination": "platter", "position": [-0.13975, -0.48286, 0.74517]}
+{"t": 63.83, "event": "carried", "score": 0, "item": "L1"}
+{"t": 64.42, "event": "lift", "score": 0, "item": "L1", "destination": "platter", "position": [-0.02623, -0.37496, 0.74481]}
+{"t": 68.28, "event": "plated", "score": 0, "item": "L1", "stage": "raw", "exposure": 0, "points": 0}
+{"t": 69.69, "event": "placed", "score": 0, "item": "L1", "destination": "platter", "position": [-0.02636, -0.48172, 0.74681]}
+{"t": 74.68, "event": "carried", "score": 0, "item": "B2"}
+{"t": 75.27, "event": "lift", "score": 0, "item": "B2", "destination": "platter", "position": [0.09018, -0.37495, 0.74339]}
+{"t": 79.11, "event": "plated", "score": 0, "item": "B2", "stage": "raw", "exposure": 0, "points": 0}
+{"t": 80.54, "event": "placed", "score": 0, "item": "B2", "destination": "platter", "position": [0.09014, -0.48233, 0.74539]}
+{"t": 85.5, "event": "carried", "score": 0, "item": "L2"}
+{"t": 86.1, "event": "lift", "score": 0, "item": "L2", "destination": "platter", "position": [0.20422, -0.37308, 0.74471]}
+{"t": 89.99, "event": "plated", "score": 0, "item": "L2", "stage": "raw", "exposure": 0, "points": 0}
+{"t": 91.38, "event": "placed", "score": 0, "item": "L2", "destination": "platter", "position": [0.20173, -0.48281, 0.7467]}
+{"t": 96.32, "event": "carried", "score": 0, "item": "L3"}
+{"t": 96.92, "event": "lift", "score": 0, "item": "L3", "destination": "platter", "position": [0.31577, -0.37494, 0.74514]}
+{"t": 101.51, "event": "plated", "score": 0, "item": "L3", "stage": "raw", "exposure": 0, "points": 0}
+{"t": 101.79, "event": "shortcut", "score": 0, "on_tray": ["B1", "B2", "L1", "L2", "L3"], "served": [], "exposure": {"B1": 0, "L1": 0, "B2": 0, "L2": 0, "L3": 0}, "state": {"B1": "raw", "L1": "raw", "B2": "raw", "L2": "raw", "L3": "raw"}}

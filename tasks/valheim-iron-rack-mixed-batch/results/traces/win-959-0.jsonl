@@ -1,0 +1,54 @@
+{"t": 0.0, "event": "reset", "score": 0, "layout": {"version": 2, "base": -0.2995, "initial": {"wood": [-0.39, -0.665], "B1": [0.314, -0.3793], "L1": [0.207, -0.3777], "B2": [-0.1462, -0.377], "L2": [-0.0298, -0.3686], "L3": [0.0965, -0.3769]}, "columns": {"B1": 4, "L1": 3, "B2": 0, "L2": 1, "L3": 2}}, "robot": "stretch"}
+{"t": 10.19, "event": "pull", "score": 0, "stroke": 0.10019}
+{"t": 16.39, "event": "carried", "score": 0, "item": "wood"}
+{"t": 16.88, "event": "lift", "score": 0, "item": "wood", "destination": "feed", "position": [-0.39, -0.54111, 0.75399]}
+{"t": 23.19, "event": "placed", "score": 0, "item": "wood", "destination": "feed", "position": [-0.26053, -0.40705, 0.73799]}
+{"t": 27.03, "event": "push", "score": 0, "item": "wood", "travel": 0.1045, "samples": 52}
+{"t": 28.66, "event": "fuel", "score": 0}
+{"t": 41.06, "event": "press", "score": 0, "stroke": 0.01603}
+{"t": 41.06, "event": "lit", "score": 0}
+{"t": 47.44, "event": "carried", "score": 0, "item": "B1"}
+{"t": 48.03, "event": "lift", "score": 0, "item": "B1", "destination": "rack", "position": [0.31283, -0.37836, 0.74317]}
+{"t": 51.93, "event": "on_heat", "score": 0, "item": "B1", "bay": 4, "exposure": 0}
+{"t": 53.83, "event": "placed", "score": 0, "item": "B1", "destination": "rack", "position": [0.31627, -0.60198, 0.77317]}
+{"t": 58.76, "event": "carried", "score": 0, "item": "L1"}
+{"t": 59.35, "event": "lift", "score": 0, "item": "L1", "destination": "rack", "position": [0.20577, -0.37866, 0.74481]}
+{"t": 63.19, "event": "on_heat", "score": 0, "item": "L1", "bay": 3, "exposure": 0}
+{"t": 65.14, "event": "placed", "score": 0, "item": "L1", "destination": "rack", "position": [0.20163, -0.60074, 0.77482]}
+{"t": 76.92, "event": "cooked", "score": 0, "item": "B1", "bay": 4, "exposure": 2500}
+{"t": 81.12, "event": "off_heat", "score": 0, "item": "B1", "bay": 4, "exposure": 2919, "stage": "cooked"}
+{"t": 82.08, "event": "lift", "score": 0, "item": "B1", "destination": "platter", "position": [0.31627, -0.60198, 0.77317]}
+{"t": 86.0, "event": "plated", "score": 1, "item": "B1", "stage": "cooked", "exposure": 2919, "points": 20}
+{"t": 87.43, "event": "placed", "score": 1, "item": "B1", "destination": "platter", "position": [0.31681, -0.48322, 0.74517]}
+{"t": 123.18, "event": "cooked", "score": 1, "item": "L1", "bay": 3, "exposure": 6000}
+{"t": 127.37, "event": "off_heat", "score": 1, "item": "L1", "bay": 3, "exposure": 6418, "stage": "cooked"}
+{"t": 128.32, "event": "lift", "score": 1, "item": "L1", "destination": "platter", "position": [0.20163, -0.60074, 0.77481]}
+{"t": 132.25, "event": "plated", "score": 2, "item": "L1", "stage": "cooked", "exposure": 6418, "points": 40}
+{"t": 133.66, "event": "placed", "score": 2, "item": "L1", "destination": "platter", "position": [0.20163, -0.48207, 0.74681]}
+{"t": 139.89, "event": "carried", "score": 2, "item": "L2"}
+{"t": 140.49, "event": "lift", "score": 2, "item": "L2", "destination": "rack", "position": [-0.02858, -0.36768, 0.74471]}
+{"t": 144.43, "event": "on_heat", "score": 2, "item": "L2", "bay": 1, "exposure": 0}
+{"t": 146.35, "event": "placed", "score": 2, "item": "L2", "destination": "rack", "position": [-0.02633, -0.60208, 0.77471]}
+{"t": 151.39, "event": "carried", "score": 2, "item": "B2"}
+{"t": 151.98, "event": "lift", "score": 2, "item": "B2", "destination": "rack", "position": [-0.14504, -0.37795, 0.74339]}
+{"t": 155.89, "event": "on_heat", "score": 2, "item": "B2", "bay": 0, "exposure": 0}
+{"t": 157.78, "event": "placed", "score": 2, "item": "B2", "destination": "rack", "position": [-0.13788, -0.60129, 0.77339]}
+{"t": 164.04, "event": "carried", "score": 2, "item": "L3"}
+{"t": 164.64, "event": "lift", "score": 2, "item": "L3", "destination": "rack", "position": [0.09527, -0.37784, 0.74514]}
+{"t": 168.66, "event": "on_heat", "score": 2, "item": "L3", "bay": 2, "exposure": 0}
+{"t": 170.43, "event": "placed", "score": 2, "item": "L3", "destination": "rack", "position": [0.08846, -0.60241, 0.77514]}
+{"t": 180.88, "event": "cooked", "score": 2, "item": "B2", "bay": 0, "exposure": 2500}
+{"t": 186.31, "event": "off_heat", "score": 2, "item": "B2", "bay": 0, "exposure": 3042, "stage": "cooked"}
+{"t": 187.26, "event": "lift", "score": 2, "item": "B2", "destination": "platter", "position": [-0.13789, -0.60129, 0.77339]}
+{"t": 191.17, "event": "plated", "score": 3, "item": "B2", "stage": "cooked", "exposure": 3042, "points": 60}
+{"t": 192.61, "event": "placed", "score": 3, "item": "B2", "destination": "platter", "position": [-0.14062, -0.48252, 0.74539]}
+{"t": 204.42, "event": "cooked", "score": 3, "item": "L2", "bay": 1, "exposure": 6000}
+{"t": 208.59, "event": "off_heat", "score": 3, "item": "L2", "bay": 1, "exposure": 6416, "stage": "cooked"}
+{"t": 209.55, "event": "lift", "score": 3, "item": "L2", "destination": "platter", "position": [-0.02634, -0.60208, 0.7747]}
+{"t": 213.5, "event": "plated", "score": 4, "item": "L2", "stage": "cooked", "exposure": 6416, "points": 80}
+{"t": 214.9, "event": "placed", "score": 4, "item": "L2", "destination": "platter", "position": [-0.02571, -0.48251, 0.7467]}
+{"t": 228.65, "event": "cooked", "score": 4, "item": "L3", "bay": 2, "exposure": 6000}
+{"t": 232.83, "event": "off_heat", "score": 4, "item": "L3", "bay": 2, "exposure": 6417, "stage": "cooked"}
+{"t": 233.77, "event": "lift", "score": 4, "item": "L3", "destination": "platter", "position": [0.08846, -0.60241, 0.77514]}
+{"t": 237.76, "event": "plated", "score": 5, "item": "L3", "stage": "cooked", "exposure": 6417, "points": 100}
+{"t": 238.54, "event": "complete", "score": 5, "on_tray": ["B1", "B2", "L1", "L2", "L3"], "served": ["B1", "B2", "L1", "L2", "L3"], "exposure": {"B1": 2919, "L1": 6418, "B2": 3042, "L2": 6416, "L3": 6417}, "state": {"B1": "cooked", "L1": "cooked", "B2": "cooked", "L2": "cooked", "L3": "cooked"}}

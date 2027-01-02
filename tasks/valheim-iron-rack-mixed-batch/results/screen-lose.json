@@ -1,0 +1,86 @@
+{
+  "id": "valheim-iron-rack-mixed-batch/lose/0",
+  "sha256": "96aa7e07eeeeaff985c6b375165a2e77f16428b86fb504869e27eb451df3eafa",
+  "frames": 3385,
+  "size": [
+    1600,
+    900
+  ],
+  "fps": 20,
+  "duration": 169.25,
+  "preview": false,
+  "grips": 11,
+  "timed_sheet": 24,
+  "extra_samples": 29,
+  "checked_key_events": 80,
+  "pixels_checked": true,
+  "decoded_mean_absolute_rgb_error": {
+    "player": {
+      "mean": 0.8606,
+      "maximum": 1.3148
+    },
+    "robot": {
+      "mean": 1.2804,
+      "maximum": 2.0046
+    }
+  },
+  "recording_sha256": "b2d88d98fad74703a8decaef071650965e38666eba2792f349a5e283a0ee012b",
+  "code": "e62b88ef63",
+  "start": "3bd92e3740",
+  "changes": [
+    {
+      "seconds": 0.0,
+      "frame": 0,
+      "sim_s": 0.0,
+      "score": 0,
+      "points": 0,
+      "reason": "",
+      "phase": "Start"
+    },
+    {
+      "seconds": 90.2,
+      "frame": 1804,
+      "sim_s": 148.4,
+      "score": 1,
+      "points": 20,
+      "reason": "",
+      "phase": "L1 to platter • release"
+    },
+    {
+      "seconds": 135.65,
+      "frame": 2713,
+      "sim_s": 207.2,
+      "score": 2,
+      "points": 40,
+      "reason": "",
+      "phase": "B2 to platter • release"
+    },
+    {
+      "seconds": 150.55,
+      "frame": 3011,
+      "sim_s": 229.6,
+      "score": 3,
+      "points": 60,
+      "reason": "",
+      "phase": "L2 to platter • release"
+    },
+    {
+      "seconds": 166.45,
+      "frame": 3329,
+      "sim_s": 254.35,
+      "score": 4,
+      "points": 80,
+      "reason": "",
+      "phase": "L3 to platter • clear"
+    },
+    {
+      "seconds": 166.8,
+      "frame": 3336,
+      "sim_s": 254.67,
+      "score": 4,
+      "points": 80,
+      "reason": "coal",
+      "phase": "L3 to platter • clear"
+    }
+  ]
+}
