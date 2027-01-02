@@ -1,0 +1,181 @@
+"""Physics, detectors and time-consuming tools shared by all controllers."""
+
+import mujoco as mj
+import numpy as np
+
+from env import motion, scene
+from env.allegro import CLOSE, OPEN, Fingers
+from env.detect import Detector, inside
+from env.layout import START, Z
+from env.rules import Game
+
+
+class Finished(Exception):
+    pass
+
+
+class Sim:
+    def __init__(self, beds, off=(), visual=False):
+        self.beds = beds
+        self.game = Game([b[2] for b in beds], off)
+        m = self.m = scene.build(beds, visual)
+        d = self.d = mj.MjData(m)
+        self.poses = motion.poses(m)
+        d.qpos[:24] = np.r_[START, self.poses["ready"], OPEN]
+        d.ctrl[:] = np.r_[self.poses["ready"], START, OPEN]
+        mj.mj_forward(m, d)
+        self.snapshot = mj.MjData(m)
+        self.frames = []
+        self.sensors = [Detector() for _ in beds]
+        self.fingers = Fingers(m)
+        self.fruit = {m.geom(f"fruit{i}").id: i for i in range(5)}
+        self.trays = [m.geom(f"tray{i}").id for i in range(5)]
+        self.stems = [m.equality(f"stem{i}").id for i in range(5)]
+        self.renderer = None
+        self.visual = visual
+        self.save("start")
+
+    def save(self, action):
+        d = self.d
+        # mj_step integrates after computing contacts. Recompute on a scratch
+        # state so each recording pairs its contacts with the exact saved pose.
+        self.snapshot.qpos[:] = d.qpos
+        self.snapshot.eq_active[:] = d.eq_active
+        mj.mj_fwdPosition(self.m, self.snapshot)
+        self.frames.append(
+            (
+                self.game.tick,
+                d.qpos.copy(),
+                d.qvel.copy(),
+                d.ctrl.copy(),
+                action,
+                self.game.score,
+                self.snapshot.contact.geom.copy(),
+                self.game.units.copy(),
+                [s.lift for s in self.sensors],
+            )
+        )
+
+    def release_stems(self):
+        """Snap each fruit's own stem on an upward pull, irrespective of policy."""
+        d = self.d
+        constraints = d.efc_type == mj.mjtConstraint.mjCNSTR_EQUALITY
+        for i, stem in enumerate(self.stems):
+            if d.eq_active[stem]:
+                # The connect constraint acts on the fruit. A negative vertical
+                # reaction resists an upward pull. Hanging weight acts oppositely.
+                force = d.efc_force[constraints & (d.efc_id == stem)]
+                if len(force) == 3 and force[2] < -1.0:
+                    d.eq_active[stem] = False
+                    self.game.log("detached", plot=i)
+
+    def detect(self):
+        d, g = self.d, self.game
+        self.release_stems()
+        contacts = [set() for _ in range(5)]
+        bodies = self.m.geom_bodyid
+        for a, b in d.contact.geom:
+            if a in self.fruit:
+                contacts[self.fruit[a]].add(b)
+            if b in self.fruit:
+                contacts[self.fruit[b]].add(a)
+        for i, (y, _, _) in enumerate(self.beds):
+            x, cy, z = d.qpos[24 + 7 * i : 27 + 7 * i]
+            touching = {bodies[k] for k in contacts[i]}
+            grip = self.fingers.grips(touching)
+            valid = inside(x, cy, z, y)
+            free = not (touching & self.fingers.all)
+            slow = valid and np.linalg.norm(d.qvel[24 + i * 6 : 30 + i * 6]) < 0.04
+            lift, rest = self.sensors[i].sample(
+                grip and not d.eq_active[self.stems[i]],
+                z > Z + 0.151,
+                valid,
+                self.trays[i] in contacts[i],
+                free or "release" in g.off,
+                slow,
+            )
+            g.check(i, lift, valid, rest, free)
+
+    def move(self, action, seconds, pose=None, jaw=None, rail=None):
+        d, g = self.d, self.game
+        goal = d.ctrl.copy()
+        if pose is not None:
+            goal[:7] = self.poses[pose]
+        if rail is not None:
+            goal[7] = rail
+        if jaw is not None:
+            goal[8:] = OPEN if jaw else CLOSE
+        for ctrl in motion.segment(d.ctrl.copy(), goal, seconds):
+            d.ctrl[:] = ctrl
+            mj.mj_step(self.m, d, nstep=5)
+            g.advance()
+            self.detect()
+            g.end_tick()
+            if g.tick % 5 == 0 or g.done:
+                self.save(action)
+            if g.done:
+                raise Finished
+
+    def image(self):
+        from env.optics import render
+
+        if self.renderer is None:
+            self.camera_model = self.m if self.visual else scene.build(self.beds, True)
+            self.camera_data = mj.MjData(self.camera_model)
+            self.renderer = mj.Renderer(self.camera_model, 360, 640)
+        self.camera_data.qpos[:] = self.d.qpos
+        mj.mj_forward(self.camera_model, self.camera_data)
+        self.renderer.update_scene(self.camera_data, camera="robot")
+        return render(self.renderer)
+
+
+class Tools:
+    def __init__(self, sim):
+        self._sim = sim
+        self.prices = tuple(sim.game.prices)
+
+    def observe(self):
+        g = self._sim.game
+        return {
+            "rgb": self._sim.image(),
+            "seconds": g.tick / 100,
+            "prices": self.prices,
+            "score": g.score,
+            "units": tuple(g.units),
+        }
+
+    def wait(self, seconds):
+        self._sim.move("wait", seconds)
+
+    def dock(self, i):
+        s = self._sim
+        y = s.beds[i][0]
+        distance = abs(y - s.d.ctrl[7])
+        s.move(
+            "drive",
+            max(1.05, 1.6 * distance, (6 * distance / 2.45) ** 0.5),
+            rail=y,
+            pose="ready",
+        )
+        s.move("park", 0.47)
+        if abs(s.d.qpos[0] - y) < 0.004:
+            s.game.log("dock", plot=i)
+
+    def pick(self):
+        go = self._sim.move
+        go("reach", 0.78, pose="pick", jaw=255)
+        go("align", 0.36)
+        go("grasp", 0.27, jaw=0)
+        go("close", 0.18)
+        go("lift", 0.8, pose="ready")
+        go("clear", 0.16)
+
+    def deposit(self, release=True):
+        go = self._sim.move
+        go("transfer", 0.82, pose="over")
+        go("lower", 0.72, pose="drop")
+        go("settle", 0.58)
+        if release:
+            go("release", 0.24, jaw=255)
+            go("withdraw", 0.67, pose="over")
+            go("return", 0.78, pose="ready")

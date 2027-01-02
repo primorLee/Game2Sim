@@ -23,6 +23,7 @@ class Sim:
         d.qpos[:10] = np.r_[START, self.poses["ready"], 0.04, 0.04]
         d.ctrl[:] = np.r_[self.poses["ready"], 255, START]
         mj.mj_forward(m, d)
+        self.snapshot = mj.MjData(m)
         self.frames = []
         self.sensors = [Detector() for _ in beds]
         self.fingers = [m.body(k + "_finger").id for k in ("left", "right")]
@@ -35,6 +36,11 @@ class Sim:
 
     def save(self, action):
         d = self.d
+        # mj_step integrates after computing contacts. Recompute on a scratch
+        # state so each recording pairs its contacts with the exact saved pose.
+        self.snapshot.qpos[:] = d.qpos
+        self.snapshot.eq_active[:] = d.eq_active
+        mj.mj_fwdPosition(self.m, self.snapshot)
         self.frames.append(
             (
                 self.game.tick,
@@ -43,7 +49,7 @@ class Sim:
                 d.ctrl.copy(),
                 action,
                 self.game.score,
-                d.contact.geom.copy(),
+                self.snapshot.contact.geom.copy(),
                 self.game.units.copy(),
                 [s.lift for s in self.sensors],
             )
