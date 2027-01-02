@@ -1,4 +1,4 @@
-"""The two strategies change only the destination opening for the transfer."""
+"""Carry a single free wrench across the divider three times."""
 
 from env.layout import BIN_X, GRIP, LANE
 
@@ -28,7 +28,7 @@ def open_grille(robot):
     robot.wait(0.25)
 
 
-def relay(robot, gate=False, drop=False):
+def relay(robot, gate=False, drop=False, wrong_cell=False, skip_check=False):
     clear(robot)
     open_grille(robot)
     h = 0.149
@@ -56,19 +56,65 @@ def relay(robot, gate=False, drop=False):
         robot.move(1, (GRIP, y, h), 0.8, "lift from sill")
     else:
         robot.move(1, (GRIP, y, 0.236), 1.25, "reach across")
-        robot.move(1, (GRIP, y, h), 0.7, "align")
+        robot.move(1, (GRIP, y, h - 0.011), 0.7, "align")
         robot.wait(0.33)
         robot.move(1, None, 0.6, "receive", 0)
         robot.move(0, None, 0.5, "let go", 230)
         robot.move(0, (-GRIP, y, 0.235), 0.75, "withdraw")
         robot.move(0, (-0.28, 0, 0.228), 1.2, "clear wall")
     robot.move(1, (0.387, y, h), 1.4, "pull through")
+    # A must clear inspection empty-handed before B can offer the tool back.
+    if not skip_check:
+        inspect_empty(robot, 0, -robot.sign)
+    bars = -robot.sign * LANE
+    transfer(robot, 1, bars, h)
+    inspect_empty(robot, 1, -robot.sign)
+    # A's hand now carries the wrench. The occupied cell varies independently.
+    free = robot.free * LANE * (-1 if wrong_cell else 1)
+    transfer(robot, 0, free, h)
     robot.move(1, (dest_x + GRIP, dest_y, h), 1.2, "carry")
+    # As elsewhere this is a privileged baseline. Compensate for drift
+    # accumulated across the three real grasps before descending.
+    dx, dy = robot.delivery_offset()
+    dest_x += dx
+    dest_y += dy
     robot.move(1, (dest_x + GRIP, dest_y, 0.044), 1.0, "place")
     robot.wait(0.40)
     robot.move(1, None, 0.5, "release", 230)
     robot.move(1, (dest_x + GRIP, dest_y, 0.195), 0.8, "retract")
     robot.wait(0.7)
+
+
+def inspect_empty(robot, side, sign):
+    x = 0.335 if side else -0.335
+    robot.move(side, (x, sign * 0.26, 0.19), 1.3, "empty hand check", 230)
+    robot.wait(0.4)
+    robot.move(side, (x, 0, 0.245), 1.1, "leave checkpoint")
+
+
+def transfer(robot, source, y, h):
+    dest = 1 - source
+    s = 1 if source else -1
+    robot.move(source, (s * 0.402, y, h), 1.65, "line up with bars")
+    robot.wait(0.28)
+    robot.move(source, (s * GRIP, y, h), 1.6, "offer through bars")
+    robot.wait(0.4)
+    robot.move(dest, (-s * GRIP, y, 0.236), 1.4, "reach across")
+    robot.move(dest, (-s * GRIP, y, h - 0.019), 0.78, "align with grip")
+    robot.wait(0.35)
+    robot.move(dest, None, 0.65, "take load", 0)
+    robot.move(source, None, 0.55, "release after overlap", 230)
+    robot.move(source, (s * GRIP, y, 0.235), 0.8, "withdraw")
+    robot.move(source, (s * 0.3, 0, 0.24), 1.25, "clear wall")
+    robot.move(dest, (-s * 0.395, y, h), 1.55, "extract from bars")
+
+
+def occupied_cell(robot):
+    relay(robot, wrong_cell=True)
+
+
+def unchecked(robot):
+    relay(robot, skip_check=True)
 
 
 def win(robot):
@@ -91,9 +137,13 @@ class OneSide:
     """Hold one robot at its reset command while the other runs its own moves."""
 
     def __init__(self, robot, active):
+        self.free = robot.free
         self.robot = robot
         self.active = active
         self.sign, self.pickup, self.tray = robot.sign, robot.pickup, robot.tray
+
+    def delivery_offset(self):
+        return self.robot.delivery_offset()
 
     def move(self, side, position, seconds, action, grip=None):
         if side == self.active:

@@ -8,7 +8,9 @@ NUMBERS = {"watchdog_s": 120.0, "shared_s": 0.12, "rest_s": 0.2}
 
 
 class Game:
-    def __init__(self, off=()):
+    def __init__(self, off=(), free_vent=True):
+        self.free = "vent" if free_vent else "scanner"
+        self.stage = 0
         self.off = set(off)
         if self.off - set(RULES):
             raise ValueError("Unknown rule")
@@ -41,6 +43,10 @@ class Game:
             int("shared_grip" in self.marks),
             int("bin_clear" in self.marks),
             int(self.opened),
+            self.stage,
+            int("first_clear" in self.marks),
+            int("second_clear" in self.marks),
+            int(self.stage == 2 and self.free == "vent"),
         ]
 
     def finish(self, reason, success=False):
@@ -52,7 +58,21 @@ class Game:
         self.happen("success" if success else "failure", reason=reason)
 
     def tick(
-        self, seconds, *, clear, opened, raised, opening, shared, sole, rest, lost, unattended
+        self,
+        seconds,
+        *,
+        clear,
+        opened,
+        raised,
+        opening,
+        shared,
+        sole,
+        rest,
+        lost,
+        unattended,
+        left_free=False,
+        right_free=False,
+        back=False,
     ):
         if self.over:
             return
@@ -73,28 +93,59 @@ class Game:
         if opening == "outside":
             self.happen("outside_port")
             return self.finish("tool crossed outside either opening")
-        if opening == "scanner" and "scanner" not in self.off:
+        if self.stage == 0 and opening == "scanner" and "scanner" not in self.off:
             self.alarm = True
             self.happen("alarm")
             return self.finish("metal detector triggered")
         if opening and opening != self.opening:
-            self.opening = opening
-            self.happen("entered", lane=opening)
+            self.happen("entered", lane=opening, crossing=self.stage + 1)
+        self.opening = opening
         if opening == "vent" and not (clear and opened):
             return self.finish("vent obstructed")
-        if opening and "sender_lift" in self.marks and clear and opened:
-            self.mark("presented")
-        if shared and opening and "presented" in self.marks and not self.sill_seen:
-            self.mark("shared_grip")
-        if unattended and "presented" in self.marks and not self.sill_seen:
+        if unattended and not self.sill_seen:
             self.happen("sill_rest")
             self.sill_seen = True
-        if sole and "presented" in self.marks:
-            if ("shared_grip" in self.marks and not self.sill_seen) or "handoff" in self.off:
+        if self.stage == 0:
+            if opening and "sender_lift" in self.marks and clear and opened:
+                self.mark("presented")
+            if shared and opening and "presented" in self.marks and not self.sill_seen:
+                self.mark("shared_grip")
+            if sole and "presented" in self.marks:
+                if (
+                    "shared_grip" not in self.marks or self.sill_seen
+                ) and "handoff" not in self.off:
+                    self.happen("no_handoff")
+                    return self.finish("no direct vent handoff")
                 self.mark("receiver_carry")
-        if rest and {"bin_clear", "presented"} <= self.marks:
-            if "receiver_carry" not in self.marks or (self.sill_seen and "handoff" not in self.off):
+                self.stage = 1
+                self.sill_seen = False
+        elif self.stage == 1:
+            if left_free:
+                self.mark("first_clear")
+            if opening and ("first_clear" not in self.marks or opening != "scanner"):
+                self.happen("inspection_block")
+                return self.finish("wait for empty hand at bars")
+            if shared and opening and not self.sill_seen:
+                self.mark("bars_grip")
+            if back and "bars_grip" in self.marks and not self.sill_seen:
+                self.mark("return_carry")
+                self.stage = 2
+                self.happen("inspection_started", clear_port=self.free)
+        elif self.stage == 2:
+            if right_free:
+                self.mark("second_clear")
+            if opening and ("second_clear" not in self.marks or opening != self.free):
+                self.alarm = True
+                self.happen("shakedown")
+                return self.finish("cell under inspection")
+            if shared and opening and not self.sill_seen:
+                self.mark("cell_grip")
+            if sole and "cell_grip" in self.marks and not self.sill_seen:
+                self.mark("cell_carry")
+                self.stage = 3
+        if rest:
+            if self.stage != 3 or self.sill_seen or opening:
                 self.happen("no_handoff")
-                return self.finish("tray reached without a direct handoff")
+                return self.finish("incomplete relay at the tray")
             self.mark("delivered")
-            self.finish("wrench delivered by the receiving arm", True)
+            self.finish("wrench secured after three crossings", True)

@@ -1,7 +1,7 @@
 """Paired control loop and Game2Sim adapter."""
 
 from env.layout import describe as describe
-from env.layout import layout
+from env.layout import free_cell, layout
 from env.rules import Game
 
 
@@ -17,17 +17,30 @@ def build(seed, plan="interactive", rules_off=(), record=True):
         def __init__(self):
             self.sign, self.pickup, self.tray = layout(seed)
             self.seed = seed
-            self.game = Game(rules_off)
+            self.free = free_cell(seed)
+            self.game = Game(rules_off, self.sign == self.free)
             super().__init__(model(seed), self.pickup)
             self.detector = Detector(self.m, self.sign, self.tray)
             self.held = ""
             self.last = ""
             self.run_length = 0
             self.frames = 0
-            self.start = dict(initial=self.d.qpos.round(6).tolist(), vent=self.sign, tray=self.tray)
+            self.start = dict(
+                initial=self.d.qpos.round(6).tolist(),
+                vent=self.sign,
+                tray=self.tray,
+                free=self.free,
+            )
             self.rec = Recorder(plan, seed, rules_off, self) if record else None
             if self.rec:
                 self.rec.sample(self, "reset")
+
+        def delivery_offset(self):
+            x, y = self.d.xpos[self.detector.idx, :2]
+            return tuple(
+                max(-0.032, min(0.032, target - actual))
+                for target, actual in zip(self.tray, (x, y))
+            )
 
         def after_step(self, action):
             self.frames += 1
@@ -65,7 +78,7 @@ def run(plan, seed, rules_off=()):
         timed_out=game.timed_out,
         seconds=game.seconds,
         source_score=int(game.completed),
-        benchmark_score=round(game.score * 100 / 6, 2),
+        benchmark_score=round(game.score * 100 / 12, 2),
         start=arm.start,
         events=game.events,
         notes=game.reason,

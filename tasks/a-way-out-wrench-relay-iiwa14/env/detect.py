@@ -58,7 +58,24 @@ class Detector:
         opened = d.joint("shutter").qpos[0] > 0.235
         engaged = self.stable("open", opened and set(self.fingers[:2]) <= touching, 3)
         self.opened = bool(opened and (self.opened or engaged))
+
+        def at_check(site, side, held):
+            cx, cy, cz = d.site(site).xpos
+            return (
+                not held
+                and abs(cx - side * 0.335) < 0.035
+                and abs(cy + self.sign * 0.26) < 0.035
+                and abs(cz - 0.19) < 0.03
+            )
+
         return dict(
+            left_free=self.stable(
+                "left_free", at_check("tcp", -1, any(f[:2])) and b and x > 0.155, 25
+            ),
+            right_free=self.stable(
+                "right_free", at_check("B_tcp", 1, any(f[2:])) and a and x < -0.155, 25
+            ),
+            back=self.stable("back", a and not any(f[2:]) and x < -0.155 and z > 0.066, 8),
             opened=self.opened,
             clear=d.joint("slide").qpos[0] > 0.190,
             raised=self.stable("lift", a and x < -0.15 and z > 0.065, 8),

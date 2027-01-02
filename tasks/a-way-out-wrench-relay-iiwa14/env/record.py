@@ -30,6 +30,7 @@ class Recorder:
                 "B_wrist",
                 "receiver",
                 "handoff",
+                "bars",
                 "lift",
                 "delivery",
             ],

@@ -26,6 +26,7 @@ class Environment:
         return dict(
             sender=channel(0, "robot", "wrist"),
             receiver=channel(1, "receiver", "B_wrist"),
+            goal="Pass through the vent, back through the bars, then to the clear cell.",
             seconds=r.game.seconds,
             score=r.game.score,
             display=tuple(r.game.view()),

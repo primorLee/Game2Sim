@@ -25,7 +25,41 @@ def offer(off=(), lane="vent"):
     return game
 
 
+def finish(g, free="vent"):
+    feed(g, 5, left_free=True)
+    feed(g, 6, opening="scanner", shared=True)
+    feed(g, 7, back=True)
+    feed(g, 8, right_free=True)
+    feed(g, 9, opening=free, shared=True)
+    feed(g, 10, sole=True)
+    feed(g, 11, rest=True)
+
+
 class Rules(unittest.TestCase):
+    def test_early_delivery_does_not_complete(self):
+        g = offer()
+        feed(g, 3, opening="vent", shared=True)
+        feed(g, 4, sole=True)
+        feed(g, 5, rest=True)
+        self.assertFalse(g.completed)
+        self.assertIn("no_handoff", [e["event"] for e in g.events])
+
+    def test_check_must_be_empty_and_first(self):
+        g = offer()
+        feed(g, 3, opening="vent", shared=True)
+        feed(g, 4, sole=True)
+        feed(g, 5, opening="scanner", shared=True)
+        self.assertEqual(g.events[-2]["event"], "inspection_block")
+
+    def test_guarded_cell_rejected_even_without_first_scanner(self):
+        g = offer(("scanner",))
+        feed(g, 3, opening="vent", shared=True)
+        feed(g, 4, sole=True)
+        finish(g, "scanner")
+        self.assertFalse(g.completed)
+        self.assertTrue(g.alarm)
+        self.assertEqual(g.events[-2]["event"], "shakedown")
+
     def test_grille_blocks_transfer_even_with_clear_bin(self):
         g = Game()
         feed(g, 1, raised=True, opened=False)
@@ -38,9 +72,9 @@ class Rules(unittest.TestCase):
         feed(game, 3, opening="vent", shared=True)
         feed(game, 4, sole=True)
         self.assertFalse(game.over)
-        feed(game, 5, rest=True)
+        finish(game)
         self.assertTrue(game.completed)
-        self.assertEqual(game.score, 6)
+        self.assertEqual(game.score, 12)
 
     def test_sensor_ablation_changes_no_other_condition(self):
         self.assertTrue(offer(lane="scanner").alarm)
@@ -48,7 +82,7 @@ class Rules(unittest.TestCase):
         self.assertFalse(g.over)
         feed(g, 3, opening="scanner", shared=True)
         feed(g, 4, sole=True)
-        feed(g, 5, rest=True)
+        finish(g)
         self.assertTrue(g.completed)
 
     def test_deposit_alone_is_insufficient(self):
@@ -56,9 +90,9 @@ class Rules(unittest.TestCase):
             g = offer(("handoff",) if relaxed else ())
             feed(g, 3, unattended=True, opening="vent")
             feed(g, 4, sole=True)
-            feed(g, 5, rest=True)
+            finish(g)
             self.assertEqual(g.completed, relaxed)
-            self.assertEqual(g.score, 5 if relaxed else 3)
+            self.assertEqual(g.score, 11 if relaxed else 3)
             self.assertEqual(any(e["event"] == "no_handoff" for e in g.events), not relaxed)
 
     def test_no_credit_for_touch_before_offer(self):

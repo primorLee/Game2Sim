@@ -39,4 +39,9 @@ def inspect(sign, pickup, tray):
 
 
 def describe(seed):
-    return inspect(*layout(seed))
+    return dict(inspect(*layout(seed)), free_cell=free_cell(seed))
+
+
+def free_cell(seed):
+    """Vary the clear side independently of the first vent's side."""
+    return 1 if (seed // 2) % 2 else -1

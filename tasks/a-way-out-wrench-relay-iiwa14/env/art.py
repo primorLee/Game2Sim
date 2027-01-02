@@ -29,7 +29,7 @@ class Art:
             vis,
             "quality",
             offsamples="4",
-            shadowsize="3072",
+            shadowsize="2048",
             numslices="32",
             numstacks="16",
         )

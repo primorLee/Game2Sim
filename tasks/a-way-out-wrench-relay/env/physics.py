@@ -53,6 +53,17 @@ def model(seed, visual=False):
         box(w, "divider" + str(i), (0, y, 0.119), (0.012, width, 0.119))
     box(w, "sill", (0, 0, 0.026), (0.058, 0.313, 0.026))
     box(w, "lintel", (0, 0, 0.225), (0.009, 0.313, 0.016))
+    for side in (-1, 1):
+        for j, delta in enumerate((-0.094, -0.079, 0.079, 0.094)):
+            ET.SubElement(
+                w,
+                "geom",
+                type="capsule",
+                name=f"bar{side}_{j}",
+                fromto=vec((0, LANE * side + delta, 0.055, 0, LANE * side + delta, 0.214)),
+                size=".004",
+                rgba="0 0 0 0",
+            )
     b = ET.SubElement(w, "body", name="cart", pos=vec([BIN_X, sign * LANE, 0.099]))
     ET.SubElement(
         b,

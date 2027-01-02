@@ -18,7 +18,13 @@ def measure():
     force = np.zeros(6)
 
     def instrument(action):
-        if action in ("push bin", "offer", "pull through"):
+        if action in (
+            "push bin",
+            "offer",
+            "pull through",
+            "offer through bars",
+            "extract from bars",
+        ):
             capacity = push = 0.0
             for j, c in enumerate(d.contact):
                 pair = {names[c.geom1], names[c.geom2]}

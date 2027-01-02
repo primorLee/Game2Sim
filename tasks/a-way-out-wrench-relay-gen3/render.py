@@ -12,11 +12,14 @@ from PIL import Image, ImageDraw, ImageFont
 from env.camera import Camera
 
 TITLE = "Wrench relay"
-MAXIMUM = 6
+MAXIMUM = 12
 SLOW_EVENTS = {
     "bin_clear",
     "grille_open",
     "shared_grip",
+    "bars_grip",
+    "cell_grip",
+    "shakedown",
     "alarm",
     "sill_rest",
     "success",
@@ -25,15 +28,22 @@ SLOW_EVENTS = {
 
 
 def subtitle(state):
-    if state[0]:
-        return "Scanner  /  Alarm"
-    if state[1]:
-        return "Tray  /  Delivered"
-    if state[2]:
-        return "Handoff verified"
-    if state[4]:
+    alarm, done, both, clear, opened, stage, left, right, free = state
+    if alarm:
+        return "Alarm"
+    if done:
+        return "Tool secured"
+    if stage == 3:
+        return "Secure the tool"
+    if stage == 2:
+        return "Use the green port" if right else "Clear B empty"
+    if stage == 1:
+        return "Return via bars" if left else "Clear A empty"
+    if both:
+        return "First grip verified"
+    if opened:
         return "Grille open"
-    return "Bin clear" if state[3] else "Vent blocked"
+    return "Bin clear" if clear else "Vent blocked"
 
 
 def font(size, bold=False):
@@ -97,15 +107,29 @@ def render(source, output, limit=None):
                 t = frames["time"][i]
                 state = frames["view"][i]
                 last = i == len(frames["time"]) - 1
-                speed = 1 if any(-2.15 <= t - k <= 0.8 for k in key_times) else 2
+                speed = 1 if any(-2.15 <= t - k <= 0.8 for k in key_times) else 4
                 q = frames["qpos"][i]
-                picture = Image.fromarray(main.frame(q, state, "player"))
+
                 closeup = any(
                     -2.1 <= t - e["t"] <= 0.45
                     for e in meta["events"]
-                    if e["event"] == "shared_grip"
+                    if e["event"] in ("shared_grip", "bars_grip", "cell_grip")
                 )
-                inset = Image.fromarray(robot.frame(q, state, "B_wrist" if closeup else "robot"))
+                camera = "player"
+                if closeup:
+                    lane = next(
+                        e["lane"]
+                        for e in reversed(meta["events"])
+                        if e["event"] == "entered" and e["t"] <= t
+                    )
+                    camera = "action" if lane == "vent" else "bars"
+                picture = Image.fromarray(main.frame(q, state, camera))
+                left_wrist = closeup and state[5] == 1
+                inset = Image.fromarray(
+                    robot.frame(
+                        q, state, ("wrist" if left_wrist else "B_wrist") if closeup else "robot"
+                    )
+                )
                 draw = ImageDraw.Draw(picture, "RGBA")
                 draw.rounded_rectangle((20, 19, 463, 126), radius=13, fill=(9, 20, 26, 224))
                 draw.text((37, 31), TITLE, font=large, fill="white")
@@ -116,13 +140,23 @@ def render(source, output, limit=None):
                     font=small,
                     fill=accent,
                 )
-                draw.text((37, 95), "Pass the wrench without an alarm", font=label, fill="white")
+                draw.text(
+                    (37, 95), "Pass A to B, back to A, then to safety", font=label, fill="white"
+                )
                 draw.text((438, 38), model, font=small, fill=accent, anchor="ra")
+                draw.rounded_rectangle((20, 137, 463, 184), radius=10, fill=(9, 20, 26, 222))
+                for j, label_text in enumerate(("01   VENT", "02   BARS", "03   CELL")):
+                    pos = 36 + 139 * j
+                    color = "#89e3b4" if state[5] > j else (accent if state[5] == j else "#95a6ae")
+                    draw.text((pos, 149), label_text, font=small, fill=color)
+                    draw.rectangle((pos, 172, pos + 116, 175), fill=color)
                 draw.rectangle((936, 18, 1261, 228), fill=(9, 20, 26, 235))
                 picture.paste(inset, (939, 21))
                 draw.text(
                     (947, 205),
-                    "RECEIVER   /   WRIST RGB" if closeup else "SENDER   /   OVERHEAD RGB",
+                    ("A   /   WRIST RGB" if left_wrist else "B   /   WRIST RGB")
+                    if closeup
+                    else "A   /   OVERHEAD RGB",
                     font=small,
                     fill="white",
                 )

@@ -26,7 +26,7 @@ def play(job):
 if __name__ == "__main__":
     jobs = [("win", seed, ()) for seed in range(1000, 1016)]
     jobs.extend(("shortcut", seed, (RELAX,)) for seed in range(16))
-    for solo in ("sender_only", "receiver_only"):
+    for solo in ("sender_only", "receiver_only", "unchecked", "occupied_cell"):
         jobs.extend((solo, seed, ()) for seed in range(16))
     jobs.append(("nothing", 0, ()))
     with ProcessPoolExecutor(max_workers=6) as pool:
@@ -37,6 +37,10 @@ if __name__ == "__main__":
         writer.writeheader()
         writer.writerows(rows)
     for row in rows:
+        if row["plan"] == "occupied_cell":
+            assert row["note"] == "cell under inspection", row
+        if row["plan"] == "unchecked":
+            assert row["note"] == "wait for empty hand at bars", row
         if row["completed"] != (row["plan"] in ("win", "shortcut")):
             raise RuntimeError(row)
     print(f"Passed {len(rows)} additional checks")

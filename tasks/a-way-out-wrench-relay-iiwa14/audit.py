@@ -23,7 +23,7 @@ def verify(row, folder):
     assert np.all(np.diff([e["t"] for e in events]) >= 0)
     assert int(row["completed"]) == int(row["source_score"]) == int(ok)
     assert row["timed_out"] == "0" and events[-1]["t"] == float(row["seconds"])
-    assert round(events[-1]["score"] * 100 / 6, 2) == float(row["benchmark_score"])
+    assert round(events[-1]["score"] * 100 / 12, 2) == float(row["benchmark_score"])
     assert row["prohibited_action"] == ("no_handoff" if condition == "shortcut" else "")
     with np.load(path, allow_pickle=False) as f:
         meta = json.loads(str(f["meta"]))
@@ -33,7 +33,7 @@ def verify(row, folder):
         t = f["time"]
         assert np.all(np.diff(t) > 0) and np.max(np.diff(t)) <= 0.05001
         assert abs(t[-1] - events[-1]["t"]) < 0.00001
-        for key, width in (("qpos", 27), ("qvel", 26), ("ctrl", 16), ("view", 5)):
+        for key, width in (("qpos", 27), ("qvel", 26), ("ctrl", 16), ("view", 9)):
             assert f[key].shape == (len(t), width) and np.isfinite(f[key]).all()
         assert len(t) == len(f["held"]) == len(f["score"]) == len(f["action"])
         assert np.all(np.diff(f["score"]) >= 0) and f["score"][-1] == events[-1]["score"]
@@ -68,9 +68,27 @@ def verify(row, folder):
                 "presented",
                 "shared_grip",
                 "receiver_carry",
+                "first_clear",
+                "bars_grip",
+                "return_carry",
+                "second_clear",
+                "cell_grip",
+                "cell_carry",
                 "delivered",
             ]
             assert [name for name in names if name in marks] == marks
+            assert sum(n == "entered" for n in names) == 3
+            for mark in ("shared_grip", "bars_grip", "cell_grip"):
+                at = events[names.index(mark)]["t"]
+                around = [c for c, sec in zip(contacts, t) if abs(sec - at) < 0.18]
+                assert sum(required <= c and ("shank", "sill") not in c for c in around) >= 2
+            assert (
+                names.index("first_clear") < names.index("bars_grip") < names.index("second_clear")
+            )
+            assert (
+                events[names.index("inspection_started")]["clear_port"]
+                == [e["lane"] for e in events if e["event"] == "entered"][-1]
+            )
             assert longest >= 3 and ("shank", "tray") in contacts[-1]
             assert not any("finger" in a or "finger" in b for a, b in contacts[-1])
             assert events[names.index("entered")]["lane"] == ("scanner" if suffix else "vent")
@@ -78,7 +96,7 @@ def verify(row, folder):
             assert "alarm" in names and f["view"][-1, 0] and not longest
         else:
             assert "sill_rest" in names and "no_handoff" in names and not longest
-            assert ("shank", "sill") in pairs and ("shank", "tray") in contacts[-1]
+            assert ("shank", "sill") in pairs and "receiver_carry" not in names
         return (
             longest,
             float(np.abs(f["qvel"][:, [0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15]]).max()),

@@ -264,6 +264,51 @@ def dress(root, sign, tray):
     bench(a)
     portal(a, sign, tray)
     wrench(a)
+    # Painted check stations, a three-step annunciator and barred apertures.
+    for i, side in enumerate((-1, 1)):
+        x, y = side * 0.335, -sign * 0.26
+        a.block((x, y, 0.00045), (0.059, 0.052, 0.00048), "iron")
+        for s in (-1, 1):
+            a.block((x + 0.054 * s, y, 0.0013), (0.003, 0.05, 0.0004), "brass")
+            a.block((x, y + 0.047 * s, 0.0013), (0.055, 0.003, 0.0004), "brass")
+        a.cyl((x, y, 0.002), 0.034, 0.0007, "steel", name=f"check{i}")
+        a.block((x, y - 0.005, 0.003), (0.011, 0.011, 0.0005), "iron")
+        for j in range(4):
+            a.block(
+                (x - 0.009 + j * 0.006, y + 0.011, 0.003),
+                (0.002, 0.008 - 0.001 * abs(j - 1), 0.0005),
+                "iron",
+            )
+        a.block((x - 0.014, y - 0.002, 0.003), (0.003, 0.007, 0.0005), "iron", euler="0 0 .45")
+    for side in (-1, 1):
+        for delta in (-0.094, -0.079, 0.079, 0.094):
+            y = LANE * side + delta
+            a.line((0, y, 0.055), (0, y, 0.214), 0.004, "steel")
+            for z in (0.061, 0.205):
+                a.cyl((0, y, z), 0.006, 0.005, "brass")
+    for y in (-0.319, 0.319):
+        a.block((0, y, 0.132), (0.016, 0.008, 0.115), "iron")
+        for n in range(3):
+            a.cyl(
+                (0, y, 0.078 + n * 0.052),
+                0.012,
+                0.009,
+                "amber",
+                name="lamp%d_%d" % (int(y > 0), n),
+                euler="1.5708 0 0",
+            )
+    # Rear fixed security gate and an amber inspection beacon.
+    for x in (-0.31, 0.36):
+        a.line((x, 0.79, -0.78), (x, 0.79, 1.12), 0.023, "iron")
+    for j in range(10):
+        x = -0.273 + j * 0.066
+        a.line((x, 0.79, -0.74), (x, 0.79, 1.10), 0.010, "steel")
+    for z in (0.016, 0.47, 0.96):
+        a.block((0.02, 0.79, z), (0.35, 0.025, 0.018), "iron")
+    a.cyl((0.07, 0.78, 0.56), 0.057, 0.018, "iron")
+    a.cyl((0.07, 0.78, 0.605), 0.038, 0.035, "amber", name="beacon")
+    a.oval((0.07, 0.78, 0.64), (0.038, 0.038, 0.018), "brass")
+
     a.light(
         "workshop",
         (-0.86, 0.87, 1.55),
@@ -299,12 +344,32 @@ def dress(root, sign, tray):
     a.camera("handoff", (-0.139, sign * 0.727, 0.281), (0, sign * LANE, 0.132), 34)
     a.camera("lift", (-0.69, -0.57, 0.58), (-0.21, 0.02, 0.12), 38)
     a.camera("delivery", (0.51, -0.65, 0.56), (0.279, 0, 0.068), 38)
+    a.camera("bars", (0.036, -sign * 0.724, 0.492), (0, -sign * LANE, 0.130), 32)
     return a.files
 
 
 def update(m, view):
-    alarm, done, both, _cleared, opened = view
-    m.geom("gate_strip").matid[0] = m.mat("red" if alarm else "amber").id
-    m.geom("vent_strip").matid[0] = m.mat("ok" if both else ("aqua" if opened else "steel")).id
+    alarm, done, both, _cleared, opened, stage, left, right, free = view
+    gate = "amber"
+    vent = "aqua" if opened else "steel"
+    if stage == 1:
+        gate, vent = ("aqua" if left else "amber"), "steel"
+    elif stage == 2:
+        gate, vent = ("red", "ok") if free else ("ok", "red")
+    elif stage == 3:
+        gate = vent = "ok"
+    if alarm:
+        gate = vent = "red"
+
+    def color(name, c):
+        m.geom(name).matid[0] = m.mat(c).id
+
+    color("beacon", "red" if alarm else ("ok" if done else "amber"))
+    color("gate_strip", gate)
+    color("vent_strip", vent)
+    for i in range(2):
+        color(f"check{i}", "ok" if (left, right)[i] else ("amber" if stage == i + 1 else "steel"))
+        for j in range(3):
+            color(f"lamp{i}_{j}", "ok" if stage > j else ("amber" if stage == j else "iron"))
     for k in (-1, 1):
-        m.geom("pad" + str(k)).matid[0] = m.mat("ok" if done else "aqua").id
+        color("pad" + str(k), "ok" if done else ("aqua" if stage == 3 else "steel"))
