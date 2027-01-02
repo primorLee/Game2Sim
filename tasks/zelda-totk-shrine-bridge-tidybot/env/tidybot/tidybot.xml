@@ -1,0 +1,253 @@
+<mujoco model="tidybot">
+  <compiler angle="radian" />
+  <option integrator="implicitfast" />
+  <option cone="elliptic" impratio="10" />
+  <default>
+    <default class="tb_base">
+      <geom mass="0" />
+      <default class="tb_base_visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="tb_base_collision">
+        <geom type="mesh" group="3" />
+      </default>
+    </default>
+    <default class="tb_gen3">
+      <default class="tb_gen3_visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" rgba="0.75294 0.75294 0.75294 1" />
+      </default>
+      <default class="tb_gen3_collision">
+        <geom type="mesh" group="3" />
+      </default>
+      <default class="tb_large_actuator">
+        <position kp="2000" kv="100" forcerange="-105 105" />
+      </default>
+      <default class="tb_small_actuator">
+        <position kp="500" kv="50" forcerange="-52 52" />
+      </default>
+    </default>
+    <default class="tb_2f85">
+      <mesh scale="0.001 0.001 0.001" />
+      <general biastype="affine" />
+      <joint axis="1 0 0" />
+      <default class="tb_driver">
+        <joint range="0 0.8" armature="0.005" damping="0.1" solimplimit="0.95 0.99 0.001" solreflimit="0.005 1" />
+      </default>
+      <default class="tb_follower">
+        <joint range="-0.872664 0.872664" armature="0.001" pos="0 -0.018 0.0065" solimplimit="0.95 0.99 0.001" solreflimit="0.005 1" />
+      </default>
+      <default class="tb_spring_link">
+        <joint range="-0.29670597283 0.8" armature="0.001" stiffness="0.05" springref="2.62" damping="0.00125" />
+      </default>
+      <default class="tb_coupler">
+        <joint range="-1.57 0" armature="0.001" solimplimit="0.95 0.99 0.001" solreflimit="0.005 1" />
+      </default>
+      <default class="tb_2f85_visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="tb_2f85_collision">
+        <geom type="mesh" group="3" />
+        <default class="tb_pad_box1">
+          <geom mass="0" type="box" pos="0 -0.0026 0.028125" size="0.011 0.004 0.009375" friction="1.2 0.02 0.005" solimp="0.95 0.99 0.001" solref="0.004 1" priority="1" rgba="0.55 0.55 0.55 1" />
+        </default>
+        <default class="tb_pad_box2">
+          <geom mass="0" type="box" pos="0 -0.0026 0.009375" size="0.011 0.004 0.009375" friction="1.1 0.02 0.005" solimp="0.95 0.99 0.001" solref="0.004 1" priority="1" rgba="0.45 0.45 0.45 1" />
+        </default>
+      </default>
+    </default>
+    <site size="0.001" rgba="0.5 0.5 0.5 0.3" group="4" />
+  </default>
+  <asset>
+    <material name="tb_black" rgba="0.11372549 0.11372549 0.10196078 1" />
+    <material name="tb_gray" rgba="0.62745098 0.65098039 0.64705882 1" />
+    <material name="tb_dark_gray" rgba="0.35294118 0.37647059 0.37254902 1" />
+    <mesh file="tb_base_bumper.stl" name="tb_bumper" />
+    <mesh file="tb_base_bottom_plate.stl" name="tb_bottom_plate" />
+    <mesh file="tb_base_body.stl" name="tb_body" />
+    <mesh file="tb_base_top_plate.stl" name="tb_top_plate" />
+    <mesh file="tb_base_arm_plate.stl" name="tb_arm_plate" />
+    <mesh name="tb_gen3_base_link" file="tb_gen3_base_link.stl" />
+    <mesh name="tb_shoulder_link" file="tb_gen3_shoulder_link.stl" />
+    <mesh name="tb_half_arm_1_link" file="tb_gen3_half_arm_1_link.stl" />
+    <mesh name="tb_half_arm_2_link" file="tb_gen3_half_arm_2_link.stl" />
+    <mesh name="tb_forearm_link" file="tb_gen3_forearm_link.stl" />
+    <mesh name="tb_spherical_wrist_1_link" file="tb_gen3_spherical_wrist_1_link.stl" />
+    <mesh name="tb_spherical_wrist_2_link" file="tb_gen3_spherical_wrist_2_link.stl" />
+    <mesh name="tb_bracelet_with_vision_link" file="tb_gen3_bracelet_with_vision_link.stl" />
+    <material name="tb_metal" rgba="0.58 0.58 0.58 1" />
+    <material name="tb_silicone" rgba="0.1882 0.1882 0.1882 1" />
+    <material name="tb_2f85_gray" rgba="0.4627 0.4627 0.4627 1" />
+    <material name="tb_2f85_black" rgba="0.149 0.149 0.149 1" />
+    <mesh class="tb_2f85" file="tb_2f85_base.stl" name="tb_base" />
+    <mesh class="tb_2f85" file="tb_2f85_driver.stl" name="tb_driver" />
+    <mesh class="tb_2f85" file="tb_2f85_coupler.stl" name="tb_coupler" />
+    <mesh class="tb_2f85" file="tb_2f85_follower.stl" name="tb_follower" />
+    <mesh class="tb_2f85" file="tb_2f85_pad.stl" name="tb_pad" />
+    <mesh class="tb_2f85" file="tb_2f85_silicone_pad.stl" name="tb_silicone_pad" />
+    <mesh class="tb_2f85" file="tb_2f85_spring_link.stl" name="tb_spring_link" />
+  </asset>
+  <worldbody>
+    <body name="tb_base_link">
+      <geom class="tb_base_visual" mesh="tb_bumper" material="tb_black" />
+      <geom class="tb_base_visual" mesh="tb_bottom_plate" material="tb_dark_gray" />
+      <geom class="tb_base_visual" mesh="tb_body" material="tb_gray" mass="60" />
+      <geom class="tb_base_visual" mesh="tb_top_plate" material="tb_dark_gray" />
+      <geom class="tb_base_visual" mesh="tb_arm_plate" material="tb_gray" />
+      <geom class="tb_base_collision" mesh="tb_bumper" />
+      <geom class="tb_base_collision" mesh="tb_bottom_plate" />
+      <geom class="tb_base_collision" mesh="tb_body" />
+      <geom class="tb_base_collision" mesh="tb_top_plate" />
+      <geom class="tb_base_collision" mesh="tb_arm_plate" />
+      <camera name="tb_base_cam" pos="0.2525 0 0.335" euler="0 -0.7853981634 -1.5707963268" fovy="52.23384539951277" resolution="640 360" />
+      <body name="tb_gen3_base_link" pos="0 0 0.335" quat="1 0 0 0">
+        <inertial pos="-0.000648 -0.000166 0.084487" quat="0.999294 0.00139618 -0.0118387 0.035636" mass="1.697" diaginertia="0.00462407 0.00449437 0.00207755" />
+        <geom class="tb_gen3_visual" mesh="tb_gen3_base_link" />
+        <geom class="tb_gen3_collision" mesh="tb_gen3_base_link" />
+        <body name="tb_shoulder_link" pos="0 0 0.15643" quat="0 1 0 0">
+          <inertial pos="-2.3e-05 -0.010364 -0.07336" quat="0.707051 0.0451246 -0.0453544 0.704263" mass="1.3773" diaginertia="0.00488868 0.00457 0.00135132" />
+          <joint name="tb_joint_1" />
+          <geom class="tb_gen3_visual" mesh="tb_shoulder_link" />
+          <geom class="tb_gen3_collision" mesh="tb_shoulder_link" />
+          <body name="tb_half_arm_1_link" pos="0 0.005375 -0.12838" quat="1 1 0 0">
+            <inertial pos="-4.4e-05 -0.09958 -0.013278" quat="0.482348 0.516286 -0.516862 0.483366" mass="1.1636" diaginertia="0.0113017 0.011088 0.00102532" />
+            <joint name="tb_joint_2" range="-2.24 2.24" />
+            <geom class="tb_gen3_visual" mesh="tb_half_arm_1_link" />
+            <geom class="tb_gen3_collision" mesh="tb_half_arm_1_link" />
+            <body name="tb_half_arm_2_link" pos="0 -0.21038 -0.006375" quat="1 -1 0 0">
+              <inertial pos="-4.4e-05 -0.006641 -0.117892" quat="0.706144 0.0213722 -0.0209128 0.707437" mass="1.1636" diaginertia="0.0111633 0.010932 0.00100671" />
+              <joint name="tb_joint_3" />
+              <geom class="tb_gen3_visual" mesh="tb_half_arm_2_link" />
+              <geom class="tb_gen3_collision" mesh="tb_half_arm_2_link" />
+              <body name="tb_forearm_link" pos="0 0.006375 -0.21038" quat="1 1 0 0">
+                <inertial pos="-1.8e-05 -0.075478 -0.015006" quat="0.483678 0.515961 -0.515859 0.483455" mass="0.9302" diaginertia="0.00834839 0.008147 0.000598606" />
+                <joint name="tb_joint_4" range="-2.57 2.57" />
+                <geom class="tb_gen3_visual" mesh="tb_forearm_link" />
+                <geom class="tb_gen3_collision" mesh="tb_forearm_link" />
+                <body name="tb_spherical_wrist_1_link" pos="0 -0.20843 -0.006375" quat="1 -1 0 0">
+                  <inertial pos="1e-06 -0.009432 -0.063883" quat="0.703558 0.0707492 -0.0707492 0.703558" mass="0.6781" diaginertia="0.00165901 0.001596 0.000346988" />
+                  <joint name="tb_joint_5" />
+                  <geom class="tb_gen3_visual" mesh="tb_spherical_wrist_1_link" />
+                  <geom class="tb_gen3_collision" mesh="tb_spherical_wrist_1_link" />
+                  <body name="tb_spherical_wrist_2_link" pos="0 0.00017505 -0.10593" quat="1 1 0 0">
+                    <inertial pos="1e-06 -0.045483 -0.00965" quat="0.44426 0.550121 -0.550121 0.44426" mass="0.6781" diaginertia="0.00170087 0.001641 0.00035013" />
+                    <joint name="tb_joint_6" range="-2.09 2.09" />
+                    <geom class="tb_gen3_visual" mesh="tb_spherical_wrist_2_link" />
+                    <geom class="tb_gen3_collision" mesh="tb_spherical_wrist_2_link" />
+                    <body name="tb_bracelet_link" pos="0 -0.10593 -0.00017505" quat="1 -1 0 0">
+                      <inertial pos="0.000281 0.011402 -0.029798" quat="0.394358 0.596779 -0.577293 0.393789" mass="0.5" diaginertia="0.000657336 0.000587019 0.000320645" />
+                      <joint name="tb_joint_7" />
+                      <geom class="tb_gen3_visual" mesh="tb_bracelet_with_vision_link" />
+                      <geom class="tb_gen3_collision" mesh="tb_bracelet_with_vision_link" />
+                      <body name="tb_base" pos="0 0 -0.06149039" quat="0 -1 1 0" childclass="tb_2f85">
+                        <inertial mass="0.777441" pos="0 -2.70394e-05 0.0354675" quat="1 -0.00152849 0 0" diaginertia="0.000260285 0.000225381 0.000152708" />
+                        <geom class="tb_2f85_visual" mesh="tb_base" material="tb_2f85_black" />
+                        <geom class="tb_2f85_collision" mesh="tb_base" />
+                        <body name="tb_right_driver" pos="0 0.0306011 0.054904">
+                          <inertial mass="0.00899563" pos="2.96931e-12 0.0177547 0.00107314" quat="0.681301 0.732003 0 0" diaginertia="1.72352e-06 1.60906e-06 3.22006e-07" />
+                          <joint name="tb_right_driver_joint" class="tb_driver" />
+                          <geom class="tb_2f85_visual" mesh="tb_driver" material="tb_2f85_gray" />
+                          <geom class="tb_2f85_collision" mesh="tb_driver" />
+                          <body name="tb_right_coupler" pos="0 0.0315 -0.0041">
+                            <inertial mass="0.0140974" pos="0 0.00301209 0.0232175" quat="0.705636 -0.0455904 0.0455904 0.705636" diaginertia="4.16206e-06 3.52216e-06 8.88131e-07" />
+                            <joint name="tb_right_coupler_joint" class="tb_coupler" />
+                            <geom class="tb_2f85_visual" mesh="tb_coupler" material="tb_2f85_black" />
+                            <geom class="tb_2f85_collision" mesh="tb_coupler" />
+                          </body>
+                        </body>
+                        <body name="tb_right_spring_link" pos="0 0.0132 0.0609">
+                          <inertial mass="0.0221642" pos="-8.65005e-09 0.0181624 0.0212658" quat="0.663403 -0.244737 0.244737 0.663403" diaginertia="8.96853e-06 6.71733e-06 2.63931e-06" />
+                          <joint name="tb_right_spring_link_joint" class="tb_spring_link" />
+                          <geom class="tb_2f85_visual" mesh="tb_spring_link" material="tb_2f85_black" />
+                          <geom class="tb_2f85_collision" mesh="tb_spring_link" />
+                          <body name="tb_right_follower" pos="0 0.055 0.0375">
+                            <inertial mass="0.0125222" pos="0 -0.011046 0.0124786" quat="1 0.1664 0 0" diaginertia="2.67415e-06 2.4559e-06 6.02031e-07" />
+                            <joint name="tb_right_follower_joint" class="tb_follower" />
+                            <geom class="tb_2f85_visual" mesh="tb_follower" material="tb_2f85_black" />
+                            <geom class="tb_2f85_collision" mesh="tb_follower" />
+                            <body name="tb_right_pad" pos="0 -0.0189 0.01352">
+                              <geom class="tb_pad_box1" name="tb_right_pad1" />
+                              <geom class="tb_pad_box2" name="tb_right_pad2" />
+                              <inertial mass="0.0035" pos="0 -0.0025 0.0185" quat="0.707107 0 0 0.707107" diaginertia="4.73958e-07 3.64583e-07 1.23958e-07" />
+                              <geom class="tb_2f85_visual" mesh="tb_pad" />
+                              <body name="tb_right_silicone_pad">
+                                <geom class="tb_2f85_visual" mesh="tb_silicone_pad" material="tb_2f85_black" />
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                        <body name="tb_left_driver" pos="0 -0.0306011 0.054904" quat="0 0 0 1">
+                          <inertial mass="0.00899563" pos="0 0.0177547 0.00107314" quat="0.681301 0.732003 0 0" diaginertia="1.72352e-06 1.60906e-06 3.22006e-07" />
+                          <joint name="tb_left_driver_joint" class="tb_driver" />
+                          <geom class="tb_2f85_visual" mesh="tb_driver" material="tb_2f85_gray" />
+                          <geom class="tb_2f85_collision" mesh="tb_driver" />
+                          <body name="tb_left_coupler" pos="0 0.0315 -0.0041">
+                            <inertial mass="0.0140974" pos="0 0.00301209 0.0232175" quat="0.705636 -0.0455904 0.0455904 0.705636" diaginertia="4.16206e-06 3.52216e-06 8.88131e-07" />
+                            <joint name="tb_left_coupler_joint" class="tb_coupler" />
+                            <geom class="tb_2f85_visual" mesh="tb_coupler" material="tb_2f85_black" />
+                            <geom class="tb_2f85_collision" mesh="tb_coupler" />
+                          </body>
+                        </body>
+                        <body name="tb_left_spring_link" pos="0 -0.0132 0.0609" quat="0 0 0 1">
+                          <inertial mass="0.0221642" pos="-8.65005e-09 0.0181624 0.0212658" quat="0.663403 -0.244737 0.244737 0.663403" diaginertia="8.96853e-06 6.71733e-06 2.63931e-06" />
+                          <joint name="tb_left_spring_link_joint" class="tb_spring_link" />
+                          <geom class="tb_2f85_visual" mesh="tb_spring_link" material="tb_2f85_black" />
+                          <geom class="tb_2f85_collision" mesh="tb_spring_link" />
+                          <body name="tb_left_follower" pos="0 0.055 0.0375">
+                            <inertial mass="0.0125222" pos="0 -0.011046 0.0124786" quat="1 0.1664 0 0" diaginertia="2.67415e-06 2.4559e-06 6.02031e-07" />
+                            <joint name="tb_left_follower_joint" class="tb_follower" />
+                            <geom class="tb_2f85_visual" mesh="tb_follower" material="tb_2f85_black" />
+                            <geom class="tb_2f85_collision" mesh="tb_follower" />
+                            <body name="tb_left_pad" pos="0 -0.0189 0.01352">
+                              <geom class="tb_pad_box1" name="tb_left_pad1" />
+                              <geom class="tb_pad_box2" name="tb_left_pad2" />
+                              <inertial mass="0.0035" pos="0 -0.0025 0.0185" quat="1 0 0 1" diaginertia="4.73958e-07 3.64583e-07 1.23958e-07" />
+                              <geom class="tb_2f85_visual" mesh="tb_pad" />
+                              <body name="tb_left_silicone_pad">
+                                <geom class="tb_2f85_visual" mesh="tb_silicone_pad" material="tb_2f85_black" />
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                      <camera name="wrist_cam" pos="0 -0.05639 -0.058475" quat="0 0 0 1" fovy="41.83792730009236" resolution="640 480" />
+                      <site name="grip_site" pos="0 0 -0.205" quat="0 1 0 0" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="tb_base" body2="tb_left_driver" />
+    <exclude body1="tb_base" body2="tb_right_driver" />
+    <exclude body1="tb_base" body2="tb_left_spring_link" />
+    <exclude body1="tb_base" body2="tb_right_spring_link" />
+    <exclude body1="tb_right_coupler" body2="tb_right_follower" />
+    <exclude body1="tb_left_coupler" body2="tb_left_follower" />
+  </contact>
+  <tendon>
+    <fixed name="tb_split">
+      <joint joint="tb_right_driver_joint" coef="0.5" />
+      <joint joint="tb_left_driver_joint" coef="0.5" />
+    </fixed>
+  </tendon>
+  <equality>
+    <connect anchor="0 0 0" body1="tb_right_follower" body2="tb_right_coupler" solimp="0.95 0.99 0.001" solref="0.005 1" />
+    <connect anchor="0 0 0" body1="tb_left_follower" body2="tb_left_coupler" solimp="0.95 0.99 0.001" solref="0.005 1" />
+    <joint joint1="tb_right_driver_joint" joint2="tb_left_driver_joint" polycoef="0 1 0 0 0" solimp="0.95 0.99 0.001" solref="0.005 1" />
+  </equality>
+  <actuator>
+    <position class="tb_large_actuator" name="tb_joint_1" joint="tb_joint_1" />
+    <position class="tb_large_actuator" name="tb_joint_2" joint="tb_joint_2" ctrlrange="-2.2497294058206907 2.2497294058206907" />
+    <position class="tb_large_actuator" name="tb_joint_3" joint="tb_joint_3" />
+    <position class="tb_large_actuator" name="tb_joint_4" joint="tb_joint_4" ctrlrange="-2.5795966344476193 2.5795966344476193" />
+    <position class="tb_small_actuator" name="tb_joint_5" joint="tb_joint_5" />
+    <position class="tb_small_actuator" name="tb_joint_6" joint="tb_joint_6" ctrlrange="-2.0996310901491784 2.0996310901491784" />
+    <position class="tb_small_actuator" name="tb_joint_7" joint="tb_joint_7" />
+    <general class="tb_2f85" name="tb_fingers_actuator" tendon="tb_split" forcerange="-20 20" ctrlrange="0 255" gainprm="1.254902 0 0" biasprm="0 -400 -20" />
+  </actuator>
+</mujoco>
