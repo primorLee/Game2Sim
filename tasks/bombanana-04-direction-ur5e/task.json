@@ -1,0 +1,44 @@
+{
+  "id": "bombanana-04-direction-ur5e",
+  "game": "BOMBANANA!",
+  "part": "Original campaign level 4: a cooperative field-service console",
+  "ability": "Cooperation",
+  "robot": {
+    "base": "fixed",
+    "hand": "gripper",
+    "robots": 3,
+    "model": "Universal Robots UR5e + Robotiq 2F-85"
+  },
+  "arm_model": "ur5e",
+  "simulator": "MuJoCo 4.0.1",
+  "trial": "env.trial:run",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "plans": {
+    "win": "win",
+    "lose": "lose",
+    "shortcut": "shortcut"
+  },
+  "tested_rule": "slider_drift",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "unlicensed_input"
+  ],
+  "on_github": null
+}

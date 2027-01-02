@@ -1,0 +1,155 @@
+def play_luna(team):
+    from env.player import Pad
+
+    p = Pad(team)
+
+    def a_service():
+        if not p.busy() and p.meter() >= 1:
+            p.service(background=True)
+
+    page = None
+    for _ in range(12):
+        page = p.page()
+        if page is not None:
+            break
+        page = p.page(clear=True)
+        if page is not None:
+            break
+
+    manual_color = page["manual_color"]
+    manual_dir = page["manual_dir"]
+
+    layout = None
+    colors = None
+    for _ in range(6):
+        p.warnings()
+        p.look("panel")
+        caps = p.caps()
+        if caps is not None:
+            layout, colors = caps
+            break
+        p.wait(0.2)
+
+    for _ in range(3):
+        p.send("B", "layout", layout)
+
+    p.open()
+    a_service()
+
+    received_layout = None
+    for _ in range(8):
+        received_layout = p.hear("A", "layout")
+        if received_layout is not None:
+            break
+        p.wait(0.1)
+
+    if received_layout is not None:
+        p.mount(received_layout)
+    else:
+        p.mount(layout)
+
+    for slot_index in range(4):
+        color = colors[slot_index]
+
+        for _ in range(3):
+            p.send("B", "cap", color)
+
+        received_color = None
+        for _ in range(8):
+            received_color = p.hear("C", "cap")
+            if received_color is not None:
+                break
+            p.wait(0.1)
+
+        if received_color is None:
+            received_color = color
+
+        direction = manual_color[received_color]
+
+        p.look("signal")
+        p.show(direction)
+
+        seen = None
+        for _ in range(3):
+            seen = p.seen()
+            if seen == direction:
+                break
+            p.send("B", "repeat", "again")
+            repeat_seen = False
+            for _ in range(4):
+                repeat = p.hear("C", "repeat")
+                if repeat is not None:
+                    repeat_seen = True
+                    break
+                p.wait(0.1)
+            if repeat_seen:
+                p.show(direction)
+
+        for _ in range(4):
+            p.send("B", "slot", str(slot_index + 1))
+            p.send("B", "move", direction)
+
+            if p.status()["colors"] >= slot_index + 1:
+                break
+
+            slot = p.hear("A", "slot")
+            move = p.hear("A", "move")
+            if slot is not None and move is not None:
+                if int(slot) == slot_index + 1 and p.status()["colors"] == slot_index:
+                    a_service()
+                    p.slide(int(slot), move)
+                    a_service()
+                    break
+            p.wait(0.1)
+
+    for direction_index in range(4):
+        digit = None
+        for _ in range(3):
+            digit = p.probe()
+            if digit is not None:
+                break
+
+        p.park()
+
+        for _ in range(4):
+            p.send("A", "code", digit)
+
+        lamp = None
+        for _ in range(5):
+            p.look("panel")
+            lamp = p.lamp()
+            if lamp is not None:
+                break
+            p.wait(0.1)
+
+        for _ in range(4):
+            p.send("B", "lamp", lamp)
+
+        code = None
+        lamp_word = None
+        for _ in range(10):
+            if code is None:
+                code = p.hear("C", "code")
+            if lamp_word is None:
+                lamp_word = p.hear("C", "lamp")
+            if code is not None and lamp_word is not None:
+                break
+            p.wait(0.1)
+
+        if code is None:
+            code = digit
+        if lamp_word is None:
+            lamp_word = lamp
+
+        answer = manual_dir[code][lamp_word]
+        for _ in range(4):
+            p.send("C", "ack", answer)
+
+        for _ in range(8):
+            ack = p.hear("A", "ack")
+            if ack is not None:
+                a_service()
+                p.press(ack)
+                a_service()
+                break
+            p.wait(0.1)

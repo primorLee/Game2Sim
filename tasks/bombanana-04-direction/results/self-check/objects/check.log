@@ -1,0 +1,1071 @@
+MuJoCo 4.0.1
+panda geoms 1382 visible+mask, visible only, hidden+mask, neither [756, 304, 322, 0] flex, mocap, equality 0 0 3
+  shape types {'box': 647, 'cylinder': 131, 'capsule': 65, 'sphere': 10, 'mesh': 529}
+  visible/contact-enabled, visible/disabled, hidden/enabled, hidden/disabled [758, 302, 322, 0]
+  equality mjEQ_CONNECT wire0_5 cover
+  equality mjEQ_CONNECT wire1_5 cover
+  equality mjEQ_CONNECT wire2_5 cover
+  exclude cover wire0_5
+  exclude cover wire1_5
+  exclude cover wire2_5
+  exclude lamp_head lamp_housing
+  exclude radio_head radio_housing
+  exclude A_base A_link1
+  exclude B_base B_link1
+  exclude C_base C_link1
+  subtree kg cover 0.5605
+  subtree kg wire0_0 0.0075
+  subtree kg curtain_0_0 0.08450032
+  closed-lid drift at 1.6 N, m 0.17018559374105985
+  travel 1.5 s, joint, N or Nm (servo for pins), target, measured SI, body kg
+  slot0 1.1 0.036 0.0361204 0.064
+  slot1 1.1 0.036 0.0361204 0.064
+  slot2 1.1 0.036 0.0361204 0.064
+  slot3 1.1 0.036 0.0361204 0.064
+  drift 1.6 0.17 0.1701846 0.075
+  van_bench_drawer_0 6 0.142 0.1420439 1.230594
+  van_bench_drawer_1 6 0.142 0.1420439 1.230594
+  van_bench_drawer_2 6 0.142 0.1420439 1.230594
+  van_locker_0 6 0.233 0.2331494 1.741
+  van_locker_1 6 0.233 0.2331494 1.741
+  van_locker_2 6 0.233 0.2331494 1.741
+  van_locker_3 6 0.233 0.2331494 1.741
+  van_locker_4 6 0.233 0.2331494 1.741
+  van_rack_drawer_0 6 0.145 0.1450342 1.582764
+  van_rack_drawer_1 6 0.145 0.1450342 1.582764
+  van_rack_drawer_2 6 0.145 0.1450342 1.582764
+  van_tuner_0 0.039 2.6 2.61013 0.0481
+  van_tuner_1 0.039 2.6 2.61013 0.0481
+  key_up 5 0.009 0.009141399 0.062
+  key_down 5 0.009 0.009111205 0.062
+  key_left 5 0.009 0.009095774 0.062
+  key_right 5 0.009 0.009192555 0.062
+  lamp_trip 1.4 0.018 0.01803997 0.031
+  radio_trip 1.4 0.018 0.01803997 0.031
+  dot_stroke0 servo 0.0068 0.0068 0.006
+  dot_stroke1 servo 0.0068 0.0068 0.006
+  dot_stroke2 servo 0.0068 0.0068 0.006
+  dot_stroke3 servo 0.0068 0.0068 0.006
+  dot_stroke4 servo 0.0068 0.0068 0.006
+  dot_stroke5 servo 0.0068 0.0068 0.006
+  travel contacts []
+  travel 1.5 s, joint, N or Nm (servo for pins), target, measured SI, body kg
+  slot0 -1.1 -0.036 -0.0361204 0.064
+  slot1 -1.1 -0.036 -0.0361204 0.064
+  slot2 -1.1 -0.036 -0.0361204 0.064
+  slot3 -1.1 -0.036 -0.0361204 0.064
+  drift -1.6 0 -0.0001845742 0.075
+  van_bench_drawer_0 -6 0 -4.389954e-05 1.230594
+  van_bench_drawer_1 -6 0 -4.389954e-05 1.230594
+  van_bench_drawer_2 -6 0 -4.389954e-05 1.230594
+  van_locker_0 -6 0 -0.0001494425 1.741
+  van_locker_1 -6 0 -0.0001494425 1.741
+  van_locker_2 -6 0 -0.0001494425 1.741
+  van_locker_3 -6 0 -0.0001494425 1.741
+  van_locker_4 -6 0 -0.0001494425 1.741
+  van_rack_drawer_0 -6 0 -3.416351e-05 1.582764
+  van_rack_drawer_1 -6 0 -3.416351e-05 1.582764
+  van_rack_drawer_2 -6 0 -3.416351e-05 1.582764
+  van_tuner_0 -0.039 -2.6 -2.61013 0.0481
+  van_tuner_1 -0.039 -2.6 -2.61013 0.0481
+  key_up 0.0 0 4.511012e-14 0.062
+  key_down 0.0 0 1.504023e-14 0.062
+  key_left 0.0 0 3.704688e-14 0.062
+  key_right 0.0 0 2.974907e-16 0.062
+  lamp_trip 0.0 0 2.550938e-14 0.031
+  radio_trip 0.0 0 2.550938e-14 0.031
+  dot_stroke0 servo 0 -5.090171e-60 0.006
+  dot_stroke1 servo 0 -1.010163e-59 0.006
+  dot_stroke2 servo 0 7.859208e-60 0.006
+  dot_stroke3 servo 0 -5.15451e-60 0.006
+  dot_stroke4 servo 0 7.001052e-60 0.006
+  dot_stroke5 servo 0 1.82955e-61 0.006
+  travel contacts []
+  wire mid-z in cover mm / pinch mm / curtain hinge 3 rad
+  sign 0 -30.98659 -30.98659 -30.98659 0.07170899 0.07279938 0.05851716 0 0 -2.748399e-18 -2.748399e-18
+  sign 1 -30.01599 -30.01602 -30.01603 3.030452 3.028334 2.978747 -0.07351299 -0.07351299 -0.07351299 -0.07351299
+  sign -1 -31.17832 -31.17832 -31.17832 3.030452 3.028334 2.978747 0.04998828 0.04999154 0.04998828 0.04999154
+  drop lamp_free kg, fall@50ms, speed@2s, xyz@2s 0.072 0.01287562 3.046736e-11 0.39 0.255 0.09384648 ['lamp_ledge']
+  drop radio_free kg, fall@50ms, speed@2s, xyz@2s 0.072 0.01287562 3.046736e-11 0.39 -0.255 0.09384648 ['radio_ledge']
+  drop fruit_0_free kg, fall@50ms, speed@2s, xyz@2s 0.146 0.01287562 4.761731e-05 -0.5577122 -0.3699321 0.03688915 ['fruit_1_0_peel', 'tray_inlay']
+  drop fruit_1_free kg, fall@50ms, speed@2s, xyz@2s 0.13 0.01287563 5.417517e-05 -0.5577421 -0.321151 0.03789797 ['fruit_0_0_peel', 'tray_inlay']
+  drop fruit_2_free kg, fall@50ms, speed@2s, xyz@2s 0.115 0.01287562 3.969525e-05 -0.5577895 -0.2726827 0.03581026 ['tray_inlay']
+  failed load tests [] MuJoCo warnings 0
+  commands 11045 cleared True states 2210 warnings [0, 0, 0, 0, 0, 0, 0] max solver iterations 5 / 16
+  max qpos error 0.0
+  max xpos error 0.0
+  deepest contact per pair at controller samples, signed mm, sample s
+  lamp_pellet lamp_ledge -3.495723 50.73
+  radio_pellet worktop -2.714465 54.18
+  drift_tab A_shape_68 -2.620698 41.69
+  lift A_shape_68 -2.547898 2.28
+  lift A_shape_72 -2.534643 2.28
+  drift_tab A_shape_72 -2.524862 41.69
+  radio_pellet radio_ledge -2.497967 53.94
+  lamp_pellet worktop -2.270367 50.96
+  lamp_pellet lamp_target -2.238726 50.93
+  knob2 A_shape_68 -2.005325 34.47
+  knob2 A_shape_72 -1.991093 34.47
+  knob3 A_shape_72 -1.945265 19.77
+  knob3 A_shape_68 -1.939175 19.77
+  knob0 A_shape_68 -1.919795 27.12
+  knob1 A_shape_68 -1.916741 12.42
+  knob1 A_shape_72 -1.887666 12.42
+  knob0 A_shape_72 -1.86463 27.12
+  lamp_pellet B_shape_72 -1.522928 50.7
+  radio_pellet B_shape_72 -1.318646 53.92
+  drift_tab A_tip_left_finger -1.110825 41.69
+  drift_tab A_tip_right_finger -1.042325 41.69
+  lamp_pellet B_shape_68 -0.9944198 50.7
+  tray_inlay fruit_2_3_peel -0.9900816 0.03
+  tray_inlay fruit_0_3_peel -0.9553903 0.03
+  tray_inlay fruit_1_3_peel -0.8868511 0.03
+  lift A_tip_left_finger -0.8679804 2.28
+  lift A_tip_right_finger -0.8612185 2.28
+  radio_pellet B_shape_68 -0.8139009 53.92
+  radio_pellet radio_target -0.7787454 54.18
+  lamp_pellet B_tip_right_finger -0.7072782 50.7
+  tray_inlay fruit_2_bottom_peel -0.7055135 0.03
+  tray_inlay fruit_2_4_peel -0.7004222 0.03
+  tray_inlay fruit_1_bottom_peel -0.6979096 0.03
+  tray_inlay fruit_0_bottom_peel -0.6805434 0.03
+  tray_inlay fruit_1_1_peel -0.6733826 0.03
+  tray_inlay fruit_0_4_peel -0.6676992 0.03
+  tray_inlay fruit_1_4_peel -0.5822948 0.03
+  lamp_pellet B_tip_left_finger -0.5440507 50.7
+  A_probe pin4 -0.5398833 87.22
+  knob2 A_tip_left_finger -0.5213209 34.47
+  radio_pellet B_tip_right_finger -0.5101512 53.92
+  knob2 A_tip_right_finger -0.509225 34.47
+  A_probe pin3 -0.505294 73.89
+  A_probe pin0 -0.4757816 98.71
+  knob3 A_tip_right_finger -0.4572894 19.77
+  knob3 A_tip_left_finger -0.4521244 19.77
+  A_probe pin1 -0.4359141 36.95
+  knob0 A_tip_left_finger -0.4311461 27.12
+  knob1 A_tip_left_finger -0.4280339 12.42
+  tray_inlay fruit_2_1_peel -0.4190276 0.03
+  tray_inlay fruit_0_1_peel -0.4115828 0.03
+  knob1 A_tip_right_finger -0.4034341 12.42
+  knob0 A_tip_right_finger -0.3852325 27.12
+  tray_inlay fruit_1_0_peel -0.3715308 0.02
+  radio_pellet B_tip_left_finger -0.3590902 53.92
+  A_probe pad_down -0.1453072 83.36
+  A_probe pad_up -0.1430883 69.52
+  tray_inlay fruit_2_0_peel -0.1266873 0.02
+  tray_inlay fruit_0_0_peel -0.1176375 0.02
+  backing C_link7_shell_21 -0.1161068 28.69
+  tray_rim_far fruit_2_top_peel -0.05657217 72.59
+  A_probe pad_left -0.04952045 110.24
+  fruit_1_top_peel fruit_2_top_peel -0.01834603 77.4
+  tray_edge_far fruit_2_top_peel -0.01557006 110.45
+  fruit_1_bottom_peel fruit_2_top_peel -0.01505983 77.21
+  tray_edge_far fruit_2_bottom_peel -0.01484721 110.45
+  fruit_0_1_peel fruit_1_1_peel -0.013742 69.28
+  fruit_1_1_peel fruit_2_1_peel -0.006087365 53.5
+  fruit_0_0_peel fruit_1_0_peel -0.005074693 63.76
+  fruit_0_4_peel fruit_1_4_peel -0.002347155 110.45
+  lid range -0.001071463 1.740995
+  bend0_0 range -0.001492351 0.001783247
+  bend0_1 range -0.003846377 0.003418425
+  bend0_2 range -0.000670011 0.0006619182
+  bend0_3 range -0.00315644 0.003428083
+  bend0_4 range -0.0001413085 0.0001556208
+  bend0_5 range -0.004914615 0.004453464
+  bend1_0 range -0.001725721 0.001868204
+  bend1_1 range -0.004043251 0.003964932
+  bend1_2 range -0.000781333 0.0006926183
+  bend1_3 range -0.003666087 0.003599138
+  bend1_4 range -0.0001626095 0.0001662194
+  bend1_5 range -0.00515689 0.005171352
+  bend2_0 range -0.001814797 0.001900476
+  bend2_1 range -0.004118046 0.004174033
+  bend2_2 range -0.0008242024 0.0007042438
+  bend2_3 range -0.003861402 0.003664076
+  bend2_4 range -0.0001705807 0.0001702996
+  bend2_5 range -0.005248806 0.00544656
+  slot0 range 0 0.03305075
+  slot1 range -0.03705556 0
+  slot2 range 0 0.03304121
+  slot3 range -0.03697658 0
+  drift range 0 0.09609822
+  key_up range -0.0002101651 0.004326931
+  key_down range -7.242067e-05 0.00410631
+  key_left range 0 0.004060082
+  key_right range 0 0
+  lamp_free start / end / min z / max saved step m 0.39 0.255 0.0942 0.3858126 0.4212924 0.03184648 0.03154915 0.04585784
+  lamp_trip range -4.521093e-08 0.01490537
+  radio_free start / end / min z / max saved step m 0.39 -0.255 0.0942 0.3854615 -0.4210892 0.03184648 0.03069466 0.05069476
+  radio_trip range -1.304184e-05 0.0145906
+  curtain_0_0_bend range 0 0
+  curtain_0_1_bend range 0 0
+  curtain_0_2_bend range 0 0
+  curtain_0_3_bend range 0 0
+  curtain_0_4_bend range 0 0
+  curtain_0_5_bend range 0 0
+  curtain_0_6_bend range 0 0
+  curtain_1_0_bend range 0 0
+  curtain_1_1_bend range 0 0
+  curtain_1_2_bend range 0 0
+  curtain_1_3_bend range 0 0
+  curtain_1_4_bend range 0 0
+  curtain_1_5_bend range 0 0
+  curtain_1_6_bend range 0 0
+  curtain_2_0_bend range 0 2.252663e-18
+  curtain_2_1_bend range 0 9.949927e-19
+  curtain_2_2_bend range -1.377535e-18 0
+  curtain_2_3_bend range -3.000009e-18 0
+  curtain_2_4_bend range -3.024753e-18 0
+  curtain_2_5_bend range -2.161734e-18 0
+  curtain_2_6_bend range -9.056142e-19 0
+  curtain_3_0_bend range 0 2.252663e-18
+  curtain_3_1_bend range 0 9.949927e-19
+  curtain_3_2_bend range -1.377535e-18 0
+  curtain_3_3_bend range -3.000009e-18 0
+  curtain_3_4_bend range -3.024753e-18 0
+  curtain_3_5_bend range -2.161734e-18 0
+  curtain_3_6_bend range -9.056142e-19 0
+  van_bench_drawer_0 range 0 0
+  van_bench_drawer_1 range 0 0
+  van_bench_drawer_2 range 0 0
+  van_locker_0 range 0 0
+  van_locker_1 range 0 0
+  van_locker_2 range 0 0
+  van_locker_3 range 0 0
+  van_locker_4 range 0 0
+  van_rack_drawer_0 range 0 0
+  van_rack_drawer_1 range 0 0
+  van_rack_drawer_2 range 0 0
+  van_tuner_0 range 0 0
+  van_tuner_1 range 0 0
+  fruit_0_free start / end / min z / max saved step m -0.558 -0.363 0.0354 -0.5554831 -0.3542325 0.03423445 0.03368402 0.00174869
+  fruit_0_top_compress range 0 7.168883e-05
+  fruit_0_bottom_compress range -3.629713e-05 0.0001341158
+  fruit_0_1_bend range -0.0007788428 0
+  fruit_0_0_bend range -0.002650802 0
+  fruit_0_3_bend range 0 0.0007651075
+  fruit_0_4_bend range 0 0.005464015
+  fruit_1_free start / end / min z / max saved step m -0.558 -0.314 0.0364 -0.556002 -0.3071312 0.03528679 0.03467401 0.001753006
+  fruit_1_top_compress range 0 6.378848e-05
+  fruit_1_bottom_compress range -3.437075e-05 0.0001262587
+  fruit_1_1_bend range -0.001451047 0
+  fruit_1_0_bend range -0.002147491 0
+  fruit_1_3_bend range 0 0.001435146
+  fruit_1_4_bend range 0 0.005511832
+  fruit_2_free start / end / min z / max saved step m -0.558 -0.266 0.0344 -0.556944 -0.262326 0.03319865 0.03274265 0.001687487
+  fruit_2_top_compress range 0 8.418335e-05
+  fruit_2_bottom_compress range -2.323497e-05 0.0001208304
+  fruit_2_1_bend range -0.001325781 0.0004776107
+  fruit_2_0_bend range -0.001857264 0
+  fruit_2_3_bend range -0.0004975946 0.001135131
+  fruit_2_4_bend range 0 0.003340473
+  dot_stroke0 range 0 0.007004352
+  dot_stroke1 range -0.0001091407 0.006815372
+  dot_stroke2 range 0 0
+  dot_stroke3 range -9.811251e-05 0.006815397
+  dot_stroke4 range -6.697511e-05 0.006873207
+  dot_stroke5 range 0 0
+mixed geoms 2133 visible+mask, visible only, hidden+mask, neither [772, 295, 1065, 1] flex, mocap, equality 0 0 3
+  shape types {'box': 654, 'cylinder': 141, 'capsule': 64, 'sphere': 19, 'mesh': 1254, 'ellipsoid': 1}
+  visible/contact-enabled, visible/disabled, hidden/enabled, hidden/disabled [774, 293, 1065, 1]
+  equality mjEQ_CONNECT wire0_5 cover
+  equality mjEQ_CONNECT wire1_5 cover
+  equality mjEQ_CONNECT wire2_5 cover
+  exclude cover wire0_5
+  exclude cover wire1_5
+  exclude cover wire2_5
+  exclude lamp_head lamp_housing
+  exclude radio_head radio_housing
+  exclude A_base A_link1
+  exclude B_base_link B_link_right_wheel
+  exclude B_base_link B_link_left_wheel
+  exclude B_link_head B_link_head_pan
+  exclude B_link_lift B_link_arm_l4
+  exclude B_link_lift B_link_arm_l3
+  exclude B_link_lift B_link_arm_l2
+  exclude B_link_lift B_link_arm_l1
+  exclude B_link_lift B_link_arm_l0
+  exclude B_link_arm_l4 B_link_arm_l3
+  exclude B_link_arm_l4 B_link_arm_l2
+  exclude B_link_arm_l4 B_link_arm_l1
+  exclude B_link_arm_l4 B_link_arm_l0
+  exclude B_link_arm_l3 B_link_arm_l2
+  exclude B_link_arm_l3 B_link_arm_l1
+  exclude B_link_arm_l3 B_link_arm_l0
+  exclude B_link_arm_l2 B_link_arm_l1
+  exclude B_link_arm_l2 B_link_arm_l0
+  exclude B_link_arm_l1 B_link_arm_l0
+  exclude C_left_knee_link C_left_ankle_roll_link
+  exclude C_right_knee_link C_right_ankle_roll_link
+  exclude C_waist_yaw_link C_torso_link
+  subtree kg cover 0.5605
+  subtree kg wire0_0 0.0075
+  subtree kg curtain_0_0 0.08450032
+  closed-lid drift at 1.6 N, m 0.17018559374105985
+  travel 1.5 s, joint, N or Nm (servo for pins), target, measured SI, body kg
+  slot0 1.1 0.036 0.0361204 0.064
+  slot1 1.1 0.036 0.0361204 0.064
+  slot2 1.1 0.036 0.0361204 0.064
+  slot3 1.1 0.036 0.0361204 0.064
+  drift 1.6 0.17 0.1701846 0.075
+  van_bench_drawer_0 6 0.142 0.1420516 1.045305
+  van_bench_drawer_1 6 0.142 0.1420516 1.045305
+  van_bench_drawer_2 6 0.142 0.1420516 1.045305
+  van_locker_0 6 0.233 0.2331494 1.741
+  van_locker_1 6 0.233 0.2331494 1.741
+  van_locker_2 6 0.233 0.2331494 1.741
+  van_locker_3 6 0.233 0.2331494 1.741
+  van_locker_4 6 0.233 0.2331494 1.741
+  van_rack_drawer_0 6 0.145 0.1450342 1.582764
+  van_rack_drawer_1 6 0.145 0.1450342 1.582764
+  van_rack_drawer_2 6 0.145 0.1450342 1.582764
+  van_tuner_0 0.039 2.6 2.61013 0.0481
+  van_tuner_1 0.039 2.6 2.61013 0.0481
+  key_up 5 0.009 0.009141399 0.062
+  key_down 5 0.009 0.009111205 0.062
+  key_left 5 0.009 0.009095774 0.062
+  key_right 5 0.009 0.009192555 0.062
+  lamp_trip 1.4 0.018 0.01803997 0.031
+  radio_trip 1.4 0.018 0.01803997 0.031
+  dot_stroke0 servo 0.0068 0.0068 0.006
+  dot_stroke1 servo 0.0068 0.0068 0.006
+  dot_stroke2 servo 0.0068 0.0068 0.006
+  dot_stroke3 servo 0.0068 0.0068 0.006
+  dot_stroke4 servo 0.0068 0.0068 0.006
+  dot_stroke5 servo 0.0068 0.0068 0.006
+  travel contacts []
+  travel 1.5 s, joint, N or Nm (servo for pins), target, measured SI, body kg
+  slot0 -1.1 -0.036 -0.0361204 0.064
+  slot1 -1.1 -0.036 -0.0361204 0.064
+  slot2 -1.1 -0.036 -0.0361204 0.064
+  slot3 -1.1 -0.036 -0.0361204 0.064
+  drift -1.6 0 -0.0001845742 0.075
+  van_bench_drawer_0 -6 0 -5.163435e-05 1.045305
+  van_bench_drawer_1 -6 0 -5.163435e-05 1.045305
+  van_bench_drawer_2 -6 0 -5.163435e-05 1.045305
+  van_locker_0 -6 0 -0.0001494425 1.741
+  van_locker_1 -6 0 -0.0001494425 1.741
+  van_locker_2 -6 0 -0.0001494425 1.741
+  van_locker_3 -6 0 -0.0001494425 1.741
+  van_locker_4 -6 0 -0.0001494425 1.741
+  van_rack_drawer_0 -6 0 -3.416351e-05 1.582764
+  van_rack_drawer_1 -6 0 -3.416351e-05 1.582764
+  van_rack_drawer_2 -6 0 -3.416351e-05 1.582764
+  van_tuner_0 -0.039 -2.6 -2.61013 0.0481
+  van_tuner_1 -0.039 -2.6 -2.61013 0.0481
+  key_up 0.0 0 4.510975e-14 0.062
+  key_down 0.0 0 1.50398e-14 0.062
+  key_left 0.0 0 3.704349e-14 0.062
+  key_right 0.0 0 2.978152e-16 0.062
+  lamp_trip 0.0 0 2.550938e-14 0.031
+  radio_trip 0.0 0 2.550938e-14 0.031
+  dot_stroke0 servo 0 -5.090171e-60 0.006
+  dot_stroke1 servo 0 -1.010163e-59 0.006
+  dot_stroke2 servo 0 7.859208e-60 0.006
+  dot_stroke3 servo 0 -5.15451e-60 0.006
+  dot_stroke4 servo 0 7.001052e-60 0.006
+  dot_stroke5 servo 0 1.82955e-61 0.006
+  travel contacts []
+  wire mid-z in cover mm / pinch mm / curtain hinge 3 rad
+  sign 0 -30.98659 -30.98659 -30.98659 0.07170899 0.07279938 0.05851716 0 0 -2.748399e-18 -2.748399e-18
+  sign 1 -30.01599 -30.01602 -30.01603 3.030452 3.028334 2.978747 -0.07351299 -0.07351299 -0.07351299 -0.07351299
+  sign -1 -31.17832 -31.17832 -31.17832 3.030452 3.028334 2.978747 0.04998828 0.04999154 0.04998828 0.04999154
+  drop lamp_free kg, fall@50ms, speed@2s, xyz@2s 0.072 0.01287562 3.046736e-11 0.39 0.255 0.09384648 ['lamp_ledge']
+  drop radio_free kg, fall@50ms, speed@2s, xyz@2s 0.072 0.01287562 3.046736e-11 0.39 -0.255 0.09384648 ['radio_ledge']
+  drop fruit_0_free kg, fall@50ms, speed@2s, xyz@2s 0.146 0.01287562 4.764156e-05 -0.557712 -0.369932 0.03688916 ['fruit_1_0_peel', 'tray_inlay']
+  drop fruit_1_free kg, fall@50ms, speed@2s, xyz@2s 0.13 0.01287563 5.413151e-05 -0.5577424 -0.3211513 0.03789794 ['fruit_0_0_peel', 'tray_inlay']
+  drop fruit_2_free kg, fall@50ms, speed@2s, xyz@2s 0.115 0.01287562 3.969525e-05 -0.5577899 -0.2726828 0.03581026 ['tray_inlay']
+  failed load tests [] MuJoCo warnings 0
+  commands 12361 cleared True states 2474 warnings [0, 0, 0, 0, 0, 0, 0] max solver iterations 5 / 16
+  max qpos error 0.0
+  max xpos error 0.0
+  deepest contact per pair at controller samples, signed mm, sample s
+  lamp_pellet worktop -4.125531 53.82
+  lamp_pellet lamp_ledge -4.091455 53.43
+  lift A_shape_68 -2.547898 2.28
+  drift_tab A_shape_68 -2.542256 80.27
+  lift A_shape_72 -2.534643 2.28
+  drift_tab A_shape_72 -2.446253 80.27
+  knob2 A_shape_68 -2.005324 40.63
+  knob2 A_shape_72 -1.991093 40.63
+  knob3 A_shape_72 -1.945265 24.19
+  knob3 A_shape_68 -1.939175 24.19
+  knob0 A_shape_68 -1.919795 32.41
+  knob1 A_shape_68 -1.916741 15.16
+  knob1 A_shape_72 -1.887666 15.16
+  knob0 A_shape_72 -1.86463 32.41
+  C_geom_32 riser -1.256576 0.04
+  C_geom_33 riser -1.256493 0.04
+  C_geom_17 riser -1.248973 0.04
+  C_geom_35 riser -1.248625 6.49
+  C_geom_18 riser -1.248037 0.04
+  C_geom_19 riser -1.171806 9.68
+  C_geom_34 riser -1.081229 0.04
+  C_geom_20 riser -1.072373 0.04
+  lamp_pellet lamp_target -1.071631 53.94
+  drift_tab A_tip_left_finger -1.031515 80.27
+  tray_inlay fruit_2_3_peel -0.9900816 0.03
+  drift_tab A_tip_right_finger -0.9629005 80.27
+  tray_inlay fruit_0_3_peel -0.9553903 0.03
+  tray_inlay fruit_1_3_peel -0.8868511 0.03
+  lift A_tip_left_finger -0.8679804 2.28
+  lift A_tip_right_finger -0.8612185 2.28
+  lamp_pellet B_tip_right -0.8065046 53.42
+  tray_inlay fruit_2_bottom_peel -0.7055135 0.03
+  tray_inlay fruit_2_4_peel -0.7004222 0.03
+  tray_inlay fruit_1_bottom_peel -0.6979096 0.03
+  tray_inlay fruit_0_bottom_peel -0.6805434 0.03
+  tray_inlay fruit_1_1_peel -0.6733826 0.03
+  tray_inlay fruit_0_4_peel -0.6676992 0.03
+  lamp_pellet B_link_arm_l0_shell_15 -0.6054898 53.13
+  tray_inlay fruit_1_4_peel -0.5822948 0.03
+  A_probe pin4 -0.5398834 94.18
+  knob2 A_tip_left_finger -0.5213208 40.63
+  knob2 A_tip_right_finger -0.5092249 40.63
+  A_probe pin3 -0.5052942 77.72
+  A_probe pin0 -0.4832452 75.05
+  knob3 A_tip_right_finger -0.4572894 24.19
+  knob3 A_tip_left_finger -0.4521244 24.19
+  knob0 A_tip_left_finger -0.4311461 32.41
+  knob1 A_tip_left_finger -0.4280339 15.16
+  A_probe pin1 -0.4252632 57.6
+  tray_inlay fruit_2_1_peel -0.4190276 0.03
+  tray_inlay fruit_0_1_peel -0.4115828 0.03
+  worktop C_tip_left_wrist_yaw_link_8 -0.4098967 6.5
+  knob1 A_tip_right_finger -0.4034341 15.16
+  radio_pellet radio_ledge -0.3971975 0.02
+  knob0 A_tip_right_finger -0.3852325 32.41
+  tray_inlay fruit_1_0_peel -0.3715308 0.02
+  B_geom_14 treadway -0.2710691 0.01
+  A_probe pad_down -0.1453072 90.26
+  A_probe pad_up -0.1430883 73.29
+  tray_inlay fruit_2_0_peel -0.1266873 0.02
+  tray_inlay fruit_0_0_peel -0.1176375 0.02
+  B_geom_35 treadway -0.08648126 53.81
+  B_geom_38 treadway -0.08315062 0.04
+  tray_rim_far fruit_2_top_peel -0.05657559 72.58
+  A_probe pad_left -0.04756275 123.4
+  tray_edge_far fruit_2_top_peel -0.01854201 123.61
+  fruit_1_top_peel fruit_2_top_peel -0.01834666 77.39
+  tray_edge_far fruit_2_bottom_peel -0.01781845 123.61
+  fruit_1_bottom_peel fruit_2_top_peel -0.01506047 77.19
+  fruit_0_1_peel fruit_1_1_peel -0.01374893 69.29
+  fruit_1_1_peel fruit_2_1_peel -0.006087364 53.5
+  fruit_0_0_peel fruit_1_0_peel -0.005074041 63.97
+  fruit_0_4_peel fruit_1_4_peel -0.002431621 123.61
+  lid range -0.001071463 1.740995
+  bend0_0 range -0.001492351 0.001783247
+  bend0_1 range -0.003846377 0.003418425
+  bend0_2 range -0.000670011 0.0006619182
+  bend0_3 range -0.00315644 0.003428083
+  bend0_4 range -0.0001413085 0.0001556208
+  bend0_5 range -0.004914615 0.004453464
+  bend1_0 range -0.001725721 0.001868204
+  bend1_1 range -0.004043251 0.003964932
+  bend1_2 range -0.000781333 0.0006926183
+  bend1_3 range -0.003666087 0.003599138
+  bend1_4 range -0.0001626095 0.0001662194
+  bend1_5 range -0.00515689 0.005171352
+  bend2_0 range -0.001814797 0.001900476
+  bend2_1 range -0.004118046 0.004174033
+  bend2_2 range -0.0008242024 0.0007042438
+  bend2_3 range -0.003861402 0.003664076
+  bend2_4 range -0.0001705807 0.0001702996
+  bend2_5 range -0.005248806 0.00544656
+  slot0 range 0 0.03305074
+  slot1 range -0.03722714 0
+  slot2 range 0 0.0330412
+  slot3 range -0.03664271 0
+  drift range 0 0.1245957
+  key_up range -3.530818e-06 0.004286554
+  key_down range -7.242062e-05 0.00410631
+  key_left range 0 0.004060082
+  key_right range 0 0
+  lamp_free start / end / min z / max saved step m 0.39 0.255 0.0942 0.4054917 0.4236107 0.03184648 0.03122961 0.03882351
+  lamp_trip range -4.751064e-08 0.003871388
+  radio_free start / end / min z / max saved step m 0.39 -0.255 0.0942 0.39 -0.255 0.09384648 0.09379863 0.00040137
+  radio_trip range 0 0
+  curtain_0_0_bend range 0 0
+  curtain_0_1_bend range 0 0
+  curtain_0_2_bend range 0 0
+  curtain_0_3_bend range 0 0
+  curtain_0_4_bend range 0 0
+  curtain_0_5_bend range 0 0
+  curtain_0_6_bend range 0 0
+  curtain_1_0_bend range 0 0
+  curtain_1_1_bend range 0 0
+  curtain_1_2_bend range 0 0
+  curtain_1_3_bend range 0 0
+  curtain_1_4_bend range 0 0
+  curtain_1_5_bend range 0 0
+  curtain_1_6_bend range 0 0
+  curtain_2_0_bend range 0 2.252663e-18
+  curtain_2_1_bend range 0 9.949927e-19
+  curtain_2_2_bend range -1.377535e-18 0
+  curtain_2_3_bend range -3.000009e-18 0
+  curtain_2_4_bend range -3.024753e-18 0
+  curtain_2_5_bend range -2.161734e-18 0
+  curtain_2_6_bend range -9.056142e-19 0
+  curtain_3_0_bend range 0 2.252663e-18
+  curtain_3_1_bend range 0 9.949927e-19
+  curtain_3_2_bend range -1.377535e-18 0
+  curtain_3_3_bend range -3.000009e-18 0
+  curtain_3_4_bend range -3.024753e-18 0
+  curtain_3_5_bend range -2.161734e-18 0
+  curtain_3_6_bend range -9.056142e-19 0
+  van_bench_drawer_0 range 0 0
+  van_bench_drawer_1 range 0 0
+  van_bench_drawer_2 range 0 0
+  van_locker_0 range 0 0
+  van_locker_1 range 0 0
+  van_locker_2 range 0 0
+  van_locker_3 range 0 0
+  van_locker_4 range 0 0
+  van_rack_drawer_0 range 0 0
+  van_rack_drawer_1 range 0 0
+  van_rack_drawer_2 range 0 0
+  van_tuner_0 range 0 0
+  van_tuner_1 range 0 0
+  fruit_0_free start / end / min z / max saved step m -0.558 -0.363 0.0354 -0.555208 -0.3542216 0.03423404 0.03368402 0.00174869
+  fruit_0_top_compress range 0 7.168883e-05
+  fruit_0_bottom_compress range -3.629712e-05 0.0001341158
+  fruit_0_1_bend range -0.0007790076 0
+  fruit_0_0_bend range -0.002650802 0
+  fruit_0_3_bend range 0 0.0007651075
+  fruit_0_4_bend range 0 0.005464015
+  fruit_1_free start / end / min z / max saved step m -0.558 -0.314 0.0364 -0.5557867 -0.3071201 0.03531984 0.03467401 0.001753006
+  fruit_1_top_compress range 0 6.378848e-05
+  fruit_1_bottom_compress range -3.437411e-05 0.0001262587
+  fruit_1_1_bend range -0.001451053 0
+  fruit_1_0_bend range -0.002147511 0
+  fruit_1_3_bend range 0 0.001435148
+  fruit_1_4_bend range 0 0.005511832
+  fruit_2_free start / end / min z / max saved step m -0.558 -0.266 0.0344 -0.5568698 -0.2623243 0.03321122 0.03274265 0.001687487
+  fruit_2_top_compress range 0 8.418201e-05
+  fruit_2_bottom_compress range -2.323603e-05 0.0001208304
+  fruit_2_1_bend range -0.001325802 0.0004776107
+  fruit_2_0_bend range -0.001857264 0
+  fruit_2_3_bend range -0.0004975946 0.00113513
+  fruit_2_4_bend range 0 0.003340473
+  dot_stroke0 range 0 0.00680135
+  dot_stroke1 range -3.786317e-14 0.006815372
+  dot_stroke2 range 0 0
+  dot_stroke3 range -9.811251e-05 0.006826902
+  dot_stroke4 range -2.330191e-08 0.006873207
+  dot_stroke5 range 0 0
+  B_chassis start / end / min z / max saved step m 0.79 -0.42 -0.8478 0.7915856 0.08870487 -0.8480158 -0.8480465 0.01471337
+  C_floating_base_joint start / end / min z / max saved step m -0.18 0.862 0.2 -0.1796515 0.8583913 0.1981509 0.1976526 0.006524088
+ur5e geoms 1472 visible+mask, visible only, hidden+mask, neither [768, 208, 496, 0] flex, mocap, equality 0 0 3
+  shape types {'box': 647, 'cylinder': 131, 'capsule': 65, 'sphere': 10, 'mesh': 619}
+  visible/contact-enabled, visible/disabled, hidden/enabled, hidden/disabled [770, 206, 496, 0]
+  equality mjEQ_CONNECT wire0_5 cover
+  equality mjEQ_CONNECT wire1_5 cover
+  equality mjEQ_CONNECT wire2_5 cover
+  exclude cover wire0_5
+  exclude cover wire1_5
+  exclude cover wire2_5
+  exclude lamp_head lamp_housing
+  exclude radio_head radio_housing
+  exclude A_base A_shoulder_link
+  exclude B_base B_shoulder_link
+  exclude C_base C_shoulder_link
+  subtree kg cover 0.5605
+  subtree kg wire0_0 0.0075
+  subtree kg curtain_0_0 0.08450032
+  closed-lid drift at 1.6 N, m 0.17018559374105985
+  travel 1.5 s, joint, N or Nm (servo for pins), target, measured SI, body kg
+  slot0 1.1 0.036 0.0361204 0.064
+  slot1 1.1 0.036 0.0361204 0.064
+  slot2 1.1 0.036 0.0361204 0.064
+  slot3 1.1 0.036 0.0361204 0.064
+  drift 1.6 0.17 0.1701846 0.075
+  van_bench_drawer_0 6 0.142 0.1420439 1.230594
+  van_bench_drawer_1 6 0.142 0.1420439 1.230594
+  van_bench_drawer_2 6 0.142 0.1420439 1.230594
+  van_locker_0 6 0.233 0.2331494 1.741
+  van_locker_1 6 0.233 0.2331494 1.741
+  van_locker_2 6 0.233 0.2331494 1.741
+  van_locker_3 6 0.233 0.2331494 1.741
+  van_locker_4 6 0.233 0.2331494 1.741
+  van_rack_drawer_0 6 0.145 0.1450342 1.582764
+  van_rack_drawer_1 6 0.145 0.1450342 1.582764
+  van_rack_drawer_2 6 0.145 0.1450342 1.582764
+  van_tuner_0 0.039 2.6 2.61013 0.0481
+  van_tuner_1 0.039 2.6 2.61013 0.0481
+  key_up 5 0.009 0.009141399 0.062
+  key_down 5 0.009 0.009111205 0.062
+  key_left 5 0.009 0.009095774 0.062
+  key_right 5 0.009 0.009192555 0.062
+  lamp_trip 1.4 0.018 0.01803997 0.031
+  radio_trip 1.4 0.018 0.01803997 0.031
+  dot_stroke0 servo 0.0068 0.0068 0.006
+  dot_stroke1 servo 0.0068 0.0068 0.006
+  dot_stroke2 servo 0.0068 0.0068 0.006
+  dot_stroke3 servo 0.0068 0.0068 0.006
+  dot_stroke4 servo 0.0068 0.0068 0.006
+  dot_stroke5 servo 0.0068 0.0068 0.006
+  travel contacts []
+  travel 1.5 s, joint, N or Nm (servo for pins), target, measured SI, body kg
+  slot0 -1.1 -0.036 -0.0361204 0.064
+  slot1 -1.1 -0.036 -0.0361204 0.064
+  slot2 -1.1 -0.036 -0.0361204 0.064
+  slot3 -1.1 -0.036 -0.0361204 0.064
+  drift -1.6 0 -0.0001845742 0.075
+  van_bench_drawer_0 -6 0 -4.389954e-05 1.230594
+  van_bench_drawer_1 -6 0 -4.389954e-05 1.230594
+  van_bench_drawer_2 -6 0 -4.389954e-05 1.230594
+  van_locker_0 -6 0 -0.0001494425 1.741
+  van_locker_1 -6 0 -0.0001494425 1.741
+  van_locker_2 -6 0 -0.0001494425 1.741
+  van_locker_3 -6 0 -0.0001494425 1.741
+  van_locker_4 -6 0 -0.0001494425 1.741
+  van_rack_drawer_0 -6 0 -3.416351e-05 1.582764
+  van_rack_drawer_1 -6 0 -3.416351e-05 1.582764
+  van_rack_drawer_2 -6 0 -3.416351e-05 1.582764
+  van_tuner_0 -0.039 -2.6 -2.61013 0.0481
+  van_tuner_1 -0.039 -2.6 -2.61013 0.0481
+  key_up 0.0 0 4.511012e-14 0.062
+  key_down 0.0 0 1.504023e-14 0.062
+  key_left 0.0 0 3.704688e-14 0.062
+  key_right 0.0 0 2.974907e-16 0.062
+  lamp_trip 0.0 0 2.550938e-14 0.031
+  radio_trip 0.0 0 2.550938e-14 0.031
+  dot_stroke0 servo 0 -5.090171e-60 0.006
+  dot_stroke1 servo 0 -1.010163e-59 0.006
+  dot_stroke2 servo 0 7.859208e-60 0.006
+  dot_stroke3 servo 0 -5.15451e-60 0.006
+  dot_stroke4 servo 0 7.001052e-60 0.006
+  dot_stroke5 servo 0 1.82955e-61 0.006
+  travel contacts []
+  wire mid-z in cover mm / pinch mm / curtain hinge 3 rad
+  sign 0 -30.98659 -30.98659 -30.98659 0.07170899 0.07279938 0.05851716 0 0 -2.748399e-18 -2.748399e-18
+  sign 1 -30.01599 -30.01602 -30.01603 3.030452 3.028334 2.978747 -0.07351299 -0.07351299 -0.07351299 -0.07351299
+  sign -1 -31.17832 -31.17832 -31.17832 3.030452 3.028334 2.978747 0.04998828 0.04999154 0.04998828 0.04999154
+  drop lamp_free kg, fall@50ms, speed@2s, xyz@2s 0.072 0.01287562 3.046736e-11 0.39 0.255 0.09384648 ['lamp_ledge']
+  drop radio_free kg, fall@50ms, speed@2s, xyz@2s 0.072 0.01287562 3.046736e-11 0.39 -0.255 0.09384648 ['radio_ledge']
+  drop fruit_0_free kg, fall@50ms, speed@2s, xyz@2s 0.146 0.01287562 4.761731e-05 -0.5577122 -0.3699321 0.03688915 ['fruit_1_0_peel', 'tray_inlay']
+  drop fruit_1_free kg, fall@50ms, speed@2s, xyz@2s 0.13 0.01287563 5.417517e-05 -0.5577421 -0.321151 0.03789797 ['fruit_0_0_peel', 'tray_inlay']
+  drop fruit_2_free kg, fall@50ms, speed@2s, xyz@2s 0.115 0.01287562 3.969525e-05 -0.5577895 -0.2726827 0.03581026 ['tray_inlay']
+  failed load tests [] MuJoCo warnings 0
+  commands 10987 cleared True states 2199 warnings [0, 0, 0, 0, 0, 0, 0] max solver iterations 5 / 16
+  max qpos error 0.0
+  max xpos error 0.0
+  deepest contact per pair at controller samples, signed mm, sample s
+  lift A_shape_54 -2.895801 2.27
+  lift A_tip_l -2.885546 2.27
+  lift A_shape_48 -2.85331 2.27
+  lift A_tip_r -2.846776 2.27
+  lamp_pellet B_tip_r -2.846579 50.56
+  drift_tab A_tip_r -2.831955 103.45
+  drift_tab A_tip_l -2.821048 103.45
+  drift_tab A_shape_48 -2.73193 103.45
+  drift_tab A_shape_54 -2.719984 103.45
+  lamp_pellet B_tip_l -2.683569 50.56
+  lamp_pellet lamp_target -2.651115 50.73
+  radio_pellet worktop -2.439633 53.89
+  radio_pellet B_tip_r -2.420899 53.64
+  lamp_pellet worktop -2.325848 50.81
+  knob0 A_tip_r -2.24451 26.98
+  knob0 A_tip_l -2.243831 26.98
+  radio_pellet radio_target -2.187952 53.82
+  lamp_pellet lamp_ledge -2.137573 50.57
+  knob3 A_tip_l -2.031721 19.63
+  knob1 A_tip_l -2.0238 12.28
+  knob1 A_tip_r -2.018122 12.28
+  knob3 A_tip_r -2.013105 19.63
+  knob3 A_shape_54 -1.928636 19.63
+  knob1 A_shape_54 -1.917725 12.28
+  knob1 A_shape_48 -1.911505 12.28
+  radio_pellet B_tip_l -1.908742 53.64
+  knob3 A_shape_48 -1.908247 19.63
+  knob2 A_tip_l -1.839102 34.33
+  knob2 A_tip_r -1.823666 34.33
+  knob0 A_shape_54 -1.526352 26.97
+  knob0 A_shape_48 -1.525847 26.97
+  knob2 A_shape_54 -1.428433 34.32
+  knob2 A_shape_48 -1.41374 34.32
+  radio_pellet radio_ledge -1.28562 53.65
+  tray_inlay fruit_2_3_peel -0.9900816 0.03
+  tray_inlay fruit_0_3_peel -0.9553903 0.03
+  tray_inlay fruit_1_3_peel -0.8868511 0.03
+  tray_inlay fruit_2_bottom_peel -0.7055135 0.03
+  tray_inlay fruit_2_4_peel -0.7004222 0.03
+  tray_inlay fruit_1_bottom_peel -0.6979096 0.03
+  tray_inlay fruit_0_bottom_peel -0.6805434 0.03
+  tray_inlay fruit_1_1_peel -0.6733826 0.03
+  tray_inlay fruit_0_4_peel -0.6676992 0.03
+  tray_inlay fruit_1_4_peel -0.5822948 0.03
+  A_probe pin4 -0.46636 86.47
+  A_probe pin3 -0.4437333 58.71
+  tray_inlay fruit_2_1_peel -0.4190276 0.03
+  tray_inlay fruit_0_1_peel -0.4115828 0.03
+  A_probe pin0 -0.411366 70.62
+  tray_inlay fruit_1_0_peel -0.3715308 0.02
+  A_probe pin1 -0.3570701 56.66
+  tray_inlay fruit_2_0_peel -0.1266873 0.02
+  A_probe pad_down -0.1224564 82.77
+  tray_inlay fruit_0_0_peel -0.1176375 0.02
+  A_probe pad_up -0.1130687 96.43
+  lamp_pellet B_shape_48 -0.109564 50.56
+  tray_rim_far fruit_2_top_peel -0.05657547 72.59
+  A_probe pad_left -0.0315883 109.66
+  fruit_1_top_peel fruit_2_top_peel -0.01834645 77.39
+  tray_edge_far fruit_2_top_peel -0.01542517 109.87
+  fruit_1_bottom_peel fruit_2_top_peel -0.01506025 77.2
+  tray_edge_far fruit_2_bottom_peel -0.01470273 109.87
+  fruit_0_1_peel fruit_1_1_peel -0.01375076 69.29
+  fruit_1_1_peel fruit_2_1_peel -0.00608736 53.5
+  fruit_0_0_peel fruit_1_0_peel -0.005075319 63.77
+  fruit_0_4_peel fruit_1_4_peel -0.002343174 109.87
+  lid range -2.851368e-05 1.746154
+  bend0_0 range -0.001148182 0.001795036
+  bend0_1 range -0.003878385 0.002617609
+  bend0_2 range -0.000528234 0.0006638208
+  bend0_3 range -0.002436542 0.003450808
+  bend0_4 range -0.0001069343 0.0001567224
+  bend0_5 range -0.004956228 0.003431654
+  bend1_0 range -0.001316846 0.001881406
+  bend1_1 range -0.004079601 0.003011004
+  bend1_2 range -0.0006111442 0.0006946455
+  bend1_3 range -0.002806927 0.003624734
+  bend1_4 range -0.0001218339 0.0001674744
+  bend1_5 range -0.005204117 0.003952514
+  bend2_0 range -0.001381295 0.001914218
+  bend2_1 range -0.004156055 0.003161529
+  bend2_2 range -0.0006430486 0.0007063199
+  bend2_3 range -0.002948845 0.003690772
+  bend2_4 range -0.0001273491 0.0001716081
+  bend2_5 range -0.005298177 0.004152261
+  slot0 range 0 0.03181905
+  slot1 range -0.03287342 0
+  slot2 range 0 0.03158148
+  slot3 range -0.03288052 0
+  drift range 0 0.1021581
+  key_up range -9.438791e-05 0.00422497
+  key_down range -6.352635e-06 0.004182925
+  key_left range 0 0.004078099
+  key_right range 0 0
+  lamp_free start / end / min z / max saved step m 0.39 0.255 0.0942 0.3953746 0.3906874 0.03184648 0.03006814 0.05246294
+  lamp_trip range -0.0003109226 0.01605957
+  radio_free start / end / min z / max saved step m 0.39 -0.255 0.0942 0.3887826 -0.3838371 0.03184648 0.03030661 0.05056093
+  radio_trip range -0.0003140943 0.01657412
+  curtain_0_0_bend range 0 0
+  curtain_0_1_bend range 0 0
+  curtain_0_2_bend range 0 0
+  curtain_0_3_bend range 0 0
+  curtain_0_4_bend range 0 0
+  curtain_0_5_bend range 0 0
+  curtain_0_6_bend range 0 0
+  curtain_1_0_bend range 0 0
+  curtain_1_1_bend range 0 0
+  curtain_1_2_bend range 0 0
+  curtain_1_3_bend range 0 0
+  curtain_1_4_bend range 0 0
+  curtain_1_5_bend range 0 0
+  curtain_1_6_bend range 0 0
+  curtain_2_0_bend range 0 2.252663e-18
+  curtain_2_1_bend range 0 9.949927e-19
+  curtain_2_2_bend range -1.377535e-18 0
+  curtain_2_3_bend range -3.000009e-18 0
+  curtain_2_4_bend range -3.024753e-18 0
+  curtain_2_5_bend range -2.161734e-18 0
+  curtain_2_6_bend range -9.056142e-19 0
+  curtain_3_0_bend range 0 2.252663e-18
+  curtain_3_1_bend range 0 9.949927e-19
+  curtain_3_2_bend range -1.377535e-18 0
+  curtain_3_3_bend range -3.000009e-18 0
+  curtain_3_4_bend range -3.024753e-18 0
+  curtain_3_5_bend range -2.161734e-18 0
+  curtain_3_6_bend range -9.056142e-19 0
+  van_bench_drawer_0 range 0 0
+  van_bench_drawer_1 range 0 0
+  van_bench_drawer_2 range 0 0
+  van_locker_0 range 0 0
+  van_locker_1 range 0 0
+  van_locker_2 range 0 0
+  van_locker_3 range 0 0
+  van_locker_4 range 0 0
+  van_rack_drawer_0 range 0 0
+  van_rack_drawer_1 range 0 0
+  van_rack_drawer_2 range 0 0
+  van_tuner_0 range 0 0
+  van_tuner_1 range 0 0
+  fruit_0_free start / end / min z / max saved step m -0.558 -0.363 0.0354 -0.5554954 -0.354233 0.03423447 0.03368402 0.00174869
+  fruit_0_top_compress range 0 7.168884e-05
+  fruit_0_bottom_compress range -3.629716e-05 0.0001341158
+  fruit_0_1_bend range -0.0007788402 0
+  fruit_0_0_bend range -0.002650802 0
+  fruit_0_3_bend range 0 0.0007651075
+  fruit_0_4_bend range 0 0.005464015
+  fruit_1_free start / end / min z / max saved step m -0.558 -0.314 0.0364 -0.5560116 -0.3071317 0.03528527 0.03467401 0.001753006
+  fruit_1_top_compress range 0 6.378848e-05
+  fruit_1_bottom_compress range -3.437002e-05 0.0001262587
+  fruit_1_1_bend range -0.001451044 0
+  fruit_1_0_bend range -0.00214751 0
+  fruit_1_3_bend range 0 0.001435141
+  fruit_1_4_bend range 0 0.005511832
+  fruit_2_free start / end / min z / max saved step m -0.558 -0.266 0.0344 -0.556947 -0.2623261 0.03319807 0.03274265 0.001687487
+  fruit_2_top_compress range 0 8.418275e-05
+  fruit_2_bottom_compress range -2.323694e-05 0.0001208304
+  fruit_2_1_bend range -0.001325804 0.0004776107
+  fruit_2_0_bend range -0.001857264 0
+  fruit_2_3_bend range -0.0004975946 0.001135131
+  fruit_2_4_bend range 0 0.003340473
+  dot_stroke0 range 0 0.006829901
+  dot_stroke1 range -3.196253e-25 0.006810097
+  dot_stroke2 range 0 0
+  dot_stroke3 range -1.451054e-06 0.006839542
+  dot_stroke4 range -0.0003764098 0.006841282
+  dot_stroke5 range 0 0
+xarm7 geoms 1163 visible+mask, visible only, hidden+mask, neither [756, 175, 232, 0] flex, mocap, equality 0 0 3
+  shape types {'box': 647, 'cylinder': 131, 'capsule': 71, 'sphere': 10, 'mesh': 304}
+  visible/contact-enabled, visible/disabled, hidden/enabled, hidden/disabled [758, 173, 232, 0]
+  equality mjEQ_CONNECT wire0_5 cover
+  equality mjEQ_CONNECT wire1_5 cover
+  equality mjEQ_CONNECT wire2_5 cover
+  exclude cover wire0_5
+  exclude cover wire1_5
+  exclude cover wire2_5
+  exclude lamp_head lamp_housing
+  exclude radio_head radio_housing
+  subtree kg cover 0.5605
+  subtree kg wire0_0 0.0075
+  subtree kg curtain_0_0 0.08450032
+  closed-lid drift at 1.6 N, m 0.17018559374105985
+  travel 1.5 s, joint, N or Nm (servo for pins), target, measured SI, body kg
+  slot0 1.1 0.036 0.0361204 0.064
+  slot1 1.1 0.036 0.0361204 0.064
+  slot2 1.1 0.036 0.0361204 0.064
+  slot3 1.1 0.036 0.0361204 0.064
+  drift 1.6 0.17 0.1701846 0.075
+  van_bench_drawer_0 6 0.142 0.1420439 1.230594
+  van_bench_drawer_1 6 0.142 0.1420439 1.230594
+  van_bench_drawer_2 6 0.142 0.1420439 1.230594
+  van_locker_0 6 0.233 0.2331494 1.741
+  van_locker_1 6 0.233 0.2331494 1.741
+  van_locker_2 6 0.233 0.2331494 1.741
+  van_locker_3 6 0.233 0.2331494 1.741
+  van_locker_4 6 0.233 0.2331494 1.741
+  van_rack_drawer_0 6 0.145 0.1450342 1.582764
+  van_rack_drawer_1 6 0.145 0.1450342 1.582764
+  van_rack_drawer_2 6 0.145 0.1450342 1.582764
+  van_tuner_0 0.039 2.6 2.61013 0.0481
+  van_tuner_1 0.039 2.6 2.61013 0.0481
+  key_up 5 0.009 0.009141399 0.062
+  key_down 5 0.009 0.009111205 0.062
+  key_left 5 0.009 0.009095774 0.062
+  key_right 5 0.009 0.009192555 0.062
+  lamp_trip 1.4 0.018 0.01803997 0.031
+  radio_trip 1.4 0.018 0.01803997 0.031
+  dot_stroke0 servo 0.0068 0.0068 0.006
+  dot_stroke1 servo 0.0068 0.0068 0.006
+  dot_stroke2 servo 0.0068 0.0068 0.006
+  dot_stroke3 servo 0.0068 0.0068 0.006
+  dot_stroke4 servo 0.0068 0.0068 0.006
+  dot_stroke5 servo 0.0068 0.0068 0.006
+  travel contacts []
+  travel 1.5 s, joint, N or Nm (servo for pins), target, measured SI, body kg
+  slot0 -1.1 -0.036 -0.0361204 0.064
+  slot1 -1.1 -0.036 -0.0361204 0.064
+  slot2 -1.1 -0.036 -0.0361204 0.064
+  slot3 -1.1 -0.036 -0.0361204 0.064
+  drift -1.6 0 -0.0001845742 0.075
+  van_bench_drawer_0 -6 0 -4.389954e-05 1.230594
+  van_bench_drawer_1 -6 0 -4.389954e-05 1.230594
+  van_bench_drawer_2 -6 0 -4.389954e-05 1.230594
+  van_locker_0 -6 0 -0.0001494425 1.741
+  van_locker_1 -6 0 -0.0001494425 1.741
+  van_locker_2 -6 0 -0.0001494425 1.741
+  van_locker_3 -6 0 -0.0001494425 1.741
+  van_locker_4 -6 0 -0.0001494425 1.741
+  van_rack_drawer_0 -6 0 -3.416351e-05 1.582764
+  van_rack_drawer_1 -6 0 -3.416351e-05 1.582764
+  van_rack_drawer_2 -6 0 -3.416351e-05 1.582764
+  van_tuner_0 -0.039 -2.6 -2.61013 0.0481
+  van_tuner_1 -0.039 -2.6 -2.61013 0.0481
+  key_up 0.0 0 4.511012e-14 0.062
+  key_down 0.0 0 1.504023e-14 0.062
+  key_left 0.0 0 3.704688e-14 0.062
+  key_right 0.0 0 2.974907e-16 0.062
+  lamp_trip 0.0 0 2.550938e-14 0.031
+  radio_trip 0.0 0 2.550938e-14 0.031
+  dot_stroke0 servo 0 -5.090171e-60 0.006
+  dot_stroke1 servo 0 -1.010163e-59 0.006
+  dot_stroke2 servo 0 7.859208e-60 0.006
+  dot_stroke3 servo 0 -5.15451e-60 0.006
+  dot_stroke4 servo 0 7.001052e-60 0.006
+  dot_stroke5 servo 0 1.82955e-61 0.006
+  travel contacts []
+  wire mid-z in cover mm / pinch mm / curtain hinge 3 rad
+  sign 0 -30.98659 -30.98659 -30.98659 0.07170899 0.07279938 0.05851716 0 0 -2.748399e-18 -2.748399e-18
+  sign 1 -30.01599 -30.01602 -30.01603 3.030452 3.028334 2.978747 -0.07351299 -0.07351299 -0.07351299 -0.07351299
+  sign -1 -31.17832 -31.17832 -31.17832 3.030452 3.028334 2.978747 0.04998828 0.04999154 0.04998828 0.04999154
+  drop lamp_free kg, fall@50ms, speed@2s, xyz@2s 0.072 0.01287562 3.046736e-11 0.39 0.255 0.09384648 ['lamp_ledge']
+  drop radio_free kg, fall@50ms, speed@2s, xyz@2s 0.072 0.01287562 3.046736e-11 0.39 -0.255 0.09384648 ['radio_ledge']
+  drop fruit_0_free kg, fall@50ms, speed@2s, xyz@2s 0.146 0.01287562 4.761731e-05 -0.5577122 -0.3699321 0.03688915 ['fruit_1_0_peel', 'tray_inlay']
+  drop fruit_1_free kg, fall@50ms, speed@2s, xyz@2s 0.13 0.01287563 5.417517e-05 -0.5577421 -0.321151 0.03789797 ['fruit_0_0_peel', 'tray_inlay']
+  drop fruit_2_free kg, fall@50ms, speed@2s, xyz@2s 0.115 0.01287562 3.969525e-05 -0.5577895 -0.2726827 0.03581026 ['tray_inlay']
+  failed load tests [] MuJoCo warnings 0
+  commands 11002 cleared True states 2202 warnings [0, 0, 0, 0, 0, 0, 0] max solver iterations 6 / 16
+  max qpos error 0.0
+  max xpos error 0.0
+  deepest contact per pair at controller samples, signed mm, sample s
+  lamp_pellet worktop -2.988131 50.82
+  radio_pellet worktop -2.987034 53.9
+  lamp_pellet lamp_target -1.833566 50.76
+  radio_pellet radio_target -1.673186 53.85
+  tray_inlay fruit_2_3_peel -0.9900816 0.03
+  tray_inlay fruit_0_3_peel -0.9553903 0.03
+  tray_inlay fruit_1_3_peel -0.8868511 0.03
+  lift A_shape_18 -0.7407127 2.42
+  lift A_shape_12 -0.7271434 2.42
+  tray_inlay fruit_2_bottom_peel -0.7055135 0.03
+  tray_inlay fruit_2_4_peel -0.7004222 0.03
+  tray_inlay fruit_1_bottom_peel -0.6979096 0.03
+  tray_inlay fruit_0_bottom_peel -0.6805434 0.03
+  tray_inlay fruit_1_1_peel -0.6733826 0.03
+  tray_inlay fruit_0_4_peel -0.6676992 0.03
+  lamp_pellet lamp_ledge -0.6405546 51.16
+  tray_inlay fruit_1_4_peel -0.5822948 0.03
+  A_probe pin4 -0.5347929 86.73
+  lamp_pellet B_tip_r -0.5294839 50.55
+  radio_pellet radio_ledge -0.5192096 54.29
+  A_probe pin3 -0.5039435 38.86
+  A_probe pin1 -0.4716346 85.08
+  tray_inlay fruit_2_1_peel -0.4190276 0.03
+  tray_inlay fruit_0_1_peel -0.4115828 0.03
+  A_probe pin0 -0.3838709 84.69
+  radio_pellet B_tip_r -0.3814858 53.63
+  tray_inlay fruit_1_0_peel -0.3715308 0.02
+  drift_tab A_tip_r -0.3702123 103.58
+  drift_tab A_shape_18 -0.3145798 103.58
+  lift A_tip_r -0.3141447 2.25
+  lift A_tip_l -0.3125573 2.25
+  drift_tab A_tip_l -0.2907051 103.58
+  drift_tab A_shape_12 -0.2350726 103.58
+  knob2 A_tip_r -0.2002508 34.32
+  knob2 A_tip_l -0.193098 34.32
+  tray_inlay fruit_2_0_peel -0.1266873 0.02
+  knob2 A_shape_18 -0.1236096 34.32
+  tray_inlay fruit_0_0_peel -0.1176375 0.02
+  knob2 A_shape_12 -0.1164592 34.32
+  A_probe pad_down -0.1155296 82.88
+  A_probe pad_up -0.09980391 68.96
+  knob3 A_tip_l -0.09581299 19.62
+  knob3 A_tip_r -0.09363164 19.62
+  knob0 A_tip_r -0.06392124 27.04
+  knob1 A_tip_r -0.05866454 12.27
+  tray_rim_far fruit_2_top_peel -0.05657564 72.58
+  knob1 A_tip_l -0.03855855 12.27
+  knob3 A_shape_12 -0.03376006 19.62
+  knob3 A_shape_18 -0.03157839 19.62
+  knob0 A_tip_l -0.02984089 27.09
+  A_probe pad_left -0.02298957 109.8
+  fruit_1_top_peel fruit_2_top_peel -0.01834701 77.4
+  tray_edge_far fruit_2_top_peel -0.01546506 110.02
+  fruit_1_bottom_peel fruit_2_top_peel -0.01506086 77.21
+  tray_edge_far fruit_2_bottom_peel -0.0147425 110.02
+  fruit_0_1_peel fruit_1_1_peel -0.01373368 66.44
+  fruit_1_1_peel fruit_2_1_peel -0.006087364 53.5
+  fruit_0_0_peel fruit_1_0_peel -0.005073941 63.97
+  fruit_0_4_peel fruit_1_4_peel -0.002344192 110.02
+  lid range -2.851368e-05 1.739464
+  bend0_0 range -0.001355071 0.001789645
+  bend0_1 range -0.003858205 0.003095922
+  bend0_2 range -0.0006168388 0.0006647281
+  bend0_3 range -0.00287204 0.003440012
+  bend0_4 range -0.0001289228 0.0001592985
+  bend0_5 range -0.004926424 0.004045268
+  bend1_0 range -0.001562355 0.001875907
+  bend1_1 range -0.004057309 0.003579619
+  bend1_2 range -0.0007171071 0.0006958413
+  bend1_3 range -0.003325389 0.003613151
+  bend1_4 range -0.000147655 0.0001705916
+  bend1_5 range -0.005170782 0.004683105
+  bend2_0 range -0.001641531 0.001908666
+  bend2_1 range -0.004132914 0.003764689
+  bend2_2 range -0.0007556986 0.0007076098
+  bend2_3 range -0.0034991 0.003678837
+  bend2_4 range -0.0001546181 0.0001749384
+  bend2_5 range -0.005263428 0.004927675
+  slot0 range 0 0.02993194
+  slot1 range -0.03665728 0
+  slot2 range 0 0.03002608
+  slot3 range -0.03671292 0
+  drift range 0 0.1212374
+  key_up range -5.636176e-06 0.004398459
+  key_down range -0.0002639941 0.004239039
+  key_left range 0 0.004032166
+  key_right range 0 0
+  lamp_free start / end / min z / max saved step m 0.39 0.255 0.0942 0.3772154 0.3944316 0.03184648 0.03131084 0.05100326
+  lamp_trip range -3.471395e-07 0.01675706
+  radio_free start / end / min z / max saved step m 0.39 -0.255 0.0942 0.3791141 -0.4024052 0.03184648 0.02901297 0.05106249
+  radio_trip range -2.947171e-07 0.01691269
+  curtain_0_0_bend range 0 0
+  curtain_0_1_bend range 0 0
+  curtain_0_2_bend range 0 0
+  curtain_0_3_bend range 0 0
+  curtain_0_4_bend range 0 0
+  curtain_0_5_bend range 0 0
+  curtain_0_6_bend range 0 0
+  curtain_1_0_bend range 0 0
+  curtain_1_1_bend range 0 0
+  curtain_1_2_bend range 0 0
+  curtain_1_3_bend range 0 0
+  curtain_1_4_bend range 0 0
+  curtain_1_5_bend range 0 0
+  curtain_1_6_bend range 0 0
+  curtain_2_0_bend range 0 2.252663e-18
+  curtain_2_1_bend range 0 9.949927e-19
+  curtain_2_2_bend range -1.377535e-18 0
+  curtain_2_3_bend range -3.000009e-18 0
+  curtain_2_4_bend range -3.024753e-18 0
+  curtain_2_5_bend range -2.161734e-18 0
+  curtain_2_6_bend range -9.056142e-19 0
+  curtain_3_0_bend range 0 2.252663e-18
+  curtain_3_1_bend range 0 9.949927e-19
+  curtain_3_2_bend range -1.377535e-18 0
+  curtain_3_3_bend range -3.000009e-18 0
+  curtain_3_4_bend range -3.024753e-18 0
+  curtain_3_5_bend range -2.161734e-18 0
+  curtain_3_6_bend range -9.056142e-19 0
+  van_bench_drawer_0 range 0 0
+  van_bench_drawer_1 range 0 0
+  van_bench_drawer_2 range 0 0
+  van_locker_0 range 0 0
+  van_locker_1 range 0 0
+  van_locker_2 range 0 0
+  van_locker_3 range 0 0
+  van_locker_4 range 0 0
+  van_rack_drawer_0 range 0 0
+  van_rack_drawer_1 range 0 0
+  van_rack_drawer_2 range 0 0
+  van_tuner_0 range 0 0
+  van_tuner_1 range 0 0
+  fruit_0_free start / end / min z / max saved step m -0.558 -0.363 0.0354 -0.5554923 -0.3542329 0.03423446 0.03368402 0.00174869
+  fruit_0_top_compress range 0 7.168883e-05
+  fruit_0_bottom_compress range -3.629725e-05 0.0001341158
+  fruit_0_1_bend range -0.0007788574 0
+  fruit_0_0_bend range -0.002650802 0
+  fruit_0_3_bend range 0 0.0007651075
+  fruit_0_4_bend range 0 0.005464015
+  fruit_1_free start / end / min z / max saved step m -0.558 -0.314 0.0364 -0.556009 -0.3071315 0.03528564 0.03467401 0.001753006
+  fruit_1_top_compress range 0 6.378848e-05
+  fruit_1_bottom_compress range -3.437151e-05 0.0001262587
+  fruit_1_1_bend range -0.001451066 0
+  fruit_1_0_bend range -0.002147503 0
+  fruit_1_3_bend range 0 0.001435167
+  fruit_1_4_bend range 0 0.005511832
+  fruit_2_free start / end / min z / max saved step m -0.558 -0.266 0.0344 -0.5569463 -0.262326 0.03319822 0.03274265 0.001687487
+  fruit_2_top_compress range 0 8.418237e-05
+  fruit_2_bottom_compress range -2.32363e-05 0.0001208304
+  fruit_2_1_bend range -0.001325804 0.0004776107
+  fruit_2_0_bend range -0.001857264 0
+  fruit_2_3_bend range -0.0004975946 0.00113513
+  fruit_2_4_bend range 0 0.003340473
+  dot_stroke0 range 0 0.007004352
+  dot_stroke1 range -2.53519e-24 0.006816039
+  dot_stroke2 range 0 0
+  dot_stroke3 range -1.451054e-06 0.006828979
+  dot_stroke4 range -0.0003764098 0.0068011
+  dot_stroke5 range 0 0

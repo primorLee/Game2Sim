@@ -1,0 +1,7 @@
+# Franka Emika Panda with Panda Hand
+
+The model and meshes are adapted from Google DeepMind's [MuJoCo Menagerie, franka_emika_panda](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/franka_emika_panda), revision `75baad4273c9baa79bbafd158a96098831a96b3a`, under [Apache-2.0](LICENSE). This directory contains modified assets.
+
+The model retains the seven arm joints, link transforms, inertias, armatures, joint limits and actuator force limits. Its gripper joints are locked at closed and the original moving-grip actuator, tendon and equality constraints are omitted. The fingers retain their published closed geometry and masses. Tip boxes replace the original finger collision pad assemblies. The distal collision surfaces together measure 28.4 × 17 mm. The `tcp` site is at the lower contact plane, 112.3 mm from the hand frame, with +Z pointing along the fingers and +X along the jaw opening direction. There is no grasping action.
+
+Position gains are retuned and gravity compensation enabled. These are simulation settings and are not a characterization of hardware performance. Visual OBJ meshes are welded and reduced with quadric decimation (fast-simplification 0.2.0). Collision assets for the links and palm are unmodified. Mesh names and material definitions are explicit and RGB values are adjusted. The loader prefixes MJCF names for each role.

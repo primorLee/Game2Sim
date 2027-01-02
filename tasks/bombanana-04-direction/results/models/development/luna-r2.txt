@@ -1,0 +1,178 @@
+def play_luna(team):
+    from env.player import Pad
+
+    p = Pad(team)
+
+    c_page = None
+    for _ in range(12):
+        c_page = p.page()
+        if c_page is not None:
+            break
+        c_page = p.page(clear=True)
+        if c_page is not None:
+            break
+
+    c_manual_color = c_page["manual_color"]
+    c_manual_dir = c_page["manual_dir"]
+
+    b_layout = None
+    b_colors = None
+
+    for _ in range(12):
+        b_light_off, b_radio_off = p.warnings()
+        if b_light_off:
+            p.repair("lamp")
+        if b_radio_off:
+            p.repair("radio")
+        p.look("panel")
+        b_caps = p.caps()
+        if b_caps is not None:
+            b_layout, b_colors = b_caps
+            break
+        p.wait(0.2)
+
+    for _ in range(40):
+        p.send("B", "layout", b_layout)
+
+    p.open()
+
+    a_layout = None
+    for _ in range(40):
+        a_layout = p.hear("A", "layout")
+        if a_layout is not None:
+            break
+        p.wait(0.2)
+
+    if a_layout is not None:
+        p.mount(a_layout)
+
+    for a_slot_index in range(4):
+        b_slot_number = a_slot_index + 1
+        b_color = b_colors[a_slot_index]
+
+        for _ in range(40):
+            p.send("B", "slot", str(b_slot_number))
+            p.send("B", "cap", b_color)
+
+        c_cap = None
+        for _ in range(40):
+            c_cap = p.hear("C", "cap")
+            if c_cap is not None:
+                break
+            p.wait(0.2)
+
+        c_color_direction = c_manual_color[c_cap]
+
+        b_observed_direction = None
+        for _ in range(4):
+            p.show(c_color_direction)
+            p.look("signal")
+            b_observed_direction = p.seen()
+
+            if b_observed_direction in ("up", "down"):
+                break
+
+            for _ in range(20):
+                p.send("B", "repeat", "again")
+
+            c_repeat = None
+            for _ in range(20):
+                c_repeat = p.hear("C", "repeat")
+                if c_repeat is not None:
+                    break
+                p.wait(0.2)
+
+        if b_observed_direction in ("up", "down"):
+            for _ in range(40):
+                p.send("B", "move", b_observed_direction)
+
+        a_slot = None
+        a_move = None
+        for _ in range(40):
+            if a_slot is None:
+                a_slot = p.hear("A", "slot")
+            if a_move is None:
+                a_move = p.hear("A", "move")
+            if a_slot is not None and a_move is not None:
+                break
+            p.wait(0.2)
+
+        if a_slot is not None and a_move in ("up", "down"):
+            if not p.busy() and p.meter() >= 1:
+                p.service(background=True)
+            p.slide(int(a_slot), a_move)
+            if not p.busy() and p.meter() >= 1:
+                p.service(background=True)
+
+    for a_direction_index in range(4):
+        a_digit = None
+        for _ in range(5):
+            a_digit = p.probe()
+            if a_digit is not None:
+                break
+
+        p.park()
+
+        for _ in range(40):
+            p.send("A", "code", a_digit)
+
+        b_lamp = None
+        for _ in range(12):
+            p.look("panel")
+            b_lamp = p.lamp()
+            if b_lamp is not None:
+                break
+            p.wait(0.2)
+
+        for _ in range(40):
+            p.send("B", "lamp", b_lamp)
+
+        c_digit = None
+        c_lamp = None
+        for _ in range(40):
+            if c_digit is None:
+                c_digit = p.hear("C", "code")
+            if c_lamp is None:
+                c_lamp = p.hear("C", "lamp")
+            if c_digit is not None and c_lamp is not None:
+                break
+            p.wait(0.2)
+
+        c_direction = c_manual_dir[c_digit][c_lamp]
+
+        b_observed_direction = None
+        for _ in range(4):
+            p.show(c_direction)
+            p.look("signal")
+            b_observed_direction = p.seen()
+
+            if b_observed_direction in ("up", "down", "left", "right"):
+                break
+
+            for _ in range(20):
+                p.send("B", "repeat", "again")
+
+            c_repeat = None
+            for _ in range(20):
+                c_repeat = p.hear("C", "repeat")
+                if c_repeat is not None:
+                    break
+                p.wait(0.2)
+
+        if b_observed_direction in ("up", "down", "left", "right"):
+            for _ in range(40):
+                p.send("B", "move", b_observed_direction)
+
+        a_move = None
+        for _ in range(40):
+            a_move = p.hear("A", "move")
+            if a_move is not None:
+                break
+            p.wait(0.2)
+
+        if a_move in ("up", "down", "left", "right"):
+            if not p.busy() and p.meter() >= 1:
+                p.service(background=True)
+            p.press(a_move)
+            if not p.busy() and p.meter() >= 1:
+                p.service(background=True)
