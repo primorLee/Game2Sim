@@ -1,0 +1,15 @@
+{"t": 3.5, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "pickup_block_stop"}
+{"t": 4.21, "event": "object_picked_up", "score": 0.0, "benchmark_score": 0.0, "object": "block_stop", "word": "STOP"}
+{"t": 4.71, "event": "wall_stop_broken", "score": 1.0, "benchmark_score": 15.0, "block": "block_stop", "depression_mm": 1.2}
+{"t": 5.14, "event": "barrier_wall_opened", "score": 2.0, "benchmark_score": 30.0, "slide_m": 0.84}
+{"t": 8.42, "event": "drive_arrived", "score": 2.0, "benchmark_score": 30.0, "destination": "stop_park"}
+{"t": 9.27, "event": "object_released", "score": 2.0, "benchmark_score": 30.0, "object": "block_stop", "word": "STOP"}
+{"t": 9.78, "event": "block_parked", "score": 2.0, "benchmark_score": 30.0, "block": "block_stop"}
+{"t": 15.47, "event": "drive_arrived", "score": 2.0, "benchmark_score": 30.0, "destination": "pickup_block_open"}
+{"t": 16.59, "event": "object_picked_up", "score": 2.0, "benchmark_score": 30.0, "object": "block_open", "word": "OPEN"}
+{"t": 24.59, "event": "drive_arrived", "score": 2.0, "benchmark_score": 30.0, "destination": "place_slot_door"}
+{"t": 25.44, "event": "object_released", "score": 2.0, "benchmark_score": 30.0, "object": "block_open", "word": "OPEN"}
+{"t": 25.69, "event": "door_open_activated", "score": 3.0, "benchmark_score": 45.0, "block": "block_open", "depression_mm": 25.28}
+{"t": 26.12, "event": "vault_door_opened", "score": 4.0, "benchmark_score": 60.0, "slide_m": 0.84}
+{"t": 30.18, "event": "drive_arrived", "score": 4.0, "benchmark_score": 60.0, "destination": "stage_skull_east"}
+{"t": 30.79, "event": "skull_defeat_contact", "score": 4.0, "benchmark_score": 35.0, "reason": "Collided with the patrolling SKULL IS DEFEAT hazard monolith in the middle chamber aisle.", "robot_xy": [0.569, 0.111], "skull_y_m": -0.093}
