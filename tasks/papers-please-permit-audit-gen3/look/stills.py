@@ -3,7 +3,8 @@
     python look/stills.py recordings/win-300.npz --out downloads/stills
 
 1_scene.jpg, 2_close.jpg, 3_work.jpg, and 4_eyes.jpg, where the camera under the ceiling is on the left and the one at the wrist on the
-right. Each one stays below 600 KB. --more also draws the pictures that we did not choose.
+right. A bar on top of each picture shows the numbers of the game at that moment: the clock, the credits of the 50, and the citations. It is painted
+over the picture, as in the video. Each one stays below 600 KB. --more also draws the pictures that we did not choose.
 
 --search first draws small pictures under 27 mixtures of sun, sky, and lamps, takes the one in which the room and the view through the
 window both have a good brightness, and puts the best six side by side into light.jpg. --light 1,0.5,1.3 takes a mixture of your own.
@@ -24,17 +25,18 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from env import layout as lay
 from env.recording import load
+from film import TOP, numbers
 
 WIDE, HIGH, MOST_BYTES = 1920, 1080, 600_000
 FOUR = {"1_scene": ("scene",), "2_close": ("close",), "3_work": ("lift",), "4_eyes": ("before", "after")}
 
 
 def moments(film, plan):
-    """Picks a traveller whose permit has the wrong number, or else one with any other flaw on the second paper, and the rows of the round that show what the robot does with the papers."""
+    """Picks the last traveller whose permit has the wrong number, or else one with any other flaw on the second paper, and the rows of the round that show what the robot does with the papers."""
     looked = [e["traveller"] - 1 for e in film["events"] if e["event"] == "paper_uncovered"]
     done = {e["traveller"] - 1 for e in film["events"] if e["event"] in ("judged_right", "citation")}
     flaws = {i: plan["travellers"][i]["flaw"] for i in looked if i in done}
-    turn = next((i for wish in ("permit_number", "permit_name", "permit_expired", "old_ticket") for i, flaw in flaws.items() if flaw == wish), next(iter(flaws)))
+    turn = next((i for wish in ("permit_number", "permit_name", "permit_expired", "old_ticket") for i, flaw in reversed(flaws.items()) if flaw == wish), next(iter(flaws)))
     t, actions = film["t"], list(film["actions"])
     mine = lambda event: next(e["t"] for e in film["events"] if e["event"] == event and e.get("traveller") == turn + 1)
     row = lambda second: int(np.clip(np.searchsorted(t, second), 0, len(t) - 1))
@@ -49,7 +51,7 @@ def cameras(when):
     """name: row, and either the name of a camera of the level or the places of an eye and of what it looks at."""
     x = lay.DOC_X
     return {
-        "scene": (when["stamped"], ((-0.95, 0.92, 0.95), (0.55, -0.10, 0.12))), "close": (when["read"], ((0.26, 0.095, 0.23), (x - 0.01, 0.090, 0.012))),
+        "scene": (when["stamped"], ((-0.95, 0.92, 0.95), (0.55, -0.10, 0.17))), "close": (when["read"], ((0.26, 0.095, 0.23), (x - 0.01, 0.090, 0.012))),
         "lift": (when["lifted"], ((0.16, 0.36, 0.26), (x, 0.01, 0.06))), "before": (when["arrived"], "desk"), "after": (when["read"], "robot/wrist"),
         "more_stamp": (when["stamped"], ((0.18, 0.36, 0.30), (x, -0.03, 0.06))), "more_front": (when["lifted"], ((-1.05, 0.10, 0.95), (0.60, 0.0, 0.15))), "more_ceiling": (when["side by side"], "desk"),
     }
@@ -123,7 +125,7 @@ def main():
     asked.add_argument("--uncounted", action="store_true", help="go on although the windows cannot be counted")
     asked.add_argument("--light", type=lambda text: tuple(map(float, text.split(","))), default=(1.0, 1.0, 1.0))
     asked = asked.parse_args()
-    from PIL import Image
+    from PIL import Image, ImageDraw
 
     from look import windows
     from look.view import View, from_to
@@ -147,9 +149,11 @@ def main():
     for name, parts in {**FOUR, **{k: (k,) for k in drawn if k.startswith("more")}}.items():
         picture = drawn[parts[0]]
         if len(parts) == 2:
-            picture = Image.new("RGB", (WIDE, HIGH // 2))
+            picture = Image.new("RGB", (WIDE, TOP + HIGH // 2))  # the bar stands above these two, because a model sees the whole of them
             for i, part in enumerate(parts):
-                picture.paste(drawn[part].resize((WIDE // 2, HIGH // 2), Image.LANCZOS), (i * WIDE // 2, 0))
+                picture.paste(drawn[part].resize((WIDE // 2, HIGH // 2), Image.LANCZOS), (i * WIDE // 2, TOP))
+        last = cameras(when)[parts[-1]][0]
+        numbers(ImageDraw.Draw(picture), film, last, float(film["t"][last]))
         for quality in range(92, 40, -4):
             picture.save(asked.out / f"{name}.jpg", quality=quality, optimize=True, subsampling=0)
             if (asked.out / f"{name}.jpg").stat().st_size < MOST_BYTES:

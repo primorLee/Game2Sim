@@ -76,6 +76,20 @@ def stops_of(film, plan):
     return sorted(stops)
 
 
+def numbers(draw, film, row, now, more=""):
+    """The numbers of the game in a bar on top: the clock of the day, the credits with the goal, and the citations. A model gets the same ones from look() in interface.py."""
+    from PIL import ImageFont
+
+    big, past = ImageFont.load_default(34), [e for e in film["events"] if e["t"] <= film["t"][row] + 1e-3]
+    opens, closes, pace = NUMBERS["opens"][1], NUMBERS["closes"][1], film["about"]["pace"]
+    hour = min(closes, opens + (closes - opens) * now / (pace * NUMBERS["day"][1]))
+    cited, score, x = sum(e["event"] == "citation" for e in past), int(film["score"][row]), 16
+    draw.rectangle((0, 0, WIDE, TOP), fill=DARK)
+    for words, color in ((f"DAY 4  {int(hour):02d}:{int(60 * (hour % 1)):02d}", WHITE), (f"credits {score} of {NEEDED}", GREEN if score >= NEEDED else WHITE), (f"citations {cited}", RED if cited else WHITE), (more, GRAY)):
+        draw.text((x, 9), words, font=big, fill=color)
+        x += draw.textlength(words, font=big) + 46
+
+
 def caption(image, film, plan, now, row, speed, lesson=()):
     """Writes the numbers, the state of the shift, and the text of the papers around the pictures."""
     from PIL import ImageDraw, ImageFont
@@ -85,16 +99,7 @@ def caption(image, film, plan, now, row, speed, lesson=()):
     past = [e for e in film["events"] if e["t"] <= film["t"][row] + 1e-3]
     about = film["about"]
     off = f", rule off: {', '.join(about['rules_off'])}" if about["rules_off"] else ""
-    draw.rectangle((0, 0, WIDE, TOP), fill=DARK)
-    opens, closes, pace = NUMBERS["opens"][1], NUMBERS["closes"][1], about["pace"]
-    hour = min(closes, opens + (closes - opens) * now / (pace * NUMBERS["day"][1]))
-    cited = sum(e["event"] == "citation" for e in past)
-    score = int(film["score"][row])
-    x = 16
-    for words, color in ((f"DAY 4  {int(hour):02d}:{int(60 * (hour % 1)):02d}", WHITE), (f"credits {score} of {NEEDED}", GREEN if score >= NEEDED else WHITE), (f"citations {cited}", RED if cited else WHITE),
-                         (f"plan {about['plan']}{off}, seed {about['seed']}, {now:.0f} s, " + ("stopped" if lesson else f"speed {speed:g}x"), GRAY)):
-        draw.text((x, 9), words, font=big, fill=color)
-        x += draw.textlength(words, font=big) + 46
+    numbers(draw, film, row, now, f"plan {about['plan']}{off}, seed {about['seed']}, {now:.0f} s, " + ("stopped" if lesson else f"speed {speed:g}x"))
     for at, words in (((8, TOP + 4), "robot sees: camera under the ceiling"), ((8, TOP + SMALL[1] + 4), "robot sees: camera at the wrist")):
         draw.text(at, words, font=small, fill=WHITE, stroke_width=2, stroke_fill=(0, 0, 0))
     draw.line((0, TOP + SMALL[1], SMALL[0], TOP + SMALL[1]), fill=DARK, width=4)
@@ -103,6 +108,7 @@ def caption(image, film, plan, now, row, speed, lesson=()):
 
     # how each traveller was judged
     verdicts = {e["traveller"]: e["event"] for e in past if e["event"] in ("judged_right", "citation")}
+    score = int(film["score"][row])
     over = any(e["event"] in ("day_over", "day_cut_off") for e in past)
     turn = int(film["turn"][row])
     for k in range(1, 21):

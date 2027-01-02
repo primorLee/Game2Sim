@@ -108,7 +108,7 @@ The travellers. Each one stands outside until the horn calls, needs 5 s to the w
 
 ## Plans
 
-Played by the rules alone on 4000 days, seeds 0 to 3999, with the times of the Panda. Who does not lift a passport is faster, and serves up to 16 travellers in place of 13. "Stops at 50" means that no more travellers are called once 50 credits are there. With the times of the TidyBot, leaving out the ID cards wins 48.6 %, leaving out the papers of foreigners 64.3 %, both when they stop at 50, and all the others stay within 5 points. What the robots did stands in the [README](README.md#results).
+Played by the rules alone on 4000 days, seeds 0 to 3999, with the times of the Panda. Who does not lift a passport is faster, and serves up to 17 travellers in place of 13. "Stops at 50" means that no more travellers are called once 50 credits are there. With the times of the TidyBot, every number stays within one point. What the robots did stands in the [README](README.md#results).
 
 | Plan | What it does | Wins, when it works until 18:00 | Wins, when it stops at 50 |
 |---|---|---|---|
@@ -117,12 +117,20 @@ Played by the rules alone on 4000 days, seeds 0 to 3999, with the times of the P
 | Shortcut, `deny_all` | Reads nothing and gives everybody a red stamp | 0 % | 0 % |
 | `approve_all`, `both_stamps` | A green stamp for everybody, or both stamps | 0 % | 0 % |
 | Second paper only, `paper_only` | Lifts and compares, but does not ask whether the passport itself is good | 0 % | 0 % |
-| Guess, `guess` | Never lifts a passport, and throws a coin for each good one | 13.3 % | 16.4 % |
-| Not a plan here: leaves out the ID cards | Lets in every citizen with a good passport | 44.1 % | 47.5 % |
-| Not a plan here: leaves out the papers of foreigners | Lets in every foreigner with a good passport | 60.5 % | 63.3 % |
+| Guess, `guess` | Never lifts a passport, and throws a coin for each good one | 12.7 % | 16.1 % |
+| Not a plan here: leaves out the ID cards | Lets in every citizen with a good passport | 44.3 % | 47.5 % |
+| Citizens only, `cards_only` | Looks below the passports of citizens, and lets in every foreigner with a good passport. The plan stops at 50 | 60.6 % | 63.3 % |
 | Not a plan here: forgets one of the six checks on second papers | | 77.4 to 97.3 % | 82.5 to 98.1 % |
-| Not a plan here: forgets two of them | | 44.1 to 85.3 % | 47.5 to 88.5 % |
-| Not a plan here: forgets three of them | | 33.7 to 69.1 % | 38.0 to 73.3 % |
+| Not a plan here: forgets two of them | | 44.3 to 85.3 % | 47.5 to 88.5 % |
+| Not a plan here: forgets three of them | | 33.8 to 69.1 % | 38.0 to 73.3 % |
+
+**Three ways to draw the line were tried, and the third one is used.** Each of them has three bad passports among the first twelve travellers.
+
+1. 60 % of the people are citizens, and a coin decides about each second paper. Not used: who never looks at ID cards still won about 64 % of the days, and who never looks at the papers of foreigners about 88 %.
+2. The number of wrong second papers among the first twelve is fixed, four of one kind and at most one of the other. Not used: it gave the answer away. Who never lifted a passport and only counted the slips won 53 % of 2000 days.
+3. A coin decides about each second paper, and on some days most people are citizens, on the others most are foreigners. It is used, although the papers of foreigners can be left out more often than before, and a coin wins more often. We stopped there, and did not look for better numbers.
+
+Before this change, one passport a day was bad, 16 travellers were served, and one person in three was a citizen. Who never looked at the papers of foreigners won 51.6 % then, if it stopped at 50, and a coin 8.6 %. Both win more often now.
 
 **What still wins, although it should not.** Ten right verdicts pay for the day, and a careful robot has them after about four fifths of it. So somebody who has earned 50 credits may waste the rest of the day and still wins. Two citations are free, as in the game, so a policy that overlooks one kind of mistake wins most days. The draw of a line is random, but not every line is used, so somebody who remembers all slips of the day and knows the program can do better than a coin. Such a player never lifts a passport, decides by a table learnt from 12000 other lines, and wins 29 % of 2000 days. And a policy that never looks at one of the two kinds of second paper wins about every second day.
 

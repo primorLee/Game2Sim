@@ -98,14 +98,41 @@ python film.py recordings/win-300.npz --out downloads/win.mp4 --speed 1.7 --seco
 
 ### How far guessing goes
 
-Nothing in sight tells whether the paper below a good passport is wrong, and about half of them are. So nobody who does not look can be right about them much more than half of the time. What helps a guesser is that a day pays 5 credits for each right verdict, that the first two citations cost nothing, and that one may stop calling as soon as 50 credits are there. The plan `guess` does all of this. By the rules alone, with the times of our robot, it wins 16.4 % of 4000 days. Three bad passports a day help it, because it sees them without a look below. The draw of a line is random, but not every line is used, so somebody who remembers all slips of the day and knows the program can do better than a coin. Such a player never lifts a passport, decides by a table learnt from 12000 other lines, and wins 29 % of 2000 days. So a single win proves little. Play many seeds.
+Nothing in sight tells whether the paper below a good passport is wrong, and about half of them are. So nobody who does not look can be right about them much more than half of the time. What helps a guesser is that a day pays 5 credits for each right verdict, that the first two citations cost nothing, and that one may stop calling as soon as 50 credits are there. The plan `guess` does all of this. By the rules alone, with the times of our robot, it wins 16.1 % of 4000 days. Three bad passports a day help it, because it sees them without a look below. The draw of a line is random, but not every line is used, so somebody who remembers all slips of the day and knows the program can do better than a coin. Such a player never lifts a passport, decides by a table learnt from 12000 other lines, and wins 29 % of 2000 days. So a single win proves little. Play many seeds.
 
 Whoever treats all alike wins no day. About every second line would let them, and the seed then draws another line, see [RULES.md](RULES.md#scoring-start-and-end).
+
+### What wins, side by side
+
+These numbers come from the rules alone, on 4000 days, with the times of the Panda, and every plan stops as soon as 50 credits are there. No robot moved for them. What still wins stands next to what does not.
+
+| What the plan does | Wins, before the last change of the draw | Wins now |
+|---|---|---|
+| Looks at everything | 100 %, 16 travellers | 100 %, 13 travellers |
+| Never lifts a passport, and lets in everybody with a good one | 0 % | 0 % |
+| Treats everybody alike: all green, all red, or both stamps | 0 % | 0 % |
+| Never asks whether the passport itself is good | 100 % | 0 % |
+| Never looks at the ID cards of citizens | 94.8 % | 47.5 % |
+| Never looks at the papers of foreigners, entry permits among them | 51.6 % | **63.3 %, which is worse** |
+| Never lifts a passport, and throws a coin | 8.6 % | **16.1 %, which is worse** |
+| Never lifts a passport, but remembers every slip and has learnt the draw from 12000 other lines | 9.1 % of 2000 days | **29.0 % of 2000 days, which is worse** |
+| Forgets one of the six checks on second papers | 99.5 to 99.8 % | 82.5 to 98.1 % |
+| Forgets two of them | 92.4 to 94.8 % | 47.5 to 88.5 % |
+| Forgets three of them | 70.7 to 74.4 % | 38.0 to 73.3 % |
+| Gets ten right, and then wastes the rest of the day | 100 % | 100 % |
+
+With the times of the TidyBot, every one of these numbers stays within half a point. The numbers for a day that runs until 18:00 are in [RULES.md](RULES.md#plans).
+
+**Three ways to draw the line were tried, and the third one is used.** Each of them has three bad passports among the first twelve travellers.
+
+1. 60 % of the people are citizens, and a coin decides about each second paper. Not used: who never looks at ID cards still won about 64 % of the days, and who never looks at the papers of foreigners about 88 %.
+2. The number of wrong second papers among the first twelve is fixed, four of one kind and at most one of the other. Not used: it gave the answer away. Who never lifted a passport and only counted the slips won 53 % of 2000 days.
+3. A coin decides about each second paper, and on some days most people are citizens, on the others most are foreigners. It is used, although the papers of foreigners can be left out more often than before, and a coin wins more often. We stopped there, and did not look for better numbers.
 
 ### Weaknesses that are left
 
 - **The day forgives mistakes, as the game does.** Two citations cost nothing but the pay. By the rules alone, on 4000 days, a plan that leaves out one of the six checks on the second paper wins 83 to 98 % of the days if it stops at 50 credits, depending on the check. Who leaves out two checks wins 48 to 89 %, and who leaves out three 38 to 73 %. So a win shows that a policy looks below the passport, and not that it checks everything. The number of citations in the trace tells more
-- **One kind of second paper can be left out on about every second day.** Who never looks at the ID cards of citizens wins 47.5 % of the days if it stops at 50 credits, and who never looks at the papers of foreigners 63.3 %. With the times of the TidyBot it is 48.6 and 64.3 %. Who leaves out both never wins
+- **One kind of second paper can be left out on about every second day.** Who never looks at the ID cards of citizens wins 47.5 % of the days if it stops at 50 credits, and who never looks at the papers of foreigners 63.3 %. With the times of the TidyBot it is the same. Who leaves out both never wins
 - **Ten right verdicts are enough.** A careful robot has its 50 credits after about four fifths of the day. Whoever wastes the rest of the day still wins, with the full benchmark score
 - **Other ways to uncover the second paper count too.** The robot may push the passport aside in place of lifting it. The second paper has to come into view all the same
 - **Our plans do not read pictures,** so nobody has shown yet that the letters can be read in them, although they look large enough

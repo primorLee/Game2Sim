@@ -6,7 +6,7 @@ Where the papers lie, they take from the true state.
 
 import random
 
-from env.papers import wrong_with_paper, wrong_with_passport
+from env.papers import HOME, wrong_with_paper, wrong_with_passport
 from env.rules import NEEDED
 
 
@@ -30,27 +30,32 @@ def day(level, choose, stamp=True, enough=None):
                 yield from robot.until(level.at_desk, 25)
 
 
-def inspector(level, look_below):
-    """Denies if the passport is wrong. If it is not, lifts it off the second paper and compares both, unless `look_below` is off."""
+def inspector(level, look_below, enough=None):
+    """Denies if the passport is wrong. If it is not, and `look_below` says yes to this passport, lifts it off the second paper and compares both."""
     today = level.game.today
 
     def choose(level):
         passport = level.read("passport")
         wrong = wrong_with_passport(passport, today)
-        if not wrong and look_below:
+        if not wrong and look_below(passport):
             paper = yield from level.robot.look_below()
             wrong = wrong_with_paper(passport, paper, today)
         return ("red",) if wrong else ("green",)
 
-    yield from day(level, choose)
+    yield from day(level, choose, enough=enough)
 
 
 def win(level):
-    yield from inspector(level, look_below=True)
+    yield from inspector(level, look_below=lambda passport: True)
 
 
 def lose(level):
-    yield from inspector(level, look_below=False)
+    yield from inspector(level, look_below=lambda passport: False)
+
+
+def cards_only(level):
+    """Looks below the passports of citizens only, so it never sees an entry permit, and stops as soon as the day has paid for itself. It wins on most of the days on which few foreigners come."""
+    yield from inspector(level, look_below=lambda passport: passport["country"] == HOME, enough=NEEDED)
 
 
 def guess(level):
