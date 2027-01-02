@@ -9,7 +9,7 @@ Written by the assistant on 1 January 2027. It is the content of the proposal is
 - Part: the Gourmet Chef job of Job Simulator, catalog ID `job-simulator`: cook what one customer orders.
 - Robot: Franka Panda on a Clearpath Ridgeback, the arm on a 0.30 m column. Simulator: MuJoCo 4.2.0, CPU. Since 2 January 2027 a UR5e and a Kinova Gen3, each with a Robotiq 2F-85, play the same level in folders of their own (`job-simulator-gourmet-chef-ur5e`, `job-simulator-gourmet-chef-gen3`), as the list of what a task needs now asks.
 - Winning plan: switch the stove on, lay the patty on the griddle, stay until it is cooked, take it off, then put it, the bun, and the two toppings on the tray, and ring the bell. Losing plan: the same, but it fetches the bun and the toppings while the patty cooks, and the patty burns. Shortcut: serve the patty raw, without cooking.
-- Tested rule: food left on the hot griddle burns (`food_burns`).
+- Tested rule: the patty, left on the hot griddle, burns (`food_burns`).
 - Left out: pans, knobs, stacking the burger, the other foods and machines of the kitchen.
 
 This task reuses the robot, the controller, the skills, and the recorder of our earlier task `left-4-dead-2-scavenge`, which was not submitted because another team built that part first.
@@ -18,7 +18,7 @@ This task reuses the robot, the controller, the skills, and the recorder of our 
 
 | Measure | Value | Compared with |
 |---|---|---|
-| Grip: finger force × friction × fingers | Panda 35 N × 2.0 × 2 = 140 N. The 2F-85 of the UR5e and the Gen3 keeps the actuator of Menagerie, and the pads have the same friction 2.0 | the heaviest food, the patty, 0.09 kg × 9.81 = 0.9 N |
+| Grip: finger force × friction × fingers | Panda: the gripper squeezes with up to 70 N in all, 35 N on each finger (measured on the patty), so 35 N × 2.0 × 2 = 140 N. 2F-85 of the UR5e and the Gen3: the actuator of Menagerie, unchanged, pressed each pad on the patty with 51 N (measured with the UR5e), so 51 N × 2.0 × 2 = 204 N | the heaviest food, the patty, 0.09 kg × 9.81 = 0.9 N |
 | Payload | Panda 3 kg, UR5e 5 kg, Gen3 4 kg (data sheets) | 0.09 kg |
 | Reach | every target 0.73 m in front of the base centre, the hand at 0.92 to 1.09 m, and the switch of the stove 0.38 m to the side. Panda and UR5e: the arm on a 0.30 m column 0.15 m ahead of the middle of the base, 0.58 m from the targets. Gen3: on a 0.45 m column 0.30 m ahead, 0.43 m from the targets | inverse kinematics within 1 mm in position for every target, for all three. The Gen3 on the column of the Panda missed the high points over the pantry and the tray by up to 88 mm, with its wrist at its limits; on the column of 0.45 m, 0.30 m ahead, every joint keeps 0.55 rad or more from its limits |
 | Grip width | Panda 80 mm, 2F-85 85 mm open | food 58 to 66 mm wide |
@@ -30,11 +30,11 @@ This task reuses the robot, the controller, the skills, and the recorder of our 
 - Rules, detectors, and layouts with tests that need no simulator. Tests with the simulator: reset, pressing the stove button, the tools alone.
 - Trials of 16 seeds, the three checks. New seeds 100 to 115 with the winning plan.
 - Recordings of every seed for the winning and the losing plan, videos of a win, a loss, and the shortcut, in the Hugging Face dataset `HanyueShen/job-simulator-gourmet-chef`, tag `v2`. Tag `v3` has them again for the code with `env/robot.py`, and for the UR5e (`ur5e/`) and the Gen3 (`gen3/`) a video of a win and the recordings of every seed.
-- The UR5e and the Gen3 (2 January 2027): the robot moved into `env/robot.py`, with the arm attached by MjSpec instead of an `attach` element in the MJCF. Seeds 0 to 3 of the Panda replayed the same afterwards. The copies exchange only `env/robot.py`, `env/assets.json`, and the id in `task.json`. The robot of each folder was taken from our task `triple-town-last-piece`, with two changes: the point between the pads, and the carrying pose. All trials of the three folders were played again.
+- The UR5e and the Gen3 (2 January 2027): the robot moved into `env/robot.py`, with the arm attached by MjSpec instead of an `attach` element in the MJCF. Seeds 0 to 3 of the Panda replayed the same afterwards. The copies exchange only `env/robot.py`, `env/assets.json`, the id in `task.json`, and the pages. The trials of a table may name different commits: the `code` hash, not the commit, says which code played them, and it is the same for every row of a table. The robot of each folder was taken from our task `triple-town-last-piece`, with two changes: the point between the pads, and the carrying pose. All trials of the three folders were played again.
 
 ## Open
 
-- Open the sources of RULES.md, which a second assistant found, or play the job, and check the rules marked *source*.
+- Play the job and compare the rules marked *source* with the game. Henry Shen reviewed the task and its sources before submission, but nobody played the job for this task.
 - Let a model play through `agent/tools.py`.
 - More levels: two orders at once on two burners, a second customer, a pan.
 

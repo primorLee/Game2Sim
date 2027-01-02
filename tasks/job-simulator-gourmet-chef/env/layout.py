@@ -44,7 +44,7 @@ PANTRY_X = COUNTER_D - INSET               # x of the food on the pantry counter
 PANTRY_SLOTS = [1.25, 1.75, 2.25, 2.75, 3.25, 3.75]   # y of the six places on the pantry counter
 
 # the food. Half sizes: (radius, half height) for a cylinder, (half x, half y, half height) for a box.
-# Each fits between the fingers of the Panda, which open to 80 mm. Sizes are own choice, a slider burger.
+# Each fits between the fingers of all three robots: the Panda opens to 80 mm, the Robotiq 2F-85 to 85 mm. Sizes are own choice, a slider burger.
 FOOD = {
     "bun":     {"shape": "cylinder", "size": (0.033, 0.024), "mass": 0.06, "rgba": "0.80 0.55 0.25 1"},
     "patty":   {"shape": "cylinder", "size": (0.032, 0.018), "mass": 0.09, "rgba": "0.85 0.45 0.45 1"},

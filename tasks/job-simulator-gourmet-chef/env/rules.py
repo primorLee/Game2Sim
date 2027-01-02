@@ -17,7 +17,7 @@ NUMBERS = {
 }
 # rules that can be switched off for the second check, each with one line on what it does
 RULES = {
-    "food_burns": "food left on the hot griddle too long burns, and burnt food is ruined: there is only one patty, so the order fails",
+    "food_burns": "the patty, left on the hot griddle too long, burns, and a burnt patty is ruined: there is only one, so the order fails",
     "raw_rejected": "the customer sends back a raw patty. Off: a raw patty is served like a cooked one",
     "exact_order": "the customer sends back an order that lacks an item of the ticket or has one that the ticket does not name",
     "customer_patience": "the customer leaves when the order is not served within patience_s",

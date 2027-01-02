@@ -44,8 +44,8 @@ def tune(model, grip_u, finger_bodies):
     """Pads, grip, and joint servos, changed at load time, as references/physics.md of the Skill says.
 
     The position servos of the Gen3 in Menagerie have kp 2000 and kv 100 (large joints), kp 500 and kv 50 (small
-    joints). With that much damping the joints trail their targets by 50 to 100 ms, and the fingers drag a peg
-    sideways while the hand lifts. The real arm runs its own joint controllers at 1 kHz and follows closely. So the
+    joints). With that much damping the joints trail their targets by 50 to 100 ms, as our task triple-town-last-piece
+    measured. The real arm runs its own joint controllers at 1 kHz and follows closely. So the
     damping is lowered to ARM_KV, with the same stiffness and the same torque limits.
     """
     import mujoco
