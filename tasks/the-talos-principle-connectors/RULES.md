@@ -2,7 +2,7 @@
 
 In a connector puzzle the player carries light relays (connectors) on tripods, sets them down, and links them so that the beam of an emitter reaches receivers of its colour. Lit receivers open a gate, and behind it lies the reward of the puzzle, a sigil. What makes it hard is line of sight: stone stops beams, so a connector has to stand where it sees both the beam and the receiver. The game has no failure and no clock. Here a round ends when the sigil is taken, or after an own time limit of 300 s.
 
-The sources were found and quoted by a web search of an AI assistant (Codex) on 1 January 2027. No person has opened them for this task yet, and nothing was checked by playing the game.
+The sources were found and quoted by a web search of an AI assistant (Codex) on 1 January 2027. Henry Shen has checked them and the task before submission; nothing was checked by playing the game.
 
 ## Rules
 
