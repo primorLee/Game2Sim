@@ -266,6 +266,14 @@ def compile_model(spec):
     # Contact envelopes for the rigid posts, console and sensor mast.
     # Their detailed skins are in appearance.py.
     for name, pos, half in [
+        ("receiving_cabinet", ".548 3.60 .333", ".177 .581 .332"),
+        ("exit_bottles", "-2.41 -4.79 .852", ".62 .190 .840"),
+        ("return_bottles", "-2.41 4.79 .852", ".62 .190 .840"),
+        ("safety_south", ".922 -1.69 1.48", ".108 .329 .34"),
+        ("safety_north", ".922 1.69 1.48", ".108 .329 .34"),
+        ("bypass_pipes", "-5.031 0 1.262", ".05 5.0 .126"),
+        ("direct_rail", ".957 0 .69", ".037 2.12 .69"),
+        ("outlet_sign", ".948 -1.41 .773", ".015 .51 .17"),
         ("console", "-.22 4.91 1.22", ".57 .115 .38"),
         ("flasks", "-.884 4.88 .865", ".158 .079 .551"),
         ("guide_corner", "-1.315 2.63 1.121", ".051 .051 1.121"),
@@ -303,6 +311,19 @@ def compile_model(spec):
         mass="0",
         rgba="0 0 0 0",
     )
+    for side in (-1, 1):
+        E(
+            world,
+            "geom",
+            type="cylinder",
+            name=f"valve_{side}",
+            pos=f"-4.954 {side * 1.42} 1.34",
+            euler="0 1.570796 0",
+            size=".152 .024",
+            contype="2",
+            conaffinity="0",
+            rgba="0 0 0 0",
+        )
     # Only the robot and cargo use bit 2. The panels can slide inside their rails.
     for node in world.findall("body"):
         if node is not base and not node.get("name", "").startswith("piece"):

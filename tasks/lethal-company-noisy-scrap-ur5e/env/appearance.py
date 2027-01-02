@@ -18,7 +18,17 @@ def dress(root):
     visual.find("global").attrib.update(offwidth="1920", offheight="1080")
     ET.SubElement(visual, "quality", shadowsize="2048", offsamples="4", numslices="32")
     ET.SubElement(visual, "headlight", active="0")
-    ET.SubElement(visual, "map", znear=".002", zfar="8", shadowscale="1.2")
+    ET.SubElement(visual, "map", znear=".002", zfar="8", shadowscale=".63", haze=".05")
+
+    ET.SubElement(
+        assets,
+        "texture",
+        type="skybox",
+        name="dusk",
+        file=str(folder / "dusk.png"),
+        gridsize="2 3",
+        gridlayout="RLUDFB",
+    )
 
     def material(name, color, shine=0.22, gloss=0.25, emit=0):
         return ET.SubElement(
@@ -128,7 +138,7 @@ def dress(root):
             coat(g, "concrete")
         if g.get("name", "").startswith("leg"):
             coat(g, "gunmetal")
-    box((1.17, -2.51, 1.73), (0.09, 2.63, 1.67), "paint")
+    box((1.17, -3.56, 1.73), (0.09, 1.58, 1.67), "paint")
     box((-0.97, -5.115, 1.68), (2.15, 0.1, 1.72), "paint")
     for y in np.arange(-4.95, -1.8, 0.38):
         box((1.045, y, 1.72), (0.022, 0.015, 1.64), "gunmetal")
@@ -368,7 +378,7 @@ def dress(root):
         box((0.366, y, 0.308), (0.008, 0.102, 0.219), "bluegrey")
         for i in range(6):
             box((0.354, y, 0.15 + 0.026 * i), (0.005, 0.071, 0.005), "rubber")
-    box((1.17, 2.63, 1.74), (0.098, 2.51, 1.66), "paint")
+    box((1.17, 3.61, 1.74), (0.098, 1.53, 1.66), "paint")
     box((0.996, 3.68, 1.25), (0.058, 1.02, 1.20), "gunmetal")
     for y in (3.12, 4.24):
         box((0.927, y, 1.16), (0.034, 0.544, 1.077), "bluegrey")
@@ -423,34 +433,222 @@ def dress(root):
             box((x, y, 1.316), (0.024, 0.332, 0.005), "steel")
     for x in (-5.01, -3.93, -1.21, 0.84):
         box((x, 0, 0.002), (0.017, 2.54, 0.001), "ochre")
-    box((-5.197, 0, 1.96), (0.093, 5.13, 1.41), "paint")
-    for y in np.linspace(-4.85, 4.85, 20):
-        box((-5.078, y, 1.69), (0.019, 0.039, 1.66), "bluegrey")
-    for z, mat in (
-        (0.29, "gunmetal"),
-        (1.19, "steel"),
-        (1.34, "redox"),
-        (2.6, "gunmetal"),
-    ):
-        tube((-5.027, -5, z), (-5.027, 5, z), 0.045, mat)
-    for y in np.linspace(-1.81, 1.81, 9):
-        box((1.039, y, 1.62), (0.023, 0.021, 1.62), "bluegrey")
-    for z in (0.35, 1.04, 1.92):
-        tube((0.944, -2.12, z), (0.944, 2.1, z), 0.04, "gunmetal")
-    box((0.899, 0, 1.514), (0.032, 1.08, 0.29), "gunmetal")
-    plate("lane", (0.863, 0, 1.514), 1.95, 0.34)
+    # Outside the facility exit the walkways are open to the horizon. The concrete
+    # parapets are also the colliders. Pipework and the skyline are visual only.
+    for y in np.linspace(-4.85, 4.85, 13):
+        box((-5.111, y, 0.67), (0.035, 0.036, 0.67), "bluegrey")
+        box((-5.077, y, 1.102), (0.004, 0.024, 0.095), "ochre")
+    for z, mat in ((0.29, "gunmetal"), (1.19, "steel"), (1.34, "redox")):
+        tube((-5.027, -5, z), (-5.027, 5, z), 0.044, mat)
+    for y in (-3.52, 0, 3.52):
+        box((-5.146, y, 1.386), (0.049, 0.168, 0.067), "gunmetal")
+        box((-5.094, y, 1.386), (0.008, 0.143, 0.017), "amberled")
+    for y in np.linspace(-1.72, 1.82, 6):
+        box((1.039, y, 0.715), (0.023, 0.025, 0.716), "bluegrey")
+    for z in (0.35, 1.04, 1.36):
+        tube(
+            (0.957, -2.12, z),
+            (0.957, 2.17, z),
+            0.033,
+            "ochre" if z > 1.3 else "gunmetal",
+        )
+    box((0.962, -1.41, 0.773), (0.023, 0.51, 0.17), "gunmetal")
+    plate("lane", (0.937, -1.41, 0.773), 0.96, 0.18)
     plate("outer", (-3.852, 0, 0.69), 1.28, 0.32)
-    box((-2, 5.106, 1.75), (3.28, 0.085, 1.66), "paint")
-    box((-4.115, -5.113, 1.75), (0.997, 0.09, 1.66), "paint")
-    for sign in (-1, 1):
-        for x in np.arange(-4.92, 1.05, 0.56):
-            if x < -3 or sign == 1:
-                box((x, sign * 4.98, 1.68), (0.041, 0.029, 1.62), "bluegrey")
+
+    # The aft bulkhead stops at the edge of the ship, leaving the long way
+    # round exposed. Overhead lamps sit on steel outriggers.
+    box((-0.16, 5.106, 1.75), (1.22, 0.085, 1.66), "paint")
+    for x in np.arange(-1.26, 1.05, 0.56):
+        box((x, 4.98, 1.68), (0.041, 0.029, 1.62), "bluegrey")
+    for side in (-1, 1):
+        extent = 1.28 if side == 1 else 3.0
         for z in (0.13, 1.43, 2.28):
-            box((-2, sign * 4.94, z), (3.018, 0.031, 0.033), "gunmetal")
+            box((1.0 - extent, side * 4.94, z), (extent, 0.031, 0.033), "gunmetal")
         for x in (-4.5, -2.31):
-            box((x, sign * 4.91, 1.96), (0.46, 0.052, 0.07), "gunmetal")
-            box((x, sign * 4.851, 1.96), (0.398, 0.009, 0.024), "lamp")
+            box((x, side * 4.99, 1.76), (0.037, 0.037, 0.292), "bluegrey")
+            box((x, side * 4.91, 1.96), (0.46, 0.052, 0.07), "gunmetal")
+            box((x, side * 4.851, 1.96), (0.398, 0.009, 0.024), "lamp")
+        for x in np.linspace(-4.94, -1.43, 8 if side == 1 else 5):
+            if side < 0 and x > -3.18:
+                continue
+            box((x, side * 5.013, 1.16), (0.025, 0.033, 0.524), "bluegrey")
+        box((-3.22, side * 5.012, 1.69), (1.8, 0.025, 0.022), "ochre")
+    for x0, x1, y in (
+        (-5.095, -4.45, 0),
+        (1.16, -0.10, 0),
+        (1.16, -0.40, -3.92),
+    ):
+        box((x0, y, 2.045), (0.041, 0.052, 0.79), "gunmetal")
+        for dy in (-0.72, 0.72):
+            box(
+                ((x0 + x1) / 2, y + dy, 2.842),
+                (abs(x0 - x1) / 2 + 0.069, 0.022, 0.032),
+                "gunmetal",
+            )
+        box((x0, y, 2.842), (0.037, 0.803, 0.032), "gunmetal")
+        box((x1, y, 2.79), (0.086, 1.01, 0.044), "gunmetal")
+        box((x1, y, 2.737), (0.068, 1.0, 0.011), "lamp")
+
+    # Silhouettes of the adjacent plant. Keep all of these behind the parapet.
+    for x, y, r, h in [
+        (-9.1, -2.7, 0.89, 3.38),
+        (-9.1, -4.78, 0.87, 3.16),
+        (4.56, 3.77, 1.20, 3.89),
+        (5.81, 1.47, 0.94, 3.48),
+        (6.08, -1.15, 0.93, 2.99),
+        (-6.84, 9.6, 0.93, 2.91),
+    ]:
+        cyl((x, y, (h - 3) / 2), r, (h + 3) / 2, "bluegrey")
+        for f in (0.51, 0.84, 0.962, 1.0):
+            cyl((x, y, h * f), r + 0.048, 0.048, "gunmetal")
+        cyl((x, y, h + 0.096), r * 0.43, 0.1, "steel")
+        for a in np.arange(0, 2 * np.pi, np.pi / 4):
+            xx = x + r * np.cos(a)
+            yy = y + r * np.sin(a)
+            tube((xx, yy, 1.01), (xx, yy, h + 0.25), 0.019, "gunmetal")
+        cyl((x, y, h + 0.28), 0.026, 0.213, "gunmetal")
+        cyl((x, y, h + 0.497), 0.048, 0.041, "amberled")
+
+    def relay(x, y, w, h):
+        for a in (-1, 1):
+            for b in (-1, 1):
+                tube(
+                    (x + a * w, y + b * w, -2.0),
+                    (x + a * w * 0.45, y + b * w * 0.45, h),
+                    0.029,
+                    "gunmetal",
+                )
+        for t in np.arange(8) / 8:
+            u = w * (1 - 0.55 * t)
+            v = u - w * 0.55 / 8
+            for a in (-1, 1):
+                tube(
+                    (x + a * u, y - u, t * h),
+                    (x - a * v, y - v, (t + 0.125) * h),
+                    0.019,
+                    "gunmetal",
+                )
+                tube(
+                    (x - u, y + a * u, t * h),
+                    (x - v, y - a * v, (t + 0.125) * h),
+                    0.019,
+                    "gunmetal",
+                )
+        box((x, y, h), (0.49, 0.49, 0.059), "bluegrey")
+        cyl((x, y, h + 0.38), 0.043, 0.38, "steel")
+        cyl((x, y, h + 0.78), 0.068, 0.059, "amberled")
+        for z in (h - 0.11, h - 0.88):
+            box((x, y, z), (0.052, 1.17, 0.051), "gunmetal")
+            for s in (-1, 1):
+                cyl((x, y + s * 1.08, z - 0.169), 0.056, 0.128, "jade")
+
+    relay(-8.38, 4.5, 0.46, 5.07)
+    relay(-8.38, -6.58, 0.44, 4.53)
+    relay(4.78, -3.28, 0.39, 4.63)
+    for z in (4.96, 4.19):
+        for side in (-1, 1):
+            t = np.linspace(0.0, 1.0, 15)
+            pts = [
+                (
+                    -8.38,
+                    4.5 + side * 1.08 - 11.08 * f,
+                    z - 0.54 * f - 0.31 - 2.3 * f * (1 - f),
+                )
+                for f in t
+            ]
+            for a, b in zip(pts, pts[1:]):
+                tube(a, b, 0.014, "rubber")
+    # A freighter backs up to the pad. Both roller shutters retract into the
+    # upper cassette, behind a ribbed skirt with a row of running lights.
+    material("ceramic", (167, 163, 143), 0.39, 0.32, 0.20)
+    material("nav", (198, 45, 22), 0.22, 0.30, 0.78)
+    material("primer", (118, 54, 31), 0.19, 0.40, 0.20)
+    for shell, glow in [("bluegrey", 0.07), ("ochre", 0.08), ("redox", 0.075)]:
+        assets.find(f"material[@name='{shell}']").set("emission", str(glow))
+    box((-0.15, 4.57, 3.58), (1.139, 1.78, 0.673), "bluegrey")
+    box((-0.15, 5.67, 2.43), (1.205, 0.606, 1.642), "paint")
+    for z in (2.47, 4.20):
+        box((-0.15, 4.44, z), (1.36, 2.04, 0.088), "gunmetal")
+        box((-0.15, 2.395, z), (0.69, 0.012, 0.016), "amberled")
+        box((-1.517, 3.86, z), (0.018, 1.13, 0.016), "amberled")
+    for i in range(6):
+        x = -1.26 + 0.444 * i
+        box(
+            (x, 2.468, 3.32),
+            (0.217, 0.055, 0.77),
+            "ceramic" if i in [0, 5] else "bluegrey",
+        )
+        for z in (2.615, 4.03):
+            box((x, 2.401, z), (0.198, 0.012, 0.035), "gunmetal")
+        box((x, 2.402, 3.664), (0.216, 0.012, 0.122), "primer")
+        if 1 <= i <= 4:
+            box((x, 2.392, 3.142), (0.185, 0.018, 0.24), "gunmetal")
+            for blade in range(6):
+                box(
+                    (x, 2.36, 2.964 + 0.063 * blade),
+                    (0.171, 0.017, 0.015),
+                    "steel",
+                    euler="-.23 0 0",
+                )
+        else:
+            for z in (2.904, 3.889):
+                box((x, 2.389, z), (0.068, 0.019, 0.032), "nav")
+    for i in range(8):
+        y = 2.698 + 0.46 * i
+        box(
+            (-1.456, y, 3.323),
+            (0.059, 0.219, 0.77),
+            "bluegrey" if i in (0, 1, 6, 7) else "ceramic",
+        )
+        box((-1.52, y, 3.664), (0.009, 0.218, 0.122), "primer")
+        for z in (2.625, 4.005):
+            box((-1.523, y, z), (0.012, 0.188, 0.047), "gunmetal")
+        if i in (1, 2, 3):
+            box((-1.53, y, 3.13), (0.02, 0.204, 0.161), "gunmetal")
+            box((-1.553, y, 3.13), (0.009, 0.171, 0.133), "jade")
+    # Telescoping support and running gear beyond the right fence.
+    for x, y in [(1.808, 3.19), (1.808, 5.151), (-1.918, 5.969)]:
+        box((x * 0.65, y, 2.883), (0.417, 0.284, 0.192), "gunmetal")
+        for z, r, h, mat in [
+            (2.934, 0.362, 0.731, "ceramic"),
+            (3.36, 0.375, 0.117, "primer"),
+            (3.719, 0.264, 0.067, "steel"),
+            (2.42, 0.385, 0.096, "gunmetal"),
+            (2.304, 0.39, 0.017, "amberled"),
+            (2.065, 0.341, 0.188, "bluegrey"),
+            (1.851, 0.362, 0.027, "gunmetal"),
+        ]:
+            cyl((x, y, z), r, h, mat)
+        for az in np.arange(8) * np.pi / 4:
+            u, v = x + 0.352 * np.cos(az), y + 0.352 * np.sin(az)
+            tube((u, v, 2.39), (u, v, 3.32), 0.019, "steel")
+            cyl((u, v, 2.461), 0.033, 0.069, "gunmetal")
+        cyl((x, y, 0.95), 0.088, 0.94, "steel")
+        cyl((x, y, 0.48), 0.127, 0.39, "redox")
+        cyl((x, y, 0.071), 0.298, 0.071, "rubber")
+    for x, y in ((-0.99, 3.133), (0.748, 3.133), (-0.99, 5.449)):
+        cyl((x, y, 4.357), 0.076, 0.105, "gunmetal")
+        cyl((x, y, 4.503), 0.052, 0.041, "nav")
+    cyl((0.16, 4.94, 4.61), 0.046, 0.426, "steel")
+    tube((0.16, 4.94, 4.928), (-0.06, 4.69, 5.191), 0.055, "gunmetal")
+    shape(
+        world,
+        "ellipsoid",
+        (-0.079, 4.673, 5.216),
+        (0.438, 0.434, 0.082),
+        "ceramic",
+        euler=".58 -.32 0",
+    )
+    tube((-0.079, 4.673, 5.218), (-0.18, 4.45, 5.521), 0.017, "steel")
+    cyl((-0.18, 4.45, 5.521), 0.029, 0.044, "nav")
+
+    # Inside the pressure bay a strip hangs below the roof cassette.
+    box((-0.40, 3.73, 2.363), (0.127, 0.945, 0.018), "gunmetal")
+    box((-0.40, 3.73, 2.337), (0.105, 0.89, 0.009), "lamp")
+    for y in (2.873, 4.57):
+        for x in (-0.32, -0.48):
+            cyl((x, y, 2.389), 0.018, 0.032, "steel")
 
     # The service island is a twin-fan heat exchanger. All housings, ducts and
     # cabling stay inside the island or against the walls, clear of both routes.
@@ -516,17 +714,17 @@ def dress(root):
         for z in (0.43, 0.99):
             cyl((-3.894, y, z), 0.034, 0.018, "brass", axis="x")
         box((-3.894, y, 0.72), (0.01, 0.095, 0.172), "warning")
-        box((-4.997, y, 1.42), (0.04, 0.045, 0.37), "gunmetal")
+        box((-4.997, y, 1.25), (0.04, 0.045, 0.175), "gunmetal")
         for z in (1.19, 1.34):
             cyl((-5.027, y, z), 0.065, 0.057, "steel", axis="y")
     for y in (-1.42, 1.42):
-        cyl((-4.965, y, 1.34), 0.077, 0.063, "brass", axis="x")
-        cyl((-4.887, y, 1.34), 0.031, 0.052, "steel", axis="x")
-        ring((-4.86, y, 1.34), 0.136, 0.016, "redox", 16, True)
+        cyl((-5.0, y, 1.34), 0.077, 0.042, "brass", axis="x")
+        cyl((-4.966, y, 1.34), 0.031, 0.025, "steel", axis="x")
+        ring((-4.946, y, 1.34), 0.136, 0.016, "redox", 16, True)
         for a in (0, 2.094, 4.189):
             tube(
-                (-4.86, y, 1.34),
-                (-4.86, y + 0.134 * np.cos(a), 1.34 + 0.134 * np.sin(a)),
+                (-4.946, y, 1.34),
+                (-4.946, y + 0.134 * np.cos(a), 1.34 + 0.134 * np.sin(a)),
                 0.011,
                 "redox",
             )
@@ -851,17 +1049,14 @@ def dress(root):
             platform,
             "camera",
             name=name,
-            pos=vec((-0.22 * dx, -0.22 * dy, 1.55)),
-            xyaxes=vec((dy, -dx, 0, 0.51 * dx, 0.51 * dy, 0.86)),
+            pos=vec((-0.22 + 0.071 * dx, 0.071 * dy, 1.525)),
+            xyaxes=vec((dy, -dx, 0, 0.226 * dx, 0.226 * dy, 0.974)),
             fovy="71",
         )
-    for x, y in ((-0.4, 3.62), (-4.45, 0), (-0.1, 0)):
-        box((x, y, 2.78), (0.135, 1.05, 0.045), "gunmetal")
-        box((x, y, 2.73), (0.109, 1.01, 0.01), "lamp")
     for pos, target, power, color, shadow in [
         ((-0.40, -3.92, 2.69), (0.46, -3.52, 0.7), 0.83, (0.97, 0.99, 1), "true"),
         ((0.79, -3.42, 1.68), (0.25, -3.64, 0.7), 0.57, (1, 0.86, 0.64), "false"),
-        ((-0.40, 3.42, 2.69), (0.46, 3.71, 0.7), 0.93, (0.93, 1, 0.98), "true"),
+        ((-0.40, 3.68, 2.285), (0.46, 3.71, 0.7), 0.93, (0.93, 1, 0.98), "true"),
         ((0.79, 3.96, 2.1), (0.25, 3.75, 0.7), 0.53, (0.65, 0.92, 1), "false"),
         ((-0.15, 0, 2.69), (-0.3, 0, 0), 1.28, (0.99, 0.87, 0.75), "true"),
         ((-4.45, 0, 2.69), (-4.48, 0, 0.5), 1.34, (0.64, 0.85, 1), "false"),
@@ -875,7 +1070,7 @@ def dress(root):
             dir=vec(np.subtract(target, pos)),
             diffuse=vec(np.array(color) * power),
             specular=vec(np.array(color) * power * 0.58),
-            ambient=".028 .034 .04",
+            ambient=".034 .034 .043",
             attenuation="1 .05 .07",
             cutoff="72",
             exponent="1",

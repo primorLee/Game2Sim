@@ -24,8 +24,23 @@ def describe(seed):
         problems.append("pickup clearance")
     if abs(max(slots)) - 0.22 <= RANGE:
         problems.append("pickup in hearing range")
+    # Worst pickup row when crossing the back of the divider. Include the
+    # loaded arm swing in the transverse strip and the corner guide radius.
+    row_gap = min(-max(slots), 3.16) - 2.63 - 0.051 - 0.28
+    rack_gap = 0.62 - max(abs(y + 3.60) for y in slots) - 0.025
+    if row_gap <= 0 or rack_gap <= 0:
+        problems.append("insufficient crossing or rack clearance")
+    if abs(spec["patrol"][1]) > 0.22:
+        problems.append("patrol outside its starting lane")
     return dict(
-        objects=len(slots), spacing_m=round(spacing, 4), layout=spec, problems=problems
+        objects=len(slots),
+        spacing_m=round(spacing, 4),
+        rack_gap_m=round(rack_gap, 4),
+        crossing_gap_m=round(row_gap, 4),
+        loud_slot=spec["loud"] + 1,
+        patrol_y_m=spec["patrol"][1],
+        layout=spec,
+        problems=problems,
     )
 
 

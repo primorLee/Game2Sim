@@ -64,3 +64,46 @@ class Robot(unittest.TestCase):
         visuals = (m.geom_dataid >= 0) & (m.geom_group == 1)
         self.assertGreater(np.count_nonzero(visuals), 0)
         self.assertTrue((m.geom_type[visuals] == mj.mjtGeom.mjGEOM_MESH).all())
+
+    def test_loaded_bypass_has_clearance(self):
+        # The support pole must not graze either shutoff on the outer lane.
+        import mujoco as mj
+        import numpy as np
+
+        s = self.sim
+        s.pick()
+        m = s.m
+        robot = m.body("base").id
+        scratch = mj.MjData(m)
+        scratch.qpos[:] = s.d.qpos
+        hits = set()
+        for y in np.linspace(-2.6, 2.6, 105):
+            scratch.qpos[:2] = [-4.6, y]
+            scratch.joint("cargo0").qpos[:2] = [-4.6 + 0.5545, y]
+            mj.mj_forward(m, scratch)
+            for a, b in scratch.contact.geom:
+                if m.body_rootid[m.geom_bodyid[b]] == robot:
+                    a, b = b, a
+                if (
+                    m.body_rootid[m.geom_bodyid[a]] == robot
+                    and b != m.geom("scrap0").id
+                ):
+                    hits.add(m.geom(b).name)
+        self.assertFalse(hits)
+
+    def test_camera_has_clear_forward_view(self):
+        import numpy as np
+
+        s = self.sim
+        m, d = s.m, s.d
+        # The driver and head cameras share the mast. Neither sits inside
+        # the collision hull. The wrist shows the pinch from a separate link.
+        center = d.geom("mast_head").xpos
+        for view in ("outbound", "inbound", "east", "west"):
+            for prefix in ("", "head_"):
+                cam = d.camera(prefix + view)
+                offset = cam.xpos - center
+                self.assertGreater(
+                    np.linalg.norm(offset[:2]), m.geom("mast_head").size[0]
+                )
+                self.assertGreater(np.dot(offset, -cam.xmat.reshape(3, 3)[:, 2]), 0.025)
