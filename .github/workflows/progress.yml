@@ -1,9 +1,13 @@
-# Renews the saved copy of https://game2sim.com/progress/ about once an hour: GitHub's lists, new pictures, and faces. See .github/progress/update.mjs.
+# Renews the saved copy of https://game2sim.com/progress/: GitHub's lists, new pictures, and faces. See .github/progress/update.mjs.
+# GitHub skips most of the scheduled times, so a round of Gate begins one too, half an hour after the last one at the earliest.
 # It runs no code of other people.
 name: Progress board
 on:
   schedule:
     - cron: "17 * * * *"
+  workflow_run:
+    workflows: [Gate]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: write
