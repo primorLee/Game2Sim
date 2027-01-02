@@ -2,7 +2,7 @@
 
 import math
 
-from env.scene import BUTTONS, CREW, DOOR, FURNITURE, PLATE_Z, ROBOTS, ROOMS, SIDE, SWIPE, TASKS, WALL_Y, WALLS
+from env.scene import BUTTONS, CREW, DOOR, FURNITURE, OTHERS, PLATE_Z, ROBOTS, ROOMS, SIDE, SWIPE, TASKS, WALL_Y, WALLS
 
 RADIUS, TRACK, GEAR = 0.0508, 0.3407, 3.0
 SPEED, TURN = 0.3, 1.0  # m/s and rad/s
@@ -12,7 +12,8 @@ STAND = 0.80  # from the wall to the middle of the base while the arm works
 TIP = 0.43  # from the middle of the base to the finger tips while the arm is drawn in
 FOLDED, OUT = 3.0, 0.0  # angles of the wrist
 AHEAD, AT_HAND = dict(head_pan=0.0, head_tilt=-0.15), dict(head_pan=-1.57, head_tilt=-0.45)  # where the head looks: along the way, or at the hand
-ROOM = 1.0  # robots keep this distance while they drive
+ROOM, POLITE = 1.0, 1.3  # robots keep this distance while they drive, and the two others keep more from the crew
+DOOR_ROOM = 1.7  # the two others stay out of a door while the crew is this close to it
 SEES = 6.0  # m
 OBSTACLES = WALLS + [(x0, x1, y0, y1) for x0, y0, x1, y1, _ in FURNITURE.values()]  # from x, to x, from y, to y
 MIDDLE, AWAY = sum(DOOR) / 2, 0.7  # the middle of a door, and how far in front of it a robot lines up
@@ -77,8 +78,10 @@ def way(a, b):
 class Robot:
     def __init__(self, name, model, data, plan, game):
         self.name, self.data, self.plan, self.game = name, data, plan, game
-        self.all = {}  # every robot by its name, filled in by the trial
+        self.all, self.eyes = {}, None  # every robot by its name, and the cameras, both filled in by the trial
         self.crew, self.impostor = CREW, name == plan["impostor"]  # only the others know who the impostor is
+        self.rests_until = 0.0  # the impostor leaves everybody alone until then
+        self.goal = None  # where one of the two others is going, so that they do not choose the same place
         self.working = False  # the arm is out, so it finishes this first
         self._at = model.jnt_qposadr[model.body_jntadr[model.body(f"{name} base_link").id]]
         self._ctrl = {key: model.actuator(f"{name} {key}").id for key in ("left_wheel_vel", "right_wheel_vel", "lift", "arm", "wrist_yaw", "gripper", "head_pan", "head_tilt")}
@@ -89,7 +92,7 @@ class Robot:
     # what it knows about itself and sees around it
     @property
     def partner(self):
-        return self.all["blue" if self.name == "red" else "red"]
+        return self.all[{"red": "blue", "blue": "red"}.get(self.name, self.name)]
 
     def pose(self):
         x, y, _, w, i, j, k = self.data.qpos[self._at:self._at + 7]
@@ -104,6 +107,10 @@ class Robot:
     def sees(self, other):
         a, b = self.pose()[:2], other.pose()[:2]
         return math.dist(a, b) < SEES and not crosses(a, b)
+
+    def see(self, camera):
+        """A picture from one of its cameras: head, wrist, or navigation."""
+        return self.eyes.take(self.name, camera)
 
     def spot(self, x, wall):
         """Where to stand so that the arm, which points to the right of the base, reaches this place on the wall."""
@@ -156,8 +163,9 @@ class Robot:
                 ox, oy, _ = other.pose()
                 ax, ay = x - ox, y - oy
                 near = math.hypot(ax, ay)
-                if near < ROOM and (ax * dx + ay * dy) < 0:  # it is ahead
-                    push = 1.6 * (ROOM - near) / ROOM
+                room = POLITE if other.name in CREW and self.name not in CREW else ROOM
+                if near < room and (ax * dx + ay * dy) < 0:  # it is ahead
+                    push = 1.6 * (room - near) / room
                     ax, ay = ax / near, ay / near
                     across = ax * dy - ay * dx  # it passes on the side where its own way leads, and on the right if that is straight ahead
                     side = 1 if across > -0.3 * left else -1
@@ -187,6 +195,42 @@ class Robot:
         points = way(self.pose()[:2], point)
         self._steer(points[0], len(points) == 1, ignore)
 
+    def follow(self, other, gap, ignore=None):
+        """Stays this far behind another robot until the caller stops it, and gets out of the way if somebody blocks it. It does not walk up to its partner while that one works."""
+        trail = []
+        while True:
+            if self.far(other.pose()[:2]) < gap or (other.working and other is self.partner):
+                trail.clear()
+                self.stop()
+            else:
+                trail = [*trail[-round(4 / CONTROL_S):], self.pose()]
+                if len(trail) > 4 / CONTROL_S and math.dist(trail[0][:2], trail[-1][:2]) < 0.08 and abs(wrap(trail[0][2] - trail[-1][2])) < 0.5:
+                    yield from self.make_room()
+                    trail.clear()
+                self.step_to(other.pose()[:2], ignore)
+            yield
+
+    def _let_crew_through(self):
+        """The two others leave a door and stand aside while the crew is at it."""
+        if self.name in CREW:
+            return False
+        here = self.pose()
+        side = math.copysign(1, here[1])
+        door = (min(ROOMS, key=lambda x: abs(x - here[0])), side * MIDDLE)
+        near = [self.all[name] for name in CREW if self.all[name].far(door) < DOOR_ROOM and not self.all[name].working]
+        if not near or self.far(door) > 2.0:
+            return False
+        out = here[0] - door[0]
+        if abs(out) < 0.7:  # it stands in the door, so it leaves on the side where the crew is not
+            out = door[0] - min(near, key=lambda robot: robot.far(door)).pose()[0]
+        x = door[0] + math.copysign(1.4 if self.name == list(OTHERS)[0] else 2.2, out)  # each of the two has a place of its own
+        aside = (x, side * (0.5 if ROOMS[0] < x < ROOMS[1] else 2.1))  # along the wall between the rooms, or in the corner of a hall
+        if self.far(aside) > 0.25:
+            self.step_to(aside)
+        else:
+            self.stop()
+        return True
+
     def drive_to(self, point, limit_s=60, taken=lambda: False):
         """Drives through the doors and around the other robots. Stops early if the place is taken."""
         trail, patience = [], 6 if self.name in CREW else 3  # s. The two others give way first
@@ -194,14 +238,16 @@ class Robot:
             if step % round(1 / CONTROL_S) == 0:
                 trail.append(self.pose())
                 before, now = trail[-1 - patience] if len(trail) > patience else None, trail[-1]
-                if before and math.dist(before[:2], now[:2]) < 0.02 * patience and abs(wrap(before[2] - now[2])) < 0.5 and self.far(point) > 0.3:
-                    yield from self.make_room()
+                if before and math.dist(before[:2], now[:2]) < 0.04 * patience and abs(wrap(before[2] - now[2])) < 0.5 and self.far(point) > 0.3:
                     if self.name not in CREW:
-                        return  # and go somewhere else
+                        return  # it goes somewhere else
+                    yield from self.make_room()
                     trail.clear()
             if step % 10 == 0:  # other robots may have pushed it aside, so it looks for the way again
                 points = way(self.pose()[:2], point)
-            if self._steer(points[0], len(points) == 1) and len(points) == 1:
+            if self._let_crew_through():
+                trail.clear()
+            elif self._steer(points[0], len(points) == 1) and len(points) == 1:
                 break
             if taken():
                 yield from self.wait(0.5)

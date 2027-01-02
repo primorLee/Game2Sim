@@ -22,6 +22,7 @@ def run(plan, seed, rules_off=(), watch=None):
     import mujoco
     import numpy as np
 
+    from env.eyes import Eyes
     from env.others import unseen, wander
     from env.robot import CONTROL_S, Robot
     from env.scene import build
@@ -30,8 +31,9 @@ def run(plan, seed, rules_off=(), watch=None):
     model = build(start)
     data = mujoco.MjData(model)
     robots = {name: Robot(name, model, data, start, game) for name in ROBOTS}
+    eyes = Eyes(start, data, game)
     for robot in robots.values():
-        robot.all = robots
+        robot.all, robot.eyes = robots, eyes
     policy = plan if callable(plan) else getattr(plans, plan)
     moves = [policy(robots[name]) for name in CREW] + [wander(robots[name], seed) for name in OTHERS]
     impostor = robots[start["impostor"]]
@@ -88,6 +90,7 @@ def run(plan, seed, rules_off=(), watch=None):
             game.happen("robots touch", robots=sorted(list(ROBOTS)[k - 1] for k in both[0]))
         if watch:
             watch(model, data, game, robots)
+    eyes.close()
     return {
         "completed": game.completed, "timed_out": game.timed_out, "seconds": game.seconds,
         "source_score": game.score, "start": start, "events": game.events,

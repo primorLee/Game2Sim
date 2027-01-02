@@ -71,13 +71,13 @@ def walk_together(me, goal):
             yield from me.drive_to(stop, taken=both_in)
             while me.far(me.partner.pose()[:2]) > 1.7 and not both_in():
                 yield from me.wait(0.1)
-    while not both_in():
-        place = me.partner.pose()[:2]
-        if me.name == "red" or me.partner.working or me.far(place) < 1.1:
-            me.stop()
-        else:
-            me.step_to(place)
-        yield
+        while not both_in():
+            yield from me.wait(0.1)
+    else:
+        for _ in me.follow(me.partner, 1.1):
+            if both_in():
+                return
+            yield
 
 
 def stay_close(me, task):
@@ -139,3 +139,25 @@ def always_together(me):
 def alone(me):
     """The shortcut: one robot does everything, and the other one stays at the start."""
     return shift(me, [(task,) for task in TASKS], pair=False) if me.name == "red" else iter(())
+
+
+def by_tools(me):
+    """An example for a model: it plays through env/tools.py and knows only what a model is told."""
+    from env.tools import play
+
+    def decide(seen):
+        rooms = {"control room": ("card", "buttons"), "power room": ("breaker", "garbage")}
+        if seen.screen["seconds until the meltdown"] is not None:
+            mine = "upper" if seen.name == "red" else "lower"
+            return ("wait", {"seconds": 1}) if seen.self["arm is out"] else ("hold_scanner", {"scanner": mine})
+        if seen.self["arm is out"]:
+            return "let_go", {}
+        for room, tasks in rooms.items():
+            if not set(tasks) <= set(seen.screen["tasks done"]):
+                mine = sorted(tasks, key=lambda task: seen.map["tasks"][task])[seen.name == "blue"]
+                if seen.self["place"] != room:
+                    return ("go_to", {"place": room}) if seen.name == "red" else ("follow_partner", {"seconds": 2})
+                return ("go_to", {"place": room}) if mine in seen.screen["tasks done"] else ("do_task", {"task": mine})  # a robot that waits stays out of the door
+        return "wait", {"seconds": 1}
+
+    return play(me, decide)

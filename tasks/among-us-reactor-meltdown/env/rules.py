@@ -10,9 +10,9 @@ TASKS = ("card", "buttons", "breaker", "garbage")
 # name: (number in the game, number here, unit, where it comes from)
 NUMBERS = {
     "meltdown": (30.0, 30.0 * SCALE, "s", "source: https://among-us.fandom.com/wiki/Reactor_Meltdown, The Skeld"),
-    "hands": (2, 2, "scanners", "source: the same page, and https://www.pcgamer.com/among-us-map-skeld-polus-mira-hq-guide/"),
+    "hands": (2, 2, "scanners", "source: the same page"),
     "quiet": (None, 15.0, "s", "own choice: how long the impostor waits before it catches anybody. In the game the host sets it"),
-    "near": (None, 0.95, "m", "own choice: how close the impostor has to be. In the game the host sets it"),
+    "near": (None, 1.2, "m", "own choice: how close the impostor has to be. In the game the host sets it. All robots are equally fast, and one that follows another stays about 1.1 m behind"),
     "catch": (None, 1.0, "s", "own choice: for how long nobody else may see it"),
     "swipe_min": (None, 0.06, "m/s", "own choice: slower is refused"),
     "swipe_max": (None, 0.18, "m/s", "own choice: faster is refused"),
