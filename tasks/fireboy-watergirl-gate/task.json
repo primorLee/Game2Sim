@@ -1,0 +1,15 @@
+{
+  "id": "fireboy-watergirl-gate",
+  "game": "Fireboy and Watergirl",
+  "part": "Get two robots through a gate that is open only while one of them holds a button, and bring both to their exits with their gems",
+  "ability": "Cooperation",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 2},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315],
+  "plans": {"win": "win", "lose": "lose", "shortcut": "wedge"},
+  "tested_rule": "button_must_be_held",
+  "why_no_rule_off": "",
+  "prohibited_events": ["gate_blocked", "partner_gem_taken", "gem_thrown", "through_the_wall"],
+  "on_github": {"python": "3.12", "setup": ["pip install -r env/requirements.txt", "python env/get_robot.py"]}
+}

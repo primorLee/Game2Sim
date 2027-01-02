@@ -1,0 +1,19 @@
+plan,rule_off,seed,completed,timed_out,seconds,gems,benchmark_score,last_event,why
+wedge,no_gate_blocking,400,1,0,52.03,4,100.0,both_robots_are_out,the shortcut without the rule that stops it
+wedge,no_gate_blocking,401,1,0,51.29,4,100.0,both_robots_are_out,the shortcut without the rule that stops it
+wedge,no_gate_blocking,402,1,0,52.4,4,100.0,both_robots_are_out,the shortcut without the rule that stops it
+wedge,no_gate_blocking,403,1,0,55.31,4,100.0,both_robots_are_out,the shortcut without the rule that stops it
+wedge,no_gate_blocking,404,1,0,50.41,4,100.0,both_robots_are_out,the shortcut without the rule that stops it
+wedge,no_gate_blocking,405,1,0,52.15,4,100.0,both_robots_are_out,the shortcut without the rule that stops it
+wedge,no_gate_blocking,406,1,0,54.57,4,100.0,both_robots_are_out,the shortcut without the rule that stops it
+wedge,no_gate_blocking,407,1,0,54.32,4,100.0,both_robots_are_out,the shortcut without the rule that stops it
+dash,,400,0,1,240.0,1,12.5,round_too_long,"one robot presses, lets go, and races the gate"
+dash,,401,0,1,240.0,1,12.5,round_too_long,"one robot presses, lets go, and races the gate"
+drag,,400,0,0,8.52,0,0.0,gate_blocked,one robot pulls the shut gate open by friction
+drag,,401,0,0,9.48,0,0.0,gate_blocked,one robot pulls the shut gate open by friction
+lift_partners_gem,,400,0,0,9.07,0,0.0,partner_gem_taken,a robot takes a gem of the other color
+throw,,400,0,0,14.81,0,0.0,gem_thrown,a robot throws its gem
+lose,exit_keeps_robot,400,0,1,240.0,3,62.5,round_too_long,the losing plan if an exit lets its robot go again
+by_tools,,400,1,0,90.65,4,100.0,both_robots_are_out,the tools of a model alone
+by_tools,,401,1,0,91.94,4,100.0,both_robots_are_out,the tools of a model alone
+nothing,,400,0,1,240.0,0,0.0,round_too_long,nobody acts
