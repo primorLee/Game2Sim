@@ -16,9 +16,10 @@ ffmpeg -i montorfano_2k.hdr -vf 'exposure=exposure=1.6,tonemap=tonemap=reinhard:
 ```
 
 The skybox is sampled in the same live MuJoCo pass as the room and arms.
-Everything here is static scenery. The task scene supplies the contact table.
 
-The second edition uses an original stitched, gridded work mat and a procedural
-woven shade texture on a continuous pleated shell. These are fixed background
-surfaces. The tray and the curved fruit meshes are also original static trim.
-None of these surfaces is manipulated or used for points.
+The grid and woven textures are original. The work surface is printed
+on a rigid laminate. The woven material is mapped to the seven separately
+hinged panels of each shade. The fixed tray and free, segmented fruit are
+generated in `props.py`. Their geometry participates in the physics simulation.
+The two grayscale reference crops show the closed-case handle and rim
+in the operator's wrist camera, without any clue or manual.

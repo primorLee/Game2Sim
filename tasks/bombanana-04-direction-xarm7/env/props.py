@@ -31,7 +31,7 @@ def _part(name, length, curve, radius, lo, hi, anchor, half):
             r = base * (1 + 0.034 * cos(5 * a + 0.8 * t))
             # A slight longitudinal variation keeps the peel from resting
             # on a perfectly straight generator along its entire length.
-            z = -0.0015 * cos(7.45 * pi * (t - 0.5))
+            z = -0.0013 * cos(7.45 * pi * (t - 0.5))
             vertices.extend((x, y + r * cos(a), z + r * sin(a)))
             normals.extend((4 * curve * (2 * t - 1) / length * cos(a), cos(a), sin(a)))
             if i:

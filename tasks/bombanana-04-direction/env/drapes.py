@@ -32,7 +32,7 @@ def _band(index):
     angle = (4.5 * (u + 0.5) + 0.06 * np.sin(7 * t + 3 * u) + 0.047 * np.cos(12 * u - 3 * t)) * 2 * np.pi
     # The narrow seam allowance prevents light from leaking at bent joints.
     z = _PITCH * (v - 1) + 0.0007 * (v - 0.5)
-    z += 0.004 * np.sin(9.9 * u + 1.31) * (1 - t) ** 12
+    z += 0.002 * np.sin(9.9 * u + 1.31) * (1 - t) ** 12
     x = _width(t) * u + 0.010 * np.sin(t * 2 * np.pi)
     y = (0.0039 * np.sin(angle) + 0.0007 * np.sin(angle * 1.78)) * (1 - 0.40 * gather)
     surface = np.stack((x, y, z), axis=-1)
