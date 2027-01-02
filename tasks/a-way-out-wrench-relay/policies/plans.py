@@ -1,6 +1,6 @@
 """The two strategies change only the destination opening for the transfer."""
 
-from env.layout import GRIP, LANE, BIN_X
+from env.layout import BIN_X, GRIP, LANE
 
 
 def clear(robot):
@@ -11,8 +11,26 @@ def clear(robot):
     robot.move(1, (0.265, 0, 0.261), 1.2, "clear lane", 230)
 
 
+def open_grille(robot):
+    y = robot.sign * LANE
+    robot.move(0, (-0.216, y, 0.243), 1.65, "reach grille", 230)
+    robot.move(0, (-0.216, y, 0.156), 0.85, "align handle")
+    robot.wait(0.3)
+    robot.move(0, None, 0.50, "grip handle", 0)
+    for j in range(1, 6):
+        y = robot.sign * (LANE + 0.051 * j)
+        robot.move(0, (-0.216, y, 0.156), 0.44, "open vent")
+    robot.wait(0.70)
+    robot.move(0, None, 0.5, "release handle", 230)
+    robot.move(0, (-0.216, y, 0.239), 0.72, "clear grille")
+    robot.move(0, (-0.32, 0, 0.238), 1.55, "return to bench")
+    robot.move(0, (robot.pickup[0] - GRIP, robot.pickup[1], 0.178), 0.95, "approach wrench")
+    robot.wait(0.25)
+
+
 def relay(robot, gate=False, drop=False):
     clear(robot)
+    open_grille(robot)
     h = 0.149
     y = robot.sign * LANE * (-1 if gate else 1)
     x0, y0 = robot.pickup

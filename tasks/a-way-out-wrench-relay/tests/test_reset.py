@@ -1,6 +1,7 @@
-from importlib.util import find_spec
 import unittest
-from env.layout import layout, describe, inspect
+from importlib.util import find_spec
+
+from env.layout import describe, inspect, layout
 
 
 class Layouts(unittest.TestCase):
@@ -19,8 +20,9 @@ class Layouts(unittest.TestCase):
 
     @unittest.skipUnless(find_spec("mujoco"), "requires MuJoCo")
     def test_stationary(self):
-        from env.trial import build
         import numpy as np
+
+        from env.trial import build
 
         a, b = build(0, record=False), build(0, record=False)
         self.assertEqual(a.start, b.start)

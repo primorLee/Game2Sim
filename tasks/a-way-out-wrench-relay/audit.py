@@ -16,9 +16,7 @@ def verify(row, folder):
     condition = row["condition"]
     suffix = "-scanner" if condition == "lose_rule_off" else ""
     path = folder / f"{row['plan']}{suffix}-{seed}.npz"
-    events = [
-        json.loads(line) for line in (ROOT / row["trace_ref"]).read_text().splitlines()
-    ]
+    events = [json.loads(line) for line in (ROOT / row["trace_ref"]).read_text().splitlines()]
     names = [e["event"] for e in events]
     ok = condition in ("win", "lose_rule_off")
     assert names[0] == "reset" and names[-1] == ("success" if ok else "failure")
@@ -35,12 +33,10 @@ def verify(row, folder):
         t = f["time"]
         assert np.all(np.diff(t) > 0) and np.max(np.diff(t)) <= 0.05001
         assert abs(t[-1] - events[-1]["t"]) < 0.00001
-        for key, width in (("qpos", 26), ("qvel", 25), ("ctrl", 16), ("view", 4)):
+        for key, width in (("qpos", 27), ("qvel", 26), ("ctrl", 16), ("view", 5)):
             assert f[key].shape == (len(t), width) and np.isfinite(f[key]).all()
         assert len(t) == len(f["held"]) == len(f["score"]) == len(f["action"])
-        assert (
-            np.all(np.diff(f["score"]) >= 0) and f["score"][-1] == events[-1]["score"]
-        )
+        assert np.all(np.diff(f["score"]) >= 0) and f["score"][-1] == events[-1]["score"]
         geoms = meta["geoms"]
         contacts = [set() for _ in t]
         pairs = set()
@@ -49,6 +45,12 @@ def verify(row, folder):
             pairs.add((left, right))
             contacts[i].add((left, right))
         assert ("B_hand", "bin") in pairs
+        assert names.index("bin_clear") < names.index("grille_open") < names.index("sender_lift")
+        assert f["qpos"][:, -1].max() > 0.235
+        assert any(
+            {("grille_handle", "left_finger"), ("grille_handle", "right_finger")} <= c
+            for c in contacts
+        )
         required = {
             ("left_finger", "west"),
             ("right_finger", "west"),
@@ -71,9 +73,7 @@ def verify(row, folder):
             assert [name for name in names if name in marks] == marks
             assert longest >= 3 and ("shank", "tray") in contacts[-1]
             assert not any("finger" in a or "finger" in b for a, b in contacts[-1])
-            assert events[names.index("entered")]["lane"] == (
-                "scanner" if suffix else "vent"
-            )
+            assert events[names.index("entered")]["lane"] == ("scanner" if suffix else "vent")
         elif condition == "lose":
             assert "alarm" in names and f["view"][-1, 0] and not longest
         else:
@@ -81,11 +81,7 @@ def verify(row, folder):
             assert ("shank", "sill") in pairs and ("shank", "tray") in contacts[-1]
         return (
             longest,
-            float(
-                np.abs(
-                    f["qvel"][:, [0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15]]
-                ).max()
-            ),
+            float(np.abs(f["qvel"][:, [0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15]]).max()),
             float(f["contacts"][:, 6].min()),
             float(f["qpos"][:, 18].max()),
         )
@@ -98,9 +94,7 @@ def audit(folder, archive=False):
     assert counts == Counter(
         (s, c) for s in seeds for c in ("win", "lose", "lose_rule_off", "shortcut")
     )
-    results = np.array(
-        [verify(r, folder) for r in rows if not archive or r["condition"] == "win"]
-    )
+    results = np.array([verify(r, folder) for r in rows if not archive or r["condition"] == "win"])
     overlaps = results[results[:, 0] > 0, 0]
     print(f"Verified {len(results)} recordings and matching traces.")
     print(

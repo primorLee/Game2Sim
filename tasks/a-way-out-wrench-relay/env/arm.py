@@ -32,9 +32,7 @@ def robot_xml(visual=False):
             if mesh.get("name", Path(mesh.get("file")).stem) not in used:
                 assets.remove(mesh)
     hand = root.find('.//body[@name="hand"]')
-    ET.SubElement(
-        hand, "site", name="tcp", pos="0 0 0.1029", size=".002", rgba="0 0 0 0"
-    )
+    ET.SubElement(hand, "site", name="tcp", pos="0 0 0.1029", size=".002", rgba="0 0 0 0")
     ET.SubElement(
         hand,
         "camera",
@@ -63,7 +61,7 @@ def box(parent, name, pos, size, mass=0, color=(0.4, 0.4, 0.4)):
 
 class Pair:
     def __init__(self, model, start):
-        from env.layout import GRIP, BIN_X
+        from env.layout import BIN_X, GRIP
 
         self.m = model
         self.d = mj.MjData(model)

@@ -3,16 +3,25 @@
 import argparse
 import json
 import os
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+
 from env.camera import Camera
 
 TITLE = "Wrench relay"
 MAXIMUM = 6
-SLOW_EVENTS = {"shared_grip", "alarm", "sill_rest", "success", "failure"}
+SLOW_EVENTS = {
+    "bin_clear",
+    "grille_open",
+    "shared_grip",
+    "alarm",
+    "sill_rest",
+    "success",
+    "failure",
+}
 
 
 def subtitle(state):
@@ -22,7 +31,9 @@ def subtitle(state):
         return "Tray  /  Delivered"
     if state[2]:
         return "Handoff verified"
-    return "Vent clear" if state[3] else "Vent blocked"
+    if state[4]:
+        return "Grille open"
+    return "Bin clear" if state[3] else "Vent blocked"
 
 
 def font(size, bold=False):
@@ -40,6 +51,7 @@ def render(source, output, limit=None):
     if not np.all(np.diff(frames["time"]) > 0):
         raise ValueError("Frame timestamps must increase")
     key_times = [e["t"] for e in meta["events"] if e["event"] in SLOW_EVENTS]
+    model = meta["robot"]["model"].replace("Franka Emika ", "")
     command = [
         os.environ.get("FFMPEG", "ffmpeg"),
         "-y",
@@ -88,35 +100,33 @@ def render(source, output, limit=None):
                 speed = 1 if any(-2.15 <= t - k <= 0.8 for k in key_times) else 2
                 q = frames["qpos"][i]
                 picture = Image.fromarray(main.frame(q, state, "player"))
-                closeup = 11.4 <= t <= 14.3 and meta["plan"] != "shortcut"
-                inset = Image.fromarray(
-                    robot.frame(q, state, "B_wrist" if closeup else "robot")
+                closeup = any(
+                    -2.1 <= t - e["t"] <= 0.45
+                    for e in meta["events"]
+                    if e["event"] == "shared_grip"
                 )
+                inset = Image.fromarray(robot.frame(q, state, "B_wrist" if closeup else "robot"))
                 draw = ImageDraw.Draw(picture, "RGBA")
-                draw.rounded_rectangle(
-                    (20, 19, 405, 110), radius=13, fill=(9, 20, 26, 224)
-                )
+                draw.rounded_rectangle((20, 19, 463, 126), radius=13, fill=(9, 20, 26, 224))
                 draw.text((37, 31), TITLE, font=large, fill="white")
                 plan = meta["plan"].upper()
                 draw.text(
-                    (37, 72),
-                    f"{plan}    /    SEED {meta['seed']}    /    {speed}x    /    {t:05.2f} s",
+                    (37, 67),
+                    f"{plan}    /    SEED {meta['seed']}    /    {speed}x    /    {120 - t:05.1f} s left",
                     font=small,
                     fill=accent,
                 )
+                draw.text((37, 95), "Pass the wrench without an alarm", font=label, fill="white")
+                draw.text((438, 38), model, font=small, fill=accent, anchor="ra")
                 draw.rectangle((936, 18, 1261, 228), fill=(9, 20, 26, 235))
                 picture.paste(inset, (939, 21))
                 draw.text(
                     (947, 205),
-                    "RECEIVER   /   WRIST RGB"
-                    if closeup
-                    else "SENDER   /   OVERHEAD RGB",
+                    "RECEIVER   /   WRIST RGB" if closeup else "SENDER   /   OVERHEAD RGB",
                     font=small,
                     fill="white",
                 )
-                draw.rounded_rectangle(
-                    (20, 645, 1260, 704), radius=9, fill=(9, 20, 26, 232)
-                )
+                draw.rounded_rectangle((20, 645, 1260, 704), radius=9, fill=(9, 20, 26, 232))
                 score = frames["score"][i]
                 draw.text(
                     (38, 661),
@@ -125,23 +135,15 @@ def render(source, output, limit=None):
                     fill=accent,
                 )
                 message = (
-                    meta["reason"]
-                    if last
-                    else frames["action"][i].replace("_", " ").capitalize()
+                    meta["reason"] if last else frames["action"][i].replace("_", " ").capitalize()
                 )
                 if last:
                     message = (
-                        "PASS  /  "
-                        if meta["events"][-1]["event"] == "success"
-                        else "FAIL  /  "
+                        "PASS  /  " if meta["events"][-1]["event"] == "success" else "FAIL  /  "
                     ) + message
                 draw.text((333, 665), message, font=label, fill="white")
-                draw.text(
-                    (1235, 665), subtitle(state), font=label, fill="white", anchor="ra"
-                )
-                draw.rectangle(
-                    (38, 696, 38 + 1194 * t / frames["time"][-1], 698), fill=accent
-                )
+                draw.text((1235, 665), subtitle(state), font=label, fill="white", anchor="ra")
+                draw.rectangle((38, 696, 38 + 1194 * t / frames["time"][-1], 698), fill=accent)
                 encoder.stdin.write(picture.tobytes())
                 count += 1
                 if last:

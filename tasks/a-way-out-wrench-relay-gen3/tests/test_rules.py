@@ -1,0 +1,104 @@
+import unittest
+
+from env.rules import Game
+
+
+def feed(game, t, **updates):
+    inp = dict(
+        clear=True,
+        opened=True,
+        raised=False,
+        opening=None,
+        shared=False,
+        sole=False,
+        rest=False,
+        lost=False,
+        unattended=False,
+    )
+    game.tick(t, **{**inp, **updates})
+
+
+def offer(off=(), lane="vent"):
+    game = Game(off)
+    feed(game, 1, raised=True)
+    feed(game, 2, opening=lane)
+    return game
+
+
+class Rules(unittest.TestCase):
+    def test_grille_blocks_transfer_even_with_clear_bin(self):
+        g = Game()
+        feed(g, 1, raised=True, opened=False)
+        feed(g, 2, opening="vent", opened=False)
+        self.assertTrue(g.over)
+        self.assertNotIn("presented", g.marks)
+
+    def test_direct(self):
+        game = offer()
+        feed(game, 3, opening="vent", shared=True)
+        feed(game, 4, sole=True)
+        self.assertFalse(game.over)
+        feed(game, 5, rest=True)
+        self.assertTrue(game.completed)
+        self.assertEqual(game.score, 6)
+
+    def test_sensor_ablation_changes_no_other_condition(self):
+        self.assertTrue(offer(lane="scanner").alarm)
+        g = offer(("scanner",), "scanner")
+        self.assertFalse(g.over)
+        feed(g, 3, opening="scanner", shared=True)
+        feed(g, 4, sole=True)
+        feed(g, 5, rest=True)
+        self.assertTrue(g.completed)
+
+    def test_deposit_alone_is_insufficient(self):
+        for relaxed in (False, True):
+            g = offer(("handoff",) if relaxed else ())
+            feed(g, 3, unattended=True, opening="vent")
+            feed(g, 4, sole=True)
+            feed(g, 5, rest=True)
+            self.assertEqual(g.completed, relaxed)
+            self.assertEqual(g.score, 5 if relaxed else 3)
+            self.assertEqual(any(e["event"] == "no_handoff" for e in g.events), not relaxed)
+
+    def test_no_credit_for_touch_before_offer(self):
+        g = Game()
+        feed(g, 1, shared=True, opening="vent")
+        feed(g, 2, sole=True)
+        feed(g, 3, rest=True)
+        self.assertEqual(g.score, 1)
+        self.assertFalse(g.completed)
+
+    def test_no_retroactive_overlap_after_sill_rest(self):
+        g = offer()
+        feed(g, 3, unattended=True, opening="vent")
+        feed(g, 4, shared=True, opening="vent")
+        self.assertNotIn("shared_grip", g.marks)
+
+    def test_boundaries_and_freeze(self):
+        for inputs in (dict(opening="outside"), dict(lost=True)):
+            g = offer()
+            feed(g, 3, **inputs)
+            feed(g, 4, rest=True)
+            self.assertTrue(g.over)
+            self.assertFalse(g.completed)
+            self.assertEqual(g.seconds, 3)
+
+    def test_watchdog_and_unknown_rule(self):
+        g = Game()
+        feed(g, 119.99, clear=False)
+        self.assertFalse(g.over)
+        feed(g, 119.9999999999)
+        self.assertTrue(g.timed_out)
+        self.assertEqual(g.score, 0)
+        with self.assertRaises(ValueError):
+            Game(("invented",))
+
+    def test_dropping_after_overlap_still_breaks_handoff(self):
+        g = offer()
+        feed(g, 3, opening="vent", shared=True)
+        feed(g, 4, opening="vent", unattended=True)
+        feed(g, 5, sole=True)
+        feed(g, 6, rest=True)
+        self.assertFalse(g.completed)
+        self.assertEqual(g.events[-2]["event"], "no_handoff")

@@ -1,11 +1,12 @@
 """Two mechanical arms, one set of collision meshes, a sliding bin and a loose tool."""
 
-from copy import deepcopy
 import xml.etree.ElementTree as ET
+from copy import deepcopy
+
 import mujoco as mj
 
-from env.arm import robot_xml, box, vec
-from env.layout import BASE, GRIP, LANE, BIN_X, layout
+from env.arm import box, robot_xml, vec
+from env.layout import BASE, BIN_X, GRIP, LANE, layout
 
 
 def pair(visual=False):
@@ -87,11 +88,26 @@ def model(seed, visual=False):
             (0.024, 0.008, 0.006),
             0.0005,
         )
+    # A sliding shutter on the workshop side, parked by dry friction.
+    grille = ET.SubElement(w, "body", name="grille", pos=vec([-0.026, sign * LANE, 0.132]))
+    ET.SubElement(
+        grille,
+        "joint",
+        name="shutter",
+        type="slide",
+        axis=vec([0, sign, 0]),
+        range="0 .260",
+        damping="1.0",
+        frictionloss=".3",
+    )
+    box(grille, "screen", (0, 0, 0), (0.006, 0.115, 0.077), 0.035, (0.22, 0.27, 0.27))
+    box(grille, "bracket", (-0.096, 0, -0.005), (0.097, 0.009, 0.006), 0.012, (0.52, 0.58, 0.59))
+    box(
+        grille, "grille_handle", (-0.190, 0, 0.024), (0.016, 0.016, 0.022), 0.018, (0.81, 0.4, 0.11)
+    )
     files = {}
     if visual:
         from env.appearance import dress
 
         files = dress(root, sign, tray)
-    return mj.MjModel.from_xml_string(
-        ET.tostring(root, encoding="unicode"), assets=files
-    )
+    return mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"), assets=files)

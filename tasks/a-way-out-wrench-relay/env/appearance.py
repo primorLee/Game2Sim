@@ -1,7 +1,7 @@
 """Industrial workshop and storeroom. Scenery is visual only."""
 
-from env.layout import GRIP, LANE, BASE
 from env.art import Art
+from env.layout import BASE, GRIP, LANE
 
 
 def room(a):
@@ -21,12 +21,32 @@ def room(a):
     a.block((0, 0, -0.85), (3, 3, 0.045), "concrete_wall_004")
     for x in (-1.78, 1.78):
         a.block((x, 0, 0.3), (0.04, 2, 1.2), "concrete_wall_004")
-    a.block((0, 1.22, 0.23), (2, 0.05, 1.2), "concrete_wall_004")
+    # Recessed windows look over the opposite block of the yard.
+    for z, h in ((-0.373, 0.596), (1.219, 0.214)):
+        a.block((0, 1.22, z), (2, 0.05, h), "concrete_wall_004")
+    for x, h in ((-1.77, 0.23), (-1.015, 0.021), (-0.465, 0.021), (0.99, 0.919)):
+        a.block((x, 1.22, 0.614), (h, 0.05, 0.398), "concrete_wall_004")
+    a.block((-0.82, 2.9, 0.61), (2.2, 0.03, 1.5), "daylight")
+    a.block((-0.78, 2.12, -0.139), (1.63, 0.05, 0.872), "788586")
+    for i in range(12):
+        x = -2.27 + 0.249 * i
+        for z in (0.51, 0.213):
+            a.block((x, 2.061, z), (0.085, 0.01, 0.093), "465455")
+            for j in (-1, 0, 1):
+                a.block((x + 0.045 * j, 2.044, z), (0.004, 0.008, 0.094), "a7b0a8")
+    for z in (0.715, 0.348):
+        a.block((-0.78, 2.034, z), (1.66, 0.075, 0.019), "a5b4b0")
+    for i in range(16):
+        x = -2.21 + i * 0.19
+        a.line((x, 1.96, 0.72), (x + 0.045, 1.96, 0.85), 0.006, "iron")
+    for z in (0.765, 0.806, 0.842):
+        a.line((-2.21, 1.96, z), (0.68, 1.96, z), 0.0023, "iron")
     a.block((0, 1.158, -0.4), (1.85, 0.012, 0.54), "365b53")
     for z in (0.14, 0.171, -0.7):
         a.block((0, 1.132, z), (1.85, 0.01, 0.012), "iron")
     for x in (-1.29, -0.74, -0.19):
-        a.block((x, 1.14, 0.62), (0.25, 0.012, 0.38), "daylight")
+        a.block((x, 1.14, 0.62), (0.25, 0.012, 0.38), "bde5ec", alpha=0.19)
+        a.block((x, 1.115, 0.225), (0.28, 0.073, 0.018), "steel")
         for j in range(6):
             a.block((x - 0.25 + j * 0.1, 1.12, 0.62), (0.009, 0.018, 0.39), "iron")
         for z in (0.23, 0.495, 0.76, 1.01):
@@ -40,17 +60,13 @@ def room(a):
     for i in range(5):
         x = 0.244 + i * 0.242
         a.block((x, 1.035, -0.11), (0.119, 0.131, 0.60), "iron")
-        a.block(
-            (x, 0.898, -0.102), (0.111, 0.008, 0.572), "48635c" if i % 2 else "536962"
-        )
+        a.block((x, 0.898, -0.102), (0.111, 0.008, 0.572), "48635c" if i % 2 else "536962")
         for j in range(5):
             a.block((x, 0.883, 0.29 + 0.022 * j), (0.075, 0.004, 0.005), "25332e")
         a.block((x - 0.077, 0.877, 0.08), (0.009, 0.009, 0.045), "steel")
         a.block((x, 0.878, 0.215), (0.046, 0.003, 0.019), "cdbf99")
         for j in range(i + 1):
-            a.block(
-                (x - 0.023 + j * 0.011, 0.873, 0.215), (0.002, 0.002, 0.009), "354345"
-            )
+            a.block((x - 0.023 + j * 0.011, 0.873, 0.215), (0.002, 0.002, 0.009), "354345")
     # Second worktop, vise, organized drawers and a pegboard of tools.
     a.block((-0.76, 0.82, -0.067), (0.81, 0.21, 0.032), "weathered_planks")
     a.block((-0.79, 0.997, 0.13), (0.677, 0.024, 0.182), "654934")
@@ -127,6 +143,18 @@ def bench(a):
 
 
 def portal(a, sign, tray):
+    panel = a.w.find('.//body[@name="grille"]')
+    a.hide("screen")
+    for s in (-1, 1):
+        a.block((0, s * 0.110, 0), (0.006, 0.005, 0.077), "steel", panel)
+        a.block((0, 0, s * 0.072), (0.006, 0.108, 0.005), "steel", panel)
+        a.block((-0.026, sign * 0.292, 0.132 + s * 0.08), (0.011, 0.25, 0.003), "iron")
+        for j in (-1, 1):
+            a.cyl((s * 0.006, j * 0.109, 0.071), 0.0028, 0.001, "brass", panel, euler="0 1.5708 0")
+    for j in range(-4, 5):
+        a.block((0, 0, j * 0.015), (0.004, 0.105, 0.006), "52686d", panel, euler="0 .38 0")
+    for j in range(-2, 3):
+        a.block((-0.190, j * 0.005, 0.046), (0.013, 0.0009, 0.0006), "723721", panel)
     for i in range(3):
         a.hide("divider" + str(i))
     for k in ("sill", "lintel", "bin", "tray"):
@@ -222,9 +250,7 @@ def wrench(a):
         a.block((x, 0, 0.035), (0.026, 0.019, 0.023), "brass", b)
         a.block((x, 0, 0.035), (0.025, 0.0195, 0.016), "c1541e", b)
         for j in range(4):
-            a.block(
-                (x - 0.018 + 0.012 * j, 0, 0.058), (0.002, 0.014, 0.0006), "iron", b
-            )
+            a.block((x - 0.018 + 0.012 * j, 0, 0.058), (0.002, 0.014, 0.0006), "iron", b)
         a.hide("fork" + str(k))
         a.line((0.144, k * 0.009, 0.007), (0.164, k * 0.025, 0.007), 0.007, "tool", b)
         a.line((0.164, k * 0.025, 0.007), (0.188, k * 0.025, 0.007), 0.007, "tool", b)
@@ -242,7 +268,7 @@ def dress(root, sign, tray):
         "workshop",
         (-0.86, 0.87, 1.55),
         (0, -0.16, 0),
-        (0.73, 0.76, 0.72),
+        (0.48, 0.53, 0.56),
         (0.24, 0.25, 0.26),
         True,
         True,
@@ -251,12 +277,20 @@ def dress(root, sign, tray):
         "task",
         (0.77, -0.88, 1.48),
         (0.08, 0, 0.09),
-        (0.57, 0.56, 0.52),
-        (0.13, 0.14, 0.15),
+        (0.48, 0.44, 0.39),
+        (0.21, 0.215, 0.2),
         False,
         True,
     )
-    a.camera("player", (0.68, -1.99, 1.35), (0, 0, 0.20), 35)
+    a.light(
+        "bench lamp",
+        (-0.39, -0.6, 1.13),
+        (-0.12, 0, 0.03),
+        (0.22, 0.205, 0.168),
+        (0.055, 0.05, 0.035),
+        sun=True,
+    )
+    a.camera("player", (-0.49, -1.96, 1.52), (0, 0, 0.185), 35)
     a.camera("scene", (-0.79, -2.3, 1.35), (0, 0, 0.17), 35)
     a.camera("parts", (-0.47, -0.47, 0.44), (-0.26, 0.018, 0.008), 36)
     a.camera("action", (-0.041, sign * 0.753, 0.505), (0, sign * LANE, 0.137), 33)
@@ -269,8 +303,8 @@ def dress(root, sign, tray):
 
 
 def update(m, view):
-    alarm, done, both, cleared = view
+    alarm, done, both, _cleared, opened = view
     m.geom("gate_strip").matid[0] = m.mat("red" if alarm else "amber").id
-    m.geom("vent_strip").matid[0] = m.mat("ok" if both else "aqua").id
+    m.geom("vent_strip").matid[0] = m.mat("ok" if both else ("aqua" if opened else "steel")).id
     for k in (-1, 1):
         m.geom("pad" + str(k)).matid[0] = m.mat("ok" if done else "aqua").id

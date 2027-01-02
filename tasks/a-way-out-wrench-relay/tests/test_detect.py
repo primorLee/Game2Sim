@@ -1,5 +1,5 @@
-from importlib.util import find_spec
 import unittest
+from importlib.util import find_spec
 
 
 @unittest.skipUnless(find_spec("mujoco"), "requires MuJoCo")
@@ -44,6 +44,11 @@ class Measurements(unittest.TestCase):
         for distance, valid in ((0.189, False), (0.191, True)):
             self.r.d.joint("slide").qpos[0] = distance
             self.assertEqual(self.r.detector.sample(self.r.d)["clear"], valid)
+
+    def test_opening_needs_handle_contact(self):
+        self.r.d.joint("shutter").qpos[0] = 0.255
+        for _ in range(8):
+            self.assertFalse(self.r.detector.sample(self.r.d)["opened"])
 
     def test_object_loss(self):
         self.assertTrue(self.sample((-0.90, 0.02, -0.06))["lost"])

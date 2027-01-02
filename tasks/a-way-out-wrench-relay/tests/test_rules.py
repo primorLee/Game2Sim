@@ -1,10 +1,12 @@
 import unittest
+
 from env.rules import Game
 
 
 def feed(game, t, **updates):
     inp = dict(
         clear=True,
+        opened=True,
         raised=False,
         opening=None,
         shared=False,
@@ -24,6 +26,13 @@ def offer(off=(), lane="vent"):
 
 
 class Rules(unittest.TestCase):
+    def test_grille_blocks_transfer_even_with_clear_bin(self):
+        g = Game()
+        feed(g, 1, raised=True, opened=False)
+        feed(g, 2, opening="vent", opened=False)
+        self.assertTrue(g.over)
+        self.assertNotIn("presented", g.marks)
+
     def test_direct(self):
         game = offer()
         feed(game, 3, opening="vent", shared=True)
@@ -50,9 +59,7 @@ class Rules(unittest.TestCase):
             feed(g, 5, rest=True)
             self.assertEqual(g.completed, relaxed)
             self.assertEqual(g.score, 5 if relaxed else 3)
-            self.assertEqual(
-                any(e["event"] == "no_handoff" for e in g.events), not relaxed
-            )
+            self.assertEqual(any(e["event"] == "no_handoff" for e in g.events), not relaxed)
 
     def test_no_credit_for_touch_before_offer(self):
         g = Game()

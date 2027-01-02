@@ -1,6 +1,7 @@
-"""Synchronous 10 Hz visual interface. Supply one eight-vector per Panda."""
+"""Synchronous 10 Hz visual interface. Supply one eight-vector per arm."""
 
 import numpy as np
+
 from env.camera import Camera
 from env.trial import build
 
@@ -27,6 +28,8 @@ class Environment:
             receiver=channel(1, "receiver", "B_wrist"),
             seconds=r.game.seconds,
             score=r.game.score,
+            display=tuple(r.game.view()),
+            remaining=max(0.0, 120.0 - r.game.seconds),
             done=r.game.over,
         )
 

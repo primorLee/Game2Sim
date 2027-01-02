@@ -10,13 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class Recorder:
     def __init__(self, plan, seed, off, robot):
-        self.path = (
-            ROOT / "recordings" / f"{plan}{''.join('-' + k for k in off)}-{seed}.npz"
-        )
+        self.path = ROOT / "recordings" / f"{plan}{''.join('-' + k for k in off)}-{seed}.npz"
         self.path.parent.mkdir(exist_ok=True)
         self.states = []
         self.contacts = []
         self.meta = dict(
+            robot=json.loads((ROOT / "task.json").read_text())["robot"],
             plan=plan,
             seed=seed,
             rules_off=list(off),

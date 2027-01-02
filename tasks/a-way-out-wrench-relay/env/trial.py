@@ -1,15 +1,16 @@
 """Paired control loop and Game2Sim adapter."""
 
-from env.layout import layout
 from env.layout import describe as describe
+from env.layout import layout
 from env.rules import Game
 
 
 def build(seed, plan="interactive", rules_off=(), record=True):
     import mujoco as mj
-    from env.physics import model
-    from env.detect import Detector
+
     from env.arm import Pair
+    from env.detect import Detector
+    from env.physics import model
     from env.record import Recorder
 
     class Relay(Pair):
@@ -23,9 +24,7 @@ def build(seed, plan="interactive", rules_off=(), record=True):
             self.last = ""
             self.run_length = 0
             self.frames = 0
-            self.start = dict(
-                initial=self.d.qpos.round(6).tolist(), vent=self.sign, tray=self.tray
-            )
+            self.start = dict(initial=self.d.qpos.round(6).tolist(), vent=self.sign, tray=self.tray)
             self.rec = Recorder(plan, seed, rules_off, self) if record else None
             if self.rec:
                 self.rec.sample(self, "reset")
