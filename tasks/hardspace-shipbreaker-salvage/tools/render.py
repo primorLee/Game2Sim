@@ -1,14 +1,14 @@
 """Renders a video from a recording of tools/record.py: the view of a player who stands behind and beside the robot
-and watches what its hand works on, with the robot's own head camera as a small picture in the corner, a close view
-of the griddle while food lies on it, and the waiting clock, the score, the ticket, the stove, the patty, the
-action, the plan, the seed, and the speed factor on the screen.
+and watches what its hand works on, with the robot's own head camera as a small picture in the corner, and the shift
+clock, the credits, the quota, the score, the scanner label of each part and where it went, the action, the plan,
+the seed, and the speed factor on the screen. An explosion in the Furnace is drawn as a flash (drawn only).
 
     MUJOCO_GL=egl python tools/render.py recordings/win-0.npz videos/win-0.mp4
     MUJOCO_GL=egl python tools/render.py recordings/win-0.npz videos/win-0.mp4 --view fixed    the fixed camera "player"
-    MUJOCO_GL=egl python tools/render.py recordings/lose-0.npz frames/lose-0.png --still 45 70 97   pictures, no video
+    MUJOCO_GL=egl python tools/render.py recordings/lose-0.npz frames/lose-0.png --still 45 70 101   pictures, no video
 
 Long drives and waits run faster. The video goes back to 1x around every event that matters, and the fast speed
-grows until the video is at most 5 minutes long. The patty takes the colour of its doneness in the recording.
+grows until the video is at most 5 minutes long.
 Needs MuJoCo, numpy, imageio with ffmpeg, and Pillow. Nothing that is drawn here changes a trial.
 """
 
@@ -38,15 +38,14 @@ FPS = 30
 FAST, SLOW = 6.0, 1.0
 LONGEST_S = 290.0          # of video, below 5 minutes with the two seconds of the last frame
 BEFORE, AFTER = 1.5, 1.5   # s of the trial at 1x before and after a key event
-KEY = {"stove_on", "stove_off", "placed_on_griddle", "cooked", "burnt", "placed_on_tray", "taken_off_tray", "dropped",
-       "served", "served_raw", "order_accepted", "order_rejected", "patty_burnt", "customer_left", "own_time_limit"}
+KEY = {"picked_up", "delivered", "dropped", "exploded", "explosion_skipped", "section_cleared", "shift_over", "own_time_limit"}
 # the view that follows the work: it looks at the point REACH in front of the base, at WORK_Z, from DISTANCE away,
 # from behind the robot and SIDE degrees to one side. MuJoCo's azimuth is the direction the camera looks in,
 # so azimuth = yaw puts the camera behind the robot
 WORK_Z = 0.95
 DISTANCE, ELEVATION, SIDE = 1.9, -30.0, 35.0
 SMOOTH_S = 0.8              # s of the trial: time constant of the low pass on where the camera looks and from where
-GRIDDLE_VIEW = (320, 180)   # the close view of the griddle, shown while food lies on it
+FLASH_S = 2.5               # s of the trial that the flash of an explosion lasts
 BOLD = ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf")
 
 
@@ -105,17 +104,9 @@ class Follow:
         return self.cam
 
 
-def griddle_camera():
-    cam = mujoco.MjvCamera()
-    cam.type = mujoco.mjtCamera.mjCAMERA_FREE
-    cam.lookat[:] = (L.GRIDDLE[0], L.GRIDDLE[1], L.COUNTER_Z)
-    cam.distance, cam.elevation, cam.azimuth = 0.55, -50.0, 90.0
-    return cam
-
-
 def said(e):
     """One event as a short line."""
-    facts = [f"{v}" for k, v in e.items() if k in ("food", "button", "why", "rule_off")]
+    facts = [f"{v}" for k, v in e.items() if k in ("part", "receptacle", "rule_off")]
     return f"{e['t']:6.1f} s  {e['event']}" + (f"  {', '.join(facts)}" if facts else "")
 
 
@@ -126,13 +117,10 @@ def main(src, dst, view="track", stills=()):
     model = mujoco.MjModel.from_xml_string(W.build(L.plan(meta["seed"]), look=True))
     data = mujoco.MjData(model)
     main_r, pip_r = mujoco.Renderer(model, H_, W_), mujoco.Renderer(model, PIP[1], PIP[0])
-    grid_r = mujoco.Renderer(model, GRIDDLE_VIEW[1], GRIDDLE_VIEW[0])
-    grid_cam = griddle_camera()
     opt = mujoco.MjvOption()
     opt.geomgroup[:] = [1, 1, 1, 0, 0, 0]
     fixed = "player" if mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_CAMERA, "player") >= 0 else "overview"
     follow = Follow()
-    patty = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "food_patty")
     t = rec["t"]
     events = meta["events"]
     key_times = [e["t"] for e in events if e["event"] in KEY]
@@ -143,14 +131,12 @@ def main(src, dst, view="track", stills=()):
         frames = timeline(float(t[0]), float(t[-1]), key_times, fast)
     big, small = font(26), font(20)
     tick = "✓" if Path(BOLD[0]).exists() else "x"
-    patience = 600.0
-    try:
-        from env.rules import NUMBERS
-        patience = NUMBERS["patience_s"][1]
-    except ImportError:
-        pass
-    order = meta.get("order") or L.plan(meta["seed"])["order"]
-    foods = meta.get("foods", L.NAMES)
+    from env.rules import NUMBERS
+    shift_len = NUMBERS["shift_s"][1]
+    quota = NUMBERS["quota"][1]
+    parts = meta.get("parts", L.NAMES)
+    total = sum(L.PARTS[p]["value"] for p in parts)
+    boom = [e["t"] for e in events if e["event"] == "exploded"]
     dst.parent.mkdir(parents=True, exist_ok=True)
     # for pictures: the frame nearest to each time asked for. The camera still runs through every frame before it
     wanted = {min(range(len(frames)), key=lambda n: abs(frames[n][0] - s)): s for s in stills}
@@ -163,40 +149,47 @@ def main(src, dst, view="track", stills=()):
             continue
         data.qpos[:] = rec["qpos"][i]
         mujoco.mj_forward(model, data)
-        doneness = str(rec["patty"][i])
-        model.geom_rgba[patty, :3] = L.PATTY_COLORS.get(doneness, L.PATTY_COLORS["raw"])
         main_r.update_scene(data, camera=cam, scene_option=opt)
+        flash = [now - b for b in boom if 0 <= now - b <= FLASH_S]
+        if flash:            # drawn only: a ball of fire over the Furnace that grows and fades
+            u = flash[0] / FLASH_S
+            sc = main_r.scene
+            if sc.ngeom < sc.maxgeom:
+                cx, cy = L.well_centre("furnace")
+                mujoco.mjv_initGeom(sc.geoms[sc.ngeom], mujoco.mjtGeom.mjGEOM_SPHERE, np.array([0.15 + 0.9 * u, 0, 0]),
+                                    np.array([cx, cy, L.COUNTER_Z + 0.2 + 0.4 * u]), np.eye(3).flatten(),
+                                    np.array([1.0, 0.55 - 0.3 * u, 0.1, 0.9 * (1 - u) + 0.05], dtype=np.float32))
+                sc.geoms[sc.ngeom].emission = 1.0
+                sc.ngeom += 1
         frame = Image.fromarray(main_r.render())
         pip_r.update_scene(data, camera="robot_head", scene_option=opt)
         pip = Image.fromarray(pip_r.render())
         frame.paste(pip, (W_ - PIP[0] - 16, H_ - PIP[1] - 16))
-        on_griddle = [f for f, p in zip(foods, rec["food_pos"][i]) if math.hypot(p[0] - L.GRIDDLE[0], p[1] - L.GRIDDLE[1]) <= L.GRIDDLE[2] + 0.03
-                      and abs(p[2] - L.COUNTER_Z - 0.05) < 0.05]
-        if on_griddle:       # the doneness of what cooks, seen close, wherever the robot is
-            grid_r.update_scene(data, camera=grid_cam, scene_option=opt)
-            gx, gy = W_ - GRIDDLE_VIEW[0] - 16, 156
-            frame.paste(Image.fromarray(grid_r.render()), (gx, gy))
         # the panels are half dark, so that the kitchen stays visible behind them
         shade = Image.new("RGBA", frame.size, (0, 0, 0, 0))
         sd = ImageDraw.Draw(shade)
         sd.rectangle((0, 0, W_, 140), fill=(0, 0, 0, 170))
+        sd.rectangle((W_ - 430, 150, W_, 150 + 30 * len(parts) + 40), fill=(0, 0, 0, 150))
         sd.rectangle((0, H_ - 130, 700, H_), fill=(0, 0, 0, 150))
         frame = Image.alpha_composite(frame.convert("RGBA"), shade).convert("RGB")
         draw = ImageDraw.Draw(frame)
         draw.rectangle((W_ - PIP[0] - 18, H_ - PIP[1] - 18, W_ - 14, H_ - 14), outline=(255, 255, 255), width=2)
         draw.text((W_ - PIP[0] - 8, H_ - PIP[1] - 12), "robot head camera", font=small, fill=(255, 255, 255))
-        if on_griddle:
-            draw.rectangle((gx - 2, gy - 2, gx + GRIDDLE_VIEW[0] + 1, gy + GRIDDLE_VIEW[1] + 1), outline=(255, 255, 255), width=2)
-            draw.text((gx + 8, gy + 4), f"griddle: {', '.join(on_griddle)}" + (f" ({doneness})" if "patty" in on_griddle else ""), font=small, fill=(255, 255, 255))
-        on_tray = {f for f, yes in zip(foods, rec["on_tray"][i]) if yes}
-        waiting = float(rec["waiting"][i])
-        stove = "ON" if rec["stove"][i] else "off"
-        ticket = "   ".join(f"{tick if f in on_tray else '  '} {f}" for f in order)
+        shift = float(rec["shift"][i])
+        credits = int(rec["credits"][i])
+        delivered = {p: str(w) for p, w in zip(parts, rec["delivered"][i]) if str(w)}
+        draw.text((W_ - 420, 156), "scanner: part -> receptacle", font=small, fill=(200, 200, 200))
+        for k, p in enumerate(parts):
+            w = delivered.get(p, "")
+            ok = w == L.PARTS[p]["goes_to"]
+            colour = (255, 255, 255) if not w else ((120, 255, 120) if ok else (255, 110, 90))
+            draw.text((W_ - 420, 186 + 30 * k), f"{(tick if ok else 'x') if w else ' '} {L.PARTS[p]['material'][:26]}" + (f" -> {w}" if w else ""),
+                      font=small, fill=colour)
         lines = [
-            (f"Job Simulator, Gourmet Chef  |  plan: {meta['plan']}{' (rule off: ' + ', '.join(meta['rules_off']) + ')' if meta['rules_off'] else ''}"
+            (f"Hardspace: Shipbreaker, salvage bay  |  plan: {meta['plan']}{' (rule off: ' + ', '.join(meta['rules_off']) + ')' if meta['rules_off'] else ''}"
              f"  |  seed {meta['seed']}  |  speed x{speed:.3g}", big, (255, 255, 255)),
-            (f"waiting {waiting:5.1f} / {patience:.0f} s   score {int(rec['score'][i])}   stove {stove}   patty: {doneness}", big, (255, 235, 120)),
-            (f"ticket:  {ticket}", small, (170, 255, 170)),
+            (f"shift {shift:5.1f} / {shift_len:.0f} s   credits {credits} / {total} (quota {quota:.0%})   score {int(rec['score'][i])}", big, (255, 235, 120)),
+            (f"salvaged {credits / total:.0%} of the section   parts in: {len(delivered)}/{len(parts)}", small, (170, 255, 170)),
             (f"robot: {rec['action'][i]}   sim time {float(t[i]):6.1f} s", small, (255, 255, 255)),
         ]
         y = 8
@@ -208,7 +201,7 @@ def main(src, dst, view="track", stills=()):
         for k, e in enumerate(last):
             draw.text((16, H_ - 98 + 24 * k), said(e)[:60], font=small, fill=(255, 255, 255))
         if n == len(frames) - 1:
-            outcome = "ORDER ACCEPTED" if meta["completed"] else ("CUSTOMER LEFT" if meta["timed_out"] else "LOST: " + events[-1]["event"])
+            outcome = "CONTRACT MET" if meta["completed"] else ("SHIFT OVER" if meta["timed_out"] else "LOST: " + events[-1]["event"])
             draw.text((W_ // 2 - 220, H_ // 2 - 30), outcome, font=font(48), fill=(255, 80, 60) if not meta["completed"] else (120, 255, 120))
         if stills:
             out = dst.with_name(f"{dst.stem}-t{wanted[n]:g}{dst.suffix or '.png'}")

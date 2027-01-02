@@ -1,167 +1,111 @@
-"""The rules on their own, without a simulator. Run from the task folder: python -m unittest discover -s tests -t ."""
+"""The rules alone, without a simulator. One test or more per rule of env/rules.py."""
 
 import unittest
 
 from env.rules import NUMBERS, RULES, Game
+from env.trial import game_parts
 
-ORDER = ["bun", "patty", "cheese", "tomato"]
-
-
-def cook(g, seconds, food="patty", dt=0.01):
-    for _ in range(int(round(seconds / dt))):
-        g.tick(dt, [food])
+RIGHT = {n: p["goes_to"] for n, p in game_parts().items()}
 
 
-def plate(g, items):
-    for f in items:
-        g.happen("picked_up", food=f)
-        g.happen("placed_on_tray", food=f)
+def play(where, off=()):
+    """Delivers every part into where[part], in the order of `where`, as the detectors would report it."""
+    g = Game(game_parts(), off)
+    for part, rec in where.items():
+        g.tick(10.0)
+        g.happen("picked_up", part=part)
+        g.happen("delivered", part=part, receptacle=rec)
+    return g
 
 
-class Cooking(unittest.TestCase):
-    def test_cold_griddle_does_not_cook(self):
-        g = Game(ORDER)
-        cook(g, 100)
-        self.assertEqual(g.doneness["patty"], "raw")
-
-    def test_stove_button_toggles(self):
-        g = Game(ORDER)
-        g.happen("pressed", button="stove")
-        self.assertTrue(g.stove_on)
-        g.happen("pressed", button="stove")
-        self.assertFalse(g.stove_on)
-
-    def test_cooks_then_burns_and_ends(self):
-        g = Game(ORDER)
-        g.happen("pressed", button="stove")
-        cook(g, NUMBERS["cook_s"][1] - 0.05)
-        self.assertEqual(g.doneness["patty"], "raw")
-        cook(g, 0.1)
-        self.assertEqual(g.doneness["patty"], "cooked")
-        self.assertEqual(g.score, 1)
-        cook(g, NUMBERS["burn_s"][1] - NUMBERS["cook_s"][1])
-        self.assertTrue(g.over)
-        self.assertFalse(g.completed)
-        self.assertEqual(g.reason, "patty_burnt")
-
-    def test_heat_adds_up_over_two_visits(self):
-        g = Game(ORDER)
-        g.happen("pressed", button="stove")
-        cook(g, 15)
-        for _ in range(500):
-            g.tick(0.01, [])
-        cook(g, 11)
-        self.assertEqual(g.doneness["patty"], "cooked")
-
-    def test_burning_off(self):
-        g = Game(ORDER, off=["food_burns"])
-        g.happen("pressed", button="stove")
-        cook(g, 200)
-        self.assertFalse(g.over)
-        self.assertEqual(g.doneness["patty"], "cooked")
-        self.assertIn("burn_skipped", [e["event"] for e in g.events])
-
-    def test_switch_off(self):
-        g = Game(ORDER, off=["stove_needs_switch"])
-        cook(g, 30)
-        self.assertEqual(g.doneness["patty"], "cooked")
-
-    def test_other_food_heats_but_does_not_score(self):
-        g = Game(ORDER)
-        g.happen("pressed", button="stove")
-        cook(g, 60, food="cheese")
-        self.assertEqual(g.score, 0)
-        self.assertFalse(g.over)
+def names(g):
+    return [e["event"] for e in g.events]
 
 
-class Serving(unittest.TestCase):
-    def cooked_game(self, off=()):
-        g = Game(ORDER, off=off)
-        g.happen("pressed", button="stove")
-        cook(g, 30)
-        return g
+class Rules(unittest.TestCase):
+    def test_every_number_has_an_origin(self):
+        for name, (_, here, unit, origin) in NUMBERS.items():
+            self.assertTrue(unit and origin.split(":")[0] in ("source", "own choice"), name)
 
-    def test_full_order_wins_with_six_points(self):
-        g = self.cooked_game()
-        plate(g, ORDER)
-        g.happen("pressed", button="bell")
+    def test_right_sorting_completes_with_full_credits(self):
+        g = play(RIGHT)
         self.assertTrue(g.completed)
-        self.assertEqual(g.score, 6)
-        self.assertEqual(g.reason, "order_accepted")
+        self.assertEqual(g.credits, g.total_value)
+        self.assertEqual(g.score, 7)
+        self.assertEqual(names(g)[-3:], ["section_cleared", "contract_met", "shift_complete"])
 
-    def test_raw_patty_rejected(self):
-        g = Game(ORDER)
-        plate(g, ORDER)
-        g.happen("pressed", button="bell")
+    def test_fuel_tank_in_the_furnace_explodes(self):
+        where = dict(RIGHT, fuel_tank="furnace")
+        g = play(where)
         self.assertFalse(g.completed)
-        self.assertEqual(g.reason, "order_rejected")
-        self.assertEqual(g.score, 4)
+        self.assertEqual(g.reason, "explosion")
+        self.assertIn("exploded", names(g))
 
-    def test_raw_accepted_when_rule_off(self):
-        g = Game(ORDER, off=["raw_rejected"])
-        plate(g, ORDER)
-        g.happen("pressed", button="bell")
+    def test_volatile_explodes_off_lets_the_losing_sort_complete(self):
+        g = play(dict(RIGHT, fuel_tank="furnace"), off=("volatile_explodes",))
         self.assertTrue(g.completed)
-        self.assertIn("served_raw", [e["event"] for e in g.events])
+        self.assertIn("explosion_skipped", names(g))
+        self.assertIn("wrong_receptacle", names(g))
+        self.assertEqual(g.credits, g.total_value - 250)
 
-    def test_missing_item_rejected(self):
-        g = self.cooked_game()
-        plate(g, ORDER[:3])
-        g.happen("pressed", button="bell")
-        self.assertEqual(g.reason, "order_rejected")
+    def test_fuel_tank_in_the_processor_does_not_explode_but_earns_nothing(self):
+        g = play(dict(RIGHT, fuel_tank="processor"))
+        self.assertNotIn("exploded", names(g))
+        self.assertIn("destroyed", names(g))
+        self.assertTrue(g.completed)        # 85 % of the value is still above the quota
 
-    def test_extra_item_rejected_and_not_scored(self):
-        g = self.cooked_game()
-        plate(g, ORDER + ["onion"])
-        self.assertEqual(g.score, 5)
-        g.happen("pressed", button="bell")
-        self.assertEqual(g.reason, "order_rejected")
+    def test_wrong_receptacle_earns_nothing(self):
+        g = play({"aluminium_panel": "processor"})
+        self.assertEqual(g.credits, 0)
+        self.assertEqual(g.destroyed_value, 150)
+        self.assertIn("wrong_receptacle", names(g))
 
-    def test_taken_off_tray_counts_once_and_must_return(self):
-        g = self.cooked_game()
-        plate(g, ORDER)
-        g.happen("taken_off_tray", food="bun")
-        plate(g, ["bun"])
-        self.assertEqual(g.score, 5)
-        g.happen("taken_off_tray", food="cheese")
-        g.happen("pressed", button="bell")
-        self.assertEqual(g.reason, "order_rejected")
+    def test_everything_into_one_receptacle_misses_the_quota(self):
+        g = play({n: "processor" for n in RIGHT})
+        self.assertFalse(g.completed)
+        self.assertEqual(g.reason, "quota_missed")
+        self.assertEqual(g.credits, 700)
 
-    def test_patience_times_out(self):
-        g = Game(ORDER)
-        for _ in range(int(NUMBERS["patience_s"][1] / 0.01) + 5):
-            g.tick(0.01)
-        self.assertTrue(g.over and g.timed_out)
-        self.assertEqual(g.reason, "customer_left")
-        self.assertEqual(g.events[-1]["event"], "customer_left")
+    def test_wrong_receptacle_no_credit_off_lets_the_shortcut_complete(self):
+        g = play({n: "processor" for n in RIGHT}, off=("wrong_receptacle_no_credit",))
+        self.assertTrue(g.completed)
+        self.assertIn("wrong_receptacle", names(g))
 
-    def test_no_events_after_end(self):
-        g = Game(ORDER)
-        plate(g, ORDER)
-        g.happen("pressed", button="bell")
+    def test_quota_off_accepts_any_cleared_section(self):
+        g = play({n: "processor" for n in RIGHT}, off=("quota",))
+        self.assertTrue(g.completed)
+
+    def test_shift_ends_after_fifteen_minutes(self):
+        g = Game(game_parts())
+        for _ in range(899):
+            g.tick(1.0)
+        self.assertFalse(g.over)
+        g.tick(1.0)
+        self.assertTrue(g.timed_out and not g.completed)
+        self.assertEqual(g.reason, "shift_over")
+
+    def test_shift_timer_off(self):
+        g = Game(game_parts(), off=("shift_timer",))
+        for _ in range(1000):
+            g.tick(1.0)
+        self.assertFalse(g.over)
+
+    def test_a_part_counts_once(self):
+        g = Game(game_parts())
+        g.happen("delivered", part="hull_plate", receptacle="processor")
+        g.happen("delivered", part="hull_plate", receptacle="processor")
+        self.assertEqual(g.credits, 300)
+
+    def test_no_events_after_the_end(self):
+        g = play(dict(RIGHT, fuel_tank="furnace"))
         n = len(g.events)
-        g.happen("placed_on_tray", food="onion")
-        g.tick(0.01, ["patty"])
+        g.happen("delivered", part="computer", receptacle="barge")
         self.assertEqual(len(g.events), n)
-
-    def test_bell_after_patience_is_too_late(self):
-        g = Game(ORDER, off=["raw_rejected"])
-        plate(g, ORDER)
-        for _ in range(int(NUMBERS["patience_s"][1] / 0.01)):
-            g.tick(0.01)
-        g.happen("pressed", button="bell")
-        self.assertEqual(g.reason, "customer_left")
-        self.assertFalse(g.completed)
 
     def test_unknown_rule(self):
         with self.assertRaises(ValueError):
-            Game(ORDER, off=["no_such_rule"])
-
-    def test_every_rule_documented(self):
-        for name, text in RULES.items():
-            self.assertTrue(text)
-        for name, (_, here, unit, source) in NUMBERS.items():
-            self.assertTrue(source.startswith(("source", "own choice")))
+            Game(game_parts(), off=("no_such_rule",))
+        self.assertEqual(set(RULES), {"volatile_explodes", "wrong_receptacle_no_credit", "quota", "shift_timer"})
 
 
 if __name__ == "__main__":
