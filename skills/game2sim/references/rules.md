@@ -15,10 +15,15 @@ A whole game may fail while a part of it passes. A good part has its own outcome
 Choose a part that also fits these:
 
 - One round takes minutes, so many trials can run, and early choices change what can be reached later.
-- It needs more than picking up and putting down. Look for tools, doors, levers, pouring, wiping, pushing, or holding something for a partner.
+- It needs more than picking up and putting down: at least three other kinds of action. Look for tools, doors, levers, pouring, wiping, pushing, or holding something for a partner.
 - It keeps what the game is known for. Write down what a fan would miss, and choose another part if that is the best thing about the game.
+- It is a complete level, if the robot can do all of it: from its start to its end, with all its areas.
 
-List every mechanic of the game that touches the part. Mark each one as kept, changed, or left out, with the reason. Put the list into `RULES.md`. Do this now, because a part that has lost what made it hard is difficult to fix later.
+## Study the level
+
+Do this yourself. Do not ask the person for a long description. A video of the level is the best source. Look at one picture from every two seconds, and at more of them where the view changes or the player handles something. If nobody gave you a video, look for one.
+
+List everything that the part has in the game, with one line each and the second of the video that shows it: its areas, its obstacles, the things that are used, its characters, its goals, and its mechanics. Ten to twenty lines are enough. Mark each one as kept, changed, or left out, with the reason. Put the list into `RULES.md`. Do this now, because a part that has lost what made it hard is difficult to fix later. Reviewers make the same list from the game and [count how much is kept](review.md#list-the-level).
 
 ## Find the rules
 

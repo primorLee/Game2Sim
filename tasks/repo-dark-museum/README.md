@@ -4,9 +4,9 @@ In R.E.P.O., players carry valuables out of a house and lose money for every bum
 
 A dock is what the game calls an extraction point: a platform with a button beside it and a press above it. The button opens the dock. When goods worth its goal lie on the platform, the press comes down and takes them. The robot wins when both docks are done and it presses the button in its truck.
 
-[![The robot waits in front of laser beams until they go out](results/win.webp)](https://primorlee.github.io/Game2Sim/film/dark-museum-win.mp4)
+[![The robot waits in front of laser beams until they go out](results/win.webp)](https://game2sim.com/film/dark-museum-win.mp4)
 
-The picture opens the film of the winning plan. The [film of the losing plan](https://primorlee.github.io/Game2Sim/film/dark-museum-lose.mp4) shows the same robot when it takes the beams for mere light.
+The picture opens the film of the winning plan. The [film of the losing plan](https://game2sim.com/film/dark-museum-lose.mp4) shows the same robot when it takes the beams for mere light.
 
 ## What is in this folder
 
@@ -31,7 +31,7 @@ The picture opens the film of the winning plan. The [film of the losing plan](ht
 - Authors: the Game2Sim core team, contact [@primorLee](https://github.com/primorLee)
 - Ability: understanding mechanisms. The lamps on the posts show whether a beam is on, off, or about to come on. Which of the red ones go out again can only be learned by watching them
 - Decision being tested: when to pass a beam, and when to take another way. The losing plan drives through as if the beams were only light
-- Length: in every one of the 16 trials, the winning plan completes at least 10 scored sub-goals (a thing that a press takes, a dock that is done, and the round itself). It uses five kinds of action: driving, pushing the cart, grasping, placing, and pressing a button
+- Length: in every one of the 16 trials, the winning plan completes at least 10 scored sub-goals (a thing that a press takes, a dock that is done, and the round itself). Besides grasping and placing, it uses three kinds of action: driving, pushing the cart, and pressing a button
 - Changes to the rules of the game: one creature of our own in place of its monsters, no shop, and laser beams with our own numbers. Goods, prices, damage, and goals follow level 9 of the game. The museum is one fixed building of our own, see [RULES.md](RULES.md)
 
 ## Environment
@@ -107,7 +107,7 @@ The README of [repo-arctic-station](../repo-arctic-station#play-it-with-your-own
 
 **More seeds.** We built the plans on seeds 0 to 15. The winning plan then played seeds 100 to 159 too. It won all 60 games, in 10 to 11 minutes each, and always with 100 points.
 
-- Videos: [the winning plan](https://primorlee.github.io/Game2Sim/film/dark-museum-win.mp4) and [the losing plan](https://primorlee.github.io/Game2Sim/film/dark-museum-lose.mp4), both with seed 0. Their recordings are in [results/games](results/games)
+- Videos: [the winning plan](https://game2sim.com/film/dark-museum-win.mp4) and [the losing plan](https://game2sim.com/film/dark-museum-lose.mp4), both with seed 0. Their recordings are in [results/games](results/games)
 - Recordings: [this archive](https://github.com/primorLee/Game2Sim/releases/download/recordings-1/repo-dark-museum.zip) holds the winning plan on all 16 seeds. 20 times a second, it has the pose of every body, the joints of the robot, the knocks, and the worth of every thing. The commands above turn each recording into a film
 - Traces: [results/traces](results/traces) has a file for every trial, with a line for each event and its time in seconds. `active` means that a dock was opened, `closing` that its countdown starts, `opened` that it asks for more goods again, and `delivered` that the press has taken a thing. `bump` is a knock and what it cost, `broken` a thing that is gone, and `crushed` a thing that the press destroyed. `won` or `lost` comes last. `alarm` is a broken beam, and `hurt` is the health that it or a blow took. `through` means that the robot passed beams while they were out. `hears` means that the Listener has heard something else than an alarm, `strikes` that it raises its arms, and `unheard` that it passed a robot that stood still. `glass` is a cover that came off, and `dark` means that the lamps went out after the last dock
 - Played again: seed 0 of the winning and the losing plan, on another computer. Every number came out the same
