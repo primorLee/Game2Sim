@@ -6,7 +6,7 @@ license: Apache-2.0
 
 # Game2Sim
 
-The game sets the task, and a robot does the work. Keep the goals, the rules, the levels, and the scoring, but lay out your own maps. Replace the controls: what the player did with a button, the robot does with motion and contact.
+The game sets the task, and a robot does the work. Keep the goals, the rules, the scoring, and the structure of the level: its areas, its obstacles, and how they connect. Make everything that is seen yourself. Replace the controls: what the player did with a button, the robot does with motion and contact.
 
 ```
 in the game    a button     the game moves things            event   rule   score
@@ -21,9 +21,9 @@ The right half stays the same. Every step below protects it.
 
 Find out the following. Look in the request, the repository, and the computer first. Ask for the rest in one message, with your suggestion for each point.
 
-1. The game, and the **one part** of it to build. A part has its own goal and its own outcome, such as "load parcels before the time is up".
-2. The simulator and its version. Take what is installed if nobody has a preference.
-3. The robot, if one is given. Otherwise step 2 finds it.
+1. The game, and the **one part** of it to build. A part has its own goal and its own outcome, such as "load parcels before the time is up". A complete level is best.
+2. The simulator and its version. If nobody has a preference, we recommend Isaac Sim for its [pictures](references/scene.md#the-renderer). It needs an NVIDIA RTX graphics card. Without one, take what is installed.
+3. The robots, if they are given. Otherwise step 2 finds them. The Game2Sim repository asks for two of different kinds.
 4. Where long jobs may run, and what must not run on this computer.
 5. Whether the task goes into the Game2Sim repository. If it does, post a proposal before you start step 3, so that others see what you build, see [CONTRIBUTING](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md).
 
@@ -39,7 +39,7 @@ python SKILL/scripts/new_task.py <game>-<part> --into tasks
 
 | When | What to show |
 |---|---|
-| After step 2 | A one-page brief: the part, its rules with sources, what makes it hard, the robot, the winning plan, the losing plan, the shortcut, and what you leave out |
+| After step 2 | A one-page brief: the part, its rules with sources, what makes it hard, both robots, the winning plan, the losing plan, the shortcut, and what you leave out |
 | After the first pass through step 7 | The task built from plain boxes, its results table, and a short video |
 | Before you finish the look | One finished spot, seen through the robot's own camera |
 
@@ -62,6 +62,7 @@ python SKILL/scripts/new_task.py <game>-<part> --into tasks
 Read [references/rules.md](references/rules.md).
 
 - Check that the part suits a robot: most of the work is done by hand, how well it is done changes the outcome, and it is still the same game without combat and impossible actions.
+- List what the level has in the game: areas, obstacles, things, characters, and goals. The scene follows this list, and the review counts how much of it is there.
 - Write each rule as an event and what it changes, with its number, unit, and source, in `RULES.md`.
 - Record scoring, start, end, other characters, and what the player cannot do.
 - Name the ability it tests. This gives you the plan that should win and the plan that should lose.
@@ -74,7 +75,8 @@ Read [references/rules.md](references/rules.md).
 Read [references/robot.md](references/robot.md).
 
 - Take the simplest base, hand, and number of robots that can do the work, and take a robot that exists.
-- Measure what it can do before you design around it: reach, payload, grip width, speed, turning space.
+- Choose [a second robot](references/robot.md#the-second-robot) of another kind for the same level, so that the scene fits both. Build the level with the first one.
+- Measure what they can do before you design around them: reach, payload, grip width, speed, turning space.
 - Decide what it sees and what it controls. It gets what a player could see, and nothing else.
 
 **Done when** the robot can reach, hold, and carry every kind of object of the task in an empty scene. **Now stop and show the brief.** If the task goes into the repository, the brief is the proposal. The [form](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md) asks for these points and for the seeds, the length of a round, the assets, the team, and a date for the first video. The person posts it.
@@ -94,10 +96,12 @@ Read [references/physics.md](references/physics.md).
 
 Read [references/scene.md](references/scene.md).
 
+- Follow the list of the level from step 1, area by area, so that a player of the game recognizes it.
 - Lay the scene out in plain boxes from code, with every random choice driven by the seed.
 - Check that everything can be reached, that every passage is wide enough, and that nothing moves at the start.
 - Make it look real only after step 7 has passed. Keep what is seen apart from what is touched, so the look can change and the results stay. Then play the trials once more with `--again`, because the checker counts the look as code.
-- Build your own assets, or use ones whose license allows sharing. Use nothing from the game.
+- Use one renderer for everything, and one that draws live. Do not render the scene again in Blender.
+- Build your own assets, or use ones whose license allows sharing. Use no files from the game.
 
 **Done when** the same seed gives the same start, and the robot can drive to every place it needs without touching a wall.
 
@@ -146,13 +150,20 @@ When a check fails, read the trace of one failed trial before you change anythin
 
 Read [references/report.md](references/report.md).
 
+- Once the look is finished, add [the second robot](references/robot.md#the-second-robot): copy the task folder, exchange only the robot and its skills, and play all trials.
 - Fill in `README.md`, `RULES.md`, and `ASSETS.md`. Say what is simplified and what was not tested.
-- Make two videos: one whole trial that wins, from the view the game has, and one trial that loses. Basic manipulation has no losing plan, so its second video shows the shortcut.
+- Make two videos: one whole trial that wins, from the view the game has, and one trial that loses. Basic manipulation has no losing plan, so its second video shows the shortcut. The second robot needs only the video of a win.
 - Run everything once more from a clean copy of the repository, with only the commands in the README.
 - Say in `task.json`, under `on_github`, how to set the simulator up on a new computer. GitHub plays every trial again there when the pull request is ready. Write `null` if the simulator needs a graphics card.
-- If no pull request is open yet, open a draft. It may open as soon as step 4 is done. Run `check_task.py` until it reports no problem, and then mark it as ready for review.
+- If no pull request is open yet, open a draft. It may open as soon as step 4 is done. Answer every line of its form.
+- Check the task as a reviewer would, with [references/review.md](references/review.md), and repair what you find.
+- Run `check_task.py` until it reports no problem, and then mark the pull request as ready for review.
 
 **Done when** someone who has never seen the task can reset it and repeat one row of the table.
+
+## Check a task
+
+Read [references/review.md](references/review.md) when somebody asks you to check or review a task, their own or that of another person. It has ten questions on the level and the pictures, and the faults that people have found so far. You write a report, and a person decides.
 
 ## Then grow it
 
@@ -171,7 +182,7 @@ python SKILL/scripts/scan_layouts.py tasks/<task-id> --seeds 0-159
 
 ## Do not
 
-- Copy models, textures, sounds, maps, or code from the game, or make a scene that looks like its artwork.
+- Take models, textures, sounds, map files, or code from the game, or rebuild its characters, its logos, or its artwork.
 - Claim a result that nobody ran, or a match with the original game that nobody compared.
 - Change a rule to make a plan win, or change the scene or the numbers without writing it down.
 - Tell the policy things no player could know, such as exact positions or whether its grip holds.
@@ -183,12 +194,13 @@ python SKILL/scripts/scan_layouts.py tasks/<task-id> --seeds 0-159
 | | |
 |---|---|
 | [references/rules.md](references/rules.md) | Finding a part, sources, the form of a rule, the seven abilities |
-| [references/robot.md](references/robot.md) | Base, hand, number of robots, what to measure, what it sees |
+| [references/robot.md](references/robot.md) | Base, hand, number of robots, what to measure, what it sees, the second robot |
 | [references/physics.md](references/physics.md) | Actions, events, gripping, tools, time steps, fitting the numbers |
 | [references/scene.md](references/scene.md) | Layout, seeds, assets, light, what is seen and what is touched |
 | [references/testing.md](references/testing.md) | Scores, plans, the three checks, tests on GitHub, seeds, many trials |
 | [references/report.md](references/report.md) | Videos, the README, the pull request |
 | [references/scaling.md](references/scaling.md) | More layouts from seeds, more levels, how to scan and sample them |
 | [references/problems.md](references/problems.md) | What goes wrong most often, by symptom |
+| [references/review.md](references/review.md) | Checking a task: ten questions, and faults that people have found |
 | `assets/task/` | The template of a task folder, copied by `new_task.py` |
 | `scripts/` | `new_task.py`, `run_trials.py`, `check_task.py`, `scan_layouts.py`, for Python 3.9 or later with nothing to install |
