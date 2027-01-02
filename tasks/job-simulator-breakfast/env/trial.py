@@ -129,7 +129,7 @@ def run(plan, seed, rules_off=()):
         rows.append(frame(k, game))
     finally:
         if os.environ.get("RECORDINGS"):
-            save(Path(os.environ["RECORDINGS"]), name, seed, rules_off, game, rows, notes)
+            save(Path(os.environ["RECORDINGS"]), name, seed, rules_off, game, rows, notes, k)
     return {
         "completed": game.completed,
         "timed_out": game.timed_out,
@@ -143,20 +143,46 @@ def run(plan, seed, rules_off=()):
 
 
 def frame(k, game):
-    """One row of a recording: everything that moves, and what the game shows."""
-    return {"t": round(game.seconds, 3), "qpos": [round(float(v), 6) for v in k.d.qpos], "score": game.score,
-            "board": list(game.done), "bell": game.bell, "hot": game.grill_hot, "doing": k.doing,
-            "food": {item: game.doneness(item) for item in ITEM.values()}, "held": [n for n in ITEM if k.in_hand(n)]}
+    """One row of a recording: everything that moves, what the robot is told, what touches what, and what the game shows."""
+    return {"t": round(game.seconds, 3), "qpos": [round(float(v), 6) for v in k.d.qpos], "ctrl": [round(float(v), 5) for v in k.d.ctrl],
+            "contacts": contacts(k), "score": game.score, "board": list(game.done), "bell": game.bell, "hot": game.grill_hot,
+            "doing": k.doing, "food": {item: game.doneness(item) for item in ITEM.values()}, "held": [n for n in ITEM if k.in_hand(n)]}
 
 
-def save(into, plan, seed, rules_off, game, rows, notes):
-    """Writes the recording, also after a crash: recordings/<plan>-<seed>[-off-<rules>].jsonl.gz, one row per line."""
+def contacts(k):
+    """Every contact of this moment: the two shapes, by the name of the shape or else of its body, and the normal force in N."""
+    import mujoco
+    import numpy as np
+
+    m, d = k.m, k.d
+    if getattr(k, "shape_names", None) is None:
+        k.shape_names = [m.geom(g).name or m.body(m.geom_bodyid[g]).name for g in range(m.ngeom)]
+    force, out = np.zeros(6), []
+    for i in range(d.ncon):
+        c = d.contact[i]
+        mujoco.mj_contactForce(m, d, i, force)
+        out.append([k.shape_names[c.geom1], k.shape_names[c.geom2], round(float(force[0]), 2)])
+    return out
+
+
+def save(into, plan, seed, rules_off, game, rows, notes, k):
+    """Writes the recording, also after a crash: recordings/<plan>-<seed>[-off-<rules>].jsonl.gz, one row per line.
+    The first line says what the columns of qpos and ctrl are, and where the cameras are."""
     import gzip
+
+    import mujoco
+
+    m = k.m
+    joints = [[m.joint(j).name, int(m.jnt_qposadr[j]), ["free", "ball", "slide", "hinge"][m.jnt_type[j]]] for j in range(m.njnt)]
+    cameras = {m.camera(c).name: {"body": m.body(m.cam_bodyid[c]).name, "pos": m.cam_pos[c].round(4).tolist(),
+                                  "quat": m.cam_quat[c].round(5).tolist(), "fovy": float(m.cam_fovy[c])} for c in range(m.ncam)}
+    actuators = [mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_ACTUATOR, a) or f"actuator {a}" for a in range(m.nu)]
 
     into.mkdir(parents=True, exist_ok=True)
     off = "-off-" + "-".join(sorted(rules_off)) if rules_off else ""
     head = {"plan": plan, "seed": seed, "rules_off": sorted(rules_off), "completed": game.completed, "timed_out": game.timed_out,
-            "seconds": round(game.seconds, 3), "score": game.score, "notes": notes, "events": game.events, "every_s": RECORD_EVERY / 50}
+            "seconds": round(game.seconds, 3), "score": game.score, "notes": notes, "events": game.events, "every_s": RECORD_EVERY / 50,
+            "joints": joints, "actuators": actuators, "cameras": cameras}
     with gzip.open(into / f"{plan}-{seed}{off}.jsonl.gz", "wt", encoding="utf-8") as file:
         file.write(json.dumps(head, default=float) + "\n")
         for row in rows:

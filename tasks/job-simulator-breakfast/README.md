@@ -45,6 +45,8 @@ RECORDINGS=recordings python ../../skills/game2sim/scripts/run_trials.py . --try
 MUJOCO_GL=egl python -m env.film recordings/win-0.jsonl.gz win-0.mp4
 ```
 
+A recording is a gzip file of JSON lines, 25 rows per second. The first line has the outcome, the events, and the names of the columns: the joints with their place in `qpos`, the actuators of `ctrl`, and the cameras with their body, pose, and field of view. Each row has the time, `qpos` (every joint and every free body), `ctrl` (the commands to the arm, the fingers, and the bell lift), every contact with the two shapes and the normal force in N, the score, the board, the bell, whether the grill is hot, what the robot is doing, how done the food is, and what the fingers hold.
+
 ## Results
 
 <!-- results -->

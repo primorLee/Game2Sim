@@ -67,6 +67,10 @@ Measured with `python -m env.robot_check` in an empty scene (counter, grill plat
 - First spot (the grill corner) shown through the player and wrist cameras and agreed on 1 January 2027, then the drawer and the printer in the same style.
 - `--replay` on seeds 0 to 3 gives the same numbers, and `--again` played all 32 trials again with the same table. `tests/test_look.py`: nothing drawn touches, and the same moves give the same motion to the bit with and without the look. 37 tests pass.
 
+## Recordings (2 January 2027)
+
+- Each row now also has `ctrl` and every contact (two shapes by name, normal force in N), and the first line names the joints, the actuators, and the cameras, as step 8 of the skill asks. All 32 trials were recorded again with `--again`: the same table, and every recording has the outcome, time, and score of its row in `results/trials.csv`.
+
 ## Done
 
 - Step 1: RULES.md, env/rules.py, tests/test_rules.py (17 tests pass). Played by the rules alone, the winning plan is served, the shortcut is not, and with `cooked_first` off the shortcut is served.
