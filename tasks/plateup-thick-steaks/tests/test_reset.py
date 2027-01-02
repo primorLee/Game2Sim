@@ -360,6 +360,26 @@ class Model(unittest.TestCase):
         self.assertIn("in no dish", tools.call("serve", steak=0, table=0))
         self.assertEqual(tools.call("plate", steak=0), "done")
 
+    def test_a_steak_that_leaves_its_dish_on_the_way_is_a_failure_and_no_crash(self):
+        for tool, more in (("serve", {"table": 0}), ("take_back", {})):
+            tools = self.tools()
+            tools.call("plate", steak=0)
+            tools.call("hand", forward=0.62, height=0.78)
+            tools.call("grip", open=False)
+            self.assertEqual(tools.call(tool, steak=0, **more), "it did not work, look at the picture")
+
+    def test_a_steak_on_the_rim_can_be_plated_again(self):
+        tools = self.tools()
+        world, dish = self.world, self.world.clean_dish()
+        x, y, _ = world.place(f"dish{dish}")
+        at = world.m.joint(int(world.m.body("steak0").jntadr[0])).qposadr[0]
+        world.d.qpos[at:at + 7] = (x, y + 0.075, 0.80, 1, 0, 0, 0)
+        world.wait(1)
+        self.assertGreater(world.place("steak0")[2], 0.775)
+        self.assertEqual(tools.state()["in_dishes"], [])
+        self.assertEqual(tools.call("plate", steak=0), "done")
+        self.assertEqual(tools.state()["in_dishes"], [0])
+
     def test_no_answer_tells_what_a_player_cannot_know(self):
         """Neither an order that nobody has taken nor where a thing lies. Two kitchens that differ only in these give the same answers."""
         import json

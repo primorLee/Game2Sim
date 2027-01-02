@@ -199,13 +199,13 @@ class World:
             if dish is None:
                 raise Stuck("no clean dish is on the counter")
             self._carry(steak, self.place(f"dish{dish}")[:2], TOP + FLOOR)
-            if math.dist(self.place(f"steak{steak}")[:2], self.place(f"dish{dish}")[:2]) > 0.05:
+            if not self._in_middle(steak, dish):
                 raise Stuck(f"steak {steak} does not lie in the dish")
 
     def serve(self, steak, table):
         """Takes the dish of a steak by its handle and puts it down in front of a guest."""
         with self._busy("serve"):
-            dish = self.plated[steak]
+            dish = self._dish_of(steak)
             seat = self.free_seat(table, dish)
             if seat is None:
                 raise Stuck(f"no place is free at table {table}")
@@ -220,7 +220,7 @@ class World:
     def take_back(self, steak):
         """Carries the dish of a steak to the place on the counter where the dish stood at the start."""
         with self._busy("take_back"):
-            dish = self.plated[steak]
+            dish = self._dish_of(steak)
             x, y = self.level.dishes[dish]
             self._lift(dish)
             self._stand(x - HANDLE, y, 0.0)
@@ -229,13 +229,21 @@ class World:
 
     @property
     def plated(self):
-        """Each steak that lies in a dish, and this dish."""
-        return {s: i for i in range(len(self._dish)) for s in self._lying_in(i)}
+        """Each steak that plate() has no more to do with, and its dish. One that leans on the rim or lies on another steak does not count."""
+        return {s: i for i in range(len(self._dish)) for s in self._lying_in(i, RIM + STEAK[2]) if self._in_middle(s, i)}
 
-    def _lying_in(self, dish):
+    def _in_middle(self, steak, dish):
+        return math.dist(self.place(f"steak{steak}")[:2], self.place(f"dish{dish}")[:2]) <= 0.05
+
+    def _dish_of(self, steak):
+        if steak not in self.plated:
+            raise Stuck(f"steak {steak} is in no dish")
+        return self.plated[steak]
+
+    def _lying_in(self, dish, high=PILE):
         name = f"dish{dish}"
         at, up = self.place(name), self.d.xmat[self._body[name]][[2, 5, 8]]
-        return [s for s in range(len(self.level.steaks)) if lies_in(self.place(f"steak{s}"), at, up, DISH_R, PILE)]
+        return [s for s in range(len(self.level.steaks)) if lies_in(self.place(f"steak{s}"), at, up, DISH_R, high)]
 
     def clean_dish(self):
         """The dish that plate() takes: an empty one on the counter, the last one that became empty first."""
