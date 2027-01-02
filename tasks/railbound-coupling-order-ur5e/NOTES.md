@@ -125,7 +125,7 @@ In none of these 480 rounds did a piece lie badly, and every movement was finish
 
 ## Pictures and videos
 
-The pictures in the proposal were drawn on the same Mac with commit `2ee64e1`, from the recordings of the Panda and the UR5e. The TidyBot has no picture yet. The videos wait until the scene is as the rules of 2 January 2027 ask, because everything that can be seen then has to be touchable.
+The pictures in the proposal were drawn on the same Mac with commit `2ee64e1`, from the recordings of the Panda and the UR5e. Four videos were drawn there with the same commit, three of the Panda and one of the UR5e. The TidyBot has no picture and no video yet. All of them show the scene from before the rules of 2 January 2027. It is being built again, because everything that can be seen has to be touchable, and then they will be drawn again.
 
 ## Open
 

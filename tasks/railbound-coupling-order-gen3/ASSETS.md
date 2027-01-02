@@ -26,7 +26,7 @@ The code in `env/scene.py` and `look/` builds the board, the track, the cars, th
 | `downloads/props/pliers` | Pliers | PierreB3D | [Poly Haven](https://polyhaven.com/a/pliers) | CC0 | None |
 | `downloads/props/screwdrivers_02` | Screwdrivers 02 | BKS | [Poly Haven](https://polyhaven.com/a/screwdrivers_02) | CC0 | None |
 | `ibl.ktx`, inside the MuJoCo package | The light of the surroundings | The authors of MuJoCo. The package does not say where the picture was taken | The Python package `mujoco` 4.2.0 | Apache-2.0, as the package | Dimmed. It is not copied into this folder |
-| The font inside the Pillow package | The letters on the signs and on the videos | See Pillow | The Python package `pillow` | See Pillow | None. It is not copied into this folder |
+| The font inside the Pillow package | Aileron Regular: the letters on the signs and on the videos | Sora Sagano | [Dot Colon](https://dotcolon.net/fonts/aileron), in the Python package `pillow` | CC0, as that page says | None. It is not copied into this folder |
 | `results/rounds` | Recordings of our own trials | This task | `env/recording.py` | Apache-2.0 | |
 
 **How to get them.** `python env/get_robot.py`, in this folder, downloads 22 files, 7 MB, from that fixed commit without an account, and compares each one with `env/robots.sha256`. `python look/get_assets.py` downloads the surfaces, the photo, and the things, 43 MB, and compares them with the checksums in `look/assets.json`. Only pictures need those.
