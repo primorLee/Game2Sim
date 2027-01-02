@@ -44,7 +44,6 @@ In 48 rounds of the winning plan, the slowest took 220 s, the reactor was saved 
 
 ## Open
 
-- The recordings of the winning plan on seeds 0 to 15 exist, and still have to be uploaded to a dataset
 - A comparison with the original game
 - The factor of 2.5 between the times of the game and ours is a guess
 

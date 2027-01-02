@@ -38,7 +38,6 @@ The table is in the [README](README.md#results). These rounds were played on 1 J
 
 ## Open
 
-- The recordings of the winning plan on seeds 0 to 15 exist, and still have to be uploaded to a dataset
 - A comparison with the original game
 
 ## Failed, and why

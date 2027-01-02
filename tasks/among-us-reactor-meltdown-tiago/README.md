@@ -99,6 +99,7 @@ Pictures need a graphics card. The first one in a trial takes about 20 s, becaus
 
 - How they ended: the losing plan always lost because a robot was alone with the impostor, after 31 s on average. The shortcut ended in the same way 15 times, and once by the meltdown
 - Video: [a win](https://github.com/user-attachments/assets/d991fb48-db5f-4c39-a02f-7339aed81315) with seed 0, the same seed as in the videos of [Stretch 3](../among-us-reactor-meltdown/README.md#results). The ship is seen from above, as in the game, and below it is what red and blue see. The long drives run at 4 times the speed, and the speed is on the screen
+- Recordings: [one full trial of the winning plan for every seed](https://huggingface.co/datasets/liangqiy/game2sim-among-us-reactor-meltdown/tree/d92d8b2999c824bb616a993ff72844aff624b1b4), the files `tiago-seed-00.npz` to `tiago-seed-15.npz`. The page of the dataset says what is in them
 - What was checked in the original game, and what only in simulation: nothing was played in the original game. All results come from the simulation, with plans that we wrote. No learned policy and no real robot was tested
 - Checks that do not pass or do not apply, and why: none
 

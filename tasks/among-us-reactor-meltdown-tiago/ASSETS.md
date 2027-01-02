@@ -9,6 +9,8 @@ Everything in the scene that was not made by code in this folder, and every pict
 | the letters on signs and screens | Aileron, the font that comes with Pillow | Sora Sagano | [Pillow](https://github.com/python-pillow/Pillow) | CC0 | none |
 | the light that metal reflects | `ibl.ktx`, the default surroundings of the renderer | Google DeepMind | the Python package `mujoco` 4.2.0 | Apache-2.0 | none |
 
+The recordings lie in a [dataset of our own on Hugging Face](https://huggingface.co/datasets/liangqiy/game2sim-among-us-reactor-meltdown/tree/d92d8b2999c824bb616a993ff72844aff624b1b4) under the Apache License 2.0. Nothing in this folder needs them.
+
 Everything else is made by the code in `env/`: the shapes in `env/ship.py`, and every surface, sign, and screen in `env/surfaces.py`. Nothing is taken from Among Us, and the ship is our own design.
 
 **How to get them.** Only the robot and its hand have to be downloaded, with git:
