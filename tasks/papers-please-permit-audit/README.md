@@ -182,10 +182,10 @@ With the times of the TidyBot, every one of these numbers stays within half a po
 
 ### Videos, recordings, and checks
 
-- Videos: not drawn yet. They come from the recordings of the table
+- Videos: four are drawn from the recordings of the three tables, all of seed 310: a win and a loss with the Panda, and a win each with the UR5e and the TidyBot. They are not public yet
 - Recordings: every winning day in the tables of the three robots was recorded, one for each seed, and the recordings are not public yet. [env/recording.py](env/recording.py) says what is in them. The seed and the version of the layout give back the day, and the joint positions of a row give back every pose in it. Of the contacts, a recording keeps which things touch, and no points or forces
 - What was checked in the original game, and what only in simulation: nothing was checked in a copy of the game. Day 4 was watched in a recording of the game, picture by picture, see [RULES.md](RULES.md#sources). Everything else was seen in simulation only
-- Checks that do not pass or do not apply, and why: the script of the Skill says that no videos are linked, because there are none yet
+- Checks that do not pass or do not apply, and why: the script of the Skill says that no videos are linked, because they are not public yet
 - What was not tested: a model or a learned policy, a real robot, and the check on GitHub
 
 ## Work record
