@@ -61,7 +61,7 @@ MUJOCO_GL=egl python -m env.film recordings/win-0.jsonl.gz win-0.mp4
 ## Work record
 
 - Human hours: about 10
-- What an AI assistant did, and who verified it: Claude Code (Claude Opus 5.5) searched the sources, measured the times in the recording, and wrote the code, the tests, and the documents. pentium3 chose the part, the robot, and the simulator, and checks the results and the videos
+- What an AI assistant did, and who verified it: An AI coding assistant searched the sources, measured the times in the recording, and wrote the code, the tests, and the documents. pentium3 chose the part, the robot, and the simulator, and checks the results and the videos
 - Attempts that failed, and what fixed them: an egg standing on its tip fell over and rolled away, so it stands in a cup. A round fried egg swung out of the fingers, so it is a flat box. The gripper of the model squeezed with about 1 N, so it squeezes with 70 N as the real one. The fingers dragged on the counter, so the hand stops 13 mm above what it picks. The dial stood in the way of the open drawer, and the drawer handle was too close for a finger, so the layout moved. The egg was pushed out of the fingers by the drawer wall, so the fingers open only 6 cm there
 - Help from the core team: none
 - Known limits: the winning plan does not watch the food, so the bacon and the egg burn before they reach the plate. The game still serves burnt food, and the bacon of the recorded player burnt too. All times of the game come from one recording and are good to about 1 s. The plans read the true state of the scene, so they show that the task can be done, not how well a policy that only sees the cameras does it
