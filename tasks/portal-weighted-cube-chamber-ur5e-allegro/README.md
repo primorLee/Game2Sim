@@ -48,6 +48,13 @@ python skills/game2sim/scripts/check_task.py tasks/portal-weighted-cube-chamber-
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 53.77 | 6 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 17.12 | 2 | 5 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 47.48 | 6 | 100 |
+| Shortcut | `shortcut` | 0/16 | 15 | 75.99 | 1.06 | 20.62 |
+| Winning plan, new seeds | `win` | 16/16 | 0 | 53.66 | 6 | 100 |
 <!-- /results -->
 
 - **Videos & Recordings (immutable release [portal-weighted-cube-chamber-v2](https://github.com/yisuanwang/Game2Sim/releases/tag/portal-weighted-cube-chamber-v2)):**
