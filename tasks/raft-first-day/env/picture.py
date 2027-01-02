@@ -25,6 +25,9 @@ DRIFT = {"plank": (3.9, 2.0, 0.4), "leaf": (-3.3, 4.5, 1.9), "bottle": (2.9, -2.
 CURRENT = 0.06  # m/s
 
 
+SENT = []  # what the renderer has been given for the next picture. It keeps all of it until somebody frees it, which is about 20 MB for each picture
+
+
 class Net:
     """Triangles that get new places for every picture."""
 
@@ -48,6 +51,7 @@ class Net:
         self.data.set_vertices(self.config, self.points.tobytes())
         self.data.set_indices(self.config, self.faces)
         self.mesh.upload(self.data)
+        SENT.append(self.data)
         self.body.set_mesh(self.mesh, 0, self.size)
         self.show(True)
 
@@ -61,6 +65,7 @@ def fill(made, pixels):
     data = mjrf.TextureData()
     data.set_image(pixels if isinstance(pixels, bytes) else pixels.tobytes())
     made.upload(data)
+    SENT.append(data)
     return made
 
 
@@ -315,6 +320,8 @@ class Pictures:
         self.renderer.render([View("raft", "picture", camera=self._eye(data, camera))])
         if inset:  # the renderer reads one picture at a time, and both share the same sea and sky
             self.renderer.render([View("raft", "inset", camera=self._eye(data, inset))])
+        while SENT:  # the picture is done, so nobody reads it any more
+            SENT.pop().free()
         return (self.pixels.copy(), self.second.copy()) if inset else self.pixels.copy()
 
     def close(self):
