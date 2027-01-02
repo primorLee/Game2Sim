@@ -1,0 +1,45 @@
+{"t": 0.0, "event": "tool", "penalty": 45, "args": ["press"]}
+{"t": 2.51, "event": "press", "penalty": 45}
+{"t": 2.51, "event": "roll", "penalty": 45, "dice": [5, 3], "total": 8}
+{"t": 2.51, "event": "tool", "penalty": 45, "args": ["bank", 8]}
+{"t": 5.67, "event": "flip", "penalty": 45, "tile": 8}
+{"t": 9.05, "event": "pull", "penalty": 45}
+{"t": 9.05, "event": "close", "penalty": 37, "tiles": [8], "total": 8}
+{"t": 9.05, "event": "tool", "penalty": 37, "args": ["press"]}
+{"t": 11.56, "event": "press", "penalty": 37}
+{"t": 11.56, "event": "roll", "penalty": 37, "dice": [2, 1], "total": 3}
+{"t": 11.56, "event": "tool", "penalty": 37, "args": ["bank", 3]}
+{"t": 14.28, "event": "flip", "penalty": 37, "tile": 3}
+{"t": 17.71, "event": "pull", "penalty": 37}
+{"t": 17.71, "event": "close", "penalty": 34, "tiles": [3], "total": 3}
+{"t": 17.71, "event": "tool", "penalty": 34, "args": ["press"]}
+{"t": 20.22, "event": "press", "penalty": 34}
+{"t": 20.22, "event": "roll", "penalty": 34, "dice": [3, 3], "total": 6}
+{"t": 20.22, "event": "tool", "penalty": 34, "args": ["bank", 6]}
+{"t": 23.15, "event": "flip", "penalty": 34, "tile": 6}
+{"t": 26.62, "event": "pull", "penalty": 34}
+{"t": 26.62, "event": "close", "penalty": 28, "tiles": [6], "total": 6}
+{"t": 26.62, "event": "tool", "penalty": 28, "args": ["press"]}
+{"t": 29.13, "event": "press", "penalty": 28}
+{"t": 29.13, "event": "roll", "penalty": 28, "dice": [1, 2], "total": 3}
+{"t": 29.13, "event": "tool", "penalty": 28, "args": ["bank", 1, 2]}
+{"t": 31.76, "event": "flip", "penalty": 28, "tile": 1}
+{"t": 34.32, "event": "flip", "penalty": 28, "tile": 2}
+{"t": 37.7, "event": "pull", "penalty": 28}
+{"t": 37.7, "event": "close", "penalty": 25, "tiles": [1, 2], "total": 3}
+{"t": 37.7, "event": "tool", "penalty": 25, "args": ["press"]}
+{"t": 40.21, "event": "press", "penalty": 25}
+{"t": 40.21, "event": "roll", "penalty": 25, "dice": [4, 3], "total": 7}
+{"t": 40.21, "event": "tool", "penalty": 25, "args": ["bank", 7]}
+{"t": 43.25, "event": "flip", "penalty": 25, "tile": 7}
+{"t": 46.68, "event": "pull", "penalty": 25}
+{"t": 46.68, "event": "close", "penalty": 18, "tiles": [7], "total": 7}
+{"t": 46.68, "event": "tool", "penalty": 18, "args": ["press"]}
+{"t": 49.19, "event": "press", "penalty": 18}
+{"t": 49.19, "event": "roll", "penalty": 18, "dice": [3, 6], "total": 9}
+{"t": 49.19, "event": "tool", "penalty": 18, "args": ["bank", 4, 5, 9]}
+{"t": 51.96, "event": "flip", "penalty": 18, "tile": 4}
+{"t": 54.53, "event": "flip", "penalty": 18, "tile": 5}
+{"t": 57.19, "event": "flip", "penalty": 18, "tile": 9}
+{"t": 60.58, "event": "pull", "penalty": 18}
+{"t": 60.58, "event": "wrong_sum", "penalty": 18, "asked": 9, "banked": 18}

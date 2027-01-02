@@ -1,0 +1,11 @@
+You are playing a solo round of Shut the Box on a physical robot. Write a general Python policy to maximize the probability of shutting every tile and minimize the remaining penalty. Output only Python source, no tests or explanations. The function must be named player(obs). You may use the Python standard library itertools and functools. No access to files or other APIs.
+
+There are 9 hinged numbered tiles, initially all standing. Each turn starts by pressing a spring key to reveal two six-sided dice. Select one or more distinct open tiles whose sum is exactly the total. Your robot tips each one and pulls the bar to confirm. Closed tiles stay closed. The penalty is the sum of standing tiles. The benchmark score is 45 minus the penalty. The round ends immediately if no legal set exists, a move is illegal, or all tiles are closed (a win). No rerolling or reopening. The arm controls physical contact automatically.
+
+Your function is called at each decision. The only input is obs, a dictionary:
+- obs["open"] is a tuple of currently available integers in ascending order.
+- obs["rack"] is the physical lane order, obs["penalty"], obs["score"] and obs["seconds"] are displayed numbers.
+- obs["total"] is None when a new roll is needed, otherwise an integer. obs["dice"] is the last pair or None at start.
+- The six images show player and wrist views in pairs, in order from Franka Panda, UR5e and KUKA iiwa 14 with an Allegro hand. The function should work with just the numeric fields for all three arms.
+
+Return exactly one Python tuple. When obs["total"] is None return ("press",). Otherwise return ("bank", *selected_tiles) with integers as separate arguments. You can assume at least one legal choice when total is present. Do not simulate the future dice from a seed or assume any fixed future rolls. Produce valid, self-contained code with no input or print calls.

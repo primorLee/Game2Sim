@@ -1,0 +1,15 @@
+{
+  "id":"shut-the-box-last-three-iiwa",
+  "game":"Shut the Box",
+  "part":"Nine tiles, two dice and a choice between 9 and 4 + 5",
+  "ability":"Thinking ahead",
+  "robot":{"base":"fixed arm","model":"KUKA LBR iiwa 14 R820","hand":"dexterous","robots":1},
+  "simulator":"MuJoCo 3.4.0",
+  "trial":"env.trial:run",
+  "seeds":[100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115],
+  "plans":{"win":"win","lose":"lose","shortcut":"shortcut"},
+  "tested_rule":"stop_on_miss",
+  "why_no_rule_off":"",
+  "prohibited_events":["wrong_sum","not_open","rack_disturbed","missed_press","missed_flip","missed_pull","unrequested_roll"],
+  "on_github":{"python":"3.12","setup":["pip install -r env/requirements.txt","python fetch_models.py"]}
+}
