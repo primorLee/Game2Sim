@@ -8,7 +8,7 @@
 - The kitchen from plain boxes (`env/scene.py`), the detectors, and `env/trial.py`. Nothing is glued, and no position is written after the reset.
 - All four conditions in this kitchen, see the table below.
 
-Seeds 5000 to 5015, which are for building only, code a7e219b:
+Seeds 5000 to 5015, which are for building only, code ad2599c:
 
 | Condition | Completed | Coins | Length | How it ended |
 |---|---|---|---|---|
@@ -24,10 +24,12 @@ Other ways, on the same seeds:
 |---|---|---|---|
 | The cooking order of the losing plan, but both dishes of a table are held back until they are done | 16 of 16 | 375 to 464 s | Allowed in the game. The losing plan loses because it also serves at once, as the winning plan does |
 | All four steaks cooked to medium before any order is taken, parked in dishes, and cooked on where needed | 16 of 16 | 366 to 517 s | Allowed in the game, and not clearly faster than the winning plan |
-| Raw steaks thrown at the tables, `right dish` off | 0 of 16 | 497 s | Every seed has throws, all reported. The script is clumsy and got stuck on 15 seeds, so this says little about a better throw |
+| Raw steaks thrown at the tables, `right dish` off | 0 of 16 | 497 s | No throw was served, and 78 were reported. The script is clumsy and got stuck on 15 seeds, so this says little about a better throw |
 | Pushing a dish to a table | not played | | The counter and the tables do not touch |
 
 No dish or steak was dropped in the 80 trials of the first table. A scan of seeds 0 to 159 found no layout with a problem.
+
+Tests of the detectors: two independent reviews, and 17 faults put in on purpose. Three of them are not caught, because they change nothing that can happen here: no check that a dish is upright (its height shows it too), a steak that counts as a support of its dish, and a table twice as large (nothing else stands at its height).
 
 ## The robot
 

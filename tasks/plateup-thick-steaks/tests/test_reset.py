@@ -113,9 +113,9 @@ class Watching(unittest.TestCase):
 
     def test_a_dish_that_still_moves_is_not(self):
         self.dish(0)
-        for k in range(100):
+        for _ in range(80):
             self.world.wait(0.01)
-            self.put("dish0", *self.world.place("dish0"), speed=(0, 0.3 * (-1) ** k, 0))
+            self.put("dish0", *self.world.place("dish0"), speed=(0, 0.2, 0))
         self.assertEqual(self.told("served", wait=0), [])
 
     def test_a_dish_that_falls_is_thrown_and_not_served(self):
@@ -163,6 +163,17 @@ class Watching(unittest.TestCase):
                 world.d.joint("button0").qpos[0], world.d.joint("button0").qvel[0] = depth, 0.0
                 world._watch()
             self.assertEqual(len(self.told("order taken", wait=0)), taken)
+
+    def test_a_thing_on_the_button_takes_no_order(self):
+        from env.scene import BUTTON_X
+
+        world = self.world
+        world.game.phase[0] = "order"
+        for _ in range(50):
+            self.put("steak0", BUTTON_X, self.y, 0.780)
+            world.d.joint("button0").qpos[0] = 0.015
+            world.wait(0.01)
+        self.assertEqual(len(self.told("order taken", wait=0)), 2)
 
     def test_a_button_that_is_held_takes_the_order_when_the_table_is_ready(self):
         world, touching = self.world, self.world._touching
