@@ -383,6 +383,7 @@ class Run:
         for _ in range(round(seconds / self.period)):
             self.advance()
 
+    # The standoff keeps the palm outside the hinged cover during a return.
     def queue_return(self):
         if self.pending:
             return
@@ -391,8 +392,8 @@ class Run:
             "pause_for_service", gauge=self.gauge(), simultaneous=self.role != "A", seq=self.seq_no
         )
         for dest, seconds in [
-            ((self.service_x, 0.106, 0.171), 0.81),
-            ((self.service_x, 0.106, 0.078), 0.38),
+            ((self.service_x, 0.065, 0.171), 0.81),
+            ((self.service_x, 0.065, 0.078), 0.38),
             ((self.service_x, -0.054, 0.078), 0.52),
             ((self.service_x, -0.054, 0.078), 0.08),
             ((self.service_x, -0.054, 0.164), 0.30),
@@ -492,8 +493,8 @@ class Run:
     def service(self):
         self.set("A", "Return the rising slider")
         x = self.service_x
-        self.move("A", (x, 0.106, 0.171), 0.78)
-        self.move("A", (x, 0.106, 0.078), 0.35)
+        self.move("A", (x, 0.065, 0.171), 0.78)
+        self.move("A", (x, 0.065, 0.078), 0.35)
         self.move("A", (x, -0.054, 0.078), 0.48)
         self.hold(0.07)
         self.move("A", (x, -0.054, 0.164), 0.30)

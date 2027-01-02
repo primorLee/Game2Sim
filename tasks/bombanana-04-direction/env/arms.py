@@ -12,6 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
+from . import robot_contacts
+
 _ROOT = Path(__file__).resolve().parent / "robots"
 _DIRS = {"panda": "panda", "xarm7": "xarm", "ur5e": "ur5e"}
 _PI = math.pi
@@ -56,6 +58,12 @@ def _parts(model, role, origin, yaw):
     for i, g in enumerate(robot.iter("geom")):
         if not g.get("name"):
             g.set("name", f"{prefix}shape_{i}")
+    robot_contacts.fixed(body, model, role)
+    if model == "ur5e":
+        # Rotating shoulder and fixed base share the mounting face. Like
+        # Panda link0/link1, these adjacent meshes are one bearing assembly.
+        contacts = ET.SubElement(robot, "contact")
+        ET.SubElement(contacts, "exclude", body1=prefix + "base", body2=prefix + "shoulder_link")
     extra = [n for n in robot if n.tag in ("contact", "equality", "tendon")]
     return (_xml(robot.find("asset")), _xml([body]), _xml(robot.find("actuator")), _xml(extra))
 

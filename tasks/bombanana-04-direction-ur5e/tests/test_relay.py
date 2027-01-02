@@ -134,6 +134,18 @@ class Hardware(unittest.TestCase):
         s.hold(0.15)
         self.assertFalse(s.facing_chart())
 
+    def test_only_cable_ends_are_anchored(self):
+        import mujoco as mj
+        from env.fixtures import LINKS
+        m = self.rig().m
+        self.assertEqual(m.neq, 3)
+        for i in range(m.neq):
+            self.assertEqual(m.eq_type[i], mj.mjtEq.mjEQ_CONNECT)
+            self.assertTrue(m.eq_active0[i])
+        actual = {(m.body(int(a)).name, m.body(int(b)).name)
+                  for a, b in zip(m.eq_obj1id, m.eq_obj2id)}
+        self.assertEqual(actual, {(f"wire{i}_{LINKS - 1}", "cover") for i in range(3)})
+
     def test_keeper_and_undriven_objects(self):
         s = self.rig()
         s.hold(1.9)
@@ -141,7 +153,6 @@ class Hardware(unittest.TestCase):
             self.assertAlmostEqual(abs(s.d.body(kind + "_ball").xpos[1]), 0.255, places=3)
         self.assertFalse(s.game.events)
         if s.mixed:
-            self.assertEqual(s.m.eq_active0.sum(), 0)
             self.assertGreater(s.d.body("C_pelvis").xpos[2], 0.184)
             old = s.d.body("B_base_link").xpos.copy()
             s.look("panel")

@@ -63,19 +63,40 @@ def dots(hardware):
     bodies = []
     act = []
     for k, (x, y) in enumerate(locations()):
-        # Sliding, gravity-compensated plunger. The rim and highlights are
-        # visual. Only the brass top collides with the probe.
+        # A real guide bore made of eight faces leaves a 0.4 mm radial
+        # bearing clearance for the plunger. Only the flush LED is paint.
+        for i in range(8):
+            a = np.pi * i / 4
+            bx, by = x + 0.00445 * np.cos(a), y + 0.00445 * np.sin(a)
+            bodies.append(
+                f'<geom type="box" name="rim{k}_{i}" pos="{bx} {by} .065" '
+                f'euler="0 0 {a}" size=".00065 .00189 .0027" material="van_steel"/>'
+            )
         bodies.append(f"""
-        <geom type="cylinder" pos="{x} {y} .0673" size=".0047 .00035" material="van_steel" contype="0" conaffinity="0"/>
-        <geom type="cylinder" pos="{x} {y} .06775" size=".00385 .00015" material="van_rubber" contype="0" conaffinity="0"/>
         <body name="plunger{k}" pos="{x} {y} .0662" gravcomp="1">
           <joint name="dot_stroke{k}" type="slide" axis="0 0 1" range="0 .0072" damping="1.4" armature=".003"/>
-          <geom name="pin{k}" type="cylinder" size=".0034 .00185" mass=".006" material="van_brass" solref=".005 1" friction=".25 .001 .0001"/>
+          <geom name="pin{k}" type="cylinder" size=".0034 .00185" mass=".004" material="van_brass" solref=".005 1" friction=".25 .001 .0001"/>
           <geom name="braille{k}" type="cylinder" size=".0027 .00010" pos="0 0 .00186" material="led" rgba=".55 .55 .55 1" contype="0" conaffinity="0" mass="0"/>
-          <geom type="cylinder" size=".0025 .00255" pos="0 0 -.00435" material="van_steel" contype="0" conaffinity="0" mass="0"/>
+          <geom name="stem{k}" type="cylinder" size=".0025 .005" pos="0 0 -.0068" material="van_steel" mass=".002"/>
         </body>""")
         act.append(
             f'<position name="dot_motor{k}" joint="dot_stroke{k}" kp="{hardware.pins[k]}" kv="2.3" ctrlrange="0 {MAX_RISE}" forcerange="-4 4"/>'
+        )
+    # The steel cartridge and its ribs bridge the spaces between bores.
+    for i, (cx, cy, sx, sy) in enumerate(
+        [
+            (0, 0, 0.00084, 0.022),
+            (-0.014, 0, 0.004, 0.022),
+            (0.014, 0, 0.004, 0.022),
+            (0, 0.006, 0.011, 0.00084),
+            (0, -0.006, 0.011, 0.00084),
+            (0, 0.0195, 0.011, 0.0025),
+            (0, -0.0195, 0.011, 0.0025),
+        ]
+    ):
+        bodies.append(
+            f'<geom name="cartridge{i}" type="box" pos="{0.14 + cx} {cy} .0647" '
+            f'size="{sx} {sy} .0022" material="van_shadow"/>'
         )
     return "".join(bodies), "".join(act)
 
@@ -95,8 +116,8 @@ def attach(wrist, point):
         pos=pos(0.00095),
         material="van_brass",
         mass=".001",
-        contype="0",
-        conaffinity="0",
+        contype="2",
+        conaffinity="13",
     )
     ET.SubElement(
         wrist,
@@ -111,8 +132,8 @@ def attach(wrist, point):
         solimp=".94 .986 .001",
         priority="1",
         friction=".5 .001 .0002",
-        contype="1",
-        conaffinity="1",
+        contype="2",
+        conaffinity="13",
     )
     ET.SubElement(
         wrist,

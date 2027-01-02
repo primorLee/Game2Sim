@@ -1,4 +1,4 @@
-"""The field console. All dimensions are SI. Geoms in group 2 are decorative."""
+"""The field console. All dimensions are SI. Group 2 holds flush overlays or trim covered by a physical shell."""
 
 from math import ceil, pi
 from xml.etree import ElementTree as ET
@@ -88,30 +88,40 @@ def parts(layout, detail=True, mixed=False, hardware=None):
             f'<geom type="{typ}" {nm} pos="{vec(pos)}" size="{vec(sz)}" {color} {extra} {"" if physical else visual}/>'
         )
 
+    def shell(pos, sz, col=steel, typ="box", name="", extra=""):
+        # The enclosure's integral trim uses the host body's mass. It remains
+        # touchable, including the handles, hinge and lectern structure.
+        g(pos, sz, col, typ, name, extra + ' mass="0"', physical=True)
+
     def dot(pos, r, name, col=dark):
         g(pos, (r, 0.00085), col, "cylinder", name, 'material="led"')
 
-    # The invisible physical bench coincides with the felt top of the visual mesh.
+    # The contact box coincides with the visible worktop.
     w.append(
         '<geom name="worktop" type="box" pos="-.198 -.0745 -.025" size=".688 .6215 .025" rgba="0 0 0 0"/>'
         if mixed
         else '<geom name="worktop" type="box" pos="-.0105 .119 -.025" size=".9345 .815 .025" rgba="0 0 0 0"/>'
     )
-    g((0, -0.007, 0.030), (0.251, 0.158, 0.029), graphite, name="case", physical=True)
+    # A milled plate with five pockets. The cover artwork is a flat print.
+    # The floor at 52 mm leaves clearance for even the deepest key at its
+    # 9 mm end stop and the six sliding shafts in their guide bores.
+    shell((0, -0.007, 0.026), (0.251, 0.158, 0.026), graphite, name="case")
+    w.append(fixtures.deck())
+
     g((0, -0.007, 0.042), (0.252, 0.159, 0.006), steel)
-    g((0, -0.007, 0.055), (0.249, 0.155, 0.006), dark)
+    g((0, -0.007, 0.056), (0.249, 0.155, 0.005), dark)
     g((0, -0.0075, 0.061), (0.244, 0.1505, 0.001), None, extra='material="console_panel"')
     for s in (-1, 1):
         for x in (-0.226, 0.226):
-            g((x, 0.131 * s - 0.007, 0.064), (0.005, 0.002), steel, "cylinder")
-            g((x, 0.131 * s - 0.007, 0.0663), (0.003, 0.00065, 0.0003), dark)
-            g((x, 0.157 * s - 0.007, 0.031), (0.02, 0.005, 0.020), ".29 .325 .32")
-        g((0.25 * s, -0.007, 0.045), (0.004, 0.147, 0.012), ".23 .27 .28")
-        g((s * 0.128, -0.168, 0.037), (0.014, 0.005, 0.021), steel)
-        g((s * 0.128, -0.174, 0.036), (0.011, 0.002, 0.011), graphite)
-    g((0, -0.179, 0.027), (0.062, 0.008, 0.009), dark)
+            shell((x, 0.131 * s - 0.007, 0.064), (0.005, 0.002), steel, "cylinder")
+            shell((x, 0.131 * s - 0.007, 0.0663), (0.003, 0.00065, 0.0003), dark)
+            shell((x, 0.157 * s - 0.007, 0.031), (0.02, 0.005, 0.020), ".29 .325 .32")
+        shell((0.25 * s, -0.007, 0.045), (0.004, 0.147, 0.012), ".23 .27 .28")
+        shell((s * 0.128, -0.168, 0.037), (0.014, 0.005, 0.021), steel)
+        shell((s * 0.128, -0.174, 0.036), (0.011, 0.002, 0.011), graphite)
+    shell((0, -0.179, 0.027), (0.062, 0.008, 0.009), dark)
     for x in (-0.056, 0.056):
-        g((x, -0.168, 0.027), (0.006, 0.013, 0.008), steel)
+        shell((x, -0.168, 0.027), (0.006, 0.013, 0.008), steel)
     # Hinged cover. A releases the spring by physically starting the rotation.
     w.append(
         '<body name="cover" pos="0 .147 .126" gravcomp="1"><joint name="lid" type="hinge" axis="-1 0 0" range="0 1.74" damping=".42" armature=".015" solreflimit=".012 1"/>'
@@ -130,23 +140,32 @@ def parts(layout, detail=True, mixed=False, hardware=None):
         None,
         extra='material="console_lid" quat="0 1 0 0"',
     )
-    g((0, -0.153, 0.013), (0.238, 0.144, 0.003), ".135 .207 .21")
+    shell((0, -0.153, 0.013), (0.238, 0.144, 0.003), ".135 .207 .21")
     for x in (-0.22, 0.22):
-        g((x, -0.154, 0.018), (0.007, 0.132, 0.0025), steel)
-        g((x, -0.154, -0.015), (0.008, 0.135, 0.002), steel)
+        shell((x, -0.154, 0.018), (0.007, 0.132, 0.0025), steel)
+        shell((x, -0.154, -0.015), (0.008, 0.135, 0.002), steel)
     g(
-        (0, -0.274, 0.045),
-        (0.054, 0.009, 0.041),
+        (0, -0.274, 0.046),
+        (0.054, 0.009, 0.042),
         copper,
         name="lift",
         extra='mass=".048" friction=".28 .01 .001"',
         physical=True,
     )
     g((0, -0.274, 0.086), (0.055, 0.011, 0.003), dark)
-    g((0, -0.168, -0.017), (0.143, 0.063, 0.004), dark)
+    shell((0, -0.168, -0.017), (0.143, 0.063, 0.004), dark, name="display_body")
     for x in (-0.132, 0.132):
         for y in (-0.216, -0.120):
             g((x, y, -0.022), (0.0025, 0.001), steel, "cylinder")
+    for side in (-1, 1):
+        shell(
+            (side * 0.19, 0, 0),
+            (0.014, 0.036),
+            steel,
+            "cylinder",
+            name=f"bearing_{side}",
+            extra='euler="0 1.5707963 0"',
+        )
     w.append(fixtures.wiring())
     for k in range(4):
         x = (-0.088, -0.038, 0.038, 0.088)[k]
@@ -176,11 +195,10 @@ def parts(layout, detail=True, mixed=False, hardware=None):
             )
     w.append("</body>")
     for x in (-0.19, 0.19):
-        g((x, 0.146, 0.122), (0.014, 0.036), steel, "cylinder", extra='euler="0 1.5707963 0"')
-        g((x, 0.145, 0.085), (0.035, 0.009, 0.023), graphite)
+        shell((x, 0.147, 0.0868), (0.035, 0.009, 0.0248), graphite)
     slots, service = insert(layout["bank_right"])
     for i, x in enumerate(slots):
-        g((x, 0, 0.063), (0.0085, 0.052, 0.0014), dark)
+        shell((x, 0, 0.063), (0.0085, 0.052, 0.0014), dark)
         for y in (-0.039, 0.039):
             g((x, y, 0.065), (0.010, 0.001, 0.0009), ivory)
         dot((x, -0.075, 0.065), 0.0055, f"progress{i}")
@@ -200,7 +218,7 @@ def parts(layout, detail=True, mixed=False, hardware=None):
             g((0, y, 0.0195), (0.010, 0.0006, 0.0005), ivory)
         w.append("</body>")
     # One passive damped slide; the constant upward force is supplied by the mechanism.
-    g((service, -0.008, 0.064), (0.012, 0.103, 0.0018), dark)
+    shell((service, -0.008, 0.063), (0.012, 0.103, 0.0015), dark)
     for k in range(10):
         g(
             (service - 0.017, -0.091 + 0.018 * k, 0.064),
@@ -224,7 +242,10 @@ def parts(layout, detail=True, mixed=False, hardware=None):
         g((0, y, 0.0181), (0.013, 0.0008, 0.0005), dark)
     w.append("</body>")
     for pad_i, (di, (x, y)) in enumerate(PADS.items()):
-        g((x, y, 0.065), (0.023, 0.020, 0.003), dark)
+        # Four independent bezel walls leave the full cap stroke clear.
+        for side in (-1, 1):
+            shell((x + side * 0.022, y, 0.065), (0.0015, 0.021, 0.003), dark)
+            shell((x, y + side * 0.020, 0.065), (0.0205, 0.001, 0.003), dark)
         w.append(
             f'<body name="key_{di}" pos="{x} {y} {0.082 - hardware.depth[pad_i]}" gravcomp="1"><joint name="key_{di}" type="slide" axis="0 0 -1" damping="4" stiffness="{hardware.springs[pad_i]}" range="0 .009" solreflimit=".008 1"/>'
         )
@@ -248,22 +269,21 @@ def parts(layout, detail=True, mixed=False, hardware=None):
         w.append("</body></body>")
     for k in range(4):
         dot((0.095 + 0.030 * k, -0.094, 0.065), 0.0055, f"step{k}")
-    g((0.14, 0, 0.065), (0.018, 0.022, 0.002), graphite)
-    g((0.14, 0.10, 0.066), (0.016, 0.003), steel, "cylinder")
-    dot((0.14, 0.10, 0.070), 0.012, "clue_light")
-    # An independent sheet on C's lectern faces away from the operator.
+    shell((0.14, 0.10, 0.0655), (0.016, 0.0035), steel, "cylinder")
+    dot((0.14, 0.10, 0.0698), 0.012, "clue_light")
+    # A rigid enamel chart on C's lectern faces away from the operator.
     w.append('<body name="stand" pos="-.606 .445 .197" quat="0 0 .5 .866025404">')
     g((0, 0, 0), (0.140, 0.19, 0.007), graphite, name="backing", physical=True)
     g((0, 0, 0.008), (0.132, 0.181, 0.001), None, extra='material="console_manual"')
     g((0, 0, -0.008), (0.132, 0.181, 0.001), None, extra='material="console_roles" quat="0 0 1 0"')
-    g((0, 0.18, 0.011), (0.045, 0.009, 0.002), steel)
+    shell((0, 0.18, 0.011), (0.045, 0.009, 0.002), steel)
     w.append("</body>")
     for x in (-0.736, -0.482):
         for y in (0.376, 0.504):
-            g((x, y, 0.016), (0.014, 0.016, 0.016), steel)
-        g((x, 0.450, 0.012), (0.007, 0.086, 0.010), graphite)
+            shell((x, y, 0.016), (0.014, 0.016, 0.016), steel)
+        shell((x, 0.450, 0.012), (0.007, 0.086, 0.010), graphite)
     for x in (-0.71, -0.5):
-        g((x, 0.445, 0.089), (0.007, 0.007, 0.09), graphite)
+        shell((x, 0.445, 0.094), (0.007, 0.007, 0.094), graphite)
     w.extend([fixtures.trim(), fixtures.accessories()])
     return "".join(a), "".join(w), files
 
@@ -275,10 +295,9 @@ def model_for(robot, seed, detail=True, *, manual_seed=0, profile="shifted"):
     aa, ww = interior.parts(mixed)
     a += aa
     w += ww
-    if detail:
-        aa, ww = props.tray()
-        a += aa
-        w += ww
+    aa, ww = props.tray()
+    a += aa
+    w += ww
     w += camera("player", (-0.52, -0.735, 0.706), (-0.06, 0.071, 0.148), 44)
     w += camera("overview", (-1.28, -1.435, 1.30), (0, 0.145, 0.20), 42)
     w += camera("detail", (-0.305, -0.365, 0.426), (-0.01, 0.005, 0.055), 42)
@@ -322,7 +341,8 @@ def model_for(robot, seed, detail=True, *, manual_seed=0, profile="shifted"):
     # USB-size visible fiducial on C. Camera extrinsics are set at reset.
     dots, acts = fixture.dots(hardware)
     w += dots
-    sensors = extras = ""
+    sensors = ""
+    extras = fixtures.fasteners()
     for role, (pos, ang) in MOUNTS.items():
         if mixed and role != "A":
             continue
@@ -359,8 +379,8 @@ def model_for(robot, seed, detail=True, *, manual_seed=0, profile="shifted"):
                     pos=vec(point + [0, 0, z]),
                     size=vec([radius, depth]),
                     mass="0",
-                    contype="0",
-                    conaffinity="0",
+                    contype="8",
+                    conaffinity="7",
                     **finish,
                 )
         else:
@@ -383,15 +403,15 @@ def model_for(robot, seed, detail=True, *, manual_seed=0, profile="shifted"):
         acts += ac
         extras += ex
     for r, (x, y, z) in (
-        {"A": (-0.127, -0.438, 0.004)}
+        {"A": (-0.127, -0.438, 0.003)}
         if mixed
         else {
-            "A": (-0.127, -0.438, 0.004),
-            "B": (0.663, -0.159, 0.004),
-            "C": (-0.312, 0.629, 0.004),
+            "A": (-0.127, -0.438, 0.003),
+            "B": (0.663, -0.159, 0.003),
+            "C": (-0.312, 0.629, 0.003),
         }
     ).items():
-        w += f'<geom type="box" pos="{x} {y} {z}" size=".072 .036 .003" material="tag_{r}" contype="0" conaffinity="0"/>'
+        w += f'<geom type="box" pos="{x} {y} {z}" size=".072 .036 .003" material="tag_{r}"/>'
     xml = f"""<mujoco model="relay bench"><compiler angle="radian" autolimits="true"/>
     <statistic extent="3" center="0 0 0"/>
     <visual><global offwidth="1280" offheight="720"/><quality shadowsize="2048" offsamples="2"/><map znear=".007" zfar="10"/><headlight active="0"/></visual>

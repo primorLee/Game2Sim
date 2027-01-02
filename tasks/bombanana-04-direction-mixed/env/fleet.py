@@ -8,6 +8,8 @@ from xml.etree import ElementTree as E
 import mujoco as mj
 import numpy as np
 
+from . import robot_contacts
+
 HERE = Path(__file__).resolve().parent / "robots"
 C_POS = (-0.18, 0.862, 0.20)
 C_YAW = -0.845
@@ -239,7 +241,7 @@ def parts():
                 mast,
                 "geom",
                 type="box",
-                pos="-.067 .084 1.225",
+                pos=".018 .084 1.225",
                 size=".081 .041 .002",
                 quat=".707107 .707107 0 0",
                 material="tag_B",
@@ -251,7 +253,7 @@ def parts():
                 mast,
                 "geom",
                 type="box",
-                pos="-.067 .094 1.225",
+                pos=".018 .094 1.225",
                 size=".084 .0075 .044",
                 material="van_blue",
                 mass="0",
@@ -262,6 +264,10 @@ def parts():
             head.set("name", "relay")
             head.set("quat", ".70710678 0 -.70710678 0")
             head.set("fovy", "45")
+        if key == "stretch3":
+            robot_contacts.stretch(root, b)
+        else:
+            robot_contacts.humanoid(root, b)
         ret[0] += _xml(root.find("asset"))
         ret[1] += _xml(root.find("worldbody"))
         ret[2] += _xml(root.find("actuator"))

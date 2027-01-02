@@ -87,7 +87,10 @@ def bearing(rgb):
     The surrounding black bezel isolates the chromatic patch. A missing light
     gives no estimate and the instrument is never read from the model.
     """
-    roi = _check(rgb)[254:273, 305:355].astype(float)
+    # The wheels may slip while striking the spring plate. Include the
+    # panel's full reacquisition corridor. A truncated red key at the left
+    # edge is not a lamp. An intact lamp is always to its right.
+    roi = _check(rgb)[250:280, 278:389].astype(float)
     bright = roi.max(axis=2)
     mask = (bright > 122) & ((bright - roi.min(axis=2)) > 0.58 * bright)
     # Ignore isolated saturated reflections on the bezel and case rim.
@@ -95,11 +98,11 @@ def bearing(rgb):
     if not len(occupied):
         return None
     runs = np.split(occupied, np.flatnonzero(np.diff(occupied) > 1) + 1)
-    good = [r for r in runs if 10 <= len(r) <= 24]
-    if len(good) != 1:
+    good = [r for r in runs if 11 <= len(r) <= 24 and r[0] and r[-1]+1 < roi.shape[1]]
+    if not good:
         return None
-    offset = 329.0 - (305.0 + np.median(good[0]))
-    return int(3 * np.clip(round(offset / (0.72 * 3)), -8, 8))
+    offset = 329.0 - (278.0 + np.median(good[-1]))
+    return int(3 * np.clip(round(offset / (0.72 * 3)), -20, 20))
 
 
 def observer_view(rgb, mobile=False):
