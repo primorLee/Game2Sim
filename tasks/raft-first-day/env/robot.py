@@ -173,6 +173,7 @@ class Robot:
             yield
         self._above = False
         yield from self.arm.ready(posture)
+        self._above = posture == "high"  # from there it only pours, and a bite may stop it in the middle
 
     def _steer(self, goal, left=0.0):
         """One step of the base toward a pose, with speeds that change no faster than it can. `left` is how far it still has to go after that."""
@@ -404,7 +405,6 @@ class Robot:
         yield from self.wait(0.1)
         yield from self.play(self.trace(*((*step, 0.1) for step in steps[::-1]), (*rolled(0), 0.1)))
         yield from self.play(self._ready("high"))
-        self._above = True
 
     @needs("cup")
     def set_cup(self):
