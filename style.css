@@ -396,7 +396,7 @@ footer a { color: var(--ink) }
 
 @media (min-width: 1081px) and (max-width: 1240px) {
   .bar { grid-template-columns: auto 1fr auto }
-  .bar nav { justify-self: center }
+  .bar nav { justify-self: center; gap: 15px }
 }
 @media (max-width: 1080px) {
   .bar { grid-template-columns: 1fr auto auto; gap: 12px }

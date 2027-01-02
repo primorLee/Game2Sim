@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions and answers | Game2Sim</title>
+<meta name="description" content="What contributors to Game2Sim ask most often, and what we most often ask them to change. In English and Chinese.">
+<link rel="canonical" href="https://game2sim.com/qa/">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232369A8'/%3E%3Cpath d='M11 12.2c.3-3 2.3-4.7 5.2-4.7 3 0 5.1 1.8 5.1 4.4 0 1.9-1 3.2-3.2 5.2l-3.4 3.1h6.8v3.6H10.9v-3l5.3-5c1.4-1.3 1.9-2 1.9-3 0-1.100-.8-1.900-2-1.900-1.200 0-2 .8-2.200 2.200z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+<script>
+// Every text is here twice, in English and in Chinese. The address decides which one shows (?lang=zh), then the last choice, then the language of the browser.
+{ let last = ''; try { last = localStorage.getItem('lang') || '' } catch {}
+  document.documentElement.lang = /^zh/i.test(new URLSearchParams(location.search).get('lang') || last || navigator.language) ? 'zh' : 'en' }
+</script>
+<style>
+/* It stands on the style of the homepage: the same type, colors, bar, and buttons. */
+html[lang=en] [lang=zh], html[lang=zh] [lang=en] { display: none !important }
+html[lang=zh] body { font-family: Franklin, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif }
+html[lang=zh] :is(h1, h2, summary) { letter-spacing: 0 } html[lang=zh] .told-it { line-height: 1.75 }
+.bar { grid-template-columns: 1fr auto }
+.top { margin-top: clamp(36px, 4.2vw, 64px) } .top h1 { font-size: var(--f1); letter-spacing: -.04em; line-height: 1.05; margin: 0 0 14px }
+.jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px } .jump a { font-size: var(--f5); font-weight: 500; line-height: 1.3; padding: 10px 18px; border-radius: 99px; text-decoration: none; box-shadow: inset 0 0 0 1.5px #cdd4db } .jump a:hover { box-shadow: inset 0 0 0 1.5px var(--ink) }
+main > .topic { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 0 clamp(28px, 4vw, 64px); margin-top: clamp(44px, 4.8vw, 72px) }
+main > .topic > h2 { font-size: var(--f3); letter-spacing: -.02em; line-height: 1.2; margin: 20px 0 0; position: sticky; top: 96px; align-self: start }
+.topic details { border-top: 1px solid var(--line) } .topic details:last-child { border-bottom: 1px solid var(--line) }
+.topic summary { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; font-size: var(--f4); font-weight: 600; line-height: 1.3; letter-spacing: -.015em } .topic summary:hover { color: var(--blue) } .topic summary::after { color: var(--soft); font-weight: 400 }
+.told-it { font-size: var(--f5); line-height: 1.6; max-width: 46em; padding-bottom: 26px } .told-it > * + * { margin-top: 12px }
+.told-it ul { list-style: disc; padding-left: 1.2em } .told-it ol { list-style: decimal; padding-left: 1.4em } .told-it li + li { margin-top: 5px } .told-it a { color: var(--blue) }
+.twins { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-bottom: 28px; max-width: 46em } .twins img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px } .twins figcaption { font-size: 16px; color: var(--soft); margin-top: 6px }
+.told-it table { border-collapse: collapse; width: auto } .told-it td { padding: 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; white-space: normal } .told-it td:last-child { padding-left: 32px; text-align: right; font-weight: 600; white-space: nowrap }
+.askmore { background: var(--tint); border-radius: var(--r); padding: clamp(24px, 3vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px } .askmore p { font-size: var(--f3); font-weight: 600; letter-spacing: -.02em; line-height: 1.25 } html[lang=zh] .askmore p { letter-spacing: 0 }
+@media (max-width: 900px) { main > .topic { grid-template-columns: minmax(0, 1fr) } main > .topic > h2 { position: static; margin-bottom: 14px } }
+@media (max-width: 520px) { .twins { gap: 10px } }
+</style>
+</head>
+<body>
+<a class="skip" href="#questions"><span lang="en">Skip to the questions</span><span lang="zh">直接看问题</span></a>
+<header class="bar lined"><a class="logo" href="../">Game<b>2</b>Sim</a>
+  <div class="go"><button type="button" class="btn light" id="other">中文</button><a class="btn" href="https://github.com/primorLee/Game2Sim">GitHub</a></div></header>
+<main>
+<div class="top">
+  <h1><span lang="en">Questions and answers</span><span lang="zh">常见问题</span></h1>
+  <p class="lead" lang="en">What people ask us most often, and what we most often ask them to change.</p>
+  <p class="lead" lang="zh">大家问得最多的，还有我们审的时候提得最多的，都在这里。</p>
+  <nav class="jump" id="questions">
+    <a href="#level"><span lang="en">Level and pictures</span><span lang="zh">关卡和画面</span></a>
+    <a href="#simulation"><span lang="en">Simulation</span><span lang="zh">仿真</span></a>
+    <a href="#robots"><span lang="en">Robot</span><span lang="zh">机器人</span></a>
+    <a href="#task"><span lang="en">Task</span><span lang="zh">任务</span></a>
+    <a href="#steps"><span lang="en">From proposal to merge</span><span lang="zh">从提案到合并</span></a>
+    <a href="#credit"><span lang="en">Points and authors</span><span lang="zh">积分和作者</span></a>
+  </nav>
+</div>
+
+<section class="topic" id="level"><h2><span lang="en">Level and pictures</span><span lang="zh">关卡和画面</span></h2><div>
+
+<details id="close" open><summary><span lang="en">How close does the level have to be to the game?</span><span lang="zh">关卡要多像原游戏？</span></summary>
+<div class="told-it" lang="en"><p>As close as you can make it. Somebody who knows the game should recognize the level without reading the title.</p>
+<ul><li>Keep its areas, its obstacles, its goals, and its rules.</li><li>Points are won and lost as in the game, and the score is on the screen.</li><li>The robot does by hand what the player spends most of the time on.</li><li>Build a complete level if you can, from its start to its end.</li></ul>
+<p>You can <a href="https://github.com/primorLee/Game2Sim/blob/main/skills/game2sim/references/review.md#list-the-level">measure it</a>: write down everything that matters in the level, and count how much of it is still there. What you kept counts as one, and what you changed as a half. A good task keeps at least half, and the more the better.</p>
+<p>A task that stays close to its game is rarely a bad one, because the games themselves are good.</p></div>
+<div class="told-it" lang="zh"><p>越像越好。玩过这个游戏的人，不看标题也能认出是哪一关。</p>
+<ul><li>区域、障碍、目标和规则都照原游戏来。</li><li>加分和扣分跟原游戏一样，分数显示在画面上。</li><li>玩家花时间最多的那件事，由机器人动手去做。</li><li>最好做完整的一关，从开始到结束都有。</li></ul>
+<p>像不像<a href="https://github.com/primorLee/Game2Sim/blob/main/skills/game2sim/references/review.md#list-the-level">可以量</a>：把这一关里要紧的东西列出来，数一数还在的有多少。保留的算 1 条，改过的算半条。好的任务至少留住一半，越多越好。</p>
+<p>只要还原度做得高，质量就不会低，因为这些游戏本身的质量就很高。</p></div>
+<div class="twins">
+<figure><img src="../media/p-laser-game.webp" alt="A red laser between two posts in R.E.P.O." width="640" height="360" loading="lazy"><figcaption><span lang="en">In the game: a laser guards the prize</span><span lang="zh">原游戏：激光守着宝物</span></figcaption></figure>
+<figure><img src="../media/p-laser-sim.webp" alt="Red lasers between posts around a display case in our level" width="640" height="360" loading="lazy"><figcaption><span lang="en">In our level</span><span lang="zh">我们的关卡</span></figcaption></figure>
+<figure><img src="../media/p-fossil-game.webp" alt="A skeleton on show in R.E.P.O." width="640" height="360" loading="lazy"><figcaption><span lang="en">In the game: a skeleton on show</span><span lang="zh">原游戏：展出的化石骨架</span></figcaption></figure>
+<figure><img src="../media/p-fossil-sim.webp" alt="A robot arm reaches past a skeleton on show in our level" width="640" height="360" loading="lazy"><figcaption><span lang="en">In our level</span><span lang="zh">我们的关卡</span></figcaption></figure>
+</div></details>
+
+<details id="real"><summary><span lang="en">How real does the scene have to look?</span><span lang="zh">画面要做到多真实？</span></summary>
+<div class="told-it" lang="en"><p>As real as you can make it. These points come up most often:</p>
+<ul><li><b>Materials.</b> Wood looks like wood, and metal like metal. No large surface has one flat color.</li><li><b>Light.</b> It comes from a lamp, a window, or the sky, and the shadows are soft.</li><li><b>Shapes.</b> Things have the shape, the size, and the details of the real ones, such as handles, edges, and labels. Fruit, stones, and sacks differ from each other.</li><li><b>Surroundings.</b> There are walls, a floor, furniture, and something to see behind the window. Nothing stands in an empty space.</li></ul>
+<p>Finish one corner first, and show it to us before you build the rest. <a href="https://github.com/primorLee/Game2Sim/blob/main/skills/game2sim/references/scene.md#the-look">The look</a> says how to get there.</p></div>
+<div class="told-it" lang="zh"><p>尽量接近真实环境。提得最多的是这几点：</p>
+<ul><li><b>材质：</b>木头像木头，金属像金属，大的表面不要只涂一种颜色。</li><li><b>光：</b>来自看得见的灯、窗户或者天空，影子是柔和的。</li><li><b>形状：</b>东西的样子、大小和细节都像真的，比如把手、边缘、标签。水果、石头、麻袋这些，每个都长得不一样。</li><li><b>周围：</b>有墙、有地面、有家具，窗外有景。东西不要孤零零地放在空地上。</li></ul>
+<p>先做好一个角落发给我们看，再做剩下的。<a href="https://github.com/primorLee/Game2Sim/blob/main/skills/game2sim/references/scene.md#the-look">The look</a> 这一节写了怎么做。</p></div>
+<div class="twins">
+<figure><img src="../media/p-rail-sim.webp" alt="A mine in our level, with rock walls, wooden props, lamps, and a cart on rails" width="640" height="360" loading="lazy"><figcaption><span lang="en">A mine from our own levels</span><span lang="zh">我们自己关卡里的矿洞</span></figcaption></figure>
+<figure><img src="../media/p-cart-sim.webp" alt="A robot with a cart in a service room of our level, with wooden walls and a metal floor" width="640" height="360" loading="lazy"><figcaption><span lang="en">A room from our own levels</span><span lang="zh">我们自己关卡里的房间</span></figcaption></figure>
+</div></details>
+
+<details id="pictures"><summary><span lang="en">Which pictures should I post?</span><span lang="zh">要发哪几张图？</span></summary>
+<div class="told-it" lang="en"><p>Four, in a comment on your proposal:</p><ol><li>The whole scene</li><li>A close-up of the things that the robot handles</li><li>The robot at work</li><li>What the model sees through the robot's camera</li></ol><p>One finished corner is enough for now.</p></div>
+<div class="told-it" lang="zh"><p>四张，直接拖进提案下面的评论框：</p><ol><li>整个场景</li><li>机器人要拿的东西的特写</li><li>机器人正在干活</li><li>模型从机器人相机里看到的画面</li></ol><p>先做好一个角落就够了。</p></div></details>
+
+<details id="assets"><summary><span lang="en">May I use models, textures, or maps from the game?</span><span lang="zh">能直接用游戏里的模型、贴图或者地图吗？</span></summary>
+<div class="told-it" lang="en"><p>No. Look at the game, and build everything yourself. Follow the structure of the level, and make your own models and textures, or take ones with a license that allows sharing. Leave out the characters, the logos, and the music of the game. List in <code>ASSETS.md</code> where everything comes from.</p></div>
+<div class="told-it" lang="zh"><p>不能。照着关卡的结构做，模型和贴图自己做，或者用许可证允许分享的素材。游戏里的角色、标志和音乐都不要放进来。每样素材从哪来，写进 <code>ASSETS.md</code>。</p></div></details>
+</div></section>
+
+<section class="topic" id="simulation"><h2><span lang="en">Simulation</span><span lang="zh">仿真</span></h2><div>
+
+<details id="simulator"><summary><span lang="en">Which simulator do you recommend?</span><span lang="zh">推荐用哪个仿真器？</span></summary>
+<div class="told-it" lang="en"><p>Isaac Sim, because its light and materials look real. It needs an NVIDIA RTX graphics card. MuJoCo and other simulators that can be installed for free are fine too, if the scene has real textures and light.</p><p>If a MuJoCo scene still looks artificial after one round of changes, please move it to Isaac Sim. One simulator is enough.</p></div>
+<div class="told-it" lang="zh"><p>推荐 Isaac Sim，光和材质更真实，需要一张 NVIDIA RTX 显卡。MuJoCo 和其他能免费安装的仿真器也可以，只要贴图和光做得真实。</p><p>MuJoCo 的画面改过一轮还是很假，就请换到 Isaac Sim。做一个仿真器就够。</p></div></details>
+
+<details id="blender"><summary><span lang="en">Why may I not render the scene again in Blender?</span><span lang="zh">为什么不能拿 Blender 重新渲染？</span></summary>
+<div class="told-it" lang="en"><p>A model has to see the picture while it plays. Blender takes too long for each picture, so no model could play or train with it, and the video would show something that the model never sees. Use one renderer that draws live, and use it for everything. You can still make your 3D models in Blender.</p><p>Our rules did not say this clearly at first. That was our mistake. If you have rendered in Blender, please switch.</p></div>
+<div class="told-it" lang="zh"><p>模型要一边看画面一边动作。Blender 出一张图要很久，模型没法用它来玩，也没法训练，视频里拍的也就成了模型看不到的东西。请用能实时出图的渲染器，从头到尾只用一个。3D 模型还是可以在 Blender 里做。</p><p>这一点我们一开始没写清楚，是我们的问题。已经用 Blender 渲染的，请换过来。</p></div></details>
+
+<details id="same-pictures"><summary><span lang="en">Does the model have to see the same pictures as the video?</span><span lang="zh">模型看到的画面，要和视频一样吗？</span></summary>
+<div class="told-it" lang="en"><p>Yes: the same scene, drawn by the same renderer. Only the camera stands somewhere else. Please do not give the model a plain preview and people a beautiful video.</p></div>
+<div class="told-it" lang="zh"><p>要一样：同一个场景，同一个渲染器，只是相机的位置不同。请不要给模型看简陋的预览，给人看漂亮的视频。</p></div></details>
+
+<details id="physics"><summary><span lang="en">What has to be simulated?</span><span lang="zh">哪些东西必须真的仿真？</span></summary>
+<div class="told-it" lang="en"><p>Everything that the robot touches or moves. It has weight and contact, and the gripper holds it by friction. Nothing is glued to the hand, and nothing jumps into place. The same goes for tools: the robot holds them in its hand.</p><p>If your program keeps track of something that cannot be seen, such as how warm a soup is, show it in the picture, for example with steam or a display.</p></div>
+<div class="told-it" lang="zh"><p>机器人碰到的、搬动的都要。它们有重量、会碰撞，靠夹爪的摩擦力夹住，不能粘在手上，也不能自己跳到位。工具也一样，要拿在机器人手里。</p><p>只有程序知道的状态，比如汤热不热，要在画面里看得出来，比如冒热气，或者有个显示屏。</p></div></details>
+
+<details id="soft"><summary><span lang="en">Can I use cloth, rope, or dough?</span><span lang="zh">可以做布料、绳子、面团这类软的东西吗？</span></summary>
+<div class="told-it" lang="en"><p>Yes, please do. You have to use the part of your simulator that is made for soft things: <a href="https://isaac-sim.github.io/IsaacLab/main/source/concepts/deformables.html">deformables</a> in Isaac Lab, or <a href="https://mujoco.readthedocs.io/en/stable/XMLreference.html#body-flexcomp">flex</a> in MuJoCo. A stiff body that only looks soft does not count.</p></div>
+<div class="told-it" lang="zh"><p>欢迎。必须用仿真器里专门做柔性物体的模块：Isaac Lab 里叫 <a href="https://isaac-sim.github.io/IsaacLab/main/source/concepts/deformables.html">deformables</a>，MuJoCo 里叫 <a href="https://mujoco.readthedocs.io/en/stable/XMLreference.html#body-flexcomp">flex</a>。看着软、其实是硬的，不算。</p></div></details>
+</div></section>
+
+<section class="topic" id="robots"><h2><span lang="en">Robot</span><span lang="zh">机器人</span></h2><div>
+
+<details id="robot"><summary><span lang="en">Which robots can I use?</span><span lang="zh">可以用什么机器人？</span></summary>
+<div class="told-it" lang="en"><p>Any robot that exists and has a model name: a robot arm, a wheeled robot, or a humanoid, with a gripper or a dexterous hand. Franka Panda, Stretch 3, TIAGo, and Unitree G1 are examples. We do not accept a gantry or a robot of your own design.</p><p><a href="https://github.com/google-deepmind/mujoco_menagerie">MuJoCo Menagerie</a> has models to download, and <a href="https://github.com/robot-descriptions/robot_descriptions.py">robot_descriptions</a> lists more.</p></div>
+<div class="told-it" lang="zh"><p>现实里有的、有型号的都行：机械臂、轮式、人形，配夹爪或者灵巧手。比如 Franka Panda、Stretch 3、TIAGo、宇树 G1。龙门架和自己设计的机器人不收。</p><p>模型可以从 <a href="https://github.com/google-deepmind/mujoco_menagerie">MuJoCo Menagerie</a> 下载，<a href="https://github.com/robot-descriptions/robot_descriptions.py">robot_descriptions</a> 里还有更多。</p></div></details>
+
+<details id="fixed-arm"><summary><span lang="en">Is one arm on a table enough?</span><span lang="zh">桌上固定一个机械臂，够不够？</span></summary>
+<div class="told-it" lang="en"><p>It depends on the game. As one of your <a href="#second-robot">two robots</a>, a fixed arm is fine if everything is in reach, as at a kitchen counter. If the game is about carrying things from place to place, the robot has to move too.</p><p>Only picking things up and putting them down is basic manipulation. It earns half the points, and it still has to look like its game.</p></div>
+<div class="told-it" lang="zh"><p>看游戏。东西都够得着，比如在灶台前做菜，<a href="#second-robot">两种机器人</a>里有一种是固定的就行。游戏本来就要到处搬东西，机器人也得能走。</p><p>只是拿起来再放下，算基础操作，分数减半，而且也要看得出是哪个游戏。</p></div></details>
+
+<details id="cameras"><summary><span lang="en">Where do the cameras go?</span><span lang="zh">相机放在哪？</span></summary>
+<div class="told-it" lang="en"><p>One on the head and one on the wrist work best. The model should see clearly what the robot is about to take.</p></div>
+<div class="told-it" lang="zh"><p>头上一个、手腕上一个最好。机器人要拿什么，模型得看得清楚。</p></div></details>
+
+<details id="second-robot"><summary><span lang="en">Do I need more than one kind of robot?</span><span lang="zh">必须做多本体吗？</span></summary>
+<div class="told-it" lang="en"><p>Yes. Since 2 January 2027, at least two robots of different kinds have to play the level, such as a wheeled robot with a gripper and a humanoid with dexterous hands. This also holds for tasks that are open already.</p><p>Each of them plays every trial without the other, with the same scene, rules, and seeds. If the kind of base and the kind of hand are the same, two robots count as one kind, such as a Franka Panda and a UR5e that both stand on a table and have a gripper.</p><p>The second robot gets a task folder of its own in the same pull request. <a href="https://github.com/primorLee/Game2Sim/blob/main/skills/game2sim/references/robot.md#the-second-robot">The Skill</a> shows how to add it.</p></div>
+<div class="told-it" lang="zh"><p>要。从 2027 年 1 月 2 日起，同一关至少要有两种机器人来做，比如轮式加夹爪、人形加灵巧手。已经交了的也一样，请补上。</p><p>两种机器人各跑各的，都要跑完所有试验，场景、规则和随机种子都不变。底盘和手都是同一类的，只算一种，比如 Franka Panda 和 UR5e 都固定在桌上、都用夹爪。</p><p>第二种机器人单独放一个任务文件夹，和第一种交在同一个 PR 里。怎么加，看 <a href="https://github.com/primorLee/Game2Sim/blob/main/skills/game2sim/references/robot.md#the-second-robot">Skill 里的这一节</a>。</p></div></details>
+</div></section>
+
+<section class="topic" id="task"><h2><span lang="en">Task</span><span lang="zh">任务</span></h2><div>
+
+<details id="length"><summary><span lang="en">How long does a task have to be?</span><span lang="zh">任务要多长？</span></summary>
+<div class="told-it" lang="en"><p>In every trial, the winning plan reaches at least five scored sub-goals and uses at least three kinds of action. A scored sub-goal is something that the game scores or that brings the level closer to its end, such as a delivered item or an opened door.</p></div>
+<div class="told-it" lang="zh"><p>每次试验里，赢的方案至少完成 5 个得分点，用到 3 种动作。得分点就是游戏里会给分的事，或者让关卡离结束更近一步的事，比如送到一件东西、打开一扇门。</p></div></details>
+
+<details id="actions"><summary><span lang="en">What counts as a kind of action?</span><span lang="zh">什么算一种动作？</span></summary>
+<div class="told-it" lang="en"><p>Driving, grasping, placing, pushing, opening, pouring, or wiping, for example. Lowering the arm, closing the gripper, and lifting are one kind together: grasping.</p></div>
+<div class="told-it" lang="zh"><p>移动、抓取、放下、推、开门、倒、擦，各算一种。手臂下降、夹爪合上、往上抬，合起来只算一种，就是抓取。</p></div></details>
+
+<details id="seeds"><summary><span lang="en">How many seeds do I need?</span><span lang="zh">要多少个随机种子？</span></summary>
+<div class="told-it" lang="en"><p>At least 16. Each one changes something that matters, such as the layout, the order of the jobs, or where things lie.</p></div>
+<div class="told-it" lang="zh"><p>至少 16 个。每个种子都要有实际的变化，比如布局、任务的顺序、东西放在哪。</p></div></details>
+
+<details id="own-rules"><summary><span lang="en">May I change a rule of the game?</span><span lang="zh">可以改游戏的规则吗？</span></summary>
+<div class="told-it" lang="en"><p>Yes, when a robot or a real place needs it. Write the number of the game, your number, and the reason into <code>RULES.md</code>. If you cannot find a source, mark it as your own choice.</p></div>
+<div class="told-it" lang="zh"><p>可以，只要机器人或者现实环境需要。在 <code>RULES.md</code> 里写清楚原来的数、你用的数和理由。找不到出处的，标明是自己定的。</p></div></details>
+</div></section>
+
+<section class="topic" id="steps"><h2><span lang="en">From proposal to merge</span><span lang="zh">从提案到合并</span></h2><div>
+
+<details id="taken"><summary><span lang="en">Somebody already builds my game. Can I still take it?</span><span lang="zh">这个游戏已经有人在做了，我还能做吗？</span></summary>
+<div class="told-it" lang="en"><p>Yes. Another part of the same game is a task of its own. If two teams build the same part, the first one to finish it gets it. The <a href="../progress/">progress board</a> shows who builds what.</p></div>
+<div class="told-it" lang="zh"><p>可以。同一个游戏的另一部分，就是另一份任务。两队做了同一部分，先做完的算。谁在做什么，看<a href="../progress/">进度页</a>。</p></div></details>
+
+<details id="claim"><summary><span lang="en">What does a claim cover, and how many can I have?</span><span lang="zh">认领的到底是什么？可以认领几个？</span></summary>
+<div class="told-it" lang="en"><p>One part of a game, such as one level, and not the whole game. You can propose as many as you like.</p><p>You can start to build at once. The label <code>claimed</code> tells you that the part fits and that the scene is good enough to go on.</p></div>
+<div class="told-it" lang="zh"><p>认领的是游戏的一部分，比如一关，别人还可以做这个游戏的其他部分。提几份都行。</p><p>提完就可以开始做。贴上 <code>claimed</code>，说明这部分合适，场景也可以接着往下做了。</p></div></details>
+
+<details id="form"><summary><span lang="en">Why does a pull request need a form?</span><span lang="zh">提交 PR 为什么要填表？</span></summary>
+<div class="told-it" lang="en"><p>So that every task is looked at in the same way. An AI reads the form first, together with your pictures, videos, and code, and answers <a href="https://github.com/primorLee/Game2Sim/blob/main/skills/game2sim/references/review.md#the-ten-questions">ten questions</a>. Then a person reads the result and decides.</p><p>You can do the same check before you hand in. Tell your assistant: "Use the Game2Sim Skill to check my task."</p></div>
+<div class="told-it" lang="zh"><p>这样每份任务都按同一套标准看。AI 先看表、图片、视频和代码，回答 <a href="https://github.com/primorLee/Game2Sim/blob/main/skills/game2sim/references/review.md#the-ten-questions">10 个问题</a>，再由人来看结果、做决定。</p><p>交之前，你也可以让自己的 AI 先查一遍，跟它说：用 Game2Sim Skill 检查我的任务。</p></div></details>
+
+<details id="ready"><summary><span lang="en">When do I mark my pull request as ready?</span><span lang="zh">PR 什么时候可以从草稿改成待审？</span></summary>
+<div class="told-it" lang="en"><p>When <code>check_task.py</code> reports no problem. Until then, leave it as a draft. After any change in <code>env/</code> or <code>policies/</code>, play all trials again, because results of older code do not count.</p></div>
+<div class="told-it" lang="zh"><p><code>check_task.py</code> 不再报问题的时候。在那之前先留着草稿。改过 <code>env/</code> 或 <code>policies/</code> 以后，所有试验都要重跑，旧代码跑出来的结果不算。</p></div></details>
+
+<details id="uploads"><summary><span lang="en">What do I have to upload?</span><span lang="zh">要上传哪些文件？</span></summary>
+<div class="told-it" lang="en"><p>Two videos of the first robot, one that wins and one that loses, and a win of the second robot. For each robot and each seed, also the full recording of one trial, with the poses, the joints, the contacts, and the score. A list of events is not enough. Files over 10 MB go into a public dataset, and the guide has <a href="https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md#large-files">the commands</a>.</p></div>
+<div class="told-it" lang="zh"><p>第一种机器人两段视频，一段赢，一段输。第二种机器人一段赢的就行。两种机器人的每个种子，都再传一次试验的完整记录，里面有位置、关节、接触和分数，只有事件列表不够。超过 10 MB 的文件放到公开数据集里，<a href="https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md#large-files">指南里有命令</a>。</p></div></details>
+
+<details id="answer"><summary><span lang="en">When do I get an answer?</span><span lang="zh">多久能得到答复？</span></summary>
+<div class="told-it" lang="en"><p>We aim to give a first answer within three days after you mark the pull request as ready, and to decide within two weeks.</p></div>
+<div class="told-it" lang="zh"><p>PR 改成待审以后，我们尽量 3 天内给第一次答复，两周内做决定。</p></div></details>
+</div></section>
+
+<section class="topic" id="credit"><h2><span lang="en">Points and authors</span><span lang="zh">积分和作者</span></h2><div>
+
+<details id="co-author"><summary><span lang="en">How do I become a co-author of the paper?</span><span lang="zh">怎么成为论文的共同作者？</span></summary>
+<div class="told-it" lang="en"><p>With 6 points, or with 4 in round 1, which closes on 14 January 2027. One accepted task is enough, unless it is basic manipulation.</p>
+<table><tr><td>An accepted task</td><td>6</td></tr><tr><td>A task of basic manipulation</td><td>3</td></tr><tr><td>An excellent task</td><td>extra points</td></tr><tr><td>A review of somebody else's task</td><td>2</td></tr></table>
+<p>An excellent task goes well beyond <a href="https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md#what-a-task-needs">what a task needs</a>. For example, it is a complete level that comes very close to its game, or it also runs in a second simulator. We decide how many extra points it gets, and say why.</p><p>Nobody loses points for a task that we do not accept. The <a href="https://github.com/primorLee/Game2Sim/blob/main/AUTHORSHIP.md">authorship policy</a> has the details.</p></div>
+<div class="told-it" lang="zh"><p>满 6 分。第一轮只要 4 分，2027 年 1 月 14 日截止。通过一份任务就够了，基础操作的除外。</p>
+<table><tr><td>通过一份任务</td><td>6</td></tr><tr><td>通过一份基础操作的任务</td><td>3</td></tr><tr><td>优秀的任务</td><td>额外加分</td></tr><tr><td>审一份别人的任务</td><td>2</td></tr></table>
+<p>优秀，就是比<a href="https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md#what-a-task-needs">基本要求</a>高出很多，比如做了完整的一关，而且非常像原游戏；或者在第二个仿真器上也能跑。加多少由我们定，会写明理由。</p><p>任务没通过，不会扣分。细节见<a href="https://github.com/primorLee/Game2Sim/blob/main/AUTHORSHIP.md">署名规则</a>。</p></div></details>
+
+<details id="reviewer"><summary><span lang="en">How do I become a reviewer?</span><span lang="zh">怎么才能帮忙审任务？</span></summary>
+<div class="told-it" lang="en"><p>Authors of an accepted task can review at once. If you are still building your first task, start with a first review. It brings 1 point if it holds, and every review after that brings 2. <a href="https://github.com/primorLee/Game2Sim/blob/main/REVIEW.md#who-can-review">Who can review</a> has the details.</p></div>
+<div class="told-it" lang="zh"><p>有任务通过的作者，马上就可以审。第一份任务还在做的，可以先审一份试试，合格了得 1 分，之后每审一份得 2 分。细节见<a href="https://github.com/primorLee/Game2Sim/blob/main/REVIEW.md#who-can-review">谁可以审</a>。</p></div></details>
+
+<details id="ai"><summary><span lang="en">Which AI assistant should I use?</span><span lang="zh">用哪个 AI 比较好？</span></summary>
+<div class="told-it" lang="en"><p>Any that you like. Write its name and its version into the form, because we want to find out which ones work well. We built our own ten levels with Claude.</p><p>Whichever you use, do not give it only the name of a level. First write down the areas, the obstacles, and the goals of the level, as <a href="https://github.com/primorLee/Game2Sim/blob/main/skills/game2sim/references/rules.md">step 1 of the Skill</a> says.</p></div>
+<div class="told-it" lang="zh"><p>都可以。在表里写上名字和版本，我们想统计哪些做得好。我们自己的十个关卡是用 Claude 做的。</p><p>不管用哪个，都别只告诉它关卡的名字。先照 <a href="https://github.com/primorLee/Game2Sim/blob/main/skills/game2sim/references/rules.md">Skill 的第一步</a>，把这一关的区域、障碍和目标写下来。</p></div></details>
+</div></section>
+
+<section class="askmore"><p><span lang="en">Your question is not here?</span><span lang="zh">没找到你的问题？</span></p><a class="btn" href="https://github.com/primorLee/Game2Sim/discussions"><span lang="en">Ask in the discussions</span><span lang="zh">去讨论区问</span></a></section>
+</main>
+<footer><p><span lang="en">Game images belong to their rights holders. Game2Sim is not affiliated with them.</span><span lang="zh">游戏画面归各自的权利人所有，Game2Sim 和他们没有关系。</span></p></footer>
+<script>
+{
+  const root = document.documentElement, other = document.getElementById('other'), address = what => history.replaceState(null, '', what)
+  const show = () => { const zh = root.lang === 'zh'; other.textContent = zh ? 'English' : '中文'; document.title = (zh ? '常见问题' : 'Questions and answers') + ' | Game2Sim' }
+  other.addEventListener('click', () => {
+    root.lang = root.lang === 'zh' ? 'en' : 'zh'; try { localStorage.setItem('lang', root.lang) } catch {}
+    const here = new URL(location); here.searchParams.set('lang', root.lang); address(here); show()
+  })
+  // A link to one question, such as /qa/#blender, opens it. Opening a question puts its link into the address, ready to be copied.
+  const open = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.matches('details')) { d.open = true; d.scrollIntoView() } }
+  document.addEventListener('click', e => { const s = e.target.closest('summary'); if (s && !s.parentNode.open) address('#' + s.parentNode.id) })
+  addEventListener('hashchange', open); show(); open()
+}
+</script>
+</body>
+</html>
