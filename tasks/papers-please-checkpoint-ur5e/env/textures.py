@@ -112,35 +112,68 @@ def _font(size):
     return ImageFont.load_default()
 
 
-def passport_page(seed, e):
-    """The data page of one passport: cover colour at the edge, the invented country, name, number, and expiry date."""
+def passport_page(seed, e, strips):
+    """The data page of one passport: the invented country, name, number, and expiry date. Cut into `strips` pictures, one
+    for each strip of the booklet, in the order of x of the passport."""
     from PIL import Image, ImageDraw
 
     OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / f"passport-{seed}-{e['n']}.png"
-    if path.exists():
-        return path
-    img = Image.new("RGB", (512, 300), (232, 224, 200))
+    paths = [OUT / f"passport-{seed}-{e['n']}-strip{k}.png" for k in range(strips)]
+    if all(p.exists() for p in paths):
+        return paths
+    w, h = 200 * strips, 700
+    img = Image.new("RGB", (w, h), (233, 226, 204))
     d = ImageDraw.Draw(img)
-    d.rectangle((0, 0, 511, 299), outline=(90, 30, 35), width=14)
-    d.rectangle((30, 70, 150, 230), fill=(170, 160, 140))            # the photo, a plain silhouette
-    d.ellipse((62, 92, 118, 148), fill=(120, 110, 95))
-    d.rectangle((52, 150, 128, 230), fill=(120, 110, 95))
-    d.text((30, 24), e["country"].upper(), font=_font(34), fill=(90, 30, 35))
-    d.text((170, 80), e["name"], font=_font(26), fill=(20, 20, 20))
-    d.text((170, 130), f"NO {e['number']}", font=_font(24), fill=(20, 20, 20))
-    d.text((170, 180), "EXPIRES", font=_font(20), fill=(80, 80, 80))
-    d.text((170, 205), e["expires"], font=_font(32), fill=(20, 20, 20))
-    img.save(path)
+    for y in range(20, h, 18):                                  # the fine lines of security paper
+        d.line([(x, y + 6 * np.sin(x / 40.0 + y / 30.0)) for x in range(0, w + 1, 10)], fill=(214, 212, 196), width=2)
+    d.rectangle((0, 0, w - 1, h - 1), outline=(96, 30, 38), width=16)
+    d.rectangle((16, 16, w - 17, 118), fill=(96, 30, 38))
+    d.text((44, 36), e["country"].upper(), font=_font(62), fill=(232, 214, 160))
+    d.text((w - 320, 50), "PASSPORT", font=_font(44), fill=(232, 214, 160))
+    tone = [(196, 158, 132), (172, 128, 100), (208, 172, 148), (132, 96, 74)][(e["n"] * 3 + seed) % 4]
+    coat = [(70, 62, 54), (96, 82, 60), (56, 66, 80), (100, 54, 48), (72, 80, 64), (80, 72, 90)][e["n"] % 6]
+    d.rectangle((48, 156, 330, 516), fill=(190, 196, 196), outline=(90, 90, 90), width=3)       # the photo
+    d.ellipse((84, 380, 294, 620), fill=coat)
+    d.rectangle((40, 517, 340, 640), fill=(233, 226, 204))
+    d.rectangle((168, 350, 212, 420), fill=tone)
+    d.ellipse((126, 208, 254, 378), fill=tone)
+    d.chord((118, 190, 262, 320), 180, 360, fill=(46, 36, 30))
+    d.ellipse((158, 280, 172, 292), fill=(30, 26, 24))
+    d.ellipse((208, 280, 222, 292), fill=(30, 26, 24))
+    for y, label, text, size in ((150, "NAME", e["name"], 46), (262, "PASSPORT NO", e["number"], 46), (374, "EXPIRES", e["expires"], 72)):
+        d.text((376, y), label, font=_font(26), fill=(110, 90, 80))
+        d.text((376, y + 32), text, font=_font(size), fill=(24, 22, 22))
+    line = f"P<{e['country'].upper()[:3]}{e['name'].upper().replace(', ', '<<')}".ljust(30, "<")[:30]
+    d.text((44, 560), line, font=_font(50), fill=(40, 38, 38))
+    d.text((44, 620), f"{e['number']}<{e['expires'].replace('-', '')}".ljust(30, "<")[:30], font=_font(50), fill=(40, 38, 38))
+    for k, path in enumerate(paths):
+        img.crop((200 * k, 0, 200 * (k + 1), h)).save(path)
+    return paths
+
+
+def mark(kind):
+    """What a stamp leaves on a passport: a frame and a word, in the colour of the stamp."""
+    from PIL import Image, ImageDraw
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    path = OUT / f"mark-{kind}.png"
+    if not path.exists():
+        ink, word = ((24, 118, 48), "APPROVED") if kind == "approve" else ((176, 24, 22), "DENIED")
+        img = Image.new("RGB", (380, 230), (236, 230, 212))
+        d = ImageDraw.Draw(img)
+        d.rectangle((8, 8, 371, 221), outline=ink, width=14)
+        f = _font(66)
+        d.text(((380 - d.textlength(word, font=f)) / 2, 74), word, font=f, fill=ink)
+        img.save(path)
     return path
 
 
 def calendar_page(date, banned):
-    """The calendar on the wall: today's date, and the bulletin of the day."""
+    """The calendar on the desk: today's date, and the bulletin of the day."""
     from PIL import Image, ImageDraw
 
     OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / f"calendar-{date}-{banned}.png"
+    path = OUT / f"calendar2-{date}-{banned}.png"
     if path.exists():
         return path
     img = Image.new("RGB", (512, 400), (240, 236, 224))

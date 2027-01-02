@@ -9,6 +9,7 @@ import math
 import mujoco
 import numpy as np
 
+from env import layout as L
 from env import robot as R
 from env import world as W
 
@@ -47,6 +48,19 @@ class Sim:
         self.obj_q = {n: m.jnt_qposadr[m.body_jntadr[b]] for n, b in self.obj.items()}
         self.obj_v = {n: m.jnt_dofadr[m.body_jntadr[b]] for n, b in self.obj.items()}
         self.geom = lambda n: mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, n)
+        # the strips of a booklet, which count as the passport, and the hinges between them
+        strips = lambda n: [b for b in range(m.nbody) if m.body_rootid[b] == self.obj[n]]
+        self.parts = {n: set(strips(n)) for n in names}
+        self.bends = {n: [m.jnt_qposadr[j] for j in range(m.njnt) if m.jnt_bodyid[j] in self.parts[n] and m.jnt_type[j] == mujoco.mjtJoint.mjJNT_HINGE] for n in names}
+        self.bend_v = {n: [m.jnt_dofadr[j] for j in range(m.njnt) if m.jnt_bodyid[j] in self.parts[n] and m.jnt_type[j] == mujoco.mjtJoint.mjJNT_HINGE] for n in names}
+        self.bar_q = m.jnt_qposadr[name(mujoco.mjtObj.mjOBJ_JOINT, "stamp_bar")]
+        self.bar = name(mujoco.mjtObj.mjOBJ_BODY, "stamp_bar")
+        # the people of the queue: two slides and two motors each
+        people = [e["n"] for e in layout["entrants"]]
+        self.person_q = {n: [m.jnt_qposadr[name(mujoco.mjtObj.mjOBJ_JOINT, f"person{n}_{a}")] for a in "xy"] for n in people}
+        self.person_u = {n: [name(mujoco.mjtObj.mjOBJ_ACTUATOR, f"person{n}_{a}") for a in "xy"] for n in people}
+        self.person_0 = {n: L.person_goal(n, 0, {}) for n in people}
+        self.person_goal = dict(self.person_0)          # where each of them wants to stand now. The rules change it
         self.robot_bodies = {b for b in range(m.nbody) if m.body_rootid[b] == name(mujoco.mjtObj.mjOBJ_BODY, "chassis")}
         # finger pads: stiff, high-friction contacts, as references/physics.md of the skill says. The numbers, and the grip, are in env/robot.py
         R.tune(m, self.grip_u, self.fingers)
@@ -104,7 +118,17 @@ class Sim:
         q, v = self.obj_q[n], self.obj_v[n]
         d.qpos[q:q + 7] = (x, y, z, math.cos(yaw / 2), 0, 0, math.sin(yaw / 2))
         d.qvel[v:v + 6] = 0
+        d.qpos[self.bends[n]] = 0
+        d.qvel[self.bend_v[n]] = 0
         mujoco.mj_forward(self.model, d)
+
+    def bar_out(self):
+        """How far the stamp bar is pulled out, in m."""
+        return float(self.data.qpos[self.bar_q])
+
+    def person_pos(self, n):
+        """Where entrant n stands, x and y."""
+        return [float(self.data.qpos[q] + p0) for q, p0 in zip(self.person_q[n], self.person_0[n])]
 
     def tcp(self):
         d = self.data
@@ -125,16 +149,17 @@ class Sim:
 
     def held(self, n):
         """The object touches both fingers. This is what a detector may know. The plans ask only through the events."""
-        b = self.obj[n]
-        return self.touching(b, {self.left}) and self.touching(b, {self.right})
+        return all(any(self.touching(b, {finger}) for b in self.parts[n]) for finger in (self.left, self.right))
 
-    def geoms_touch(self, g1, g2):
-        d = self.data
+    def press_force(self, geom, n):
+        """The force, in N, with which a geom (the face of a stamp) presses on the strips of passport n."""
+        d, m, total, f = self.data, self.model, 0.0, np.zeros(6)
         for i in range(d.ncon):
             c = d.contact[i]
-            if (c.geom1 == g1 and c.geom2 == g2) or (c.geom1 == g2 and c.geom2 == g1):
-                return True
-        return False
+            if (c.geom1 == geom and m.geom_bodyid[c.geom2] in self.parts[n]) or (c.geom2 == geom and m.geom_bodyid[c.geom1] in self.parts[n]):
+                mujoco.mj_contactForce(m, d, i, f)
+                total += abs(float(f[0]))
+        return total
 
     # --- control ---
     def _apply(self):
@@ -146,6 +171,9 @@ class Sim:
         for u, q in zip(self.arm_u, self.arm_target):
             d.ctrl[u] = q
         d.ctrl[self.grip_u] = self.grip
+        for n, goal in self.person_goal.items():        # people walk towards their goal, at 0.9 m/s at most
+            for u, p, g in zip(self.person_u[n], self.person_pos(n), goal):
+                d.ctrl[u] = min(0.9, max(-0.9, 2.0 * (g - p)))
         # The arm compensates gravity itself, as its controller does on the real robot. The servo and the
         # compensation together stay within the torque limit of each joint (as in Menagerie).
         comp = np.clip(d.qfrc_bias[self.arm_v], -self.arm_torque, self.arm_torque)

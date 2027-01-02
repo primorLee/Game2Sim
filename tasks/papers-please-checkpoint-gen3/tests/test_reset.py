@@ -34,7 +34,7 @@ class Reset(unittest.TestCase):
 
         task = Task(0)
         tools = Tools(task)
-        self.assertEqual({t["name"] for t in TOOLS}, {"look", "read_passport", "go", "pick", "place", "press_stamp", "release", "wait"})
+        self.assertEqual({t["name"] for t in TOOLS}, {"look", "read_passport", "go", "pull_bar", "pick", "place", "press_stamp", "release", "wait"})
         self.assertIsNone(tools.call("read_passport", {})["passport"])     # the passport is still in the inbound tray
         self.assertIn("error", tools.call("go", {"place": "nowhere"}))
         tools.call("go", {"place": "inbound"})

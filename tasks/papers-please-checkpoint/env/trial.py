@@ -56,7 +56,8 @@ class Task:
         self.back = D.Held(start_s=0.5, end_s=0.0)
         self.stamp_touch = {k: D.Held(start_s=0.1, end_s=0.1) for k in lay["stamps"]}
         self.face = {k: self.sim.geom(f"stamp_{k}_face") for k in lay["stamps"]}
-        self.page = {e["n"]: self.sim.geom(f"passport{e['n']}") for e in lay["entrants"]}
+        self.mark = {(e["n"], k): self.sim.geom(f"mark{e['n']}_{k}") for e in lay["entrants"] for k in lay["stamps"]}
+        self.bar_open = D.Held(start_s=0.1, end_s=0.1)
         self.sim.reset(L.START)
         self.sim.hooks.append(self._after_step)
         self.start = {
@@ -83,6 +84,13 @@ class Task:
         return {"entrant": n, "name": e["name"], "nationality": e["country"], "expires": e["expires"], "number": e["number"]}
 
     # --- the detectors and the rules, after every control step ---
+    def _pressed(self, sim, kind, entrant):
+        """A stamp counts when the hand holds it upright and presses its face on the passport, which lies flat on the pad."""
+        name, paper = f"stamp_{kind}", f"passport{entrant}"
+        return (sim.held(name) and sim.up(name) > 0.95 and D.on_pad(sim.pos(paper)) and sim.up(paper) > 0.95
+                and abs(sim.pos(name)[2] - sim.pos(paper)[2] - L.PASSPORT[2]) < 0.005
+                and sim.press_force(self.face[kind], paper) >= D.PRESS_N)
+
     def _after_step(self, sim):
         g, dt = self.game, 0.01
         g.tick(dt)
@@ -94,8 +102,8 @@ class Task:
             g.happen("arrived", entrant=n)
         for name, grip in self.grip.items():
             pos = sim.pos(name)
-            # a passport has its centre 14 mm over the desk, a stamp its origin at its foot
-            lifted = pos[2] > L.COUNTER_Z + (0.03 + L.PASSPORT[2] if name.startswith("passport") else 0.015)
+            # a passport is measured at its centre, 5 mm over what it lies on, a stamp at its foot
+            lifted = pos[2] > (L.COUNTER_Z + 0.03 + L.PASSPORT[2] if name.startswith("passport") else L.BAR_TOP + 0.015)
             change = grip.step(dt, sim.held(name) and lifted)
             if change == "began":
                 g.happen("picked_up", thing=name)
@@ -106,9 +114,12 @@ class Task:
                     g.happen("put_down", thing=name, at=[round(v, 3) for v in pos])
         cur = g.current
         for k, touch in self.stamp_touch.items():
-            on = cur is not None and sim.geoms_touch(self.face[k], self.page[cur])
+            on = cur is not None and self._pressed(sim, k, cur)
             if touch.step(dt, on) == "began":
                 g.happen("stamped", entrant=cur, stamp=k)
+                sim.model.geom_rgba[self.mark[(cur, k)], 3] = 1.0       # the mark shows on every camera from now on. It has no contact
+        if self.bar_open.step(dt, sim.bar_out() >= L.BAR_OPEN) == "began":
+            g.happen("stamp_bar_open")
         if cur is not None:
             name = f"passport{cur}"
             pos = sim.pos(name)
@@ -117,6 +128,9 @@ class Task:
                 self.back.step(dt, False)          # ready for the next entrant
                 self.back.on = False
                 g.happen("handed_back", entrant=cur)
+                turn = len(g.done)
+                approved = {k: "approve" in g.stamps.get(k, ()) for k in g.done}
+                sim.person_goal = {e["n"]: L.person_goal(e["n"], turn, approved) for e in self.layout["entrants"]}   # the queue moves up
                 x, y, yaw = L.park_pose(cur)
                 sim.set_pose(name, x, y, L.PASSPORT[2] + 0.001, yaw)       # the entrant takes it and walks on
         if self.record is not None and round(sim.t / dt) % 5 == 0:

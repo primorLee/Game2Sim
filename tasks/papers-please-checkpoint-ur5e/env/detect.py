@@ -7,6 +7,9 @@ in rules.py. Each one follows one object, so make one for each.
 from env import layout as L
 
 
+PRESS_N = 5.0          # N: a stamp has to be pressed with at least this force, more than three times its own weight
+
+
 class Held:
     """A condition begins to count once it has been true for `start_s`, and stops once it has been false for `end_s`."""
 

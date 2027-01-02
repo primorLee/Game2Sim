@@ -9,7 +9,9 @@ and never whether a grip holds or where exactly a thing lies.
                         clock, credits, citations, and how many entrants were processed
     read_passport()     the data page of the passport that lies on the pad (name, nationality, expiry date, number),
                         as a player reads it on the desk. Only when the robot stands at the pad and a passport lies there
-    go(place)           slides along the desk to a place: inbound, pad, approve_stamp, deny_stamp, return
+    go(place)           slides along the desk to a place: inbound, pad, approve_stamp, stamp_bar, deny_stamp, return
+    pull_bar()          at the stamp bar, grips its tab and pulls the bar towards the robot until it stops. Both stamps stand on
+                        it, and it starts under a hood, where the hand cannot reach them
     pick()              reaches for the middle of the place in front of the robot, grips, and lifts. Says the finger gap
     place()             lays what the hand holds on the place in front of the robot and opens
     press_stamp()       at the pad, presses the stamp in the hand down on the middle of the pad, and lifts it again
@@ -26,9 +28,9 @@ import numpy as np
 from env import detect as D
 from env import layout as L
 
-PLACES = ["inbound", "pad", "approve_stamp", "deny_stamp", "return"]
+PLACES = ["inbound", "pad", "approve_stamp", "stamp_bar", "deny_stamp", "return"]
 CAMERAS = ["robot_head", "player", "desk_top"]
-P_DOWN, S_DOWN = 0.012, 0.016
+P_DOWN, S_DOWN = -0.0015, 0.016
 
 TOOLS = [
     {"name": "look", "description": "Picture of a camera and the numbers of the booth: date, bulletin, shift clock, credits, citations, processed.",
@@ -37,6 +39,8 @@ TOOLS = [
      "input_schema": {"type": "object", "properties": {}}},
     {"name": "go", "description": "Slide along the desk to a place.",
      "input_schema": {"type": "object", "properties": {"place": {"type": "string", "enum": PLACES}}, "required": ["place"]}},
+    {"name": "pull_bar", "description": "Standing at stamp_bar: grip the tab of the stamp bar and pull it out from under its hood, towards the robot. Says how far it is out in mm.",
+     "input_schema": {"type": "object", "properties": {}}},
     {"name": "pick", "description": "Grip and lift what lies in the middle of the place in front of the robot. Says the gap of the fingers in mm.",
      "input_schema": {"type": "object", "properties": {}}},
     {"name": "place", "description": "Lay what the hand holds on the place in front of the robot and open the hand.",
@@ -51,7 +55,7 @@ TOOLS = [
 INSTRUCTION = (
     "You are the inspector of a border booth, a wheeled robot with one arm behind a desk. Today is {date}. "
     "The bulletin bans entrants of {banned}, and expired passports must be denied. Each of {n} entrants slides a passport "
-    "into the inbound tray. Lay it on the pad, read it, press the approve or the deny stamp on it, put the stamp back, "
+    "into the inbound tray. The two stamps stand on a bar under a hood, which you pull out once by its tab. Lay each passport on the pad, read it, press the approve or the deny stamp on it, put the stamp back, "
     "and lay the passport in the return tray. A wrong stamp is a citation; the third one fails the shift. The booth closes after {shift:.0f} s."
 )
 
@@ -61,10 +65,12 @@ def place_xy(lay, place):
         return L.IN_TRAY[0], L.IN_TRAY[1], L.COUNTER_Z + L.TRAY_T
     if place == "return":
         return L.OUT_TRAY[0], L.OUT_TRAY[1], L.COUNTER_Z + L.TRAY_T
+    if place == "stamp_bar":
+        return L.TARGET_X, L.BAR_Y, L.BAR_TOP
     if place == "pad":
         return L.PAD[0], L.PAD[1], L.COUNTER_Z
     x, y = L.STAMP_SPOT[place.split("_")[0]]          # the marked stands, not where a stamp lies now
-    return x, y, L.COUNTER_Z
+    return x, y, L.BAR_TOP
 
 
 class Tools:
@@ -112,6 +118,14 @@ class Tools:
         self.task.skills.go(L.stand_at(y))
         self.at = place
         return {"at": place}
+
+    def _pull_bar(self):
+        if self.at != "stamp_bar":
+            return {"error": "stand at stamp_bar"}
+        left = L.BAR_TRAVEL - self.task.sim.bar_out()
+        if left > 0.005:
+            self.task.skills.pull_bar(L.TARGET_X + left + L.BAR_TAB_DX, L.BAR_Y, L.BAR_TOP + 2 * L.BAR_TAB[2], left + 0.002)
+        return {"bar_out_mm": round(1000 * self.task.sim.bar_out())}
 
     def _pick(self):
         """Aims with the true pose of the passport or stamp at this place (privileged, see README), else at the middle."""

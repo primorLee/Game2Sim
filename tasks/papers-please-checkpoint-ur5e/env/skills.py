@@ -143,6 +143,21 @@ class Skills:
         self.action = "carrying"
         return closed
 
+    def pull_bar(self, x, y, top, travel):
+        """Grips the tab of the stamp bar, whose top is at `top`, pulls it `travel` towards the robot, and lets go. Returns whether the fingers closed on something."""
+        yaw, down = math.pi / 2, 0.012
+        self.sim.grip = R.GRIP_LOOSE
+        self.move_hand([x, y, top + ABOVE], yaw, speed=0.35, settle=0.4)
+        self.move_hand([x, y, top - down], yaw, speed=0.10, settle=0.2)
+        closed = self.close()
+        self.move_hand([x - travel, y, top - down], yaw, speed=0.10, settle=0.4, action="pulling the stamp bar")
+        self.sim.grip = R.GRIP_LOOSE
+        self.wait(0.5, "letting go")
+        p, _ = self.sim.tcp()
+        self.move_hand([p[0], p[1], p[2] + 0.12], yaw, speed=0.2, settle=0.1)
+        self.tuck()
+        return closed
+
     def place(self, x, y, height, down, yaw, surface_z, tuck=True):
         """Lowers the object in the hand until its foot is 3 mm over a surface at surface_z, lets go, and backs off.
 

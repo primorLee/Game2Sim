@@ -11,7 +11,7 @@ passport and the stamps lie. A policy of a model should not, see README.md.
     shortcut  does not decide: it presses both stamps on every passport
     nothing   stands still until the booth closes
 
-Every plan handles a passport the same way: take it from the inbound tray, lay it on the pad, fetch the
+Every plan first pulls the stamp bar out from under its hood. Then it handles each passport the same way: take it from the inbound tray, lay it on the pad, fetch the
 stamp, press it on the passport, put the stamp back, take the passport and lay it in the return tray.
 """
 
@@ -21,7 +21,7 @@ from env import layout as L
 from env.rules import expired
 
 HX, HY, HZ = L.PASSPORT
-P_DOWN = 0.012                   # m below the top of the passport where the fingers close
+P_DOWN = -0.0015                 # m below the top of the passport where the middle of the finger pads goes. Their tips are 9 mm lower, 2.5 mm over the desk
 S_DOWN = 0.016                   # m below the top of a stamp handle where the fingers close
 S_HEIGHT = L.STAMP_TOP
 
@@ -55,6 +55,17 @@ def take(task, thing, top):
     return False
 
 
+def open_bar(task):
+    """Pulls the stamp bar out by its tab, so that the hand can reach the stamps. Tries once more if it did not come out."""
+    sk, sim = task.skills, task.sim
+    sk.go(stand(task, "stamp_bar"))
+    for _ in range(2):
+        left = L.BAR_TRAVEL - sim.bar_out()
+        if left < L.BAR_TRAVEL - L.BAR_OPEN:
+            return
+        sk.pull_bar(L.TARGET_X + left + L.BAR_TAB_DX, L.BAR_Y, L.BAR_TOP + 2 * L.BAR_TAB[2], left + 0.002)
+
+
 def passport_top(p):
     return p[2] + HZ
 
@@ -80,7 +91,7 @@ def stamp(task, kind, thing):
     p = sim.pos(thing)
     sk.press_held(p[0], p[1], S_HEIGHT, S_DOWN, math.pi / 2, p[2] + HZ)
     sk.go(stand(task, f"stamp:{kind}"))
-    sk.place(spot["x"], spot["y"], S_HEIGHT, S_DOWN, math.pi / 2, L.COUNTER_Z)
+    sk.place(spot["x"], spot["y"], S_HEIGHT, S_DOWN, math.pi / 2, L.BAR_TOP)
 
 
 def process(task, decide):
@@ -102,6 +113,7 @@ def process(task, decide):
 
 
 def shift(task, decide):
+    open_bar(task)
     for _ in range(task.hud()["entrants"]):
         process(task, decide)
 

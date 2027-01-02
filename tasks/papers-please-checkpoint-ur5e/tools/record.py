@@ -32,7 +32,7 @@ def seeds(text):
     return out
 
 
-MAX_PAIRS = 40
+MAX_PAIRS = 120
 BODIES, watched = [], set()
 
 
@@ -45,7 +45,7 @@ def record_one(plan, seed, off):
     model = W.model(L.plan(seed))
     BODIES[:] = [model.body(b).name for b in range(model.nbody)]
     watched.clear()
-    watched.update(b for b in range(model.nbody) if BODIES[b].startswith(("arm/", "chassis", "passport", "stamp_")))
+    watched.update(b for b in range(model.nbody) if BODIES[b].startswith(("arm/", "chassis", "passport", "stamp_", "rulebook", "person")))
     rows = {k: [] for k in ("t", "qpos", "ctrl", "base", "arm", "fingers", "obj_pos", "obj_quat", "clock", "score", "credits",
                             "citations", "current", "marks", "action", "held", "events_n", "contacts", "contacts_over")}
     names = []

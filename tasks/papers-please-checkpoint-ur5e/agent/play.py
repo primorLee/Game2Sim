@@ -19,7 +19,7 @@ from env.trial import Task  # noqa: E402
 
 
 def play(decide, seed, rules_off=(), most_calls=500):
-    task = Task(seed, rules_off)
+    task = Task(seed, rules_off, look=True)      # the textured scene, the one of the videos
     tools = Tools(task)
     history = []
     observation = {"instruction": tools.instruction(), **tools.look()}
