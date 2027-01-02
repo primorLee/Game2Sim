@@ -26,13 +26,13 @@ and rerun the command. Git ignores the cache.
 | `downloads/franka_emika_panda/panda.xml` | Robot and gripper MJCF | MuJoCo Menagerie contributors, derived from Franka Emika's URDF | [Pinned model][panda] | [Apache-2.0][license] | Original file kept intact. The simulator builds two instances in memory and adjusts the base poses, gripper servo and pad contact parameters. |
 | `downloads/franka_emika_panda/assets` | 67 collision and visual meshes in STL and OBJ format | MuJoCo Menagerie contributors, from Franka Emika meshes | [Model conversion notes][notes] and [file list](panda.sha256) | [Apache-2.0][license] | Unchanged. Both arms share the meshes. |
 | `downloads/franka_emika_panda/LICENSE` | Model license text | MuJoCo Menagerie contributors | [Upstream file][license] | Apache-2.0 | Unchanged |
-| `env/` | Mobile base, mast, camera housings, truck, fixtures, pallets, furniture and cargo | Task contributor with Codex | Procedural primitives built by the scene code | [Apache-2.0](../../LICENSE) | Original geometry. All Menagerie parts are credited above |
+| `env/` | Mobile base, mast, camera housings, room, truck, fixtures, pallets, furniture and cargo | Task contributor with Codex | Procedural primitives built by the scene code | [Apache-2.0](../../LICENSE) | Original geometry. All Menagerie parts are credited above |
 | `env/skins/floor.png` | Worn concrete | Dimitrios Savva and Rico Cilliers | [Poly Haven](https://polyhaven.com/a/concrete_floor_worn_001) | [CC0][cc0] | Diffuse texture prepared for MuJoCo |
 | `env/skins/wall.png` | Concrete wall | Charlotte Baglioni | [Poly Haven](https://polyhaven.com/a/concrete_wall_009) | [CC0][cc0] | Diffuse texture prepared for MuJoCo |
 | `env/skins/wood.png` | Silver oak veneer | Jenelle van Heerden | [Poly Haven](https://polyhaven.com/a/silver_oak_veneer_01) | [CC0][cc0] | Diffuse texture prepared for MuJoCo |
 | `env/skins/` | Two carton atlases, traffic markings and bay, robot, warning, pickup and drop signs | Task contributor with Codex | Original labels generated for this dock | [Apache-2.0](../../LICENSE) | Raster labels and UV atlases. Poly Haven materials listed separately above |
 | `media/` | Native stills and linked videos | Task contributor with Codex | [Film renderer](film.py) and [stills](pictures.py) | [Apache-2.0](../../LICENSE) | Pillow labels and FFmpeg compression |
-| `recordings/` | Dynamic states from the submitted simulations and a development failure | Task contributor with Codex | [Download v2](https://github.com/ZZongzheng0918/Game2Sim/releases/download/moving-out-2-loading-v2/recordings-panda.zip) | [Apache-2.0](../../LICENSE) | Lossless NPZ state arrays, JSON events and a SHA-256 inventory. [Format](RECORDINGS.md) |
+| `recordings/` | Dynamic states from the submitted simulations and a development failure | Task contributor with Codex | [Download v3](https://github.com/ZZongzheng0918/Game2Sim/releases/download/moving-out-2-loading-v3/recordings-panda.zip) | [Apache-2.0](../../LICENSE) | Lossless NPZ state arrays, JSON events and a SHA-256 inventory. [Format](RECORDINGS.md) |
 
 [Poly Haven's asset license](https://polyhaven.com/license) permits adaptation and redistribution. The archive of states is optional for running the task. Unzip it in a separate folder for playback. It contains no meshes or textures.
 
@@ -48,3 +48,5 @@ No game models, textures, recordings, audio or code are included.
 [license]: https://github.com/google-deepmind/mujoco_menagerie/blob/0b8773ab17a2472e819ac366cd9f73d4df352435/franka_emika_panda/LICENSE
 
 [cc0]: https://creativecommons.org/publicdomain/zero/1.0/
+
+The [v3 archive](https://github.com/ZZongzheng0918/Game2Sim/releases/tag/moving-out-2-loading-v3) also holds the player images and instructions, two independent player videos and NPZ tapes and the no-push control archive. They come from these simulations and the same renderer. Original evidence is licensed under Apache-2.0. Download named files with `gh release download moving-out-2-loading-v3 --repo ZZongzheng0918/Game2Sim --pattern "recordings-panda.zip"` or use the direct links without an account.
