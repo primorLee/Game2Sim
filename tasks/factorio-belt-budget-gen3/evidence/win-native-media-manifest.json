@@ -1,0 +1,155 @@
+{
+  "runtime_digest": "b2aa9cae67",
+  "seed": 41,
+  "condition": "win",
+  "bound_native_raw_sha256": "75e3d65d59bcafd4b6ce5e591c2dd19c731ffd705ba956ea01c230fc389b6017",
+  "bound_official_trace_sha256": "87828e0a9b03a64235cb9a70666a078799881d8a87fedf5c4faebf49aee77753",
+  "rendering": "read-only native Bullet direct rendering of recorded joint/fixture/body poses and recorded native camera parameters; event-preserving sampling .15s near key events/.70s ordinary, main native 768x480 and insets native416x260 composited to720p; display world only, no new trial or evidence; reconstructed JPEG pixel hashes are not stored source API JPEG hashes",
+  "scored_end": 100.0,
+  "raw_states": 6632,
+  "video_frames": 3049,
+  "ffprobe": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "24/1",
+    "duration": "127.041667",
+    "nb_frames": "3049"
+  },
+  "review_b": {
+    "model_role": "third",
+    "seed": 41,
+    "official_trace": "results/traces/win-41-0.jsonl",
+    "official_sha256": "87828e0a9b03a64235cb9a70666a078799881d8a87fedf5c4faebf49aee77753",
+    "raw_archive_member": "recordings/win-41.jsonl.gz",
+    "raw_sha256": "75e3d65d59bcafd4b6ce5e591c2dd19c731ffd705ba956ea01c230fc389b6017",
+    "scored_recipe_events": 10,
+    "scored_deliveries": 4,
+    "scored_subgoals_lower_bound": 14,
+    "additional_physical_prerequisites": 3,
+    "qualifying_non_grasp_action_kinds": 3,
+    "produced": {
+      "plate": 6,
+      "gear": 2,
+      "belt": 4
+    },
+    "action_categories": {
+      "opening": {
+        "frame_line": 359,
+        "raw_t": 17.9,
+        "event_t": 17.9,
+        "joint": "hatch_joint_m",
+        "raw_travel_m": 0.11209,
+        "event_travel_m": 0.11209,
+        "contact_threshold_N": 0.05,
+        "actual_finger_contacts": [
+          {
+            "finger": 9,
+            "normal_force_N": 0.4252
+          }
+        ],
+        "contact_s": null
+      },
+      "pulling": {
+        "frame_line": 1539,
+        "raw_t": 76.8833,
+        "event_t": 76.8833,
+        "joint": "drawer_joint_m",
+        "raw_travel_m": 0.10507,
+        "event_travel_m": 0.10507,
+        "contact_threshold_N": 0.05,
+        "actual_finger_contacts": [
+          {
+            "finger": 10,
+            "normal_force_N": 17.0441
+          },
+          {
+            "finger": 9,
+            "normal_force_N": 14.9586
+          }
+        ],
+        "contact_s": null
+      },
+      "pressing": {
+        "frame_line": 1748,
+        "raw_t": 87.2833,
+        "event_t": 87.2833,
+        "joint": "selector_joint_m",
+        "raw_travel_m": 0.01354,
+        "event_travel_m": 0.01354,
+        "contact_threshold_N": 0.12,
+        "actual_finger_contacts": [
+          {
+            "finger": 10,
+            "normal_force_N": 37.6491
+          },
+          {
+            "finger": 10,
+            "normal_force_N": 37.3009
+          },
+          {
+            "finger": 9,
+            "normal_force_N": 37.8126
+          }
+        ],
+        "contact_s": 0.0667
+      }
+    },
+    "recipe_raw_frame_lines": [
+      2345,
+      2826,
+      2982,
+      3526,
+      4101,
+      4249,
+      4847,
+      5033,
+      5434,
+      5622
+    ],
+    "delivery_raw_frame_lines": [
+      5851,
+      6114,
+      6338,
+      6631
+    ]
+  },
+  "files": {
+    "third-win-41.mp4": {
+      "size": 5091977,
+      "sha256": "86bf4a0d3375a49bd05aee6e3fb87ec49acbc43999e029e656dbd7820fdbe430"
+    },
+    "third-win-41.camera.jsonl": {
+      "size": 879363,
+      "sha256": "304fd8ff86f9bd0f2ffe7df6f6edbf6447f50cc451075968f3001b7f97d5ee34"
+    },
+    "third-product-belt.png": {
+      "size": 284387,
+      "sha256": "13bfba4da019a288382fb14bae69bfadec64ad321534c3e2c9237ff1786dcec7"
+    },
+    "third-product-gear.png": {
+      "size": 347166,
+      "sha256": "1b2409f22f804eb0aebeb4cf3e1623c74990057342fba681de3e0141511ec9ba"
+    },
+    "third-product-plate.png": {
+      "size": 284320,
+      "sha256": "800c5a01d7287a867f76d9c8e46739ae754874cf80298b79de98beec82369fc1"
+    },
+    "third-native-drawer.png": {
+      "size": 224065,
+      "sha256": "63b1e501fa4cc5241597f58f89900a57af4c3b4621891d71ba2de59131433b96"
+    },
+    "third-native-held.png": {
+      "size": 225421,
+      "sha256": "07c2bffb3095e339dcb80914f4b2fbea6d640d79e235d7afe9589874e5d9652a"
+    },
+    "third-native-start.png": {
+      "size": 224783,
+      "sha256": "cf5228d518c61853e98eb0fa7fb0056b2d3865e484f003a6d769a7a8ff95a2e3"
+    },
+    "third-native-terminal.png": {
+      "size": 223474,
+      "sha256": "6ae686182e96dfb7b1c82f15d68af637ce9386916b87a34381a71b7daa05db7f"
+    }
+  }
+}

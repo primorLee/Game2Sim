@@ -1,0 +1,5081 @@
+{
+  "summary": {
+    "prior_runtime_digest": "7a58f43c13",
+    "current_runtime_digest": "efe81e7238",
+    "current_source_validation_commit": "a15760e29235b7ae36321ae1ff45091bdff22e12",
+    "native_validation_run": 53271634029,
+    "official_current_rows": 64,
+    "independent_upstream_replayed_current_rows": 64,
+    "official_events_exact_sha_equal": 64,
+    "identical_native_recording_contents": 17,
+    "identical_win_recordings": 16,
+    "identical_loss_recording": true,
+    "native_solver_ticks": 1976743,
+    "finger_rate_max_m_s": [
+      0.049,
+      0.04904310131300304
+    ],
+    "overruns": 0,
+    "prior_media_unmodified": true,
+    "current_evidence_basis": "All newly generated official trial fields and event SHA identical ignoring only actual runtime/commit metadata; all fresh actual win native state records and every available prior recorded loss full decompressed bytes SHA-identical to immutable previous raw trajectory archive. Original compressed recording IDs/hashes and original video rendering manifest remain historical and unmodified."
+  },
+  "all_shards": [
+    {
+      "model": "factorio-belt-budget",
+      "current_code": "efe81e7238",
+      "prior_code": "7a58f43c13",
+      "span": "41-42",
+      "official_8_trial_rows": [
+        {
+          "seed": 41,
+          "condition": "lose",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose-41-0.jsonl",
+          "old_trace_sha256": "67e4365af07831b3ad3992fb35e6cfc6ef6c4b11a3c6ac82f3857ae4d8f89fdb",
+          "current_trace_sha256": "67e4365af07831b3ad3992fb35e6cfc6ef6c4b11a3c6ac82f3857ae4d8f89fdb",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 41,
+          "condition": "lose_rule_off",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose_rule_off-41-0.jsonl",
+          "old_trace_sha256": "36c18453ca7117ffffa0f5a0a549b282b62a52d6233898a716c4c32fdfa50481",
+          "current_trace_sha256": "36c18453ca7117ffffa0f5a0a549b282b62a52d6233898a716c4c32fdfa50481",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 41,
+          "condition": "shortcut",
+          "trial": 0,
+          "official_trace_ref": "results/traces/shortcut-41-0.jsonl",
+          "old_trace_sha256": "b614a4d60b6cf19a879c592b04d006f7ee52ceeb881138e76bba8d56bfbddffb",
+          "current_trace_sha256": "b614a4d60b6cf19a879c592b04d006f7ee52ceeb881138e76bba8d56bfbddffb",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 41,
+          "condition": "win",
+          "trial": 0,
+          "official_trace_ref": "results/traces/win-41-0.jsonl",
+          "old_trace_sha256": "e6145fd2af67430ded789e99b0aeebcd7b88942074352ac1adbc7ce0d87d969e",
+          "current_trace_sha256": "e6145fd2af67430ded789e99b0aeebcd7b88942074352ac1adbc7ce0d87d969e",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 42,
+          "condition": "lose",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose-42-0.jsonl",
+          "old_trace_sha256": "0c36ca53f2a6bc1947b249488e3311e14d7261219c749c2d7be0d105e489b07b",
+          "current_trace_sha256": "0c36ca53f2a6bc1947b249488e3311e14d7261219c749c2d7be0d105e489b07b",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 42,
+          "condition": "lose_rule_off",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose_rule_off-42-0.jsonl",
+          "old_trace_sha256": "f64bed29f1a053b4744f39d7663d8eb51402b8da76358b8c006a61ab26aa0df4",
+          "current_trace_sha256": "f64bed29f1a053b4744f39d7663d8eb51402b8da76358b8c006a61ab26aa0df4",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 42,
+          "condition": "shortcut",
+          "trial": 0,
+          "official_trace_ref": "results/traces/shortcut-42-0.jsonl",
+          "old_trace_sha256": "4f42abb8d8e514b2a0c9a1eda210d7847c36a5d05cecaa0d4b590bbee589b37c",
+          "current_trace_sha256": "4f42abb8d8e514b2a0c9a1eda210d7847c36a5d05cecaa0d4b590bbee589b37c",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 42,
+          "condition": "win",
+          "trial": 0,
+          "official_trace_ref": "results/traces/win-42-0.jsonl",
+          "old_trace_sha256": "4b218282a0c653b4a449339f76f1f90a073bef13140838862e50465e2f87badb",
+          "current_trace_sha256": "4b218282a0c653b4a449339f76f1f90a073bef13140838862e50465e2f87badb",
+          "all_nonsource_row_fields_identical": true
+        }
+      ],
+      "raw_gzip_byte_equivalence": [
+        {
+          "seed": 41,
+          "condition": "win",
+          "prior_archive_member": "downloads/recordings/win-41.jsonl.gz",
+          "uncompressed_prior_sha256": "801111a562e6ba155e395ab441917a76688db37db81dbf12aa4f1cdaca76db62",
+          "uncompressed_current_sha256": "801111a562e6ba155e395ab441917a76688db37db81dbf12aa4f1cdaca76db62",
+          "current_compressed_sha256": "80a801089afafb0952a25b3b3a12cfce1795f6e5fb3394106b2bf569b2274ffc",
+          "identical_native_recording_bytes_after_gzip": true
+        },
+        {
+          "seed": 42,
+          "condition": "win",
+          "prior_archive_member": "downloads/recordings/win-42.jsonl.gz",
+          "uncompressed_prior_sha256": "a37cacd005c696b134c10235b499dc2685c169e25db5492e1e40b35fda4a06b4",
+          "uncompressed_current_sha256": "a37cacd005c696b134c10235b499dc2685c169e25db5492e1e40b35fda4a06b4",
+          "current_compressed_sha256": "c411618761ff1989d389c9df12b43697057f469b40ea8b4aad6171fe41b4e84b",
+          "identical_native_recording_bytes_after_gzip": true
+        },
+        {
+          "seed": 41,
+          "condition": "lose",
+          "prior_archive_member": "factorio-old-lose-41.jsonl.gz",
+          "uncompressed_prior_sha256": "8eb69edf72f87046a910da21b9e4f1c8234015b4cd4a0f5a39d6700c90f98981",
+          "uncompressed_current_sha256": "8eb69edf72f87046a910da21b9e4f1c8234015b4cd4a0f5a39d6700c90f98981",
+          "current_compressed_sha256": "bd103268e44a3a5333ad4df0dea60a7aec39d7206355d46c15e306035c327966",
+          "identical_native_recording_bytes_after_gzip": true
+        }
+      ],
+      "every_solver_tick_audit": [
+        {
+          "solver_ticks": 40840,
+          "motion_ticks": 40804,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.93873246998453,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002622243863256,
+            1.900125533666923,
+            0.0077035255496680725,
+            1.9002936297387418,
+            1.5149820676281032,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 41,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 170.01666666666665,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "win"
+        },
+        {
+          "solver_ticks": 36146,
+          "motion_ticks": 36110,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.51110120691916,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002622243863256,
+            1.900125533666923,
+            0.0077035255496680725,
+            1.9002936297387418,
+            1.5149820676281032,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 41,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 150.45833333333334,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose"
+        },
+        {
+          "solver_ticks": 40576,
+          "motion_ticks": 40540,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.77141195701728,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002622243863256,
+            1.900125533666923,
+            0.0077035255496680725,
+            1.9002936297387418,
+            1.5149820676281032,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 41,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 168.91666666666666,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose_rule_off"
+        },
+        {
+          "solver_ticks": 8109,
+          "motion_ticks": 8073,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.31507316187351,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.900251308552296,
+            1.9001133256874745,
+            0.0029270946725908206,
+            1.9002413507583367,
+            0.7310854364697486,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.047509430485587756,
+            0.047889847239275
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 41,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 33.6375,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "shortcut"
+        },
+        {
+          "solver_ticks": 39584,
+          "motion_ticks": 39548,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            79.05426608938535,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002478304527632,
+            1.9001255043526497,
+            0.00773821839115193,
+            1.9003098549740762,
+            1.4443778904432327,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 42,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 164.78333333333333,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "win"
+        },
+        {
+          "solver_ticks": 34877,
+          "motion_ticks": 34841,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.40247364299167,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002478304527632,
+            1.9001255043526497,
+            0.00773821839115193,
+            1.9003098549740762,
+            0.8569018870599476,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 42,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 145.17083333333332,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose"
+        },
+        {
+          "solver_ticks": 39304,
+          "motion_ticks": 39268,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.60185153560177,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002478304527632,
+            1.9001255043526497,
+            0.00773821839115193,
+            1.9003098549740762,
+            1.2724822199633148,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 42,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 163.61666666666667,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose_rule_off"
+        },
+        {
+          "solver_ticks": 8075,
+          "motion_ticks": 8039,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.32739983360473,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002710976678878,
+            1.9001152643660484,
+            0.0034780485254310915,
+            1.9002722911122483,
+            0.7315762343537069,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.04750799033058018,
+            0.04789690637820987
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 42,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 33.49583333333333,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "shortcut"
+        }
+      ],
+      "prior_recordings_archive_sha256": "118075ea2684bf4a8d0332d6129e7f15ca0bf3b89c8c3420c7f6211f9f19c3f8"
+    },
+    {
+      "model": "factorio-belt-budget",
+      "current_code": "efe81e7238",
+      "prior_code": "7a58f43c13",
+      "span": "43-44",
+      "official_8_trial_rows": [
+        {
+          "seed": 43,
+          "condition": "lose",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose-43-0.jsonl",
+          "old_trace_sha256": "8de3d7849bf9083f9c8b3ae14c49a8eeb1abde5a5b05d0c24923ffd43ebb6d1f",
+          "current_trace_sha256": "8de3d7849bf9083f9c8b3ae14c49a8eeb1abde5a5b05d0c24923ffd43ebb6d1f",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 43,
+          "condition": "lose_rule_off",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose_rule_off-43-0.jsonl",
+          "old_trace_sha256": "643c9eccbc1189cb5b442d347d211929b545c08a589b452ffb52f21fcb6809a3",
+          "current_trace_sha256": "643c9eccbc1189cb5b442d347d211929b545c08a589b452ffb52f21fcb6809a3",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 43,
+          "condition": "shortcut",
+          "trial": 0,
+          "official_trace_ref": "results/traces/shortcut-43-0.jsonl",
+          "old_trace_sha256": "de310091d10b38f2b5b28744594144f81ac9f63207bc9b4de447785b2ddda22a",
+          "current_trace_sha256": "de310091d10b38f2b5b28744594144f81ac9f63207bc9b4de447785b2ddda22a",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 43,
+          "condition": "win",
+          "trial": 0,
+          "official_trace_ref": "results/traces/win-43-0.jsonl",
+          "old_trace_sha256": "0d27a1e03a25408651ac48bcb7e0a5b415d784c5a97462dea0a6d778af49655e",
+          "current_trace_sha256": "0d27a1e03a25408651ac48bcb7e0a5b415d784c5a97462dea0a6d778af49655e",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 44,
+          "condition": "lose",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose-44-0.jsonl",
+          "old_trace_sha256": "0ae6a3fbd3d86359af4be51f7a13ef9fc3e7b716496a5c0497b3e2215f063a37",
+          "current_trace_sha256": "0ae6a3fbd3d86359af4be51f7a13ef9fc3e7b716496a5c0497b3e2215f063a37",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 44,
+          "condition": "lose_rule_off",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose_rule_off-44-0.jsonl",
+          "old_trace_sha256": "01374e26d8bf4f0626487f3eed2421a239e3e1791d84a406f5e5ba37df6d2196",
+          "current_trace_sha256": "01374e26d8bf4f0626487f3eed2421a239e3e1791d84a406f5e5ba37df6d2196",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 44,
+          "condition": "shortcut",
+          "trial": 0,
+          "official_trace_ref": "results/traces/shortcut-44-0.jsonl",
+          "old_trace_sha256": "42960732b0d064c381ac09786e2cabf6391b01c4c133bd317c44ca58208af6cf",
+          "current_trace_sha256": "42960732b0d064c381ac09786e2cabf6391b01c4c133bd317c44ca58208af6cf",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 44,
+          "condition": "win",
+          "trial": 0,
+          "official_trace_ref": "results/traces/win-44-0.jsonl",
+          "old_trace_sha256": "20266913f03e7319823b01ff71136d6cb96ff3f0be761295db16f4c14b03d2ae",
+          "current_trace_sha256": "20266913f03e7319823b01ff71136d6cb96ff3f0be761295db16f4c14b03d2ae",
+          "all_nonsource_row_fields_identical": true
+        }
+      ],
+      "raw_gzip_byte_equivalence": [
+        {
+          "seed": 43,
+          "condition": "win",
+          "prior_archive_member": "downloads/recordings/win-43.jsonl.gz",
+          "uncompressed_prior_sha256": "2f4d439b96f70d10f4a1d27962c4d1eabc695de58a597867589b3ea773eb04f7",
+          "uncompressed_current_sha256": "2f4d439b96f70d10f4a1d27962c4d1eabc695de58a597867589b3ea773eb04f7",
+          "current_compressed_sha256": "1a4627c35cfead3f37b16b4e63ca193766ce45ea1b7b2fa6a7a6770490c06ac5",
+          "identical_native_recording_bytes_after_gzip": true
+        },
+        {
+          "seed": 44,
+          "condition": "win",
+          "prior_archive_member": "downloads/recordings/win-44.jsonl.gz",
+          "uncompressed_prior_sha256": "224d48e410e259dfc8ebbcf1d76436380c6c7a25f053b8224c429e60e65f0656",
+          "uncompressed_current_sha256": "224d48e410e259dfc8ebbcf1d76436380c6c7a25f053b8224c429e60e65f0656",
+          "current_compressed_sha256": "cae80b8fc96ce209e45e939de20f1fedf54ec80b9786d3e456f25693730263e5",
+          "identical_native_recording_bytes_after_gzip": true
+        }
+      ],
+      "every_solver_tick_audit": [
+        {
+          "solver_ticks": 40876,
+          "motion_ticks": 40840,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.89584235761001,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002626032789802,
+            1.900118070466757,
+            0.006798228002200292,
+            1.9002741992476797,
+            1.5655559656465992,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 43,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 170.16666666666666,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "win"
+        },
+        {
+          "solver_ticks": 36170,
+          "motion_ticks": 36134,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.22314087495597,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002626032789802,
+            1.900118070466757,
+            0.006798228002200292,
+            1.9002741992476797,
+            1.5655559656465992,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 43,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 150.55833333333334,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose"
+        },
+        {
+          "solver_ticks": 40612,
+          "motion_ticks": 40576,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.73480017572267,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002626032789802,
+            1.900118070466757,
+            0.006798228002200292,
+            1.9002741992476797,
+            1.5655559656465992,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 43,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 169.06666666666666,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose_rule_off"
+        },
+        {
+          "solver_ticks": 8085,
+          "motion_ticks": 8049,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.32460025233908,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.900280906483749,
+            1.9001142472992203,
+            0.0032365746722229673,
+            1.9002571312855308,
+            0.7331882284792908,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.04752289825361561,
+            0.047918008962754485
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 43,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 33.5375,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "shortcut"
+        },
+        {
+          "solver_ticks": 39596,
+          "motion_ticks": 39560,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.94685805309862,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.900251187880146,
+            1.9001274636259926,
+            0.007561911011268384,
+            1.9003334547954283,
+            1.456358910199838,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 44,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 164.83333333333334,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "win"
+        },
+        {
+          "solver_ticks": 34892,
+          "motion_ticks": 34856,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.76833150214917,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.900251187880146,
+            1.9001274636259926,
+            0.007561911011268384,
+            1.9003334547954283,
+            1.4413042255196635,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 44,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 145.23333333333332,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose"
+        },
+        {
+          "solver_ticks": 39328,
+          "motion_ticks": 39292,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.76833150214917,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.900251187880146,
+            1.9001274636259926,
+            0.007561911011268384,
+            1.9003334547954283,
+            1.4413042255196635,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 44,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 163.71666666666667,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose_rule_off"
+        },
+        {
+          "solver_ticks": 8082,
+          "motion_ticks": 8046,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.32553213289954,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002514256253635,
+            1.900114458460123,
+            0.0032578059631943094,
+            1.9002621911314042,
+            0.7424960651224005,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.04754056088692049,
+            0.04794841238045546
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 44,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 33.525,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "shortcut"
+        }
+      ],
+      "prior_recordings_archive_sha256": "118075ea2684bf4a8d0332d6129e7f15ca0bf3b89c8c3420c7f6211f9f19c3f8"
+    },
+    {
+      "model": "factorio-belt-budget",
+      "current_code": "efe81e7238",
+      "prior_code": "7a58f43c13",
+      "span": "45-46",
+      "official_8_trial_rows": [
+        {
+          "seed": 45,
+          "condition": "lose",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose-45-0.jsonl",
+          "old_trace_sha256": "ff629dfec60f3f2f4f8ccd01be02ddff6fb45622059991852d3d7eaf946a0e6f",
+          "current_trace_sha256": "ff629dfec60f3f2f4f8ccd01be02ddff6fb45622059991852d3d7eaf946a0e6f",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 45,
+          "condition": "lose_rule_off",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose_rule_off-45-0.jsonl",
+          "old_trace_sha256": "eb339351e6a44695fed6e4b52ffb98bda771c53653c746f5d45ebd248fc0fde6",
+          "current_trace_sha256": "eb339351e6a44695fed6e4b52ffb98bda771c53653c746f5d45ebd248fc0fde6",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 45,
+          "condition": "shortcut",
+          "trial": 0,
+          "official_trace_ref": "results/traces/shortcut-45-0.jsonl",
+          "old_trace_sha256": "72eeabf37d43facc6d15c3f1ac60dee029736bdfdd9212f3f1334353fdd471ef",
+          "current_trace_sha256": "72eeabf37d43facc6d15c3f1ac60dee029736bdfdd9212f3f1334353fdd471ef",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 45,
+          "condition": "win",
+          "trial": 0,
+          "official_trace_ref": "results/traces/win-45-0.jsonl",
+          "old_trace_sha256": "6a08ed23279d6dda9f625c794d8615e0b7ab4f881b243bf4d224183b78e2fc24",
+          "current_trace_sha256": "6a08ed23279d6dda9f625c794d8615e0b7ab4f881b243bf4d224183b78e2fc24",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 46,
+          "condition": "lose",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose-46-0.jsonl",
+          "old_trace_sha256": "ebbb093bea362ae41783d3f41d630bbfd9d715e915b3d8fb4efce64dc8578e65",
+          "current_trace_sha256": "ebbb093bea362ae41783d3f41d630bbfd9d715e915b3d8fb4efce64dc8578e65",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 46,
+          "condition": "lose_rule_off",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose_rule_off-46-0.jsonl",
+          "old_trace_sha256": "f727aa785bbbe7916c5f3cbff3ea5fc43b505ebe0f2c176c39a6291392162b5e",
+          "current_trace_sha256": "f727aa785bbbe7916c5f3cbff3ea5fc43b505ebe0f2c176c39a6291392162b5e",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 46,
+          "condition": "shortcut",
+          "trial": 0,
+          "official_trace_ref": "results/traces/shortcut-46-0.jsonl",
+          "old_trace_sha256": "d5ff733d17a48592c2acb2f6f57ecf33816901b0244f8975dffac24b0e73ac40",
+          "current_trace_sha256": "d5ff733d17a48592c2acb2f6f57ecf33816901b0244f8975dffac24b0e73ac40",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 46,
+          "condition": "win",
+          "trial": 0,
+          "official_trace_ref": "results/traces/win-46-0.jsonl",
+          "old_trace_sha256": "c2da8a469de11a03379283ff81198ba7485bfd07f93d2c6fb1ccf2fb8791836a",
+          "current_trace_sha256": "c2da8a469de11a03379283ff81198ba7485bfd07f93d2c6fb1ccf2fb8791836a",
+          "all_nonsource_row_fields_identical": true
+        }
+      ],
+      "raw_gzip_byte_equivalence": [
+        {
+          "seed": 45,
+          "condition": "win",
+          "prior_archive_member": "downloads/recordings/win-45.jsonl.gz",
+          "uncompressed_prior_sha256": "ce2ce25378fac93f64fe85efd7f7f7ea5362b208db803089ee5e68d85967aef3",
+          "uncompressed_current_sha256": "ce2ce25378fac93f64fe85efd7f7f7ea5362b208db803089ee5e68d85967aef3",
+          "current_compressed_sha256": "2ffc35dc5ab5ccfdf39baeeef6f93a95d2b8876fa135d36e57a8af2e0f3002a6",
+          "identical_native_recording_bytes_after_gzip": true
+        },
+        {
+          "seed": 46,
+          "condition": "win",
+          "prior_archive_member": "downloads/recordings/win-46.jsonl.gz",
+          "uncompressed_prior_sha256": "513c7e1f6d32ae7609ab728052cf1c3c8365566d7aa2b913431bf4bce6389386",
+          "uncompressed_current_sha256": "513c7e1f6d32ae7609ab728052cf1c3c8365566d7aa2b913431bf4bce6389386",
+          "current_compressed_sha256": "ddacc8413db8b500242b11c3b27c6eef2b104fd685189765647a690d2d2423fe",
+          "identical_native_recording_bytes_after_gzip": true
+        }
+      ],
+      "every_solver_tick_audit": [
+        {
+          "solver_ticks": 40872,
+          "motion_ticks": 40836,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            79.02815294347234,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002547373978447,
+            1.9001219062439165,
+            0.0075630332529389045,
+            1.9003268250495786,
+            1.4305752185232141,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 45,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 170.15,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "win"
+        },
+        {
+          "solver_ticks": 36171,
+          "motion_ticks": 36135,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.36152617498098,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002547373978447,
+            1.9001219062439165,
+            0.0075630332529389045,
+            1.9003268250495786,
+            0.8277501420201776,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 45,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 150.5625,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose"
+        },
+        {
+          "solver_ticks": 40600,
+          "motion_ticks": 40564,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.52329122104267,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002547373978447,
+            1.9001219062439165,
+            0.0075630332529389045,
+            1.9003268250495786,
+            1.3429314801279113,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 45,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 169.01666666666665,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose_rule_off"
+        },
+        {
+          "solver_ticks": 8059,
+          "motion_ticks": 8023,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.31735556383784,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002833734956337,
+            1.9001122811791344,
+            0.0037475048788434846,
+            1.9002488121340648,
+            0.7184127596645584,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.047546154241370514,
+            0.04795838487418575
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 45,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 33.42916666666667,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "shortcut"
+        },
+        {
+          "solver_ticks": 40896,
+          "motion_ticks": 40860,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.99129640846478,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002532860289483,
+            1.9001245544768386,
+            0.007562531721939263,
+            1.9003426784674013,
+            1.4339428792862638,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 46,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 170.25,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "win"
+        },
+        {
+          "solver_ticks": 36182,
+          "motion_ticks": 36146,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.35967329387144,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002520799543796,
+            1.9001245544768386,
+            0.007562531721939263,
+            1.9003426784674013,
+            0.7815718684299435,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 46,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 150.60833333333332,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose"
+        },
+        {
+          "solver_ticks": 40624,
+          "motion_ticks": 40588,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.59393350186697,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002532860289483,
+            1.9001245544768386,
+            0.007562531721939263,
+            1.9003426784674013,
+            1.2980599539259192,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 46,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 169.11666666666667,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose_rule_off"
+        },
+        {
+          "solver_ticks": 8087,
+          "motion_ticks": 8051,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.30160726238336,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.900271113816337,
+            1.9001221956355896,
+            0.0030609727816158505,
+            1.9003246432184346,
+            0.7205678833985429,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.047526829838372274,
+            0.047920730120697086
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 46,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 33.545833333333334,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "shortcut"
+        }
+      ],
+      "prior_recordings_archive_sha256": "118075ea2684bf4a8d0332d6129e7f15ca0bf3b89c8c3420c7f6211f9f19c3f8"
+    },
+    {
+      "model": "factorio-belt-budget",
+      "current_code": "efe81e7238",
+      "prior_code": "7a58f43c13",
+      "span": "47-48",
+      "official_8_trial_rows": [
+        {
+          "seed": 47,
+          "condition": "lose",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose-47-0.jsonl",
+          "old_trace_sha256": "d374f910c6bcb1e8df9ae372b1e69266f0d6fcec0b20b1f2b3821f98214e06ca",
+          "current_trace_sha256": "d374f910c6bcb1e8df9ae372b1e69266f0d6fcec0b20b1f2b3821f98214e06ca",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 47,
+          "condition": "lose_rule_off",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose_rule_off-47-0.jsonl",
+          "old_trace_sha256": "6aa7bd0a23225a0f1e83f1bd5e4e1ecd3c415aeddf53f50cc59acae9ef4d36df",
+          "current_trace_sha256": "6aa7bd0a23225a0f1e83f1bd5e4e1ecd3c415aeddf53f50cc59acae9ef4d36df",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 47,
+          "condition": "shortcut",
+          "trial": 0,
+          "official_trace_ref": "results/traces/shortcut-47-0.jsonl",
+          "old_trace_sha256": "a9e63653ba81610e4c25147f7a8a9c4cfd259a2c04380d3b8bb47a6b81c9189c",
+          "current_trace_sha256": "a9e63653ba81610e4c25147f7a8a9c4cfd259a2c04380d3b8bb47a6b81c9189c",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 47,
+          "condition": "win",
+          "trial": 0,
+          "official_trace_ref": "results/traces/win-47-0.jsonl",
+          "old_trace_sha256": "2ee59878fa7b501a152712a517729976f159011b4e3909e7597bfc2b0083f669",
+          "current_trace_sha256": "2ee59878fa7b501a152712a517729976f159011b4e3909e7597bfc2b0083f669",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 48,
+          "condition": "lose",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose-48-0.jsonl",
+          "old_trace_sha256": "8fa02d586c3fa5fb482ac5378e94028141ea58fc369c644f40e233d5c18fa0cd",
+          "current_trace_sha256": "8fa02d586c3fa5fb482ac5378e94028141ea58fc369c644f40e233d5c18fa0cd",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 48,
+          "condition": "lose_rule_off",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose_rule_off-48-0.jsonl",
+          "old_trace_sha256": "8b8e6ae4b290d0769e019fac5655b07a1be0bdddebea1afc55f641ee344b5a2b",
+          "current_trace_sha256": "8b8e6ae4b290d0769e019fac5655b07a1be0bdddebea1afc55f641ee344b5a2b",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 48,
+          "condition": "shortcut",
+          "trial": 0,
+          "official_trace_ref": "results/traces/shortcut-48-0.jsonl",
+          "old_trace_sha256": "73d5b936aab77181ef39f49ccbe8fd7118caf6acec9398e089ed102aa9f968b3",
+          "current_trace_sha256": "73d5b936aab77181ef39f49ccbe8fd7118caf6acec9398e089ed102aa9f968b3",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 48,
+          "condition": "win",
+          "trial": 0,
+          "official_trace_ref": "results/traces/win-48-0.jsonl",
+          "old_trace_sha256": "421c1c72654dc663a041a8b2f9a27a438d1653b8544a52594131552d3f284d71",
+          "current_trace_sha256": "421c1c72654dc663a041a8b2f9a27a438d1653b8544a52594131552d3f284d71",
+          "all_nonsource_row_fields_identical": true
+        }
+      ],
+      "raw_gzip_byte_equivalence": [
+        {
+          "seed": 47,
+          "condition": "win",
+          "prior_archive_member": "downloads/recordings/win-47.jsonl.gz",
+          "uncompressed_prior_sha256": "65c15972876169400d75330a14220cd5a80dedf37c8bed87eddb6bce6ceb3c25",
+          "uncompressed_current_sha256": "65c15972876169400d75330a14220cd5a80dedf37c8bed87eddb6bce6ceb3c25",
+          "current_compressed_sha256": "332415ba668201bb1f22552a7daa00f291b2e8481196f31adb6c5d8cdea1a20a",
+          "identical_native_recording_bytes_after_gzip": true
+        },
+        {
+          "seed": 48,
+          "condition": "win",
+          "prior_archive_member": "downloads/recordings/win-48.jsonl.gz",
+          "uncompressed_prior_sha256": "f22ae8672db79b6f1cde97e37043badb9399a0b0efcb86db2a4af701b79af09e",
+          "uncompressed_current_sha256": "f22ae8672db79b6f1cde97e37043badb9399a0b0efcb86db2a4af701b79af09e",
+          "current_compressed_sha256": "402ba1a8f1f9ef11065c5eefb47a918b5879ffbc1d25cd3585ee08ae835e4538",
+          "identical_native_recording_bytes_after_gzip": true
+        }
+      ],
+      "every_solver_tick_audit": [
+        {
+          "solver_ticks": 39612,
+          "motion_ticks": 39576,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.973796245932,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002560735369098,
+            1.9001194402974475,
+            0.00632603301725235,
+            1.900291054866369,
+            1.4280522352084866,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 47,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 164.9,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "win"
+        },
+        {
+          "solver_ticks": 34925,
+          "motion_ticks": 34889,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.78771733841694,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002560735369098,
+            1.9001170107008003,
+            0.00632603301725235,
+            1.9002869247173733,
+            1.4280522352084866,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 47,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 145.37083333333334,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose"
+        },
+        {
+          "solver_ticks": 39348,
+          "motion_ticks": 39312,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.78771733841694,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002560735369098,
+            1.9001170107008003,
+            0.00632603301725235,
+            1.9002869247173733,
+            1.4280522352084866,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 47,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 163.8,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose_rule_off"
+        },
+        {
+          "solver_ticks": 8056,
+          "motion_ticks": 8020,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.32064074136254,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002772650104829,
+            1.9001130538392197,
+            0.0031012655928770397,
+            1.9002382872605743,
+            0.7423507766354318,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.04752572329225238,
+            0.0479230220797417
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 47,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 33.416666666666664,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "shortcut"
+        },
+        {
+          "solver_ticks": 39572,
+          "motion_ticks": 39536,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.98981382769891,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002760180410558,
+            1.900116321876003,
+            0.00781066922738695,
+            1.900313625742675,
+            1.46098976710986,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 48,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 164.73333333333332,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "win"
+        },
+        {
+          "solver_ticks": 34839,
+          "motion_ticks": 34803,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.2101418951755,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002499442846372,
+            1.900116321876003,
+            0.00781066922738695,
+            1.900313625742675,
+            1.46098976710986,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 48,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 145.0125,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose"
+        },
+        {
+          "solver_ticks": 39284,
+          "motion_ticks": 39248,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.45567982718991,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002760180415372,
+            1.900116321876003,
+            0.00781066922738695,
+            1.900313625742675,
+            1.46098976710986,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 48,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 163.53333333333333,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose_rule_off"
+        },
+        {
+          "solver_ticks": 8119,
+          "motion_ticks": 8083,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.31530747692352,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002550473988855,
+            1.9001121248919712,
+            0.0030267003974078052,
+            1.9002398515316328,
+            0.7187214377140765,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.04753355977994045,
+            0.04794139371706963
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 48,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 33.67916666666667,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "shortcut"
+        }
+      ],
+      "prior_recordings_archive_sha256": "118075ea2684bf4a8d0332d6129e7f15ca0bf3b89c8c3420c7f6211f9f19c3f8"
+    },
+    {
+      "model": "factorio-belt-budget",
+      "current_code": "efe81e7238",
+      "prior_code": "7a58f43c13",
+      "span": "49-50",
+      "official_8_trial_rows": [
+        {
+          "seed": 49,
+          "condition": "lose",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose-49-0.jsonl",
+          "old_trace_sha256": "03e739b0d932ae7c1749db84b30db4d9f20e0160d6e389dcf830e76d7c63574c",
+          "current_trace_sha256": "03e739b0d932ae7c1749db84b30db4d9f20e0160d6e389dcf830e76d7c63574c",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 49,
+          "condition": "lose_rule_off",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose_rule_off-49-0.jsonl",
+          "old_trace_sha256": "6cf3e4af8630d811a4b8ed175906e5a60d328ebfe183419dac8be5f100620a14",
+          "current_trace_sha256": "6cf3e4af8630d811a4b8ed175906e5a60d328ebfe183419dac8be5f100620a14",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 49,
+          "condition": "shortcut",
+          "trial": 0,
+          "official_trace_ref": "results/traces/shortcut-49-0.jsonl",
+          "old_trace_sha256": "30c6ceda7aa9fac2190dcb0424a148df869b0b8070e15c4831224843259cd277",
+          "current_trace_sha256": "30c6ceda7aa9fac2190dcb0424a148df869b0b8070e15c4831224843259cd277",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 49,
+          "condition": "win",
+          "trial": 0,
+          "official_trace_ref": "results/traces/win-49-0.jsonl",
+          "old_trace_sha256": "fe8d9abbb72a59d4eacc7135d432ebd18dddc2cae74b53e36c51b8e8bd14a0aa",
+          "current_trace_sha256": "fe8d9abbb72a59d4eacc7135d432ebd18dddc2cae74b53e36c51b8e8bd14a0aa",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 50,
+          "condition": "lose",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose-50-0.jsonl",
+          "old_trace_sha256": "dc71680a52fac47d67df0a50bf35ebad1ac1785883cf594d7d4918f167540e77",
+          "current_trace_sha256": "dc71680a52fac47d67df0a50bf35ebad1ac1785883cf594d7d4918f167540e77",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 50,
+          "condition": "lose_rule_off",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose_rule_off-50-0.jsonl",
+          "old_trace_sha256": "80685d90db8a7ce0d774fdec4e75de951ba8428719c9632913ff6634ca62e109",
+          "current_trace_sha256": "80685d90db8a7ce0d774fdec4e75de951ba8428719c9632913ff6634ca62e109",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 50,
+          "condition": "shortcut",
+          "trial": 0,
+          "official_trace_ref": "results/traces/shortcut-50-0.jsonl",
+          "old_trace_sha256": "958470af594e9abfd0f596980e5ffcf0370033dba58b1fdfc7f819652badb2ff",
+          "current_trace_sha256": "958470af594e9abfd0f596980e5ffcf0370033dba58b1fdfc7f819652badb2ff",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 50,
+          "condition": "win",
+          "trial": 0,
+          "official_trace_ref": "results/traces/win-50-0.jsonl",
+          "old_trace_sha256": "68c260562eaf1d2dd8e63d24bd5fcd5223a740cd261d89cb69f18b6cad6601be",
+          "current_trace_sha256": "68c260562eaf1d2dd8e63d24bd5fcd5223a740cd261d89cb69f18b6cad6601be",
+          "all_nonsource_row_fields_identical": true
+        }
+      ],
+      "raw_gzip_byte_equivalence": [
+        {
+          "seed": 49,
+          "condition": "win",
+          "prior_archive_member": "downloads/recordings/win-49.jsonl.gz",
+          "uncompressed_prior_sha256": "cb8d7c625620eee4f9e54e7e129f8b4cad07c0827d8347d8d34f267aed77c714",
+          "uncompressed_current_sha256": "cb8d7c625620eee4f9e54e7e129f8b4cad07c0827d8347d8d34f267aed77c714",
+          "current_compressed_sha256": "79b3ce80f55dbd8f275ca9f31697416b83184f0756a4be80adeff1429d9b53d1",
+          "identical_native_recording_bytes_after_gzip": true
+        },
+        {
+          "seed": 50,
+          "condition": "win",
+          "prior_archive_member": "downloads/recordings/win-50.jsonl.gz",
+          "uncompressed_prior_sha256": "fc02f893311af2d793f3d963136c5ddf1a193b53fe4423126c14f443864cbbd0",
+          "uncompressed_current_sha256": "fc02f893311af2d793f3d963136c5ddf1a193b53fe4423126c14f443864cbbd0",
+          "current_compressed_sha256": "812ba4d61584224dde3b031c2b6c415d4c5f1b68cba73dcd7bd6f53f3cbf3be2",
+          "identical_native_recording_bytes_after_gzip": true
+        }
+      ],
+      "every_solver_tick_audit": [
+        {
+          "solver_ticks": 39632,
+          "motion_ticks": 39596,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.95456962321651,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002574684476998,
+            1.90012606514005,
+            0.007513307976686741,
+            1.9003032317388369,
+            1.5182013425102094,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 49,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 164.98333333333332,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "win"
+        },
+        {
+          "solver_ticks": 34924,
+          "motion_ticks": 34888,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.34407912921567,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002574684476998,
+            1.90012606514005,
+            0.007513307976686741,
+            1.9003032317388369,
+            1.5182013425102094,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 49,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 145.36666666666667,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose"
+        },
+        {
+          "solver_ticks": 39356,
+          "motion_ticks": 39320,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.62282141617675,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002574684476998,
+            1.90012606514005,
+            0.007513307976686741,
+            1.9003032317388369,
+            1.5182013425102094,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 49,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 163.83333333333334,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose_rule_off"
+        },
+        {
+          "solver_ticks": 8059,
+          "motion_ticks": 8023,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.32038261406039,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002757236714176,
+            1.9001129848124263,
+            0.0030343145478270916,
+            1.9002374129162494,
+            0.7417446018645628,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.047536300149296495,
+            0.04794711069266082
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 49,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 33.42916666666667,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "shortcut"
+        },
+        {
+          "solver_ticks": 40808,
+          "motion_ticks": 40772,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.94395257669699,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.90023369641962,
+            1.9001161352397555,
+            0.007700672764824361,
+            1.90036156821841,
+            1.3840050097774284,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 50,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 169.88333333333333,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "win"
+        },
+        {
+          "solver_ticks": 36114,
+          "motion_ticks": 36078,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.3555565714706,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002240618075463,
+            1.9001161352397555,
+            0.007700672764824361,
+            1.90036156821841,
+            0.8390736086774935,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 50,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 150.325,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose"
+        },
+        {
+          "solver_ticks": 40544,
+          "motion_ticks": 40508,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.83118471626013,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002368625646735,
+            1.9001161352397555,
+            0.007700672764824361,
+            1.90036156821841,
+            1.330736492761641,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 50,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 168.78333333333333,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose_rule_off"
+        },
+        {
+          "solver_ticks": 8055,
+          "motion_ticks": 8019,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.31335289194637,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002724903652928,
+            1.9001113940101704,
+            0.0028697806063178446,
+            1.9002301824267223,
+            0.7307735575598284,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.047531015482375386,
+            0.04793592910366297
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 50,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 33.4125,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "shortcut"
+        }
+      ],
+      "prior_recordings_archive_sha256": "118075ea2684bf4a8d0332d6129e7f15ca0bf3b89c8c3420c7f6211f9f19c3f8"
+    },
+    {
+      "model": "factorio-belt-budget",
+      "current_code": "efe81e7238",
+      "prior_code": "7a58f43c13",
+      "span": "51-52",
+      "official_8_trial_rows": [
+        {
+          "seed": 51,
+          "condition": "lose",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose-51-0.jsonl",
+          "old_trace_sha256": "6c0fc56dd453cd02fac1ae42f236334f9b2df4698f53e1d829cae492f003824b",
+          "current_trace_sha256": "6c0fc56dd453cd02fac1ae42f236334f9b2df4698f53e1d829cae492f003824b",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 51,
+          "condition": "lose_rule_off",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose_rule_off-51-0.jsonl",
+          "old_trace_sha256": "f8624fdaac71db50f3c1ce77c219d2d6c806b9e3f45ed43dfe04d064343487fb",
+          "current_trace_sha256": "f8624fdaac71db50f3c1ce77c219d2d6c806b9e3f45ed43dfe04d064343487fb",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 51,
+          "condition": "shortcut",
+          "trial": 0,
+          "official_trace_ref": "results/traces/shortcut-51-0.jsonl",
+          "old_trace_sha256": "e16271852ee1d637fd31fa3cbb330f4d87602a8f5e9213eadb94161065fc08e2",
+          "current_trace_sha256": "e16271852ee1d637fd31fa3cbb330f4d87602a8f5e9213eadb94161065fc08e2",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 51,
+          "condition": "win",
+          "trial": 0,
+          "official_trace_ref": "results/traces/win-51-0.jsonl",
+          "old_trace_sha256": "688d205ed7b4c5a612054f05eaf902f3a88d11b9e7559047bd8e07c289354e44",
+          "current_trace_sha256": "688d205ed7b4c5a612054f05eaf902f3a88d11b9e7559047bd8e07c289354e44",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 52,
+          "condition": "lose",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose-52-0.jsonl",
+          "old_trace_sha256": "74cf5e8f5d81f725048ae7383a0eb112061d0ba0780e986d3a90572b81e13c90",
+          "current_trace_sha256": "74cf5e8f5d81f725048ae7383a0eb112061d0ba0780e986d3a90572b81e13c90",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 52,
+          "condition": "lose_rule_off",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose_rule_off-52-0.jsonl",
+          "old_trace_sha256": "9d5c50c849d1f03187ac61c32e28f38e562649966237bbb946f9ebc1ab43edf3",
+          "current_trace_sha256": "9d5c50c849d1f03187ac61c32e28f38e562649966237bbb946f9ebc1ab43edf3",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 52,
+          "condition": "shortcut",
+          "trial": 0,
+          "official_trace_ref": "results/traces/shortcut-52-0.jsonl",
+          "old_trace_sha256": "6064f016529100f595900369ae42f9bcb7fa8de56e208099d21425300ade1b99",
+          "current_trace_sha256": "6064f016529100f595900369ae42f9bcb7fa8de56e208099d21425300ade1b99",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 52,
+          "condition": "win",
+          "trial": 0,
+          "official_trace_ref": "results/traces/win-52-0.jsonl",
+          "old_trace_sha256": "ba499b65d89e1c26332a8dcdf686c7c0d9f16e29897c82ce09e9e76201f3881a",
+          "current_trace_sha256": "ba499b65d89e1c26332a8dcdf686c7c0d9f16e29897c82ce09e9e76201f3881a",
+          "all_nonsource_row_fields_identical": true
+        }
+      ],
+      "raw_gzip_byte_equivalence": [
+        {
+          "seed": 51,
+          "condition": "win",
+          "prior_archive_member": "downloads/recordings/win-51.jsonl.gz",
+          "uncompressed_prior_sha256": "a563e23d7c74e6fb6416bf34065a07bfa3965ee622cd6946ba4227dc1daee5a4",
+          "uncompressed_current_sha256": "a563e23d7c74e6fb6416bf34065a07bfa3965ee622cd6946ba4227dc1daee5a4",
+          "current_compressed_sha256": "8894975902ad7fafc1bb6d3e30dc15f46a46ba86503013184913dd93eda7c9dd",
+          "identical_native_recording_bytes_after_gzip": true
+        },
+        {
+          "seed": 52,
+          "condition": "win",
+          "prior_archive_member": "downloads/recordings/win-52.jsonl.gz",
+          "uncompressed_prior_sha256": "843196bc4be4ca16e213142cdccccc8f2e7154788ddc7bc618198e1bb4f9822c",
+          "uncompressed_current_sha256": "843196bc4be4ca16e213142cdccccc8f2e7154788ddc7bc618198e1bb4f9822c",
+          "current_compressed_sha256": "5612f9b4977d2d2a5ae9ee0cd69fba3015b904c6460b1ef85961aec3bf4723c3",
+          "identical_native_recording_bytes_after_gzip": true
+        }
+      ],
+      "every_solver_tick_audit": [
+        {
+          "solver_ticks": 40888,
+          "motion_ticks": 40852,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.88817183995877,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002595609306796,
+            1.9001244440394096,
+            0.0075630332529389045,
+            1.9002523394966946,
+            1.432702807198757,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.04904300685719326
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 51,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 170.21666666666667,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "win"
+        },
+        {
+          "solver_ticks": 36177,
+          "motion_ticks": 36141,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.45851233873448,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002595609306796,
+            1.9001244440394096,
+            0.0075630332529389045,
+            1.9002523394966946,
+            1.432702807198757,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 51,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 150.5875,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose"
+        },
+        {
+          "solver_ticks": 40604,
+          "motion_ticks": 40568,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.479372646101,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002595609306796,
+            1.9001244440394096,
+            0.0075630332529389045,
+            1.9002523394966946,
+            1.432702807198757,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.04904310131300304
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 51,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 169.03333333333333,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose_rule_off"
+        },
+        {
+          "solver_ticks": 8056,
+          "motion_ticks": 8020,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.32084674448025,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002787744810714,
+            1.900113089238985,
+            0.003077455880546555,
+            1.9002384789884552,
+            0.7365250048250348,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.04752918155036939,
+            0.047933929073442155
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 51,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 33.416666666666664,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "shortcut"
+        },
+        {
+          "solver_ticks": 39564,
+          "motion_ticks": 39528,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            79.02904440193974,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002653457485483,
+            1.9001251423400265,
+            0.007000354137406606,
+            1.9003064823096854,
+            1.4376860409003636,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 52,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 164.7,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "win"
+        },
+        {
+          "solver_ticks": 34847,
+          "motion_ticks": 34811,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.30685239626386,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002653457485483,
+            1.9001251423400265,
+            0.007000354137406606,
+            1.9003064823096854,
+            1.4376860409003636,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 52,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 145.04583333333332,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose"
+        },
+        {
+          "solver_ticks": 39284,
+          "motion_ticks": 39248,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.68425260833727,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002653457485483,
+            1.9001251423400265,
+            0.007000354137406606,
+            1.9003064823096854,
+            1.4376860409003636,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 52,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 163.53333333333333,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose_rule_off"
+        },
+        {
+          "solver_ticks": 8059,
+          "motion_ticks": 8023,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.32165272754607,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002769412142848,
+            1.9001222677232594,
+            0.003170244581327342,
+            1.9002419525476633,
+            0.7290959720974115,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.04754810190524986,
+            0.04796770277886371
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 52,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 33.42916666666667,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "shortcut"
+        }
+      ],
+      "prior_recordings_archive_sha256": "118075ea2684bf4a8d0332d6129e7f15ca0bf3b89c8c3420c7f6211f9f19c3f8"
+    },
+    {
+      "model": "factorio-belt-budget",
+      "current_code": "efe81e7238",
+      "prior_code": "7a58f43c13",
+      "span": "53-54",
+      "official_8_trial_rows": [
+        {
+          "seed": 53,
+          "condition": "lose",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose-53-0.jsonl",
+          "old_trace_sha256": "b1e7acf9d6b4be253d637aab43c0ac39ee5d1d563cd39da238baf311e6170f8a",
+          "current_trace_sha256": "b1e7acf9d6b4be253d637aab43c0ac39ee5d1d563cd39da238baf311e6170f8a",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 53,
+          "condition": "lose_rule_off",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose_rule_off-53-0.jsonl",
+          "old_trace_sha256": "19a132846c5fcc94270a2976bd0885322196391ea4fb5c7011190abaf68cdbbb",
+          "current_trace_sha256": "19a132846c5fcc94270a2976bd0885322196391ea4fb5c7011190abaf68cdbbb",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 53,
+          "condition": "shortcut",
+          "trial": 0,
+          "official_trace_ref": "results/traces/shortcut-53-0.jsonl",
+          "old_trace_sha256": "db1bb7d26364e6abf3aa358889955830457f351748ddae6ecd7d177f780717d1",
+          "current_trace_sha256": "db1bb7d26364e6abf3aa358889955830457f351748ddae6ecd7d177f780717d1",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 53,
+          "condition": "win",
+          "trial": 0,
+          "official_trace_ref": "results/traces/win-53-0.jsonl",
+          "old_trace_sha256": "bbac03fcd3dc8df670e9b647e9381c42db8c1dca28c69aad8e350ebd6c0ff171",
+          "current_trace_sha256": "bbac03fcd3dc8df670e9b647e9381c42db8c1dca28c69aad8e350ebd6c0ff171",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 54,
+          "condition": "lose",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose-54-0.jsonl",
+          "old_trace_sha256": "7f2e4cb199b25b58a269ea33bf12122b544a541be0c416d2fdd8ca8bf32024ec",
+          "current_trace_sha256": "7f2e4cb199b25b58a269ea33bf12122b544a541be0c416d2fdd8ca8bf32024ec",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 54,
+          "condition": "lose_rule_off",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose_rule_off-54-0.jsonl",
+          "old_trace_sha256": "0be376ca17ab675d9e294e558dd9f0a4df6ec305d1fc40ab30e101aa3aadec81",
+          "current_trace_sha256": "0be376ca17ab675d9e294e558dd9f0a4df6ec305d1fc40ab30e101aa3aadec81",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 54,
+          "condition": "shortcut",
+          "trial": 0,
+          "official_trace_ref": "results/traces/shortcut-54-0.jsonl",
+          "old_trace_sha256": "c1c62d1726bbd51eb1e3eff9ea3bb0787badf7d75cee7f7a13a2e6c4eeb2a79a",
+          "current_trace_sha256": "c1c62d1726bbd51eb1e3eff9ea3bb0787badf7d75cee7f7a13a2e6c4eeb2a79a",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 54,
+          "condition": "win",
+          "trial": 0,
+          "official_trace_ref": "results/traces/win-54-0.jsonl",
+          "old_trace_sha256": "595b19ffca887f21171afcaeab1a19180f8eecff5b4565c435d8b81d366f543c",
+          "current_trace_sha256": "595b19ffca887f21171afcaeab1a19180f8eecff5b4565c435d8b81d366f543c",
+          "all_nonsource_row_fields_identical": true
+        }
+      ],
+      "raw_gzip_byte_equivalence": [
+        {
+          "seed": 53,
+          "condition": "win",
+          "prior_archive_member": "downloads/recordings/win-53.jsonl.gz",
+          "uncompressed_prior_sha256": "52fc005dbe3cbef27b9ae22089efda2fddd02aeca358268e6fab383aaa395266",
+          "uncompressed_current_sha256": "52fc005dbe3cbef27b9ae22089efda2fddd02aeca358268e6fab383aaa395266",
+          "current_compressed_sha256": "05d559e80879f2da676cac13c429964781b8cb33fd993a1380520155ba5d288a",
+          "identical_native_recording_bytes_after_gzip": true
+        },
+        {
+          "seed": 54,
+          "condition": "win",
+          "prior_archive_member": "downloads/recordings/win-54.jsonl.gz",
+          "uncompressed_prior_sha256": "fad14e3d4116a61edc37f9089739231e0f838d36a457c617101ec968ccfe038f",
+          "uncompressed_current_sha256": "fad14e3d4116a61edc37f9089739231e0f838d36a457c617101ec968ccfe038f",
+          "current_compressed_sha256": "693cbd4bd851e23506a9066726b8b66df9df88e3cc182e60eb87e983ada681ea",
+          "identical_native_recording_bytes_after_gzip": true
+        }
+      ],
+      "every_solver_tick_audit": [
+        {
+          "solver_ticks": 39588,
+          "motion_ticks": 39552,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.95967472535493,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002498100333578,
+            1.900120703955557,
+            0.0072176789769712825,
+            1.9003385128720303,
+            1.5012742682381535,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 53,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 164.8,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "win"
+        },
+        {
+          "solver_ticks": 34887,
+          "motion_ticks": 34851,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.24997944424581,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002498100333578,
+            1.900120703955557,
+            0.0072176789769712825,
+            1.9003385128720303,
+            1.5012742682381535,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 53,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 145.2125,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose"
+        },
+        {
+          "solver_ticks": 39328,
+          "motion_ticks": 39292,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.57960305998559,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002498100333578,
+            1.900120703955557,
+            0.0072176789769712825,
+            1.9003385128720303,
+            1.5012742682381535,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 53,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 163.71666666666667,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose_rule_off"
+        },
+        {
+          "solver_ticks": 8086,
+          "motion_ticks": 8050,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.32331045139625,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002732499828452,
+            1.9001137317245576,
+            0.0031614007483466997,
+            1.900249027134748,
+            0.7288049601369477,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.047541893828430236,
+            0.047957409867066716
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 53,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 33.541666666666664,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "shortcut"
+        },
+        {
+          "solver_ticks": 39560,
+          "motion_ticks": 39524,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.96936753976127,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002477070014647,
+            1.9001159906086575,
+            0.007705158030858261,
+            1.9003297173735298,
+            1.5402952123779066,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 54,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 164.68333333333334,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "win"
+        },
+        {
+          "solver_ticks": 34884,
+          "motion_ticks": 34848,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.39590893715537,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002477659484474,
+            1.9001159906086575,
+            0.007705158030858261,
+            1.9003297173735298,
+            1.5402952123779066,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 54,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 145.2,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose"
+        },
+        {
+          "solver_ticks": 39300,
+          "motion_ticks": 39264,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.68310572846178,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002477659484474,
+            1.9001159906086575,
+            0.007705158030858261,
+            1.9003297173735298,
+            1.5402952123779066,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 54,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 163.6,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose_rule_off"
+        },
+        {
+          "solver_ticks": 8078,
+          "motion_ticks": 8042,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.32357838409021,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002439505806583,
+            1.9001138536518463,
+            0.0037737307112506485,
+            1.9002521950407643,
+            0.7322671123580629,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.0475325386330768,
+            0.04793111533354905
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 54,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 33.50833333333333,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "shortcut"
+        }
+      ],
+      "prior_recordings_archive_sha256": "118075ea2684bf4a8d0332d6129e7f15ca0bf3b89c8c3420c7f6211f9f19c3f8"
+    },
+    {
+      "model": "factorio-belt-budget",
+      "current_code": "efe81e7238",
+      "prior_code": "7a58f43c13",
+      "span": "55-56",
+      "official_8_trial_rows": [
+        {
+          "seed": 55,
+          "condition": "lose",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose-55-0.jsonl",
+          "old_trace_sha256": "1160e60d9113c87b9e71ecdd167ec1a858a16bd2357a4c647b08548bf64cd160",
+          "current_trace_sha256": "1160e60d9113c87b9e71ecdd167ec1a858a16bd2357a4c647b08548bf64cd160",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 55,
+          "condition": "lose_rule_off",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose_rule_off-55-0.jsonl",
+          "old_trace_sha256": "c199e70493978c5bd87e7799b20577689e261194fc2ab8188694fa733b7af03a",
+          "current_trace_sha256": "c199e70493978c5bd87e7799b20577689e261194fc2ab8188694fa733b7af03a",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 55,
+          "condition": "shortcut",
+          "trial": 0,
+          "official_trace_ref": "results/traces/shortcut-55-0.jsonl",
+          "old_trace_sha256": "71ae0dce2e7df0ab63a56004d72a2789689aec3869d60352c4fc0cee68ec3602",
+          "current_trace_sha256": "71ae0dce2e7df0ab63a56004d72a2789689aec3869d60352c4fc0cee68ec3602",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 55,
+          "condition": "win",
+          "trial": 0,
+          "official_trace_ref": "results/traces/win-55-0.jsonl",
+          "old_trace_sha256": "74349f9ad72c0db8cbfac1289c85cac5812150a0f127cdd0b9761746b7e155f3",
+          "current_trace_sha256": "74349f9ad72c0db8cbfac1289c85cac5812150a0f127cdd0b9761746b7e155f3",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 56,
+          "condition": "lose",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose-56-0.jsonl",
+          "old_trace_sha256": "bf972cb1caf1f55b4608787b2fbd533e0b789c04f82a6025041d8b90b71895f0",
+          "current_trace_sha256": "bf972cb1caf1f55b4608787b2fbd533e0b789c04f82a6025041d8b90b71895f0",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 56,
+          "condition": "lose_rule_off",
+          "trial": 0,
+          "official_trace_ref": "results/traces/lose_rule_off-56-0.jsonl",
+          "old_trace_sha256": "0acb9710f15654bb1e18a811bd104d5cdd9b62fa34f510c671de0839083005ac",
+          "current_trace_sha256": "0acb9710f15654bb1e18a811bd104d5cdd9b62fa34f510c671de0839083005ac",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 56,
+          "condition": "shortcut",
+          "trial": 0,
+          "official_trace_ref": "results/traces/shortcut-56-0.jsonl",
+          "old_trace_sha256": "3710be274759e3d0d7d50fcb63d306658ab0fea3c4213f4d94effb77d492afc9",
+          "current_trace_sha256": "3710be274759e3d0d7d50fcb63d306658ab0fea3c4213f4d94effb77d492afc9",
+          "all_nonsource_row_fields_identical": true
+        },
+        {
+          "seed": 56,
+          "condition": "win",
+          "trial": 0,
+          "official_trace_ref": "results/traces/win-56-0.jsonl",
+          "old_trace_sha256": "1d39e9470bcf392e10de38e0cebacc5aae24f34a23db32da8b3bb34f53242e64",
+          "current_trace_sha256": "1d39e9470bcf392e10de38e0cebacc5aae24f34a23db32da8b3bb34f53242e64",
+          "all_nonsource_row_fields_identical": true
+        }
+      ],
+      "raw_gzip_byte_equivalence": [
+        {
+          "seed": 55,
+          "condition": "win",
+          "prior_archive_member": "downloads/recordings/win-55.jsonl.gz",
+          "uncompressed_prior_sha256": "fb5cb4145500833b635aa08a94dc9d08f5e2f353f3128648b412a0a9d8fa9908",
+          "uncompressed_current_sha256": "fb5cb4145500833b635aa08a94dc9d08f5e2f353f3128648b412a0a9d8fa9908",
+          "current_compressed_sha256": "db8c86e73b37ef8bc8dfeee78b87c18f93caf4cc1f5057bda8844eda525028f0",
+          "identical_native_recording_bytes_after_gzip": true
+        },
+        {
+          "seed": 56,
+          "condition": "win",
+          "prior_archive_member": "downloads/recordings/win-56.jsonl.gz",
+          "uncompressed_prior_sha256": "906953542b03b7e46d0182d6fd6b584cb0fbb5d666d842e9cf38d9c1b376144a",
+          "uncompressed_current_sha256": "906953542b03b7e46d0182d6fd6b584cb0fbb5d666d842e9cf38d9c1b376144a",
+          "current_compressed_sha256": "eac4f4e31916f62718d2dc1e61672114359eb1c40e307aa4afb451965a98c77f",
+          "identical_native_recording_bytes_after_gzip": true
+        }
+      ],
+      "every_solver_tick_audit": [
+        {
+          "solver_ticks": 39572,
+          "motion_ticks": 39536,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.89318199302548,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002652078997506,
+            1.9001161280425436,
+            0.007375785934400708,
+            1.9003591092946082,
+            1.4879628880662257,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 55,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 164.73333333333332,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "win"
+        },
+        {
+          "solver_ticks": 34929,
+          "motion_ticks": 34893,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.84348253774174,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002652078997506,
+            1.9001161280425436,
+            0.007375785934400708,
+            1.9003591092946082,
+            1.4879628880662257,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 55,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 145.3875,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose"
+        },
+        {
+          "solver_ticks": 39360,
+          "motion_ticks": 39324,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.84348253774174,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002652078997506,
+            1.9001161280425436,
+            0.007375785934400708,
+            1.9003591092946082,
+            1.4879628880662257,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 55,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 163.85,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose_rule_off"
+        },
+        {
+          "solver_ticks": 8086,
+          "motion_ticks": 8050,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.32689680405785,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002620566532935,
+            1.9001150424471194,
+            0.003328503017905617,
+            1.900267659549702,
+            0.7406814123580334,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.04754617282581138,
+            0.04796493643506904
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 55,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 33.541666666666664,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "shortcut"
+        },
+        {
+          "solver_ticks": 40868,
+          "motion_ticks": 40832,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.91069889275595,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002634560410026,
+            1.9001220459065387,
+            0.007711937404880254,
+            1.9003237852794608,
+            1.4455495065240491,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 56,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 170.13333333333333,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "win"
+        },
+        {
+          "solver_ticks": 36181,
+          "motion_ticks": 36145,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.22795107697326,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.900233056068548,
+            1.9001220459065387,
+            0.007711937404880254,
+            1.9003237852794608,
+            1.4455495065240491,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 56,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 150.60416666666666,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose"
+        },
+        {
+          "solver_ticks": 40608,
+          "motion_ticks": 40572,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            78.82104657110447,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.9002634560410026,
+            1.9001220459065387,
+            0.007711937404880254,
+            1.9003237852794608,
+            1.4455495065240491,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.049,
+            0.049
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 56,
+          "completed": true,
+          "timed_out": false,
+          "ended_sim_s": 169.05,
+          "benchmark_score": 100.0,
+          "source_score": 4,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "lose_rule_off"
+        },
+        {
+          "solver_ticks": 8059,
+          "motion_ticks": 8023,
+          "arm_peak_Nm": [
+            87.0,
+            87.0,
+            77.3226245942619,
+            87.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "arm_peak_rad_s": [
+            1.900247587733718,
+            1.9001135310703876,
+            0.0032980433050198137,
+            1.9002457400574124,
+            0.7346136931974978,
+            2.1,
+            2.1
+          ],
+          "finger_peak_m_s": [
+            0.047510439790772775,
+            0.04789263866913652
+          ],
+          "arm_force_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "arm_speed_overruns": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "finger_speed_overruns": [
+            0,
+            0
+          ],
+          "seed": 56,
+          "completed": false,
+          "timed_out": false,
+          "ended_sim_s": 33.42916666666667,
+          "benchmark_score": 0.0,
+          "source_score": 0,
+          "arm_caps_Nm": [
+            87,
+            87,
+            87,
+            87,
+            12,
+            12,
+            12
+          ],
+          "arm_speed_cap_rad_s": 2.1,
+          "finger_speed_cap_m_s": 0.05,
+          "condition": "shortcut"
+        }
+      ],
+      "prior_recordings_archive_sha256": "118075ea2684bf4a8d0332d6129e7f15ca0bf3b89c8c3420c7f6211f9f19c3f8"
+    }
+  ]
+}

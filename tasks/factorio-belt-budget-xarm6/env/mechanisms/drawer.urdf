@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<robot name="furnace_output_drawer">
+  <link name="fixed_drawer_rail"/>
+  <link name="pull_out_plate_tray">
+    <inertial><mass value="0.18"/><inertia ixx=".00020" iyy=".00020" izz=".00030" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><origin xyz="0 0 .021"/><geometry><box size=".076 .076 .034"/></geometry><material name="tray"><color rgba=".57 .69 .77 1"/></material></visual>
+    <collision><origin xyz="0 0 .021"/><geometry><box size=".076 .076 .034"/></geometry></collision>
+    <visual><origin xyz="-.078 0 .062"/><geometry><cylinder radius=".021" length=".045"/></geometry><material name="handle"><color rgba=".82 .58 .20 1"/></material></visual>
+    <collision><origin xyz="-.078 0 .062"/><geometry><cylinder radius=".021" length=".045"/></geometry></collision>
+    <visual><origin xyz="-.064 0 .041"/><geometry><box size=".026 .04 .018"/></geometry><material name="stem"><color rgba=".50 .54 .57 1"/></material></visual>
+    <collision><origin xyz="-.064 0 .041"/><geometry><box size=".026 .04 .018"/></geometry></collision>
+  </link>
+  <joint name="pull_plate_drawer" type="prismatic">
+    <parent link="fixed_drawer_rail"/><child link="pull_out_plate_tray"/><axis xyz="-1 0 0"/>
+    <limit lower="0" upper=".12" effort="12" velocity=".2"/><dynamics damping=".25" friction=".05"/>
+  </joint>
+</robot>

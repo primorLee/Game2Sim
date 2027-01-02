@@ -1,0 +1,5997 @@
+{
+  "status": "independently verified all 48 current wins; previous immutable footage retained with exact native state equivalence",
+  "wins": [
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 41,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-41-0.jsonl",
+      "evidence": {
+        "model_role": "first",
+        "seed": 41,
+        "official_trace": "results/traces/win-41-0.jsonl",
+        "official_sha256": "e6145fd2af67430ded789e99b0aeebcd7b88942074352ac1adbc7ce0d87d969e",
+        "raw_archive_member": "recordings/win-41.jsonl.gz",
+        "raw_sha256": "dc2c338517dcd63e3b56d86967b547fe06b8b5d9481bda015f15e2d8145aa812",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 247,
+            "raw_t": 12.3,
+            "event_t": 12.3,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11207,
+            "event_travel_m": 0.11207,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.3068
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 581,
+            "raw_t": 28.9667,
+            "event_t": 28.9667,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10634,
+            "event_travel_m": 0.10634,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 15.9413
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.0588
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 689,
+            "raw_t": 34.35,
+            "event_t": 34.35,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01662,
+            "event_travel_m": 0.01662,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 4.3256
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.8392
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.1321
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1046,
+          1333,
+          1439,
+          1768,
+          2053,
+          2159,
+          2486,
+          2611,
+          2803,
+          2928
+        ],
+        "delivery_raw_frame_lines": [
+          3053,
+          3162,
+          3286,
+          3420
+        ],
+        "original_archive_raw_sha256": "dc2c338517dcd63e3b56d86967b547fe06b8b5d9481bda015f15e2d8145aa812"
+      },
+      "task_id": "factorio-belt-budget",
+      "runtime_digest": "efe81e7238",
+      "trace_sha256": "e6145fd2af67430ded789e99b0aeebcd7b88942074352ac1adbc7ce0d87d969e",
+      "original_media_runtime_digest": "7a58f43c13",
+      "native_current_raw_compressed_sha256": "80a801089afafb0952a25b3b3a12cfce1795f6e5fb3394106b2bf569b2274ffc",
+      "native_state_content_sha256_prior_and_current": "801111a562e6ba155e395ab441917a76688db37db81dbf12aa4f1cdaca76db62",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 42,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-42-0.jsonl",
+      "evidence": {
+        "model_role": "first",
+        "seed": 42,
+        "official_trace": "results/traces/win-42-0.jsonl",
+        "official_sha256": "4b218282a0c653b4a449339f76f1f90a073bef13140838862e50465e2f87badb",
+        "raw_archive_member": "recordings/win-42.jsonl.gz",
+        "raw_sha256": "6515ce8327c8aa925a5f4693f7d0f0bba3bd5c986608afbd2ed34b2a952f7400",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 248,
+            "raw_t": 12.3167,
+            "event_t": 12.3167,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11205,
+            "event_travel_m": 0.11205,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.3071
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 486,
+            "raw_t": 24.1833,
+            "event_t": 24.1833,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10676,
+            "event_travel_m": 0.10676,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 15.9879
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.0914
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 586,
+            "raw_t": 29.1167,
+            "event_t": 29.1167,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01676,
+            "event_travel_m": 0.01676,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 4.2935
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.8337
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.1317
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          943,
+          1226,
+          1332,
+          1665,
+          1949,
+          2055,
+          2383,
+          2510,
+          2703,
+          2830
+        ],
+        "delivery_raw_frame_lines": [
+          2955,
+          3064,
+          3188,
+          3323
+        ],
+        "original_archive_raw_sha256": "6515ce8327c8aa925a5f4693f7d0f0bba3bd5c986608afbd2ed34b2a952f7400"
+      },
+      "task_id": "factorio-belt-budget",
+      "runtime_digest": "efe81e7238",
+      "trace_sha256": "4b218282a0c653b4a449339f76f1f90a073bef13140838862e50465e2f87badb",
+      "original_media_runtime_digest": "7a58f43c13",
+      "native_current_raw_compressed_sha256": "c411618761ff1989d389c9df12b43697057f469b40ea8b4aad6171fe41b4e84b",
+      "native_state_content_sha256_prior_and_current": "a37cacd005c696b134c10235b499dc2685c169e25db5492e1e40b35fda4a06b4",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 43,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-43-0.jsonl",
+      "evidence": {
+        "model_role": "first",
+        "seed": 43,
+        "official_trace": "results/traces/win-43-0.jsonl",
+        "official_sha256": "0d27a1e03a25408651ac48bcb7e0a5b415d784c5a97462dea0a6d778af49655e",
+        "raw_archive_member": "recordings/win-43.jsonl.gz",
+        "raw_sha256": "af2547d6a65584f2dfdfdfe91cf6158cda09020228b98b37ba799e11f94c7291",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 248,
+            "raw_t": 12.3333,
+            "event_t": 12.3333,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11205,
+            "event_travel_m": 0.11205,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.7074
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 583,
+            "raw_t": 29.0167,
+            "event_t": 29.0167,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10699,
+            "event_travel_m": 0.10699,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 15.9374
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.0627
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 691,
+            "raw_t": 34.4,
+            "event_t": 34.4,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01676,
+            "event_travel_m": 0.01676,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 4.2935
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.8337
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.1317
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1046,
+          1333,
+          1438,
+          1768,
+          2052,
+          2157,
+          2483,
+          2609,
+          2802,
+          2927
+        ],
+        "delivery_raw_frame_lines": [
+          3052,
+          3162,
+          3286,
+          3421
+        ],
+        "original_archive_raw_sha256": "af2547d6a65584f2dfdfdfe91cf6158cda09020228b98b37ba799e11f94c7291"
+      },
+      "task_id": "factorio-belt-budget",
+      "runtime_digest": "efe81e7238",
+      "trace_sha256": "0d27a1e03a25408651ac48bcb7e0a5b415d784c5a97462dea0a6d778af49655e",
+      "original_media_runtime_digest": "7a58f43c13",
+      "native_current_raw_compressed_sha256": "1a4627c35cfead3f37b16b4e63ca193766ce45ea1b7b2fa6a7a6770490c06ac5",
+      "native_state_content_sha256_prior_and_current": "2f4d439b96f70d10f4a1d27962c4d1eabc695de58a597867589b3ea773eb04f7",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 44,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-44-0.jsonl",
+      "evidence": {
+        "model_role": "first",
+        "seed": 44,
+        "official_trace": "results/traces/win-44-0.jsonl",
+        "official_sha256": "20266913f03e7319823b01ff71136d6cb96ff3f0be761295db16f4c14b03d2ae",
+        "raw_archive_member": "recordings/win-44.jsonl.gz",
+        "raw_sha256": "46c0ca02feb30495ad22d8dfd6fc3304bb74c122eb22bc66bcbac404b134c1a3",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 248,
+            "raw_t": 12.3333,
+            "event_t": 12.3333,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11203,
+            "event_travel_m": 0.11203,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.7078
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 487,
+            "raw_t": 24.2333,
+            "event_t": 24.2333,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10615,
+            "event_travel_m": 0.10615,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 16.0333
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.0304
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 587,
+            "raw_t": 29.1833,
+            "event_t": 29.1833,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.0167,
+            "event_travel_m": 0.0167,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 4.3197
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.8385
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.1324
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          943,
+          1230,
+          1336,
+          1669,
+          1953,
+          2059,
+          2385,
+          2511,
+          2704,
+          2829
+        ],
+        "delivery_raw_frame_lines": [
+          2954,
+          3064,
+          3189,
+          3324
+        ],
+        "original_archive_raw_sha256": "46c0ca02feb30495ad22d8dfd6fc3304bb74c122eb22bc66bcbac404b134c1a3"
+      },
+      "task_id": "factorio-belt-budget",
+      "runtime_digest": "efe81e7238",
+      "trace_sha256": "20266913f03e7319823b01ff71136d6cb96ff3f0be761295db16f4c14b03d2ae",
+      "original_media_runtime_digest": "7a58f43c13",
+      "native_current_raw_compressed_sha256": "cae80b8fc96ce209e45e939de20f1fedf54ec80b9786d3e456f25693730263e5",
+      "native_state_content_sha256_prior_and_current": "224d48e410e259dfc8ebbcf1d76436380c6c7a25f053b8224c429e60e65f0656",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 45,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-45-0.jsonl",
+      "evidence": {
+        "model_role": "first",
+        "seed": 45,
+        "official_trace": "results/traces/win-45-0.jsonl",
+        "official_sha256": "6a08ed23279d6dda9f625c794d8615e0b7ab4f881b243bf4d224183b78e2fc24",
+        "raw_archive_member": "recordings/win-45.jsonl.gz",
+        "raw_sha256": "02f2b0078bd4373b4360693f9689ce900507f05a398a4067155245401f779ab0",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 248,
+            "raw_t": 12.3333,
+            "event_t": 12.3333,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11203,
+            "event_travel_m": 0.11203,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.7078
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 582,
+            "raw_t": 29.0,
+            "event_t": 29.0,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10631,
+            "event_travel_m": 0.10631,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 15.9416
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.0585
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 690,
+            "raw_t": 34.4,
+            "event_t": 34.4,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01662,
+            "event_travel_m": 0.01662,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 4.3256
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.8392
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.1321
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1045,
+          1328,
+          1434,
+          1767,
+          2051,
+          2156,
+          2483,
+          2609,
+          2800,
+          2925
+        ],
+        "delivery_raw_frame_lines": [
+          3050,
+          3159,
+          3284,
+          3418
+        ],
+        "original_archive_raw_sha256": "02f2b0078bd4373b4360693f9689ce900507f05a398a4067155245401f779ab0"
+      },
+      "task_id": "factorio-belt-budget",
+      "runtime_digest": "efe81e7238",
+      "trace_sha256": "6a08ed23279d6dda9f625c794d8615e0b7ab4f881b243bf4d224183b78e2fc24",
+      "original_media_runtime_digest": "7a58f43c13",
+      "native_current_raw_compressed_sha256": "2ffc35dc5ab5ccfdf39baeeef6f93a95d2b8876fa135d36e57a8af2e0f3002a6",
+      "native_state_content_sha256_prior_and_current": "ce2ce25378fac93f64fe85efd7f7f7ea5362b208db803089ee5e68d85967aef3",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 46,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-46-0.jsonl",
+      "evidence": {
+        "model_role": "first",
+        "seed": 46,
+        "official_trace": "results/traces/win-46-0.jsonl",
+        "official_sha256": "c2da8a469de11a03379283ff81198ba7485bfd07f93d2c6fb1ccf2fb8791836a",
+        "raw_archive_member": "recordings/win-46.jsonl.gz",
+        "raw_sha256": "3dff998d557d4d54b7329e60d9c6ad050325c26c0d0c106b9e2795723472ed14",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 248,
+            "raw_t": 12.3333,
+            "event_t": 12.3333,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11203,
+            "event_travel_m": 0.11203,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.7078
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 583,
+            "raw_t": 29.0167,
+            "event_t": 29.0167,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10541,
+            "event_travel_m": 0.10541,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 15.9404
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.0597
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 692,
+            "raw_t": 34.4333,
+            "event_t": 34.4333,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01676,
+            "event_travel_m": 0.01676,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 4.2935
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.8337
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.1317
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1046,
+          1332,
+          1438,
+          1769,
+          2052,
+          2158,
+          2484,
+          2611,
+          2804,
+          2931
+        ],
+        "delivery_raw_frame_lines": [
+          3056,
+          3167,
+          3291,
+          3426
+        ],
+        "original_archive_raw_sha256": "3dff998d557d4d54b7329e60d9c6ad050325c26c0d0c106b9e2795723472ed14"
+      },
+      "task_id": "factorio-belt-budget",
+      "runtime_digest": "efe81e7238",
+      "trace_sha256": "c2da8a469de11a03379283ff81198ba7485bfd07f93d2c6fb1ccf2fb8791836a",
+      "original_media_runtime_digest": "7a58f43c13",
+      "native_current_raw_compressed_sha256": "ddacc8413db8b500242b11c3b27c6eef2b104fd685189765647a690d2d2423fe",
+      "native_state_content_sha256_prior_and_current": "513c7e1f6d32ae7609ab728052cf1c3c8365566d7aa2b913431bf4bce6389386",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 47,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-47-0.jsonl",
+      "evidence": {
+        "model_role": "first",
+        "seed": 47,
+        "official_trace": "results/traces/win-47-0.jsonl",
+        "official_sha256": "2ee59878fa7b501a152712a517729976f159011b4e3909e7597bfc2b0083f669",
+        "raw_archive_member": "recordings/win-47.jsonl.gz",
+        "raw_sha256": "39f49d9d4e9f835f87f5ad8aa92c4385a200f8a560577f33098c79f5ccca7d43",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 248,
+            "raw_t": 12.3333,
+            "event_t": 12.3333,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11203,
+            "event_travel_m": 0.11203,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.7077
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 487,
+            "raw_t": 24.25,
+            "event_t": 24.25,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.1056,
+            "event_travel_m": 0.1056,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 15.9963
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.0938
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 586,
+            "raw_t": 29.1833,
+            "event_t": 29.1833,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01676,
+            "event_travel_m": 0.01676,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 4.2935
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.8337
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.1317
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          942,
+          1229,
+          1335,
+          1666,
+          1949,
+          2055,
+          2380,
+          2505,
+          2697,
+          2824
+        ],
+        "delivery_raw_frame_lines": [
+          2949,
+          3059,
+          3184,
+          3318
+        ],
+        "original_archive_raw_sha256": "39f49d9d4e9f835f87f5ad8aa92c4385a200f8a560577f33098c79f5ccca7d43"
+      },
+      "task_id": "factorio-belt-budget",
+      "runtime_digest": "efe81e7238",
+      "trace_sha256": "2ee59878fa7b501a152712a517729976f159011b4e3909e7597bfc2b0083f669",
+      "original_media_runtime_digest": "7a58f43c13",
+      "native_current_raw_compressed_sha256": "332415ba668201bb1f22552a7daa00f291b2e8481196f31adb6c5d8cdea1a20a",
+      "native_state_content_sha256_prior_and_current": "65c15972876169400d75330a14220cd5a80dedf37c8bed87eddb6bce6ceb3c25",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 48,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-48-0.jsonl",
+      "evidence": {
+        "model_role": "first",
+        "seed": 48,
+        "official_trace": "results/traces/win-48-0.jsonl",
+        "official_sha256": "421c1c72654dc663a041a8b2f9a27a438d1653b8544a52594131552d3f284d71",
+        "raw_archive_member": "recordings/win-48.jsonl.gz",
+        "raw_sha256": "8fbf2733ac8d84c0c6b1fa0ddac150c5daf6ff9ed496c71dd0190d95bebffbdb",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 248,
+            "raw_t": 12.3167,
+            "event_t": 12.3167,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11206,
+            "event_travel_m": 0.11206,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.307
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 486,
+            "raw_t": 24.2,
+            "event_t": 24.2,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.1063,
+            "event_travel_m": 0.1063,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 16.0694
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 15.9438
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 585,
+            "raw_t": 29.1333,
+            "event_t": 29.1333,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01676,
+            "event_travel_m": 0.01676,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 4.2935
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.8337
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.1317
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          941,
+          1226,
+          1332,
+          1663,
+          1946,
+          2052,
+          2379,
+          2506,
+          2699,
+          2826
+        ],
+        "delivery_raw_frame_lines": [
+          2951,
+          3062,
+          3187,
+          3322
+        ],
+        "original_archive_raw_sha256": "8fbf2733ac8d84c0c6b1fa0ddac150c5daf6ff9ed496c71dd0190d95bebffbdb"
+      },
+      "task_id": "factorio-belt-budget",
+      "runtime_digest": "efe81e7238",
+      "trace_sha256": "421c1c72654dc663a041a8b2f9a27a438d1653b8544a52594131552d3f284d71",
+      "original_media_runtime_digest": "7a58f43c13",
+      "native_current_raw_compressed_sha256": "402ba1a8f1f9ef11065c5eefb47a918b5879ffbc1d25cd3585ee08ae835e4538",
+      "native_state_content_sha256_prior_and_current": "f22ae8672db79b6f1cde97e37043badb9399a0b0efcb86db2a4af701b79af09e",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 49,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-49-0.jsonl",
+      "evidence": {
+        "model_role": "first",
+        "seed": 49,
+        "official_trace": "results/traces/win-49-0.jsonl",
+        "official_sha256": "fe8d9abbb72a59d4eacc7135d432ebd18dddc2cae74b53e36c51b8e8bd14a0aa",
+        "raw_archive_member": "recordings/win-49.jsonl.gz",
+        "raw_sha256": "ca3baa643d4d13c054a60b35a4b201221a84c1feaf372480e649263413ef713a",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 248,
+            "raw_t": 12.3333,
+            "event_t": 12.3333,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11202,
+            "event_travel_m": 0.11202,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.7076
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 487,
+            "raw_t": 24.25,
+            "event_t": 24.25,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10741,
+            "event_travel_m": 0.10741,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 16.0748
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 15.933
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 586,
+            "raw_t": 29.2,
+            "event_t": 29.2,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.0168,
+            "event_travel_m": 0.0168,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 4.2615
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.8278
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.1308
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          943,
+          1229,
+          1335,
+          1666,
+          1949,
+          2055,
+          2381,
+          2506,
+          2697,
+          2823
+        ],
+        "delivery_raw_frame_lines": [
+          2949,
+          3059,
+          3184,
+          3319
+        ],
+        "original_archive_raw_sha256": "ca3baa643d4d13c054a60b35a4b201221a84c1feaf372480e649263413ef713a"
+      },
+      "task_id": "factorio-belt-budget",
+      "runtime_digest": "efe81e7238",
+      "trace_sha256": "fe8d9abbb72a59d4eacc7135d432ebd18dddc2cae74b53e36c51b8e8bd14a0aa",
+      "original_media_runtime_digest": "7a58f43c13",
+      "native_current_raw_compressed_sha256": "79b3ce80f55dbd8f275ca9f31697416b83184f0756a4be80adeff1429d9b53d1",
+      "native_state_content_sha256_prior_and_current": "cb8d7c625620eee4f9e54e7e129f8b4cad07c0827d8347d8d34f267aed77c714",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 50,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-50-0.jsonl",
+      "evidence": {
+        "model_role": "first",
+        "seed": 50,
+        "official_trace": "results/traces/win-50-0.jsonl",
+        "official_sha256": "68c260562eaf1d2dd8e63d24bd5fcd5223a740cd261d89cb69f18b6cad6601be",
+        "raw_archive_member": "recordings/win-50.jsonl.gz",
+        "raw_sha256": "9835ff46a58d8a73b21524f2605fdd009cb0cca8e4ae986fdfb5379937cdcaab",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 247,
+            "raw_t": 12.3,
+            "event_t": 12.3,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11207,
+            "event_travel_m": 0.11207,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.3068
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 581,
+            "raw_t": 28.9833,
+            "event_t": 28.9833,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10664,
+            "event_travel_m": 0.10664,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 15.9355
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.0646
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 690,
+            "raw_t": 34.3833,
+            "event_t": 34.3833,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.0168,
+            "event_travel_m": 0.0168,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 4.2615
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.8278
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.1308
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1045,
+          1328,
+          1434,
+          1765,
+          2049,
+          2154,
+          2482,
+          2607,
+          2799,
+          2926
+        ],
+        "delivery_raw_frame_lines": [
+          3051,
+          3160,
+          3283,
+          3418
+        ],
+        "original_archive_raw_sha256": "9835ff46a58d8a73b21524f2605fdd009cb0cca8e4ae986fdfb5379937cdcaab"
+      },
+      "task_id": "factorio-belt-budget",
+      "runtime_digest": "efe81e7238",
+      "trace_sha256": "68c260562eaf1d2dd8e63d24bd5fcd5223a740cd261d89cb69f18b6cad6601be",
+      "original_media_runtime_digest": "7a58f43c13",
+      "native_current_raw_compressed_sha256": "812ba4d61584224dde3b031c2b6c415d4c5f1b68cba73dcd7bd6f53f3cbf3be2",
+      "native_state_content_sha256_prior_and_current": "fc02f893311af2d793f3d963136c5ddf1a193b53fe4423126c14f443864cbbd0",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 51,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-51-0.jsonl",
+      "evidence": {
+        "model_role": "first",
+        "seed": 51,
+        "official_trace": "results/traces/win-51-0.jsonl",
+        "official_sha256": "688d205ed7b4c5a612054f05eaf902f3a88d11b9e7559047bd8e07c289354e44",
+        "raw_archive_member": "recordings/win-51.jsonl.gz",
+        "raw_sha256": "a0801a34b3b91f31110012c2b03d27f72dd2b7baa60ec9991d9a427d5c49b201",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 248,
+            "raw_t": 12.3333,
+            "event_t": 12.3333,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11203,
+            "event_travel_m": 0.11203,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.7078
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 583,
+            "raw_t": 29.0167,
+            "event_t": 29.0167,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10541,
+            "event_travel_m": 0.10541,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 15.9404
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.0597
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 692,
+            "raw_t": 34.4333,
+            "event_t": 34.4333,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01676,
+            "event_travel_m": 0.01676,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 4.2935
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.8337
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.1317
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1048,
+          1334,
+          1440,
+          1772,
+          2057,
+          2161,
+          2488,
+          2614,
+          2805,
+          2930
+        ],
+        "delivery_raw_frame_lines": [
+          3055,
+          3165,
+          3290,
+          3425
+        ],
+        "original_archive_raw_sha256": "a0801a34b3b91f31110012c2b03d27f72dd2b7baa60ec9991d9a427d5c49b201"
+      },
+      "task_id": "factorio-belt-budget",
+      "runtime_digest": "efe81e7238",
+      "trace_sha256": "688d205ed7b4c5a612054f05eaf902f3a88d11b9e7559047bd8e07c289354e44",
+      "original_media_runtime_digest": "7a58f43c13",
+      "native_current_raw_compressed_sha256": "8894975902ad7fafc1bb6d3e30dc15f46a46ba86503013184913dd93eda7c9dd",
+      "native_state_content_sha256_prior_and_current": "a563e23d7c74e6fb6416bf34065a07bfa3965ee622cd6946ba4227dc1daee5a4",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 52,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-52-0.jsonl",
+      "evidence": {
+        "model_role": "first",
+        "seed": 52,
+        "official_trace": "results/traces/win-52-0.jsonl",
+        "official_sha256": "ba499b65d89e1c26332a8dcdf686c7c0d9f16e29897c82ce09e9e76201f3881a",
+        "raw_archive_member": "recordings/win-52.jsonl.gz",
+        "raw_sha256": "0c0037a5afed397c705851301a7aac29f17adcb465c3c2ae011fdc297ba898cc",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 248,
+            "raw_t": 12.3167,
+            "event_t": 12.3167,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11206,
+            "event_travel_m": 0.11206,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.3069
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 487,
+            "raw_t": 24.2167,
+            "event_t": 24.2167,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10896,
+            "event_travel_m": 0.10896,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 15.9736
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.0234
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 586,
+            "raw_t": 29.1333,
+            "event_t": 29.1333,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01662,
+            "event_travel_m": 0.01662,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 4.3256
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.8392
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.1321
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          942,
+          1228,
+          1334,
+          1665,
+          1948,
+          2054,
+          2379,
+          2505,
+          2698,
+          2823
+        ],
+        "delivery_raw_frame_lines": [
+          2948,
+          3057,
+          3182,
+          3316
+        ],
+        "original_archive_raw_sha256": "0c0037a5afed397c705851301a7aac29f17adcb465c3c2ae011fdc297ba898cc"
+      },
+      "task_id": "factorio-belt-budget",
+      "runtime_digest": "efe81e7238",
+      "trace_sha256": "ba499b65d89e1c26332a8dcdf686c7c0d9f16e29897c82ce09e9e76201f3881a",
+      "original_media_runtime_digest": "7a58f43c13",
+      "native_current_raw_compressed_sha256": "5612f9b4977d2d2a5ae9ee0cd69fba3015b904c6460b1ef85961aec3bf4723c3",
+      "native_state_content_sha256_prior_and_current": "843196bc4be4ca16e213142cdccccc8f2e7154788ddc7bc618198e1bb4f9822c",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 53,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-53-0.jsonl",
+      "evidence": {
+        "model_role": "first",
+        "seed": 53,
+        "official_trace": "results/traces/win-53-0.jsonl",
+        "official_sha256": "bbac03fcd3dc8df670e9b647e9381c42db8c1dca28c69aad8e350ebd6c0ff171",
+        "raw_archive_member": "recordings/win-53.jsonl.gz",
+        "raw_sha256": "1d66fe78711a3c23834c3cad1de9bd13cb024452e2295651c2d3404acbbbef1f",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 247,
+            "raw_t": 12.2833,
+            "event_t": 12.2833,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11204,
+            "event_travel_m": 0.11204,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4109
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 486,
+            "raw_t": 24.2,
+            "event_t": 24.2,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10963,
+            "event_travel_m": 0.10963,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 15.9648
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.0316
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 585,
+            "raw_t": 29.1167,
+            "event_t": 29.1167,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.0167,
+            "event_travel_m": 0.0167,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 4.3197
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.8385
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.1324
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          943,
+          1230,
+          1335,
+          1665,
+          1950,
+          2056,
+          2383,
+          2508,
+          2699,
+          2825
+        ],
+        "delivery_raw_frame_lines": [
+          2950,
+          3060,
+          3185,
+          3319
+        ],
+        "original_archive_raw_sha256": "1d66fe78711a3c23834c3cad1de9bd13cb024452e2295651c2d3404acbbbef1f"
+      },
+      "task_id": "factorio-belt-budget",
+      "runtime_digest": "efe81e7238",
+      "trace_sha256": "bbac03fcd3dc8df670e9b647e9381c42db8c1dca28c69aad8e350ebd6c0ff171",
+      "original_media_runtime_digest": "7a58f43c13",
+      "native_current_raw_compressed_sha256": "05d559e80879f2da676cac13c429964781b8cb33fd993a1380520155ba5d288a",
+      "native_state_content_sha256_prior_and_current": "52fc005dbe3cbef27b9ae22089efda2fddd02aeca358268e6fab383aaa395266",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 54,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-54-0.jsonl",
+      "evidence": {
+        "model_role": "first",
+        "seed": 54,
+        "official_trace": "results/traces/win-54-0.jsonl",
+        "official_sha256": "595b19ffca887f21171afcaeab1a19180f8eecff5b4565c435d8b81d366f543c",
+        "raw_archive_member": "recordings/win-54.jsonl.gz",
+        "raw_sha256": "56cb09362606a9cb04711f198bf74370e3c17bf66ed63e8916bc7d264360ee84",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 247,
+            "raw_t": 12.3,
+            "event_t": 12.3,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11207,
+            "event_travel_m": 0.11207,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.3068
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 485,
+            "raw_t": 24.2,
+            "event_t": 24.2,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10896,
+            "event_travel_m": 0.10896,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 15.9736
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.0234
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 584,
+            "raw_t": 29.1167,
+            "event_t": 29.1167,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01662,
+            "event_travel_m": 0.01662,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 4.3256
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.8392
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.1321
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          940,
+          1227,
+          1333,
+          1663,
+          1946,
+          2052,
+          2379,
+          2505,
+          2696,
+          2822
+        ],
+        "delivery_raw_frame_lines": [
+          2947,
+          3057,
+          3182,
+          3316
+        ],
+        "original_archive_raw_sha256": "56cb09362606a9cb04711f198bf74370e3c17bf66ed63e8916bc7d264360ee84"
+      },
+      "task_id": "factorio-belt-budget",
+      "runtime_digest": "efe81e7238",
+      "trace_sha256": "595b19ffca887f21171afcaeab1a19180f8eecff5b4565c435d8b81d366f543c",
+      "original_media_runtime_digest": "7a58f43c13",
+      "native_current_raw_compressed_sha256": "693cbd4bd851e23506a9066726b8b66df9df88e3cc182e60eb87e983ada681ea",
+      "native_state_content_sha256_prior_and_current": "fad14e3d4116a61edc37f9089739231e0f838d36a457c617101ec968ccfe038f",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 55,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-55-0.jsonl",
+      "evidence": {
+        "model_role": "first",
+        "seed": 55,
+        "official_trace": "results/traces/win-55-0.jsonl",
+        "official_sha256": "74349f9ad72c0db8cbfac1289c85cac5812150a0f127cdd0b9761746b7e155f3",
+        "raw_archive_member": "recordings/win-55.jsonl.gz",
+        "raw_sha256": "374999f2fb088941270b3e80c2e6dd56945849e81c7d593c18a8d163baf6656b",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 248,
+            "raw_t": 12.3333,
+            "event_t": 12.3333,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11222,
+            "event_travel_m": 0.11222,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4109
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 488,
+            "raw_t": 24.2667,
+            "event_t": 24.2667,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10805,
+            "event_travel_m": 0.10805,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 16.0525
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 15.9527
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 587,
+            "raw_t": 29.2,
+            "event_t": 29.2,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.0168,
+            "event_travel_m": 0.0168,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 4.2615
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.8278
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.1308
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          944,
+          1231,
+          1337,
+          1666,
+          1948,
+          2054,
+          2381,
+          2504,
+          2696,
+          2819
+        ],
+        "delivery_raw_frame_lines": [
+          2944,
+          3053,
+          3178,
+          3313
+        ],
+        "original_archive_raw_sha256": "374999f2fb088941270b3e80c2e6dd56945849e81c7d593c18a8d163baf6656b"
+      },
+      "task_id": "factorio-belt-budget",
+      "runtime_digest": "efe81e7238",
+      "trace_sha256": "74349f9ad72c0db8cbfac1289c85cac5812150a0f127cdd0b9761746b7e155f3",
+      "original_media_runtime_digest": "7a58f43c13",
+      "native_current_raw_compressed_sha256": "db8c86e73b37ef8bc8dfeee78b87c18f93caf4cc1f5057bda8844eda525028f0",
+      "native_state_content_sha256_prior_and_current": "fb5cb4145500833b635aa08a94dc9d08f5e2f353f3128648b412a0a9d8fa9908",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 56,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-56-0.jsonl",
+      "evidence": {
+        "model_role": "first",
+        "seed": 56,
+        "official_trace": "results/traces/win-56-0.jsonl",
+        "official_sha256": "1d39e9470bcf392e10de38e0cebacc5aae24f34a23db32da8b3bb34f53242e64",
+        "raw_archive_member": "recordings/win-56.jsonl.gz",
+        "raw_sha256": "8b516c019a7216b840261d8cd4806e736c85f44856e7aabe57504e13e3949351",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 248,
+            "raw_t": 12.3167,
+            "event_t": 12.3167,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11205,
+            "event_travel_m": 0.11205,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.7076
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 582,
+            "raw_t": 28.9833,
+            "event_t": 28.9833,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10635,
+            "event_travel_m": 0.10635,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 15.9414
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.0587
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 691,
+            "raw_t": 34.3667,
+            "event_t": 34.3667,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01662,
+            "event_travel_m": 0.01662,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 4.3256
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.8392
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 0.1321
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1047,
+          1335,
+          1441,
+          1774,
+          2058,
+          2164,
+          2491,
+          2617,
+          2808,
+          2934
+        ],
+        "delivery_raw_frame_lines": [
+          3059,
+          3169,
+          3293,
+          3428
+        ],
+        "original_archive_raw_sha256": "8b516c019a7216b840261d8cd4806e736c85f44856e7aabe57504e13e3949351"
+      },
+      "task_id": "factorio-belt-budget",
+      "runtime_digest": "efe81e7238",
+      "trace_sha256": "1d39e9470bcf392e10de38e0cebacc5aae24f34a23db32da8b3bb34f53242e64",
+      "original_media_runtime_digest": "7a58f43c13",
+      "native_current_raw_compressed_sha256": "eac4f4e31916f62718d2dc1e61672114359eb1c40e307aa4afb451965a98c77f",
+      "native_state_content_sha256_prior_and_current": "906953542b03b7e46d0182d6fd6b584cb0fbb5d666d842e9cf38d9c1b376144a",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 41,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-41-0.jsonl",
+      "evidence": {
+        "model_role": "second",
+        "seed": 41,
+        "official_trace": "results/traces/win-41-0.jsonl",
+        "official_sha256": "3d308a2257a446d3464fe2098d57085c6c1c5c9e18ec4fa1890d0709f2c9c5bd",
+        "raw_archive_member": "recordings/win-41.jsonl.gz",
+        "raw_sha256": "4cc0bbe010d73cd490820e7bb3593aa0b4390ccdf2324609c40205ae3c7ae649",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 290,
+            "raw_t": 14.4167,
+            "event_t": 14.4167,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11212,
+            "event_travel_m": 0.11212,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 8,
+                "normal_force_N": 0.3693
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 731,
+            "raw_t": 36.4333,
+            "event_t": 36.4333,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.12004,
+            "event_travel_m": 0.12004,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 2.3957
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 0.0516
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1033,
+            "raw_t": 51.5,
+            "event_t": 51.5,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01523,
+            "event_travel_m": 0.01523,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 25.6138
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 23.1197
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 19.9768
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.3409
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.0454
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.7241
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9942
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9683
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1402,
+          1716,
+          1842,
+          2177,
+          2490,
+          2614,
+          2947,
+          3093,
+          3290,
+          3435
+        ],
+        "delivery_raw_frame_lines": [
+          3566,
+          3677,
+          3810,
+          3943
+        ],
+        "original_archive_raw_sha256": "4cc0bbe010d73cd490820e7bb3593aa0b4390ccdf2324609c40205ae3c7ae649"
+      },
+      "task_id": "factorio-belt-budget-xarm6",
+      "runtime_digest": "fced35adc9",
+      "trace_sha256": "3d308a2257a446d3464fe2098d57085c6c1c5c9e18ec4fa1890d0709f2c9c5bd",
+      "original_media_runtime_digest": "c6602d7598",
+      "native_current_raw_compressed_sha256": "8a0d08a5da52b2bbc33385ff4d41cd807f8c4be75e7481ba8250dd91a0fd78d2",
+      "native_state_content_sha256_prior_and_current": "3b9aba3414e39e207e42583bb9b9c7036afdb808ec3a57882f06ed886efa06a7",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-xarm6/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 42,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-42-0.jsonl",
+      "evidence": {
+        "model_role": "second",
+        "seed": 42,
+        "official_trace": "results/traces/win-42-0.jsonl",
+        "official_sha256": "0411795cc621fa149156c4db2e355f94200ca6285313eb2d7bd8f10e48615828",
+        "raw_archive_member": "recordings/win-42.jsonl.gz",
+        "raw_sha256": "9bbd8053617ca3c270aedf2f9d03ee33ede3975bdb4f28fee0a42d059b9422c4",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 288,
+            "raw_t": 14.35,
+            "event_t": 14.35,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.1121,
+            "event_travel_m": 0.1121,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 8,
+                "normal_force_N": 0.3688
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 728,
+            "raw_t": 36.3333,
+            "event_t": 36.3333,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.12001,
+            "event_travel_m": 0.12001,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 3.3823
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 3.1594
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1030,
+            "raw_t": 51.3833,
+            "event_t": 51.3833,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01523,
+            "event_travel_m": 0.01523,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 25.6138
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 23.1197
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 19.9767
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.3409
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.0453
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.724
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9941
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9683
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1399,
+          1711,
+          1836,
+          2172,
+          2484,
+          2609,
+          2939,
+          3074,
+          3272,
+          3416
+        ],
+        "delivery_raw_frame_lines": [
+          3545,
+          3657,
+          3791,
+          3925
+        ],
+        "original_archive_raw_sha256": "9bbd8053617ca3c270aedf2f9d03ee33ede3975bdb4f28fee0a42d059b9422c4"
+      },
+      "task_id": "factorio-belt-budget-xarm6",
+      "runtime_digest": "fced35adc9",
+      "trace_sha256": "0411795cc621fa149156c4db2e355f94200ca6285313eb2d7bd8f10e48615828",
+      "original_media_runtime_digest": "c6602d7598",
+      "native_current_raw_compressed_sha256": "5d71c53759c63cad1c249d061f573e87530bd02fd1942a981719477948a97153",
+      "native_state_content_sha256_prior_and_current": "fd47346c51af2555f705e74c5bf702cff628bda2fc65cb680490ba6465ff725e",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-xarm6/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 43,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-43-0.jsonl",
+      "evidence": {
+        "model_role": "second",
+        "seed": 43,
+        "official_trace": "results/traces/win-43-0.jsonl",
+        "official_sha256": "45152340b5351d4c0cec255873f1b7e4f131b775851e00173944ddf5402ae0c6",
+        "raw_archive_member": "recordings/win-43.jsonl.gz",
+        "raw_sha256": "e972acfd2821946e9dddbbadabd3595d7b9525430bd011e2f70d823871ca3f9a",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 292,
+            "raw_t": 14.55,
+            "event_t": 14.55,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11215,
+            "event_travel_m": 0.11215,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 8,
+                "normal_force_N": 0.3702
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 733,
+            "raw_t": 36.6,
+            "event_t": 36.6,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.12001,
+            "event_travel_m": 0.12001,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 3.4446
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 3.2427
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1035,
+            "raw_t": 51.6667,
+            "event_t": 51.6667,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01523,
+            "event_travel_m": 0.01523,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 25.6138
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 23.1197
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 19.9767
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.3409
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.0453
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.724
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9941
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9683
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1404,
+          1720,
+          1845,
+          2180,
+          2493,
+          2620,
+          2950,
+          3085,
+          3283,
+          3428
+        ],
+        "delivery_raw_frame_lines": [
+          3558,
+          3670,
+          3803,
+          3937
+        ],
+        "original_archive_raw_sha256": "e972acfd2821946e9dddbbadabd3595d7b9525430bd011e2f70d823871ca3f9a"
+      },
+      "task_id": "factorio-belt-budget-xarm6",
+      "runtime_digest": "fced35adc9",
+      "trace_sha256": "45152340b5351d4c0cec255873f1b7e4f131b775851e00173944ddf5402ae0c6",
+      "original_media_runtime_digest": "c6602d7598",
+      "native_current_raw_compressed_sha256": "5ba9b877b8a3c82f2919247281e7ae55bfc7d12ca03f70fda18fd4388a214f15",
+      "native_state_content_sha256_prior_and_current": "4074e3ec028c61fccb12d1f9c07b2c94a6cd84b5615af5d9faa60da1331daef8",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-xarm6/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 44,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-44-0.jsonl",
+      "evidence": {
+        "model_role": "second",
+        "seed": 44,
+        "official_trace": "results/traces/win-44-0.jsonl",
+        "official_sha256": "520722eb7e9aec67b1bde55da5ee6a135990ce16b6e21430b20910b2b6898361",
+        "raw_archive_member": "recordings/win-44.jsonl.gz",
+        "raw_sha256": "c316b0745ba1c7fb533eeb70087272a165a4d4beb741f1a8d4dd4944e5fc4fdb",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 292,
+            "raw_t": 14.5167,
+            "event_t": 14.5167,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11214,
+            "event_travel_m": 0.11214,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 8,
+                "normal_force_N": 0.3699
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 732,
+            "raw_t": 36.5,
+            "event_t": 36.5,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.12003,
+            "event_travel_m": 0.12003,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 2.2724
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 0.1813
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1033,
+            "raw_t": 51.5333,
+            "event_t": 51.5333,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01501,
+            "event_travel_m": 0.01501,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 26.7738
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 24.453
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 21.4104
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 17.7658
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9161
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 27.5203
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 27.8356
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 27.9498
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1402,
+          1715,
+          1841,
+          2177,
+          2490,
+          2616,
+          2947,
+          3091,
+          3289,
+          3433
+        ],
+        "delivery_raw_frame_lines": [
+          3562,
+          3674,
+          3807,
+          3942
+        ],
+        "original_archive_raw_sha256": "c316b0745ba1c7fb533eeb70087272a165a4d4beb741f1a8d4dd4944e5fc4fdb"
+      },
+      "task_id": "factorio-belt-budget-xarm6",
+      "runtime_digest": "fced35adc9",
+      "trace_sha256": "520722eb7e9aec67b1bde55da5ee6a135990ce16b6e21430b20910b2b6898361",
+      "original_media_runtime_digest": "c6602d7598",
+      "native_current_raw_compressed_sha256": "9b1f2a20efccb6fd7efb2b89e2050eee50e89b8e2a682a9ec5c3cd71949b270d",
+      "native_state_content_sha256_prior_and_current": "dc880137326f111a86c0c1cc36bd5a0c36ded88fef143bf55c099814201bf2da",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-xarm6/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 45,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-45-0.jsonl",
+      "evidence": {
+        "model_role": "second",
+        "seed": 45,
+        "official_trace": "results/traces/win-45-0.jsonl",
+        "official_sha256": "ca5a747f47bc22ec21424349ae70f2c8703909368ec09aef76d3b87218f120ba",
+        "raw_archive_member": "recordings/win-45.jsonl.gz",
+        "raw_sha256": "5e841ef3d136fafb23aa70c2572ccb5df571e122f0f81e02c3cd1ca77aa07366",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 291,
+            "raw_t": 14.4833,
+            "event_t": 14.4833,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11214,
+            "event_travel_m": 0.11214,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 8,
+                "normal_force_N": 0.3698
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 732,
+            "raw_t": 36.4833,
+            "event_t": 36.4833,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.12001,
+            "event_travel_m": 0.12001,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 3.4205
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 3.2103
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1035,
+            "raw_t": 51.5667,
+            "event_t": 51.5667,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01523,
+            "event_travel_m": 0.01523,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 25.6138
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 23.1197
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 19.9768
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.3409
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.0454
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.7241
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9942
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9683
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1403,
+          1715,
+          1840,
+          2176,
+          2489,
+          2605,
+          2935,
+          3072,
+          3271,
+          3418
+        ],
+        "delivery_raw_frame_lines": [
+          3548,
+          3660,
+          3794,
+          3927
+        ],
+        "original_archive_raw_sha256": "5e841ef3d136fafb23aa70c2572ccb5df571e122f0f81e02c3cd1ca77aa07366"
+      },
+      "task_id": "factorio-belt-budget-xarm6",
+      "runtime_digest": "fced35adc9",
+      "trace_sha256": "ca5a747f47bc22ec21424349ae70f2c8703909368ec09aef76d3b87218f120ba",
+      "original_media_runtime_digest": "c6602d7598",
+      "native_current_raw_compressed_sha256": "542cb5ec0ee513c079f31b138d655563cac83c9867030c37204fede10a095bf9",
+      "native_state_content_sha256_prior_and_current": "d39d400726313d19c3757b19a5edb9319cbca7bf15af35461628a053d0b1c0cf",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-xarm6/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 46,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-46-0.jsonl",
+      "evidence": {
+        "model_role": "second",
+        "seed": 46,
+        "official_trace": "results/traces/win-46-0.jsonl",
+        "official_sha256": "70c60392f3a69f2fbaa6aa2af4d19f9e0b0f67e22fcc7e07f54a1d88091fa6e1",
+        "raw_archive_member": "recordings/win-46.jsonl.gz",
+        "raw_sha256": "d094b410cb39e31781751f6f5b1f944a00462faf107e09be73b0edd350af771b",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 292,
+            "raw_t": 14.5167,
+            "event_t": 14.5167,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11214,
+            "event_travel_m": 0.11214,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 8,
+                "normal_force_N": 0.3699
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 732,
+            "raw_t": 36.5,
+            "event_t": 36.5,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.12001,
+            "event_travel_m": 0.12001,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 2.451
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 2.2427
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1035,
+            "raw_t": 51.6167,
+            "event_t": 51.6167,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01501,
+            "event_travel_m": 0.01501,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 26.7737
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 24.453
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 21.4103
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 17.7657
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.916
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 27.5202
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 27.8355
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 27.9498
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1403,
+          1718,
+          1845,
+          2180,
+          2492,
+          2618,
+          2948,
+          3083,
+          3282,
+          3428
+        ],
+        "delivery_raw_frame_lines": [
+          3557,
+          3670,
+          3803,
+          3937
+        ],
+        "original_archive_raw_sha256": "d094b410cb39e31781751f6f5b1f944a00462faf107e09be73b0edd350af771b"
+      },
+      "task_id": "factorio-belt-budget-xarm6",
+      "runtime_digest": "fced35adc9",
+      "trace_sha256": "70c60392f3a69f2fbaa6aa2af4d19f9e0b0f67e22fcc7e07f54a1d88091fa6e1",
+      "original_media_runtime_digest": "c6602d7598",
+      "native_current_raw_compressed_sha256": "94a57d39775c826eda3824a41cc6ef23451a0364f98f4682b4d52a9770e8c07e",
+      "native_state_content_sha256_prior_and_current": "bfccc98d8af406c09e7fbbc11addfa489f46891f3b6bc2b2c946a92339b6b9c8",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-xarm6/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 47,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-47-0.jsonl",
+      "evidence": {
+        "model_role": "second",
+        "seed": 47,
+        "official_trace": "results/traces/win-47-0.jsonl",
+        "official_sha256": "d6004e8c29cbe61cb90726b45bc049fa1f5f2d187f7b615da8f6b585015882a3",
+        "raw_archive_member": "recordings/win-47.jsonl.gz",
+        "raw_sha256": "3c13139e78b8581ee75655eea78ee65a134a36599865564b86d2f63279c4876b",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 291,
+            "raw_t": 14.4667,
+            "event_t": 14.4667,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11213,
+            "event_travel_m": 0.11213,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 8,
+                "normal_force_N": 0.3697
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 732,
+            "raw_t": 36.4833,
+            "event_t": 36.4833,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.12001,
+            "event_travel_m": 0.12001,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 3.337
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 3.1319
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1033,
+            "raw_t": 51.4833,
+            "event_t": 51.4833,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01523,
+            "event_travel_m": 0.01523,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 25.6138
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 23.1197
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 19.9767
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.3409
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.0453
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.724
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9941
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9683
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1402,
+          1718,
+          1845,
+          2181,
+          2493,
+          2610,
+          2941,
+          3087,
+          3287,
+          3434
+        ],
+        "delivery_raw_frame_lines": [
+          3562,
+          3674,
+          3807,
+          3941
+        ],
+        "original_archive_raw_sha256": "3c13139e78b8581ee75655eea78ee65a134a36599865564b86d2f63279c4876b"
+      },
+      "task_id": "factorio-belt-budget-xarm6",
+      "runtime_digest": "fced35adc9",
+      "trace_sha256": "d6004e8c29cbe61cb90726b45bc049fa1f5f2d187f7b615da8f6b585015882a3",
+      "original_media_runtime_digest": "c6602d7598",
+      "native_current_raw_compressed_sha256": "89330d397412b923883bc52107ac953a8d7c474c8a43f1e58d5055dce0101339",
+      "native_state_content_sha256_prior_and_current": "59604ac09adad5af1987e0b1622e69994cded07a7b8e12aae92b2265f786ffe8",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-xarm6/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 48,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-48-0.jsonl",
+      "evidence": {
+        "model_role": "second",
+        "seed": 48,
+        "official_trace": "results/traces/win-48-0.jsonl",
+        "official_sha256": "6dfe4bc5201e8f23c4f4af9fa224801791473855250d8620d083f5610d0705af",
+        "raw_archive_member": "recordings/win-48.jsonl.gz",
+        "raw_sha256": "ad5d12b9c4de66ab81179b338811e6284cfed5d4c054648f9fda2778ca7744f3",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 289,
+            "raw_t": 14.3667,
+            "event_t": 14.3667,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.1121,
+            "event_travel_m": 0.1121,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 8,
+                "normal_force_N": 0.369
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 730,
+            "raw_t": 36.3833,
+            "event_t": 36.3833,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.12002,
+            "event_travel_m": 0.12002,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 2.9927
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 2.6384
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1036,
+            "raw_t": 51.65,
+            "event_t": 51.65,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01523,
+            "event_travel_m": 0.01523,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 25.6138
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 23.1197
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 19.9768
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.3409
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.0454
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.7241
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9942
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9683
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1404,
+          1718,
+          1844,
+          2180,
+          2491,
+          2617,
+          2949,
+          3086,
+          3286,
+          3432
+        ],
+        "delivery_raw_frame_lines": [
+          3561,
+          3674,
+          3808,
+          3942
+        ],
+        "original_archive_raw_sha256": "ad5d12b9c4de66ab81179b338811e6284cfed5d4c054648f9fda2778ca7744f3"
+      },
+      "task_id": "factorio-belt-budget-xarm6",
+      "runtime_digest": "fced35adc9",
+      "trace_sha256": "6dfe4bc5201e8f23c4f4af9fa224801791473855250d8620d083f5610d0705af",
+      "original_media_runtime_digest": "c6602d7598",
+      "native_current_raw_compressed_sha256": "87978a93fcde042b414d5232ef8349571663018810263360c5959107e34e7c78",
+      "native_state_content_sha256_prior_and_current": "b4ed638bd5e523fe6fffb4633e250b32e47c3211f1aac8df5beaa13f5d0fd064",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-xarm6/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 49,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-49-0.jsonl",
+      "evidence": {
+        "model_role": "second",
+        "seed": 49,
+        "official_trace": "results/traces/win-49-0.jsonl",
+        "official_sha256": "f746358c402ca104bb943934ce32842490c72ddb5806bd0ead263914a1aeea05",
+        "raw_archive_member": "recordings/win-49.jsonl.gz",
+        "raw_sha256": "902368d00bd15008abf7150fdae6af34d8a5298084e034c6d3a6708a326e65fa",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 290,
+            "raw_t": 14.45,
+            "event_t": 14.45,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11213,
+            "event_travel_m": 0.11213,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 8,
+                "normal_force_N": 0.3696
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 731,
+            "raw_t": 36.4667,
+            "event_t": 36.4667,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.12001,
+            "event_travel_m": 0.12001,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 3.0711
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 2.8622
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1032,
+            "raw_t": 51.4667,
+            "event_t": 51.4667,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01523,
+            "event_travel_m": 0.01523,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 25.6138
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 23.1197
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 19.9767
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.3409
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.0453
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.724
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9941
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9683
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1401,
+          1717,
+          1842,
+          2176,
+          2488,
+          2613,
+          2942,
+          3078,
+          3275,
+          3421
+        ],
+        "delivery_raw_frame_lines": [
+          3550,
+          3662,
+          3795,
+          3930
+        ],
+        "original_archive_raw_sha256": "902368d00bd15008abf7150fdae6af34d8a5298084e034c6d3a6708a326e65fa"
+      },
+      "task_id": "factorio-belt-budget-xarm6",
+      "runtime_digest": "fced35adc9",
+      "trace_sha256": "f746358c402ca104bb943934ce32842490c72ddb5806bd0ead263914a1aeea05",
+      "original_media_runtime_digest": "c6602d7598",
+      "native_current_raw_compressed_sha256": "3bfb33061f9d3a1e02d6ed0cd58fdea538e89c48bcaf797e56873a3c0aed3934",
+      "native_state_content_sha256_prior_and_current": "ee670804db363b645a9bba9a9174abd6cc0dd3a4865ec96d746ced424d0b1e0e",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-xarm6/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 50,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-50-0.jsonl",
+      "evidence": {
+        "model_role": "second",
+        "seed": 50,
+        "official_trace": "results/traces/win-50-0.jsonl",
+        "official_sha256": "d0fd555e071b85f0313a4a51de2c81bc2e4f9cb7746ae8af7116c0838bc9a763",
+        "raw_archive_member": "recordings/win-50.jsonl.gz",
+        "raw_sha256": "d8fbfb420411da6709c7f601538a7e3c8cae9a27b86b22b12698e0be6243c5f1",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 290,
+            "raw_t": 14.4167,
+            "event_t": 14.4167,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11212,
+            "event_travel_m": 0.11212,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 8,
+                "normal_force_N": 0.3693
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 729,
+            "raw_t": 36.35,
+            "event_t": 36.35,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.12003,
+            "event_travel_m": 0.12003,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 3.0348
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 2.7623
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1032,
+            "raw_t": 51.5,
+            "event_t": 51.5,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01523,
+            "event_travel_m": 0.01523,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 25.6138
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 23.1197
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 19.9768
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.3409
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.0454
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.7241
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9942
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9683
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1399,
+          1711,
+          1838,
+          2173,
+          2486,
+          2601,
+          2931,
+          3067,
+          3264,
+          3410
+        ],
+        "delivery_raw_frame_lines": [
+          3539,
+          3651,
+          3783,
+          3918
+        ],
+        "original_archive_raw_sha256": "d8fbfb420411da6709c7f601538a7e3c8cae9a27b86b22b12698e0be6243c5f1"
+      },
+      "task_id": "factorio-belt-budget-xarm6",
+      "runtime_digest": "fced35adc9",
+      "trace_sha256": "d0fd555e071b85f0313a4a51de2c81bc2e4f9cb7746ae8af7116c0838bc9a763",
+      "original_media_runtime_digest": "c6602d7598",
+      "native_current_raw_compressed_sha256": "907ea83680ff7068c545e73c8ab25fb809ab9fc10739c98ef6cfd9b9ca183c2e",
+      "native_state_content_sha256_prior_and_current": "4e480e88a2ee206061f54255f0a5114a0bd54686baaea5499251a3dbad61a175",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-xarm6/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 51,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-51-0.jsonl",
+      "evidence": {
+        "model_role": "second",
+        "seed": 51,
+        "official_trace": "results/traces/win-51-0.jsonl",
+        "official_sha256": "930ba97a303f9f507fb38d3e2578f98a551d6472405939bb3dd794cc173d8ebd",
+        "raw_archive_member": "recordings/win-51.jsonl.gz",
+        "raw_sha256": "e18a56a0d869d3f953d017945a42e0df4a7f9e3c07bf7adea5350f31ff4bc78c",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 291,
+            "raw_t": 14.4833,
+            "event_t": 14.4833,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11214,
+            "event_travel_m": 0.11214,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 8,
+                "normal_force_N": 0.3698
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 732,
+            "raw_t": 36.4667,
+            "event_t": 36.4667,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.12001,
+            "event_travel_m": 0.12001,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 2.8491
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 2.4143
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1035,
+            "raw_t": 51.6,
+            "event_t": 51.6,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01523,
+            "event_travel_m": 0.01523,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 25.6138
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 23.1197
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 19.9768
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.3409
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.0454
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.7241
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9942
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9683
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1404,
+          1719,
+          1844,
+          2178,
+          2489,
+          2614,
+          2946,
+          3083,
+          3281,
+          3426
+        ],
+        "delivery_raw_frame_lines": [
+          3555,
+          3667,
+          3801,
+          3935
+        ],
+        "original_archive_raw_sha256": "e18a56a0d869d3f953d017945a42e0df4a7f9e3c07bf7adea5350f31ff4bc78c"
+      },
+      "task_id": "factorio-belt-budget-xarm6",
+      "runtime_digest": "fced35adc9",
+      "trace_sha256": "930ba97a303f9f507fb38d3e2578f98a551d6472405939bb3dd794cc173d8ebd",
+      "original_media_runtime_digest": "c6602d7598",
+      "native_current_raw_compressed_sha256": "0156a4b25252c0da4f9727cbb223adbf6d48652663d6730ff8d1182289359be4",
+      "native_state_content_sha256_prior_and_current": "4235b857373429c913368726fbfc55e70bbd5bb279fbdc65b08e5411eed3f113",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-xarm6/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 52,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-52-0.jsonl",
+      "evidence": {
+        "model_role": "second",
+        "seed": 52,
+        "official_trace": "results/traces/win-52-0.jsonl",
+        "official_sha256": "9472638af33bce7e156c187f6cf06e8549bc41acf0581c49913c1ef7b99480f8",
+        "raw_archive_member": "recordings/win-52.jsonl.gz",
+        "raw_sha256": "19fac5c27d6cfba14a024377c4163b9ed81444e82f1c7b46f17c392834d3f15a",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 289,
+            "raw_t": 14.3833,
+            "event_t": 14.3833,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11211,
+            "event_travel_m": 0.11211,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 8,
+                "normal_force_N": 0.3691
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 731,
+            "raw_t": 36.4333,
+            "event_t": 36.4333,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.12004,
+            "event_travel_m": 0.12004,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 3.2017
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 2.9858
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1031,
+            "raw_t": 51.3833,
+            "event_t": 51.3833,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01501,
+            "event_travel_m": 0.01501,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 26.7738
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 24.453
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 21.4104
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 17.7658
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9161
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 27.5203
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 27.8356
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 27.9498
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1402,
+          1717,
+          1842,
+          2178,
+          2489,
+          2605,
+          2937,
+          3074,
+          3274,
+          3420
+        ],
+        "delivery_raw_frame_lines": [
+          3549,
+          3661,
+          3794,
+          3927
+        ],
+        "original_archive_raw_sha256": "19fac5c27d6cfba14a024377c4163b9ed81444e82f1c7b46f17c392834d3f15a"
+      },
+      "task_id": "factorio-belt-budget-xarm6",
+      "runtime_digest": "fced35adc9",
+      "trace_sha256": "9472638af33bce7e156c187f6cf06e8549bc41acf0581c49913c1ef7b99480f8",
+      "original_media_runtime_digest": "c6602d7598",
+      "native_current_raw_compressed_sha256": "f535d1b013d73434a4eedd6b43e4034750fa44646784199b270eff2b150abff1",
+      "native_state_content_sha256_prior_and_current": "3fa27b366b84de46d800bb5ec7b368cbbd32e7f8cdd54e1d628b70b193dd8b65",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-xarm6/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 53,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-53-0.jsonl",
+      "evidence": {
+        "model_role": "second",
+        "seed": 53,
+        "official_trace": "results/traces/win-53-0.jsonl",
+        "official_sha256": "e2f024e1634fce4f1c46531b728d69a41363ac7a92c3dec09a83f236840b455d",
+        "raw_archive_member": "recordings/win-53.jsonl.gz",
+        "raw_sha256": "481e55be08b1506fc9d521a338585786dc3e5c3a35b7812d6dbd3b32913a62c5",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 292,
+            "raw_t": 14.5333,
+            "event_t": 14.5333,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11218,
+            "event_travel_m": 0.11218,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 8,
+                "normal_force_N": 0.3712
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 733,
+            "raw_t": 36.55,
+            "event_t": 36.55,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.12001,
+            "event_travel_m": 0.12001,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 3.1103
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 2.9124
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1033,
+            "raw_t": 51.5333,
+            "event_t": 51.5333,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01523,
+            "event_travel_m": 0.01523,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 25.6138
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 23.1197
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 19.9768
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.3409
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.0454
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.7241
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9942
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9683
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1403,
+          1717,
+          1842,
+          2176,
+          2490,
+          2617,
+          2948,
+          3094,
+          3293,
+          3438
+        ],
+        "delivery_raw_frame_lines": [
+          3567,
+          3679,
+          3812,
+          3946
+        ],
+        "original_archive_raw_sha256": "481e55be08b1506fc9d521a338585786dc3e5c3a35b7812d6dbd3b32913a62c5"
+      },
+      "task_id": "factorio-belt-budget-xarm6",
+      "runtime_digest": "fced35adc9",
+      "trace_sha256": "e2f024e1634fce4f1c46531b728d69a41363ac7a92c3dec09a83f236840b455d",
+      "original_media_runtime_digest": "c6602d7598",
+      "native_current_raw_compressed_sha256": "66d0186c52f88aaa89719ce9c22a9be4eccd3b3a9b110cbb9e23bca69d64f6ba",
+      "native_state_content_sha256_prior_and_current": "224859757425eaebf0f9c276d3e25bacb712b89b59e46536f31aeafa46e7f4c3",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-xarm6/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 54,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-54-0.jsonl",
+      "evidence": {
+        "model_role": "second",
+        "seed": 54,
+        "official_trace": "results/traces/win-54-0.jsonl",
+        "official_sha256": "80578d343b90a558d4c8251cb54705335238944c2bc9edfd8a2c96745e3ae58f",
+        "raw_archive_member": "recordings/win-54.jsonl.gz",
+        "raw_sha256": "324c8c10d56036d0b66843f5ac614b60afd2f4ae24f85c1684fc341cbf6c2e27",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 290,
+            "raw_t": 14.4167,
+            "event_t": 14.4167,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11212,
+            "event_travel_m": 0.11212,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 8,
+                "normal_force_N": 0.3693
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 732,
+            "raw_t": 36.4833,
+            "event_t": 36.4833,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.12004,
+            "event_travel_m": 0.12004,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 3.2017
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 2.9859
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1032,
+            "raw_t": 51.4333,
+            "event_t": 51.4333,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01501,
+            "event_travel_m": 0.01501,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 26.7738
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 24.453
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 21.4104
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 17.7658
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9161
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 27.5203
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 27.8356
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 27.9498
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1401,
+          1715,
+          1840,
+          2175,
+          2487,
+          2604,
+          2934,
+          3080,
+          3277,
+          3421
+        ],
+        "delivery_raw_frame_lines": [
+          3550,
+          3662,
+          3794,
+          3928
+        ],
+        "original_archive_raw_sha256": "324c8c10d56036d0b66843f5ac614b60afd2f4ae24f85c1684fc341cbf6c2e27"
+      },
+      "task_id": "factorio-belt-budget-xarm6",
+      "runtime_digest": "fced35adc9",
+      "trace_sha256": "80578d343b90a558d4c8251cb54705335238944c2bc9edfd8a2c96745e3ae58f",
+      "original_media_runtime_digest": "c6602d7598",
+      "native_current_raw_compressed_sha256": "074fe746f508d5fb28d79a33769d6342a875249e85a836bd8a0b549f64670946",
+      "native_state_content_sha256_prior_and_current": "bed044351605a4050c9016f3b73c31261717348333e7caeb35079a831dd43eee",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-xarm6/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 55,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-55-0.jsonl",
+      "evidence": {
+        "model_role": "second",
+        "seed": 55,
+        "official_trace": "results/traces/win-55-0.jsonl",
+        "official_sha256": "5d01d91e241b7fb2f06ab0991d5596b5df2fc7fc7e87acb4c9ac8c6efc4a0ed0",
+        "raw_archive_member": "recordings/win-55.jsonl.gz",
+        "raw_sha256": "ea4f32052b7a2acf69a34430bfb26823c322837cba2b9cd78f3b7ffcc1fb3890",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 291,
+            "raw_t": 14.5,
+            "event_t": 14.5,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11217,
+            "event_travel_m": 0.11217,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 8,
+                "normal_force_N": 0.3709
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 731,
+            "raw_t": 36.4667,
+            "event_t": 36.4667,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.12001,
+            "event_travel_m": 0.12001,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 3.2803
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 3.0826
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1032,
+            "raw_t": 51.4667,
+            "event_t": 51.4667,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01523,
+            "event_travel_m": 0.01523,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 25.6138
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 23.1197
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 19.9768
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.3409
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.0454
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.7241
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9942
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9683
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1402,
+          1716,
+          1841,
+          2174,
+          2485,
+          2611,
+          2944,
+          3088,
+          3287,
+          3431
+        ],
+        "delivery_raw_frame_lines": [
+          3560,
+          3672,
+          3805,
+          3940
+        ],
+        "original_archive_raw_sha256": "ea4f32052b7a2acf69a34430bfb26823c322837cba2b9cd78f3b7ffcc1fb3890"
+      },
+      "task_id": "factorio-belt-budget-xarm6",
+      "runtime_digest": "fced35adc9",
+      "trace_sha256": "5d01d91e241b7fb2f06ab0991d5596b5df2fc7fc7e87acb4c9ac8c6efc4a0ed0",
+      "original_media_runtime_digest": "c6602d7598",
+      "native_current_raw_compressed_sha256": "af23b35e7e9a149f4061f23d04265e1c6b5696977f356679bd236125d443e294",
+      "native_state_content_sha256_prior_and_current": "b7f37b1d8af4339dfd9b620918757526013027f7110aa6e7b2df5464b3b79399",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-xarm6/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 56,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-56-0.jsonl",
+      "evidence": {
+        "model_role": "second",
+        "seed": 56,
+        "official_trace": "results/traces/win-56-0.jsonl",
+        "official_sha256": "77e1f47035822509f636032b2781507ee219fc31c28cca7c08418dca55294715",
+        "raw_archive_member": "recordings/win-56.jsonl.gz",
+        "raw_sha256": "89ff0d52fa818ecc5257164ef1357eb200adaec77cf856487297eb42ebaaa311",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 293,
+            "raw_t": 14.5833,
+            "event_t": 14.5833,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11215,
+            "event_travel_m": 0.11215,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 8,
+                "normal_force_N": 0.3704
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 734,
+            "raw_t": 36.5667,
+            "event_t": 36.5667,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.12002,
+            "event_travel_m": 0.12002,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 3.5212
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 3.3213
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1036,
+            "raw_t": 51.65,
+            "event_t": 51.65,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01523,
+            "event_travel_m": 0.01523,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 25.6138
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 23.1197
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 19.9768
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 16.3409
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.0454
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.7241
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9942
+              },
+              {
+                "finger": 8,
+                "normal_force_N": 26.9683
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          1405,
+          1720,
+          1847,
+          2183,
+          2494,
+          2611,
+          2941,
+          3076,
+          3273,
+          3420
+        ],
+        "delivery_raw_frame_lines": [
+          3548,
+          3660,
+          3792,
+          3926
+        ],
+        "original_archive_raw_sha256": "89ff0d52fa818ecc5257164ef1357eb200adaec77cf856487297eb42ebaaa311"
+      },
+      "task_id": "factorio-belt-budget-xarm6",
+      "runtime_digest": "fced35adc9",
+      "trace_sha256": "77e1f47035822509f636032b2781507ee219fc31c28cca7c08418dca55294715",
+      "original_media_runtime_digest": "c6602d7598",
+      "native_current_raw_compressed_sha256": "3dbd73a31628ff467e0c1f936c2664aeb5310dc2d8b3b4ba80de031fbd32d9d0",
+      "native_state_content_sha256_prior_and_current": "071974c77ea1e79151f5b69c933b0df931b88e9a1d1d9d4bb347111bf528c024",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-xarm6/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Kinova Gen3 7-DoF",
+      "seed": 41,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-41-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 41,
+        "official_trace": "results/traces/win-41-0.jsonl",
+        "official_sha256": "87828e0a9b03a64235cb9a70666a078799881d8a87fedf5c4faebf49aee77753",
+        "raw_archive_member": "recordings/win-41.jsonl.gz",
+        "raw_sha256": "75e3d65d59bcafd4b6ce5e591c2dd19c731ffd705ba956ea01c230fc389b6017",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 359,
+            "raw_t": 17.9,
+            "event_t": 17.9,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11209,
+            "event_travel_m": 0.11209,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4252
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1539,
+            "raw_t": 76.8833,
+            "event_t": 76.8833,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10507,
+            "event_travel_m": 0.10507,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0441
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9586
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1748,
+            "raw_t": 87.2833,
+            "event_t": 87.2833,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01354,
+            "event_travel_m": 0.01354,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 37.6491
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 37.3009
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 37.8126
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2345,
+          2826,
+          2982,
+          3526,
+          4101,
+          4249,
+          4847,
+          5033,
+          5434,
+          5622
+        ],
+        "delivery_raw_frame_lines": [
+          5851,
+          6114,
+          6338,
+          6631
+        ],
+        "original_archive_raw_sha256": "75e3d65d59bcafd4b6ce5e591c2dd19c731ffd705ba956ea01c230fc389b6017"
+      },
+      "task_id": "factorio-belt-budget-gen3",
+      "runtime_digest": "f18650a509",
+      "trace_sha256": "87828e0a9b03a64235cb9a70666a078799881d8a87fedf5c4faebf49aee77753",
+      "original_media_runtime_digest": "b2aa9cae67",
+      "native_current_raw_compressed_sha256": "7280528b0fa49f427ae3952d2053b834017ab75dc815c59562787853ea28a37a",
+      "native_state_content_sha256_prior_and_current": "5763a9f23479538333d5015bae6aa7ca7d648cde4f6dc52d9f0e83425fc4f174",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-gen3/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Kinova Gen3 7-DoF",
+      "seed": 42,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-42-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 42,
+        "official_trace": "results/traces/win-42-0.jsonl",
+        "official_sha256": "ef5d88b4d7c576916671cd27b30f01c23299c871630f57f9489d0ddaa5a34cbc",
+        "raw_archive_member": "recordings/win-42.jsonl.gz",
+        "raw_sha256": "2547c46e22656a98403934ab597b29c33f8d7cc8dc815f2562e4c5a7043ae350",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 368,
+            "raw_t": 18.3333,
+            "event_t": 18.3333,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11204,
+            "event_travel_m": 0.11204,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4147
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1545,
+            "raw_t": 77.15,
+            "event_t": 77.15,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10503,
+            "event_travel_m": 0.10503,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0453
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9572
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1751,
+            "raw_t": 87.45,
+            "event_t": 87.45,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01319,
+            "event_travel_m": 0.01319,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 39.4499
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 39.0719
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 39.6413
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2351,
+          2833,
+          2987,
+          3539,
+          4109,
+          4263,
+          4859,
+          5044,
+          5447,
+          5634
+        ],
+        "delivery_raw_frame_lines": [
+          5860,
+          6125,
+          6352,
+          6646
+        ],
+        "original_archive_raw_sha256": "2547c46e22656a98403934ab597b29c33f8d7cc8dc815f2562e4c5a7043ae350"
+      },
+      "task_id": "factorio-belt-budget-gen3",
+      "runtime_digest": "f18650a509",
+      "trace_sha256": "ef5d88b4d7c576916671cd27b30f01c23299c871630f57f9489d0ddaa5a34cbc",
+      "original_media_runtime_digest": "b2aa9cae67",
+      "native_current_raw_compressed_sha256": "a167eb1f0eb53c38e9eba251759751931e977d7437f9a1fd7a7376beb706ce99",
+      "native_state_content_sha256_prior_and_current": "4c9c74537c5b9d64eaac0591c1d39ce7e810731b752f154a3328e5b13d5f19e1",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-gen3/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Kinova Gen3 7-DoF",
+      "seed": 43,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-43-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 43,
+        "official_trace": "results/traces/win-43-0.jsonl",
+        "official_sha256": "f1e1443a645f998eff1872bc0384df1265818043c31a82d15d15cbeae94fb175",
+        "raw_archive_member": "recordings/win-43.jsonl.gz",
+        "raw_sha256": "6b9bae1b70836273f1e75509238d46cde3214e207a32b568bd73117e77ee4fca",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 347,
+            "raw_t": 17.2833,
+            "event_t": 17.2833,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11207,
+            "event_travel_m": 0.11207,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.429
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1530,
+            "raw_t": 76.3833,
+            "event_t": 76.3833,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10504,
+            "event_travel_m": 0.10504,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0714
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9358
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1738,
+            "raw_t": 86.75,
+            "event_t": 86.75,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01318,
+            "event_travel_m": 0.01318,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 39.3178
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 38.9461
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 39.5307
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2338,
+          2823,
+          2979,
+          3532,
+          4103,
+          4251,
+          4847,
+          5032,
+          5432,
+          5621
+        ],
+        "delivery_raw_frame_lines": [
+          5848,
+          6111,
+          6340,
+          6632
+        ],
+        "original_archive_raw_sha256": "6b9bae1b70836273f1e75509238d46cde3214e207a32b568bd73117e77ee4fca"
+      },
+      "task_id": "factorio-belt-budget-gen3",
+      "runtime_digest": "f18650a509",
+      "trace_sha256": "f1e1443a645f998eff1872bc0384df1265818043c31a82d15d15cbeae94fb175",
+      "original_media_runtime_digest": "b2aa9cae67",
+      "native_current_raw_compressed_sha256": "5bf3232aff8ee9cfc25ebd3dbdae0881c1617a880a54b53b341d7408d9234acf",
+      "native_state_content_sha256_prior_and_current": "658fcfdf59709b54292ec0ecb19349e5e2ec4056a1b30d034f7e728e7081757d",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-gen3/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Kinova Gen3 7-DoF",
+      "seed": 44,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-44-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 44,
+        "official_trace": "results/traces/win-44-0.jsonl",
+        "official_sha256": "ee44c3881d6bb38c08d249a91ac88d4af549167183a53e88685a55e83659a622",
+        "raw_archive_member": "recordings/win-44.jsonl.gz",
+        "raw_sha256": "dae95278701e69f2d216a66583c6065e535e2b565475391e52a5f0fa45913c18",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 351,
+            "raw_t": 17.4833,
+            "event_t": 17.4833,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11202,
+            "event_travel_m": 0.11202,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.5936
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1538,
+            "raw_t": 76.7667,
+            "event_t": 76.7667,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10514,
+            "event_travel_m": 0.10514,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.1153
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9271
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1749,
+            "raw_t": 87.2833,
+            "event_t": 87.2833,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01318,
+            "event_travel_m": 0.01318,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 39.1012
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 38.7336
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 39.3042
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2347,
+          2822,
+          2975,
+          3726,
+          4257,
+          4407,
+          5004,
+          5188,
+          5589,
+          5773
+        ],
+        "delivery_raw_frame_lines": [
+          5996,
+          6258,
+          6487,
+          6780
+        ],
+        "original_archive_raw_sha256": "dae95278701e69f2d216a66583c6065e535e2b565475391e52a5f0fa45913c18"
+      },
+      "task_id": "factorio-belt-budget-gen3",
+      "runtime_digest": "f18650a509",
+      "trace_sha256": "ee44c3881d6bb38c08d249a91ac88d4af549167183a53e88685a55e83659a622",
+      "original_media_runtime_digest": "b2aa9cae67",
+      "native_current_raw_compressed_sha256": "4d1b900d3a7816417830f7511c9ccad840fd76775d099b6f148fdd744b322177",
+      "native_state_content_sha256_prior_and_current": "e11e142d44b3b7dae2dd9cc0fee53c00302f27e04518828b25371459c7690809",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-gen3/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Kinova Gen3 7-DoF",
+      "seed": 45,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-45-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 45,
+        "official_trace": "results/traces/win-45-0.jsonl",
+        "official_sha256": "03eccbac9a8931764c00f657ba15746c273eb3e87c69b23ebfea2c1d5ea84b6d",
+        "raw_archive_member": "recordings/win-45.jsonl.gz",
+        "raw_sha256": "101230e1918aa665c091d3afd69140dc30a30858a880d77a57440b5fec053f76",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 351,
+            "raw_t": 17.5,
+            "event_t": 17.5,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11206,
+            "event_travel_m": 0.11206,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4309
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1536,
+            "raw_t": 76.7167,
+            "event_t": 76.7167,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10503,
+            "event_travel_m": 0.10503,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0959
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9119
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1747,
+            "raw_t": 87.2167,
+            "event_t": 87.2167,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01311,
+            "event_travel_m": 0.01311,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 39.6023
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 39.2264
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 39.8267
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2343,
+          2825,
+          2980,
+          3529,
+          4101,
+          4247,
+          4846,
+          5033,
+          5435,
+          5623
+        ],
+        "delivery_raw_frame_lines": [
+          5850,
+          6113,
+          6344,
+          6635
+        ],
+        "original_archive_raw_sha256": "101230e1918aa665c091d3afd69140dc30a30858a880d77a57440b5fec053f76"
+      },
+      "task_id": "factorio-belt-budget-gen3",
+      "runtime_digest": "f18650a509",
+      "trace_sha256": "03eccbac9a8931764c00f657ba15746c273eb3e87c69b23ebfea2c1d5ea84b6d",
+      "original_media_runtime_digest": "b2aa9cae67",
+      "native_current_raw_compressed_sha256": "9ccd5de63e218f9ff2b013ae2e448affd3ddf105f1d4b836b7c6cf09d2fac9d9",
+      "native_state_content_sha256_prior_and_current": "1768e3c65c0532814d409c3fc96248b27307ec9e67178e494aa017c64cc540e7",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-gen3/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Kinova Gen3 7-DoF",
+      "seed": 46,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-46-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 46,
+        "official_trace": "results/traces/win-46-0.jsonl",
+        "official_sha256": "22dd053e5b85cd99d95fd0e96316c7fa2b33f6e19f30b80473c5d38139df0bcd",
+        "raw_archive_member": "recordings/win-46.jsonl.gz",
+        "raw_sha256": "4e659dab8868f712d2cc53d8d0328aff28a981af026ffe051de8266832aedac2",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 352,
+            "raw_t": 17.55,
+            "event_t": 17.55,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11201,
+            "event_travel_m": 0.11201,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4191
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1533,
+            "raw_t": 76.6,
+            "event_t": 76.6,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10505,
+            "event_travel_m": 0.10505,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0348
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9843
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1743,
+            "raw_t": 87.0833,
+            "event_t": 87.0833,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.0135,
+            "event_travel_m": 0.0135,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 36.597
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 36.255
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 35.404
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 36.9241
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2340,
+          2822,
+          2979,
+          3527,
+          4101,
+          4248,
+          4840,
+          5027,
+          5429,
+          5616
+        ],
+        "delivery_raw_frame_lines": [
+          5839,
+          6098,
+          6326,
+          6614
+        ],
+        "original_archive_raw_sha256": "4e659dab8868f712d2cc53d8d0328aff28a981af026ffe051de8266832aedac2"
+      },
+      "task_id": "factorio-belt-budget-gen3",
+      "runtime_digest": "f18650a509",
+      "trace_sha256": "22dd053e5b85cd99d95fd0e96316c7fa2b33f6e19f30b80473c5d38139df0bcd",
+      "original_media_runtime_digest": "b2aa9cae67",
+      "native_current_raw_compressed_sha256": "22db87b747017ca1369da8a7e6ebcb1617003078d5405473ca71279b06dfcfcb",
+      "native_state_content_sha256_prior_and_current": "ab96d45f75c3e560c4fb454e5b4f5dc0d384595955da4fc313e4c02c88c827ee",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-gen3/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Kinova Gen3 7-DoF",
+      "seed": 47,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-47-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 47,
+        "official_trace": "results/traces/win-47-0.jsonl",
+        "official_sha256": "c1379349c7fc6f32d627b72a84d19c98eb74edd8d5cde6a673bf92956c53b8e6",
+        "raw_archive_member": "recordings/win-47.jsonl.gz",
+        "raw_sha256": "4c8d75175cce2a804b42b72a716d7300d359697e4a30fdeeab3575e38a1a8e03",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 354,
+            "raw_t": 17.6167,
+            "event_t": 17.6167,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11205,
+            "event_travel_m": 0.11205,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4187
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1535,
+            "raw_t": 76.65,
+            "event_t": 76.65,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10509,
+            "event_travel_m": 0.10509,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.1296
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9066
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1745,
+            "raw_t": 87.15,
+            "event_t": 87.15,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01329,
+            "event_travel_m": 0.01329,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 38.5425
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 38.1876
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 38.743
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2344,
+          2828,
+          2984,
+          3530,
+          4100,
+          4247,
+          4845,
+          5031,
+          5434,
+          5622
+        ],
+        "delivery_raw_frame_lines": [
+          5840,
+          6065,
+          6290,
+          6543
+        ],
+        "original_archive_raw_sha256": "4c8d75175cce2a804b42b72a716d7300d359697e4a30fdeeab3575e38a1a8e03"
+      },
+      "task_id": "factorio-belt-budget-gen3",
+      "runtime_digest": "f18650a509",
+      "trace_sha256": "c1379349c7fc6f32d627b72a84d19c98eb74edd8d5cde6a673bf92956c53b8e6",
+      "original_media_runtime_digest": "b2aa9cae67",
+      "native_current_raw_compressed_sha256": "f566b58108e1197fec12cd747234e45803a41379d62b079e6463a4ee15be81f1",
+      "native_state_content_sha256_prior_and_current": "7221b78f548eaefd018137b2b0c0755bd17cdb4be656996b82de63ab2cb5bca9",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-gen3/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Kinova Gen3 7-DoF",
+      "seed": 48,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-48-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 48,
+        "official_trace": "results/traces/win-48-0.jsonl",
+        "official_sha256": "2d1904b97a57f941f9c418cdf8c0ba4754f6093e6131ae7509f8d9f2da0fecb4",
+        "raw_archive_member": "recordings/win-48.jsonl.gz",
+        "raw_sha256": "53967c67eb169b59c0367c9435b521f59a544975688b2c7618dcd0e9bce0ff46",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 365,
+            "raw_t": 18.2,
+            "event_t": 18.2,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11207,
+            "event_travel_m": 0.11207,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4293
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1543,
+            "raw_t": 77.0667,
+            "event_t": 77.0667,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10501,
+            "event_travel_m": 0.10501,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.073
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9416
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1753,
+            "raw_t": 87.5167,
+            "event_t": 87.5167,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01354,
+            "event_travel_m": 0.01354,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 37.5519
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 37.2061
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 37.6983
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2350,
+          2833,
+          2989,
+          3536,
+          4101,
+          4257,
+          4855,
+          5039,
+          5442,
+          5628
+        ],
+        "delivery_raw_frame_lines": [
+          5854,
+          6117,
+          6346,
+          6640
+        ],
+        "original_archive_raw_sha256": "53967c67eb169b59c0367c9435b521f59a544975688b2c7618dcd0e9bce0ff46"
+      },
+      "task_id": "factorio-belt-budget-gen3",
+      "runtime_digest": "f18650a509",
+      "trace_sha256": "2d1904b97a57f941f9c418cdf8c0ba4754f6093e6131ae7509f8d9f2da0fecb4",
+      "original_media_runtime_digest": "b2aa9cae67",
+      "native_current_raw_compressed_sha256": "acd1acd6ccc32ec619b3d66a668b4788812e85ebf78ca8e0b00c0a6492e6fbdf",
+      "native_state_content_sha256_prior_and_current": "41b0f08695cb0687d71db1e1025d765cb1e29d5aac139fa17371477988ed044c",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-gen3/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Kinova Gen3 7-DoF",
+      "seed": 49,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-49-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 49,
+        "official_trace": "results/traces/win-49-0.jsonl",
+        "official_sha256": "3ffbfd12639298b3a10090746b2b09355b0a964f9bb4feb1f360166ebda89c6a",
+        "raw_archive_member": "recordings/win-49.jsonl.gz",
+        "raw_sha256": "4c58ceb0ca3cc4b14135c8e7aada1561cdaebf962fee09beb8962f21be3efb19",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 357,
+            "raw_t": 17.7667,
+            "event_t": 17.7667,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11206,
+            "event_travel_m": 0.11206,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4305
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1537,
+            "raw_t": 76.75,
+            "event_t": 76.75,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.1051,
+            "event_travel_m": 0.1051,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0933
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9497
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1746,
+            "raw_t": 87.2,
+            "event_t": 87.2,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01303,
+            "event_travel_m": 0.01303,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 39.935
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 39.5562
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 40.1484
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2346,
+          2831,
+          2988,
+          3534,
+          4107,
+          4255,
+          4849,
+          5037,
+          5438,
+          5624
+        ],
+        "delivery_raw_frame_lines": [
+          5850,
+          6073,
+          6298,
+          6552
+        ],
+        "original_archive_raw_sha256": "4c58ceb0ca3cc4b14135c8e7aada1561cdaebf962fee09beb8962f21be3efb19"
+      },
+      "task_id": "factorio-belt-budget-gen3",
+      "runtime_digest": "f18650a509",
+      "trace_sha256": "3ffbfd12639298b3a10090746b2b09355b0a964f9bb4feb1f360166ebda89c6a",
+      "original_media_runtime_digest": "b2aa9cae67",
+      "native_current_raw_compressed_sha256": "8d99cbe62198283453526d4654c7f93affe47cc957f3e484de8d1d0aa7f1db4d",
+      "native_state_content_sha256_prior_and_current": "685da700bd6f9bb7f8f18d4443c0d9f8228d326f9c71621d381e9b95404775d7",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-gen3/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Kinova Gen3 7-DoF",
+      "seed": 50,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-50-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 50,
+        "official_trace": "results/traces/win-50-0.jsonl",
+        "official_sha256": "4a4b49813326223b5b9440438437d8e16df0339690a15168c356d6ce95685802",
+        "raw_archive_member": "recordings/win-50.jsonl.gz",
+        "raw_sha256": "51c2ca1d9b948efe30984b7ca1b08cbad2541549a2315fee2c053b62911c1eae",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 359,
+            "raw_t": 17.8833,
+            "event_t": 17.8833,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11209,
+            "event_travel_m": 0.11209,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4253
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1538,
+            "raw_t": 76.7667,
+            "event_t": 76.7667,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10509,
+            "event_travel_m": 0.10509,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.006
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9997
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1746,
+            "raw_t": 87.1167,
+            "event_t": 87.1167,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01334,
+            "event_travel_m": 0.01334,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 38.2063
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 37.8611
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 38.4053
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2339,
+          2815,
+          2969,
+          3515,
+          4083,
+          4237,
+          4831,
+          5018,
+          5418,
+          5606
+        ],
+        "delivery_raw_frame_lines": [
+          5831,
+          6094,
+          6319,
+          6612
+        ],
+        "original_archive_raw_sha256": "51c2ca1d9b948efe30984b7ca1b08cbad2541549a2315fee2c053b62911c1eae"
+      },
+      "task_id": "factorio-belt-budget-gen3",
+      "runtime_digest": "f18650a509",
+      "trace_sha256": "4a4b49813326223b5b9440438437d8e16df0339690a15168c356d6ce95685802",
+      "original_media_runtime_digest": "b2aa9cae67",
+      "native_current_raw_compressed_sha256": "9c4c769cf97a458e3cf12de6db16ef22384d1f4ed914485f57cd6e2471605e06",
+      "native_state_content_sha256_prior_and_current": "8949c7c801cdcfde1f434a014cea3186933880e1b0d718f48c9ace9230f8a488",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-gen3/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Kinova Gen3 7-DoF",
+      "seed": 51,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-51-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 51,
+        "official_trace": "results/traces/win-51-0.jsonl",
+        "official_sha256": "7994d3ebc7ab1a88a5a3d6da598179e706b80342db583d62cb81068df83b1f1c",
+        "raw_archive_member": "recordings/win-51.jsonl.gz",
+        "raw_sha256": "5817bac11ec88dcbafdaa8d5f8c88187b3d32b420d737436837de372c0eb1419",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 351,
+            "raw_t": 17.5,
+            "event_t": 17.5,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11206,
+            "event_travel_m": 0.11206,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4309
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1531,
+            "raw_t": 76.5,
+            "event_t": 76.5,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10509,
+            "event_travel_m": 0.10509,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0611
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.955
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1741,
+            "raw_t": 86.9667,
+            "event_t": 86.9667,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01373,
+            "event_travel_m": 0.01373,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 35.0204
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 34.7158
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 33.9305
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 35.3262
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2342,
+          2821,
+          2976,
+          3519,
+          4053,
+          4201,
+          4802,
+          4989,
+          5391,
+          5578
+        ],
+        "delivery_raw_frame_lines": [
+          5804,
+          6065,
+          6296,
+          6589
+        ],
+        "original_archive_raw_sha256": "5817bac11ec88dcbafdaa8d5f8c88187b3d32b420d737436837de372c0eb1419"
+      },
+      "task_id": "factorio-belt-budget-gen3",
+      "runtime_digest": "f18650a509",
+      "trace_sha256": "7994d3ebc7ab1a88a5a3d6da598179e706b80342db583d62cb81068df83b1f1c",
+      "original_media_runtime_digest": "b2aa9cae67",
+      "native_current_raw_compressed_sha256": "7f5621a39dd4e16b47ed5717d5f2a4dcf56e81a445122c00d19d827c82396f97",
+      "native_state_content_sha256_prior_and_current": "e060367a7b3fb3c5f8d8a40d57bdb75e237e4fa8f1f4aa09d7c6008c24d8a63a",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-gen3/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Kinova Gen3 7-DoF",
+      "seed": 52,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-52-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 52,
+        "official_trace": "results/traces/win-52-0.jsonl",
+        "official_sha256": "4bdd94fcb359ff45459db5467eabfe41bc946f6d5678431d588b60777fb2027a",
+        "raw_archive_member": "recordings/win-52.jsonl.gz",
+        "raw_sha256": "2dc1ffcee822e69c359cc5ae19b6624dcc586ff34d806b3d2f3170d82bfd791d",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 364,
+            "raw_t": 18.1333,
+            "event_t": 18.1333,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11202,
+            "event_travel_m": 0.11202,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.5973
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1544,
+            "raw_t": 77.0667,
+            "event_t": 77.0667,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10507,
+            "event_travel_m": 0.10507,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0754
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9673
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1753,
+            "raw_t": 87.4833,
+            "event_t": 87.4833,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01376,
+            "event_travel_m": 0.01376,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 36.2332
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 35.9891
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 36.3169
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2357,
+          2836,
+          2990,
+          3538,
+          4104,
+          4259,
+          4858,
+          5043,
+          5447,
+          5634
+        ],
+        "delivery_raw_frame_lines": [
+          5859,
+          6121,
+          6346,
+          6638
+        ],
+        "original_archive_raw_sha256": "2dc1ffcee822e69c359cc5ae19b6624dcc586ff34d806b3d2f3170d82bfd791d"
+      },
+      "task_id": "factorio-belt-budget-gen3",
+      "runtime_digest": "f18650a509",
+      "trace_sha256": "4bdd94fcb359ff45459db5467eabfe41bc946f6d5678431d588b60777fb2027a",
+      "original_media_runtime_digest": "b2aa9cae67",
+      "native_current_raw_compressed_sha256": "c51d10d3f4d12c5fc607431c0b3ce717b7c872802b2ac6463744280ea9706c78",
+      "native_state_content_sha256_prior_and_current": "910e21eb2ab32bcc781c34a865aaf3b1dd9d68d26c5688ce7c4ac414712d1fa6",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-gen3/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Kinova Gen3 7-DoF",
+      "seed": 53,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-53-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 53,
+        "official_trace": "results/traces/win-53-0.jsonl",
+        "official_sha256": "a299e6e12d5c6fbee2615caee4c8c5e8cc5caebac95f57b8c0b6365513cb3260",
+        "raw_archive_member": "recordings/win-53.jsonl.gz",
+        "raw_sha256": "a722a3a849cf7d02c38047fcd4af0d41438395b67063a6568618f8e808b3cc0f",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 340,
+            "raw_t": 16.9167,
+            "event_t": 16.9167,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.1121,
+            "event_travel_m": 0.1121,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4241
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1527,
+            "raw_t": 76.25,
+            "event_t": 76.25,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10502,
+            "event_travel_m": 0.10502,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.1539
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.8807
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1736,
+            "raw_t": 86.6667,
+            "event_t": 86.6667,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01334,
+            "event_travel_m": 0.01334,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 38.2004
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 37.8552
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 38.3987
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2344,
+          2826,
+          2983,
+          3522,
+          4096,
+          4244,
+          4836,
+          5021,
+          5422,
+          5610
+        ],
+        "delivery_raw_frame_lines": [
+          5837,
+          6100,
+          6331,
+          6624
+        ],
+        "original_archive_raw_sha256": "a722a3a849cf7d02c38047fcd4af0d41438395b67063a6568618f8e808b3cc0f"
+      },
+      "task_id": "factorio-belt-budget-gen3",
+      "runtime_digest": "f18650a509",
+      "trace_sha256": "a299e6e12d5c6fbee2615caee4c8c5e8cc5caebac95f57b8c0b6365513cb3260",
+      "original_media_runtime_digest": "b2aa9cae67",
+      "native_current_raw_compressed_sha256": "eb47d859818a222a37d46ffd322c3c2b0fa22a514e75f3649137dabcd34c37e3",
+      "native_state_content_sha256_prior_and_current": "e6b9c4979bdc2b24eba635c2d1e0cf707456f4dce5561a176272c2f16531db5a",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-gen3/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Kinova Gen3 7-DoF",
+      "seed": 54,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-54-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 54,
+        "official_trace": "results/traces/win-54-0.jsonl",
+        "official_sha256": "b96e115d3ce7583319709845115d22b6a2e59e47ba756422ed47f280589b4cbf",
+        "raw_archive_member": "recordings/win-54.jsonl.gz",
+        "raw_sha256": "72bdb682b50117d9d7d76bdfc20e78ca1d380b9c4fb116db6210215e76696e34",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 361,
+            "raw_t": 18.0,
+            "event_t": 18.0,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11201,
+            "event_travel_m": 0.11201,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4165
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1542,
+            "raw_t": 77.05,
+            "event_t": 77.05,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10506,
+            "event_travel_m": 0.10506,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0789
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9361
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1751,
+            "raw_t": 87.4833,
+            "event_t": 87.4833,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01331,
+            "event_travel_m": 0.01331,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 38.6298
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 38.2688
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 38.8051
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2353,
+          2829,
+          2986,
+          3534,
+          4068,
+          4224,
+          4822,
+          5006,
+          5407,
+          5594
+        ],
+        "delivery_raw_frame_lines": [
+          5818,
+          6081,
+          6309,
+          6603
+        ],
+        "original_archive_raw_sha256": "72bdb682b50117d9d7d76bdfc20e78ca1d380b9c4fb116db6210215e76696e34"
+      },
+      "task_id": "factorio-belt-budget-gen3",
+      "runtime_digest": "f18650a509",
+      "trace_sha256": "b96e115d3ce7583319709845115d22b6a2e59e47ba756422ed47f280589b4cbf",
+      "original_media_runtime_digest": "b2aa9cae67",
+      "native_current_raw_compressed_sha256": "6fbf96d5088386e663b7f85f6804ffbb23941ba1861b7b374517c3d46d657cf1",
+      "native_state_content_sha256_prior_and_current": "7b7ab36880a6a7d695047d4beb36a46a37fb3bd26e08b57691ea8a04de081b33",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-gen3/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Kinova Gen3 7-DoF",
+      "seed": 55,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-55-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 55,
+        "official_trace": "results/traces/win-55-0.jsonl",
+        "official_sha256": "834b7eaff741b274407f8c09d3ef81467e7c73f46c38dfc04f87fbfd395f96ff",
+        "raw_archive_member": "recordings/win-55.jsonl.gz",
+        "raw_sha256": "89056e4b2ae4198b46a6353353ab337e03bd7a9e18070bd1bc837814d18f4526",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 340,
+            "raw_t": 16.95,
+            "event_t": 16.95,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11204,
+            "event_travel_m": 0.11204,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4236
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1525,
+            "raw_t": 76.1833,
+            "event_t": 76.1833,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10503,
+            "event_travel_m": 0.10503,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.1683
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.8692
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1734,
+            "raw_t": 86.5833,
+            "event_t": 86.5833,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01334,
+            "event_travel_m": 0.01334,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 38.2091
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 37.8638
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 38.4084
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2336,
+          2816,
+          2969,
+          3517,
+          4048,
+          4192,
+          4790,
+          4976,
+          5376,
+          5564
+        ],
+        "delivery_raw_frame_lines": [
+          5789,
+          6052,
+          6280,
+          6573
+        ],
+        "original_archive_raw_sha256": "89056e4b2ae4198b46a6353353ab337e03bd7a9e18070bd1bc837814d18f4526"
+      },
+      "task_id": "factorio-belt-budget-gen3",
+      "runtime_digest": "f18650a509",
+      "trace_sha256": "834b7eaff741b274407f8c09d3ef81467e7c73f46c38dfc04f87fbfd395f96ff",
+      "original_media_runtime_digest": "b2aa9cae67",
+      "native_current_raw_compressed_sha256": "e692f57394cd72aa2d7af31fe779a56fb16247c296ed53073d612e6320a7bcd1",
+      "native_state_content_sha256_prior_and_current": "57fa040bd25a6d5d918a4d3a9500e4611abdc3be2299e96cfe6bb9970b52de77",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-gen3/results/native-stdout-compatibility-audit.json"
+    },
+    {
+      "model_id": "Kinova Gen3 7-DoF",
+      "seed": 56,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-56-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 56,
+        "official_trace": "results/traces/win-56-0.jsonl",
+        "official_sha256": "bd90829d3d1c9fa9ebc274588a6533d1d0af9ace2f67b0e9e6a5245de01c3f1b",
+        "raw_archive_member": "recordings/win-56.jsonl.gz",
+        "raw_sha256": "6db0244d0eb2a0a1363dc4fe78c852aaa1da3df7f71e250f0d6fd1071f10304c",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 348,
+            "raw_t": 17.3167,
+            "event_t": 17.3167,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11202,
+            "event_travel_m": 0.11202,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.5923
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1532,
+            "raw_t": 76.4833,
+            "event_t": 76.4833,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10511,
+            "event_travel_m": 0.10511,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0734
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9304
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1740,
+            "raw_t": 86.8167,
+            "event_t": 86.8167,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.0132,
+            "event_travel_m": 0.0132,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 39.0458
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 38.6819
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 39.2635
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2339,
+          2818,
+          2971,
+          3518,
+          4073,
+          4217,
+          4812,
+          4998,
+          5398,
+          5586
+        ],
+        "delivery_raw_frame_lines": [
+          5807,
+          6070,
+          6294,
+          6590
+        ],
+        "original_archive_raw_sha256": "6db0244d0eb2a0a1363dc4fe78c852aaa1da3df7f71e250f0d6fd1071f10304c"
+      },
+      "task_id": "factorio-belt-budget-gen3",
+      "runtime_digest": "f18650a509",
+      "trace_sha256": "bd90829d3d1c9fa9ebc274588a6533d1d0af9ace2f67b0e9e6a5245de01c3f1b",
+      "original_media_runtime_digest": "b2aa9cae67",
+      "native_current_raw_compressed_sha256": "5bd5e2feb3a1e7de943e441b9eb6ab0500f77f8cde21a5ced3f74ceaedf90b1c",
+      "native_state_content_sha256_prior_and_current": "0672ff923e75db3a64f0503cf9820263db006c59499634fb718ed5c115937451",
+      "native_stdout_only_compatibility_validation_run": 53271634029,
+      "compatibility_audit": "tasks/factorio-belt-budget-gen3/results/native-stdout-compatibility-audit.json"
+    }
+  ]
+}

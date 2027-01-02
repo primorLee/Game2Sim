@@ -1,0 +1,8377 @@
+{
+  "runtime_digest": "b2aa9cae67",
+  "source_commit": "4bb0fcd26b60fad5c4c1bdd56824ea855c0610ed",
+  "rows": 64,
+  "wins": 16,
+  "solver_ticks": 3869831,
+  "max_actual_motor_Nm": [
+    39.0,
+    39.0,
+    39.0,
+    39.0,
+    9.0,
+    9.0,
+    9.0
+  ],
+  "max_actual_rad_s": [
+    1.1209265307297305,
+    1.1256255884372044,
+    1.171400575025933,
+    1.1206715323276755,
+    1.2,
+    1.2,
+    1.2
+  ],
+  "max_actual_finger_m_s": [
+    0.04549849737482612,
+    0.04724689003989155
+  ],
+  "trace_rows": [
+    {
+      "solver_ticks": 79344,
+      "arm_motion_ticks": 79308,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1209265307297305,
+        1.1200336795868138,
+        1.1524315386054642,
+        1.116503421083429,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04543666971816813,
+        0.045528431603730046
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 41,
+      "run_order": 1,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 330.45,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "win"
+    },
+    {
+      "solver_ticks": 68165,
+      "arm_motion_ticks": 68129,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1209265307297305,
+        1.1092672817667963,
+        1.1524315386054642,
+        1.1131013154357465,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04498994769806498,
+        0.045434361603582045
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 41,
+      "run_order": 2,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 283.87083333333334,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose"
+    },
+    {
+      "solver_ticks": 78888,
+      "arm_motion_ticks": 78852,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1209265307297305,
+        1.1200846325159421,
+        1.1524315386054642,
+        1.1167046577445967,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04498994769806498,
+        0.045434361603582045
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 41,
+      "run_order": 3,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 328.55,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose_rule_off"
+    },
+    {
+      "solver_ticks": 15760,
+      "arm_motion_ticks": 15724,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        35.5776818037101,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1020317127205537,
+        1.1157415418868342,
+        1.1068907336707916,
+        1.104654458890829,
+        1.1870232625761157,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04456032376680186,
+        0.045925271133797366
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 41,
+      "run_order": 4,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 65.51666666666667,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "shortcut"
+    },
+    {
+      "solver_ticks": 79516,
+      "arm_motion_ticks": 79480,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1180097133242566,
+        1.1199237927023975,
+        1.157599188178576,
+        1.1171121924775154,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04507600122423488,
+        0.045754580942748674
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 42,
+      "run_order": 5,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 331.1666666666667,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "win"
+    },
+    {
+      "solver_ticks": 68239,
+      "arm_motion_ticks": 68203,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1180097133242566,
+        1.1082116095854342,
+        1.157599188178576,
+        1.1127474031644,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04507600122423488,
+        0.045754580942748674
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 42,
+      "run_order": 6,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 284.1791666666667,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose"
+    },
+    {
+      "solver_ticks": 78980,
+      "arm_motion_ticks": 78944,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1180097133242566,
+        1.1199875084105588,
+        1.157599188178576,
+        1.1174219035449109,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04507600122423488,
+        0.045754580942748674
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 42,
+      "run_order": 7,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 328.93333333333334,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose_rule_off"
+    },
+    {
+      "solver_ticks": 15812,
+      "arm_motion_ticks": 15776,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        35.31266281648122,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.101511829882361,
+        1.115718518931935,
+        1.1067244387261037,
+        1.1059261632841275,
+        1.1863988935255367,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.0447255869493082,
+        0.045499584560216126
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 42,
+      "run_order": 8,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 65.73333333333333,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "shortcut"
+    },
+    {
+      "solver_ticks": 79372,
+      "arm_motion_ticks": 79336,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1191589860704774,
+        1.1104443989795127,
+        1.1610555620008958,
+        1.116688296592023,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04527235535482896,
+        0.046141984162640835
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 43,
+      "run_order": 1,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 330.56666666666666,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "win"
+    },
+    {
+      "solver_ticks": 68132,
+      "arm_motion_ticks": 68096,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1191589860704774,
+        1.1072531609368004,
+        1.1610555620008958,
+        1.1143736165826843,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04525618069107712,
+        0.046141984162640835
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 43,
+      "run_order": 2,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 283.73333333333335,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose"
+    },
+    {
+      "solver_ticks": 78888,
+      "arm_motion_ticks": 78852,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1191589860704774,
+        1.111294136345438,
+        1.1610555620008958,
+        1.116560615044386,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04525618069107712,
+        0.046141984162640835
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 43,
+      "run_order": 3,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 328.55,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose_rule_off"
+    },
+    {
+      "solver_ticks": 15876,
+      "arm_motion_ticks": 15840,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        34.98688084783375,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1015020352710514,
+        1.1164440521953858,
+        1.106713599632162,
+        1.1061426353419395,
+        1.1888105172919652,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04467816149794988,
+        0.04625672490073375
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 43,
+      "run_order": 4,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 66.0,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "shortcut"
+    },
+    {
+      "solver_ticks": 81156,
+      "arm_motion_ticks": 81120,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1178264991667999,
+        1.1195673882071298,
+        1.1615519610413239,
+        1.1175015558415635,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04526880859020301,
+        0.04615366187502101
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 44,
+      "run_order": 5,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 338.0,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "win"
+    },
+    {
+      "solver_ticks": 69967,
+      "arm_motion_ticks": 69931,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1178264991667999,
+        1.108966523274717,
+        1.1615519610413239,
+        1.1135079389844373,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04526880859020301,
+        0.04592866982099836
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 44,
+      "run_order": 6,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 291.37916666666666,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose"
+    },
+    {
+      "solver_ticks": 80688,
+      "arm_motion_ticks": 80652,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1178264991667999,
+        1.1195852113571287,
+        1.1615519610413239,
+        1.1170827593128223,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04526880797889268,
+        0.04592866982099836
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 44,
+      "run_order": 7,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 336.05,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose_rule_off"
+    },
+    {
+      "solver_ticks": 15777,
+      "arm_motion_ticks": 15741,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        36.59026461137023,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.101504968877389,
+        1.1162151127497837,
+        1.1071887525470592,
+        1.1052521889516074,
+        1.181774974520596,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.044704731143046295,
+        0.04604481164016767
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 44,
+      "run_order": 8,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 65.5875,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "shortcut"
+    },
+    {
+      "solver_ticks": 79396,
+      "arm_motion_ticks": 79360,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1186946770037767,
+        1.109701713346999,
+        1.145482591799944,
+        1.1165004870079374,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04497519954717678,
+        0.04669661583159347
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 45,
+      "run_order": 1,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 330.6666666666667,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "win"
+    },
+    {
+      "solver_ticks": 68157,
+      "arm_motion_ticks": 68121,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1186946770037767,
+        1.1051094799295376,
+        1.145482591799944,
+        1.1122314858782298,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04497519954717678,
+        0.04564278559789221
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 45,
+      "run_order": 2,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 283.8375,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose"
+    },
+    {
+      "solver_ticks": 78904,
+      "arm_motion_ticks": 78868,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1186946792953314,
+        1.1099446132620787,
+        1.145482591799944,
+        1.1166689341732934,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04497519954717678,
+        0.04605915880626727
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 45,
+      "run_order": 3,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 328.6166666666667,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose_rule_off"
+    },
+    {
+      "solver_ticks": 15851,
+      "arm_motion_ticks": 15815,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        35.36551840456523,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1019854936807711,
+        1.1156685281931256,
+        1.1087979523392422,
+        1.1066894793496396,
+        1.1877969197150118,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.044705996745576175,
+        0.04540594634020356
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 45,
+      "run_order": 4,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 65.89583333333333,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "shortcut"
+    },
+    {
+      "solver_ticks": 79120,
+      "arm_motion_ticks": 79084,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1187267598877098,
+        1.1195576674322125,
+        1.1477127324345333,
+        1.1168551590542373,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04503250391862832,
+        0.04724689003989155
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 46,
+      "run_order": 5,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 329.51666666666665,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "win"
+    },
+    {
+      "solver_ticks": 68089,
+      "arm_motion_ticks": 68053,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1187267598877098,
+        1.108118826515506,
+        1.1477127324345333,
+        1.115036935974699,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04503250391862832,
+        0.04545080756202386
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 46,
+      "run_order": 6,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 283.5541666666667,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose"
+    },
+    {
+      "solver_ticks": 78664,
+      "arm_motion_ticks": 78628,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1187267584260239,
+        1.1196242264103498,
+        1.1477127324345333,
+        1.1169527322438868,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04503250391862832,
+        0.04596009808999709
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 46,
+      "run_order": 7,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 327.6166666666667,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose_rule_off"
+    },
+    {
+      "solver_ticks": 15814,
+      "arm_motion_ticks": 15778,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        36.212040283556576,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.101614321695607,
+        1.1127693332653399,
+        1.1087200086890512,
+        1.1048106468905294,
+        1.1846619680092947,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.045109353660930246,
+        0.04545423368048721
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 46,
+      "run_order": 8,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 65.74166666666666,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "shortcut"
+    },
+    {
+      "solver_ticks": 78328,
+      "arm_motion_ticks": 78292,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1169106860443019,
+        1.1199819398970778,
+        1.146126556394467,
+        1.1169208190338862,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04510678139108868,
+        0.045672809676952066
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 47,
+      "run_order": 1,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 326.21666666666664,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "win"
+    },
+    {
+      "solver_ticks": 68184,
+      "arm_motion_ticks": 68148,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1169106860443019,
+        1.1050670041219448,
+        1.146126556394467,
+        1.116283781125125,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04510678139108868,
+        0.045543174667504356
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 47,
+      "run_order": 2,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 283.95,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose"
+    },
+    {
+      "solver_ticks": 77884,
+      "arm_motion_ticks": 77848,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1169106860443019,
+        1.12006437355006,
+        1.146126556394467,
+        1.1162837786561446,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04510678143282409,
+        0.04560753879366968
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 47,
+      "run_order": 3,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 324.3666666666667,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose_rule_off"
+    },
+    {
+      "solver_ticks": 15905,
+      "arm_motion_ticks": 15869,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        34.90398534413878,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1015033368917608,
+        1.1171511554897011,
+        1.1067857744587641,
+        1.104873316523191,
+        1.1891933670706525,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.044820625739699,
+        0.046240822412299834
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 47,
+      "run_order": 4,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 66.12083333333334,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "shortcut"
+    },
+    {
+      "solver_ticks": 79408,
+      "arm_motion_ticks": 79372,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1195234696952618,
+        1.119823586044072,
+        1.171400575025933,
+        1.1183900082918596,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04467928498671588,
+        0.04562756847098998
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 48,
+      "run_order": 5,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 330.71666666666664,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "win"
+    },
+    {
+      "solver_ticks": 68194,
+      "arm_motion_ticks": 68158,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1195234696952618,
+        1.107039072857842,
+        1.171400575025933,
+        1.1183900082918596,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04467928498671588,
+        0.045607218699697465
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 48,
+      "run_order": 6,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 283.9916666666667,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose"
+    },
+    {
+      "solver_ticks": 78936,
+      "arm_motion_ticks": 78900,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1195234696952618,
+        1.119895878163063,
+        1.171400575025933,
+        1.1183900121690518,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04467928498671588,
+        0.04555201488805565
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 48,
+      "run_order": 7,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 328.75,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose_rule_off"
+    },
+    {
+      "solver_ticks": 15873,
+      "arm_motion_ticks": 15837,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        35.17070225266561,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1016603026459273,
+        1.1146719546284884,
+        1.1068469357179898,
+        1.1054034513882673,
+        1.1884739372750996,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04476938714503556,
+        0.045274352415631575
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 48,
+      "run_order": 8,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 65.9875,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "shortcut"
+    },
+    {
+      "solver_ticks": 78444,
+      "arm_motion_ticks": 78408,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.117392098005785,
+        1.1199547632144262,
+        1.1478256881514404,
+        1.1166704668742506,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04502452964260348,
+        0.045733443809843184
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 49,
+      "run_order": 1,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 326.7,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "win"
+    },
+    {
+      "solver_ticks": 68231,
+      "arm_motion_ticks": 68195,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.117392098005785,
+        1.1057287494897816,
+        1.1478256881514404,
+        1.1126842022934862,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04502452964260348,
+        0.045733443809843184
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 49,
+      "run_order": 2,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 284.1458333333333,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose"
+    },
+    {
+      "solver_ticks": 77968,
+      "arm_motion_ticks": 77932,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.117392098005785,
+        1.1200320090570888,
+        1.1478256861447647,
+        1.1168203993625845,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04502452964260348,
+        0.045733443809843184
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 49,
+      "run_order": 3,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 324.71666666666664,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose_rule_off"
+    },
+    {
+      "solver_ticks": 15840,
+      "arm_motion_ticks": 15804,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        36.17733612372127,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1015024692198114,
+        1.1171852728408675,
+        1.1067849213740877,
+        1.1062699118403339,
+        1.1849027476870622,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.044768245499496505,
+        0.04558798154067983
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 49,
+      "run_order": 4,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 65.85,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "shortcut"
+    },
+    {
+      "solver_ticks": 79096,
+      "arm_motion_ticks": 79060,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.118366688001289,
+        1.1198183113266134,
+        1.1440466539039655,
+        1.1206715323276755,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04526017138421189,
+        0.04583054306328079
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 50,
+      "run_order": 5,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 329.4166666666667,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "win"
+    },
+    {
+      "solver_ticks": 67855,
+      "arm_motion_ticks": 67819,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.118366688001289,
+        1.1050623522191938,
+        1.1440466539039655,
+        1.1144095806843317,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04549849737482612,
+        0.04583054306328079
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 50,
+      "run_order": 6,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 282.57916666666665,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose"
+    },
+    {
+      "solver_ticks": 78548,
+      "arm_motion_ticks": 78512,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.118366688001289,
+        1.1199014298240135,
+        1.1440466539039655,
+        1.1186190832504754,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04549849715459387,
+        0.04583054307513945
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 50,
+      "run_order": 7,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 327.1333333333333,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose_rule_off"
+    },
+    {
+      "solver_ticks": 15728,
+      "arm_motion_ticks": 15692,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        36.43632252578126,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1016087073934677,
+        1.114784182451567,
+        1.107231512911885,
+        1.1054092023346243,
+        1.1837803230724437,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04462473945826462,
+        0.04509008013533133
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 50,
+      "run_order": 8,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 65.38333333333333,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "shortcut"
+    },
+    {
+      "solver_ticks": 78864,
+      "arm_motion_ticks": 78828,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1181181107515044,
+        1.119607540870699,
+        1.1531763980667704,
+        1.117097044687908,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.045497320919298805,
+        0.04596210638042021
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 51,
+      "run_order": 1,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 328.45,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "win"
+    },
+    {
+      "solver_ticks": 67681,
+      "arm_motion_ticks": 67645,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1181181107515044,
+        1.1067414218922456,
+        1.1531763980667704,
+        1.1129063340002703,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04501406589180399,
+        0.045589643760573687
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 51,
+      "run_order": 2,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 281.8541666666667,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose"
+    },
+    {
+      "solver_ticks": 78420,
+      "arm_motion_ticks": 78384,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1181181107515044,
+        1.1196718480600907,
+        1.1531763980667704,
+        1.1169332862017507,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04501406589180399,
+        0.046144810952925816
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 51,
+      "run_order": 3,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 326.6,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose_rule_off"
+    },
+    {
+      "solver_ticks": 15856,
+      "arm_motion_ticks": 15820,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        34.91716125664285,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1014991833180143,
+        1.1171254736108271,
+        1.1067460238827915,
+        1.1051636717199915,
+        1.1889407520116193,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04471443657576692,
+        0.045360079377243435
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 51,
+      "run_order": 4,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 65.91666666666667,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "shortcut"
+    },
+    {
+      "solver_ticks": 79416,
+      "arm_motion_ticks": 79380,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1170724573153887,
+        1.1250138386215,
+        1.1528891123339913,
+        1.1166480464226405,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04492456894151459,
+        0.04558522625758007
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 52,
+      "run_order": 5,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 330.75,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "win"
+    },
+    {
+      "solver_ticks": 68219,
+      "arm_motion_ticks": 68183,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1170724573153887,
+        1.1078098823527425,
+        1.1528891123339913,
+        1.1132164780805887,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04463629925934841,
+        0.04587201847161077
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 52,
+      "run_order": 6,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 284.0958333333333,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose"
+    },
+    {
+      "solver_ticks": 78880,
+      "arm_motion_ticks": 78844,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1170724573153887,
+        1.1256255884372044,
+        1.1528891123339913,
+        1.1168407790951151,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04492837250081219,
+        0.04587201707256066
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 52,
+      "run_order": 7,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 328.51666666666665,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose_rule_off"
+    },
+    {
+      "solver_ticks": 15818,
+      "arm_motion_ticks": 15782,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        34.98158456247615,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1015016032506344,
+        1.1171326757100224,
+        1.1067501057018154,
+        1.1041549787971445,
+        1.1887041442757287,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04431778631119232,
+        0.04583381487791166
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 52,
+      "run_order": 8,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 65.75833333333333,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "shortcut"
+    },
+    {
+      "solver_ticks": 79252,
+      "arm_motion_ticks": 79216,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1177847146322775,
+        1.119620453913292,
+        1.165276817759339,
+        1.1168875512872283,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04485488046163775,
+        0.04596190030907423
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 53,
+      "run_order": 1,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 330.06666666666666,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "win"
+    },
+    {
+      "solver_ticks": 68021,
+      "arm_motion_ticks": 67985,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1177847146322775,
+        1.1068428937525197,
+        1.165276817759339,
+        1.1122204065171946,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04485488046163775,
+        0.045611162884934414
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 53,
+      "run_order": 2,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 283.2708333333333,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose"
+    },
+    {
+      "solver_ticks": 78788,
+      "arm_motion_ticks": 78752,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1177847146322775,
+        1.1196928360582108,
+        1.165276817759339,
+        1.1166201620403875,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04485598483328341,
+        0.0459675526259251
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 53,
+      "run_order": 3,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 328.1333333333333,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose_rule_off"
+    },
+    {
+      "solver_ticks": 15836,
+      "arm_motion_ticks": 15800,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        36.100666080330136,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1015125239405055,
+        1.1167993488446806,
+        1.1067068522462806,
+        1.1054159374479142,
+        1.1839995129741183,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.044939324032743665,
+        0.045126604446801596
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 53,
+      "run_order": 4,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 65.83333333333333,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "shortcut"
+    },
+    {
+      "solver_ticks": 79012,
+      "arm_motion_ticks": 78976,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1192528888969107,
+        1.1197596281582471,
+        1.1701105699781784,
+        1.1168556555529725,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04491253476040794,
+        0.04626066398219297
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 54,
+      "run_order": 5,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 329.06666666666666,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "win"
+    },
+    {
+      "solver_ticks": 67817,
+      "arm_motion_ticks": 67781,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1192528888969107,
+        1.1073127605584854,
+        1.1701105699781784,
+        1.1137597339129788,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04491253476040794,
+        0.045544223425983625
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 54,
+      "run_order": 6,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 282.42083333333335,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose"
+    },
+    {
+      "solver_ticks": 78540,
+      "arm_motion_ticks": 78504,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1192528888969107,
+        1.1198404366929142,
+        1.1701105699781784,
+        1.1178113610123073,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04491253476040794,
+        0.04609331177023751
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 54,
+      "run_order": 7,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 327.1,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose_rule_off"
+    },
+    {
+      "solver_ticks": 15792,
+      "arm_motion_ticks": 15756,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        35.90135750282623,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1015061195287503,
+        1.116498480037545,
+        1.1067587878946799,
+        1.105203611927571,
+        1.1852813732993637,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04434306516943104,
+        0.04550473085021321
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 54,
+      "run_order": 8,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 65.65,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "shortcut"
+    },
+    {
+      "solver_ticks": 78636,
+      "arm_motion_ticks": 78600,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1188384460878213,
+        1.119909541169407,
+        1.168910782346208,
+        1.1167609041287188,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.045398572700114416,
+        0.04643223791285111
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 55,
+      "run_order": 1,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 327.5,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "win"
+    },
+    {
+      "solver_ticks": 67379,
+      "arm_motion_ticks": 67343,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1188384460878213,
+        1.10881723821413,
+        1.168910782346208,
+        1.1133327023721467,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.045398572700114416,
+        0.04643223791285111
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 55,
+      "run_order": 2,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 280.5958333333333,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose"
+    },
+    {
+      "solver_ticks": 78100,
+      "arm_motion_ticks": 78064,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1188384460878213,
+        1.1199790456743932,
+        1.168910782346208,
+        1.1168601419190998,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04539857522584101,
+        0.04643223791285111
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 55,
+      "run_order": 3,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 325.26666666666665,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose_rule_off"
+    },
+    {
+      "solver_ticks": 15759,
+      "arm_motion_ticks": 15723,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        36.55245196593949,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1015100729874192,
+        1.1159278393776393,
+        1.1073497316465652,
+        1.1046850494064278,
+        1.1826046134621016,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.04486448495696268,
+        0.04641357813013232
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 55,
+      "run_order": 4,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 65.5125,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "shortcut"
+    },
+    {
+      "solver_ticks": 78860,
+      "arm_motion_ticks": 78824,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.120107450880221,
+        1.119854315368765,
+        1.16738501890161,
+        1.1146346576107378,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.0449506841814103,
+        0.045626397703906654
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 56,
+      "run_order": 5,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 328.43333333333334,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "win"
+    },
+    {
+      "solver_ticks": 67696,
+      "arm_motion_ticks": 67660,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.120107450880221,
+        1.1057741769917449,
+        1.16738501890161,
+        1.113966770948926,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.0449506841814103,
+        0.045626397703906654
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 56,
+      "run_order": 6,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 281.9166666666667,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose"
+    },
+    {
+      "solver_ticks": 78360,
+      "arm_motion_ticks": 78324,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.120107450880221,
+        1.1199161008037017,
+        1.16738501890161,
+        1.1145653059300857,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.0449506841814103,
+        0.045626397703906654
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 56,
+      "run_order": 7,
+      "completed": true,
+      "timed_out": false,
+      "benchmark_score": 100.0,
+      "ended_sim_s": 326.35,
+      "source_score": 4,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "lose_rule_off"
+    },
+    {
+      "solver_ticks": 15852,
+      "arm_motion_ticks": 15816,
+      "max_motor_Nm": [
+        39.0,
+        39.0,
+        35.58083160974934,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "max_abs_rad_s": [
+        1.1014986600263985,
+        1.1170168381882724,
+        1.1120860242187454,
+        1.1041573254811996,
+        1.1867275751451734,
+        1.2,
+        1.2
+      ],
+      "force_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_overruns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finger_max_abs_m_s": [
+        0.044604651756462964,
+        0.045615596402282986
+      ],
+      "finger_speed_overruns": [
+        0,
+        0
+      ],
+      "finger_overrun_examples": [],
+      "seed": 56,
+      "run_order": 8,
+      "completed": false,
+      "timed_out": false,
+      "benchmark_score": 0.0,
+      "ended_sim_s": 65.9,
+      "source_score": 0,
+      "active_command_caps_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "generated_urdf_speed_rad_s": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "oem_urdf_effort_Nm": [
+        39.0,
+        39.0,
+        39.0,
+        39.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "oem_urdf_speed_rad_s": [
+        1.3963,
+        1.3963,
+        1.3963,
+        1.3963,
+        1.2218,
+        1.2218,
+        1.2218
+      ],
+      "native_state": "Bullet getJointStates()[j][3] once per real solver step including 36 settle steps",
+      "condition": "shortcut"
+    }
+  ],
+  "review_b_wins": [
+    {
+      "model_id": "factorio-belt-budget-gen3",
+      "seed": 41,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-41-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 41,
+        "official_trace": "results/traces/win-41-0.jsonl",
+        "official_sha256": "87828e0a9b03a64235cb9a70666a078799881d8a87fedf5c4faebf49aee77753",
+        "raw_archive_member": "recordings/win-41.jsonl.gz",
+        "raw_sha256": "75e3d65d59bcafd4b6ce5e591c2dd19c731ffd705ba956ea01c230fc389b6017",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 359,
+            "raw_t": 17.9,
+            "event_t": 17.9,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11209,
+            "event_travel_m": 0.11209,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4252
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1539,
+            "raw_t": 76.8833,
+            "event_t": 76.8833,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10507,
+            "event_travel_m": 0.10507,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0441
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9586
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1748,
+            "raw_t": 87.2833,
+            "event_t": 87.2833,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01354,
+            "event_travel_m": 0.01354,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 37.6491
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 37.3009
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 37.8126
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2345,
+          2826,
+          2982,
+          3526,
+          4101,
+          4249,
+          4847,
+          5033,
+          5434,
+          5622
+        ],
+        "delivery_raw_frame_lines": [
+          5851,
+          6114,
+          6338,
+          6631
+        ]
+      }
+    },
+    {
+      "model_id": "factorio-belt-budget-gen3",
+      "seed": 42,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-42-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 42,
+        "official_trace": "results/traces/win-42-0.jsonl",
+        "official_sha256": "ef5d88b4d7c576916671cd27b30f01c23299c871630f57f9489d0ddaa5a34cbc",
+        "raw_archive_member": "recordings/win-42.jsonl.gz",
+        "raw_sha256": "2547c46e22656a98403934ab597b29c33f8d7cc8dc815f2562e4c5a7043ae350",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 368,
+            "raw_t": 18.3333,
+            "event_t": 18.3333,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11204,
+            "event_travel_m": 0.11204,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4147
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1545,
+            "raw_t": 77.15,
+            "event_t": 77.15,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10503,
+            "event_travel_m": 0.10503,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0453
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9572
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1751,
+            "raw_t": 87.45,
+            "event_t": 87.45,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01319,
+            "event_travel_m": 0.01319,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 39.4499
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 39.0719
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 39.6413
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2351,
+          2833,
+          2987,
+          3539,
+          4109,
+          4263,
+          4859,
+          5044,
+          5447,
+          5634
+        ],
+        "delivery_raw_frame_lines": [
+          5860,
+          6125,
+          6352,
+          6646
+        ]
+      }
+    },
+    {
+      "model_id": "factorio-belt-budget-gen3",
+      "seed": 43,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-43-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 43,
+        "official_trace": "results/traces/win-43-0.jsonl",
+        "official_sha256": "f1e1443a645f998eff1872bc0384df1265818043c31a82d15d15cbeae94fb175",
+        "raw_archive_member": "recordings/win-43.jsonl.gz",
+        "raw_sha256": "6b9bae1b70836273f1e75509238d46cde3214e207a32b568bd73117e77ee4fca",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 347,
+            "raw_t": 17.2833,
+            "event_t": 17.2833,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11207,
+            "event_travel_m": 0.11207,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.429
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1530,
+            "raw_t": 76.3833,
+            "event_t": 76.3833,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10504,
+            "event_travel_m": 0.10504,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0714
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9358
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1738,
+            "raw_t": 86.75,
+            "event_t": 86.75,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01318,
+            "event_travel_m": 0.01318,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 39.3178
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 38.9461
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 39.5307
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2338,
+          2823,
+          2979,
+          3532,
+          4103,
+          4251,
+          4847,
+          5032,
+          5432,
+          5621
+        ],
+        "delivery_raw_frame_lines": [
+          5848,
+          6111,
+          6340,
+          6632
+        ]
+      }
+    },
+    {
+      "model_id": "factorio-belt-budget-gen3",
+      "seed": 44,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-44-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 44,
+        "official_trace": "results/traces/win-44-0.jsonl",
+        "official_sha256": "ee44c3881d6bb38c08d249a91ac88d4af549167183a53e88685a55e83659a622",
+        "raw_archive_member": "recordings/win-44.jsonl.gz",
+        "raw_sha256": "dae95278701e69f2d216a66583c6065e535e2b565475391e52a5f0fa45913c18",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 351,
+            "raw_t": 17.4833,
+            "event_t": 17.4833,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11202,
+            "event_travel_m": 0.11202,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.5936
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1538,
+            "raw_t": 76.7667,
+            "event_t": 76.7667,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10514,
+            "event_travel_m": 0.10514,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.1153
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9271
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1749,
+            "raw_t": 87.2833,
+            "event_t": 87.2833,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01318,
+            "event_travel_m": 0.01318,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 39.1012
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 38.7336
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 39.3042
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2347,
+          2822,
+          2975,
+          3726,
+          4257,
+          4407,
+          5004,
+          5188,
+          5589,
+          5773
+        ],
+        "delivery_raw_frame_lines": [
+          5996,
+          6258,
+          6487,
+          6780
+        ]
+      }
+    },
+    {
+      "model_id": "factorio-belt-budget-gen3",
+      "seed": 45,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-45-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 45,
+        "official_trace": "results/traces/win-45-0.jsonl",
+        "official_sha256": "03eccbac9a8931764c00f657ba15746c273eb3e87c69b23ebfea2c1d5ea84b6d",
+        "raw_archive_member": "recordings/win-45.jsonl.gz",
+        "raw_sha256": "101230e1918aa665c091d3afd69140dc30a30858a880d77a57440b5fec053f76",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 351,
+            "raw_t": 17.5,
+            "event_t": 17.5,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11206,
+            "event_travel_m": 0.11206,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4309
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1536,
+            "raw_t": 76.7167,
+            "event_t": 76.7167,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10503,
+            "event_travel_m": 0.10503,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0959
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9119
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1747,
+            "raw_t": 87.2167,
+            "event_t": 87.2167,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01311,
+            "event_travel_m": 0.01311,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 39.6023
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 39.2264
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 39.8267
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2343,
+          2825,
+          2980,
+          3529,
+          4101,
+          4247,
+          4846,
+          5033,
+          5435,
+          5623
+        ],
+        "delivery_raw_frame_lines": [
+          5850,
+          6113,
+          6344,
+          6635
+        ]
+      }
+    },
+    {
+      "model_id": "factorio-belt-budget-gen3",
+      "seed": 46,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-46-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 46,
+        "official_trace": "results/traces/win-46-0.jsonl",
+        "official_sha256": "22dd053e5b85cd99d95fd0e96316c7fa2b33f6e19f30b80473c5d38139df0bcd",
+        "raw_archive_member": "recordings/win-46.jsonl.gz",
+        "raw_sha256": "4e659dab8868f712d2cc53d8d0328aff28a981af026ffe051de8266832aedac2",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 352,
+            "raw_t": 17.55,
+            "event_t": 17.55,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11201,
+            "event_travel_m": 0.11201,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4191
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1533,
+            "raw_t": 76.6,
+            "event_t": 76.6,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10505,
+            "event_travel_m": 0.10505,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0348
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9843
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1743,
+            "raw_t": 87.0833,
+            "event_t": 87.0833,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.0135,
+            "event_travel_m": 0.0135,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 36.597
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 36.255
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 35.404
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 36.9241
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2340,
+          2822,
+          2979,
+          3527,
+          4101,
+          4248,
+          4840,
+          5027,
+          5429,
+          5616
+        ],
+        "delivery_raw_frame_lines": [
+          5839,
+          6098,
+          6326,
+          6614
+        ]
+      }
+    },
+    {
+      "model_id": "factorio-belt-budget-gen3",
+      "seed": 47,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-47-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 47,
+        "official_trace": "results/traces/win-47-0.jsonl",
+        "official_sha256": "c1379349c7fc6f32d627b72a84d19c98eb74edd8d5cde6a673bf92956c53b8e6",
+        "raw_archive_member": "recordings/win-47.jsonl.gz",
+        "raw_sha256": "4c8d75175cce2a804b42b72a716d7300d359697e4a30fdeeab3575e38a1a8e03",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 354,
+            "raw_t": 17.6167,
+            "event_t": 17.6167,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11205,
+            "event_travel_m": 0.11205,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4187
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1535,
+            "raw_t": 76.65,
+            "event_t": 76.65,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10509,
+            "event_travel_m": 0.10509,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.1296
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9066
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1745,
+            "raw_t": 87.15,
+            "event_t": 87.15,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01329,
+            "event_travel_m": 0.01329,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 38.5425
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 38.1876
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 38.743
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2344,
+          2828,
+          2984,
+          3530,
+          4100,
+          4247,
+          4845,
+          5031,
+          5434,
+          5622
+        ],
+        "delivery_raw_frame_lines": [
+          5840,
+          6065,
+          6290,
+          6543
+        ]
+      }
+    },
+    {
+      "model_id": "factorio-belt-budget-gen3",
+      "seed": 48,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-48-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 48,
+        "official_trace": "results/traces/win-48-0.jsonl",
+        "official_sha256": "2d1904b97a57f941f9c418cdf8c0ba4754f6093e6131ae7509f8d9f2da0fecb4",
+        "raw_archive_member": "recordings/win-48.jsonl.gz",
+        "raw_sha256": "53967c67eb169b59c0367c9435b521f59a544975688b2c7618dcd0e9bce0ff46",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 365,
+            "raw_t": 18.2,
+            "event_t": 18.2,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11207,
+            "event_travel_m": 0.11207,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4293
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1543,
+            "raw_t": 77.0667,
+            "event_t": 77.0667,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10501,
+            "event_travel_m": 0.10501,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.073
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9416
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1753,
+            "raw_t": 87.5167,
+            "event_t": 87.5167,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01354,
+            "event_travel_m": 0.01354,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 37.5519
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 37.2061
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 37.6983
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2350,
+          2833,
+          2989,
+          3536,
+          4101,
+          4257,
+          4855,
+          5039,
+          5442,
+          5628
+        ],
+        "delivery_raw_frame_lines": [
+          5854,
+          6117,
+          6346,
+          6640
+        ]
+      }
+    },
+    {
+      "model_id": "factorio-belt-budget-gen3",
+      "seed": 49,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-49-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 49,
+        "official_trace": "results/traces/win-49-0.jsonl",
+        "official_sha256": "3ffbfd12639298b3a10090746b2b09355b0a964f9bb4feb1f360166ebda89c6a",
+        "raw_archive_member": "recordings/win-49.jsonl.gz",
+        "raw_sha256": "4c58ceb0ca3cc4b14135c8e7aada1561cdaebf962fee09beb8962f21be3efb19",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 357,
+            "raw_t": 17.7667,
+            "event_t": 17.7667,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11206,
+            "event_travel_m": 0.11206,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4305
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1537,
+            "raw_t": 76.75,
+            "event_t": 76.75,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.1051,
+            "event_travel_m": 0.1051,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0933
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9497
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1746,
+            "raw_t": 87.2,
+            "event_t": 87.2,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01303,
+            "event_travel_m": 0.01303,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 39.935
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 39.5562
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 40.1484
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2346,
+          2831,
+          2988,
+          3534,
+          4107,
+          4255,
+          4849,
+          5037,
+          5438,
+          5624
+        ],
+        "delivery_raw_frame_lines": [
+          5850,
+          6073,
+          6298,
+          6552
+        ]
+      }
+    },
+    {
+      "model_id": "factorio-belt-budget-gen3",
+      "seed": 50,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-50-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 50,
+        "official_trace": "results/traces/win-50-0.jsonl",
+        "official_sha256": "4a4b49813326223b5b9440438437d8e16df0339690a15168c356d6ce95685802",
+        "raw_archive_member": "recordings/win-50.jsonl.gz",
+        "raw_sha256": "51c2ca1d9b948efe30984b7ca1b08cbad2541549a2315fee2c053b62911c1eae",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 359,
+            "raw_t": 17.8833,
+            "event_t": 17.8833,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11209,
+            "event_travel_m": 0.11209,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4253
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1538,
+            "raw_t": 76.7667,
+            "event_t": 76.7667,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10509,
+            "event_travel_m": 0.10509,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.006
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9997
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1746,
+            "raw_t": 87.1167,
+            "event_t": 87.1167,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01334,
+            "event_travel_m": 0.01334,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 38.2063
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 37.8611
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 38.4053
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2339,
+          2815,
+          2969,
+          3515,
+          4083,
+          4237,
+          4831,
+          5018,
+          5418,
+          5606
+        ],
+        "delivery_raw_frame_lines": [
+          5831,
+          6094,
+          6319,
+          6612
+        ]
+      }
+    },
+    {
+      "model_id": "factorio-belt-budget-gen3",
+      "seed": 51,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-51-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 51,
+        "official_trace": "results/traces/win-51-0.jsonl",
+        "official_sha256": "7994d3ebc7ab1a88a5a3d6da598179e706b80342db583d62cb81068df83b1f1c",
+        "raw_archive_member": "recordings/win-51.jsonl.gz",
+        "raw_sha256": "5817bac11ec88dcbafdaa8d5f8c88187b3d32b420d737436837de372c0eb1419",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 351,
+            "raw_t": 17.5,
+            "event_t": 17.5,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11206,
+            "event_travel_m": 0.11206,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4309
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1531,
+            "raw_t": 76.5,
+            "event_t": 76.5,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10509,
+            "event_travel_m": 0.10509,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0611
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.955
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1741,
+            "raw_t": 86.9667,
+            "event_t": 86.9667,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01373,
+            "event_travel_m": 0.01373,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 35.0204
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 34.7158
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 33.9305
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 35.3262
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2342,
+          2821,
+          2976,
+          3519,
+          4053,
+          4201,
+          4802,
+          4989,
+          5391,
+          5578
+        ],
+        "delivery_raw_frame_lines": [
+          5804,
+          6065,
+          6296,
+          6589
+        ]
+      }
+    },
+    {
+      "model_id": "factorio-belt-budget-gen3",
+      "seed": 52,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-52-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 52,
+        "official_trace": "results/traces/win-52-0.jsonl",
+        "official_sha256": "4bdd94fcb359ff45459db5467eabfe41bc946f6d5678431d588b60777fb2027a",
+        "raw_archive_member": "recordings/win-52.jsonl.gz",
+        "raw_sha256": "2dc1ffcee822e69c359cc5ae19b6624dcc586ff34d806b3d2f3170d82bfd791d",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 364,
+            "raw_t": 18.1333,
+            "event_t": 18.1333,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11202,
+            "event_travel_m": 0.11202,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.5973
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1544,
+            "raw_t": 77.0667,
+            "event_t": 77.0667,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10507,
+            "event_travel_m": 0.10507,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0754
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9673
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1753,
+            "raw_t": 87.4833,
+            "event_t": 87.4833,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01376,
+            "event_travel_m": 0.01376,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 36.2332
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 35.9891
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 36.3169
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2357,
+          2836,
+          2990,
+          3538,
+          4104,
+          4259,
+          4858,
+          5043,
+          5447,
+          5634
+        ],
+        "delivery_raw_frame_lines": [
+          5859,
+          6121,
+          6346,
+          6638
+        ]
+      }
+    },
+    {
+      "model_id": "factorio-belt-budget-gen3",
+      "seed": 53,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-53-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 53,
+        "official_trace": "results/traces/win-53-0.jsonl",
+        "official_sha256": "a299e6e12d5c6fbee2615caee4c8c5e8cc5caebac95f57b8c0b6365513cb3260",
+        "raw_archive_member": "recordings/win-53.jsonl.gz",
+        "raw_sha256": "a722a3a849cf7d02c38047fcd4af0d41438395b67063a6568618f8e808b3cc0f",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 340,
+            "raw_t": 16.9167,
+            "event_t": 16.9167,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.1121,
+            "event_travel_m": 0.1121,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4241
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1527,
+            "raw_t": 76.25,
+            "event_t": 76.25,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10502,
+            "event_travel_m": 0.10502,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.1539
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.8807
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1736,
+            "raw_t": 86.6667,
+            "event_t": 86.6667,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01334,
+            "event_travel_m": 0.01334,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 38.2004
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 37.8552
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 38.3987
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2344,
+          2826,
+          2983,
+          3522,
+          4096,
+          4244,
+          4836,
+          5021,
+          5422,
+          5610
+        ],
+        "delivery_raw_frame_lines": [
+          5837,
+          6100,
+          6331,
+          6624
+        ]
+      }
+    },
+    {
+      "model_id": "factorio-belt-budget-gen3",
+      "seed": 54,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-54-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 54,
+        "official_trace": "results/traces/win-54-0.jsonl",
+        "official_sha256": "b96e115d3ce7583319709845115d22b6a2e59e47ba756422ed47f280589b4cbf",
+        "raw_archive_member": "recordings/win-54.jsonl.gz",
+        "raw_sha256": "72bdb682b50117d9d7d76bdfc20e78ca1d380b9c4fb116db6210215e76696e34",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 361,
+            "raw_t": 18.0,
+            "event_t": 18.0,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11201,
+            "event_travel_m": 0.11201,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4165
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1542,
+            "raw_t": 77.05,
+            "event_t": 77.05,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10506,
+            "event_travel_m": 0.10506,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0789
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9361
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1751,
+            "raw_t": 87.4833,
+            "event_t": 87.4833,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01331,
+            "event_travel_m": 0.01331,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 38.6298
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 38.2688
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 38.8051
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2353,
+          2829,
+          2986,
+          3534,
+          4068,
+          4224,
+          4822,
+          5006,
+          5407,
+          5594
+        ],
+        "delivery_raw_frame_lines": [
+          5818,
+          6081,
+          6309,
+          6603
+        ]
+      }
+    },
+    {
+      "model_id": "factorio-belt-budget-gen3",
+      "seed": 55,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-55-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 55,
+        "official_trace": "results/traces/win-55-0.jsonl",
+        "official_sha256": "834b7eaff741b274407f8c09d3ef81467e7c73f46c38dfc04f87fbfd395f96ff",
+        "raw_archive_member": "recordings/win-55.jsonl.gz",
+        "raw_sha256": "89056e4b2ae4198b46a6353353ab337e03bd7a9e18070bd1bc837814d18f4526",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 340,
+            "raw_t": 16.95,
+            "event_t": 16.95,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11204,
+            "event_travel_m": 0.11204,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.4236
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1525,
+            "raw_t": 76.1833,
+            "event_t": 76.1833,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10503,
+            "event_travel_m": 0.10503,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.1683
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.8692
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1734,
+            "raw_t": 86.5833,
+            "event_t": 86.5833,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.01334,
+            "event_travel_m": 0.01334,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 38.2091
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 37.8638
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 38.4084
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2336,
+          2816,
+          2969,
+          3517,
+          4048,
+          4192,
+          4790,
+          4976,
+          5376,
+          5564
+        ],
+        "delivery_raw_frame_lines": [
+          5789,
+          6052,
+          6280,
+          6573
+        ]
+      }
+    },
+    {
+      "model_id": "factorio-belt-budget-gen3",
+      "seed": 56,
+      "subgoals": 14,
+      "action_kinds": [
+        "opening",
+        "pulling",
+        "pressing"
+      ],
+      "trace_ref": "results/traces/win-56-0.jsonl",
+      "evidence": {
+        "model_role": "third",
+        "seed": 56,
+        "official_trace": "results/traces/win-56-0.jsonl",
+        "official_sha256": "bd90829d3d1c9fa9ebc274588a6533d1d0af9ace2f67b0e9e6a5245de01c3f1b",
+        "raw_archive_member": "recordings/win-56.jsonl.gz",
+        "raw_sha256": "6db0244d0eb2a0a1363dc4fe78c852aaa1da3df7f71e250f0d6fd1071f10304c",
+        "scored_recipe_events": 10,
+        "scored_deliveries": 4,
+        "scored_subgoals_lower_bound": 14,
+        "additional_physical_prerequisites": 3,
+        "qualifying_non_grasp_action_kinds": 3,
+        "produced": {
+          "plate": 6,
+          "gear": 2,
+          "belt": 4
+        },
+        "action_categories": {
+          "opening": {
+            "frame_line": 348,
+            "raw_t": 17.3167,
+            "event_t": 17.3167,
+            "joint": "hatch_joint_m",
+            "raw_travel_m": 0.11202,
+            "event_travel_m": 0.11202,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 9,
+                "normal_force_N": 0.5923
+              }
+            ],
+            "contact_s": null
+          },
+          "pulling": {
+            "frame_line": 1532,
+            "raw_t": 76.4833,
+            "event_t": 76.4833,
+            "joint": "drawer_joint_m",
+            "raw_travel_m": 0.10511,
+            "event_travel_m": 0.10511,
+            "contact_threshold_N": 0.05,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 17.0734
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 14.9304
+              }
+            ],
+            "contact_s": null
+          },
+          "pressing": {
+            "frame_line": 1740,
+            "raw_t": 86.8167,
+            "event_t": 86.8167,
+            "joint": "selector_joint_m",
+            "raw_travel_m": 0.0132,
+            "event_travel_m": 0.0132,
+            "contact_threshold_N": 0.12,
+            "actual_finger_contacts": [
+              {
+                "finger": 10,
+                "normal_force_N": 39.0458
+              },
+              {
+                "finger": 10,
+                "normal_force_N": 38.6819
+              },
+              {
+                "finger": 9,
+                "normal_force_N": 39.2635
+              }
+            ],
+            "contact_s": 0.0667
+          }
+        },
+        "recipe_raw_frame_lines": [
+          2339,
+          2818,
+          2971,
+          3518,
+          4073,
+          4217,
+          4812,
+          4998,
+          5398,
+          5586
+        ],
+        "delivery_raw_frame_lines": [
+          5807,
+          6070,
+          6294,
+          6590
+        ]
+      }
+    }
+  ]
+}

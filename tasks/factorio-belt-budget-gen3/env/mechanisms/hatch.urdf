@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<robot name="furnace_fuel_access">
+  <link name="fixed_rail"/>
+  <link name="sliding_hatch">
+    <inertial><mass value="0.12"/><inertia ixx=".00020" iyy=".00020" izz=".00030" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><origin xyz="0 0 .097"/><geometry><box size=".12 .12 .010"/></geometry><material name="metal"><color rgba=".40 .46 .49 1"/></material></visual>
+    <collision><origin xyz="0 0 .097"/><geometry><box size=".12 .12 .010"/></geometry></collision>
+    <visual><origin xyz="-.070 0 .11"/><geometry><cylinder radius=".021" length=".040"/></geometry><material name="handle"><color rgba=".91 .62 .12 1"/></material></visual>
+    <collision><origin xyz="-.070 0 .11"/><geometry><cylinder radius=".021" length=".040"/></geometry></collision>
+  </link>
+  <joint name="open_fuel_access" type="prismatic">
+    <parent link="fixed_rail"/><child link="sliding_hatch"/><axis xyz="1 0 0"/>
+    <limit lower="0" upper=".13" effort="12" velocity=".2"/><dynamics damping=".25" friction=".05"/>
+  </joint>
+</robot>

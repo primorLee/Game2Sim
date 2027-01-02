@@ -1,0 +1,21 @@
+factorio-belt-budget-gen3
+
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `reserve_plates` | 16/16 | 0 | 329.86 | 4 | 100 |
+| Losing plan | `all_gears` | 0/16 | 0 | 283.71 | 0 | 0 |
+| Losing plan, tested rule off | `all_gears` | 16/16 | 0 | 327.83 | 4 | 100 |
+| Shortcut | `raw_delivery` | 0/16 | 0 | 65.77 | 0 | 0 |
+
+PASS  The winning plan completes every trial, and the losing plan none
+PASS  With the tested rule off, the losing plan completes the trials it lost
+PASS  The shortcut scores no more than the winning plan
+        prohibited action in shortcut: unprocessed_delivery, seeds 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56
+
+ended    win: trial_end × 16
+ended    lose: trial_end × 16
+ended    lose_rule_off: trial_end × 16
+ended    shortcut: trial_end × 16
+tests    Ran 19 tests in 19.843s, OK
+
+The folder is ready for a review.

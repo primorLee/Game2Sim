@@ -1,0 +1,54 @@
+{
+  "runtime_digest": "b2aa9cae67",
+  "seed": 41,
+  "condition": "lose",
+  "bound_native_raw_sha256": "d0eae5c191b1b1fa30bad1c9c31dd30fcc8b11773c53aa177528e79d19a13a02",
+  "bound_official_trace_sha256": "2158c6183698107ecf47b8355d485e033b3bfa14fc786caa2ff5a2dfa612d688",
+  "rendering": "read-only native Bullet direct rendering of recorded joint/fixture/body poses and recorded native camera parameters; event-preserving sampling .15s near key events/.70s ordinary, main native 768x480 and insets native416x260 composited to720p; display world only, no new trial or evidence; reconstructed JPEG pixel hashes are not stored source API JPEG hashes",
+  "scored_end": 0.0,
+  "raw_states": 5699,
+  "video_frames": 2503,
+  "ffprobe": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "24/1",
+    "duration": "104.291667",
+    "nb_frames": "2503"
+  },
+  "review_b": null,
+  "files": {
+    "third-lose-41.mp4": {
+      "size": 4130376,
+      "sha256": "26536ac59baf9b224834d4b3cbf0b0b2d1d7ee923c7549213b3e9e3b6951c4ab"
+    },
+    "third-lose-41.camera.jsonl": {
+      "size": 706315,
+      "sha256": "d14265836d2ec7f3fea1e6d0b7f12404102d0195b706358660a88b2ed7e7275d"
+    },
+    "third-product-gear.png": {
+      "size": 347166,
+      "sha256": "1b2409f22f804eb0aebeb4cf3e1623c74990057342fba681de3e0141511ec9ba"
+    },
+    "third-product-plate.png": {
+      "size": 284320,
+      "sha256": "800c5a01d7287a867f76d9c8e46739ae754874cf80298b79de98beec82369fc1"
+    },
+    "third-native-drawer.png": {
+      "size": 224065,
+      "sha256": "63b1e501fa4cc5241597f58f89900a57af4c3b4621891d71ba2de59131433b96"
+    },
+    "third-native-held.png": {
+      "size": 225421,
+      "sha256": "07c2bffb3095e339dcb80914f4b2fbea6d640d79e235d7afe9589874e5d9652a"
+    },
+    "third-native-start.png": {
+      "size": 224783,
+      "sha256": "cf5228d518c61853e98eb0fa7fb0056b2d3865e484f003a6d769a7a8ff95a2e3"
+    },
+    "third-native-terminal.png": {
+      "size": 225811,
+      "sha256": "e2937ce0b7951743e778cf0dcbdfd2c6a6f8047910cc1800a6f25021c1c8e54c"
+    }
+  }
+}

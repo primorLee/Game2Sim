@@ -1,0 +1,56 @@
+{
+  "same_geometry_hashes": {
+    "layout.py": "36f53e67b9892c468ace3b5814c9f2e89f14be743f12b84ccd0c2de533693a5a",
+    "visuals.py": "5596594f8d90ef97ac29768bdc81171e2d7b850f9d9831529e4fcba7a73a5f55",
+    "selector.urdf": "34be29fcb329088561f71122c9a67787fd2c378a48adfc24389b760f9f0eebf6",
+    "mechanisms/hatch.urdf": "7403e786c1c45fde1fa6e778d719f59fc9cfae8fa4cc4ec844d42d5cc74bb226",
+    "mechanisms/drawer.urdf": "1269f7ce17d46225c912ef93a3374dc3e1afec6575db17968422af7229bd7e37"
+  },
+  "same_seeds_plans_tested_rule_prohibited_trial": true,
+  "normalized_rules_AST_equal": true,
+  "uniform_physical_clock_factors": {
+    "first": 1.0,
+    "second": 1.0,
+    "third": 1.85
+  },
+  "models": {
+    "first": {
+      "model": "Franka Emika Panda",
+      "runtime": "efe81e7238",
+      "rows": 64,
+      "wins": 16,
+      "native_tests": 19,
+      "source": "tasks/factorio-belt-budget",
+      "clock_factor": 1.0,
+      "original_media_runtime": "7a58f43c13",
+      "compatibility_audit": "tasks/factorio-belt-budget/results/native-stdout-compatibility-audit.json",
+      "native_stdout_only_replay_equivalence": true
+    },
+    "second": {
+      "model": "UFACTORY xArm6",
+      "runtime": "fced35adc9",
+      "rows": 64,
+      "wins": 16,
+      "native_tests": 19,
+      "source": "tasks/factorio-belt-budget-xarm6",
+      "clock_factor": 1.0,
+      "original_media_runtime": "c6602d7598",
+      "compatibility_audit": "tasks/factorio-belt-budget-xarm6/results/native-stdout-compatibility-audit.json",
+      "native_stdout_only_replay_equivalence": true
+    },
+    "third": {
+      "model": "Kinova Gen3 7-DoF",
+      "runtime": "f18650a509",
+      "rows": 64,
+      "wins": 16,
+      "native_tests": 19,
+      "source": "tasks/factorio-belt-budget-gen3",
+      "clock_factor": 1.85,
+      "original_media_runtime": "b2aa9cae67",
+      "compatibility_audit": "tasks/factorio-belt-budget-gen3/results/native-stdout-compatibility-audit.json",
+      "native_stdout_only_replay_equivalence": true
+    }
+  },
+  "note": "The third less-fast real contact controller uniformly scales all source recipe, fuel and physical deadline times by 1.85; source logical deadline and causal decision remain identical.",
+  "native_stdout_only_compatibility_validation_run": 53271634029
+}

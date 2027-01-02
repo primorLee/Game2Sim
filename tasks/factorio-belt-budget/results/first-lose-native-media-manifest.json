@@ -1,0 +1,59 @@
+{
+  "runtime_digest": "7a58f43c13",
+  "model_id": "factorio-belt-budget",
+  "seed": 41,
+  "condition": "lose",
+  "bound_native_raw_sha256": "d2b4e6c73743741a319d9f68febc1d0b33db7c1dee7abaefbf21dda23a1a8982",
+  "bound_official_trace_sha256": "67e4365af07831b3ad3992fb35e6cfc6ef6c4b11a3c6ac82f3857ae4d8f89fdb",
+  "rendering": "read-only native Bullet direct rendering of recorded joint/fixture/body poses and recorded native camera parameters; event-preserving sampling .15s near key events/.70s ordinary, main native 768x480 and insets native416x260 composited to720p; display world only, no new trial or evidence; reconstructed JPEG pixel hashes are not stored source API JPEG hashes",
+  "scored_end": 0.0,
+  "raw_states": 3032,
+  "video_frames": 1437,
+  "ffprobe": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "24/1",
+    "duration": "59.875000",
+    "nb_frames": "1437"
+  },
+  "review_b": null,
+  "files": {
+    "first-lose-41.mp4": {
+      "size": 2646512,
+      "sha256": "5e70a3d2eec38d9ba44507f93ed551fcb0341775f555973fdd70669feddeb434"
+    },
+    "first-lose-41.camera.jsonl": {
+      "size": 422558,
+      "sha256": "d957c9ca4823605081b1e7bd81a71ec7851e254d08848ecce11f1f511d845b11"
+    },
+    "first-lose-product-gear.png": {
+      "size": 348075,
+      "sha256": "e49e4dcdaf4bf4c806717f6e60b967dc1c66928d5a7c967b1ada73a8de0ceb0f"
+    },
+    "first-lose-product-plate.png": {
+      "size": 288250,
+      "sha256": "01293edbff657417ef3a119237a6188aced3e0dea14e44cc1e6a12988380f364"
+    },
+    "first-lose-native-drawer.png": {
+      "size": 226611,
+      "sha256": "fbcaac898b7f92fce0e8f5e3d5558f27931c82a677052946d1b228e974a8e58a"
+    },
+    "first-lose-native-held.png": {
+      "size": 225278,
+      "sha256": "3d0dd74d97b2d50b472f984bf529ae1008ee28ebd3d6c666dab8d3a9e07b8e82"
+    },
+    "first-lose-native-start.png": {
+      "size": 224984,
+      "sha256": "80d57e725784c2f05c9878074aa1d97f651456095b7b07f63895b3ac4a00097d"
+    },
+    "first-lose-native-terminal.png": {
+      "size": 224707,
+      "sha256": "b513255c4ddc1235f827af41806d7373f3a94407e1c84e5e8507a38d2a9f49e8"
+    },
+    "first-lose-native-wrist.png": {
+      "size": 87680,
+      "sha256": "08e59028478e5e3e63f7f80fed2994c9a37da68c15ee6f2ee2e280169248b02a"
+    }
+  }
+}
