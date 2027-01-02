@@ -1,0 +1,86 @@
+{
+  "states_20hz": {
+    "samples": {
+      "red_gem_1": 841,
+      "blue_gem_1": 833,
+      "red_gem_2": 399,
+      "blue_gem_2": 389,
+      "red_gem_3": 899,
+      "blue_gem_3": 1456
+    },
+    "index": {
+      "min_overlap_y_mm": 0.64244,
+      "min_overlap_z_mm": 14.59106,
+      "closest_edge_range_mm": [
+        -0.07675,
+        0.0147
+      ]
+    },
+    "middle": {
+      "min_overlap_y_mm": 10.60088,
+      "min_overlap_z_mm": 14.58776,
+      "closest_edge_range_mm": [
+        -0.07897,
+        0.0133
+      ]
+    },
+    "ring": {
+      "min_overlap_y_mm": 0.70065,
+      "min_overlap_z_mm": 14.59133,
+      "closest_edge_range_mm": [
+        -0.07692,
+        0.04145
+      ]
+    },
+    "thumb": {
+      "min_overlap_y_mm": 10.61004,
+      "min_overlap_z_mm": 14.60639,
+      "closest_edge_range_mm": [
+        -0.16895,
+        -0.02928
+      ]
+    }
+  },
+  "film_24fps": {
+    "samples": {
+      "red_gem_1": 771,
+      "blue_gem_1": 760,
+      "red_gem_2": 275,
+      "blue_gem_2": 264,
+      "red_gem_3": 619,
+      "blue_gem_3": 946
+    },
+    "index": {
+      "min_overlap_y_mm": 0.38087,
+      "min_overlap_z_mm": 14.59281,
+      "closest_edge_range_mm": [
+        -0.07668,
+        0.56422
+      ]
+    },
+    "middle": {
+      "min_overlap_y_mm": 10.60137,
+      "min_overlap_z_mm": 14.59505,
+      "closest_edge_range_mm": [
+        -0.07858,
+        0.60273
+      ]
+    },
+    "ring": {
+      "min_overlap_y_mm": 0.57896,
+      "min_overlap_z_mm": 14.59163,
+      "closest_edge_range_mm": [
+        -0.07416,
+        0.5653
+      ]
+    },
+    "thumb": {
+      "min_overlap_y_mm": 10.61008,
+      "min_overlap_z_mm": 14.60356,
+      "closest_edge_range_mm": [
+        -0.20768,
+        0.16441
+      ]
+    }
+  }
+}

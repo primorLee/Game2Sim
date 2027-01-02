@@ -1,0 +1,249 @@
+{
+  "seed": 20,
+  "dt": 0.005,
+  "revision": "dc2da439644c2d2d6bcd81d48dd051a7cc628fd8",
+  "checks": [
+    {
+      "case": "back_on_plinth",
+      "seconds": 9.51,
+      "gems": [],
+      "measured": [
+        {
+          "gem": "red_gem_1",
+          "target": "red_gem_1",
+          "max_offset_mm": 1.058
+        },
+        {
+          "gem": "blue_gem_1",
+          "target": "blue_gem_1",
+          "max_offset_mm": 1.063
+        }
+      ]
+    },
+    {
+      "case": "suspended",
+      "seconds": 54.03,
+      "gems": [],
+      "measured": [
+        {
+          "gem": "red_gem_1",
+          "target": "red_basin_1",
+          "max_offset_mm": 0.837,
+          "min_gap_mm": 2.323,
+          "min_pad_N": 1.513
+        },
+        {
+          "gem": "blue_gem_1",
+          "target": "blue_basin_1",
+          "max_offset_mm": 0.78,
+          "min_gap_mm": 79.311,
+          "min_pad_N": 1.525
+        }
+      ]
+    },
+    {
+      "case": "lowered_ruby_dropped_sapphire",
+      "seconds": 55.84,
+      "gems": [
+        "red_gem_1"
+      ],
+      "measured": [
+        {
+          "gem": "red_gem_1",
+          "target": "red_basin_1",
+          "max_offset_mm": 1.98,
+          "min_support_N": 3.434,
+          "max_pad_N": 0.0
+        },
+        {
+          "gem": "blue_gem_1",
+          "target": "blue_basin_1",
+          "max_offset_mm": 4.146,
+          "min_support_N": 3.433,
+          "max_pad_N": 0.0
+        }
+      ]
+    },
+    {
+      "case": "removed_after_credit",
+      "seconds": 59.32,
+      "gems": [],
+      "measured": [
+        {
+          "gem": "red_gem_1",
+          "target": "red_basin_1",
+          "max_offset_mm": 1.655,
+          "min_gap_mm": 308.157,
+          "min_pad_N": 1.405
+        },
+        {
+          "gem": "blue_gem_1",
+          "target": "blue_basin_1",
+          "max_offset_mm": 4.097,
+          "min_gap_mm": 308.094,
+          "min_pad_N": 1.596
+        }
+      ]
+    },
+    {
+      "case": "swapped_trays",
+      "seconds": 84.34,
+      "gems": [],
+      "measured": [
+        {
+          "gem": "red_gem_1",
+          "target": "blue_basin_1",
+          "max_offset_mm": 1.629,
+          "min_support_N": 3.433,
+          "max_pad_N": 0.0
+        },
+        {
+          "gem": "blue_gem_1",
+          "target": "red_basin_1",
+          "max_offset_mm": 4.005,
+          "min_support_N": 3.433,
+          "max_pad_N": 0.0
+        }
+      ]
+    },
+    {
+      "case": "recovered_to_own_trays",
+      "seconds": 113.06,
+      "gems": [
+        "blue_gem_1",
+        "red_gem_1"
+      ],
+      "measured": [
+        {
+          "gem": "red_gem_1",
+          "target": "red_basin_1",
+          "max_offset_mm": 1.575,
+          "min_support_N": 3.433,
+          "max_pad_N": 0.0
+        },
+        {
+          "gem": "blue_gem_1",
+          "target": "blue_basin_1",
+          "max_offset_mm": 5.09,
+          "min_support_N": 3.432,
+          "max_pad_N": 0.0
+        }
+      ]
+    }
+  ],
+  "first_free_sample_mm": {
+    "red_gem_1": 1.102,
+    "blue_gem_1": 77.38
+  },
+  "events": [
+    {
+      "t": 5.605,
+      "event": "gem_lifted",
+      "gem": "blue_gem_1",
+      "robot": "kuka_water",
+      "height": 0.206881,
+      "dwell": 0.3,
+      "fingers_N": [
+        1.633,
+        1.74,
+        1.778,
+        5.018
+      ],
+      "score": 0,
+      "milestones": 0
+    },
+    {
+      "t": 5.675,
+      "event": "gem_lifted",
+      "gem": "red_gem_1",
+      "robot": "kuka_fire",
+      "height": 0.20688,
+      "dwell": 0.3,
+      "fingers_N": [
+        1.638,
+        1.739,
+        1.779,
+        5.02
+      ],
+      "score": 0,
+      "milestones": 0
+    },
+    {
+      "t": 54.195,
+      "event": "gem_released",
+      "gem": "red_gem_1",
+      "robot": "kuka_fire",
+      "basin": "red_basin_1",
+      "gap_mm": 1.133,
+      "score": 0,
+      "milestones": 4
+    },
+    {
+      "t": 54.51,
+      "event": "gem_deposited",
+      "gem": "red_gem_1",
+      "basin": "red_basin_1",
+      "dwell": 0.25,
+      "error_mm": 1.98,
+      "bed_N": 3.4336,
+      "pad_N": 0.0,
+      "speed_mm_s": 0.3448,
+      "score": 1,
+      "milestones": 5
+    },
+    {
+      "t": 56.5,
+      "event": "gem_removed",
+      "gem": "red_gem_1",
+      "basin": "red_basin_1",
+      "score": 0,
+      "milestones": 4
+    },
+    {
+      "t": 108.005,
+      "event": "gem_released",
+      "gem": "blue_gem_1",
+      "robot": "kuka_water",
+      "basin": "blue_basin_1",
+      "gap_mm": 0.364,
+      "score": 0,
+      "milestones": 4
+    },
+    {
+      "t": 108.625,
+      "event": "gem_deposited",
+      "gem": "blue_gem_1",
+      "basin": "blue_basin_1",
+      "dwell": 0.25,
+      "error_mm": 5.09,
+      "bed_N": 3.4345,
+      "pad_N": 0.0,
+      "speed_mm_s": 0.5443,
+      "score": 1,
+      "milestones": 5
+    },
+    {
+      "t": 110.375,
+      "event": "gem_released",
+      "gem": "red_gem_1",
+      "robot": "kuka_fire",
+      "basin": "red_basin_1",
+      "gap_mm": 0.142,
+      "score": 1,
+      "milestones": 5
+    },
+    {
+      "t": 110.69,
+      "event": "gem_deposited",
+      "gem": "red_gem_1",
+      "basin": "red_basin_1",
+      "dwell": 0.25,
+      "error_mm": 1.575,
+      "bed_N": 3.4335,
+      "pad_N": 0.0,
+      "speed_mm_s": 0.5687,
+      "score": 2,
+      "milestones": 6
+    }
+  ]
+}

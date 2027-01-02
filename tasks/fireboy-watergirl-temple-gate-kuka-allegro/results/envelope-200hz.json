@@ -1,0 +1,63 @@
+{
+  "revision": "dc2da439644c2d2d6bcd81d48dd051a7cc628fd8",
+  "dt": 0.005,
+  "bounds": [
+    {
+      "robot": "kuka_fire",
+      "body_count": 28,
+      "samples": 740905,
+      "min_xyz_m": [
+        -0.253873,
+        -0.25,
+        -0.0
+      ],
+      "max_xyz_m": [
+        0.679705,
+        0.28706,
+        1.538065
+      ],
+      "width_m": 0.53706,
+      "yaw_radius_m": 0.681628
+    },
+    {
+      "robot": "kuka_water",
+      "body_count": 28,
+      "samples": 742105,
+      "min_xyz_m": [
+        -0.253873,
+        -0.25,
+        -0.0
+      ],
+      "max_xyz_m": [
+        0.679705,
+        0.28706,
+        1.538065
+      ],
+      "width_m": 0.53706,
+      "yaw_radius_m": 0.681628
+    }
+  ],
+  "min_passage_m": {
+    "entry": 3.431,
+    "gate_a": 1.476,
+    "bypass": 2.05,
+    "gate_b": 2.45,
+    "vault": 2.94,
+    "gate_c": 2.477,
+    "wing": 2.041
+  },
+  "turn_diameter_spare_m": 0.112744,
+  "min_total_normal_N": 9.7554,
+  "friction_limit_over_weight": 5.68248,
+  "support_N": [
+    3.4334042072296143,
+    3.4335925579071045
+  ],
+  "free_m_s": 0.725681,
+  "loaded_m_s": 0.527103,
+  "free_s": 4.14,
+  "grasp_s": 2.96,
+  "carry_s": 15.16,
+  "place_s": 3.55,
+  "loaded_steps": 3032
+}

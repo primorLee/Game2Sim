@@ -17,10 +17,13 @@ side of a closed gate.
 **Cooperation** in *Fireboy and Watergirl*. This is the dexterous-hand
 version of [Temple Gate](../fireboy-watergirl-temple-gate/) at `49cf127`.
 Both players change together. One team controller drives two separate
-mobile manipulators through the same six chambers. The
-[plan comparison](policies/plans.py) changes one decision, when the
-first robot leaves its plate. The test disables only `button_requires_hold`
-and retries the early departure on the same starts.
+mobile manipulators through the same six chambers. The surveyed layouts
+and game rules match those of the parallel gripper version. The new
+arm and hand let us check whether the same handover still works with
+four contacts per robot. The [plans](policies/plans.py) differ in one
+decision about when the first robot leaves its plate. The test disables
+only `button_requires_hold` and retries the early departure on the
+same starts.
 
 These are the **four physical action kinds** counted outside grasp and place.
 
@@ -65,7 +68,8 @@ fluid flow and thermal damage. All results refer to scripted simulation.
 Run `python -m env.server --seed 0 --port 8770` inside this task after
 the [setup](#run-it) below. The [server](env/server.py) uses the Python
 standard library and binds to localhost by default. It serves one team
-episode per process. Start a fresh process for a new layout.
+episode per process. Start a fresh process for a new layout. The
+simulation clock pauses between calls, including policy computation time.
 
 | Request | Response |
 |---|---|
@@ -107,14 +111,16 @@ world positions, layout, seed, contacts, the map and the spectator view.
 
 Choose one mode for the episode. `act` accepts `drive(ahead,left,turn)`
 in body axes, `tool(z,reach)` for the downward hand, `grip(index,middle,ring,thumb)` for
-four independent closures between 0 (open) and 1 (loaded), and `hold(seconds)`. Omitted robots hold.
+four independent closures between 0 (open) and 1 (loaded), and
+`hold(seconds)`. Omitted robots hold.
 A call uses whole 10 ms ticks within `budget_s` (default 10 s, maximum
 30 s). If an arm path would violate a joint limit, the server rejects
 both motions before advancing time. Check the returned observation for
 blocked motion.
+
 `joints` takes a 27-value reference per named robot and interpolates it
 over 0.10 s. The [joint order](env/robot.py) is base x and y, yaw, lift,
-arm 1–7 and angles 0–3 of index, middle, ring and thumb in order. Use metres and radians.
+arm 1–7 and angles 0–3 of index, middle, ring and thumb in order. Units are metres and radians.
 
 To test the full route, start a fresh seed 0 server for **each** mode.
 Run one of these [client](analysis/http_replay.py) commands in a second
@@ -122,12 +128,16 @@ process inside this task.
 
 | Client command | Input and validation |
 |---|---|
+| `python -S -m analysis.http_replay --port 8770 --record-actions` | Generate the [tool route](analysis/tool_route.py) from the seed 0 survey and save the commands and HUD responses in `results/actions.json`. |
 | `python -S -m analysis.http_replay --port 8770 --actions` | Repeat the [public tool calls](results/actions.json) and compare each HUD with the original response. |
 | `python -S -m analysis.http_replay --port 8770` | Send archived motor targets at 10 Hz. Append `--write` to regenerate the [joint replay report](results/http.json). |
 
-Both runs check the response fields, decode every PNG and require a
-full-score finish. These are known commands for a surveyed layout.
-They test the interface and dynamics. They do not measure visual navigation performance.
+The [live tests](NOTES.md#live-http-evaluation) reached full score with
+1,993 paired joint commands and, on a separate run, 88 tool calls.
+Replaying the 88 calls on a fresh server reproduced every HUD response.
+The client checked 8,688 PNG images across the three sessions. Both
+routes use a known survey. These results test the interface and dynamics.
+They do not measure visual navigation performance.
 
 ### Local Python interface
 
@@ -178,10 +188,11 @@ single-device environment. The launcher disables multi-GPU rendering.
 ```bash
 (cd "$T" && python -S -m unittest discover -s tests -t . -v)
 python "$S/check_task.py" "$T" --strict
-(cd "$T" && python -S -m analysis.audit && python -S -m analysis.sweep && python -S -m analysis.rates)
+(cd "$T" && python -S -m analysis.audit && python -S -m analysis.sweep &&
+    python -S -m analysis.rates && python -S -m analysis.fine_controls --table-only)
 ```
 
-The last line audits saved evidence without the simulator. Standard
+The last command audits the saved evidence without the simulator. Standard
 library tests skip simulator-dependent cases when Isaac is unavailable.
 Automatic hosted simulation is disabled.
 
@@ -203,6 +214,7 @@ python "$S/run_trials.py" "$T" --replay
   python -m analysis.rerun probes --workers 8
   python -m env.calibrate_time --workers 8
   for dt in 0.005 0.0025; do
+    python -m analysis.envelope --dt "$dt" --write
     python -m analysis.substeps --dt "$dt"
     python -m analysis.deposit_controls --dt "$dt"
   done
@@ -210,6 +222,7 @@ python "$S/run_trials.py" "$T" --replay
   python -m analysis.sweep --run --workers 8
   python -m analysis.rates --run --workers 8
   python -m analysis.fine_controls --run --workers 8
+  python -m analysis.facets --records recordings --all-layouts --write
   python -S -m analysis.figures
 )
 ```
@@ -217,18 +230,28 @@ python "$S/run_trials.py" "$T" --replay
 The [build calibration](results/build.csv) disables the deadline only
 on seeds 20–35. The [sweep](results/sweep.csv) reuses the 20 formal
 wins and runs another 140 layouts without changing the comparison
-table. The [carry study](results/rates.csv) and
+table. **All 160 layouts finished with six deposits each.** Across
+960 deliveries, the largest centre error at credit was 1.168 mm.
+The [pad geometry](results/sweep-facet-loads.csv) and [joint
+ranges](results/sweep-joint-travel.csv) cover all 160 wins. To check
+just the 16 public recordings in the local simulation directory, run
+`python -m analysis.facets --records recordings`.
+
+The [carry study](results/rates.csv) and
 [partner-load measurements](results/relay-loads.csv) inspect every
 physics step on the 20 winning layouts at both rates. At 400 Hz
 [64 more runs](results/fine-controls.csv) repeat the early departure
-and sump shortcut with the corresponding rules on and off.
+and sump shortcut with the corresponding rules on and off. The
+64 outcomes and scores match their 200 Hz counterparts.
 
 ### Films, plates and recordings
 
 The following links target the fixed **v3** dataset revision under
 [`kuka-allegro/`](https://huggingface.co/datasets/lyang116/fireboy-watergirl-temple-gate/tree/v3/kuka-allegro).
 The local [manifest](results/release.json) pins all 22 files by size
-and SHA-256. Publishing is a separate step.
+and SHA-256. Publishing is a separate step. The 134.375 s win and
+29.042 s loss are H.264 recordings at 1280 × 720 and 24 fps.
+The preview above samples 13 intervals from the win.
 
 [Win](https://huggingface.co/datasets/lyang116/fireboy-watergirl-temple-gate/resolve/v3/kuka-allegro/win.mp4) ·
 [Loss](https://huggingface.co/datasets/lyang116/fireboy-watergirl-temple-gate/resolve/v3/kuka-allegro/lose.mp4) ·
@@ -254,6 +277,13 @@ wrist views and a minimap of the six chambers reconstructed from
 time-stamped state. [Plate 4](results/live.json) comes from a separate
 live run at 47.65 s. See [key moments](NOTES.md#reviewing-the-films).
 
+The [ten win segments](analysis/film_parts.py) split the continuous
+timeline at existing camera cuts. Each segment runs in a fresh Kit
+process and can be rerendered independently. The join checks every
+timestamp and concatenates the encoded video and sensor samples in
+order, without a second encode. A SHA-256 comparison of the decoded
+YUV pixels checks every joined frame against its segment.
+
 Use FFmpeg with libx264, ffprobe and Pillow for the following steps
 inside the task directory. Run one renderer at a time. The release
 command checks all 96 deliveries against their original events and
@@ -265,10 +295,12 @@ python -m env.render results/games/win-0.json.gz --out downloads --samples 4 --s
 python -m env.live_cameras results/games/win-0.json.gz --out recordings/native
 cp recordings/native/issue_04_robot_camera.png downloads/
 cp recordings/native/live.json results/
-for name in win lose; do
-    python -m env.film "results/games/$name-0.json.gz" --name "$name" --out downloads \
-        --samples 4 --settle 10 --fps 24 --sensors "results/$name-eyes.gz"
+for part in 1 2 3 4 5 6 7 8 9 10; do
+    python -m analysis.film_parts --part "$part"
 done
+python -m analysis.film_parts --join
+python -m env.film results/games/lose-0.json.gz --name lose --out downloads \
+    --samples 4 --settle 10 --fps 24 --sensors results/lose-eyes.gz
 python -m analysis.highlights
 python -m analysis.audit_media --pages --write
 python -S -m analysis.release --write --stage
@@ -277,12 +309,39 @@ python -S -m analysis.release --source recordings/release-v3
 
 ## Results
 
+In all 16 paired trials, pressing the outer switch and leaving early
+stranded the team at Gate A. Turning off only `button_requires_hold`
+let the same departure succeed every time. Each robot started as the
+holder on eight layouts. The two switches shared load for 2.630–2.645 s
+on the winning routes.
+
+Elapsed times count simulated seconds. Physics pauses for policy computation.
+The scripted plans know the layout and use their own joint encoders.
+
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `cooperate_and_hold` | 16/16 | 0 | 198.69 | 8 | 100 |
+| Losing plan | `rush_without_holding` | 0/16 | 16 | 300 | 0 | 7.69 |
+| Losing plan, tested rule off | `rush_without_holding` | 16/16 | 0 | 195.99 | 8 | 100 |
+| Shortcut | `cross_goo_bypass` | 0/16 | 0 | 19.23 | 0 | 0 |
+| Winning plan, new seeds | `cooperate_and_hold` | 4/4 | 0 | 200.59 | 8 | 100 |
 <!-- /results -->
 
 [Event traces](results/traces) · [Replay receipts](results/replay.csv) ·
 [Matched controls](results/counterfactuals.csv) · [Deliveries](results/deliveries.csv) ·
 [Camera and encoding checks](results/media.json)
+
+The [comparison with the original grippers](NOTES.md#comparison-with-the-parallel-grippers)
+matches outcomes and scores in all 68 paired rounds. The four-finger
+setup takes 30 ms longer on each successful round and shows more slip.
+The 16 declared wins include 96 deliveries. The centre of each crystal
+landed within 1.16 mm of its matching target. The [visible contact
+check](results/facet-loads.csv) follows all four pads through 76,537
+samples. Both [arm and hand logs](results/joint-travel.csv) stay
+within the angular and speed limits. The separate
+[substep measurements](results/rates.csv) cover the periods between
+recorded images.
 
 ![Fingertip forces and tray support during the first pair of deliveries](results/contacts.svg)
 

@@ -1,0 +1,2752 @@
+{
+  "reference": "games/win-0.json.gz",
+  "reference_sha256": "e0029e10d43808f2a2cf36023dbe645bb583e4211107c62a7dbe3305bfc01081",
+  "mode": "act",
+  "period_s": null,
+  "checked_pngs": 356,
+  "distinct_images": {
+    "fire_head": 89,
+    "fire_wrist": 89,
+    "water_head": 89,
+    "water_wrist": 89
+  },
+  "milestone_changes": [
+    {
+      "calls": 7,
+      "clock": 13.41,
+      "deadline": 300.0,
+      "gems": [],
+      "score": 0,
+      "milestones": 1,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 8,
+      "clock": 19.35,
+      "deadline": 300.0,
+      "gems": [],
+      "score": 0,
+      "milestones": 2,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 9,
+      "clock": 23.91,
+      "deadline": 300.0,
+      "gems": [],
+      "score": 0,
+      "milestones": 3,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 12,
+      "clock": 34.29,
+      "deadline": 300.0,
+      "gems": [],
+      "score": 0,
+      "milestones": 4,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 15,
+      "clock": 40.63,
+      "deadline": 300.0,
+      "gems": [
+        "blue_gem_1",
+        "red_gem_1"
+      ],
+      "score": 2,
+      "milestones": 6,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 28,
+      "clock": 52.21,
+      "deadline": 300.0,
+      "gems": [
+        "blue_gem_1",
+        "red_gem_1"
+      ],
+      "score": 2,
+      "milestones": 7,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 45,
+      "clock": 89.32,
+      "deadline": 300.0,
+      "gems": [
+        "blue_gem_1",
+        "blue_gem_2",
+        "red_gem_1",
+        "red_gem_2"
+      ],
+      "score": 4,
+      "milestones": 9,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 68,
+      "clock": 114.2,
+      "deadline": 300.0,
+      "gems": [
+        "blue_gem_1",
+        "blue_gem_2",
+        "red_gem_1",
+        "red_gem_2"
+      ],
+      "score": 4,
+      "milestones": 10,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 84,
+      "clock": 179.65,
+      "deadline": 300.0,
+      "gems": [
+        "blue_gem_1",
+        "blue_gem_2",
+        "blue_gem_3",
+        "red_gem_1",
+        "red_gem_2",
+        "red_gem_3"
+      ],
+      "score": 6,
+      "milestones": 12,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 88,
+      "clock": 187.34,
+      "deadline": 300.0,
+      "gems": [
+        "blue_gem_1",
+        "blue_gem_2",
+        "blue_gem_3",
+        "red_gem_1",
+        "red_gem_2",
+        "red_gem_3"
+      ],
+      "score": 8,
+      "milestones": 13,
+      "ended": true,
+      "result": "completed"
+    }
+  ],
+  "summary": {
+    "outcome": "completed",
+    "calls": 88,
+    "hud": {
+      "clock": 187.34,
+      "deadline": 300.0,
+      "gems": [
+        "blue_gem_1",
+        "blue_gem_2",
+        "blue_gem_3",
+        "red_gem_1",
+        "red_gem_2",
+        "red_gem_3"
+      ],
+      "score": 8,
+      "milestones": 13,
+      "ended": true,
+      "result": "completed"
+    }
+  },
+  "calls": [
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 1.814,
+            "left": 0.02200000000000024,
+            "turn": -0.0
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": 1.862,
+            "left": 0.10200000000000031,
+            "turn": -0.0
+          }
+        }
+      },
+      "hud": {
+        "clock": 3.56,
+        "deadline": 300.0,
+        "gems": [],
+        "score": 0,
+        "milestones": 0,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "tool",
+            "z": 0.863,
+            "reach": 0.552
+          },
+          "kuka_water": {
+            "action": "tool",
+            "z": 0.863,
+            "reach": 0.552
+          }
+        }
+      },
+      "hud": {
+        "clock": 4.59,
+        "deadline": 300.0,
+        "gems": [],
+        "score": 0,
+        "milestones": 0,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "grip",
+            "index": 1,
+            "middle": 1,
+            "ring": 1,
+            "thumb": 1
+          },
+          "kuka_water": {
+            "action": "grip",
+            "index": 1,
+            "middle": 1,
+            "ring": 1,
+            "thumb": 1
+          }
+        }
+      },
+      "hud": {
+        "clock": 5.11,
+        "deadline": 300.0,
+        "gems": [],
+        "score": 0,
+        "milestones": 0,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "tool",
+            "z": 1.095,
+            "reach": 0.552
+          },
+          "kuka_water": {
+            "action": "tool",
+            "z": 1.095,
+            "reach": 0.552
+          }
+        }
+      },
+      "hud": {
+        "clock": 6.14,
+        "deadline": 300.0,
+        "gems": [],
+        "score": 0,
+        "milestones": 0,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "hold",
+            "seconds": 0.4
+          },
+          "kuka_water": {
+            "action": "hold",
+            "seconds": 0.4
+          }
+        }
+      },
+      "hud": {
+        "clock": 6.54,
+        "deadline": 300.0,
+        "gems": [],
+        "score": 0,
+        "milestones": 0,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": -0.0010240552288817914,
+            "left": 1.0419150721481676,
+            "turn": -2.2732858269591816e-05
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": -0.0022892094129250908,
+            "left": -1.1450988483151723,
+            "turn": -4.126433850615285e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 9.03,
+        "deadline": 300.0,
+        "gems": [],
+        "score": 0,
+        "milestones": 0,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 1.5918268671030495,
+            "left": 0.8607967026261306,
+            "turn": 0.00011762384383473545
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": 2.405932544114912,
+            "left": 0.147964793471907,
+            "turn": 0.0002461843250785023
+          }
+        }
+      },
+      "hud": {
+        "clock": 13.41,
+        "deadline": 300.0,
+        "gems": [],
+        "score": 0,
+        "milestones": 1,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_water": {
+            "action": "drive",
+            "ahead": 3.457598643544527,
+            "left": -6.849905533310317e-05,
+            "turn": 2.0630368453566916e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 19.35,
+        "deadline": 300.0,
+        "gems": [],
+        "score": 0,
+        "milestones": 2,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_water": {
+            "action": "drive",
+            "ahead": 0.5277012825307911,
+            "left": -2.4760216785840345,
+            "turn": 3.5499284422257915e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 23.91,
+        "deadline": 300.0,
+        "gems": [],
+        "score": 0,
+        "milestones": 3,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.8848193806816192,
+            "left": 0.1289549903486651,
+            "turn": -5.553233677346725e-06
+          }
+        }
+      },
+      "hud": {
+        "clock": 26.02,
+        "deadline": 300.0,
+        "gems": [],
+        "score": 0,
+        "milestones": 3,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.33760704718975676,
+            "left": 1.5146562271884156,
+            "turn": -4.35146716881718e-07
+          }
+        }
+      },
+      "hud": {
+        "clock": 29.11,
+        "deadline": 300.0,
+        "gems": [],
+        "score": 0,
+        "milestones": 3,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 2.949446679286047,
+            "left": -0.0030188673902400895,
+            "turn": -0.00023349383263848722
+          }
+        }
+      },
+      "hud": {
+        "clock": 34.29,
+        "deadline": 300.0,
+        "gems": [],
+        "score": 0,
+        "milestones": 4,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.8425296081754441,
+            "left": 2.330997577160874,
+            "turn": 3.561457197065465e-05
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": 0.2547640262177374,
+            "left": -2.288892507519836,
+            "turn": -2.006997419812251e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 38.77,
+        "deadline": 300.0,
+        "gems": [],
+        "score": 0,
+        "milestones": 4,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "tool",
+            "z": 0.786,
+            "reach": 0.552
+          },
+          "kuka_water": {
+            "action": "tool",
+            "z": 0.786,
+            "reach": 0.552
+          }
+        }
+      },
+      "hud": {
+        "clock": 40.11,
+        "deadline": 300.0,
+        "gems": [],
+        "score": 0,
+        "milestones": 4,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "grip",
+            "index": 0,
+            "middle": 0,
+            "ring": 0,
+            "thumb": 0
+          },
+          "kuka_water": {
+            "action": "grip",
+            "index": 0,
+            "middle": 0,
+            "ring": 0,
+            "thumb": 0
+          }
+        }
+      },
+      "hud": {
+        "clock": 40.63,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "hold",
+            "seconds": 0.35
+          },
+          "kuka_water": {
+            "action": "hold",
+            "seconds": 0.35
+          }
+        }
+      },
+      "hud": {
+        "clock": 40.98,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "tool",
+            "z": 1.095,
+            "reach": 0.552
+          },
+          "kuka_water": {
+            "action": "tool",
+            "z": 1.095,
+            "reach": 0.552
+          }
+        }
+      },
+      "hud": {
+        "clock": 42.32,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": -0.0009312079382089784,
+            "left": -1.5562043464082305,
+            "turn": -0.00021989128435961902
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": -8.696609699508111e-05,
+            "left": 1.3380725945386533,
+            "turn": -6.499774463009089e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 45.42,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_water": {
+            "action": "grip",
+            "index": 0.9,
+            "middle": 0.9,
+            "ring": 0.9,
+            "thumb": 0.9
+          }
+        }
+      },
+      "hud": {
+        "clock": 45.94,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_water": {
+            "action": "drive",
+            "ahead": 1.1558260626813026,
+            "left": 1.007103313933344e-05,
+            "turn": 3.878824281855486e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 48.44,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_water": {
+            "action": "tool",
+            "z": 1.0494091629284896,
+            "reach": 0.49659083707151025
+          }
+        }
+      },
+      "hud": {
+        "clock": 48.99,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_water": {
+            "action": "tool",
+            "z": 1.0227899524559487,
+            "reach": 0.4762034306723978
+          }
+        }
+      },
+      "hud": {
+        "clock": 49.45,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_water": {
+            "action": "tool",
+            "z": 0.9921750623423637,
+            "reach": 0.46228197436479046
+          }
+        }
+      },
+      "hud": {
+        "clock": 49.91,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_water": {
+            "action": "tool",
+            "z": 0.959157353292859,
+            "reach": 0.45557165025267604
+          }
+        }
+      },
+      "hud": {
+        "clock": 50.37,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_water": {
+            "action": "tool",
+            "z": 0.9254583031364149,
+            "reach": 0.45643164586139806
+          }
+        }
+      },
+      "hud": {
+        "clock": 50.83,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_water": {
+            "action": "tool",
+            "z": 0.8928358602542575,
+            "reach": 0.464815927692523
+          }
+        }
+      },
+      "hud": {
+        "clock": 51.29,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_water": {
+            "action": "tool",
+            "z": 0.8629903448272227,
+            "reach": 0.4802757052863968
+          }
+        }
+      },
+      "hud": {
+        "clock": 51.75,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_water": {
+            "action": "tool",
+            "z": 0.8374734347822099,
+            "reach": 0.5019834538970421
+          }
+        }
+      },
+      "hud": {
+        "clock": 52.21,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_water": {
+            "action": "hold",
+            "seconds": 0.35
+          }
+        }
+      },
+      "hud": {
+        "clock": 52.56,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_water": {
+            "action": "tool",
+            "z": 1.095,
+            "reach": 0.552
+          }
+        }
+      },
+      "hud": {
+        "clock": 53.71,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_water": {
+            "action": "grip",
+            "index": 0,
+            "middle": 0,
+            "ring": 0,
+            "thumb": 0
+          }
+        }
+      },
+      "hud": {
+        "clock": 54.23,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.9676580213427683,
+            "left": -1.5009696564440254,
+            "turn": 2.121349673700479e-08
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": -0.17927144676030035,
+            "left": 1.5029579962770643,
+            "turn": 4.040532439830713e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 57.67,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 2.7206862195917454,
+            "left": 0.01157879975222224,
+            "turn": 0.00021484149328898638
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": 2.8891689559210336,
+            "left": -0.010959949023688641,
+            "turn": 1.9279003026895225e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 62.76,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": -0.00011078778475924616,
+            "left": 2.589983994893918,
+            "turn": -7.369697414105758e-06
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": -0.0022820837159262513,
+            "left": -2.6369824370393276,
+            "turn": 3.618590199039318e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 67.47,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 1.2438701903476024,
+            "left": -0.0010682746723993033,
+            "turn": 5.929561302764341e-05
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": 1.337663721887204,
+            "left": 0.00268525565002857,
+            "turn": 0.00023307054652832448
+          }
+        }
+      },
+      "hud": {
+        "clock": 70.24,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "tool",
+            "z": 0.863,
+            "reach": 0.552
+          },
+          "kuka_water": {
+            "action": "tool",
+            "z": 0.863,
+            "reach": 0.552
+          }
+        }
+      },
+      "hud": {
+        "clock": 71.27,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "grip",
+            "index": 1,
+            "middle": 1,
+            "ring": 1,
+            "thumb": 1
+          },
+          "kuka_water": {
+            "action": "grip",
+            "index": 1,
+            "middle": 1,
+            "ring": 1,
+            "thumb": 1
+          }
+        }
+      },
+      "hud": {
+        "clock": 71.79,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "tool",
+            "z": 1.095,
+            "reach": 0.552
+          },
+          "kuka_water": {
+            "action": "tool",
+            "z": 1.095,
+            "reach": 0.552
+          }
+        }
+      },
+      "hud": {
+        "clock": 72.82,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "hold",
+            "seconds": 0.4
+          },
+          "kuka_water": {
+            "action": "hold",
+            "seconds": 0.4
+          }
+        }
+      },
+      "hud": {
+        "clock": 73.22,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": -1.2443620536579973,
+            "left": -6.133880429716209e-05,
+            "turn": -1.087332384486217e-05
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": -1.3402252128695695,
+            "left": 8.96490505335713e-05,
+            "turn": -3.0045543098822236e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 76.0,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.0005171807266218055,
+            "left": -2.590074866433951,
+            "turn": 5.334271918400191e-06
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": 0.002472389716645182,
+            "left": 2.6370492965929806,
+            "turn": -3.489273149170913e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 80.71,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 2.3513451286655918,
+            "left": 0.0009805183164720143,
+            "turn": -6.968731031520292e-05
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": 2.0113350454031402,
+            "left": -0.0028868524140718567,
+            "turn": -0.0002474297070875764
+          }
+        }
+      },
+      "hud": {
+        "clock": 85.0,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.7175861620209396,
+            "left": 0.8710344154823613,
+            "turn": 3.512912371661514e-05
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": 0.7198712160995808,
+            "left": -0.8269951857498197,
+            "turn": -4.390239780605043e-07
+          }
+        }
+      },
+      "hud": {
+        "clock": 87.46,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "tool",
+            "z": 0.786,
+            "reach": 0.552
+          },
+          "kuka_water": {
+            "action": "tool",
+            "z": 0.786,
+            "reach": 0.552
+          }
+        }
+      },
+      "hud": {
+        "clock": 88.8,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "grip",
+            "index": 0,
+            "middle": 0,
+            "ring": 0,
+            "thumb": 0
+          },
+          "kuka_water": {
+            "action": "grip",
+            "index": 0,
+            "middle": 0,
+            "ring": 0,
+            "thumb": 0
+          }
+        }
+      },
+      "hud": {
+        "clock": 89.32,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "hold",
+            "seconds": 0.35
+          },
+          "kuka_water": {
+            "action": "hold",
+            "seconds": 0.35
+          }
+        }
+      },
+      "hud": {
+        "clock": 89.67,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "tool",
+            "z": 1.095,
+            "reach": 0.552
+          },
+          "kuka_water": {
+            "action": "tool",
+            "z": 1.095,
+            "reach": 0.552
+          }
+        }
+      },
+      "hud": {
+        "clock": 91.01,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": -0.0014508945387197534,
+            "left": -0.8728220251412984,
+            "turn": -0.00016835857240948826
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": -0.000714938943521945,
+            "left": 0.8280606927527292,
+            "turn": -2.615711991893477e-06
+          }
+        }
+      },
+      "hud": {
+        "clock": 93.09,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 2.6296719951729064,
+            "left": 0.0029749581946789997,
+            "turn": 0.0002321936044609174
+          }
+        }
+      },
+      "hud": {
+        "clock": 97.79,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": -0.0023749690688998704,
+            "left": 2.1949996484822556,
+            "turn": 3.472659591352567e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 101.84,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.2383162204376311,
+            "left": -0.002429491371131308,
+            "turn": -0.00023302114277612418
+          }
+        }
+      },
+      "hud": {
+        "clock": 102.94,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.006714283962480659,
+            "left": 6.749253799297818e-05,
+            "turn": 4.219275797368027e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 103.28,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.005309959399042699,
+            "left": 9.98205055251957e-07,
+            "turn": 1.3055894669378176e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 103.6,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.08013084518557496,
+            "left": 2.03864558392422e-06,
+            "turn": 1.3849433344148565e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 104.32,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.07796351065446226,
+            "left": 4.619489827251767e-06,
+            "turn": 4.7337671276181936e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 105.03,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.07798962716833922,
+            "left": 4.509441952697638e-06,
+            "turn": 4.591076140059158e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 105.74,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.0779871334454229,
+            "left": 4.523531115031539e-06,
+            "turn": 4.6092889533611014e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 106.45,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.07798845441798734,
+            "left": 4.568194543051755e-06,
+            "turn": 4.6664801629958674e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 107.16,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.07798977539330733,
+            "left": 4.565657547446653e-06,
+            "turn": 4.663148138206452e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 107.87,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.0782085343568773,
+            "left": -6.798259222921917e-07,
+            "turn": 4.649753464036621e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 108.58,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.07927797054174869,
+            "left": 2.031194688196141e-06,
+            "turn": 8.006668940652162e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 109.29,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.07917057263437993,
+            "left": 1.9496055368036662e-06,
+            "turn": 7.613329944433644e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 110.0,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.07915854202425869,
+            "left": 4.627628358057702e-06,
+            "turn": 0.00010094026220031083
+          }
+        }
+      },
+      "hud": {
+        "clock": 110.71,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.07832253708296125,
+            "left": 6.487681548864212e-07,
+            "turn": 5.121672438690439e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 111.42,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.07811786440734997,
+            "left": 4.522858031212826e-07,
+            "turn": 4.883571091340855e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 112.13,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.0781744984936549,
+            "left": 2.7187704048487303e-07,
+            "turn": 4.649256152333692e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 112.84,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.07815102393644915,
+            "left": 3.1612513028455026e-07,
+            "turn": 4.707271364168264e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 113.55,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "hold",
+            "seconds": 0.65
+          }
+        }
+      },
+      "hud": {
+        "clock": 114.2,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": -0.39111647741733785,
+            "left": -2.099361439739536e-05,
+            "turn": 4.507853736868128e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 115.56,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.0022098033197884663,
+            "left": -2.195003442281524,
+            "turn": -3.54102739947848e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 119.61,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": -6.681318830662907,
+            "left": 0.0008169094733349142,
+            "turn": 0.00023317050363402814
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": -2.731335635185084,
+            "left": -7.148946305224741e-06,
+            "turn": 2.2071660055189568e-08
+          }
+        }
+      },
+      "hud": {
+        "clock": 130.36,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.002505655735445347,
+            "left": 3.5770165114302777,
+            "turn": -3.534056668286212e-05
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": 0.0001296750495806627,
+            "left": -3.5940070886622553,
+            "turn": -8.187469369147493e-09
+          }
+        }
+      },
+      "hud": {
+        "clock": 136.5,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 3.088338138102287,
+            "left": -0.002296754806513667,
+            "turn": -0.00011350753629812971
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": 2.6281290770655508,
+            "left": 0.0029940295618689394,
+            "turn": 0.00023347887326963246
+          }
+        }
+      },
+      "hud": {
+        "clock": 141.89,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "tool",
+            "z": 0.863,
+            "reach": 0.552
+          },
+          "kuka_water": {
+            "action": "tool",
+            "z": 0.863,
+            "reach": 0.552
+          }
+        }
+      },
+      "hud": {
+        "clock": 142.92,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "grip",
+            "index": 1,
+            "middle": 1,
+            "ring": 1,
+            "thumb": 1
+          },
+          "kuka_water": {
+            "action": "grip",
+            "index": 1,
+            "middle": 1,
+            "ring": 1,
+            "thumb": 1
+          }
+        }
+      },
+      "hud": {
+        "clock": 143.44,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "tool",
+            "z": 1.095,
+            "reach": 0.552
+          },
+          "kuka_water": {
+            "action": "tool",
+            "z": 1.095,
+            "reach": 0.552
+          }
+        }
+      },
+      "hud": {
+        "clock": 144.47,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "hold",
+            "seconds": 0.4
+          },
+          "kuka_water": {
+            "action": "hold",
+            "seconds": 0.4
+          }
+        }
+      },
+      "hud": {
+        "clock": 144.87,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": -3.090218723012316,
+            "left": -7.403254211265155e-05,
+            "turn": -2.9507882572943345e-05
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": -2.628129953803529,
+            "left": 0.00017061342797199572,
+            "turn": -3.212557203369215e-06
+          }
+        }
+      },
+      "hud": {
+        "clock": 150.26,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.002262778150253887,
+            "left": -3.577165299638771,
+            "turn": -3.4956970921484753e-05
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": 0.00012806929164850745,
+            "left": 3.594162170434505,
+            "turn": 1.8961566183861578e-07
+          }
+        }
+      },
+      "hud": {
+        "clock": 156.4,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 6.958333331597229,
+            "left": 0.002774373872509271,
+            "turn": 0.00011800268111983314
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": 6.7911279517014975,
+            "left": -0.004069338784534565,
+            "turn": -0.0002474739449098706
+          }
+        }
+      },
+      "hud": {
+        "clock": 167.56,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 2.577690753776343,
+            "left": -0.0798908327896352,
+            "turn": 3.526434738887474e-05
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": 2.5797225527776426,
+            "left": -0.08003303816011045,
+            "turn": -6.50084712106036e-06
+          }
+        }
+      },
+      "hud": {
+        "clock": 172.19,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 0.5885620978231427,
+            "left": 3.174096834398794,
+            "turn": 4.2673753341659904e-05
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": 0.7408189553022706,
+            "left": -2.891896720466895,
+            "turn": 4.2642230255296454e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 177.79,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "tool",
+            "z": 0.786,
+            "reach": 0.552
+          },
+          "kuka_water": {
+            "action": "tool",
+            "z": 0.786,
+            "reach": 0.552
+          }
+        }
+      },
+      "hud": {
+        "clock": 179.13,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "grip",
+            "index": 0,
+            "middle": 0,
+            "ring": 0,
+            "thumb": 0
+          },
+          "kuka_water": {
+            "action": "grip",
+            "index": 0,
+            "middle": 0,
+            "ring": 0,
+            "thumb": 0
+          }
+        }
+      },
+      "hud": {
+        "clock": 179.65,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "blue_gem_3",
+          "red_gem_1",
+          "red_gem_2",
+          "red_gem_3"
+        ],
+        "score": 6,
+        "milestones": 12,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "hold",
+            "seconds": 0.35
+          },
+          "kuka_water": {
+            "action": "hold",
+            "seconds": 0.35
+          }
+        }
+      },
+      "hud": {
+        "clock": 180.0,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "blue_gem_3",
+          "red_gem_1",
+          "red_gem_2",
+          "red_gem_3"
+        ],
+        "score": 6,
+        "milestones": 12,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "tool",
+            "z": 1.095,
+            "reach": 0.552
+          },
+          "kuka_water": {
+            "action": "tool",
+            "z": 1.095,
+            "reach": 0.552
+          }
+        }
+      },
+      "hud": {
+        "clock": 181.34,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "blue_gem_3",
+          "red_gem_1",
+          "red_gem_2",
+          "red_gem_3"
+        ],
+        "score": 6,
+        "milestones": 12,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": -0.0008642838141944455,
+            "left": -2.015305552146518,
+            "turn": -0.0002367911220062524
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": -0.00027352008778266923,
+            "left": 2.0970301153711945,
+            "turn": -2.616058918647468e-05
+          }
+        }
+      },
+      "hud": {
+        "clock": 185.25,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "blue_gem_3",
+          "red_gem_1",
+          "red_gem_2",
+          "red_gem_3"
+        ],
+        "score": 6,
+        "milestones": 12,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "budget_s": 20,
+          "kuka_fire": {
+            "action": "drive",
+            "ahead": 1.1066129855274622,
+            "left": 0.000518574458235808,
+            "turn": -0.00010862527415156364
+          },
+          "kuka_water": {
+            "action": "drive",
+            "ahead": 0.9546710452286216,
+            "left": -0.0025873565027859434,
+            "turn": -0.00023223913740366697
+          }
+        }
+      },
+      "hud": {
+        "clock": 187.34,
+        "deadline": 300.0,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "blue_gem_3",
+          "red_gem_1",
+          "red_gem_2",
+          "red_gem_3"
+        ],
+        "score": 8,
+        "milestones": 13,
+        "ended": true,
+        "result": "completed"
+      }
+    }
+  ]
+}
