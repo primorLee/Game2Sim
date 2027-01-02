@@ -100,8 +100,8 @@ Pictures need a graphics card. The first one in a trial takes about 20 s, becaus
 
 ## Work record
 
-- Human hours: less than 1, by Liangqi Yuan on 2 January 2027. This includes waiting for the assistant
-- AI assistant and model, what it did, and who verified it: Claude Code (Claude Opus 5.6) proposed the level and its rules. Four instances of it worked at the same time: on the design, the rules and plans, the robot, and the look. It looked up the sources, wrote the code and these documents, and checked them with the tests and the trials. Liangqi Yuan chose the game from the ones they have played, and looked at the pictures
+- Human hours: about 2, all by Liangqi Yuan on 2 January 2027. This is the time from the choice of the game to this version, so it includes waiting for the assistant
+- AI assistant and model, what it did, and who verified it: Claude Code (Claude Opus 5.6) proposed the level and its rules. Four instances of it worked at the same time: on the design, the rules and plans, the robot, and the look. It looked up the sources, wrote the code and these documents, and checked them with the tests and the trials. Liangqi Yuan chose the game from the ones they have played, decided what stays in the level, and watched both videos
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed-and-why)
 - Help from the core team: none so far
 - Known limits:

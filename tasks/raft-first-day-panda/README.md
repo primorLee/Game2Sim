@@ -100,7 +100,7 @@ Pictures need a graphics card. The first one in a trial takes about 20 s, becaus
 
 ## Work record
 
-- Human hours: HOURS
+- Human hours: about 2.5 for this robot and the UR5e together, which were built at the same time, by Liangqi Yuan on 2 January 2027, on top of the 2 for the level with TidyBot. This includes waiting for the assistant
 - AI assistant and model, what it did, and who verified it: Claude Code (Claude Opus 5.6) proposed the Panda, and Liangqi Yuan agreed. It built the robot and its skills, searched for the arm postures, wrote the code and these documents, and checked them with the tests and the trials. VERIFIED
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed-and-why)
 - Help from the core team: none so far

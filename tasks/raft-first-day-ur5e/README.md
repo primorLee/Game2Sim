@@ -87,14 +87,14 @@ Pictures need a graphics card. The first one in a trial takes about 20 s, becaus
 <!-- results -->
 <!-- /results -->
 
-- How they ended: ENDINGS
+- How they ended: the losing plan died of thirst 8 times and of hunger 8 times, after 396 s on average, because the shark took the purifier or the grill. With a loose plate, the shortcut survived the days in which the shark first took a foundation that is not needed, always with fewer points than the winning plan
 - Videos: not uploaded yet
 - What was checked in the original game, and what only in simulation: nothing was played in the original game for this task. All results come from the simulation, with plans that we wrote. No learned policy and no real robot was tested
 - Checks that do not pass or do not apply, and why: none
 
 ## Work record
 
-- Human hours: HOURS
+- Human hours: about 2.5 for this robot and the Panda together, which were built at the same time, by Liangqi Yuan on 2 January 2027, on top of the 2 for the level with TidyBot. This includes waiting for the assistant
 - AI assistant and model, what it did, and who verified it: Claude Code (Claude Opus 5.6) proposed the UR5e with the Allegro hand, and Liangqi Yuan agreed. It built the robot and its skills, tested the grasps, wrote the code and these documents, and checked them with the tests and the trials. VERIFIED
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed-and-why)
 - Help from the core team: none so far
