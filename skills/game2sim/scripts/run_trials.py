@@ -156,11 +156,15 @@ def main():
     loose = trials.not_committed(folder)
     version = {"commit": (trials.commit_of(folder) or "no-git") + ("-changed" if loose else ""), "code": trials.code_of(folder, task)}
     current = lambda row: row.get("code") == version["code"]
+    conditions = trials.conditions_of(task)
+    same_plan = lambda row: row["plan"] == conditions.get(row["condition"], (None,))[0]
     if asked.merge:
         parts = sorted(results.glob("trials.part-*.csv"))
         rows = {}
-        for row in sorted((row for path in [table, *parts] for row in trials.read_rows(path)), key=current):
-            trials.add(rows, row)  # rows of the present code come last, so an old share does not replace them
+        # Put the current results last. Switching plans in task.json alone does not change the code hash.
+        priority = lambda row: (current(row), same_plan(row))
+        for row in sorted((row for path in [table, *parts] for row in trials.read_rows(path)), key=priority):
+            trials.add(rows, row)
         trials.write_rows(table, rows.values())
         for path in parts:
             path.unlink()
@@ -179,7 +183,7 @@ def main():
             print(f"  {asked.tried:14} seed {seed:<4} {outcome(row)}, {row['seconds'] or '?'} s, last event: {last}", flush=True)
         sys.exit(1 if broken else 0)
 
-    wanted = trials.conditions_of(task)
+    wanted = conditions
     if asked.only:
         unknown = set(asked.only.split(",")) - set(wanted)
         if unknown:
@@ -191,7 +195,7 @@ def main():
     todo = [(c, plan, off, s, t) for s in seeds for t in range(repeats) for c, (plan, off) in wanted.items()]
     if asked.seeds is None:  # new layouts that are in the table already
         todo += [(r["condition"], *wanted[r["condition"]], *trials.key(r)) for r in trials.split(task, rows)[1] if r["condition"] in wanted]
-    played = lambda r: not trials.crashed(r) and r["plan"] == trials.conditions_of(task).get(r["condition"], [None])[0]
+    played = lambda r: not trials.crashed(r) and same_plan(r)
     finished = {(r["condition"], *trials.key(r)): r for r in rows if played(r)}
     place_of = lambda job: (job[0], job[3], job[4])
     if asked.part:

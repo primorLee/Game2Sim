@@ -267,6 +267,16 @@ class Scripts(unittest.TestCase):
         self.play("--merge")
         self.assertEqual(self.table(), new)
 
+    def test_an_old_share_does_not_replace_a_new_plan_with_the_same_code(self):
+        self.swap("task.json", '"short_way"', '"nothing"')
+        self.assertEqual(self.play("--only", "win", "--part", "1/2")[0], 0)
+        self.swap("task.json", '"nothing"', '"short_way"')
+        self.assertEqual(self.play("--again")[0], 0)
+        new = self.table()
+        self.assertEqual(self.play("--merge")[0], 0)
+        self.assertEqual(self.table(), new)
+        self.assertIn("0 trials to play", self.play()[1])
+
     def test_a_second_run_with_again_goes_on(self):
         self.play("--repeats", "2")
         self.swap("policies/plans.py", "return carry_all(world, [LOADING])", "return carry_all(world, [CORNER, LOADING])")
