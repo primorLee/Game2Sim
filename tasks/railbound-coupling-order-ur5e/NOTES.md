@@ -36,6 +36,7 @@ One fixed arm lays track on a small board so that three numbered cars reach the 
 
 - **The ends of the 2F-85 move 13.4 mm away from the hand while it closes.** We measured this in the model, the manual gives no number. `Drive` lifts the arm by as much, so the fingertips stay at their height.
 - **Softer wrists.** With the stiffness that we had before, the torque of the last three joints of the Panda jumped between both limits. It is 500 Nm/rad now, and 250 Nm/rad for the Gen3.
+- **The motors of the TidyBot have a turning mass that we had to choose.** The models of the Panda and the UR5e in MuJoCo Menagerie give each joint 0.1 kg m² for the mass that turns inside its motor (`armature`). The model of the Gen3 in the TidyBot leaves it out. We found no number from Kinova, and took the 0.1 kg m² of the other two. Three lines in `env/arms.py` of the TidyBot do this, and the files of the other two robots do not have them. Why it matters is under [Failed, and why](#failed-and-why).
 - **The controller of an arm holds up its weight.** The model does this for nothing, so the code adds the weight again when it compares torques with the limits.
 
 ## Habits
@@ -70,6 +71,7 @@ Not tried: pieces that lie as badly as the rules still allow, to slow down one c
 
 ## Failed, and why
 
+- **Four pieces slid between the fingers of the TidyBot.** In its first table, the winning plan won 77 of 80 rounds. On seeds 315, 356, 365, and 369 one piece each did not lie in its cell when the lever was pulled. Each of them had slid along the fingers by about 2 mm while it was carried. It then came down on a strip between the cells and stayed there, 6 degrees askew. The fingers had shaken 25 and 50 times a second, because the model of this arm gives its motors no turning mass, and an arm that is so light follows every small push of its controller. The pads rubbed on the piece with 3 to 4 N, and with the UR5e, which has the same hand, with 0.45 N. With 0.1 kg m² in each joint of the arm, the four pieces slide by 0.2 to 0.4 mm. Smaller masses helped too: 0.01 kg m² was tried on all four pieces, and 0.03 on one. The detector of loose pieces was not loosened, and no seed was taken out or treated in a way of its own. This was the only change, and the whole table of the TidyBot was played again after it.
 - **The TidyBot stood still for ever on its way to the farthest cell.** On a Mac it did not get on with the second piece of twenty. We saw the same on a server. Over the cell (4, 4) the elbow of the Gen3 was nearly straight. There the solver jumped from one side to the other, and asked for 1.3 and 5.2 times the speed limit in turn, even for a hand that did not move. The rule that slows the hand down made its pace smaller each time, until it was 0. Now the robot parks 2 cm farther in and 3 cm to the side, and the elbow stays bent. The solver also gets more damping near such poses, a waiting arm keeps its speed limits too, and a movement that takes more than four times as long as it should ends the trial with the event `robot_failed`. Such a trial is not won, it stays in the count, and the tables name it apart. `tests/test_ways.py` carries pieces to the corners of the board and back.
 - **The hand pushed the lever before it held it.** It came over the board at a height of 95 mm, and the lever is 115 mm high, so a finger pushed it by 10 to 14 degrees from the side. The cars start at 28. No round was lost by this, but a test that pulls the lever only halfway failed with the UR5e. Now the hand comes from above, and the lever stands still until it is grasped.
 - **The arm of the TidyBot shook the track loose.** Its targets jumped every 20 ms, and the Gen3 is light enough to follow each jump. A straight piece hung level at first and 32 degrees askew after one way across the board, so 3 pieces of 20 missed their cell. Now every target runs to its new value within about 30 ms, as in the controller of a real arm, for all three robots. On the same way, the piece turns by 2.7 degrees. It still turns by about 0.2 degrees in each second, also in a hand that stands still, because the contacts of the simulation are soft.
@@ -91,7 +93,17 @@ Not tried: pieces that lie as badly as the rules still allow, to slow down one c
 
 **Earlier tables.** An earlier version of this task, with the Panda alone, without level 1-13A, and with a hand that looked at the true pose, played 400 rounds on seeds 300 to 379. They are in the history of this repository at commit `6cef686`, with the fingerprint `d992ab9643`, and nobody should compare them with the ones of today. That version won 80 of 80 with the winning plan and lost 80 of 80 with the losing one. We have not deleted that commit.
 
-TODO: the tables of this version.
+**The tables of this version** were played on 2 January 2027 on one Mac, 400 rounds for each robot. Those of the Panda and the UR5e are from commit `b54050f`. Every winning round was won, every losing one was lost, and no piece lay badly.
+
+**The TidyBot has played its table twice.** The first time, with commit `b54050f` and the fingerprint `9d1ad6e269`:
+
+| `win` | `lose` | `lose`, order of no matter | `swap_cars` | `swap_cars`, hands allowed |
+|---|---|---|---|---|
+| 77/80 | 0/80 | 79/80 | 0/80 | 79/80 |
+
+Seven rounds on four seeds had a piece that did not lie in its cell: 315, 356, and 365 with the winning plan, and 369 with all others. Then its arm was changed once, see [Failed, and why](#failed-and-why), and all 400 rounds were played again. README.md shows only the second table. Nobody should add the two up.
+
+TODO: the second table of the TidyBot, 80 more rounds on seeds that no robot had played before, and how far the pieces slid.
 
 **A check that did not pass.** The small check of commit `782d80b` on a Mac went well for the Panda and the UR5e, with 20 of 20 movements and 15 of 15 rounds each, and at most 0.01 s away from the server. The TidyBot stood still for ever at its second movement, see [Failed, and why](#failed-and-why). No table was played with that commit.
 
