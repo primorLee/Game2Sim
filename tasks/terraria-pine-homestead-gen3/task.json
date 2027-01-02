@@ -1,0 +1,34 @@
+{
+  "id": "terraria-pine-homestead-gen3",
+  "game": "Terraria",
+  "part": "Drive timber from a depot and build a furnished cabin piece by piece",
+  "ability": "Long-horizon planning",
+  "robot": {
+    "base": "wheeled",
+    "hand": "gripper",
+    "robots": 1,
+    "model": "Clearpath Husky A200 + Kinova Gen3"
+  },
+  "simulator": "MuJoCo 3.3.7",
+  "trial": "env.trial:run",
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "plans": {
+    "win": "reuse",
+    "lose": "extra_table",
+    "shortcut": "shortcut"
+  },
+  "tested_rule": "wood_budget",
+  "why_no_rule_off": "",
+  "prohibited_events": [],
+  "on_github": {
+    "python": "3.10",
+    "setup": [
+      "pip install -r env/requirements.txt"
+    ]
+  }
+}

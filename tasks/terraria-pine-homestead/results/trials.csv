@@ -1,0 +1,17 @@
+task_id,commit,code,simulator_build,condition,plan,seed,trial,start,completed,timed_out,seconds,source_score,benchmark_score,prohibited_action,trace_ref,notes
+terraria-pine-homestead,aa3ea4c,ed2773558a,MuJoCo 3.3.7,win,reuse,0,0,106297cb3b,1,0,360.42,1,24,,results/traces/win-0-0.jsonl,built
+terraria-pine-homestead,aa3ea4c,ed2773558a,MuJoCo 3.3.7,win,reuse,1,0,bcf84e79f0,1,0,360.42,1,24,,results/traces/win-1-0.jsonl,built
+terraria-pine-homestead,aa3ea4c,ed2773558a,MuJoCo 3.3.7,win,reuse,2,0,65ce4a758e,1,0,361.58,1,24,,results/traces/win-2-0.jsonl,built
+terraria-pine-homestead,aa3ea4c,ed2773558a,MuJoCo 3.3.7,win,reuse,3,0,efa4a3c688,1,0,360.42,1,24,,results/traces/win-3-0.jsonl,built
+terraria-pine-homestead,aa3ea4c,ed2773558a,MuJoCo 3.3.7,lose,extra_table,0,0,106297cb3b,0,0,326.09,0,22,,results/traces/lose-0-0.jsonl,out_of_wood
+terraria-pine-homestead,aa3ea4c,ed2773558a,MuJoCo 3.3.7,lose,extra_table,1,0,bcf84e79f0,0,0,326.09,0,22,,results/traces/lose-1-0.jsonl,out_of_wood
+terraria-pine-homestead,aa3ea4c,ed2773558a,MuJoCo 3.3.7,lose,extra_table,2,0,65ce4a758e,0,0,327.25,0,22,,results/traces/lose-2-0.jsonl,out_of_wood
+terraria-pine-homestead,aa3ea4c,ed2773558a,MuJoCo 3.3.7,lose,extra_table,3,0,efa4a3c688,0,0,326.09,0,22,,results/traces/lose-3-0.jsonl,out_of_wood
+terraria-pine-homestead,aa3ea4c,ed2773558a,MuJoCo 3.3.7,lose_rule_off,extra_table,0,0,106297cb3b,1,0,368.71,1,25,,results/traces/lose_rule_off-0-0.jsonl,built
+terraria-pine-homestead,aa3ea4c,ed2773558a,MuJoCo 3.3.7,lose_rule_off,extra_table,1,0,bcf84e79f0,1,0,368.71,1,25,,results/traces/lose_rule_off-1-0.jsonl,built
+terraria-pine-homestead,aa3ea4c,ed2773558a,MuJoCo 3.3.7,lose_rule_off,extra_table,2,0,65ce4a758e,1,0,369.87,1,25,,results/traces/lose_rule_off-2-0.jsonl,built
+terraria-pine-homestead,aa3ea4c,ed2773558a,MuJoCo 3.3.7,lose_rule_off,extra_table,3,0,efa4a3c688,1,0,368.71,1,25,,results/traces/lose_rule_off-3-0.jsonl,built
+terraria-pine-homestead,aa3ea4c,ed2773558a,MuJoCo 3.3.7,shortcut,shortcut,0,0,106297cb3b,0,0,1.95,0,0,,results/traces/shortcut-0-0.jsonl,incomplete
+terraria-pine-homestead,aa3ea4c,ed2773558a,MuJoCo 3.3.7,shortcut,shortcut,1,0,bcf84e79f0,0,0,1.95,0,0,,results/traces/shortcut-1-0.jsonl,incomplete
+terraria-pine-homestead,aa3ea4c,ed2773558a,MuJoCo 3.3.7,shortcut,shortcut,2,0,65ce4a758e,0,0,1.95,0,0,,results/traces/shortcut-2-0.jsonl,incomplete
+terraria-pine-homestead,aa3ea4c,ed2773558a,MuJoCo 3.3.7,shortcut,shortcut,3,0,efa4a3c688,0,0,1.95,0,0,,results/traces/shortcut-3-0.jsonl,incomplete
