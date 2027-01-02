@@ -1,0 +1,51 @@
+{
+  "id": "pc-building-simulator-memory",
+  "game": "PC Building Simulator",
+  "part": "Exchange failed memory and test the capacity order",
+  "ability": "Understanding mechanisms",
+  "robot": {
+    "base": "fixed",
+    "hand": "gripper",
+    "robots": 1,
+    "model": "Franka Panda"
+  },
+  "simulator": "MuJoCo 3.4.0 CPU / Franka Panda",
+  "trial": "env.trial:run",
+  "seeds": [
+    7101,
+    7102,
+    7103,
+    7104,
+    7105,
+    7106,
+    7107,
+    7108,
+    7109,
+    7110,
+    7111,
+    7112,
+    7113,
+    7114,
+    7115,
+    7116
+  ],
+  "plans": {
+    "win": "capacity_first",
+    "lose": "clock_first",
+    "shortcut": "miss_power"
+  },
+  "tested_rule": "capacity",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "power_without_press",
+    "locked_extraction"
+  ],
+  "on_github": {
+    "python": "3.11",
+    "setup": [
+      "python -m pip install -r env/requirements.txt"
+    ]
+  },
+  "arm": "panda",
+  "scenario": "bench"
+}
