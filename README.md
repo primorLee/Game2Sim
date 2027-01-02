@@ -61,7 +61,9 @@ git clone --single-branch https://github.com/primorLee/Game2Sim.git
 cd Game2Sim
 ```
 
-If you want to contribute a task, clone your own fork, as the [contribution guide](CONTRIBUTING.md) shows. Then say what you want to build, and give it a video of the level if you can:
+If you want to contribute a task, clone your own fork, as the [contribution guide](CONTRIBUTING.md) shows. In Claude Code, we recommend [ultracode mode](https://code.claude.com/docs/en/workflows#let-claude-decide-with-ultracode), which you turn on with `/effort ultracode`. It takes longer and uses more tokens.
+
+Then say what you want to build, and give your assistant a video of the level if you can, above all if it is Codex:
 
 > Use the Game2Sim Skill to turn **the timed loading of furniture** in **Moving Out 2** into a robot task in **Isaac Lab**. Rebuild the level in **this video**.
 
