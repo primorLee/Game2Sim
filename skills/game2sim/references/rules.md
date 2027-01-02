@@ -15,7 +15,7 @@ A whole game may fail while a part of it passes. A good part has its own outcome
 Choose a part that also fits these:
 
 - One round takes minutes, so many trials can run, and early choices change what can be reached later.
-- It needs more than picking up and putting down. Look for tools, doors, levers, pouring, wiping, pushing, or holding something for a partner.
+- It needs more than picking up and putting down: at least three other kinds of action. Look for tools, doors, levers, pouring, wiping, pushing, or holding something for a partner.
 - It keeps what the game is known for. Write down what a fan would miss, and choose another part if that is the best thing about the game.
 - It is a complete level, if the robot can do all of it: from its start to its end, with all its areas.
 

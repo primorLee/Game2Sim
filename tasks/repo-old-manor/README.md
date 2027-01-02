@@ -31,7 +31,7 @@ The picture opens the film of the winning plan. The [film of the losing plan](ht
 - Authors: the Game2Sim core team, contact [@primorLee](https://github.com/primorLee)
 - Ability: careful handling. The number on the dock says that it is enough. Only a look at the edge shows that it is not safe yet
 - Decision being tested: when to stop pushing. The losing plan stops as soon as the dock counts the piece, and its end still lies across the edge
-- Length: in every one of the 16 trials, the winning plan completes at least 6 scored sub-goals (a thing that a press takes, a dock that is done, and the round itself). It uses four kinds of action: driving, pushing, grasping, and pressing a button
+- Length: in every one of the 16 trials, the winning plan completes at least 6 scored sub-goals (a thing that a press takes, a dock that is done, and the round itself). Besides grasping, it uses three kinds of action: driving, pushing, and pressing a button
 - Changes to the rules of the game: no monsters, no shop, and big pieces that stand on wheels. Prices and goals follow level 6 of the game. So does damage, but the big pieces break more easily than there. The house is one fixed manor of our own, and so are the small things in it, see [RULES.md](RULES.md)
 
 ## Environment
