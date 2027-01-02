@@ -2,13 +2,14 @@
 
     # with Python 3.12 or later
     pip install -r env/requirements.txt pillow imageio imageio-ffmpeg mujoco-studio==4.2.0 && python look/get_assets.py
-    python film.py results/rounds/win-304.npz --out downloads/win.mp4 --seconds 5   # try five seconds first
-    python film.py results/rounds/win-304.npz --out downloads/win.mp4
+    python film.py recordings/win-300.npz --out downloads/win.mp4 --speed 1.7 --seconds 5   # try five seconds first
+    python film.py recordings/win-300.npz --out downloads/win.mp4 --speed 1.7
 
 The big picture shows the booth from where the inspector sits. The two small ones are what the robot sees: the camera under the ceiling above, and
-the one at its wrist below. The plan, the seed, the clock, the credits, and the speed stand on top. The lower band says what happened, how each
-traveller was judged, and in large letters what stands on the two papers. The permit stays hidden there until it lies open on the desk. The film
-stops for a moment when a permit was read that decides something, and at every citation. All of this is painted over the picture, and not in the scene.
+the one at its wrist below. The clock of the day, the credits with the goal, the citations, the plan, the seed, and the speed stand on top. The lower
+band says what happened, how each traveller was judged, and in large letters what stands on the two papers. The second paper stays hidden there until
+it lies open on the desk. The film stops for a moment when a second paper was read that decides something, and at the first three citations. It ends
+with the sheet of the day. All of this is painted over the picture, and not in the scene.
 On a computer without a graphics card, G2S_SOFTWARE=1 draws on the processor.
 """
 
@@ -18,20 +19,23 @@ from pathlib import Path
 import numpy as np
 
 from env import layout as lay
-from env.papers import wrong_with_passport, wrong_with_permit
+from env.papers import HOME, TODAY, wrong_with_paper, wrong_with_passport
+from env.rules import NEEDED, NUMBERS
 
 WIDE, HIGH, RATE = 1920, 1080, 30
 BIG, SMALL, TOP = (1280, 720), (640, 360), 60  # every camera fills a canvas of the size BIG, and two of the pictures are made smaller. look/view.py says why
 BAND = TOP + BIG[1]
-PLAYER = (-0.34, 0.66, 0.70), (0.47, 0.00, 0.07)  # the eye of the inspector, a little to the left of the robot, and the place they look at
+PLAYER = (-0.58, 0.60, 0.88), (0.60, 0.00, 0.26)  # the eye of the inspector, behind and above the robot, and the place they look at
 GREEN, RED, WHITE, GRAY, DARK = (70, 205, 105), (255, 92, 80), (255, 255, 255), (165, 170, 178), (24, 27, 33)
 WORDS = {
-    "papers_arrive": "papers arrive", "permit_uncovered": "the permit lies open", "passport_back": "the passport lies on the permit again", "stamped": "{color} stamp on the visa page",
+    "called": "the horn calls the next one", "papers_arrive": "papers arrive", "paper_uncovered": "the second paper lies open", "passport_back": "the passport lies on it again", "stamped": "{color} stamp on the visa page",
     "stamp_missed": "{color} stamp beside the visa page", "papers_refused": "papers come back: {reason}", "judged_right": "traveller {traveller}: judged right", "citation": "traveller {traveller}: CITATION",
-    "shift_over": "the shift is over", "shift_too_long": "stopped after 420 s",
+    "booth_closes": "18:00, nobody more is called", "day_over": "the day is over", "day_cut_off": "stopped: the last one took too long",
 }
-SAYS = {"passport_expired": "the passport has expired", "passport_city": "the city does not belong to the country", "permit_expired": "the permit has expired",
-        "permit_number": "the number on the permit is another one", "permit_name": "the name on the permit is another one"}
+SAYS = {"passport_expired": "the passport has expired", "passport_city": "the city does not belong to the country", "passport_unknown": "the rule book knows no such country",
+        "permit_expired": "the permit has expired", "permit_number": "the number on the permit is another one", "permit_name": "the name on the permit is another one",
+        "old_ticket": "a ticket is no longer enough", "card_name": "the name on the ID card is another one", "card_born": "the birth date on the ID card is another one"}
+TITLES = {"permit": "ENTRY PERMIT", "card": "ID CARD", "ticket": "ENTRY TICKET"}
 
 
 def row_at(film, now):
@@ -40,7 +44,7 @@ def row_at(film, now):
 
 
 def readings(film):
-    """When the robot has finished reading a permit: (second, number of the traveller from 0)."""
+    """When the robot has finished reading a second paper: (second, number of the traveller from 0)."""
     actions = list(film["actions"])
     if "reading" not in actions:
         return []
@@ -50,25 +54,25 @@ def readings(film):
 
 def stops_of(film, plan):
     """Where the film stands still: (when, for how long, the lines to read meanwhile)."""
-    stops, told = [], set()
+    stops, told, today = [], set(), TODAY.isoformat()
     for when, turn in readings(film):
         traveller = plan["travellers"][turn]
-        wrong = wrong_with_permit(traveller["passport"], traveller["permit"], plan["today"])
+        wrong = wrong_with_paper(traveller["passport"], traveller["paper"], today)
         if bool(wrong) in told:
-            continue  # one wrong permit and one good one are enough
+            continue  # one wrong paper and one good one are enough
         told.add(bool(wrong))
         if wrong:
-            stops.append((when, 6.0, ["The passport looks right. Only the permit", "below it shows that something is wrong:", SAYS[wrong[0]] + ".", "So this traveller gets a red stamp."]))
+            stops.append((when, 6.0, ["The passport looks right. Only the paper", "below it shows that something is wrong:", SAYS[wrong[0]] + ".", "So this traveller gets a red stamp."]))
         else:
-            stops.append((when, 5.0, ["Name and number on both papers agree,", "and both are current.", "So this traveller gets a green stamp."]))
+            stops.append((when, 5.0, ["The two papers agree, and nothing", "has expired.", "So this traveller gets a green stamp."]))
     lifted = {turn for _, turn in readings(film)}
-    for event in film["events"]:
-        if event["event"] == "citation":
-            turn = event["traveller"] - 1
-            traveller = plan["travellers"][turn]
-            wrong = wrong_with_passport(traveller["passport"], plan["today"]) + wrong_with_permit(traveller["passport"], traveller["permit"], plan["today"])
-            lines = [f"Citation: traveller {turn + 1} got in, but", SAYS[wrong[0]] + "."] if wrong else [f"Citation: the papers of traveller {turn + 1}", "were in order."]
-            stops.append((event["t"], 5.0, lines + (["The robot never lifted the passport."] if turn not in lifted else [])))
+    for event in [e for e in film["events"] if e["event"] == "citation"][:3]:
+        turn = event["traveller"] - 1
+        traveller = plan["travellers"][turn]
+        wrong = wrong_with_passport(traveller["passport"], today) + wrong_with_paper(traveller["passport"], traveller["paper"], today)
+        lines = [f"Citation: traveller {turn + 1} got in, but", SAYS[wrong[0]] + "."] if wrong else [f"Citation: the papers of traveller {turn + 1}", "were in order."]
+        lines.append(f"It costs {event['costs']} credits." if event["costs"] else "The first two of a day are warnings.")
+        stops.append((event["t"], 5.0, lines + (["The robot never lifted the passport."] if turn not in lifted else [])))
     return sorted(stops)
 
 
@@ -82,8 +86,15 @@ def caption(image, film, plan, now, row, speed, lesson=()):
     about = film["about"]
     off = f", rule off: {', '.join(about['rules_off'])}" if about["rules_off"] else ""
     draw.rectangle((0, 0, WIDE, TOP), fill=DARK)
-    draw.text((16, 9), f"plan {about['plan']}{off}   seed {about['seed']}   {now:5.1f} s   credits {int(film['score'][row])}   judged right {int(film['right'][row])}/{len(plan['travellers'])}   "
-              + ("stopped" if lesson else f"speed {speed:g}x"), font=big, fill=WHITE)
+    opens, closes, pace = NUMBERS["opens"][1], NUMBERS["closes"][1], about["pace"]
+    hour = min(closes, opens + (closes - opens) * now / (pace * NUMBERS["day"][1]))
+    cited = sum(e["event"] == "citation" for e in past)
+    score = int(film["score"][row])
+    x = 16
+    for words, color in ((f"DAY 4  {int(hour):02d}:{int(60 * (hour % 1)):02d}", WHITE), (f"credits {score} of {NEEDED}", GREEN if score >= NEEDED else WHITE), (f"citations {cited}", RED if cited else WHITE),
+                         (f"plan {about['plan']}{off}, seed {about['seed']}, {now:.0f} s, " + ("stopped" if lesson else f"speed {speed:g}x"), GRAY)):
+        draw.text((x, 9), words, font=big, fill=color)
+        x += draw.textlength(words, font=big) + 46
     for at, words in (((8, TOP + 4), "robot sees: camera under the ceiling"), ((8, TOP + SMALL[1] + 4), "robot sees: camera at the wrist")):
         draw.text(at, words, font=small, fill=WHITE, stroke_width=2, stroke_fill=(0, 0, 0))
     draw.line((0, TOP + SMALL[1], SMALL[0], TOP + SMALL[1]), fill=DARK, width=4)
@@ -92,51 +103,62 @@ def caption(image, film, plan, now, row, speed, lesson=()):
 
     # how each traveller was judged
     verdicts = {e["traveller"]: e["event"] for e in past if e["event"] in ("judged_right", "citation")}
-    over = any(e["event"] in ("shift_over", "shift_too_long") for e in past)
+    over = any(e["event"] in ("day_over", "day_cut_off") for e in past)
     turn = int(film["turn"][row])
-    for k in range(1, len(plan["travellers"]) + 1):
-        x, said = 16 + 102 * (k - 1), verdicts.get(k)
-        draw.rounded_rectangle((x, BAND + 14, x + 90, BAND + 70), radius=8, fill={"judged_right": (26, 92, 48), "citation": (140, 32, 28)}.get(said, (50, 54, 62)), outline=WHITE if k == turn + 1 and not over else None, width=3)
-        draw.text((x + 45, BAND + 42), {"judged_right": f"{k} ok", "citation": f"{k} no"}.get(said, str(k)), font=middle, fill=WHITE, anchor="mm")
+    for k in range(1, 21):
+        x, said = 16 + 31 * (k - 1), verdicts.get(k)
+        draw.rounded_rectangle((x, BAND + 16, x + 28, BAND + 66), radius=5, fill={"judged_right": (26, 92, 48), "citation": (140, 32, 28)}.get(said, (50, 54, 62)), outline=WHITE if k == turn + 1 and not over else None, width=2)
+        draw.text((x + 14, BAND + 41), str(k), font=small, fill=WHITE, anchor="mm")
+    if over and not lesson:
+        lesson = sheet_of(past, score)
     if lesson:
         draw.rectangle((10, BAND + 84, 630, HIGH - 10), fill=(24, 60, 108))
         for k, line in enumerate(lesson):
-            draw.text((24, BAND + 96 + 46 * k), line, font=middle, fill=WHITE)
+            draw.text((24, BAND + 92 + 44 * k), line, font=middle, fill=WHITE)
     else:
-        lines = [WORDS[e["event"]].format(**{"traveller": 0, "color": "", "reason": "", **e}) for e in past if e["event"] in WORDS and now - e["t"] < 12.0]
+        lines = [WORDS[e["event"]].format(**{"traveller": 0, "color": "", "reason": "", "costs": 0, **e}) for e in past if e["event"] in WORDS and now - e["t"] < 12.0]
         for k, line in enumerate(lines[-4:]):
             draw.text((20, BAND + 90 + 46 * k), line, font=middle, fill=WHITE if k == len(lines[-4:]) - 1 else GRAY)
 
     # the two papers
     shown = turn
-    if lesson and past and past[-1]["event"] in ("citation", "shift_over"):
-        shown = max(e["traveller"] for e in past if e["event"] == "citation") - 1
+    if lesson and past and past[-1]["event"] in ("citation", "day_over"):
+        shown = max([e["traveller"] for e in past if e["event"] == "citation"], default=turn) - 1
     shown = min(shown, len(plan["travellers"]) - 1)
     mine = [e for e in past if e.get("traveller") == shown + 1]
     here = any(e["event"] == "papers_arrive" for e in mine)
-    open_ = any(e["event"] == "permit_uncovered" for e in mine)
+    open_ = any(e["event"] == "paper_uncovered" for e in mine)
     gone = any(e["event"] in ("judged_right", "citation") for e in mine)
     traveller = plan["travellers"][shown]
-    passport, permit, today = traveller["passport"], traveller["permit"], plan["today"]
-    wrong = wrong_with_passport(passport, today) + wrong_with_permit(passport, permit, today)
-    for x, title, paper, seen in ((652, f"PASSPORT of traveller {shown + 1}", passport, here), (1290, "ENTRY PERMIT", permit, open_ or gone)):
+    passport, paper_2, today = traveller["passport"], traveller["paper"], TODAY.isoformat()
+    wrong = wrong_with_passport(passport, today) + wrong_with_paper(passport, paper_2, today)
+    for x, title, paper, seen in ((652, f"PASSPORT of traveller {shown + 1}", passport, here), (1290, TITLES[paper_2["kind"]] if open_ or gone else "SECOND PAPER", paper_2, open_ or gone)):
         draw.rounded_rectangle((x, BAND + 14, x + 616, HIGH - 10), radius=10, outline=(90, 96, 106), width=2)
-        draw.text((x + 18, BAND + 22), title + (", nobody looked at it" if seen and paper is permit and not open_ else ""), font=small, fill=GRAY)
+        draw.text((x + 18, BAND + 22), title + (", nobody looked at it" if seen and paper is paper_2 and not open_ else ""), font=small, fill=GRAY)
         if not seen:
             draw.text((x + 308, BAND + 160), "on the way" if not here else "hidden below the passport", font=middle, fill=GRAY, anchor="mm")
             continue
-        kind = "passport" if paper is passport else "permit"
-        fields = [("name", paper["name"]), ("number", paper["number"])] + ([("city", f"{paper['city']}, {paper['country']}")] if paper is passport else []) + [("expires", paper["expires"])]
-        for k, (name, text) in enumerate(fields):
-            fault = f"{kind}_{'expired' if name == 'expires' else name}" in wrong
-            draw.text((x + 18, BAND + 62 + 52 * k), {"expires": "valid until", "number": "passport no."}.get(name, name), font=small, fill=GRAY)
-            draw.text((x + 168, BAND + 54 + 52 * k), text, font=big, fill=RED if fault else WHITE)
+        kind = "passport" if paper is passport else paper["kind"]
+        fields = {"passport": ("number", "city", "name", "born", "expires"), "permit": ("name", "number", "expires"), "card": ("name", "born"), "ticket": ("name", "expires")}[kind]
+        step = 42 if len(fields) == 5 else 52
+        for k, name in enumerate(fields):
+            text = f"{paper['city']}, {paper['country']}" if name == "city" else paper[name]
+            fault = f"{kind}_{'expired' if name == 'expires' else name}" in wrong or (name == "city" and "passport_unknown" in wrong) or (kind == "ticket" and name == "expires")
+            draw.text((x + 18, BAND + 62 + step * k), {"expires": "valid on" if kind == "ticket" else "valid until", "number": "passport no."}.get(name, name), font=small, fill=GRAY)
+            draw.text((x + 168, BAND + 54 + step * k), text, font=big, fill=RED if fault else WHITE)
         if paper is passport:
-            draw.text((x + 598, BAND + 22), f"today is {today}", font=small, fill=GRAY, anchor="ra")
+            draw.text((x + 598, BAND + 22), f"today is {today}" + (", a citizen" if passport["country"] == HOME else ""), font=small, fill=GRAY, anchor="ra")
     return image
 
 
-def frames(film, plan, draw_level, speed, seconds, hold_s=3.0, begin=0.0):
+def sheet_of(past, score):
+    """The sheet at the end of the day."""
+    fines = sum(e.get("costs", 0) for e in past if e["event"] == "citation")
+    return [f"End of day 4.  Pay {score + fines}, penalties -{fines}", "Rent -%d, food -%d, heat -%d" % tuple(NUMBERS[name][1] for name in ("rent", "food", "heat")),
+            f"Left: {score - NEEDED}", "The day has paid for itself." if score >= NEEDED else "Not enough to live on. The day is lost."]
+
+
+def frames(film, plan, draw_level, speed, seconds, hold_s=6.0, begin=0.0):
     """Yields the finished pictures. `draw_level(row, camera)` renders one camera, as large as BIG, in the state of one row of the recording."""
     from PIL import Image
 
@@ -180,7 +202,7 @@ def main():
     with View(plan, *BIG) as view:
         def draw_level(row, camera):
             turn = min(int(film["turn"][row]), len(plan["travellers"]) - 1)
-            return view.picture(film["qpos"][row], from_to(*PLAYER) if camera == "player" else camera, turn, film["marks"][row])
+            return view.picture(film["qpos"][row], from_to(*PLAYER) if camera == "player" else camera, turn, film["marks"][row], film["events"], float(film["t"][row]), film["about"]["pace"])
 
         if asked.still:
             from PIL import Image

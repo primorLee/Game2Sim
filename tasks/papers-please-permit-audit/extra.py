@@ -1,8 +1,8 @@
 """Plays the conditions that the table of the Skill has no row for. Writes results/extra.csv and traces.
 
     shortcut_rule_off    a red stamp for everybody, without the rule that stops it
-    guess                never lifts a passport, and guesses as well as anybody can who knows how travellers are drawn
-    permit_only          compares the permit with the passport, and does not ask whether the passport itself is good
+    guess                never lifts a passport, throws a coin for each that looks good, and stops when the day has paid for itself
+    paper_only           compares the second paper with the passport, and does not ask whether the passport itself is good
     both_stamps          puts both stamps on every passport
     approve_all          a green stamp for everybody
 
@@ -23,7 +23,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
-CONDITIONS = {"shortcut_rule_off": ("deny_all", "no_false_denial"), "guess": ("guess", ""), "permit_only": ("permit_only", ""), "both_stamps": ("both_stamps", ""), "approve_all": ("approve_all", "")}
+CONDITIONS = {"shortcut_rule_off": ("deny_all", "no_false_denial"), "guess": ("guess", ""), "paper_only": ("paper_only", ""), "both_stamps": ("both_stamps", ""), "approve_all": ("approve_all", "")}
 FIELDS = ["commit", "code", "condition", "plan", "rule_off", "seed", "completed", "timed_out", "seconds", "source_score", "benchmark_score", "last_event", "trace_ref"]
 
 

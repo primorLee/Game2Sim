@@ -1,68 +1,95 @@
 # Rules of Papers, Please, papers-please-permit-audit
 
-An inspector sits in a booth at a border. One traveller after the other hands in papers, and the inspector lets them in with a green stamp or turns them away with a red one. From the fourth day on, foreigners also need an entry permit, and its details have to agree with the passport. This part keeps one short shift of that kind: six travellers, each with a passport that lies on top of a permit.
+An inspector sits in a booth at a border. The horn calls one traveller after the other. Each hands in papers, and the inspector lets them in with a green stamp or turns them away with a red one. This folder holds **day 4 of the story, 26 November 1982**, from 6:00 to 18:00. It is the first day on which one paper is not enough: foreigners need an entry permit, citizens an ID card, and both have to agree with the passport. The day is hard because the clock runs, and looking twice costs travellers, while not looking costs citations. It ends with the clock, and then the pay has to cover rent, food, and heat.
 
-**Nobody has played the original game for this task.** The rules come from the pages below. [How they were read](#how-the-sources-were-read) stands under the table. The developer's own pages describe the work but give no numbers.
+**Nobody on this team has played the game for this task.** The day was watched in a recording of the game, and the numbers that it does not show come from pages. [Sources](#sources) says what was opened by whom.
 
 ## Rules
 
+Times such as 14:10 are minutes and seconds of the [recording][video].
+
 | Rule | When this happens | This changes | Number in the game | Source | Number here | Why it differs |
 |---|---|---|---|---|---|---|
-| `permit_must_agree` | A traveller is let in with a permit that has expired, or whose name or passport number is not that of the passport | A citation | Entry permits are needed from day 4. The wiki lists name, passport number, expiration date, seal, purpose, and duration as things to compare | **source**: [Entry permit][permit], [Discrepancy][disc] | The same, with name, number, and expiration date | No seals, no purpose, and no duration. The last two need a talk with the traveller. With the rule off, nobody asks for the permit, as on the days before it exists |
-| `passport_must_be_valid` | A traveller is let in with an expired passport, or one from a city that its country does not use | A citation | Each country has three cities | **source**: [Passport][pass], [Issuing city][city], [Expiration date][date] | 3 countries with 3 cities each, all made up | The names of the game stay in the game. Papers still count on the date printed on them, which is our **own choice** |
-| `no_false_denial` | A traveller whose papers are right is turned away | A citation | | **source**: [Citation][cite], [Entry denial][deny] | The same | |
-| `visa_before_return` | The papers go back without a stamp on the visa page | The traveller does not take them, and the drawer comes back | | **source** for the stamp: [Wikipedia][wiki]: "The player ultimately must stamp the entrant's passport to accept or deny entry, or order an arrest". That the drawer comes back is our **own choice** | The same | No arrests here |
-| `red_overrules` | A passport has both stamps | The red one counts | | **source**: [Entry denial][deny]: "it overrules all ENTRY GRANTED stamps on it". [Entry approval][grant]: "The reverse is not applicable" | The same | |
-| `pay` | A traveller leaves who was judged right | Credits | 5 | **source**: [Citation][cite] | 5 | |
-| `free_citations` | A traveller leaves who was judged wrong | No pay, and from the third citation of the day on a penalty | 0, 0, 5, 5, 10, 15, 20 credits, and so on | **source**: [Citation][cite] | The same | |
-| `clean shift` | The last traveller has left | The level counts as completed if there was no citation | The best plaque of the game, "Excellence", is for no citations. Citations alone never end the game | **source** for the plaque: [Plaques][plaque]. To make it the goal is our **own choice** | No citation | A level needs one clear goal. The first two citations of a day cost nothing in the game, so the credits alone would say little about six travellers |
-| `stamp on the visa page` | A stamp touches the passport for 50 ms | A visa, if the whole stamp lies on the visa page. If not, the ink is there and does not count. This is worked out for a passport that lies straight, see [What is simplified](README.md#environment) | Not found | **own choice** | The page is 54 x 56 mm and the stamp 40 x 40 mm | |
-| `longest_shift` | The round lasts this long | It stops with a timeout | A day has a clock, and no new traveller comes after it ends | **own choice** | 420 s | We leave the clock of the day out, and this one only stops a round that never ends |
+| `second_paper_must_agree` | A foreigner is let in without a current entry permit that shows the name and the number of the passport, or a citizen without an ID card that shows the name and the birth date | A citation | Permits and ID cards are needed from this day on, and entry tickets are void | **source**: [Day 4][day4]: "Today, the game introduces entry permits and ID cards. [...] Entry tickets are no longer accepted". Recording: an old ticket 15:04, a permit that has run out 15:44, ID cards 16:49 and 18:24 | The same | The ID card of the game has more on it. We print name and birth date. With the rule off, nobody asks for the second paper, as on day 1 |
+| `passport_must_be_valid` | Somebody is let in with a passport that has expired, or that names a country or a city which is not in the rule book | A citation | | **source**: a home-made passport of a country that does not exist, recording 17:14. Cities in the rule book, 14:50 | 3 countries with 3 cities each, all made up | The names of the game stay in the game. Papers still count on the date printed on them, which is our **own choice** |
+| `no_false_denial` | Somebody whose papers are right is turned away | A citation | | **source**: [Citation][cite] | The same | |
+| `visa_before_return` | The papers go back without a stamp on the visa page | The traveller does not take them, and the drawer comes back | | **source** for the stamp: [Wikipedia][wiki]: "The player ultimately must stamp the entrant's passport to accept or deny entry, or order an arrest". That the drawer comes back is our **own choice** | The same | Arrests do not exist yet on this day |
+| `red_overrules` | A passport has both stamps | The red one counts | | **source**: [Entry denial][deny]: "it overrules all ENTRY GRANTED stamps on it" | The same | |
+| `pay` | A traveller leaves who was judged right | Credits | 5 | **source**: the sheet of the day, recording 21:44, shows 65 credits for 13 travellers. [Citation][cite] | 5 | |
+| `free_citations` | A traveller leaves who was judged wrong | No pay, and from the third citation of the day on a fine | 0, 0, 5, 5, 10, 15, 20 credits, and so on | **source**: recording: "warning issued, no penalty" 14:59 and 16:14, fines 17:50 and 19:59, and 10 credits for both on the sheet, 21:44. The numbers from the fifth citation on: [Citation][cite] | The same | |
+| `horn` | The button of the horn goes down by 6 mm, and nobody is at the window | The next traveller walks up | A click on the horn on the roof | Recording 14:10 | One button on the desk | The roof is out of reach |
+| `day` | The clock of the booth reaches 18:00 | The horn falls silent. Whoever is at the window is still served | About 420 to 430 s | **measured**: the clock in the recording runs from 6:00 at about 14:05 to 18:00 at about 21:08, and the last traveller is served after that. [Day 1][day1]: "Days will not end until all preset entrants have been handled" | 420 s | The last traveller has 60 s, our **own choice**. It only stops a day that never ends |
+| `rent, food, heat` | The day is over | The day is completed if it brought in this much | 20, 20, and 10 credits | **source**: the sheet of the day, recording 21:44 | The same, 50 in all | In the game, savings of earlier days can pay as well. One day stands alone here, so it has to pay for itself |
+| `stamp on the visa page` | A stamp touches the passport for 50 ms | A visa, if all four corners of the stamp lie on the visa page, and the printed side is up. If not, the ink is there and does not count | Not found. [Day 1][day1] says "roughly under the stamp" | **own choice** | The page is 54 x 56 mm and the stamp 40 x 40 mm | |
 
-[permit]: https://papersplease.fandom.com/wiki/Entry_permit
-[disc]: https://papersplease.fandom.com/wiki/Discrepancy
-[pass]: https://papersplease.fandom.com/wiki/Passport
-[city]: https://papersplease.fandom.com/wiki/Issuing_city
-[date]: https://papersplease.fandom.com/wiki/Expiration_date
+[video]: https://archive.org/details/PC_Longplay_396_Papers_Please
+[day1]: https://strategywiki.org/wiki/Papers,_Please/Day_1
+[day4]: https://strategywiki.org/wiki/Papers,_Please/Day_4
 [cite]: https://papersplease.fandom.com/wiki/Citation
 [deny]: https://papersplease.fandom.com/wiki/Entry_denial
-[grant]: https://papersplease.fandom.com/wiki/Entry_Approval
-[plaque]: https://papersplease.fandom.com/wiki/Plaques
 [wiki]: https://en.wikipedia.org/wiki/Papers,_Please
 
-### How the sources were read
+### One factor for a slow arm
 
-**Nobody has opened the pages of the wiki, papersplease.fandom.com.** They refuse automated readers with an error 403. On 1 January 2027, Claude, an AI assistant, asked the public interface of the same site, `api.php`, for the source text of these articles, and took the rules and the two quotes from it. Gemini, another AI assistant, read seven of them in the same way: Entry permit, Discrepancy, Issuing city, Expiration date, Citation, Plaques, and Entry denial. In its last check, on 2 January, it used no more than the summaries of a search engine. Entry approval was read by Claude only. The page of Wikipedia did open for both, and the quote stands on it. So please open the links of the wiki in a browser before you rely on them.
+All robots of this level play the same rules, seeds, and scene. A robot that may not move as fast gets one factor for **all** times: for its movements, for the 420 s of the day, and for the 60 s of the last traveller. The traveller walks and pushes as fast for everybody.
+
+| Robot | Factor | The day lasts |
+|---|---|---|
+| Franka Emika Panda | 1 | 420 s |
+| UR5e with Robotiq 2F-85 | 1 | 420 s |
+| Stanford TidyBot, a base on wheels with a Kinova Gen3 and a Robotiq 2F-85 | 1.3 | 546 s |
+
+The robot on wheels starts the day at the back of the booth and drives to the desk while the clock runs. The two arms that are bolted down stand there already.
+
+### Sources
+
+- **The recording** is [PC Longplay 396, Papers, Please][video], 1080p, by Spazbo4 for World of Longplays. Day 4 runs from 13:51 to 21:50. Claude, an AI assistant, looked at single pictures of these minutes on 2 January 2027. Times are good to about 3 s
+- **StrategyWiki** opened, and the quotes stand on its pages
+- **Wikipedia** opened, and the quote stands there
+- **The pages of papersplease.fandom.com** refuse automated readers with an error 403, so nobody has opened them for this task. Claude asked the public interface of the same site, `api.php`, for the source text of the articles, and took the fines from the fifth citation on and the sentence about two stamps from it. Please open these two pages in a browser before you rely on them
+- Of the four pages of the morning's bulletin, only the first could be read in the pictures
 
 ## Kept, changed, left out
 
-| Mechanic of the game | Kept, changed, or left out | Reason |
-|---|---|---|
-| Papers overlap on the desk, and the inspector moves them to read them | Kept | The heart of this part |
-| Comparing details between two papers, the date, and the list of cities | Kept | The tested rule |
-| A bar with two stamps that slides out from the right | Kept. The robot pulls it out by the stamp that it wants | [Stamps][stamps] describes the bar |
-| Dragging the passport below a stamp | Changed: the bar moves and the passport stays | One movement in place of two |
-| The counter below the window | Changed: a drawer below the glass. The traveller pushes it in, and the robot pushes it out | So that handing back is work for the hand |
-| The seal, the photo, purpose, duration, weight, and height | Left out | They need judgement of pictures or a talk |
-| Asking, fingerprints, searches, arrests, bribes, attacks | Left out | Other abilities |
-| The clock of the day, rent, and food | Left out | This part is about what to look at, and not about speed |
-| The stamp that gives a reason for a denial | Left out | It comes on day 18, and this shift is from before that day |
+Everything that day 4 has in the recording, as 20 lines: 10 kept, 5 changed, and 5 left out.
 
-[stamps]: https://papersplease.fandom.com/wiki/Stamps
+| Area, thing, or mechanic of the game | In the recording | Kept, changed, or left out | Reason |
+|---|---|---|---|
+| The bulletin of the morning says what is new today | 13:58 | Kept | A page on the desk in our own words |
+| The traveller walks up to the window and leaves again | 14:10 | Kept | Figures of our own behind the glass. |
+| The passport, with country, name, number, birth date, city, and expiry date | 14:44 | Kept | |
+| Foreigners need an entry permit that is current and fits the passport | 15:26, 15:44 | Kept | The tested rule |
+| Citizens need an ID card that fits the passport | 16:49, 18:24 | Kept | The tested rule |
+| Somebody still comes with an entry ticket | 15:04 | Kept | |
+| A passport of a country that does not exist | 17:14 | Kept | It comes with any traveller here, and not with a known person |
+| A bar with a red and a green stamp is pulled out from the right and pushed back | 14:50 | Kept | The robot pulls it by hand |
+| The clock runs from 6:00 to 18:00, and the last traveller is served | 14:05 to 21:08 | Kept | |
+| 5 credits for each right verdict, a slip with the reason for each wrong one, two warnings, then fines | 14:59, 16:14, 17:50, 19:59 | Kept | |
+| The horn on the roof calls the next traveller | 14:10 | Changed | It is a button on the desk |
+| Papers lie on the counter and are dragged to the desk and back | 14:44 | Changed | They come and go in a **drawer**. The traveller pushes it in, and the robot pushes it out. The passport always lies on the second paper, while in the game they can lie in any way |
+| The passport is dragged below the stamp | 14:50 | Changed | The stamp comes to the passport. If the passport came to the stamp, it would uncover the second paper for everybody |
+| The rule book with its pages | 14:50, 18:19 | Changed | It lies open on the desk at two pages, the rules of the day and the cities. Nobody has to turn a page |
+| The sheet of the day: pay, fines, rent, food, heat, savings, and the family | 21:44 | Changed | The costs are the goal of the day. There are no savings and no family |
+| Asking for purpose and duration, and the transcript | 18:44 | Left out | It needs a talk |
+| The button for inspection, questions about a discrepancy, and fingerprints | 21:09 | Left out | The robot compares, but it does not accuse anybody |
+| The photo and the sex on the passport | 14:59 | Left out | It would judge faces |
+| The seals, and the map in the rule book | 14:47, 14:50 | Left out | We may not copy the seals, and the map only leads to the pages of the rule book |
+| Known persons with a story of their own, and their tokens | 17:14 | Left out | Everybody in the line comes from the seed |
 
 ## Scoring, start, and end
 
 - **Score of the game:** credits, as above. They can fall below zero.
-- **Benchmark score:** 100 points, shared equally by the six travellers, for each one who is judged right.
-- **Start:** the bar is pushed in, and the first papers lie in the drawer on the far side of the glass. The seed decides the date, the travellers, their flaws, their order, and how the papers lie.
-- **The mix of travellers:** one has a flaw on the passport. Of the other five, two to four have a flaw that only the permit shows, and the rest none. There are 25 ways to choose those with a wrong permit, and all are equally likely. So nobody who does not look below the passports can guess the whole shift more often than once in 25 times, see `chance()` in `env/papers.py`. And a plan that reads only the passport, one that checks only the permit, one that lets everybody in, and one that turns everybody away each get at least one citation, whatever the seed is.
-- **Completed:** all six have left, and there was no citation. The last event is `shift_over`.
-- **Lost:** the same last event, after one citation or more. A citation does not end the round.
-- **Time limit:** none that belongs to the game. Ours sets `timed_out` and ends with `shift_too_long`.
+- **Benchmark score:** the credits as a share of the 50 that the day costs, from 0 to 100 points. More than 50 credits are worth no more than 100 points.
+- **Start:** 6:00, nobody is at the window, the bar is pushed back, and the drawer is on the far side of the glass. The seed decides who comes, what is wrong with their papers, and how the papers lie.
+- **The line outside:** 30 people, more than anybody can serve. One of the third to the tenth has a flaw on the passport. For each of the others, a fair coin decides whether the second paper is wrong, so nothing in sight tells it. About one in three is a citizen.
+- **Lines that are drawn again:** if somebody who treats all alike would have 50 credits at any moment of such a day, the seed draws another line. This happens to about one line in six. All alike means: let in every good passport, let in everybody, or turn everybody away.
+- **Completed:** the day is over, and there are 50 credits or more. In the game this pays for rent, food, and heat.
+- **Lost:** the day is over, and there are fewer.
+- **Time limit:** the clock of the game. Every day ends by it, so `timed_out` is always true here, also for a win. The last event is `day_over`, or `day_cut_off` if the last traveller took more than the 60 s.
 
 ## Other characters
 
-The traveller is a pair of unseen hands: a force of 12 N at most pushes the drawer in. When the drawer is all the way out with both papers in it and a stamp on the visa page, the papers are exchanged for those of the next traveller. This is the only moment at which the program places an object.
+The travellers. Each one stands outside until the horn calls, needs 2.5 s to the window, and pushes the drawer in with 12 N at most. When the drawer is all the way out with both papers in it and a stamp on the visa page, they take the papers and leave. They do not react to what the robot does otherwise. The papers of a traveller are put into the drawer on the far side of the glass by the program, and this is the only moment at which it places an object.
 
 ## What the player cannot do
 
@@ -70,8 +97,21 @@ The traveller is a pair of unseen hands: a force of 12 N at most pushes the draw
 |---|---|---|
 | Send a traveller away without a stamp | `handed_back_unstamped` | It cannot happen while `visa_before_return` is on. With the rule off, the event is in the trace |
 
+## Plans
+
+Played by the rules alone, with the times of the Panda. What the robots did stands in the [README](README.md#results).
+
+| Plan | What it does | What the rules say |
+|---|---|---|
+| Winning, `win` | Denies if the passport is wrong. If not, lifts it off the second paper, compares both, puts it back, and then stamps | Always wins |
+| Losing, `lose` | The same, but it never lifts the passport | Never wins. Half of the second papers are wrong, and the fines grow |
+| Shortcut, `deny_all` | Reads nothing and gives everybody a red stamp | Never wins |
+| Guess, `guess` | Never lifts a passport, throws a coin for each good one, and stops at 50 credits | Wins 8.6 % of 4000 days |
+| Second paper only, `paper_only` | Lifts and compares, but does not ask whether the passport itself is good | Always wins, as in the game: it gets one warning a day |
+
 ## Not found, or sources disagree
 
+- How long a day is to the second. The pages do not say, and we measured 420 to 430 s in one recording.
 - Whether a stamp beside the visa page counts in the game.
 - Whether papers are still good on the day on which they expire.
-- The draft of this proposal named a wiki page called "Rules". It does not exist.
+- The text of pages 2 to 4 of the bulletin.

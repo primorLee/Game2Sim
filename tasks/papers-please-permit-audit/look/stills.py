@@ -1,6 +1,6 @@
 """Draws the four pictures that show the task, from a recorded round.
 
-    python look/stills.py results/rounds/win-307.npz --out downloads/stills
+    python look/stills.py recordings/win-300.npz --out downloads/stills
 
 1_scene.jpg, 2_close.jpg, 3_work.jpg, and 4_eyes.jpg, where the camera under the ceiling is on the left and the one at the wrist on the
 right. Each one stays below 600 KB. --more also draws the pictures that we did not choose.
@@ -30,14 +30,16 @@ FOUR = {"1_scene": ("scene",), "2_close": ("close",), "3_work": ("lift",), "4_ey
 
 
 def moments(film, plan):
-    """Picks the traveller whose permit has the wrong number, or else any other flaw, and the rows of the round that show what the robot does with the papers."""
-    flaws = [t["flaw"] or "" for t in plan["travellers"]]
-    turn = flaws.index("permit_number") if "permit_number" in flaws else next(i for i, f in enumerate(flaws) if f.startswith("permit"))
+    """Picks a traveller whose permit has the wrong number, or else one with any other flaw on the second paper, and the rows of the round that show what the robot does with the papers."""
+    looked = [e["traveller"] - 1 for e in film["events"] if e["event"] == "paper_uncovered"]
+    done = {e["traveller"] - 1 for e in film["events"] if e["event"] in ("judged_right", "citation")}
+    flaws = {i: plan["travellers"][i]["flaw"] for i in looked if i in done}
+    turn = next((i for wish in ("permit_number", "permit_name", "permit_expired", "old_ticket") for i, flaw in flaws.items() if flaw == wish), next(iter(flaws)))
     t, actions = film["t"], list(film["actions"])
     mine = lambda event: next(e["t"] for e in film["events"] if e["event"] == event and e.get("traveller") == turn + 1)
     row = lambda second: int(np.clip(np.searchsorted(t, second), 0, len(t) - 1))
     doing = lambda word, begin: next(i for i in range(row(begin), len(t)) if actions[film["doing"][i]] == word)
-    uncovered = mine("permit_uncovered")
+    uncovered = mine("paper_uncovered")
     reading = doing("reading", uncovered - 0.5)
     last = next(i for i in range(reading, len(t)) if actions[film["doing"][i]] != "reading") - 2
     return {"turn": turn, "arrived": row(mine("papers_arrive") + 0.05), "lifted": doing("lifting", mine("papers_arrive")) + 9, "side by side": reading + 2, "read": last, "stamped": row(mine("stamped") + 0.05)}
@@ -82,7 +84,7 @@ def search(view, film, when, out):
     window, found = window_in(eye, at, 640, 360), []
     for sun, sky, lamps in itertools.product((0.6, 1.0, 1.6), (0.5, 1.0, 2.0), (0.7, 1.0, 1.3)):
         view.light = {"sun": sun, "sky light": sky, "lamps": lamps}
-        picture = shrunk(view.picture(film["qpos"][row], from_to(eye, at), when["turn"], film["marks"][row]), WIDE // 640)
+        picture = shrunk(view.picture(film["qpos"][row], from_to(eye, at), when["turn"], film["marks"][row], film["events"], float(film["t"][row]), film["about"]["pace"]), WIDE // 640)
         gray = picture.mean(axis=2)
         room, outside, lost = gray[~window].mean(), gray[window].mean(), (gray > 225).mean() + (gray < 6).mean()  # above 225, the white case of the robot loses its shape
         worth = -abs(math.log(max(room, 1) / 100)) - 0.7 * abs(math.log(max(outside, 1) / 150)) - 2.0 * lost - 0.05 * math.log(sky)  # the light of the sky passes through walls, so less of it looks better
@@ -105,7 +107,7 @@ def trial(view, film, when, uncounted):
 
     for i, name in enumerate(("scene", "close")):
         row, where = cameras(when)[name]
-        view.picture(film["qpos"][row], from_to(*where), when["turn"], film["marks"][row])
+        view.picture(film["qpos"][row], from_to(*where), when["turn"], film["marks"][row], film["events"], float(film["t"][row]), film["about"]["pace"])
         now = windows.count()
         print(f"windows after picture {i + 1}: {now}", flush=True)
     if now is None and sys.platform == "darwin" and not uncounted:
@@ -140,7 +142,7 @@ def main():
             if name.startswith("more") and not asked.more:
                 continue
             begin = time.time()
-            drawn[name] = Image.fromarray(view.picture(film["qpos"][row], camera if isinstance(camera, str) else from_to(*camera), when["turn"], film["marks"][row]))
+            drawn[name] = Image.fromarray(view.picture(film["qpos"][row], camera if isinstance(camera, str) else from_to(*camera), when["turn"], film["marks"][row], film["events"], float(film["t"][row]), film["about"]["pace"]))
             print(f"{name}: second {film['t'][row]:.2f} of the round, drawn in {time.time() - begin:.1f} s, mean brightness {np.asarray(drawn[name]).mean():.0f}, windows: {windows.count()}", flush=True)
     for name, parts in {**FOUR, **{k: (k,) for k in drawn if k.startswith("more")}}.items():
         picture = drawn[parts[0]]

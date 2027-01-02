@@ -1,5 +1,7 @@
 """From motion to events. Needs no simulator, so it can be tested on its own. Held comes from the Game2Sim Skill."""
 
+import math
+
 
 class Held:
     """A condition begins to count once it has been true for `start_s`, and stops once it has been false for `end_s`."""
@@ -20,6 +22,7 @@ class Held:
         return "began" if self.on else "ended"
 
 
-def in_visa(x, y, visa, pad):
-    """Whether a stamp that came down at x, y on the passport lies within the visa page. `visa` is its middle along y and half its size along y and x."""
-    return abs(y - visa[0]) <= visa[1] - pad and abs(x) <= visa[2] - pad
+def in_visa(x, y, turn, visa, pad):
+    """Whether all four corners of a stamp that came down at x, y on the passport, turned by `turn` against it, lie within the visa page. `visa` is its middle along y and half its size along y and x."""
+    reach = pad * (abs(math.cos(turn)) + abs(math.sin(turn)))
+    return abs(y - visa[0]) <= visa[1] - reach and abs(x) <= visa[2] - reach

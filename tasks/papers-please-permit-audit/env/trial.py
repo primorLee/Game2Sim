@@ -7,6 +7,7 @@ import gc
 from pathlib import Path
 
 from env import layout as lay
+from env.papers import HOME, PASSPORT_FLAWS
 from env.rules import Game
 from policies import plans
 
@@ -14,20 +15,21 @@ ROUNDS = Path(__file__).resolve().parent.parent / "recordings"
 
 
 def describe(seed):
-    """The layout in numbers, without playing it. scan_layouts.py calls this for many seeds."""
+    """The first 15 travellers in numbers, without playing it. scan_layouts.py calls this for many seeds."""
     plan = lay.layout_of(seed)
-    flaws = [t["flaw"] for t in plan["travellers"]]
-    return {"flaws_below": sum(bool(f) and f.startswith("permit") for f in flaws), "flaws_on_top": sum(bool(f) and f.startswith("passport") for f in flaws),
-            "without_flaw": flaws.count(None), "problems": lay.faults(plan), "layout": plan}
+    flaws = [t["flaw"] for t in plan["travellers"][:15]]  # about as many as the winning plan gets through
+    above = sum(f in PASSPORT_FLAWS for f in flaws)
+    return {"flaws_below": len(flaws) - flaws.count(None) - above, "flaws_on_top": above, "without_flaw": flaws.count(None), "citizens": sum(t["passport"]["country"] == HOME for t in plan["travellers"][:15]), "problems": lay.faults(plan), "layout": plan}
 
 
 def run(plan, seed, rules_off=()):
+    from env.arms import this_robot
     from env.recording import save  # imported here, because both need packages that the check on GitHub lacks
     from env.world import World
 
     gc.collect()
     layout = lay.layout_of(seed)
-    game = Game(layout["today"], layout["travellers"], rules_off)
+    game = Game(layout["travellers"], rules_off, this_robot().pace)
     level = World(layout, game)
     start = level.start()
     try:

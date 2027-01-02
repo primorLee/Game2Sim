@@ -12,7 +12,7 @@ import math
 import numpy as np
 
 from env import layout as lay
-from env.papers import wrong_with_passport, wrong_with_permit
+from env.papers import wrong_with_paper, wrong_with_passport
 from interface import CAMERAS, HIGH, WIDE, Session
 
 
@@ -37,21 +37,28 @@ def play(level):
     def at(paper, camera="desk", along=0.0):
         """Where a paper lies, by way of a pixel. `along` is a place on it, along y."""
         x, y, z, _ = level.pose_of(paper)
-        half = {"passport": lay.PASSPORT, "permit": lay.PERMIT}[paper][2]
+        half = {"passport": lay.PASSPORT, "paper": lay.PAPER}[paper][2]
         return dict(zip("xyz", session.point(camera, *pixel(session, camera, (x, y + along, z + half)))))
 
     while not game.over:
-        while not level.at_desk() and not game.over:
+        if game.closed:
             session.wait(0.5)
+            continue
+        do("call_next")
+        for _ in range(20):
+            if not level.at_desk() and not game.over:
+                session.wait(0.5)
+        if not level.at_desk():
+            continue
         passport = level.read("passport")
         wrong = wrong_with_passport(passport, game.today)
         if not wrong:
             do("pick_up", **at("passport"))
             do("put_down", x=lay.ASIDE[0], y=lay.ASIDE[1], z=0.0)
             do("rest")
-            place = at("permit")
+            place = at("paper")
             do("look_at", x=place["x"], y=place["y"])
-            wrong = wrong_with_permit(passport, level.read("permit"), game.today)
+            wrong = wrong_with_paper(passport, level.read("paper"), game.today)
             do("rest")
             do("pick_up", **at("passport"))
             do("put_down", **place)

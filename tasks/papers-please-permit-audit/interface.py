@@ -2,7 +2,7 @@
 
     from interface import Session
     play = Session(seed=1000)
-    seen = play.look()                     # clock, credits, citations, last result of the robot, and two pictures
+    seen = play.look()                     # time of the day, credits, citations, last result of the robot, and two pictures
     place = play.point("desk", 640, 300)   # the place on the desk that a pixel shows, in m
     play.start("pick_up", x=place[0], y=place[1], z=place[2])
     play.wait(20)                          # until the robot is done, or for 20 s
@@ -17,29 +17,34 @@ import mujoco
 import numpy as np
 
 from env import layout as lay
-from env.papers import COUNTRIES
-from env.robot import CONTROL_S, REST
-from env.rules import Game
+from env.arms import CONTROL_S, this_robot
+from env.papers import COUNTRIES, HOME, TODAY
+from env.robot import REST
+from env.rules import NEEDED, NUMBERS, Game
 from env.world import World
 
 WIDE, HIGH = 1280, 720
 CAMERAS = {"desk": "desk", "wrist": "robot/wrist"}
 NEEDS = {"look_at": ("x", "y"), "pick_up": ("x", "y", "z"), "put_down": ("x", "y", "z"), "stamp": ("color", "y")}  # what a tool cannot do without
 REACH = ((0.30, 0.62), (-0.12, 0.36))  # m, the part of the desk in which pick_up, put_down, and look_at work, along x and along y
+# a robot on wheels starts at the back of the booth, and its first tool, whichever it is, begins with the way to the desk
 TOOLS = {
+    "call_next": "Presses the button of the horn. The next traveller walks up and pushes the papers in, which takes about 4 s",
     "look_at": "x, y. Holds the camera at the wrist above this place",
     "pick_up": "x, y, z, heading. Closes the fingers on the two long edges of a passport whose middle lies here, and lifts it by 10 cm. z is the height of its upper side, and heading its turn in rad, 0 if left out",
     "put_down": "x, y, z, heading. Sets down what the fingers hold. z is the height of the surface below it",
     "stamp": "color, y. Pulls the stamp of this color, red or green, over this y, presses it down, and pushes it back. The stamps always come down at x = %.2f" % lay.DOC_X,
-    "push_drawer": "Pushes the drawer out to the traveller, and then rests",
+    "push_drawer": "Pushes the drawer out to the traveller",
     "rest": "Moves the arm aside, so that it does not stand between the camera above and the papers",
 }
 CITIES = "; ".join(f"{country}: {', '.join(cities)}" for country, cities in COUNTRIES.items())
-BRIEFING = f"""You check papers at a border. {lay.TRAVELLERS} travellers come one after the other. Each one pushes in a drawer with a passport that lies on top of an entry permit.
-- Put a green stamp on the visa page of a passport if the traveller may enter, and a red one if not. Then push the drawer out.
-- A traveller may enter if the passport has not expired, if its city belongs to its country, and if the permit has not expired and shows the name and the number of the passport.
-- The calendar on the desk shows the date of the day. Papers are still good on the day on which they expire.
-- Every wrong stamp is a citation. You win if all travellers have left and there is no citation.
+BRIEFING = f"""You check papers at a border on {TODAY.isoformat()}. The booth is open from 6:00 to 18:00, which are {NUMBERS['day'][1]:.0f} s for a fast robot.
+- Press the button of the horn to call a traveller. They push in a drawer with a passport that lies on top of a second paper.
+- Everybody needs a current passport of a country and a city in the rule book. Since this morning, foreigners need an entry permit, which has to be current and to show the name and the number of the passport. Citizens of {HOME} need an ID card with the name and the birth date of the passport. Entry tickets are no longer valid.
+- Put a green stamp on the visa page of the passport if the traveller may enter, and a red one if not. Then push the drawer out.
+- Papers are still good on the day on which they expire.
+- Each right verdict pays {NUMBERS['pay'][1]} credits. Each wrong one is a citation: the first two of the day are warnings, and the next ones cost 5, 5, 10, 15, 20 credits, and so on.
+- The day has to bring in {NEEDED} credits for rent, food, and heat. At 18:00 the horn falls silent, and the day ends when the traveller at the window has left.
 - A red stamp overrules a green one. Papers without a stamp come back, and so do papers of which one is missing in the drawer.
 - Passports are issued in these cities. {CITIES}."""
 
@@ -49,12 +54,13 @@ class Session:
         """Starts a level of its own, or takes the running level that run() hands to a policy."""
         if level is None:
             plan = lay.layout_of(seed)
-            level = World(plan, Game(plan["today"], plan["travellers"], rules_off))
+            level = World(plan, Game(plan["travellers"], rules_off, this_robot().pace))
         self.level, self.game, self.task, self.said, self._view = level, level.game, None, "ready", None
         self.briefing = BRIEFING
 
     def look(self, pictures=True):
-        out = {"seconds": round(self.game.seconds, 1), "credits": self.game.score, "citations": self.game.citations, "travellers_left": self.game.turn, "over": self.game.over,
+        hour = self.game.clock()
+        out = {"seconds": round(self.game.seconds, 1), "clock": f"{int(hour):02d}:{int(60 * (hour % 1)):02d}", "credits": self.game.score, "credits_needed": NEEDED, "citations": self.game.citations, "travellers_left": self.game.turn, "over": self.game.over,
                "completed": self.game.completed, "robot": {"hand": [round(float(v), 3) for v in self.level.robot.place], "busy": self.task is not None, "last": self.said}}
         if pictures:
             out["pictures"] = {name: self.picture(name) for name in CAMERAS}
@@ -66,7 +72,7 @@ class Session:
             from look.view import View
 
             self._view = View(self.level.plan, WIDE, HIGH)
-        return self._view.picture(self.level.data.qpos, CAMERAS[camera], min(self.game.turn, lay.TRAVELLERS - 1), self.level.ink)
+        return self._view.picture(self.level.data.qpos, CAMERAS[camera], min(self.game.turn, lay.TRAVELLERS - 1), self.level.ink, self.game.events, self.game.seconds, self.level.kind.pace)
 
     def point(self, camera, u, v):
         """The place that the pixel (u, v) shows, from the upper left corner, as x, y, z in m. None if nothing is there. It looks at the simple shapes of the simulation."""
@@ -104,9 +110,14 @@ class Session:
                 return "refused: the stamps work between y = -0.06 and y = 0"
             move = robot.stamp_at(words["color"], numbers["y"])
         else:
-            move = robot.hand_back() if tool == "push_drawer" else self._rest()
-        self.task, self.said = (tool, move), f"{tool}: started"
+            move = {"push_drawer": robot.hand_back, "call_next": robot.call_next, "rest": self._rest}[tool]()
+        self.task, self.said = (tool, self._begin(move)), f"{tool}: started"
         return "started"
+
+    def _begin(self, move):
+        """A robot on wheels first drives to the desk. The others stand there already."""
+        yield from self.level.robot.arrive()
+        yield from move
 
     def _pick_up(self, x, y, top, heading):
         robot = self.level.robot

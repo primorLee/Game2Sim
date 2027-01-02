@@ -6,34 +6,43 @@ Where the papers lie, they take from the true state.
 
 import random
 
-from env.papers import BELOW, wrong_with_passport, wrong_with_permit
+from env.papers import wrong_with_paper, wrong_with_passport
+from env.rules import NEEDED
 
 
-def shift(level, choose, stamp=True):
-    """Works through all travellers. `choose` looks at the papers and returns the colors of the stamps."""
+def day(level, choose, stamp=True, enough=None):
+    """Calls one traveller after the other until the booth closes. `choose` looks at the papers and returns the colors of the stamps. With `enough`, it calls nobody more once the day has brought in so many credits."""
     robot, game = level.robot, level.game
+    yield from robot.arrive()
     while not game.over:
-        if not (yield from robot.until(level.at_desk, 20)):
-            return
-        colors = (yield from choose(level)) if stamp else ()
-        yield from robot.stamp(*colors)
-        yield from robot.hand_back()
-        yield from robot.until(lambda: game.over or not level.at_desk(), 5)
+        if game.closed or enough is not None and game.score >= enough:
+            yield
+            continue
+        yield from robot.call_next()
+        if not (yield from robot.until(level.at_desk, 12)):
+            continue
+        while level.at_desk():
+            colors = (yield from choose(level)) if stamp else ()
+            yield from robot.stamp(*colors)
+            yield from robot.hand_back()
+            yield from robot.until(lambda: game.over or level.state == "nobody", 3)
+            if not stamp:
+                yield from robot.until(level.at_desk, 12)
 
 
 def inspector(level, look_below):
-    """Denies if the passport is wrong. If it is not, lifts it off the permit and compares both, unless `look_below` is off."""
+    """Denies if the passport is wrong. If it is not, lifts it off the second paper and compares both, unless `look_below` is off."""
     today = level.game.today
 
     def choose(level):
         passport = level.read("passport")
         wrong = wrong_with_passport(passport, today)
         if not wrong and look_below:
-            permit = yield from level.robot.look_below()
-            wrong = wrong_with_permit(passport, permit, today)
+            paper = yield from level.robot.look_below()
+            wrong = wrong_with_paper(passport, paper, today)
         return ("red",) if wrong else ("green",)
 
-    yield from shift(level, choose)
+    yield from day(level, choose)
 
 
 def win(level):
@@ -45,18 +54,14 @@ def lose(level):
 
 
 def guess(level):
-    """Denies if the passport is wrong, never lifts it, and guesses who has a wrong permit. It knows how travellers are drawn, so nobody guesses better: one shift in 25 on average."""
-    below = random.Random(f"guess {level.game.today}").choice(BELOW)  # one of the 25 ways, and all are equally likely
-    seen = []
+    """Denies if the passport is wrong, never lifts it, and throws a coin for the others. It stops as soon as the day has paid for itself. The second paper is wrong by a fair coin too, so nobody guesses much better: about one day in twelve is won."""
+    coin = random.Random(f"guess {level.game.travellers[0]['passport']['number']}")
 
     def choose(level):
-        if wrong_with_passport(level.read("passport"), level.game.today):
-            return ("red",)
-        seen.append(level.game.turn)
-        return ("red",) if len(seen) - 1 in below else ("green",)
+        return ("red",) if wrong_with_passport(level.read("passport"), level.game.today) or coin.random() < 0.5 else ("green",)
         yield
 
-    yield from shift(level, choose)
+    yield from day(level, choose, enough=NEEDED)
 
 
 def always(*colors):
@@ -65,7 +70,7 @@ def always(*colors):
             return colors
             yield
 
-        yield from shift(level, choose)
+        yield from day(level, choose)
 
     return plan
 
@@ -84,19 +89,19 @@ def both_stamps(level):
     yield from always("green", "red")(level)
 
 
-def permit_only(level):
-    """Lifts the passport, compares the permit with it, and does not ask whether the passport itself is good."""
+def paper_only(level):
+    """Lifts the passport, compares the second paper with it, and does not ask whether the passport itself is good. It wins, as in the game: one bad passport a day costs a warning."""
     def choose(level):
         passport = level.read("passport")
-        permit = yield from level.robot.look_below()
-        return ("red",) if wrong_with_permit(passport, permit, level.game.today) else ("green",)
+        paper = yield from level.robot.look_below()
+        return ("red",) if wrong_with_paper(passport, paper, level.game.today) else ("green",)
 
-    yield from shift(level, choose)
+    yield from day(level, choose)
 
 
 def push_through(level):
     """Hands every dossier back without a stamp."""
-    yield from shift(level, None, stamp=False)
+    yield from day(level, None, stamp=False)
 
 
 def nothing(level):

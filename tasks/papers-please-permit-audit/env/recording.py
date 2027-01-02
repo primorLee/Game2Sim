@@ -34,7 +34,7 @@ def save(path, level, plan, seed, off):
     np.savez_compressed(
         path, t=np.array(t, np.float32), qpos=short(qpos), ctrl=short(ctrl), turn=np.array(turn, np.uint8), score=np.array(score, np.int16), right=np.array(right, np.uint8),
         contacts=np.array(contacts, np.uint8), contact_names=CONTACTS, doing=np.array([actions.index(a) for a in doing], np.uint8), actions=actions, marks=json.dumps(marks),
-        events=json.dumps(level.game.events), about=json.dumps({"plan": plan, "seed": seed, "rules_off": list(off), "layout_version": VERSION}))
+        events=json.dumps(level.game.events), about=json.dumps({"plan": plan, "seed": seed, "rules_off": list(off), "robot": level.kind.name, "pace": level.kind.pace, "layout_version": VERSION}))
 
 
 def load(path):

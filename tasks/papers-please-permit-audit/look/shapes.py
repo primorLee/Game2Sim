@@ -12,7 +12,7 @@ class Shape:
     def __init__(self, wide):
         self.wide = wide  # how many meters the picture of the surface covers
         self.across = False  # turns the picture by a quarter, for planks that lie
-        self.corners, self.normals, self.places, self.faces = [], [], [], []
+        self.corners, self.normals, self.places, self.faces, self.count = [], [], [], [], 0  # pieces of the lists, as arrays, and the number of corners
 
     def face(self, points, normals=None, places=None, shift=(0.0, 0.0)):
         """Adds a flat face of three or four corners, counterclockwise as seen from outside."""
@@ -23,17 +23,21 @@ class Shape:
             return
         flat = flat / size
         axis = int(np.argmax(np.abs(flat)))
-        at = len(self.corners)
+        spots = []
         for i, p in enumerate(points):
-            self.corners.append(p)
-            self.normals.append(flat if normals is None else normals[i])
             if places is None:  # the picture is laid on from the side that the face looks to. Up stays up on walls
                 u, v = ((p[1], p[2]), (p[0], p[2]), (p[0], p[1]))[axis]
                 u, v = (v, u) if self.across else (u, v)
-                self.places.append(((u + shift[0]) / self.wide, (v + shift[1]) / self.wide))
+                spots.append(((u + shift[0]) / self.wide, (v + shift[1]) / self.wide))
             else:
-                self.places.append((places[i][0] / self.wide, places[i][1] / self.wide))
-        self.faces += [(at, at + i, at + i + 1) for i in range(1, len(points) - 1)]
+                spots.append((places[i][0] / self.wide, places[i][1] / self.wide))
+        self.add(points, [flat] * len(points) if normals is None else normals, spots, [(0, i, i + 1) for i in range(1, len(points) - 1)])
+
+    def add(self, corners, normals, places, faces):
+        self.faces.append(np.asarray(faces, np.int32) + self.count)
+        for known, more in ((self.corners, corners), (self.normals, normals), (self.places, places)):
+            known.append(np.asarray(more, np.float32))
+        self.count += len(corners)
 
     def block(self, middle, half, soft=0.008, shift=(0.0, 0.0), turn=0.0):
         """A box with its edges cut off."""
@@ -99,22 +103,43 @@ class Shape:
                 self.face(points, normals, places)
             up += step
 
-    def stone(self, middle, size, dice):
-        """A piece of rubble: a ball with flat sides that are knocked in by chance."""
-        rows, sides = 5, 8
-        bumps = dice.uniform(0.7, 1.05, (rows + 1, sides))
-        stretch, turn = dice.uniform(0.6, 1.0, 3) * size, dice.uniform(0, 6.28)
-        points = [[None] * sides for _ in range(rows + 1)]
-        for row in range(rows + 1):
-            for i in range(sides):
-                a, b = math.pi * (row / rows - 0.5), 2 * math.pi * i / sides + turn
-                far = bumps[row][0 if row in (0, rows) else i]
-                points[row][i] = np.asarray(middle) + far * stretch * (math.cos(a) * math.cos(b), math.cos(a) * math.sin(b), math.sin(a))
-        for row in range(rows):
-            for i in range(sides):
-                j = (i + 1) % sides
-                ring = [points[row][i], points[row][j], points[row + 1][j], points[row + 1][i]]
-                self.face(ring[1:] if row == 0 else ring[:3] if row == rows - 1 else ring)
+    def skin(self, points, places=None, closed=False, flip=False):
+        """A smooth surface through a grid of points, rows x columns x 3. `closed` joins the last column to the first. `places` gives the place in the picture of every point, in meters, and without it they follow the surface."""
+        p = np.asarray(points, float)
+        if closed:
+            p = np.concatenate([p, p[:, :1]], axis=1)
+        down, along = np.gradient(p, axis=0), np.gradient(p, axis=1)
+        if closed:
+            along[:, 0] = along[:, -1] = p[:, 1] - p[:, -2]
+        normal = np.cross(along, down) * (-1 if flip else 1)
+        normal /= np.maximum(np.linalg.norm(normal, axis=2, keepdims=True), 1e-12)
+        if places is None:
+            wide = np.linalg.norm(np.diff(p, axis=1), axis=2).max(axis=0)
+            long = np.linalg.norm(np.diff(p, axis=0), axis=2).max(axis=1)
+            u, v = np.concatenate([[0], np.cumsum(wide)]), np.concatenate([[0], np.cumsum(long)])
+            places = np.stack(np.broadcast_arrays(u[None, :], v[:, None]), axis=2)
+        rows, columns = p.shape[:2]
+        i, j = (k.ravel() for k in np.meshgrid(np.arange(rows - 1), np.arange(columns - 1), indexing="ij"))
+        a = i * columns + j
+        b, c, d = a + 1, a + columns + 1, a + columns
+        faces = np.concatenate([np.stack([a, c, b] if flip else [a, b, c], 1), np.stack([a, d, c] if flip else [a, c, d], 1)])
+        self.add(p.reshape(-1, 3), normal.reshape(-1, 3), np.asarray(places, float).reshape(-1, 2) / self.wide, faces)
+
+    def tube(self, path, radii, sides=14):
+        """A limb or a cable: a round body along a path. `radii` has one number, or two for an oval, for each point."""
+        path, rows = np.asarray(path, float), []
+        ways = np.gradient(path, axis=0)
+        side = None
+        for at, way, r in zip(path, ways, radii):
+            way = way / np.linalg.norm(way)
+            if side is None:
+                side = np.cross(way, (1.0, 0.05, 0.02) if abs(way[0]) < 0.9 else (0, 1.0, 0))
+            side = side - (side @ way) * way  # carried along the path, so that the body does not twist where the path turns
+            side /= np.linalg.norm(side)
+            other = np.cross(way, side)
+            a, b = (r, r) if np.ndim(r) == 0 else r
+            rows.append([at + a * math.cos(t) * side + b * math.sin(t) * other for t in 2 * math.pi * np.arange(sides) / sides])
+        self.skin(rows, closed=True)
 
     def add_to(self, spec, name):
         """Hands the shape to MuJoCo as a mesh."""
@@ -122,29 +147,7 @@ class Shape:
 
         mesh = spec.add_mesh(name=name)
         mesh.inertia = mujoco.mjtMeshInertia.mjMESH_INERTIA_SHELL
-        mesh.uservert = np.asarray(self.corners).ravel()
-        mesh.usernormal = np.asarray(self.normals).ravel()
-        mesh.usertexcoord = np.asarray(self.places).ravel()
-        faces = np.asarray(self.faces).ravel()
+        mesh.uservert, mesh.usernormal, mesh.usertexcoord = (np.concatenate(known).ravel() for known in (self.corners, self.normals, self.places))
+        faces = np.concatenate(self.faces).ravel()
         mesh.userface = mesh.userfacenormal = mesh.userfacetexcoord = faces
         return mesh
-
-
-def gem(half):
-    """A cut stone that fills the box of its contact shape. The two sides for the fingers stay flat."""
-    shape = Shape(1.0)
-    x, y, z = half
-    cut, table, girdle, foot = 0.006, 0.55, 0.45 * z, 0.35
-    outline = lambda k, high: [(sx * (x * k - (cut * k if narrow else 0)), sy * (y * k - (0 if narrow else cut * k)), high)
-                               for sx, sy, narrow in ((1, -1, False), (1, 1, False), (1, 1, True), (-1, 1, True), (-1, 1, False), (-1, -1, False), (-1, -1, True), (1, -1, True))]
-    rings = [outline(foot, -z), outline(1.0, -girdle), outline(1.0, girdle), outline(table, z)]
-    for low, high in zip(rings, rings[1:]):
-        for i in range(8):
-            j = (i + 1) % 8
-            shape.face([low[i], low[j], high[j], high[i]])
-    for ring, order in ((rings[-1], 1), (rings[0], -1)):
-        shape.face([ring[0], ring[2], ring[4]][::order])
-        shape.face([ring[0], ring[4], ring[6]][::order])
-        for i in (0, 2, 4, 6):
-            shape.face([ring[i], ring[i + 1], ring[(i + 2) % 8]][::order])
-    return shape

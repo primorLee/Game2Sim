@@ -1,58 +1,34 @@
-"""Builds the MuJoCo model of the desk: a drawer below the glass, two papers, a bar with two stamps, and a Franka Emika Panda."""
-
-from pathlib import Path
+"""Builds the MuJoCo model of the desk: a drawer below the glass, two papers, a bar with two stamps, a button for the horn, and a robot arm."""
 
 import mujoco
 
+from env import arms
 from env import layout as lay
 
-ROBOT = Path(__file__).resolve().parent.parent / "downloads" / "franka_emika_panda" / "panda.xml"
 STEP_S = 0.002
-GRIP_FORCE = 40.0  # N on both fingers together. The data sheet of the hand allows 70 N for as long as one likes
-GRIP_STIFF = 6000.0
+GRIP_FORCE = 40.0  # N on both fingers together. The hand of the Panda may press with 70 N for as long as one likes, and the 2F-85 with up to 235 N
 DRAWER_MASS, BAR_MASS, STAMP_MASS = 0.6, 0.8, 0.12
-PASSPORT_MASS, PERMIT_MASS = 0.08, 0.02
+PASSPORT_MASS, PAPER_MASS = 0.08, 0.02
 SPRING, PRELOAD = 300.0, 3.0
+HORN_SPRING, HORN_PRELOAD = 400.0, 2.0
 BOX, CYLINDER, CAPSULE = mujoco.mjtGeom.mjGEOM_BOX, mujoco.mjtGeom.mjGEOM_CYLINDER, mujoco.mjtGeom.mjGEOM_CAPSULE
 # What stands around on the desk, in simple shapes around the props of look/booth.py. The plans never touch them, and a hand that goes astray hits something
 PROPS = {  # name: kind, two opposite corners, or the two ends of the axis and the radius
     "lamp foot": (BOX, (0.44, 0.64, 0.0), (0.50, 0.72, 0.05)), "lamp lower arm": (CAPSULE, (0.47, 0.69, 0.06), (0.47, 0.965, 0.37), 0.025), "lamp upper arm": (CAPSULE, (0.47, 0.95, 0.42), (0.47, 0.62, 0.62), 0.025),
-    "lamp head": (BOX, (0.39, 0.385, 0.60), (0.587, 0.65, 0.80)), "calendar": (BOX, (0.5625, 0.285, 0.0), (0.6375, 0.385, 0.012)), "forms": (BOX, (-0.005, 0.5715, 0.0), (0.205, 0.8685, 0.023)),
-    "binder": (BOX, (-0.208, -0.509, 0.0), (0.031, -0.29, 0.024)), "upper binder": (BOX, (-0.081, -0.476, 0.025), (0.122, -0.303, 0.05)),
+    "lamp head": (BOX, (0.39, 0.385, 0.60), (0.587, 0.65, 0.80)), "clock": (CYLINDER, (0.318, 0.425, 0.0), (0.318, 0.425, 0.022), 0.034), "citation printer": (BOX, (0.318, -0.300, 0.0), (0.378, -0.205, 0.052)),
+    "forms": (BOX, (-0.005, 0.5715, 0.0), (0.205, 0.8685, 0.023)),
+    "binder": (BOX, (-0.208, -0.709, 0.0), (0.031, -0.49, 0.024)), "upper binder": (BOX, (-0.081, -0.676, 0.025), (0.122, -0.503, 0.05)),
     "thermos": (CYLINDER, (0.30, -0.938, 0.0), (0.30, -0.938, 0.32), 0.056), "cup": (CYLINDER, (0.359, -0.662, 0.0), (0.359, -0.662, 0.084), 0.042),
 }
 
 
-def robot_spec(seen):
-    """The Panda. A trial needs only its contact shapes, so the 33 MB that are only seen are left out unless somebody looks."""
-    robot = mujoco.MjSpec.from_file(str(ROBOT))
-    for geom in list(robot.geoms):
-        if not seen and geom.classname.name == "visual":
-            robot.delete(geom)
-        elif geom.type == BOX:  # the pads of the fingers
-            geom.friction, geom.solref, geom.priority = [1.2, 0.01, 0.0005], [0.004, 1], 1
-    if not seen:
-        used = {geom.meshname for geom in robot.geoms if geom.meshname}
-        for mesh in list(robot.meshes):
-            if mesh.name not in used:
-                robot.delete(mesh)
-    for light in list(robot.lights):
-        robot.delete(light)
-    for body in robot.bodies:  # the controller of the real arm holds up its weight too
-        if body.name != "world":
-            body.gravcomp = 1.0
-    grip = robot.actuator("actuator8")  # the model closes the hand with about 1 N on a passport, and the real hand with up to 70 N
-    grip.gainprm[0], grip.biasprm[1], grip.biasprm[2] = GRIP_STIFF * 0.04 / 255, -GRIP_STIFF, -60.0
-    grip.forcerange = [-GRIP_FORCE, GRIP_FORCE]
-    hand = robot.body("hand")
-    hand.add_geom(name="wrist camera", type=BOX, pos=[0.058, 0, 0.030], size=[0.012, 0.045, 0.012], mass=0.07, rgba=[0.2, 0.2, 0.22, 1])
-    hand.add_camera(name="wrist", pos=[0.058, 0, 0.044], xyaxes=[1, 0, 0, 0, -1, 0], fovy=58)
-    for key in list(robot.keys):
-        robot.delete(key)
-    return robot
+def stand_of(robot):
+    """Where a robot works. The foot of an arm that is bolted down is at 0, 0, 0, on the column."""
+    return {"stand": (*lay.PARK, 0.0), "floor": lay.FLOOR} if robot.wheels else {}
 
 
-def build(seen=False):
+def build(seen=False, robot=None):
+    """`robot` is a robot of env/arms.py, and without it the one of this folder."""
     spec = mujoco.MjSpec()
     spec.modelname = "booth"
     spec.option.timestep = STEP_S
@@ -66,7 +42,16 @@ def build(seen=False):
         middle, half = [(a + b) / 2 for a, b in zip(low, high)], [(b - a) / 2 for a, b in zip(low, high)]
         return body.add_geom(name=name, type=BOX, pos=middle, size=half, rgba=rgba, **more)
 
-    box("desk", (-0.27, -1.15, -0.04), (1.05, 1.15, 0.0), (0.45, 0.31, 0.19, 1))
+    near, half = lay.BAY
+    for name, low, high in (("desk", (near, -1.15, -0.04), (1.05, 1.15, 0.0)), ("desk right", (-0.27, -1.15, -0.04), (near, -half, 0.0)), ("desk left", (-0.27, half, -0.04), (near, 1.15, 0.0))):
+        box(name, low, high, (0.45, 0.31, 0.19, 1))
+    world.add_geom(name="floor", type=mujoco.mjtGeom.mjGEOM_PLANE, pos=[0, 0, lay.FLOOR], size=[3, 3, 0.1], rgba=(0.5, 0.4, 0.3, 1))
+    for side, low, high in (("right", -1.12, -0.46), ("left", 0.42, 1.08)):  # the two chests of drawers that carry the top
+        box(f"desk {side} below", (-0.20, low, lay.FLOOR), (0.62, high, -0.04), (0.45, 0.31, 0.19, 1))
+    robot = robot or arms.this_robot()
+    if not robot.wheels:  # an arm that is bolted down stands on a column in the gap of the desk
+        box("column", (-0.11, -0.11, lay.FLOOR), (0.11, 0.11, -0.012), (0.3, 0.3, 0.3, 1))
+        box("column top", (-0.13, -0.13, -0.012), (0.13, 0.13, -0.001), (0.3, 0.3, 0.3, 1))
     # the window: a pane in a frame, with a gap below it
     box("pane", (lay.GLASS_X - 0.004, -0.75, lay.SLOT_HIGH), (lay.GLASS_X + 0.004, 0.75, 1.0), (0.7, 0.85, 0.9, 0.25), group=4)  # the rays that stand for sight pass through this group
     for side in (-1, 1):
@@ -87,8 +72,8 @@ def build(seen=False):
     box("drawer lip", (lay.LIP_X - 0.004, -0.05, lay.PLATE), (lay.LIP_X + 0.004, 0.05, lay.LIP_HIGH), steel, drawer, mass=0.05)
     spec.add_exclude(bodyname1="world", bodyname2="drawer")  # it runs on rails
 
-    for name, half, mass, rgba in (("permit", lay.PERMIT, PERMIT_MASS, (0.86, 0.83, 0.70, 1)), ("passport", lay.PASSPORT, PASSPORT_MASS, (0.80, 0.86, 0.84, 1))):
-        body = world.add_body(name=name, pos=[0.9, 0.3, 0.1 if name == "permit" else 0.2])
+    for name, half, mass, rgba in (("paper", lay.PAPER, PAPER_MASS, (0.86, 0.83, 0.70, 1)), ("passport", lay.PASSPORT, PASSPORT_MASS, (0.80, 0.86, 0.84, 1))):
+        body = world.add_body(name=name, pos=[0.9, 0.3, 0.1 if name == "paper" else 0.2])
         body.add_freejoint(name=name)
         body.add_geom(name=name, type=BOX, size=half, mass=mass, rgba=rgba, friction=[0.7, 0.01, 0.0002], solref=[0.004, 1])
 
@@ -107,9 +92,15 @@ def build(seen=False):
         box(f"{color} pad", (-lay.PAD, -lay.PAD, lay.PAD_HIGH), (lay.PAD, lay.PAD, lay.PAD_HIGH + 0.012), paint, stamp, mass=STAMP_MASS / 2)
         box(f"{color} knob", (-thick, -width, lay.PAD_HIGH + 0.012), (thick, width, high), paint, stamp, mass=STAMP_MASS / 2, friction=[1.0, 0.01, 0.0002])
         stamp.gravcomp = 1.0
-    for a, b in (("bar", "red"), ("bar", "green"), ("world", "bar"), ("red", "green")):
+    x, y, wide, high, deep = lay.HORN  # the button sits in a ring on the desk and comes up again by itself
+    horn = world.add_body(name="horn", pos=[x, y, 0])
+    horn.add_joint(name="horn", type=mujoco.mjtJoint.mjJNT_SLIDE, axis=[0, 0, -1], range=[0, deep], limited=True, stiffness=HORN_SPRING, springref=-HORN_PRELOAD / HORN_SPRING, damping=3.0)
+    horn.add_geom(name="horn", type=CYLINDER, fromto=[0, 0, high - 0.016, 0, 0, high], size=[wide, 0, 0], rgba=(0.70, 0.52, 0.10, 1), mass=0.05)
+    horn.gravcomp = 1.0
+    world.add_geom(name="horn ring", type=CYLINDER, fromto=[x, y, 0, x, y, high - 0.016 - deep - 0.003], size=[wide + 0.008, 0, 0], rgba=(0.2, 0.2, 0.2, 1))
+    for a, b in (("world", "horn"), ("bar", "red"), ("bar", "green"), ("world", "bar"), ("red", "green")):
         spec.add_exclude(bodyname1=a, bodyname2=b)
 
     world.add_camera(name="desk", pos=[0.50, 0.12, 1.05], xyaxes=[0, -1, 0, 1, 0, 0], fovy=24)  # under the ceiling. It looks straight down, and the text stands upright in it
-    spec.attach(robot_spec(seen), prefix="robot/", frame=world.add_frame())
+    spec.attach(arms.robot_spec(robot, seen, grip=GRIP_FORCE, camera={"xyaxes": [1, 0, 0, 0, -1, 0]}, **stand_of(robot)), prefix="robot/", frame=world.add_frame())
     return spec

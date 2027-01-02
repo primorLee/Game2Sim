@@ -56,11 +56,11 @@ class View:
         self.first_count = None  # windows of this process after the first picture
         self.light = {}  # how many times as strong as in look/booth.py each light is: "sun", "sky light", and "lamps" for the rest
 
-    def picture(self, qpos, camera, turn=0, marks=()):
-        """`camera` is the name of a camera of the level, or an MjvCamera. `turn` counts the travellers from 0."""
+    def picture(self, qpos, camera, turn=0, marks=(), events=(), now=0.0, pace=1.0):
+        """`camera` is the name of a camera of the level, or an MjvCamera. `turn` counts the travellers from 0. The rest is as for show() in look/booth.py."""
         if self.drawer is None:
             self.start()
-        show(self.model, turn, marks)
+        show(self.model, turn, marks, events, now, pace)
         self.data.qpos[:] = qpos
         mujoco.mj_kinematics(self.model, self.data)
         mujoco.mj_camlight(self.model, self.data)

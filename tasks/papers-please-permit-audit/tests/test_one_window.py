@@ -101,7 +101,7 @@ class OneWindow(unittest.TestCase):
     def draw(self, *more):
         """Runs the whole of look/stills.py on a false round."""
         when = {"turn": 0, "arrived": 0, "lifted": 0, "side by side": 0, "read": 0, "stamped": 0}
-        film = {"about": {"seed": 4}, "qpos": np.zeros((1, 1)), "marks": [[]], "t": np.zeros(1)}
+        film = {"about": {"seed": 4, "pace": 1.0}, "events": [], "qpos": np.zeros((1, 1)), "marks": [[]], "t": np.zeros(1)}
         with tempfile.TemporaryDirectory() as out, counted() as told, mock.patch.object(stills, "load", lambda _: film), mock.patch.object(stills, "moments", lambda *_: when):
             with mock.patch.object(sys, "argv", ["stills.py", "round.npz", "--out", out, *more]):
                 stills.main()

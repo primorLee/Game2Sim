@@ -6,10 +6,10 @@ from env import layout as lay
 
 try:
     from by_tools import pixel, play
-    from env.scene import ROBOT
+    from env import arms
     from interface import Session
 
-    MISSING = None if ROBOT.is_file() else "the model of the robot is missing, run env/get_robot.py"
+    MISSING = None if all((arms.DOWNLOADS / folder).is_dir() for folder in arms.this_robot().folders) else "the model of the robot is missing, run env/get_robot.py"
 except ImportError as fault:
     MISSING = str(fault)
 
@@ -21,11 +21,12 @@ class Interface(unittest.TestCase):
 
     def test_look_tells_numbers_and_no_secrets(self):
         seen = self.play.look(pictures=False)
-        self.assertEqual(sorted(seen), ["citations", "completed", "credits", "over", "robot", "seconds", "travellers_left"])
+        self.assertEqual(sorted(seen), ["citations", "clock", "completed", "credits", "credits_needed", "over", "robot", "seconds", "travellers_left"])
         for traveller in self.play.level.plan["travellers"]:
-            self.assertNotIn(traveller["permit"]["number"], str(seen) + self.play.briefing)
+            self.assertNotIn(traveller["passport"]["number"], str(seen) + self.play.briefing)
 
     def test_a_pixel_gives_its_place(self):
+        self.play.start("call_next")
         while not self.play.level.at_desk():
             self.play.wait(0.5)
         x, y, z, _ = self.play.level.pose_of("passport")
@@ -45,7 +46,7 @@ class Interface(unittest.TestCase):
         self.assertTrue(self.play.start("rest").startswith("refused"))
 
     def test_the_tools_are_enough_for_one_traveller(self):
-        """The first traveller only. by_tools.py plays a whole shift."""
+        """The first traveller only. by_tools.py plays a whole day."""
         level, happen = self.play.level, self.play.game.happen
 
         def stop_after_one(event, **facts):
