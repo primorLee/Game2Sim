@@ -50,16 +50,22 @@ python skills/game2sim/scripts/check_task.py tasks/half-life-2-route-kanal-batte
 ## Results
 
 <!-- results -->
-(Results table populated by `check_task.py --write` after declared and unseen benchmark trials finish.)
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 121.16 | 6 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 84.53 | 4.25 | 43.75 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 113.94 | 6 | 100 |
+| Shortcut | `shortcut` | 0/16 | 16 | 150 | 0 | 0 |
+| Winning plan, new seeds | `win` | 16/16 | 0 | 121.17 | 6 | 100 |
 <!-- /results -->
 
 - **Videos:**
-  - Winning trial (`win`, seed 100, wheeled UR5e + Allegro 16-DOF dexterous hand, 720p H.264 with `wrist_cam` PiP and live HUD): [win_ur5e_allegro.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/half-life-2-route-kanal-battery-gate-v2/win_ur5e_allegro.mp4)
-  - Companion Robot 1 winning trial (`win`, seed 100, wheeled Franka Emika Panda): [win.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/half-life-2-route-kanal-battery-gate-v2/win.mp4)
-  - Companion Robot 1 losing trial (`lose`, seed 100, showing real `manhack_blade_strike` collision): [lose.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/half-life-2-route-kanal-battery-gate-v2/lose.mp4)
+  - Winning trial (`win`, seed 100, wheeled UR5e + Allegro 16-DOF dexterous hand, `124.8 s`, `6/6` milestones, `100/100` benchmark score, 720p H.264 with `wrist_cam` PiP and live HUD): [win_ur5e_allegro.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/half-life-2-route-kanal-battery-gate-v2/win_ur5e_allegro.mp4)
+  - Companion Robot 1 winning trial (`win`, seed 100, wheeled Franka Emika Panda, `99.5 s`): [win.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/half-life-2-route-kanal-battery-gate-v2/win.mp4)
+  - Companion Robot 1 losing trial (`lose`, seed 100, wheeled Franka Emika Panda, `65.47 s`, showing real `manhack_blade_strike` collision): [lose.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/half-life-2-route-kanal-battery-gate-v2/lose.mp4)
   - 20 Hz `.jsonl.gz` full-state recordings for all 16 declared winning seeds (`100..115`) plus `lose-seed-100` (UR5e + Allegro): [recordings_ur5e_allegro.zip](https://github.com/yisuanwang/Game2Sim/releases/download/half-life-2-route-kanal-battery-gate-v2/recordings_ur5e_allegro.zip) (companion Robot 1 recordings: [recordings.zip](https://github.com/yisuanwang/Game2Sim/releases/download/half-life-2-route-kanal-battery-gate-v2/recordings.zip), immutable release [half-life-2-route-kanal-battery-gate-v2](https://github.com/yisuanwang/Game2Sim/releases/tag/half-life-2-route-kanal-battery-gate-v2))
-- **Shortcut ablation (`combine_interlock_enforcement` off):** Verified via `run_trials.py tasks/half-life-2-route-kanal-battery-gate-ur5e-allegro --try shortcut --off combine_interlock_enforcement --seeds 100`, confirming Check 3 actively blocks a working exploit.
-- **Exact replay & idle baseline:** Verified bit-for-bit replay via `--replay --only win --seeds 100` and idle baseline via `--try nothing --seeds 100` (`0/6`, `0/100`, `lockdown_time_expired` at `150.0 s`).
+- **Shortcut ablation (`combine_interlock_enforcement` off):** Verified via `run_trials.py tasks/half-life-2-route-kanal-battery-gate-ur5e-allegro --try shortcut --off combine_interlock_enforcement --seeds 100`, where `shortcut` completes in `26.4 s` (`>4.5x` faster than `win` at `124.8 s`), confirming Check 3 actively blocks a working exploit.
+- **Exact replay & idle baseline:** Verified bit-for-bit replay via `--replay --only win --seeds 100` (`All 1 trials came out the same.`) and idle baseline via `--try nothing --seeds 100` (`0/6`, `0/100`, `lockdown_time_expired` at `150.0 s`).
 - **What was checked in the original game, and what only in simulation:** Rules and mechanism dependencies were checked against public *Half-Life 2* Route Kanal documentation ([RULES.md](RULES.md)); all trials, ablations, and scores were run in MuJoCo 4.2.0 simulation only. Not tested in the original game, not evaluated with a learned/VLM policy, and not deployed on physical hardware.
 - **Checks that do not pass or do not apply, and why:** All 3 checks pass (`3/3 PASS`, `0` problems under `check_task.py --strict`), and all `16/16` unseen held-out seeds (`200..215`) complete cleanly.
 

@@ -1,0 +1,35 @@
+{"t": 2.77, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "pickup_block_1"}
+{"t": 4.27, "event": "object_picked_up", "score": 0.0, "benchmark_score": 0.0, "object": "block_1", "kind": "cinderblock"}
+{"t": 11.83, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "seesaw_bay_1"}
+{"t": 13.55, "event": "object_dropped", "score": 0.0, "benchmark_score": 0.0, "object": "block_1"}
+{"t": 13.55, "event": "cinderblock_loaded", "score": 0.0, "benchmark_score": 0.0, "block": "block_1", "blocks_in_cradle": 1}
+{"t": 18.23, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "pickup_block_2"}
+{"t": 19.72, "event": "object_picked_up", "score": 0.0, "benchmark_score": 0.0, "object": "block_2", "kind": "cinderblock"}
+{"t": 31.46, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "seesaw_bay_0"}
+{"t": 33.24, "event": "object_dropped", "score": 0.0, "benchmark_score": 0.0, "object": "block_2"}
+{"t": 33.24, "event": "cinderblock_loaded", "score": 0.0, "benchmark_score": 0.0, "block": "block_2", "blocks_in_cradle": 2}
+{"t": 40.45, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "pickup_block_3"}
+{"t": 42.41, "event": "object_picked_up", "score": 0.0, "benchmark_score": 0.0, "object": "block_3", "kind": "cinderblock"}
+{"t": 49.54, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "seesaw_bay_2"}
+{"t": 51.3, "event": "object_dropped", "score": 0.0, "benchmark_score": 0.0, "object": "block_3"}
+{"t": 51.31, "event": "cinderblock_loaded", "score": 0.0, "benchmark_score": 0.0, "block": "block_3", "blocks_in_cradle": 3}
+{"t": 52.28, "event": "seesaw_tipped", "score": 1.0, "benchmark_score": 20.0, "blocks": 3, "angle_deg": 0.0}
+{"t": 56.6, "event": "drive_arrived", "score": 1.0, "benchmark_score": 20.0, "destination": "pickup_battery_1"}
+{"t": 57.96, "event": "object_picked_up", "score": 1.0, "benchmark_score": 20.0, "object": "battery_1", "kind": "battery"}
+{"t": 63.62, "event": "drive_arrived", "score": 1.0, "benchmark_score": 20.0, "destination": "insert_socket_1"}
+{"t": 65.22, "event": "object_dropped", "score": 1.0, "benchmark_score": 20.0, "object": "battery_1"}
+{"t": 65.64, "event": "battery_1_seated", "score": 2.0, "benchmark_score": 35.0, "battery": "battery_1", "socket": "socket_1"}
+{"t": 68.6, "event": "drive_arrived", "score": 2.0, "benchmark_score": 35.0, "destination": "pickup_battery_2"}
+{"t": 69.95, "event": "object_picked_up", "score": 2.0, "benchmark_score": 35.0, "object": "battery_2", "kind": "battery"}
+{"t": 75.62, "event": "drive_arrived", "score": 2.0, "benchmark_score": 35.0, "destination": "insert_socket_2"}
+{"t": 77.22, "event": "object_dropped", "score": 2.0, "benchmark_score": 35.0, "object": "battery_2"}
+{"t": 77.41, "event": "battery_2_seated", "score": 3.0, "benchmark_score": 50.0, "battery": "battery_2", "socket": "socket_2"}
+{"t": 77.84, "event": "forcefield_deactivated", "score": 4.0, "benchmark_score": 65.0, "slide_m": 0.84}
+{"t": 82.71, "event": "drive_arrived", "score": 4.0, "benchmark_score": 65.0, "destination": "stage_east"}
+{"t": 85.03, "event": "drive_arrived", "score": 4.0, "benchmark_score": 65.0, "destination": "cross_east"}
+{"t": 85.03, "event": "manhack_transit_cleared", "score": 4.0, "benchmark_score": 65.0, "direction": "east"}
+{"t": 87.63, "event": "drive_arrived", "score": 4.0, "benchmark_score": 65.0, "destination": "sluice_lever"}
+{"t": 89.29, "event": "sluice_lever_pulled", "score": 4.0, "benchmark_score": 65.0, "angle_deg": 52.7}
+{"t": 89.77, "event": "sluice_gate_opened", "score": 5.0, "benchmark_score": 80.0, "slide_m": 0.845}
+{"t": 93.2, "event": "drive_arrived", "score": 5.0, "benchmark_score": 80.0, "destination": "stage_west"}
+{"t": 93.97, "event": "manhack_blade_strike", "score": 5.0, "benchmark_score": 55.0, "reason": "Struck by the patrolling Combine Manhack drone blades in the central canal walkway.", "robot_xy": [1.614, -0.017], "manhack_y": 0.078}
