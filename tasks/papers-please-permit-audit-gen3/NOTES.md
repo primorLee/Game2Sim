@@ -35,7 +35,13 @@ Up to commit `72e4719`, this folder held another level: a shift of six traveller
 
 On the desk of this level. A speed or a torque is the highest share of its limit that any joint used. The torque includes the weight of the arm.
 
-@MEASURED@
+| Robot | Highest speed | Highest torque | Steps in which a joint went above a limit |
+|---|---|---|---|
+| Panda | 92 % | 54 % | none |
+| UR5e | 50 % | 24 % | none |
+| TidyBot with the Gen3 | measured again, because its arm got the turning mass of its motors last | | |
+
+This comes from 20 days for each robot, which were played before the table with the same code: seeds 1 to 3 with the winning and the losing plan, seed 1 with the tested rule off, with the shortcut with and without its rule, and with the tools for a model, and seeds 1 to 5 with two players that guess or look at half of the papers. On these days of the Panda and the UR5e, every press of the horn, every stamp, every push of the drawer, and every lift of the plans came off at the first try.
 
 ## Done
 

@@ -34,6 +34,6 @@ The code in `env/scene.py` builds the desk, the drawer, the papers, the stamps, 
 | `downloads/polyhaven/camera/` | Security Camera 01, below the ceiling, where the camera `desk` is | Alexander Otterbeck and Yann Kervran | [Poly Haven](https://polyhaven.com/a/security_camera_01) | CC0 | The files stay as they are. `look/booth.py` chooses size and place |
 | `downloads/polyhaven/fuses/` | Power Box 01, on the wall | Rico Cilliers and Yann Kervran | [Poly Haven](https://polyhaven.com/a/power_box_01) | CC0 | The files stay as they are. `look/booth.py` chooses size and place |
 | `ibl.ktx`, inside the MuJoCo package | The light of the sky | The authors of MuJoCo. The package does not say where the picture was taken | The Python package `mujoco` 4.2.0, folder `assets` | Apache 2.0, as the package | None. It is not copied into this folder |
-| Recordings of trials | Our own trials of the table | This task | `env/recording.py`. @WHERE@ | Apache 2.0 | |
+| Recordings of trials | Our own trials of the table | This task | `env/recording.py`. Not public yet | Apache 2.0 | |
 
 **How to get them.** `python env/get_robot.py`, in this folder, downloads the robot that `env/which_robot.txt` names, from that fixed commit and without an account. It compares each file with `env/robots.sha256` and keeps nothing that differs. `python look/get_assets.py` downloads the surfaces and props, 51 MB, and compares them with the checksums in `look/assets.json`. Only pictures need them.

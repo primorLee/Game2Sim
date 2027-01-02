@@ -11,7 +11,7 @@ The passport hides the second paper completely, and every other second paper is 
 3. [env/layout.py](env/layout.py) turns a seed into a day and finds faults in it, [env/scene.py](env/scene.py) builds the desk in MuJoCo, and [env/world.py](env/world.py) runs it and watches what happens.
 4. [env/arms.py](env/arms.py) holds the robots with their limits, and [env/which_robot.txt](env/which_robot.txt) names the one of this folder. [env/robot.py](env/robot.py) holds the skills that all plans share, and [policies/plans.py](policies/plans.py) the plans.
 5. [interface.py](interface.py) is the way in for a model: pictures and numbers come out, and tools go in. [by_tools.py](by_tools.py) plays a level through it.
-6. `results/trials.csv` has a row for every trial of the four conditions, 80 seeds each. `results/extra.csv` has more conditions on the same seeds, and [extra.py](extra.py) plays them.
+6. `results/trials.csv` has a row for every trial of the four conditions, 80 seeds each. `results/extra.csv`, which only the folder of the Panda has, holds five more conditions on the same seeds, and [extra.py](extra.py) plays them.
 7. [look/](look) dresses the level as a booth on a winter day, and [film.py](film.py) turns a recording into a video. The pictures for a model use the same scene and the same renderer. The trials of our own plans draw nothing.
 
 ## Task
@@ -28,7 +28,7 @@ The passport hides the second paper completely, and every other second paper is 
 
 ## Environment
 
-- Simulator and version, hardware, dependencies: MuJoCo 4.2.0 and NumPy 2.4.6, with Python 3.11 or later. One processor core and about 70 MB of memory for a trial. No graphics card. Pictures and videos need Python 3.12 or later, because the renderer of MuJoCo does
+- Simulator and version, hardware, dependencies: MuJoCo 4.2.0 and NumPy 2.4.6, with Python 3.11 or later. One processor core for a trial, and less than 100 MB of memory with the Panda or 170 MB with the UR5e. No graphics card. Pictures and videos need Python 3.12 or later, because the renderer of MuJoCo does
 - Robot: one Stanford TidyBot: a base on wheels with a Kinova Gen3 and a Robotiq 2F-85, from MuJoCo Menagerie. It starts at the back of the booth, drives to the desk, and parks in its gap. The base slides along two axes and turns, and its powered casters are not modelled one by one. All times are 1.3 times as long as for the other two, see [RULES.md](RULES.md#one-factor-for-a-slow-arm). Speeds, torques, and grips stay within the data sheets, see [NOTES.md](NOTES.md#limits-of-the-robots)
 - The other robots that play this level: a Franka Emika Panda, [`papers-please-permit-audit`](../papers-please-permit-audit) and a UR5e, [`papers-please-permit-audit-ur5e`](../papers-please-permit-audit-ur5e). The scene, the rules, the seeds, the plans, and the decision are the same files
 - What the policy sees: a model gets two pictures, one from a camera under the ceiling that looks straight down and one from a camera at the wrist, and what the screen of the game shows: the time of the day, the credits, the credits it needs, and the citations. It also gets the place of its own hand. `look()` does not tell what is printed on a paper, whether the fingers hold something, or whether a stamp came down in the right place. `point()` tells which place on the desk a chosen pixel shows. **Our own plans get the text of a paper from the program and not from a picture.** They get it only while rays from one of the two cameras meet every printed part of that paper and its letters are at least 8 pixels high. The place of the papers comes from the simulator too
@@ -61,7 +61,7 @@ play.start("pick_up", x=place[0], y=place[1], z=place[2])
 play.wait(20)
 ```
 
-[by_tools.py](by_tools.py) acts with these tools. @BYTOOLS@ It looks at no picture: it gets the text of a paper as our plans do, and works out the pixel of a paper from its true place. So it shows that the tools are enough to act, and not that the pictures are enough to see. Both files lie outside `env/`, because no trial of the tables needs them.
+[by_tools.py](by_tools.py) acts with these tools. On seed 1 it won with the Panda and with the UR5e, with 55 credits and 11 travellers. The TidyBot did the same before its arm got the turning mass of its motors, and is tried again. It looks at no picture: it gets the text of a paper as our plans do, and works out the pixel of a paper from its true place. So it shows that the tools are enough to act, and not that the pictures are enough to see. Both files lie outside `env/`, because no trial of the tables needs them.
 
 ## Run it
 
@@ -77,7 +77,7 @@ python skills/game2sim/scripts/run_trials.py tasks/papers-please-permit-audit-ge
 python skills/game2sim/scripts/check_task.py tasks/papers-please-permit-audit-gen3
 ```
 
-The fourth command repeats one row of the table, and the sixth one the first row of `extra.csv`. A day takes @WALL@. Every round leaves a recording in `recordings/`, which git ignores.
+The fourth command repeats one row of the table, and the sixth one the first row of `results/extra.csv` of the Panda. A day takes about 10 s on one core of a Mac with an M5 Pro, with the Panda or the UR5e, and 33 to 50 s on our server. Every round leaves a recording in `recordings/`, which git ignores.
 
 Pictures of a round, and a video. Both need Python 3.12 or later, and the surfaces and props are another 50 MB:
 
@@ -94,7 +94,7 @@ python film.py recordings/win-300.npz --out downloads/win.mp4 --speed 1.7 --seco
 <!-- results -->
 <!-- /results -->
 
-@RESULTS@
+**The table of this robot is not played yet.** Its model got the turning mass of its motors last, see [NOTES.md](NOTES.md#limits-of-the-robots), and with that it has to pass the small test again before the 320 trials of the table. The other two robots have theirs, see [the Panda](../papers-please-permit-audit/README.md#results) and [the UR5e](../papers-please-permit-audit-ur5e/README.md#results).
 
 ### How far guessing goes
 
@@ -137,12 +137,24 @@ With the times of the TidyBot, every one of these numbers stays within half a po
 - **Other ways to uncover the second paper count too.** The robot may push the passport aside in place of lifting it. The second paper has to come into view all the same
 - **Our plans do not read pictures,** so nobody has shown yet that the letters can be read in them, although they look large enough
 
-@OPPONENT@
+### What an opponent can try
 
-- Videos: @VIDEOS@
-- Recordings: @RECORDINGS@ [env/recording.py](env/recording.py) says what is in them. The seed and the version of the layout give back the day, and the joint positions of a row give back every pose in it. Of the contacts, a recording keeps which things touch, and no points or forces
+[tests/test_opponent.py](tests/test_opponent.py) looks for ways to win without looking at a second paper.
+
+| Way | What came out |
+|---|---|
+| Make the traveller react: wait, or hand the papers back without a stamp, with a paper missing, or with a stamp beside the page | On 100 seeds, with ten travellers each at most, everybody reacts the same with a right and with a wrong second paper, until the verdict |
+| Go by time, by touch, or by what the tools tell | Two days that differ only in the hidden paper of the first traveller ran alike in every number until the verdict, through two refusals and one stamp. Tried on one seed |
+| Always do the same | 28 fixed rows of stamps, with the three bad passports always seen, win 13 to 20 % of 2000 days, about as often as a coin. All red and all green win none |
+| Go by anything else in sight: names, cities, dates, the place in the line, how the papers lie | No group of travellers has more or fewer wrong papers than chance allows, on 2000 seeds |
+| See the second paper from another side | In the two days above, no camera saw a printed part of it before the verdict |
+
+### Videos, recordings, and checks
+
+- Videos: not drawn yet. They come from the recordings of the table
+- Recordings: every winning day in the tables of the Panda and the UR5e was recorded, one for each seed, and the recordings are not public yet. [env/recording.py](env/recording.py) says what is in them. The seed and the version of the layout give back the day, and the joint positions of a row give back every pose in it. Of the contacts, a recording keeps which things touch, and no points or forces
 - What was checked in the original game, and what only in simulation: nothing was checked in a copy of the game. Day 4 was watched in a recording of the game, picture by picture, see [RULES.md](RULES.md#sources). Everything else was seen in simulation only
-- Checks that do not pass or do not apply, and why: @CHECKS@
+- Checks that do not pass or do not apply, and why: the script of the Skill says that no videos are linked, because there are none yet
 - What was not tested: a model or a learned policy, a real robot, and the check on GitHub
 
 ## Work record
