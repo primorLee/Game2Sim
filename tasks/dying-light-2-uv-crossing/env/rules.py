@@ -63,7 +63,7 @@ def faults(scene):
         failures.append("tread overlaps gate")
     if not (scene["gate1"] + 2.14 < x - r < x + r < scene["pad2"] - 0.42):
         failures.append("light or fixture overlap")
-    if not (0 < r < abs(y) and abs(y) + r + 0.34 < 2.155):
+    if not (0 < r < abs(y) and abs(y) + r + 0.42 < 2.155):
         failures.append("bay on centreline or too close to rail")
     if scene["gate2"] + 2.0 >= scene["end"]:
         failures.append("insufficient stopping distance")

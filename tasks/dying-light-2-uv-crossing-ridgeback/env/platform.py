@@ -1,0 +1,210 @@
+"""Reduced Ridgeback running gear and a seven-axis Panda in its mount frame."""
+
+import gzip
+import json
+from math import pi
+from pathlib import Path
+from pxr import Gf, PhysxSchema as P, Usd, UsdGeom as G, UsdPhysics as U, UsdShade
+
+PX = 0.103
+PZ = 0.577
+WHEEL = 0.0759
+HALF = 0.2755
+AXLE = 0.319
+MOUNT = PZ - WHEEL
+HUBS = tuple(f"wheel{i}" for i in range(4))
+
+
+ASSETS = Path(__file__).resolve().parents[1] / "assets"
+PANDA = json.loads(gzip.decompress((ASSETS / "panda.json.gz").read_bytes()))
+ROOT = "/World/Panda"
+FINGERS = ("left_finger", "right_finger")
+NAMES = tuple("joint" + str(i) for i in range(1, 8)) + (
+    "finger_joint1",
+    "finger_joint2",
+)
+KP = (4500.0, 4500.0, 3500.0, 3500.0, 2000.0, 2000.0, 2000.0)
+KD = tuple(k * 0.1 for k in KP)
+MAX = (87.0, 87.0, 87.0, 87.0, 12.0, 12.0, 12.0)
+
+
+def pose(shape, xyz, quat=None):
+    shape.AddTranslateOp().Set(Gf.Vec3d(*xyz))
+    if quat is not None:
+        shape.AddOrientOp().Set(Gf.Quatf(*quat))
+    return shape.GetPrim()
+
+
+def material(stage, name, mu):
+    mat = UsdShade.Material.Define(stage, "/World/PhysicsMaterials/" + name)
+    api = U.MaterialAPI.Apply(mat.GetPrim())
+    api.CreateStaticFrictionAttr(float(mu))
+    api.CreateDynamicFrictionAttr(float(mu))
+    api.CreateRestitutionAttr(0.0)
+    return mat
+
+
+def collision(prim, mat=None):
+    U.CollisionAPI.Apply(prim)
+    c = P.PhysxCollisionAPI.Apply(prim)
+    c.CreateRestOffsetAttr(0.0)
+    c.CreateContactOffsetAttr(0.0005)
+    if mat:
+        UsdShade.MaterialBindingAPI.Apply(prim).Bind(
+            mat, UsdShade.Tokens.weakerThanDescendants, "physics"
+        )
+    G.Imageable(prim).CreatePurposeAttr("guide")
+
+
+def box(stage, path, xyz, size, mat=None, quat=None):
+    cube = G.Cube.Define(stage, path)
+    cube.CreateSizeAttr(1.0)
+    prim = pose(cube, xyz, quat)
+    cube.AddScaleOp().Set(Gf.Vec3f(*size))
+    collision(prim, mat)
+    return prim
+
+
+def dynamic(prim, mass, report=False):
+    U.RigidBodyAPI.Apply(prim)
+    a = P.PhysxRigidBodyAPI.Apply(prim)
+    a.CreateSleepThresholdAttr(0.0)
+    a.CreateStabilizationThresholdAttr(0.0)
+    a.CreateLinearDampingAttr(0.0)
+    a.CreateMaxDepenetrationVelocityAttr(0.35)
+    a.CreateAngularDampingAttr(0.05)
+    a.CreateSolverPositionIterationCountAttr(16)
+    a.CreateSolverVelocityIterationCountAttr(4)
+    if report:
+        P.PhysxContactReportAPI.Apply(prim).CreateThresholdAttr(0.0)
+    m = U.MassAPI.Apply(prim)
+    m.CreateMassAttr(float(mass))
+    return m
+
+
+def connect(joint, parent, child, xyz, quat=(1.0, 0.0, 0.0, 0.0)):
+    if parent:
+        joint.CreateBody0Rel().SetTargets([parent])
+    joint.CreateBody1Rel().SetTargets([child])
+    joint.CreateLocalPos0Attr(Gf.Vec3f(*xyz))
+    joint.CreateLocalRot0Attr(Gf.Quatf(*quat))
+    joint.CreateLocalPos1Attr(Gf.Vec3f(0.0))
+    joint.CreateLocalRot1Attr(Gf.Quatf(1.0))
+
+
+def drive(joint, kind, kp, kd, limit, target):
+    d = U.DriveAPI.Apply(joint.GetPrim(), kind)
+    d.CreateTypeAttr("force")
+    d.CreateStiffnessAttr(float(kp))
+    d.CreateDampingAttr(float(kd))
+    d.CreateMaxForceAttr(float(limit))
+    d.CreateTargetPositionAttr(float(target))
+    d.CreateTargetVelocityAttr(0.0)
+
+
+def panda(stage, pad):
+    G.Xform.Define(stage, ROOT)
+    chassis(stage)
+    root = stage.GetPrimAtPath(ROOT + "/chassis")
+    U.ArticulationRootAPI.Apply(root)
+    a = P.PhysxArticulationAPI.Apply(root)
+    a.CreateEnabledSelfCollisionsAttr(True)
+    a.CreateSolverPositionIterationCountAttr(24)
+    a.CreateSolverVelocityIterationCountAttr(4)
+    a.CreateSleepThresholdAttr(0.0)
+    a.CreateStabilizationThresholdAttr(0.0)
+    for name, b in PANDA["links"].items():
+        path = ROOT + "/" + name
+        x0, y0, z0 = b["xyz"]
+        p = pose(G.Xform.Define(stage, path), (x0 + PX, y0, z0 + PZ + 0.0001), b["quat"])
+        m = dynamic(p, b["mass"], name in FINGERS)
+        m.CreateCenterOfMassAttr(Gf.Vec3f(*b["center"]))
+        m.CreateDiagonalInertiaAttr(Gf.Vec3f(*b["inertia"]))
+        m.CreatePrincipalAxesAttr(Gf.Quatf(*b["principal"]))
+        for i, c in enumerate(b["shapes"]):
+            shape = path + "/h" + str(i)
+            if c["kind"] == "box":
+                box(stage, shape, c["xyz"], c["size"], pad, c["quat"])
+            else:
+                mesh = G.Mesh.Define(stage, shape)
+                mesh.CreatePointsAttr([Gf.Vec3f(*v) for v in c["vertices"]])
+                mesh.CreateFaceVertexCountsAttr([3] * len(c["faces"]))
+                mesh.CreateFaceVertexIndicesAttr([v for f in c["faces"] for v in f])
+                mesh.CreateSubdivisionSchemeAttr("none")
+                cp = pose(mesh, c["xyz"], c["quat"])
+                collision(cp)
+                U.MeshCollisionAPI.Apply(cp).CreateApproximationAttr("convexHull")
+        if name == "link0":
+            connect(
+                U.FixedJoint.Define(stage, ROOT + "/base"),
+                ROOT + "/chassis",
+                path,
+                (PX, 0.0, MOUNT),
+            )
+            continue
+        parent = ROOT + "/" + b["parent"]
+        if "joint" not in b:
+            connect(
+                U.FixedJoint.Define(stage, ROOT + "/wrist"),
+                parent,
+                path,
+                b["offset"],
+                b["orientation"],
+            )
+            continue
+        i = NAMES.index(b["joint"])
+        jpath = ROOT + "/" + b["joint"]
+        rotary = i < 7
+        j = (U.RevoluteJoint if rotary else U.PrismaticJoint).Define(stage, jpath)
+        connect(j, parent, path, b["offset"], b["orientation"])
+        axis = "Z" if rotary else "Y"
+        assert b["axis"] == ([0, 0, 1] if rotary else [0, 1, 0])
+        j.CreateAxisAttr(axis)
+        scale = 180 / pi if rotary else 1.0
+        j.CreateLowerLimitAttr(b["limits"][0] * scale)
+        j.CreateUpperLimitAttr(b["limits"][1] * scale)
+        home = PANDA["home"][i] * scale
+        kind = "angular" if rotary else "linear"
+        if rotary:
+            drive(j, kind, KP[i] / scale, KD[i] / scale, MAX[i], home)
+        else:
+            drive(j, kind, 260.0, 6.0, 10.0, home)
+        api = P.PhysxJointAPI.Apply(j.GetPrim())
+        api.CreateMaxJointVelocityAttr(124.5 if rotary else 0.20)
+        if hasattr(api, "CreateArmatureAttr"):
+            api.CreateArmatureAttr(0.10 if rotary else 0.005)
+        if hasattr(P, "JointStateAPI"):
+            P.JointStateAPI.Apply(j.GetPrim(), kind).CreatePositionAttr(home)
+
+
+def chassis(stage):
+    path = ROOT + "/chassis"
+    center = WHEEL + 0.0001
+    prim = pose(G.Xform.Define(stage, path), (0.0, 0.0, center))
+    m = dynamic(prim, 185.838, True)
+    m.CreateCenterOfMassAttr(Gf.Vec3f(0.010, 0.0, 0.073))
+    box(stage, path + "/shell", (0.0, 0.0, 0.139), (0.960, 0.793, 0.107))
+    box(stage, path + "/keel", (0.0, 0.0, 0.043), (0.798, 0.422, 0.085))
+    box(stage, path + "/riser", (0.0, 0.0, 0.223), (0.585, 0.585, 0.061))
+    box(
+        stage,
+        path + "/pedestal",
+        (PX, 0.0, (0.2535 + MOUNT) / 2),
+        (0.195, 0.195, MOUNT - 0.2535),
+    )
+    rubber = material(stage, "Tread", 1.05)
+    # Effective contact at each hub. A free ball supplies passive roller
+    # rotation. Only its diagonal component is motorised (see Body.step).
+    for i, name in enumerate(HUBS):
+        cx = AXLE * (1 if i < 2 else -1)
+        cy = HALF * (1 if i % 2 == 0 else -1)
+        leaf = ROOT + "/" + name
+        wheel = pose(G.Xform.Define(stage, leaf), (cx, cy, center))
+        inert = dynamic(wheel, 2.3, True)
+        inert.CreateDiagonalInertiaAttr(Gf.Vec3f(0.0066424))
+        tire = G.Sphere.Define(stage, leaf + "/tire")
+        tire.CreateRadiusAttr(WHEEL)
+        collision(tire.GetPrim(), rubber)
+        joint = U.SphericalJoint.Define(stage, ROOT + "/bearing" + str(i))
+        connect(joint, path, leaf, (cx, cy, 0.0))
+        joint.CreateExcludeFromArticulationAttr(True)

@@ -366,7 +366,11 @@ class Crossing:
                 },
             )
             self.end("stopped")
-        except End:
+        except Exception as exc:
+            failed = not isinstance(exc, End)
+            if failed:
+                self.note("error", kind=type(exc).__name__)
+                self.state = "error"
             ok = self.state == "escaped"
             score = 100 if ok else 20 * len(self.trips)
             result = dict(
@@ -395,6 +399,14 @@ class Crossing:
                 data["links"] = data["links"][k]
                 data["link_index"] = k.astype("i4")
                 data["contacts"] = self.np.asarray(self.contact_log, dtype="f4").reshape(-1, 5)
+                # Score awarded for the first valid trigger on each fixture
+                # and, on a complete route, for the stable landing.
+                times = data["t"].astype(float)
+                scores = self.np.zeros(len(times), dtype="i2")
+                for event in self.events:
+                    if event["event"] in ("press", "push", "escaped"):
+                        scores[times + 1e-5 >= event["t"]] += 20
+                data["benchmark_score"] = scores
                 self.np.savez_compressed(
                     path,
                     **data,
@@ -402,6 +414,8 @@ class Crossing:
                     names=self.robot.names,
                     off=json.dumps(self.off),
                 )
+            if failed:
+                raise
             return result
         finally:
             self.obstacles = None
