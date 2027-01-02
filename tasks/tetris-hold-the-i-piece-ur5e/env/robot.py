@@ -24,7 +24,7 @@ FINGER_START = [0.0, 0.0]                  # open, at the start of a trial
 HAND = "arm/grip/base"                     # the body whose frame points along the fingers (z) and their opening (y)
 LEFT, RIGHT = "arm/grip/left_pad", "arm/grip/right_pad"
 PAD_BODIES = ["arm/grip/left_pad", "arm/grip/right_pad", "arm/grip/left_silicone_pad", "arm/grip/right_silicone_pad"]
-TCP = (0.0, 0.0, 0.143)          # 6 mm from the lower end of the finger pads (their boxes span 0.112 to 0.149 m in the frame of HAND), so that the pads stay above the blocks of the stack beside a piece
+TCP = (0.0, 0.0, 0.147)          # 2 mm from the lower end of the finger pads (their boxes span 0.112 to 0.149 m in the frame of HAND), so that the pads stay above the blocks of the stack beside a piece
 HOME = (-0.3603, -1.8384, 1.4854, -1.2178, -1.5708, -0.3603)   # the carrying pose (own choice): the same point as the Panda, 0.53 m ahead and 1.07 m up
 WRIST_FROM = -3.0                          # rad: the last joint turns by a full turn either way, so any start is fine
 
