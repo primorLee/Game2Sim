@@ -40,6 +40,7 @@ Each of 8 sub-goals gives the same share of 100 points, and `completed` in the t
   - Each car rolls on four steel balls and is pushed by a small motor that holds its speed. It has no wheels with flanges. Discs under the car run between the rails and steer it
   - Cars do not hook into each other. A car counts as coupled when it touches the engine or the last car of the train
   - The pieces do not click into each other. Each one lies in a cell between low strips of wood, with 1 mm to spare
+  - **Much of what the pictures show cannot be touched.** The trials have the table, the board, the track, the cars, the engine, the lever, and the robot. They have no floor and no walls, and the station house, the platform, the trees, and all things in the room are only drawn. No plan goes near them. The rules of 2 January 2027 ask for more, and this is going to change
   - The arm holds its own weight, as the real one does by its controller
 
 ### Your own policy
@@ -95,15 +96,15 @@ python film.py results/rounds/win-113.npz --out downloads/win.mp4 --seconds 5
 
 ## Results
 
-TODO: the numbers of the TidyBot. Its table is being played again, see [NOTES.md](NOTES.md#the-tables).
-
 All three robots, with the same seeds, rules, and plans. Each cell says how many of 80 rounds were won:
 
 | Robot | `win` | `lose` | `lose`, order of no matter | `swap_cars` | `swap_cars`, hands allowed | Rounds in which the robot erred |
 |---|---|---|---|---|---|---|
 | [Franka Panda](../railbound-coupling-order) | 80 | 0 | 80 | 0 | 80 | 0 of 400 |
 | [UR5e with a 2F-85](../railbound-coupling-order-ur5e) | 80 | 0 | 80 | 0 | 80 | 0 of 400 |
-| [TidyBot](../railbound-coupling-order-gen3) | TODO | TODO | TODO | TODO | TODO | TODO |
+| [TidyBot](../railbound-coupling-order-gen3) | 80 | 0 | 80 | 0 | 80 | 0 of 400 |
+
+**The TidyBot has played its table twice, and only the second time counts.** The first time, its winning plan won 77 of 80, and in 7 of 400 rounds a piece had slid between the fingers and did not lie in its cell. Then its arm was changed once, and everything was played again, see [NOTES.md](NOTES.md#the-tables). On 80 more seeds, 380 to 459, its winning plan won 80 of 80, in 137 s on average. These rounds are in `results/fresh.csv` of its folder and in no other number here.
 
 **A round in which the robot errs is not won.** If a piece does not lie in its cell when the lever is pulled, the round ends with `loose_piece`. If a movement takes more than four times as long as it should, it ends with `robot_failed`. Such a round stays in the number of rounds, and the last column counts it apart.
 
@@ -135,9 +136,9 @@ The losing plan lost 80 rounds by the order of the cars: 39 times car 2 came fir
 <!-- /numbers of this robot -->
 
 - **New seeds.** 315 to 378 are new for the table, but not untouched, see [Environment](#environment)
-- Videos, all of seed 113 and at real speed: the Panda [wins](TODO), [loses](TODO), and [tries the shortcut](TODO), the UR5e [wins](TODO), and the TidyBot [wins](TODO). Each one stops for 7 s at the beginning, and again before the lever is pulled, where it shows the three ways and says who will be first. A loss stops once more where it is decided, and the shortcut also just before the hand touches the car. At the first stop, and at the one before the hand touches a car, a colored tag beside each car repeats its number
+- Videos: not linked yet, because the scene is going to change, see [Environment](#environment). There will be five, all of seed 113 and at real speed: the Panda wins, loses, and tries the shortcut, and the UR5e and the TidyBot win. Each one stops for 7 s at the beginning, and again before the lever is pulled, where it shows the three ways and says who will be first. A loss stops once more where it is decided, and the shortcut also just before the hand touches the car. At the first stop, and at the one before the hand touches a car, a colored tag beside each car repeats its number
 - **Recordings:** the winning and the losing trial of each of the 80 seeds, 160 files, in [results/rounds/](results/rounds). [env/recording.py](env/recording.py) says what is in them
-- **What was checked in the original game, and what only in simulation:** nobody has played the game for this task. The rules come from web pages, and level 1-13A from a picture of it and from the data of a solver. There is [a video of this level](https://www.youtube.com/watch?v=vf7_fExqpQM), which we could not play. Its still pictures on YouTube show the same board, and another solution, which our tray does not allow, see [RULES.md](RULES.md#kept-changed-left-out). Everything else was seen in simulation only
+- **What was checked in the original game, and what only in simulation:** ChenYX24 has played the game. For this task, the rules were taken from web pages, not from memory, and level 1-13A from a picture of it and from the data of a solver. There is [a video of this level](https://www.youtube.com/watch?v=vf7_fExqpQM), which we could not play. Its still pictures on YouTube show the same board, and another solution, which our tray does not allow, see [RULES.md](RULES.md#kept-changed-left-out). Everything else was seen in simulation only
 - **What was not tested:** a comparison with the original game, a model or a learned policy, whether a model can read everything it needs from the pictures, a real robot, and the check on GitHub
 
 ### How far luck and habits get
@@ -161,10 +162,10 @@ The draw of a puzzle allows luck at most 8 % on any board. **The best fixed habi
 
 ## Work record
 
-- Proposal: not posted yet
+- Proposal: [#265](https://github.com/primorLee/Game2Sim/issues/265)
 - Author: [ChenYX24](https://github.com/ChenYX24), who is responsible for the task
-- Human hours: not counted yet. The author will add the number
-- What an AI assistant did, and who verified it: Gemini, an AI assistant, wrote the first draft of the idea. Claude (Claude Opus 5.6, in Claude Code) read the sources, changed the design, wrote the code, the tests, and these pages, played the first rounds on a server, and wrote the script that plays the tables and draws the pictures on a Mac. **The checks of Gemini that follow belong to an earlier version**, commit `6cef686`, with the Panda alone and without level 1-13A. There, Gemini read the rules and the code, and counted the chances of luck and habits again. It found three faults, which Claude reproduced and fixed, see [NOTES.md](NOTES.md#played-against-our-own-rules). It also read the fixes, counted the 400 rows of that version anew, compared 20 traces with its tables, and looked at its four pictures. For the version with three robots, Gemini read commit `782d80b` on 2 January 2027. It compared level 1-13A with its two sources, looked for ways to win against the rules, in the rules alone and in short rounds of the Panda, compared the three folders, and compared speeds and forces with the manuals. It found no way to win against the rules, and five faults in the pages, which were corrected. The movement of the hand was changed after that, see [NOTES.md](NOTES.md#failed-and-why), and the tables of this version were not there yet. No person has checked the rules in the game yet, and no person has verified this version yet
+- Human hours: not recorded
+- What an AI assistant did, and who verified it: Gemini, an AI assistant, wrote the first draft of the idea. Claude (Claude Opus 5.6, in Claude Code) read the sources, changed the design, wrote the code, the tests, and these pages, played the first rounds on a server, and wrote the script that plays the tables and draws the pictures on a Mac. **The checks of Gemini that follow belong to an earlier version**, commit `6cef686`, with the Panda alone and without level 1-13A. There, Gemini read the rules and the code, and counted the chances of luck and habits again. It found three faults, which Claude reproduced and fixed, see [NOTES.md](NOTES.md#played-against-our-own-rules). It also read the fixes, counted the 400 rows of that version anew, compared 20 traces with its tables, and looked at its four pictures. For the version with three robots, Gemini read commit `782d80b` on 2 January 2027. It compared level 1-13A with its two sources, looked for ways to win against the rules, in the rules alone and in short rounds of the Panda, compared the three folders, and compared speeds and forces with the manuals. It found no way to win against the rules, and five faults in the pages, which were corrected. The movement of the hand was changed after that, see [NOTES.md](NOTES.md#failed-and-why), and the tables of this version were not there yet. No person has run the code
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed-and-why)
 - Help from the core team: none, apart from the Skill and its scripts
 - Known limits: **the robot does not look at a piece after it has let go of it.** If a piece lies badly, the plan does not notice, lays nothing again, and the round is lost. The search that our plans use knows every layout, and a model has to find one by looking. The plans read the level from the simulator. A player who counts the cells of each way, as the game does, and forgets that a curve is shorter, does compare the ways, but not well enough: the smallest layout that looks right by this count is right on 72 % of the boards of the table. **A light touch goes unpunished.** The rules let a hand touch a car for less than 0.03 s in the whole round, because contacts in a simulation flicker, and let a running car gain or lose up to 6 mm by touches. Before the start, a car may be pushed by up to 4 mm. To change who comes first without a crash, a car has to lose at least its own length, 54 mm. Nobody has tried whether pieces that lie as badly as the rules still allow slow a car down. **Boards repeat.** The tests of a puzzle are so strict that only a few hundred boards pass, about 250 by a rough count. The 80 seeds of the table have 71 different ones. The tray differs every time. Whoever trains on many seeds will meet most boards of the table. **The limit of 240 s is the same for all robots**, also for the TidyBot, which moves 1.3 times as slowly and has to drive to the table first. So it has less time to spare than the others, and nothing was made easier for it. The best fixed habit wins on 16 % of the boards, see [How far luck and habits get](#how-far-luck-and-habits-get)

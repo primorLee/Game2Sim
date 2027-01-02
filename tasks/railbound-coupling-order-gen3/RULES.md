@@ -1,6 +1,6 @@
 # Rules
 
-We read these pages on 1 and 2 January 2027, and looked at pictures of the game. We found a video of the level (I), but YouTube asked us to sign in, so we could not play it, and saw only the still pictures that YouTube shows of it. Nobody on our team has played the game for this task yet.
+We read these pages on 1 and 2 January 2027, and looked at pictures of the game. We found a video of the level (I), but YouTube asked us to sign in, so we could not play it, and saw only the still pictures that YouTube shows of it. ChenYX24 has played the game. For this task, the rules were taken from these pages, not from memory: an AI assistant read them.
 
 | Letter | Source | What it says about the rules |
 |---|---|---|
@@ -39,7 +39,7 @@ The page of the makers, afterburn.games, did not let us read it (error 429). So 
 | No loose piece on the board at the start (`loose_piece`) | a piece counts as laid within 2.5 mm and 4 degrees of its cell | A piece across the track could hold up a car. It is also looked for while the cars run |
 | One start | the lever works once | In the game, a player who fails starts the level again. Here, a trial is one round, and nobody may try out a track first |
 | The train has to stand | all three cars slower than 0.01 m/s for 0.3 s | The round ends with a train, and not with a bump |
-| A limit of time | 240 s | It only stops a round that never ends. A winning round on seed 113 takes 122 to 161 s, which depends on the robot |
+| A limit of time | 240 s | It only stops a round that never ends. A winning round on seed 113 takes 122 to 160 s, which depends on the robot |
 
 **This robot takes 1.3 times as long.** Every time in its skills is multiplied by 1.3, because the joints of the Gen3 turn more slowly than those of the other two arms. The cars, the detectors, and the limit of 240 s are the same as for them. So the limit was not loosened for it, and it has less time to spare. Its round begins with a drive of about 4 s to the table.
 

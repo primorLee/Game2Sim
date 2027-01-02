@@ -94,7 +94,7 @@ Not tried: pieces that lie as badly as the rules still allow, to slow down one c
 
 **Earlier tables.** An earlier version of this task, with the Panda alone, without level 1-13A, and with a hand that looked at the true pose, played 400 rounds on seeds 300 to 379. They are in the history of this repository at commit `6cef686`, with the fingerprint `d992ab9643`, and nobody should compare them with the ones of today. That version won 80 of 80 with the winning plan and lost 80 of 80 with the losing one. We have not deleted that commit.
 
-**The tables of this version** were played on 2 January 2027 on one Mac, 400 rounds for each robot. Those of the Panda and the UR5e were played from an unpacked copy of commit `b54050f`, without git. So their rows say `no-git` under "commit", and the fingerprint under "code" tells the version. Every winning round was won, every losing one was lost, and no piece lay badly.
+**The tables of this version** were played on 2 January 2027 on one Mac, 400 rounds for each robot. Those of the Panda and the UR5e were played from an unpacked copy of commit `b54050f`, without git. So their rows say `no-git` under "commit", and the fingerprint under "code" tells the version. In both, every winning round was won, every losing one was lost, and no piece lay badly.
 
 **The TidyBot has played its table twice.** The first time, with commit `b54050f` and the fingerprint `9d1ad6e269`:
 
@@ -106,17 +106,31 @@ Seven rounds on four seeds had a piece that did not lie in its cell: 315, 356, a
 
 **Seeds 380 to 459, for the TidyBot after the change.** No robot had played them before, and only the winning plan plays them. They are not all new boards: 20 of these 80 seeds have a board that is also in the table, each with another tray, and the 80 have 70 different boards among them. They were not untouched either. `luck.py` counts layouts on seeds 300 to 499, and `tests/test_grasps.py` walks through the grasps of these seeds without physics.
 
-TODO: the second table of the TidyBot, 80 more rounds on seeds that no robot had played before, and how far the pieces slid.
+The second time was played from an unpacked copy of commit `0852956`, with the fingerprint `718d9e59af`:
+
+| | `win` | `lose` | `lose`, order of no matter | `swap_cars` | `swap_cars`, hands allowed | `win`, seeds 380 to 459 |
+|---|---|---|---|---|---|---|
+| Won | 80/80 | 0/80 | 80/80 | 0/80 | 80/80 | 80/80 |
+| Mean time (s) | 136.7 | 97.4 | 99.2 | 92.1 | 135.0 | 136.5 |
+
+In none of these 480 rounds did a piece lie badly, and every movement was finished. This is how far a piece slid along the fingers, from the grasp to the place, in mm:
+
+| | Pieces | Mean | 90 % below | 99 % below | Most | More than 1.5 mm |
+|---|---|---|---|---|---|---|
+| First table, without the mass of the motors | 3362 | 0.55 | 1.21 | 1.79 | 2.25 | 150 |
+| Second table | 3362 | 0.25 | 0.50 | 0.65 | 0.73 | 0 |
+| Seeds 380 to 459 | 905 | 0.23 | 0.49 | 0.66 | 0.77 | 0 |
 
 **A check that did not pass.** The small check of commit `782d80b` on a Mac went well for the Panda and the UR5e, with 20 of 20 movements and 15 of 15 rounds each, and at most 0.01 s away from the server. The TidyBot stood still for ever at its second movement, see [Failed, and why](#failed-and-why). No table was played with that commit.
 
 ## Pictures and videos
 
-TODO
+The pictures in the proposal were drawn on the same Mac with commit `2ee64e1`, from the recordings of the Panda and the UR5e. The TidyBot has no picture yet. The videos wait until the scene is as the rules of 2 January 2027 ask, because everything that can be seen then has to be touchable.
 
 ## Open
 
-- Nobody has played the original for this task.
+- Nobody has compared this level with the running game. ChenYX24 has played the game, and the rules here come from web pages.
+- The floor, the walls, the station house, the platform, the trees, and the things in the room are only drawn. No trial knows them.
 - The scripted plans take the board, the tray, and the cars from the simulator, and not from a picture.
 - No model has played.
 - Only a few hundred boards pass the tests of a puzzle, so seeds share boards. A larger board or more pieces might give more.
