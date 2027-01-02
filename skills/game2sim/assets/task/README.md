@@ -38,7 +38,7 @@ python skills/game2sim/scripts/check_task.py tasks/@ID@
 <!-- results -->
 <!-- /results -->
 
-- Videos: TODO links to one trial that wins and one that loses
+- Videos: TODO links to the complete level, won from its start to its end with the interface of the game on the screen, and to one trial that loses
 - What was checked in the original game, and what only in simulation: TODO
 - Checks that do not pass or do not apply, and why: TODO
 
