@@ -271,6 +271,13 @@ class Scripts(unittest.TestCase):
         self.play("--merge")
         self.assertEqual(self.table(), new)
 
+    def test_repeats_must_be_at_least_one(self):
+        for repeats in ("0", "-1"):
+            code, said = self.play("--repeats", repeats)
+            self.assertNotEqual(code, 0)
+            self.assertIn("--repeats must be at least 1", said)
+            self.assertFalse((self.toy / "results").exists())
+
     def test_a_second_run_with_again_goes_on(self):
         self.play("--repeats", "2")
         self.swap("policies/plans.py", "return carry_all(world, [LOADING])", "return carry_all(world, [CORNER, LOADING])")
