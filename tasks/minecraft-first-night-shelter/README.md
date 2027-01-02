@@ -8,13 +8,14 @@ A mobile Franka Emika Panda manipulator starts with empty hands in a fenced surv
 
 ## Task
 
-- Task ID: `minecraft-first-night-shelter`
+- Task ID: `minecraft-first-night-shelter` (Robot 1 — wheeled Franka Emika Panda; companion Robot 2 folder: [`minecraft-first-night-shelter-ur5e-allegro`](../minecraft-first-night-shelter-ur5e-allegro/README.md) — wheeled UR5e + Wonik Allegro 16-DOF 4-finger dexterous hand)
 - Proposal: [#149](https://github.com/primorLee/Game2Sim/issues/149)
 - Authors, three at most, and what each one did:
   - Junhao Chen — game rule extraction, MuJoCo 4.2.0 scene & pure-physics mobile Panda controller, procedural layout generator & invariant scanner, plans, unit tests, trial verification, and video rendering
 - Others who helped: None
 - Ability: Long-horizon planning
 - Decision being tested: Reserving 2 of the 6 finite oak logs at the Crafting Bench to craft, hang, and close the Wooden Door FIRST before sealing the 4 wall bays (`win`), instead of greedily spending logs on the 4 wall bays plus 2 early-reward decorative parapet bolster slots and exhausting the timber budget (`lose`).
+- Scored sub-goals and kinds of action (excluding grasping and placing): 10 scored sub-goals (`1000 pts`: 2 bench jig logs, craft lever pull / door crafting, doorway hinge mounting, hinged door closing, 4 wall bays, shelter seal bonus) spanning **4 non-grasp/place action kinds**: **wheeled navigation / driving** (`drive_to`), **pulling a hinged mechanical craft lever** past `50 deg` (`pull_craft_lever`), **mounting/hanging a door onto hinge pintles** (`hang_door`), and **swinging a hinged door leaf shut** past `75 deg` (`close_door`).
 - Changes to the rules of the game: Keeps Minecraft's Wooden Door crafting cost (`6 oak planks = 2 oak logs`), Crafting Table prerequisite, and Day-1 nightfall pressure (scaled by $\lambda = 0.3385$ from `13000` ticks / `650 s` to `220.0 s`); replaces block-clicking and GUI crafting with six physical robot skills (`drive_to`, `grasp_timber`, `insert_timber`, `pull_craft_lever`, `hang_door`, `close_door`); leaves out tree chopping, tool durability, hunger, hostile mobs, and the iron pickaxe track (built separately by the core team). See [RULES.md](RULES.md).
 
 ## Environment
@@ -67,7 +68,7 @@ python skills/game2sim/scripts/check_task.py tasks/minecraft-first-night-shelter
 | Winning plan, new seeds | `win` | 16/16 | 0 | 135.62 | 1000 | 100 |
 <!-- /results -->
 
-- Videos: [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/minecraft-first-night-shelter-v1/win.mp4) · [Losing trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/minecraft-first-night-shelter-v1/lose.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/minecraft-first-night-shelter-v1/recordings.zip)
+- Videos: [Winning trial — Robot 1 Panda, seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/minecraft-first-night-shelter-v1/win.mp4) · [Losing trial — Robot 1 Panda, seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/minecraft-first-night-shelter-v1/lose.mp4) · [Winning trial — Robot 2 UR5e + Allegro 16-DOF, seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v2-minecraft-first-night-shelter/win_ur5e_allegro.mp4) · [Robot 1 20 Hz state recordings (seeds 100–115)](https://github.com/yisuanwang/Game2Sim/releases/download/minecraft-first-night-shelter-v1/recordings.zip) · [Robot 2 20 Hz state recordings (seeds 100–115)](https://github.com/yisuanwang/Game2Sim/releases/download/v2-minecraft-first-night-shelter/recordings_ur5e_allegro.zip) · [v2 Live MuJoCo Stills (`scene.png`, `closeup.png`, `robot1_work.png`, `robot2_work.png`, `model_view.png`)](https://github.com/yisuanwang/Game2Sim/releases/tag/v2-minecraft-first-night-shelter)
 - What was checked in the original game, and what only in simulation:
   - Checked in simulation only: all 80 trials (64 declared across seeds `100..115` + 16 unseen `win` trials across seeds `200..215`), deterministic replay, shortcut rule-off ablation (`door_craft_enforcement`), 216-seed layout invariant scan, and 60 s idle stability test.
   - Not tested: playing the winning/losing plans inside the commercial *Minecraft* client, training or evaluating a learned/VLM policy, or deploying onto a physical Franka Panda rover.

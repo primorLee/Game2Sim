@@ -1,23 +1,62 @@
-# Build Notes: `minecraft-first-night-shelter`
+# Build Notes: `minecraft-first-night-shelter-ur5e-allegro`
 
-## Design & dev calibration (`seeds 0..7`)
+## Robot 2 specs (empty-scene measured in MuJoCo 4.2.0)
 
-- Modeled the community-invited Minecraft survival opening (**"From empty hands to a small shelter with a door before the first night"**) while deliberately leaving the iron pickaxe progression track untouched for the core team.
-- Grounded the core long-horizon planning decision in Minecraft's actual Wooden Door crafting cost (`6 oak planks = 2 oak logs`, since `1 oak log -> 4 oak planks`). Starting with a finite budget of `6` oak logs on the clearing woodpile, `2` logs must be reserved for the Crafting Bench to craft, hang, and close the Wooden Door, leaving exactly `4` logs for the `4` open shelter wall bays. Two visually distinct golden-trimmed optional front parapet bolster slots (`+25 pts` each) create a natural greedy trap: filling walls + bolsters first exhausts all `6` logs before the doorway can be sealed.
-- Both `win` and `lose` execute the exact same shared function `_build_shelter(env, craft_door_first=...)` and identical pure-physics manipulation skills (`drive_to`, `grasp_timber`, `insert_timber`, `pull_craft_lever`, `hang_door`, `close_door`), separated solely by whether the policy reserves 2 logs to craft and close the Wooden Door first.
-- Calibrated `first_nightfall_s = 220.0 s` on development seeds `0..7` (`win`: `8/8`, `134.68–137.62 s`, `1000 pts`; `lose`: `0/8`, `112.03–116.92 s`, `450 pts`, `timber_budget_exhausted`; `lose_rule_off`: `8/8`, `176.65–180.31 s`, `1050 pts`; `shortcut` ON: `0/8`, `220.00 s`, `400 pts`, `8/8` `uncrafted_doorway_plug`; `shortcut` with `door_craft_enforcement` OFF on seed 0: `94.57 s`, `1000 pts`, `41.26 s` faster than `win`).
+- **Robot model**: Universal Robots UR5e 6-DOF arm (`universal_robots_ur5e`, BSD-3-Clause) + Wonik Allegro Right Hand 16-DOF 4-finger dexterous hand (`wonik_allegro`, BSD-3-Clause), pinned to `google-deepmind/mujoco_menagerie@75baad4273c9baa79bbafd158a96098831a96b3a`, mounted on the identical `0.50 m × 0.50 m` wheeled rover base (`arm_mount` at `pos="0.08 0 0.28"`).
+- **Arm reach**: `0.85 m` (`z = 0.08 m` floor reach to `z = 1.22 m` overhead on `0.28 m` pedestal); 6 revolute joints (`±150 Nm` base/shoulder/elbow, `±28 Nm` wrist).
+- **Dexterous hand**: 16 actuated revolute joints (`ff/mf/rf/th`, `±1.1 Nm` per joint), `204 mm` open aperture (`Q_AL_OPEN`), `8.6 mm` closed pinch (`Q_AL_CLOSE`), elliptic friction cone (`cone="elliptic" impratio="10"`).
+- **Measured payload & contact detection**: Lifts `1.5–3.0 kg` cleanly from the floor and carries `0.68 kg` oak logs and `0.76 kg` Wooden Doors at up to `0.96 m/s` using strictly real bilateral multi-finger contact (`thumb_con >= 1` AND `finger_con >= 1` across `ff_/mf_/rf_` geoms), with zero welds, zero gluing, and zero carry teleportation.
+- **Scene & rules parity**: Keeps the exact same procedural clearing layout, obstacle clearances, masses, rules, scoring (`0..1000`), dusk deadline (`220.0 s`), seeds (`100..115` declared + `200..215` unseen), and reference policy logic (`policies/plans.py`) as Robot 1 (`tasks/minecraft-first-night-shelter/`).
 
 ## Failed and why
 
-1. **Initial obstacle overlap across 97/216 scanned seeds (`scan_layouts.py --seeds 0-215`)**:
-   - *Symptom*: `boulder_nw` and `supply_se` collided with the clearance envelopes around `crafting_bench`, `bolster_1`, `woodpile`, and `bolster_0`, triggering `overlap_at_start` and `shelter_slot_unreachable`.
-   - *Fix*: Tightened `bolster_nw_x`, `bolster_se_y`, and `woodpile` ranges and placed `boulder_nw` at `[-4.48..-4.32, 1.45..1.85]` and `supply_se` at `[3.40..3.85, -3.45..-3.22]`. Re-scanning `0..215` passed **216/216 layouts with 0 problems** (`north_aisle_m` `2.14–2.54 m`, `south_aisle_m` `1.48–2.14 m`, `win_way_m` `45.65–50.41 m`).
-2. **Runtime `geom_contype` 0->1 ignored by MuJoCo 4.2.0 broadphase on `shelter_door_leaf`**:
-   - *Symptom*: In the first seed-0 smoke test, `win` crafted and hung the Wooden Door (`700 pts`), drove to `doorway_close`, and swept the closed gripper right through the hinged door lug with zero contacts (`door_hinge_angle = 0.0`). An isolated MuJoCo 4.2.0 test confirmed that geoms compiled with `contype="0" conaffinity="0"` are omitted from the collision broadphase even if `model.geom_contype` is flipped to `1` at runtime.
-   - *Fix*: Compiled `shelter_door_leaf_c` and `shelter_door_lug_c` active (`contype="1" conaffinity="1"`) while parking `shelter_door_leaf` underground at `z = -5.0 m` until `door_hung` moves `model.body_pos[door_leaf_bid, 2]` to `0.0 m`. Also centered `DOOR_CLOSE_STAND_LOCAL = (-0.02, -0.78)` in front of the 0°->86° door arc and lengthened `q_pre`/`q_gr` arm transitions so the Panda wrist cleanly grasps the brass lug and swings the hinged door past `75 deg` on every seed.
-3. **Mobile-base coasting velocity causing `reserve_0` first-pick miss in `lose_rule_off`**:
-   - *Symptom*: After placing `bolster_1` and driving straight South to `reserve_0_pick`, `drive_to` exited after a fixed 8-step pause while the rover was still coasting at `0.35 m/s`. During the subsequent `solve_ik` grasp descent, the rover slid `6.3 cm` forward, shifting the gripper `4.9 cm` past the handle.
-   - *Fix*: Added a braking speed envelope `sqrt(2 * 1.6 * dist)` on the final waypoint approach and waited in `drive_to` until both planar speed `< 0.012 m/s` and yaw rate `< 0.03 rad/s` before returning. After this fix, `lose_rule_off` passed **8/8** dev seeds cleanly with zero missed grasps.
-4. **Visual QA defects caught on dev seed 0 renders**:
-   - *Symptom*: (a) Coplanar cobblestone walkway boxes (`z = 0.002`) exhibited z-fighting below the Crafting Bench; (b) `attenuation="0.02 ..."` on `door_torch_light` amplified close-range point lighting 50× (`1/0.02`), overexposing the white Panda at the doorway; (c) the `0.41 m` woodpile backing rail obscured the lower half of the 6 oak logs from `main_cam`; (d) the Crafting Bench 3×3 grid lines were faint under sunlight.
-   - *Fix*: Staggered cobblestone strip Z-heights (`0.0016`, `0.0030`, `0.0042`, `0.0048`), corrected point-light attenuation to physical `1.0 0.18 0.06` with balanced sun/headlight fill, lowered the woodpile backing curb to `0.12 m`, and deepened the 3×3 carpentry grid grooves in `proc_bench_top.png`. Re-inspection confirmed zero z-fighting, crisp exposure on the Panda, and clear visibility of all 6 oak logs and the bench grid.
+1. **Improper reflection matrix (`det = -1`) in palm-down grasp target & low outstretched home pose**:
+   - *Symptom*: Initial top-down grasp rotation matrix had `det = -1`, causing 6-DOF UR5e IK residuals of ~15 cm; default outstretched `Q_HOME` placed the palm at `z = 0.28 m`, colliding with `log_0` during approach.
+   - *Fix*: Corrected `_hand_down_mat(yaw)` to proper `SO(3)` (`det = +1`: `_rot_z(yaw) @ [[0,0,1],[0,1,0],[-1,0,0]]`) and solved tucked, zero-self-collision same-branch poses `Q_HOME = [2.028, -2.362, 2.463, 3.039, -0.457, 1.572]` (`grip_site` at `z = 0.74 m`) and `Q_CARRY = [2.179, -2.150, 2.617, 2.674, -0.608, 1.571]` (`z = 0.66 m`).
+2. **Thumb contact drop during carry braking & `wooden_door` lift**:
+   - *Symptom*: With `th1 = 0.35..0.65`, `th_tip` sat ~2.5 cm higher than `mf_tip`, causing transient `thumb_con = 0` flickers when braking at `0.96 m/s` or lifting the `0.76 kg` `wooden_door`.
+   - *Fix*: Centered the 3-finger span (`center_off = 0.020 * R[:, 1]`) between the handle posts, added a brief `_settle_arm()` before closing the 16 fingers, and tuned `Q_AL_CLOSE` thumb flexion to `[1.39, 0.05, 1.65, 1.60]` with `z_off = +0.020 m`. Measured across an 880-step pick-carry-insert trace: `zero_th = 0` (continuous bilateral thumb+finger contact throughout driving and braking) and 100% pickup/hang reliability on both logs and `wooden_door`.
+3. **UR5e `wrist_1_link` colliding with `doorway_post_r_c` at `64°` during `close_door()`**:
+   - *Symptom*: Rotating the palm along `ang + pi` during the `0° -> 86°` hinged door swing drove `wrist_1_link` laterally into the right doorway jamb (`doorway_post_r_c`), stalling the door at `64.8°` (short of the `75°` latch threshold).
+   - *Fix*: Kept the Allegro palm at fixed orientation `R_close = _hand_down_mat(math.pi)` along the circular handle arc so all three opposing fingers drive the brass lug across `+X` while `wrist_1_link` stays clear of the jamb. Hinged door now reliably swings past `79°` (`door_closed = True`) on 16/16 declared and 16/16 unseen seeds.
+4. **Backward-facing `wrist_cam` caught during visual inspection of `model_view.png`**:
+   - *Symptom*: The default `wrist_cam` in `ur5e_allegro.xml` (`pos="0.02 0 -0.14"`, `xyaxes="0 -1 0 0.94 0 0.34"`) looked backward along `-Z` palm into the UR5e forearm instead of down at the fingertips and grasped handle.
+   - *Fix*: Repositioned `wrist_cam` to `pos="-0.16 0.0 0.16" xyaxes="0 -1 0 0.48 0 0.88" fovy="65"`, verified via live EGL stills (`results/wrist.png`, `v2/model_view.png`) that all fingers, white fingertip pads, and the brass handle bar are framed cleanly with zero near-plane clipping, committed the fix, and re-ran all 80 trials.
+
+## Self-Audit (Ten Questions per `skills/game2sim/references/review.md`)
+
+Level 4 of 5. Pictures 4 of 5. Close to the game: 54% (5 lines kept, 3 changed, 4 missing across 12 Day-1 shelter essentials).
+Robots:
+- Robot 1 (`tasks/minecraft-first-night-shelter/`): Wheeled base + Franka Emika Panda 7-DOF arm + 2-finger parallel-jaw gripper (`{"base": "wheeled", "hand": "gripper", "robots": 1}`), played all 80 trials (64 declared `100..115` + 16 unseen `200..215`), 3/3 PASS.
+- Robot 2 (`tasks/minecraft-first-night-shelter-ur5e-allegro/`): Wheeled base + Universal Robots UR5e 6-DOF arm + Wonik Allegro 16-DOF 4-finger dexterous right hand (`{"base": "wheeled", "hand": "dexterous", "robots": 1}`), played all 80 trials (64 declared `100..115` + 16 unseen `200..215`), 3/3 PASS.
+- Robot 3: Queued as the next commit to PR #150 to satisfy the three-robot requirement in `references/robot.md#three-robots`.
+
+What is good: The survival clearing, voxel oak trees, pitched oak-plank cabin with cobblestone base, wall torch, cobblestone walkway, and 3×3 Crafting Bench with hinged redstone lever read unmistakably as *Minecraft* without text signs. Robot 2 swaps in a genuinely different arm and 16-DOF 4-finger dexterous hand on the exact same scene, rules, and seeds, completing all 80 trials via real bilateral multi-finger contact friction (`thumb_con >= 1 and finger_con >= 1`, zero welds) and a single live MuJoCo 4.2.0 EGL renderer across model cameras, stills, and video.
+
+What to change first:
+1. Add Robot 3 (a third distinct robot model) so the PR covers at least three different robot models across all trials (`references/robot.md#three-robots`).
+2. Align scoring or clarify survival pass/fail vs milestone points (`RULES.md` / Q5): *Minecraft* Survival Mode is un-scored during Day-1 shelter building, whereas this task adds milestone scores (`0..1000`) and `+25 pt` optional bolsters to evaluate long-horizon planning.
+3. Refine prop silhouettes (`closeup.png` / Q8): oak timber logs and the Wooden Door carry synthetic brass grasp handle bars and status-LED spheres for robot manipulability and legibility rather than purely natural timber blocks.
+
+| Question | Yes or no | What shows it |
+|---|---|---|
+| 1. Would a player recognize it? | Yes | `results/preview.png`, `v2/scene.png` — voxel oak trees, oak-plank shelter with cobblestone foundation & chimney, wall torch, cobblestone walkway, 3×3 Crafting Bench with mallet/lantern/lever, wooden chest; zero text signs needed. |
+| 2. Is it complete? | Yes | `win_ur5e_allegro.mp4` (`0:00..0:54`) — plays the full Day-1 opening from empty hands to crafted & closed Wooden Door + 4 sealed wall bays before first nightfall. |
+| 3. Is everything there that matters? | Yes | 54% of the 12-item Day-1 checklist is kept/changed (Wooden Door 2-log crafting cost, Crafting Bench prerequisite, hinged door closing, 4 walls, finite timber budget, dusk cutoff); every win/loss condition is present. |
+| 4. Does the robot do the real work? | Yes | `v2/closeup.png`, `v2/robot2_work.png`, `win_ur5e_allegro.mp4` — UR5e + Allegro drives 45–50 m, pinches logs & door between thumb and 3 fingers, pulls the hinged craft lever past `50°`, hangs the door, and swings it shut past `75°`. |
+| 5. Does it count like the game? | No | `RULES.md` — *Minecraft* Survival Mode has no numeric points; this task introduces milestone points (`0..1000`) and `+25 pt` optional bolsters to measure long-horizon planning progress and induce the greedy losing plan. |
+| 6. Are the materials real? | Yes | `v2/scene.png`, `v2/closeup.png` — 7 Poly Haven CC0 1K textures + 3 procedural textures; no large flat-color surfaces. |
+| 7. Is the light real? | Yes | `v2/scene.png`, `v2/robot2_work.png` — directional late-afternoon sun + localized torch/lantern point lights (`attenuation="1.0 0.18 0.06"`), grounded shadows, clear visibility of all shelter bays and hand contacts. |
+| 8. Are the shapes real? | No | `v2/closeup.png`, `results/wrist.png` — oak logs and Wooden Door include brass top grasp handles and status LEDs for robotic grasping and HUD clarity; trees are intentionally voxel-cubic. |
+| 9. Is the place finished? | Yes | `v2/scene.png` — fenced survival clearing surrounded by oak forest, complete pitched-roof cabin with chimney and interior floor behind open doorway/wall bays, cobblestone path, crafting bench props, boulder, and chest. |
+| 10. Does the model see the same? | Yes | `v2/model_view.png`, `results/wrist.png` — both `main_cam` and palm-mounted `wrist_cam` render from the exact same live MuJoCo 4.2.0 EGL renderer used for stills and videos, clearly framing the fingers and brass handle bar. |
+
+Faults found:
+- Fewer than three robot models currently committed (2 of 3 complete: Franka Emika Panda and UR5e + Allegro 16-DOF; Robot 3 is queued as the next commit to PR #150).
+- Three rule-driven object appearance/vanishing transitions (`door_crafted`, `door_hung`, `reserve_timber_replenished`) exist by design and are transparently disclosed in `RULES.md`; all manipulation uses real MuJoCo bilateral contact with zero welds or carry teleportation.
+
+Missing in the table of `RULES.md`:
+- Crafting a bed, torches, or wooden/stone tools, and hostile nightfall mobs / player health are grouped in one combined "Left out" row rather than separate individual lines.
+
+Not shown, or not checked:
+- Playing the winning or losing plans inside the commercial *Minecraft* client, training or evaluating a learned/VLM policy from pixels, or deploying on physical UR5e + Allegro hardware.
