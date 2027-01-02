@@ -22,10 +22,11 @@ The right half stays the same. Every step below protects it.
 Find out the following. Look in the request, the repository, and the computer first. Ask for the rest in one message, with your suggestion for each point.
 
 1. The game, and the **one part** of it to build. A part has its own goal and its own outcome, such as "load parcels before the time is up". A complete level is best.
-2. The simulator and its version. If nobody has a preference, we recommend Isaac Sim for its [pictures](references/scene.md#the-renderer). It needs an NVIDIA RTX graphics card. Without one, take what is installed.
-3. The robots, if they are given. Otherwise step 2 finds them. The Game2Sim repository asks for three of different models.
-4. Where long jobs may run, and what must not run on this computer.
-5. Whether the task goes into the Game2Sim repository. If it does, post a proposal before you start step 3, so that others see what you build, see [CONTRIBUTING](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md).
+2. A video of this part. It shows the level better than a person can describe it, so ask for one, and look for one yourself if nobody has it.
+3. The simulator and its version. If nobody has a preference, we recommend Isaac Sim for its [pictures](references/scene.md#the-renderer). It needs an NVIDIA RTX graphics card. Without one, take what is installed.
+4. The robots, if they are given. Otherwise step 2 finds them. The Game2Sim repository asks for three of different models.
+5. Where long jobs may run, and what must not run on this computer.
+6. Whether the task goes into the Game2Sim repository. If it does, post a proposal before you start step 3, so that others see what you build, see [CONTRIBUTING](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md).
 
 Then make the folder. `<game>` is the ID of the game in `catalog.csv`, such as `untitled-goose-game`, or a short name of your own if the game is not in it. Every `TODO` in the folder is something to fill in on the way.
 
@@ -62,7 +63,7 @@ python SKILL/scripts/new_task.py <game>-<part> --into tasks
 Read [references/rules.md](references/rules.md).
 
 - Check that the part suits a robot: most of the work is done by hand, how well it is done changes the outcome, and it is still the same game without combat and impossible actions.
-- List what the level has in the game: areas, obstacles, things, characters, and goals. The scene follows this list, and the review counts how much of it is there.
+- [Study the level](references/rules.md#study-the-level) yourself, from a video if you can, and list what it has: areas, obstacles, things, characters, and goals. The scene follows this list, and the review counts how much of it is there.
 - Write each rule as an event and what it changes, with its number, unit, and source, in `RULES.md`.
 - Record scoring, start, end, other characters, and what the player cannot do.
 - Name the ability it tests. This gives you the plan that should win and the plan that should lose.
@@ -96,7 +97,7 @@ Read [references/physics.md](references/physics.md).
 
 Read [references/scene.md](references/scene.md).
 
-- Follow the list of the level from step 1, area by area, so that a player of the game recognizes it.
+- Follow the list of the level from step 1, area by area, and compare each area with the video, so that a player of the game recognizes it.
 - Lay the scene out in plain boxes from code, with every random choice driven by the seed.
 - Check that everything can be reached, that every passage is wide enough, and that nothing moves at the start.
 - Make it look real only after step 7 has passed. Keep what is seen apart from what is touched, so the look can change and the results stay. Then play the trials once more with `--again`, because the checker counts the look as code.

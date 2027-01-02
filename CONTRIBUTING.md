@@ -15,7 +15,7 @@ A contribution is one part of a video game, such as one level, rebuilt as a robo
 - **Computer.** A laptop is enough for MuJoCo and other simulators that run on the CPU. Isaac Lab needs an NVIDIA RTX graphics card to take pictures, and trials without pictures can run on the CPU, as those of [`repo-arctic-station`](tasks/repo-arctic-station) do. If you have such a card, we recommend Isaac Sim. You can also use the simulator you know, as long as a reviewer can install it for free.
 - **Training.** You do not have to train a policy. Scripted plans are enough.
 - **The game.** You have to know how it plays, from your own copy or from recordings.
-- **An assistant.** The Skill is written for Claude Code, Codex, and similar tools. You can also follow its pages by hand.
+- **An assistant.** The Skill is written for Claude Code, Codex, and similar tools. Let it work by itself, and give it a video of the level to rebuild. This works better than a long prompt. You can also follow the pages by hand.
 - **Questions.** Look at the [questions and answers](https://game2sim.com/qa/) first, and ask the rest in the [discussions](https://github.com/primorLee/Game2Sim/discussions). For private matters, write to [lwz2077950009@outlook.com](mailto:lwz2077950009@outlook.com).
 
 ## 1. Claim one part of a game
