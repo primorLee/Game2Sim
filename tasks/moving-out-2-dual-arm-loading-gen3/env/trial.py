@@ -10,6 +10,22 @@ from .rules import DEADLINE, LIMIT, Game
 __all__ = ["describe", "run", "simulate"]
 
 
+def cross_contact(pairs):
+    """Opposing robot bodies with positive contact force, excluding payloads."""
+    from .layout import ITEMS
+
+    for name in sorted(pairs):
+        a, b = name.split("/")
+        if (
+            a.startswith("L")
+            and b.startswith("R")
+            and a not in ITEMS
+            and b not in ITEMS
+        ):
+            return name
+    return None
+
+
 def run(plan, seed, rules_off=()):
     return simulate(plan, seed, rules_off)
 
@@ -49,6 +65,7 @@ def simulate(plan, seed, rules_off=(), *, record=True, feedback=None):
     game.event("reset", seed=seed, disabled=sorted(rules_off))
     stop = ticks(LIMIT if "deadline" in game.off else DEADLINE)
     prior = set()
+    brake = None
     push_y = None
     z_min, z_max = 2.0, 0.0
     speed_fraction = 0.0
@@ -79,11 +96,13 @@ def simulate(plan, seed, rules_off=(), *, record=True, feedback=None):
             # body and camera transforms refer to the saved *pre-step* state.
             p = d.qpos.copy()
             vel = d.qvel.copy()
-            if not live:
+            if brake is not None:
+                action = brake
+            elif not live:
                 action = ref[min(k, len(ref) - 1)]
             elif k % 50 == 0 and k < stop:
                 action = cameras.act(feedback, p, vel, game, k)
-            command(d, action, gains, velocity=live)
+            command(d, action, gains, velocity=live or brake is not None)
             if k < stop:
                 mj.mj_step(m, d)
             else:
@@ -124,6 +143,19 @@ def simulate(plan, seed, rules_off=(), *, record=True, feedback=None):
                 if pair not in first:
                     first[pair] = round(k * DT, 3)
                     game.event("incidental", pair=pair)
+            if pairs and brake is None and (hit := cross_contact(pairs)):
+                # A mutual impact disables subsequent motion commands for both
+                # arms. Hold joint targets and open the jaws. The base uses a
+                # zero-velocity servo. Gravity, contact, scoring and time continue.
+                brake = np.concatenate(
+                    [
+                        np.r_[p[j + 3 : j + 10], 0.038, 0.0, 0.0, 0.0, 0.0]
+                        for j in (0, 12)
+                    ]
+                )
+                windows = {}
+                pushing = False
+                game.event("protective_stop", pair=hit)
             bumps += bool(pairs)
             if d.ncon:
                 depth = max(depth, -float(d.contact.dist.min()))

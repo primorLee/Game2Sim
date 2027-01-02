@@ -36,3 +36,19 @@ class TestQueues(unittest.TestCase):
         q = ("carry", "fold", "L2", "L2", "L1")
         _, events, _, _ = schedule(6101, Request(left=q, right=()))
         self.assertEqual(sum(("L2", "grasp") in v for v in events.values()), 2)
+
+
+class TestContactStop(unittest.TestCase):
+    def test_arm_contact_excludes_cargo(self):
+        from env.trial import cross_contact
+
+        self.assertIsNone(
+            cross_contact(
+                {"L1/R1", "L2/Rhand", "Llink3/R2", "cabinet/target", "Lhand/Llink4"}
+            )
+        )
+        self.assertEqual(cross_contact({"Lcart/Rcart", "L1/R2"}), "Lcart/Rcart")
+        self.assertEqual(
+            cross_contact({"Lbracelet_link/Rbracelet_link"}),
+            "Lbracelet_link/Rbracelet_link",
+        )

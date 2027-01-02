@@ -221,6 +221,8 @@ def draw(job):
         status = "Development run    /    " + (
             "Cartons collide" if first_hit else "No departure gap"
         )
+    if not final and any(e["event"] == "protective_stop" for e in events):
+        status = "Protective stop    /    Robot contact"
     d.rectangle((0, 792, W, 795), fill="#334856")
     d.rectangle((0, 792, int(W * t / meta["deadline"]), 795), fill=accent)
     label(29, 829, status, 23, accent if final or crash else LIGHT)

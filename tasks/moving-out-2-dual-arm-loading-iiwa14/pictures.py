@@ -42,7 +42,7 @@ def render(path, out):
         print(label, ts[j])
 
     with mj.Renderer(m, width=1440, height=900, max_geom=3000) as view:
-        shot("scene", 0, (0.0, -0.88, 0.64), 97, 6.69, -38)
+        shot("scene", 0, (0.0, -1.14, 0.64), 97, 7.0, -40)
         shot("close", 1.80, (-0.155, qpos[0, 25], 0.762), 74, 1.08, -27)
         j = int(np.argmin(abs(qpos[:, 25] - 0.045)))
         shot("carry", ts[j], (0.0, qpos[j, 25], 0.91), 101, 3.35, -22)
