@@ -3,8 +3,8 @@
     python agent/play.py --seed 0          plays with the example below, which only looks and waits
 
 Write your own `decide(observation, history) -> (tool name, arguments)` and pass it to play(). The observation
-holds the instruction, the picture of a camera, and the numbers of the screen (ticket, clock, patience, score, stove). The waiting
-clock of the customer runs while the tools act, not while the agent thinks, which the README says next to any result.
+holds the instruction, the picture of a camera, and the numbers of the screen (time, sun, score, and the cells each attacker
+still has to walk). The attackers walk while the tools act, not while the agent thinks, which the README says next to any result.
 """
 
 import argparse
@@ -38,7 +38,7 @@ def play(decide, seed, rules_off=(), most_calls=500):
 
 
 def example(observation, history):
-    """Looks, then waits. It shows the loop and loses on time."""
+    """Looks, then waits. It shows the loop, and loses when the first attacker reaches the house."""
     return ("look", {"camera": "player"}) if len(history) % 2 == 0 else ("wait", {"seconds": 30})
 
 

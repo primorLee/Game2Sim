@@ -1,10 +1,10 @@
-"""Plays trials again and writes the full recording of each: every pose and joint, the gripper, every food (position and
-turn), the two buttons, what is held and what lies on the tray, which bodies touch (robot, food, buttons), the code
-version, the score, the waiting clock, the stove, how done the patty is, every event, and the action in progress,
-20 times per second.
+"""Plays trials again and writes the full recording of each: every pose and joint, the gripper, every pot (position and
+turn), the sun collector button, what is held, which bodies touch (robot, pots, button), the code version, the score,
+the sun in the bank and on the collector, how far each attacker is from the house, which lanes are planted and
+defeated, every event, and the action in progress, 20 times per second.
 
     python tools/record.py win 0-15          one recording per seed, into recordings/
-    python tools/record.py lose 3 --off food_burns
+    python tools/record.py lose 3 --off house_breach
 
 Run it from the task folder with the Python that has MuJoCo. Recordings are large, so git ignores recordings/.
 Each file ends with the outcome, which can be compared with results/trials.csv.
@@ -45,10 +45,11 @@ def record_one(plan, seed, off):
     model = mujoco.MjModel.from_xml_string(W.build(L.plan(seed)))
     BODIES[:] = [model.body(b).name for b in range(model.nbody)]
     watched.clear()
-    watched.update(b for b in range(model.nbody) if BODIES[b].startswith(("arm/", "chassis", "food_", "stove_button", "bell")))
-    names = list(L.NAMES)
-    rows = {k: [] for k in ("t", "qpos", "ctrl", "base", "arm", "fingers", "food_pos", "food_quat", "buttons", "waiting", "score",
-                            "stove", "patty", "action", "held", "on_tray", "events_n", "contacts", "contacts_over")}
+    watched.update(b for b in range(model.nbody) if BODIES[b].startswith(("arm/", "chassis", "pot", "sun")))
+    names = [p["name"] for p in L.plan(seed)["pots"]]
+    rows = {k: [] for k in ("t", "qpos", "ctrl", "base", "arm", "fingers", "pot_pos", "pot_quat", "button", "game_s", "score",
+                            "sun", "sun_on_collector", "cells_to_house", "planted", "defeated", "action", "held",
+                            "events_n", "contacts", "contacts_over")}
 
     last = {}
 
@@ -62,18 +63,21 @@ def record_one(plan, seed, off):
         rows["base"].append(sim.base_pose())
         rows["arm"].append(d.qpos[sim.arm_q].copy())
         rows["fingers"].append(d.qpos[sim.finger_q].copy())
-        rows["food_pos"].append([sim.food_pos(n) for n in names])
-        rows["food_quat"].append([d.qpos[sim.food_q[n] + 3:sim.food_q[n] + 7].copy() for n in names])
-        rows["buttons"].append([sim.button_depth("stove"), sim.button_depth("bell")])
-        rows["waiting"].append(task.game.seconds)
+        rows["pot_pos"].append([sim.pot_pos(n) for n in names])
+        rows["pot_quat"].append([d.qpos[sim.pot_q[n] + 3:sim.pot_q[n] + 7].copy() for n in names])
+        rows["button"].append(sim.button_depth("sun"))
+        rows["game_s"].append(task.game.seconds)
         rows["score"].append(hud["score"])
-        rows["stove"].append(hud["stove"] == "on")
-        rows["patty"].append(hud["patty"])
+        rows["sun"].append(hud["sun"])
+        rows["sun_on_collector"].append(hud["sun_on_collector"])
+        lanes = [hud["lanes"][k] for k in range(1, 6)]
+        rows["cells_to_house"].append([-1.0 if v["attacker_cells_from_house"] is None else v["attacker_cells_from_house"] for v in lanes])
+        rows["planted"].append([v["planted"] for v in lanes])
+        rows["defeated"].append([v["defeated"] for v in lanes])
         rows["action"].append(task.skills.action)
         rows["held"].append([bool(task.grip[n].on) for n in names])
-        rows["on_tray"].append([n in task.game.on_tray for n in names])
         rows["events_n"].append(len(task.game.events))    # events[:events_n] of the .json had happened by this frame
-        touching = set()                       # which bodies touch, for the robot, the food, and the buttons, each pair once
+        touching = set()                       # which bodies touch, for the robot, the pots, and the button, each pair once
         for c in d.contact[:d.ncon]:
             b1, b2 = sorted((int(sim.model.geom_bodyid[c.geom[0]]), int(sim.model.geom_bodyid[c.geom[1]])))
             if b1 in watched or b2 in watched:
@@ -103,8 +107,9 @@ def record_one(plan, seed, off):
     out.mkdir(exist_ok=True)
     name = f"{plan}{'-off-' + '-'.join(off) if off else ''}-{seed}"
     np.savez_compressed(out / f"{name}.npz", **{k: np.array(v) for k, v in rows.items()})
-    meta = {"code": code, "recorder": recorder, "commit": commit, "uncommitted_changes": changed, "bodies": BODIES, "foods": names,
-            "buttons": ["stove", "bell"], "plan": plan, "seed": seed, "rules_off": off, "order": told["start"]["order"],
+    meta = {"code": code, "recorder": recorder, "commit": commit, "uncommitted_changes": changed, "bodies": BODIES, "pots": names,
+            "button": "sun", "lanes": [1, 2, 3, 4, 5], "plan": plan, "seed": seed, "rules_off": off,
+            "threat_order": told["start"]["threat_order"],
             "completed": told["completed"], "timed_out": told["timed_out"], "seconds": told["seconds"],
             "source_score": told["source_score"], "contacts_over": over, "events": told["events"], "start": told["start"]}
     (out / f"{name}.json").write_text(json.dumps(meta, default=str, indent=1), encoding="utf-8")
