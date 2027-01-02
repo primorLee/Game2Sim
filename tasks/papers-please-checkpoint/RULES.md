@@ -2,7 +2,7 @@
 
 In Papers, Please (Lucas Pope, 3909, 2013) the player is an immigration inspector in a border booth. Entrants hand their papers across the counter, and the inspector approves or denies entry with a stamp on the passport, by rules that change from day to day. This task keeps one shift of six entrants and two rules of the day: a nationality that the bulletin bans, and passports that expired before today's date, which has to be read off the calendar in the booth. What makes it hard for a robot is handling a flat passport and two rubber stamps on a desk, six times within the shift clock, and comparing two dates. The shift ends when all six are processed, at the third citation, or when the booth closes.
 
-Sources were found by a web search of an AI assistant (Codex), which returned the quotes below. No person has opened the pages for this task, and nothing was checked by playing the game.
+Sources were found by a web search of an AI assistant (Codex), which returned the quotes below. Henry Shen has checked them and the task before submission; nothing was checked by playing the game.
 
 ## Rules
 
