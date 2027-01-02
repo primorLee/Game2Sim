@@ -29,7 +29,7 @@ class Flat:
 
     def __init__(self, plan, game, pace=1.0):
         self.plan, self.game, self.pace = plan, game, pace
-        self.at, self.holding = plan["robot"][:2], None
+        self.at, self.holding, self.driving = plan["robot"][:2], None, False
         side = plan["bench"]
         self.spots = {"stand": (PURIFIER[0] + STAND_X - ARM, PURIFIER[1] - 0.2), "sea": (0.6, 1.1), "basin": (PURIFIER[0] - ARM, PURIFIER[1] - 0.2), "bench": (BENCH_X + ARM, 1.1 * side), "hammer": (BENCH_X + ARM, HAMMER_Y * side),
                       "hook": (HOOK_X - 0.6, HOOK_Y), "grill": (GRILL[0] - ARM, GRILL[1] + 0.2), **{name: (TABLE[0] - ARM, TABLE[1] + y) for name, y in (("canteen", CANTEEN_Y), ("dish", DISH_Y), ("tray", TRAY_Y))}}
@@ -59,9 +59,11 @@ class Flat:
             spot = (spot[0], -0.35 * y)  # it reaches aside, to stay away from the water
         start, way = self.at, math.dist(self.at, spot)
         steps = math.ceil(way / SPEED * self.pace / STEP_S)
+        self.driving = True  # it finds its way around open water, so a straight line over it is no fall
         for step in range(1, steps + 1):
             self.at = tuple(a + (b - a) * step / steps for a, b in zip(start, spot))
             yield
+        self.driving = False
         yield from self._pass(SECONDS[skill] * self.pace)
 
     def wait(self, seconds):
@@ -176,7 +178,7 @@ def run(plan, seed, rules_off=(), pace=1.0, start=None):
         game.tick(STEP_S)
         if not game.barrels:
             game.barrel = drifts(start, game.seconds)
-        if to_water(robot.at, TILE, [hole(start, tile) for tile in game.lost]) < game.number["edge"]:
+        if not robot.driving and to_water(robot.at, TILE, [hole(start, tile) for tile in game.lost]) < game.number["edge"]:
             game.happen("overboard")
     return {"completed": game.completed, "timed_out": False, "seconds": game.seconds, "source_score": game.score, "start": start, "events": game.events}
 

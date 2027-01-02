@@ -9,7 +9,7 @@ Everything in the scene that was not made by code in this folder, and every pict
 
 Everything else is made by the code in `env/`: the shapes in `env/things.py`, every surface in `env/surfaces.py`, the sky, its light, and the waves in `env/sea.py`, and the signs of the videos in `env/film.py`.
 
-**The look is our own design.** Nothing is taken from Raft or drawn after it: no model, texture, logo, sign, or artwork. The scene has its own name in the videos, *Four Planks Adrift*, and its own things: a raft of old boat planks with the rest of their paint, a copper still on an iron stove, a fire bowl, a mug of red enamel, and a pole with an iron rake.
+**The look is our own design.** Nothing is taken from Raft or drawn after it: no model, texture, logo, sign, or artwork. The scene has its own things: a raft of old boat planks with the rest of their paint, a copper still on an iron stove, a fire bowl, a mug of red enamel, and a pole with an iron rake.
 
 **How to get them.** Only the robot has to be downloaded, with git:
 

@@ -5,22 +5,23 @@ fingers, and three axes: where the hand points, where its left finger is, and wh
 arm carries them out, see env/arm.py. Things stay in the hand by friction alone.
 """
 
+import functools
 import heapq
 import math
 
 import numpy as np
 
-from env.arm import READY, Arm
-from env.scene import BARREL_H, BARREL_R, BENCH_X, BENCH_Y, BENCH_Z, CANTEEN_Y, CANTEEN_Z, BASIN_Z, CUP_H, CUP_R, DISH_Y, GRILL, GRILL_Z, HAMMER_Y, HOOK_X, HOOK_Y, HOOK_Z, NAIL, PLATE, PURIFIER, SEA, STAND_X, STAND_Z, TABLE, TABLE_Z, TILE, TILES, TRAY_Y, at, corner, drawn, slot, turned
+from env.arm import AHEAD, FALL, LIFT, READY, TILT, Arm
+from env.scene import (BARREL_R, BASIN_Z, BENCH_X, BENCH_Y, CANTEEN_Y, CANTEEN_Z, CUP_H, CUP_R, DISH_Y, GRILL, GRILL_Z, HAMMER_Y, HOOK_X, HOOK_Y, HOOK_Z, NAIL,
+                       PLATE, PURIFIER, SEA, STAND_X, STAND_Z, TABLE, TABLE_Z, TILE, TILES, at, corner, drawn, slot, turned)
 from env.tidybot import ARM, CLOSED, GRIPPER, OPEN, PADS
 
 CONTROL_S = 0.02
 SPEED, TURN = 0.5, 1.5  # m/s and rad/s
 BRAKE, SPIN_UP = 0.8, 2.5  # m/s^2 and rad/s^2
 ROOM, CLOSE, SHORE = 0.30, 0.25, 0.35  # m, from the middle of the base to furniture on the way, to the furniture it works at, and to open water
-TILT = math.radians(40)  # the hand points this much down when it holds a level tool or cup
+NAIL_IN = 0.96 * NAIL
 HAMMER_FACE = np.array([0.22, 0, -0.05])  # the place that hits, seen from the hammer
-LIFT, FALL = 0.8, (-0.65, 0, -1)  # the share of its full speed at which the arm lifts the hammer, and the way it comes down. Straight down would be half as fast
 OVER = np.array([0, 0, 1.0])
 
 
@@ -67,6 +68,17 @@ def crosses(a, b, box, margin):
     return first < last
 
 
+def needs(name):
+    """A skill that does nothing when the thing it works with is not in the hand."""
+    def wrap_skill(skill):
+        @functools.wraps(skill)
+        def checked(self, *what):
+            if self._has(name):
+                yield from skill(self, *what)
+        return checked
+    return wrap_skill
+
+
 class Robot:
     def __init__(self, model, data, plan, game):
         self.model, self.data, self.plan, self.game = model, data, plan, game
@@ -75,7 +87,8 @@ class Robot:
         self._ctrl = {model.actuator(k).name[len("robot "):]: k for k in range(model.nu) if model.actuator(k).name.startswith("robot ")}
         self._pads = [[model.geom(f"robot {name}").id for name in side] for side in PADS]
         self._v, self._steered, self._left = np.zeros(3), False, 0.0  # the speed of the base as it was told last, and how far it has to go
-        self._above = False
+        self._above = False  # whether the hand is over something that is as high as the hand
+        self.blows = {}  # how many each nail has got
         self.arm = Arm(self.set, CONTROL_S)
         self.set({GRIPPER: CLOSED})
         x, y, heading = plan["robot"]
@@ -141,11 +154,11 @@ class Robot:
             yield from move
 
     def _until(self, done, move):
+        """A move that ends early, once something is done."""
         for _ in move:
             if done():
                 break
             yield
-        self._here = self.base()
 
     def _when_near(self, far, *moves):
         """Begins with these moves once the drive that runs beside them has this far to go."""
@@ -162,7 +175,7 @@ class Robot:
         yield from self.arm.ready(posture)
 
     def _steer(self, goal, left=0.0):
-        """One step of the base toward a pose. `left` is how far it still has to go after that."""
+        """One step of the base toward a pose, with speeds that change no faster than it can. `left` is how far it still has to go after that."""
         off = goal - self.base()
         far = math.hypot(*off[:2])
         want = np.zeros(3)
@@ -175,7 +188,6 @@ class Robot:
         self._v = self._v + change
         self.set(dict(zip(("joint_x", "joint_y", "joint_th"), map(float, self._v))))
         self._steered = True
-        return far
 
     def _way(self, a, b):
         """The shortest way between two points of the drawing, around the furniture and the missing foundations."""
@@ -205,38 +217,41 @@ class Robot:
         return [tuple(b)]  # it is stuck, so it tries the straight line
 
     def drive(self, x, y, heading, limit_s=20):
-        """To a pose in the drawing. It can turn on the way."""
-        way = [np.array(at(self.plan, *point)) for point in self._way(self.pose()[:2], (x, y))]
-        here = self.base()
+        """To a pose in the drawing. It can turn on the way. It never goes to the edge of the raft or to a missing foundation."""
+        x, y = (max(SHORE - TILE, min(TILE - SHORE, v)) for v in (x, y))
+        if self._shore(x, y) < SHORE - 0.02:
+            return
+        way, here = [np.array(at(self.plan, *point)) for point in self._way(self.pose()[:2], (x, y))], self.base()
         turn, middle = wrap(turned(self.plan, heading) - here[2]), wrap(math.atan2(-here[1], -here[0]) - here[2])
         if abs(turn) > 2.4 and turn * middle < 0:  # what it holds swings over the middle of the raft, and not over the furniture at the edge
             turn -= math.copysign(2 * math.pi, turn)
-        heading = here[2] + turn
+        end = np.array([*way[-1], here[2] + turn])
         for _ in range(round(limit_s / CONTROL_S)):
-            left = sum(math.dist(p, q) for p, q in zip(way, way[1:]))
-            far = self._steer(np.array([*way[0], heading]), left)
-            self._left = far + left
-            if len(way) > 1 and far < 0.08:
-                way.pop(0)
-            self._here = np.array([*way[-1], heading])
-            off = self._here - self.base()
-            if len(way) == 1 and math.hypot(*off[:2]) < 0.01 and abs(off[2]) < 0.015:
+            self._here = self.base()  # where it stays if somebody stops it now
+            self._left = math.dist(self._here[:2], way[0]) + sum(math.dist(p, q) for p, q in zip(way, way[1:]))
+            if self._left < 0.01 and abs(end[2] - self._here[2]) < 0.015:
+                self._here = end
                 break
+            if len(way) > 1 and math.dist(self._here[:2], way[0]) < 0.08:
+                way.pop(0)
+            self._steer(np.array([*way[0], end[2]]), sum(math.dist(p, q) for p, q in zip(way, way[1:])))
             yield
         self._left = 0.0
 
-    def to(self, point, heading, ahead, aside=0.0):
-        """Drives to where the hand reaches a point of the room in front of the base."""
-        x, y = point[0] - ahead * math.cos(heading) + aside * math.sin(heading), point[1] - ahead * math.sin(heading) - aside * math.cos(heading)
+    def to(self, point, heading, ahead):
+        """Drives to where a point of the room is this far in front of the base."""
+        x, y = point[0] - ahead * math.cos(heading), point[1] - ahead * math.sin(heading)
         return self.drive(*drawn(self.plan, x, y), self.plan["mirror"] * (heading - turned(self.plan, 0)))
 
+    def _shore(self, x, y):
+        """How far a place of the drawing is from the closest foundation that is missing."""
+        holes = [[sorted((0.0, side * TILE)) for side in corner(self.plan, tile)] for tile in self.game.lost]
+        return min((math.dist((x, y), [max(low, min(high, v)) for v, (low, high) in zip((x, y), hole)]) for hole in holes), default=math.inf)
+
     def _toward(self, x, y, ahead):
-        """The direction in which to reach for a place of the drawing, mostly straight on. It is at an angle where the base would stand too close to a missing foundation."""
-        for turn in (sign * k * 0.05 for k in range(21) for sign in (-1, 1)):
-            stand = x - ahead * math.cos(turn), y - ahead * math.sin(turn)
-            if all(math.dist(stand, [max(min(0, side * TILE), min(max(0, side * TILE), at_)) for side, at_ in zip(corner(self.plan, tile), stand)]) > SHORE - 0.01 for tile in self.game.lost):
-                return turned(self.plan, turn)
-        return turned(self.plan, 0)
+        """The direction in which to reach for a place of the drawing: straight on, or at an angle where the base would stand too close to a missing foundation."""
+        turns = [side * k * 0.05 for k in range(21) for side in (-1, 1)]
+        return turned(self.plan, next((turn for turn in turns if self._shore(x - ahead * math.cos(turn), y - ahead * math.sin(turn)) > SHORE), 0.0))
 
     def trace(self, *goals):
         """Leads the hand along straight lines, without a stop on the way. Each goal is (point, axes, seconds). If a joint cannot follow, it takes longer."""
@@ -293,25 +308,25 @@ class Robot:
                 return
             yield
 
-    def _take(self, name, down, ahead, ready, lift=0.06, heading=None):
+    def _take(self, name, down, ready, lift, heading=None):
         """Drives to a thing, takes it, and lifts it. The base looks the same way as the hand, or to `heading`. Tries three times."""
-        if name in self.game.sunk:
-            return False
         yield from self._clear()
         for _ in range(3):
+            if name in self.game.sunk:
+                return
             point, turn = self._grip(name)
             if name == "potato":
                 turn = self._lies(name, heading)
-            axes = aim(turn, down)
+            axes = aim(turn, down if point[2] > 0.15 else 1.4)  # it has fallen down
             self.set({GRIPPER: OPEN})
-            yield from self.play(self.to(point, turn if heading is None else heading, ahead), self._then(self._ready(ready), self._when_near(0.2, self.trace((point - 0.09 * axes[:, 0], axes, 0.7), (point, axes, 0.4)))))
+            yield from self.play(self.to(point, turn if heading is None else heading, AHEAD[ready]),
+                                 self._then(self._ready(ready), self._when_near(0.2, self.trace((point - 0.09 * axes[:, 0], axes, 0.7), (point, axes, 0.4)))))
             yield from self.play(self._shut(name))
             yield from self.play(self.trace((point + lift * OVER, axes, 0.4)))
             if self.holding == name:
-                return True
+                return
             self.set({GRIPPER: OPEN})
             yield from self.play(self.trace((point + lift * OVER - 0.05 * axes[:, 0], axes, 0.4)))
-        return False
 
     def _clear(self, high=0.5):
         """Lifts a low hand above the tables before the base turns."""
@@ -319,16 +334,16 @@ class Robot:
         if point[2] < high - 0.1:
             yield from self.play(self.trace(((*point[:2], high), axes, 0.5)))
 
-    def _bring(self, name, point, axes, before, seconds):
+    def _bring(self, name, point, axes, before):
         """Leads a thing in the hand to a pose in the room, through a place `before` it."""
-        held, point = self._held(name), np.asarray(point)
-        yield from self.trace((*self._so(held, point + before, axes), seconds), (*self._so(held, point, axes), 0.5))
+        held = self._held(name)
+        yield from self.trace((*self._so(held, point + before, axes), 0.8), (*self._so(held, point, axes), 0.5))
 
-    def _put(self, name, point, axes, ready, ahead, before=0.06 * OVER, seconds=0.8):
+    def _put(self, name, point, axes, ready, before):
         """Drives to where a thing belongs, puts it there, lets go, and draws the hand back."""
-        heading = math.atan2(axes[1, 0], axes[0, 0])
+        grip, heading = point + axes @ self.model.site(f"{name} grip").pos, math.atan2(axes[1, 0], axes[0, 0])
         yield from self._clear()
-        yield from self.play(self.to(point, heading, ahead), self._then(self._ready(ready), self._when_near(0.1, self._bring(name, point, axes, before, seconds))))
+        yield from self.play(self.to(grip, heading, AHEAD[ready]), self._then(self._ready(ready), self._when_near(0.1, self._bring(name, point, axes, before))))
         yield from self.wait(0.1)
         yield from self._let_go()
 
@@ -340,35 +355,32 @@ class Robot:
 
     # water
     def take_cup(self):
-        if (yield from self._take("cup", TILT, 0.56, "level")):
-            yield from self._away(0.10)
-
-    def _away(self, far):
-        """Backs off from what is in front, with the hand as it is."""
-        x, y, heading = self.base()
-        yield from self.play(self.drive(*drawn(self.plan, x - far * math.cos(heading), y - far * math.sin(heading)), self.pose()[2]))
+        yield from self._take("cup", TILT, "level", 0.06)
+        x, y, heading = self.base()  # it backs off, out from under the spout
+        yield from self.play(self.to((x, y), heading, 0.10))
 
     def _cup(self, mouth, heading, tilt=0.0):
         """Where the hand has to be so that the middle of the mouth of the cup is at a point, and it leans this much to the front."""
         axes = aim(heading, tilt)
         return self._so(self._held("cup"), np.asarray(mouth) - CUP_H * axes[:, 2], axes)
 
+    @needs("cup")
     def scoop(self):
         """Dips the cup into the sea with its mouth ahead, and lifts it out level."""
-        y, out = 0.565, 1.95
-        heading = turned(self.plan, 0)
-        sea = lambda z: np.array([*at(self.plan, out, y), SEA + z])
+        y, heading = 0.565, turned(self.plan, 0)
+        sea = lambda z: np.array([*at(self.plan, 1.95, y), SEA + z])
         yield from self.play(self.drive(TILE - SHORE - 0.01, y, 0), self._ready("level"))
         yield from self.play(self.trace((*self._cup(sea(0.08), heading, 0.3), 1.2), (*self._cup(sea(-0.03), heading, 0.7), 0.6)))
         yield from self.wait(0.3)
         yield from self.play(self.trace((*self._cup(sea(-0.025), heading), 0.5), (*self._cup(sea(0.15), heading), 0.8)))
         yield from self.play(self._ready("level"))
 
+    @needs("cup")
     def pour(self, where):
         """Rolls the cup over the basin of the purifier or the funnel of the canteen. Its lower lip stays over the middle."""
         (x, y), rim = {"purifier": (PURIFIER, BASIN_Z), "canteen": ((TABLE[0], TABLE[1] + CANTEEN_Y), CANTEEN_Z)}[where]
-        heading, target = self._toward(x, y, 0.70), np.array([*at(self.plan, x, y), rim + 0.03])
-        yield from self.play(self.to(target, heading, 0.70), self._ready("high"))
+        heading, target = self._toward(x, y, AHEAD["high"]), np.array([*at(self.plan, x, y), rim + 0.03])
+        yield from self.play(self.to(target, heading, AHEAD["high"]), self._ready("high"))
         place, turn = self._held("cup")
 
         def rolled(angle):
@@ -387,94 +399,101 @@ class Robot:
         yield from self.play(self._ready("high"))
         self._above = True
 
+    @needs("cup")
     def set_cup(self):
         """Puts the cup under the spout of the purifier."""
         axes, point = aim(turned(self.plan, 0)), np.array([*at(self.plan, PURIFIER[0] + STAND_X, PURIFIER[1]), STAND_Z])
-        yield from self._put("cup", point, axes, "level", 0.74, 0.02 * OVER - 0.13 * axes[:, 0])
+        yield from self._put("cup", point, axes, "level", 0.02 * OVER - 0.13 * axes[:, 0])
 
     # armor
     def take_plate(self, number):
-        yield from self._take(f"plate {number}", math.pi / 2, 0.4 + 0.1 * number, "down", 0.12)
+        yield from self._take(f"plate {number}", math.pi / 2, "down", 0.12)
 
     def lay_plate(self, tile):
         """Puts the plate in the hand where the armor of a foundation belongs."""
-        name = self.holding
-        if not name:
-            return
-        (x, y), sea = slot(self.plan, tile)
-        yield from self._put(name, np.array([*at(self.plan, x, y), PLATE[2]]), aim(turned(self.plan, sea)), "down", 0.55, 0.05 * OVER)
+        name, ((x, y), sea) = self.holding, slot(self.plan, tile)
+        if name in ("plate 1", "plate 2"):
+            yield from self._put(name, np.array([*at(self.plan, x, y), PLATE[2]]), aim(turned(self.plan, sea)), "down", 0.05 * OVER)
 
     def take_hammer(self):
-        yield from self._take("hammer", TILT, 0.60, "level", 0.10)
+        yield from self._take("hammer", TILT, "level", 0.10)
 
     def nail(self, tile):
-        """Drives in both nails of the plate on a foundation, blow by blow."""
-        (x, y), sea = slot(self.plan, tile)
-        spot, heading = at(self.plan, x, y), turned(self.plan, sea)
-        number = min((1, 2), key=lambda n: math.dist(self.data.body(f"plate {n}").xpos[:2], spot))
-        marks = sorted("ab", key=lambda mark: math.dist(self.data.geom(f"nail {number} {mark} head").xpos[:2], self.base()[:2]))
-        self.blows = {}
-        if self.place() != tile:
+        """Drives in both nails of the plate on a foundation, blow by blow. If it loses the hammer, it takes it again."""
+        spot, sea = slot(self.plan, tile)
+        number = min((1, 2), key=lambda n: math.dist(drawn(self.plan, *self.data.body(f"plate {n}").xpos[:2]), spot))
+        nails = sorted((f"nail {number} {mark}" for mark in "ab"), key=lambda nail: math.dist(self.data.body(nail).xpos[:2], self.base()[:2]))
+        for nail in (*nails, *nails):
+            if self.data.joint(nail).qpos[0] < NAIL_IN:
+                if not self._has("hammer"):
+                    yield from self.take_hammer()
+                yield from self._hit(nail, sea)
+
+    @needs("hammer")
+    def _hit(self, nail, sea):
+        """Blows on one nail until it is in."""
+        head, depth, heading = self.data.geom(f"{nail} head"), self.data.joint(nail), turned(self.plan, sea)
+        x, y = drawn(self.plan, *head.xpos[:2])
+        x, y = math.copysign(max(SHORE + 0.03, abs(x)), x), y - math.copysign(AHEAD["level"] + HAMMER_FACE[0] + 0.04, y)  # it stays away from a foundation that may be gone
+        yield from self._clear(0.35)
+        up, _ = self._swing(head.xpos, heading, np.array([*at(self.plan, x, y), heading]))
+        near = math.dist(self.pose()[:2], (x, y)) < 0.6
+        if not near:
             yield from self._clear()
-        for mark in marks:
-            yield from self._clear(0.35)
-            nail = f"nail {number} {mark}"
-            head, depth = self.data.geom(f"{nail} head"), self.data.joint(nail)
-            x, y = drawn(self.plan, *head.xpos[:2])
-            x, y = math.copysign(max(SHORE + 0.03, abs(x)), x), y - math.copysign(0.86, y)  # it stays away from a foundation that may be gone
-            spot = np.array([*at(self.plan, x, y), heading])
-            up, _ = self._swing(head.xpos, heading, spot)
-            up = self.arm.to(up, LIFT)
-            yield from self.play(self.drive(x, y, sea), up if math.dist(self.pose()[:2], (x, y)) < 0.6 else self._then(self._ready("level"), self._when_near(0.4, up)))
-            for blow in range(1, 13):
-                if depth.qpos[0] > 0.96 * NAIL or not self._has("hammer"):
-                    break
-                up, down = self._swing(head.xpos, heading, self.base())
-                yield from self.play(self.arm.to(up, LIFT))
-                start, over = depth.qpos[0], max(-0.05, min(0.1, 0.35 * (TILT - self._bent("hammer"))))
-                yield from self.play(self.arm.swing(down, lambda: depth.qpos[0] > start + 0.0005 and depth.qvel[0] < 0.05, over))
-                self.blows[nail] = blow
+        yield from self.play(self.drive(x, y, sea), self.arm.to(up, LIFT) if near else self._then(self._ready("level"), self._when_near(0.4, self.arm.to(up, LIFT))))
+        self.blows[nail] = 0
+        while depth.qpos[0] < NAIL_IN and self._has("hammer") and self.blows[nail] < 12:
+            up, down = self._swing(head.xpos, heading, self.base())
+            yield from self.play(self.arm.to(up, LIFT))
+            start, over = depth.qpos[0], max(-0.05, min(0.1, 0.35 * (TILT - self._bent("hammer"))))
+            yield from self.play(self.arm.swing(down, lambda: depth.qpos[0] > start + 0.0005 and depth.qvel[0] < 0.05, over))
+            self.blows[nail] += 1
 
     def _swing(self, nail, heading, base):
-        """The postures before and at the end of a blow on the head of a nail."""
+        """The postures before and at the end of a blow on the head of a nail, for a base that stands there."""
         held, axes = self._held("hammer"), aim(heading)
         down = self.arm.solve(*self._so(held, nail + 0.003 * OVER - axes @ HAMMER_FACE, axes), base)
         return self.arm.wind_up(down, held[0] + held[1] @ HAMMER_FACE, FALL, 0.28), down
 
+    @needs("hammer")
     def put_hammer(self):
         point = np.array([*at(self.plan, BENCH_X + 0.18, HAMMER_Y * self.plan["bench"]), 0.452])
-        yield from self._put("hammer", point, aim(turned(self.plan, math.pi)), "level", 0.64, 0.08 * OVER)
+        yield from self._put("hammer", point, aim(turned(self.plan, math.pi)), "level", 0.08 * OVER)
 
     # food
     def take_hook(self):
-        yield from self._take("hook", TILT, 0.60, "level", 0.12)
+        yield from self._take("hook", TILT, "level", 0.12)
 
     def _barrel(self):
         """Where the barrel is in the drawing."""
         return drawn(self.plan, *self.data.body("barrel").xpos[:2])
 
-    def catch_barrel(self, y=-0.60, lean=math.radians(8)):
-        """Reaches over the barrel with the prong, lowers it behind it, and pulls."""
-        axes = aim(turned(self.plan, 0), lean)
+    @needs("hook")
+    def catch_barrel(self):
+        """Holds the prong behind the way of the barrel until it comes, lowers it there, and pulls by driving back."""
+        y, axes = -0.60, aim(turned(self.plan, 0), math.radians(8))
 
         def prong(x, z):
             return self._so(self._held("hook"), np.array([*at(self.plan, x, y), z]) - 1.0 * axes[:, 0], axes)
 
-        behind, near = self._barrel()[0] + BARREL_R + 0.07, TILE + 2 * BARREL_R + 0.03
+        near = lambda: self._barrel()[0] < TILE + BARREL_R + 0.05
+        behind, soon = self._barrel()[0] + BARREL_R + 0.07, y + 2.2 * self.plan["barrel_speed"]
         yield from self.play(self.drive(0.80, y, 0), self._when_near(0.3, self.trace((*prong(behind, 0.46), 1.5))))
-        while self._barrel()[1] > y + 2.2 * self.plan["barrel_speed"]:
-            yield from self.play(self.trace((*prong(behind, 0.46), 0.5)))  # the long hook sinks a little in the hand
-        yield from self.play(self.trace((*prong(behind, 0.17), 1.0)))
-        yield from self.play(self._until(lambda: self._barrel()[0] < TILE + BARREL_R + 0.05, self.drive(0.40, y, 0)), self._until(lambda: self._barrel()[0] < TILE + BARREL_R + 0.05, self.trace((*prong(near, 0.17), 2.0))))
-        yield from self.wait(0.3)
-        place, R = self._body("hook")
-        out = drawn(self.plan, *(place + R[:, 0])[:2])[0] + 0.07  # off the barrel first, and then up
-        yield from self.play(self.trace((*prong(out, 0.17), 0.5)))
-        yield from self.play(self.trace((*prong(out, 0.46), 0.8)))
+        while self._barrel()[1] > soon:
+            yield from self.play(self.trace((*prong(behind, 0.46), 0.5)))  # again and again, because the long hook sinks a little in the hand
+        if self._barrel()[1] > y - 0.15:  # otherwise it is past
+            yield from self.play(self.trace((*prong(behind, 0.17), 1.0)))
+            yield from self.play(self._until(near, self.drive(0.40, y, 0)), self._until(near, self.trace((*prong(TILE + 2 * BARREL_R + 0.03, 0.17), 2.0))))
+            yield from self.wait(0.3)
+            place, R = self._body("hook")
+            out = drawn(self.plan, *(place + R[:, 0])[:2])[0] + 0.07  # off the barrel first, and then up
+            yield from self.play(self.trace((*prong(out, 0.17), 0.5)))
+            yield from self.play(self.trace((*prong(out, 0.46), 0.8)))
 
+    @needs("hook")
     def put_hook(self):
         point = np.array([*at(self.plan, HOOK_X, HOOK_Y), HOOK_Z + 0.002])
-        yield from self._put("hook", point, aim(turned(self.plan, 0)), "level", 0.60, 0.10 * OVER)
+        yield from self._put("hook", point, aim(turned(self.plan, 0)), "level", 0.10 * OVER)
 
     def _lies(self, name, heading):
         """The direction of the long side of a thing, the one that is closer to a heading."""
@@ -482,12 +501,12 @@ class Robot:
         off = wrap(math.atan2(way[1], way[0]) - heading) if math.hypot(*way[:2]) > 0.3 else 0.0
         return heading + (off + math.pi / 2) % math.pi - math.pi / 2
 
-    def _put_potato(self, x, y, z, ahead=0.55):
+    @needs("potato")
+    def _put_potato(self, x, y, z):
         """The hand points straight down, and nobody cares how the potato lies."""
-        heading, point = self._toward(x, y, ahead), np.array([*at(self.plan, x, y), z + 0.029])
-        axes = aim(heading, math.pi / 2)
+        heading, point = self._toward(x, y, AHEAD["down"]), np.array([*at(self.plan, x, y), z + 0.029])
         yield from self._clear()
-        yield from self.play(self.to(point, heading, ahead), self._then(self._ready("down"), self._when_near(0.1, self._lower(point, axes))))
+        yield from self.play(self.to(point, heading, AHEAD["down"]), self._then(self._ready("down"), self._when_near(0.1, self._lower(point, aim(heading, math.pi / 2)))))
         yield from self.wait(0.1)
         yield from self._let_go()
 
@@ -497,7 +516,7 @@ class Robot:
 
     def take_potato(self):
         x, y = drawn(self.plan, *self._grip("potato")[0][:2])
-        yield from self._take("potato", math.pi / 2, 0.55, "down", 0.10, self._toward(x, y, 0.55))
+        yield from self._take("potato", math.pi / 2, "down", 0.10, self._toward(x, y, AHEAD["down"]))
 
     def grill_potato(self):
         yield from self._put_potato(*GRILL, GRILL_Z)

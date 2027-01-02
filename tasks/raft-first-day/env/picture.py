@@ -307,6 +307,8 @@ class Pictures:
                 data.geom_xpos[geom] = (0, 0, -50)
         self.scene.update(data)
         self._shine(self.now)
+        for name in ("grill", "purifier"):  # the sea puts out the fire
+            self.scene.get_light(self.model.light(f"{name} fire").id).set_active(bool(data.body(name).xpos[2] > -0.08))
         self._sail(self.now, data)
         self._swim(self.now, data)
         self._levels(data, state)

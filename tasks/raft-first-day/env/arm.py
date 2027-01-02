@@ -15,6 +15,9 @@ READY = {
     "down": (0.0, 0.390, 3.142, -1.098, 0.0, -1.653, 1.571),  # the hand points straight down, 0.48 m in front and 0.72 m high
 }
 LIKED = (0.0, 0.9, 3.142, -1.9, 0.0, 0.4, 1.571)  # the arm keeps close to this one while it works: bent in one plane, with the elbow up. Joint 2 never goes through 0, where the elbow could flip to the side
+AHEAD = {"level": 0.62, "high": 0.70, "down": 0.55}  # m, how far in front of the middle of the base it works in each of these postures
+TILT = math.radians(40)  # the hand points this much down when it holds a level tool or cup
+LIFT, FALL = 0.8, (-0.65, 0, -1)  # the share of its full speed at which the arm lifts the hammer, and the way it comes down. Straight down would be half as fast
 
 
 @functools.lru_cache(1)
@@ -72,7 +75,7 @@ class Arm:
         top, share, speed = min(self.fastest / np.maximum(1e-9, abs(way))), 0.0, 0.0
         while share < 1 + over and not met():
             speed = min(top, speed + top * self.step_s / start_s)
-            share = min(1 + over, share + speed * self.step_s)
+            share = min(1 + over, share + 0.97 * speed * self.step_s)
             self.go(start + way * share)
             yield
 

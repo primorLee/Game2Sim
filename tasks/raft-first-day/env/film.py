@@ -19,7 +19,7 @@ from env.scene import TILE, TILES, at, corner, drawn, layout, turned
 
 ROWS, FRAMES = 20, 30  # rows and frames per second
 FAST, BEFORE, AFTER, LONGEST = 4, 1.5, 1.5, 290.0  # the speed while nothing happens, for how long it is normal around an event, and the length of a video in s
-TITLE = "FOUR PLANKS ADRIFT"
+TITLE = "FIRST DAY ON THE RAFT"
 WORDS = {"protect": "armor the purifier and the grill", "nearest": "armor what is closest to the tools", "loose": "plates without nails", "nothing": "stand still"}
 SKILLS = {
     "take_cup": "takes the mug", "scoop": "scoops sea water", "pour": "pours into the {}", "set_cup": "puts the mug under the pipe", "take_plate": "takes plate {}", "lay_plate": "lays the plate: {}",
@@ -225,7 +225,7 @@ class Board:
 def warning(events, t, about):
     """What the big sign says at this moment, and its color."""
     last = events[-1]
-    if t >= last["t"]:
+    if t >= last["t"] - 0.01:  # the time of an event is rounded
         return ("SUNSET: THE CASTAWAY LIVES", GREEN) if about.get("completed") else (last["event"].upper(), RED)
     for event in reversed(events):
         age = t - event["t"]
@@ -261,7 +261,7 @@ def video(source, path, still=None, width=1280, height=720):
         doing = str(rows["doing"][k])
         camera = "robot base" if doing in ("waits",) or doing.startswith("leaves") else "robot wrist"
         seen, hand = pictures.take(film.data, film.eye(k), state, inset=camera)
-        picture, over = Image.fromarray(seen), t >= events[-1]["t"]
+        picture, over = Image.fromarray(seen), t >= events[-1]["t"] - 0.01
         x, y = width - small[0] - 20, 50  # the signs lie over the sky and the sea, and leave the raft free
         board.panel(picture, (x - 6, y - 34, width - 14, y + small[1] + 6), lambda pen, w, h: pen.text((14, 32), f"{camera[6:]} camera:  {doing}", font=board.fonts[26], fill=INK, anchor="lm"))
         picture.paste(Image.fromarray(hand).resize(small, Image.LANCZOS), (x, y))
