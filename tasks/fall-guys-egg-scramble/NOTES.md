@@ -36,7 +36,8 @@ For the next person or assistant who works on `fall-guys-egg-scramble`.
 
 ## Open
 
-- None — full 80-trial verification, strict checker, replay check, and 720p media capture complete.
+- Robot 2 counterpart (`tasks/fall-guys-egg-scramble-ur5e-allegro`, Wheeled UR5e + Wonik Allegro 16-DOF dexterous hand) added and verified; a third distinct robot model is queued as the next commit to this PR.
+- See [`tasks/fall-guys-egg-scramble-ur5e-allegro/NOTES.md`](../fall-guys-egg-scramble-ur5e-allegro/NOTES.md#self-audit-10-questions-per-skillsgame2simreferencesreviewmd) for the complete 10-question self-audit (`Level 5 of 5. Pictures 2 of 5. Close to the game: 67%`), 15-row game comparison table, and visual improvement roadmap covering both robots.
 
 ## Failed, and why
 
