@@ -30,7 +30,7 @@ def save(sim, plan, seed, off):
         disabled=",".join(sorted(off)),
         beds=sim.beds,
         tick=np.array(ticks, dtype="i2"),
-        qpos=np.array(qpos, dtype="f4"),
+        qpos=np.array(qpos, dtype="f8"),
         qvel=np.array(qvel, dtype="f4"),
         ctrl=np.array(ctrl, dtype="f4"),
         action=skills,
