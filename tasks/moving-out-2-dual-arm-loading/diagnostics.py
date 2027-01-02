@@ -15,6 +15,7 @@ def measure(job):
     events = r["events"]
     stats = json.loads(r["notes"])
     lift = next((e for e in events if e["event"] == "cabinet_drive"), {})
+    push = next((e for e in events if e["event"] == "cabinet_push"), {})
     first = stats["first"]
     return {
         "seed": seed,
@@ -33,6 +34,8 @@ def measure(job):
             ),
             "",
         ),
+        "push_m": push.get("advance_m", ""),
+        "both_push_ticks": push.get("both", ""),
         "both_ticks": lift.get("both", ""),
         "drive_ticks": lift.get("ticks", ""),
         "peak_m_s": stats["base_m_s"],
@@ -55,6 +58,7 @@ def main():
         for a in (
             "simultaneous",
             "short_delay",
+            "no_push",
             "parked",
             "open_left",
             "open_right",

@@ -53,3 +53,7 @@ def camera_idle(robot):
     from env.tools import stay
 
     return stay
+
+
+def no_push(robot):
+    return robot(skip_push=True)

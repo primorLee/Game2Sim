@@ -19,10 +19,15 @@ DECKS = {
 }
 
 
+# A real loading lip leads into the marked scoring zone on the same deck.
+STANDS = {**DECKS, "target": (0.0, 3.085, 0.836, 0.710)}
+LIP = 2.950
+
+
 def layout(seed):
     u = Random(seed).uniform
     src = [[u(-0.009, 0.009), START + u(-0.075, 0.075), H + 0.09]]
-    dst = [[u(-0.009, 0.009), GOAL + u(-0.06, 0.06), H + 0.09]]
+    dst = [[u(-0.009, 0.009), GOAL + u(-0.036, 0.036), H + 0.09]]
     for j in range(4):
         side = (j % 2) * 2 - 1
         src.append(
@@ -33,7 +38,7 @@ def layout(seed):
             ]
         )
         dst.append(
-            [side * u(0.006, 0.030), 2.45 - j * 0.27 + u(-0.032, 0.032), H + 0.081]
+            [side * u(0.006, 0.030), 2.485 - j * 0.288 + u(-0.015, 0.015), H + 0.081]
         )
     return src, dst
 

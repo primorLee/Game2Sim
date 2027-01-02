@@ -13,6 +13,7 @@ import mujoco as mj
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from env.arm import MODEL, NAMES
 from env.layout import START
 from env.scene import scene
 from env.tools import visible
@@ -36,7 +37,7 @@ def font(size, bold=True):
 def read(path):
     with np.load(path, allow_pickle=False) as z:
         meta = json.loads(str(z["meta"]))
-        assert not meta["interrupted"]
+        assert not meta["interrupted"] and meta["robot"] == MODEL
         ts = np.around(z["k"] * meta["dt"], 3)
         return meta, ts, z["qpos"], z["credit"]
 
@@ -69,7 +70,7 @@ def timeline(path, start, end):
 def setup():
     global model, data, view, lens, opt
     model = scene(True)
-    model.vis.quality.shadowsize = 1536
+    # Use the same light and shadow parameters as the live policy.
     data = mj.MjData(model)
     opt = visible()
     view = mj.Renderer(model, width=1280, height=720, max_geom=3000)
@@ -100,7 +101,8 @@ def draw(job):
     hand = "R" if item[0] == "R" else "L"
     camera = (
         "wrist"
-        if phase in ("lower", "grasp", "lift", "land", "release", "clear")
+        if phase
+        in ("lower", "grasp", "lift", "land", "release", "clear", "brace", "push")
         else "cam"
     )
     # Keep the joint load in frame. During split work follow the active rover.
@@ -117,6 +119,13 @@ def draw(job):
     cam.azimuth = 97
     cam.elevation = -28
     cam.distance = 3.85 + min(gap, 2) * 0.52
+    # Follow the independent push from the loading lip to the stripe.
+    focus = float(np.clip(min((t - 12.0) / 1.5, (20.4 - t) / 1.6), 0.0, 1.0))
+    focus = focus * focus * (3 - 2 * focus)
+    cam.distance -= 1.40 * focus
+    cam.lookat[2] -= 0.035 * focus
+    cam.azimuth -= 14 * focus
+    cam.elevation += 3 * focus
     view.update_scene(data, camera=cam, scene_option=opt)
     im = Image.new("RGB", (W, H), BG)
     im.paste(Image.fromarray(view.render()), (0, 72))
@@ -147,9 +156,21 @@ def draw(job):
     accent = MINT if first else ORANGE
     d.rectangle((0, 0, 10, 71), fill=accent)
     label(28, 25, "BAY 04    /    " + tag, 24)
-    label(29, 53, f"Plan {plan}     ·     Seed {seed}", 17, MUTED, False)
-    label(526, 37, f"{count} / {len(meta['items'])}   LOADED", 23)
-    label(824, 37, f"SCORE   {100 * count // len(meta['items'])}", 21, accent)
+    label(
+        29, 53, f"{NAMES[MODEL]}   ·   Plan {plan}   ·   Seed {seed}", 16, MUTED, False
+    )
+    label(458, 22, f"LOAD ALL {len(meta['items'])}   /   {count} IN", 18)
+    for i, ok in enumerate(credits[j]):
+        x = 459 + i * 42
+        d.rounded_rectangle((x, 43, x + 35, 54), 3, fill=MINT if ok else "#385168")
+    label(748, 23, f"SCORE   {100 * count // len(meta['items'])} / 100", 21, accent)
+    label(
+        749,
+        53,
+        "PASS STAR   " + ("1" if count == len(meta["items"]) else "0") + " / 1",
+        16,
+        MUTED,
+    )
     left_s = meta["deadline"] - t
     label(
         1251,
@@ -168,14 +189,19 @@ def draw(job):
         "lift": "Lift",
         "drive": "Drive into truck",
         "land": "Set down",
+        "line_up": "Align behind the cabinet",
+        "brace": "Lower behind the corners",
+        "push": "Push past the green line",
+        "withdraw": "Release pressure",
+        "raise": "Clear the deck",
         "release": "Release",
         "clear": "Withdraw",
         "tuck": "Stow arm",
     }
     title = (
-        "Cabinet   /   Both Pandas"
+        "Cabinet   /   Both movers"
         if item == "cabinet"
-        else ("Left Panda" if hand == "L" else "Right Panda") + "   /   Carton " + item
+        else ("Left mover" if hand == "L" else "Right mover") + "   /   Carton " + item
     )
     status = title + "     ·     " + actions.get(phase, phase)
     if final:
@@ -185,7 +211,10 @@ def draw(job):
             else "TIMEOUT    /    Missing   " + "  ".join(events[-1]["missing"])
         )
     if crash:
-        first_hit = next((e for e in events if e["event"] == "incidental"), None)
+        first_hit = next(
+            (e for e in events if e["event"] == "incidental" and e["pair"] == "L1/R1"),
+            None,
+        )
         status = "Development run    /    " + (
             "Cartons collide" if first_hit else "No departure gap"
         )
@@ -208,12 +237,18 @@ def main():
     p.add_argument(
         "--sample", action="store_true", help="only the opening five seconds"
     )
-    p.add_argument("--crf", default="22")
+    p.add_argument("--crf", default="18")
     args = p.parse_args()
     main_jobs = list(timeline(args.recording, 0, 5 if args.sample else np.inf))
     jobs = main_jobs.copy()
     if args.probe:
-        jobs.extend(timeline(args.probe, 25.0, 31.0))
+        probe, _, _, _ = read(args.probe)
+        hit = next(
+            e["t"]
+            for e in probe["events"]
+            if e["event"] == "incidental" and e["pair"] == "L1/R1"
+        )
+        jobs.extend(timeline(args.probe, hit - 2.5, hit + 3.5))
     print(len(main_jobs), len(jobs), flush=True)
     cmd = [
         "ffmpeg",

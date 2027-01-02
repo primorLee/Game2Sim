@@ -9,12 +9,15 @@ from pathlib import Path
 
 import numpy as np
 
+from env.arm import MODEL
+
 ROOT = Path(__file__).resolve().parent
 
 
 def read_tape(path, events, row):
     with np.load(path, allow_pickle=False) as z:
         m = json.loads(str(z["meta"]))
+        assert m["robot"] == MODEL
         k = z["k"]
         assert m["seed"] == int(row["seed"]) and m["plan"] == row["plan"]
         assert m["disabled"] == (
@@ -58,6 +61,7 @@ def audit(tapes):
     starts = {}
     times = {}
     loads = []
+    pushes = []
     peaks = []
     samples = 0
     for row in rows:
@@ -86,10 +90,35 @@ def audit(tapes):
         assert events[-1]["event"] == ("complete" if win else "deadline")
         assert events[-1]["t"] == float(row["seconds"])
         if win:
-            assert {"grasp", "drive", "land", "release"} <= {
+            assert {"drive", "push", "land", "release"} <= {
                 e.get("phase") for e in events
             }
+            drive = next(e for e in events if e["event"] == "cabinet_drive")
+            press = next(e for e in events if e["event"] == "cabinet_push")
+            assert drive["both"] == drive["ticks"] and min(drive["mean_N"]) > 1
+            assert drive["min_bottom_m"] > 0.58
+            assert (
+                press["advance_m"] > 0.15
+                and min(press["impulse_Ns"]) > 1
+                and press["both"] > 100
+            )
+            assert press["supported"] > press["ticks"] * 0.5
+            assert max(abs(x - 625) for x in press["center_z_mm"]) < 3
+            begin = next(e["t"] for e in events if e.get("phase") == "push")
+            assert any(
+                e["event"] == "clear"
+                and e["item"] == "cabinet"
+                and drive["t"] < e["t"] < begin
+                for e in events
+            )
+            assert any(
+                e["event"] == "credit"
+                and e["item"] == "cabinet"
+                and e["t"] > press["t"]
+                for e in events
+            )
         if c == "win":
+            pushes.append(press)
             loads.append(next(e for e in events if e["event"] == "cabinet_drive"))
         peaks.append(json.loads(row["notes"]))
         assert c not in times.setdefault(s, {})
@@ -141,6 +170,16 @@ def audit(tapes):
         "peak tilt and minimum centre-height minus half-height",
         max(e["tilt_deg"] for e in loads),
         min(e["min_bottom_m"] for e in loads),
+    )
+    print(
+        "cabinet push, min and max advance",
+        min(e["advance_m"] for e in pushes),
+        max(e["advance_m"] for e in pushes),
+    )
+    print("minimum positive impulse per arm", min(min(e["impulse_Ns"]) for e in pushes))
+    print(
+        "maximum centre height variation (mm)",
+        max(abs(z - 625) for e in pushes for z in e["center_z_mm"]),
     )
     print("peaks", {k: max(x[k] for x in peaks) for k in peaks[0] if k != "first"})
 

@@ -64,3 +64,12 @@ class TestDeck(unittest.TestCase):
         self.d.qpos[24] = 0
         self.d.qpos[27:31] = [cos(0.25), 0, 0, sin(0.25)]
         self.assertNotIn("cabinet", self.observe()[0])
+
+    def test_landing_lip_is_supported_but_outside_scoring_zone(self):
+        from env.layout import LIP
+
+        self.d.qpos[25] = LIP
+        inside, eligible, _, _ = self.observe()
+        self.assertTrue(self.sensor.cabinet_on_target)
+        self.assertNotIn("cabinet", inside)
+        self.assertNotIn("cabinet", eligible)

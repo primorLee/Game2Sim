@@ -50,6 +50,7 @@ class Detector:
         pairs = set()
         self.fingers = set()
         self.lift = []
+        self.cabinet_on_target = False
         con = d.contact
         for ci, ((g, h), addr) in enumerate(zip(con.geom, con.efc_address)):
             if addr < 0 or d.efc_force[addr] <= 1e-5:
@@ -60,6 +61,8 @@ class Detector:
                 a, b, sign = b, a, 1
             if a in ITEMS:
                 if b in DECKS:
+                    if a == "cabinet" and b == "target":
+                        self.cabinet_on_target = True
                     if inside.get(a) == b:
                         supported.add(a)
                     continue

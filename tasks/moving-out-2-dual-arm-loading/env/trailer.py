@@ -68,7 +68,7 @@ def trailer(b, c):
         ):
             c(f"tr_{tag}_{name}", (side * x, y, z), rad, thick, mat, axis=axis)
 
-        panel("skin", 1.276, 4.160, 1.332, 0.076, 5.280, 2.664, "ivory", coll=True)
+        panel("skin", 1.276, 4.160, 1.332, 0.076, 5.280, 2.664, "ply", coll=True)
         for i in range(7):
             y = 1.622 + i * 0.842
             panel(f"post_{i}", 1.232, y, 1.388, 0.012, 0.060, 2.400, "galv")

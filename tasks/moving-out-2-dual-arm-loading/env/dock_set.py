@@ -4,7 +4,7 @@ import random
 
 from .chassis import chassis
 from .geometry import Maker
-from .layout import DECKS, GRIP, H
+from .layout import DECKS, GRIP, STANDS, H
 from .trailer import trailer
 
 
@@ -82,8 +82,28 @@ def decorate(root, world, bases, cargo, boxes, native):
                 (0.017, 0.162, 0.0005),
                 "teal" if j % 2 else "orange",
             )
-    for name, (x, y, w, l) in DECKS.items():
+    for name, (x, y, w, l) in STANDS.items():
         paint = "orange" if name == "source" else "teal"
+        if name == "target":
+            line = DECKS[name][1] - DECKS[name][3] / 2
+            b(None, (x, line, H + 0.0006), (w, 0.021, 0.001), "teal", 0.0002)
+            for s in (-1, 1):
+                b(
+                    None,
+                    (s * 0.376, line - 0.092, H + 0.0005),
+                    (0.034, 0.136, 0.001),
+                    "yellow",
+                    0.0001,
+                )
+                for d in (-1, 1):
+                    b(
+                        None,
+                        (s * 0.376 + d * 0.015, line - 0.048, H + 0.00075),
+                        (0.012, 0.05, 0.0006),
+                        "yellow",
+                        0.0001,
+                        rot=(0, 0, d * 0.80),
+                    )
         b(None, (x, y, H - 0.018), (w, l, 0.036), "ply", 0.005)
         b(None, (x, y, H - 0.074), (w - 0.01, l - 0.01, 0.076), paint, 0.006, True)
         b(
@@ -103,7 +123,16 @@ def decorate(root, world, bases, cargo, boxes, native):
                     "hazard",
                     0.001,
                 )
-            b(None, (sx, y, 0.108), (0.045, l - 0.07, 0.043), "steel", 0.002, True)
+            # The extension is cantilevered. Keep both feet under the main platform.
+            _, support_y, _, support_l = DECKS[name]
+            b(
+                None,
+                (sx, support_y, 0.108),
+                (0.045, support_l - 0.07, 0.043),
+                "steel",
+                0.002,
+                True,
+            )
             b(
                 None,
                 (a * (w / 2 - 0.017), y, H + 0.00025),
@@ -112,11 +141,18 @@ def decorate(root, world, bases, cargo, boxes, native):
                 0.0001,
             )
             for t in (-1, 1):
-                sy = y + t * (l / 2 - 0.059)
+                sy = support_y + t * (support_l / 2 - 0.059)
                 b(None, (sx, sy, 0.238), (0.046, 0.046, 0.39), "steel", 0.003, True)
                 b(None, (sx, sy, 0.034), (0.064, 0.062, 0.068), "rubber", 0.004, True)
                 b(None, (sx, sy, 0.068), (0.065, 0.063, 0.021), paint, 0.002)
-        b(None, (0, y, 0.116), (w - 0.05, l - 0.13, 0.028), "darksteel", 0.003, True)
+        b(
+            None,
+            (0, support_y, 0.116),
+            (w - 0.05, support_l - 0.13, 0.028),
+            "darksteel",
+            0.003,
+            True,
+        )
     for r in range(3):
         b(None, (0, 1.745 + 0.27 * r, H + 0.0002), (0.258, 0.006, 0.0004), "teal")
     # Weather seals, deep jambs and galvanized door surround.

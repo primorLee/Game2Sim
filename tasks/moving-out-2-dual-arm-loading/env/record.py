@@ -8,7 +8,9 @@ from pathlib import Path
 import mujoco as mj
 import numpy as np
 
+from .arm import MODEL
 from .layout import DT, ITEMS
+from .motion import Request
 from .rules import DEADLINE
 
 ROOT = Path(__file__).resolve().parents[1] / "recordings"
@@ -21,12 +23,17 @@ class Tape:
         self.frames = []
         self.contacts = []
         self.offset = [0]
-        name = plan if isinstance(plan, str) else "custom"
+        name = (
+            plan
+            if isinstance(plan, str)
+            else ("callback" if callable(plan) else "custom")
+        )
         self.target = ROOT / f"{name}-{seed}-{'-'.join(sorted(game.off)) or 'on'}.npz"
         self.meta = {
             "seed": seed,
             "plan": name,
-            "request": None if isinstance(plan, str) else asdict(plan),
+            "request": asdict(plan) if isinstance(plan, Request) else None,
+            "robot": MODEL,
             "disabled": sorted(game.off),
             "dt": DT,
             "deadline": DEADLINE,

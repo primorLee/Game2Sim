@@ -68,3 +68,21 @@ class TestPlant(unittest.TestCase):
                 )
         self.assertEqual(m.nu, 22)
         self.assertEqual(m.nq, 59)
+
+    def test_arm_identity_and_caps(self):
+        import json
+        from pathlib import Path
+
+        from env.arm import MODEL
+        from env.scene import scene
+
+        cfg = json.loads(
+            (Path(__file__).resolve().parents[1] / "task.json").read_text()
+        )
+        self.assertEqual(cfg["robot"]["model"], MODEL)
+        m = scene()
+        for side in "LR":
+            base = {"panda": "link0", "iiwa14": "base", "gen3": "base_link"}[MODEL]
+            self.assertGreater(m.body(side + base).id, 0)
+        self.assertTrue((m.actuator_forcerange[:7, 1] > 0).all())
+        self.assertLess(m.actuator_forcerange[6, 1], 25)

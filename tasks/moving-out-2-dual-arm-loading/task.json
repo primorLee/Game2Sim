@@ -6,7 +6,8 @@
   "robot": {
     "base": "mobile",
     "hand": "gripper",
-    "robots": 2
+    "robots": 2,
+    "model": "panda"
   },
   "simulator": "MuJoCo 3.4.0",
   "trial": "env.trial:run",
@@ -42,7 +43,7 @@
     "python": "3.12",
     "setup": [
       "python -m pip install -r env/requirements.txt",
-      "python fetch_panda.py"
+      "python fetch_models.py"
     ]
   }
 }

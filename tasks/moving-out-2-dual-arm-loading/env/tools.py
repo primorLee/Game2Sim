@@ -46,7 +46,7 @@ class Cameras:
             "rgb": images,
             "qpos": p[:24].copy(),
             "qvel": vel[:24].copy(),
-            "instruction": f"Load all {len(ITEMS)} loose items onto the truck stands. Release them before the clock expires.",
+            "instruction": f"Move all {len(ITEMS)} loose items into the truck. Get the cabinet past the green line and release every item on a marked stand before time runs out.",
             "seconds_left": None
             if "deadline" in game.off
             else round(DEADLINE - k * DT, 3),

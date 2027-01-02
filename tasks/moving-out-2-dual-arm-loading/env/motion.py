@@ -5,7 +5,8 @@ from functools import lru_cache
 
 import numpy as np
 
-from .layout import DT, GRIP, ITEMS, START, X, Z, layout
+from .arm import MODEL, SPEED
+from .layout import DT, GRIP, ITEMS, LIP, START, X, Z, layout
 from .scene import ik, scene
 
 
@@ -26,6 +27,7 @@ class Request:
     open_grip: int = -1
     reverse: bool = False
     park: bool = False
+    skip_push: bool = False
 
 
 class Path:
@@ -58,7 +60,7 @@ class Path:
         a = -2 * delta + slope[i] + slope[i + 1]
         ref = q[i] + u * (slope[i] + u * (b + u * a))
         dq = (slope[i] + u * (2 * b + 3 * a * u)) / (10 * DT)
-        if np.max(abs(dq)) > 2.175:
+        if np.any(np.max(abs(dq), axis=0) > SPEED[MODEL]):
             raise ValueError(
                 (
                     "reference speed",
@@ -101,6 +103,8 @@ def route(m, i, src, dst):
     parts = {}
 
     def go(name, pose, width, seconds, dest=None):
+        if name in ("align", "lower", "lift", "land", "clear", "tuck"):
+            seconds = np.ceil(seconds * 1.48 * 50) / 50
         path.go(name, pose, width, seconds)
         n = ticks(seconds)
         x, y = robot[-1]
@@ -118,6 +122,9 @@ def route(m, i, src, dst):
     for j in (0, 1 + i, 3 + i):
         x, y, _ = src[j]
         u, v, _ = dst[j]
+        if j == 0:
+            advance = v - LIP
+            v = LIP
         start = len(robot) - 1
         path.windows = {}
         if j:
@@ -137,6 +144,15 @@ def route(m, i, src, dst):
         go("land", at + [0, 0, 0.0006], 0.003, 1.08 if j else 0.82)
         go("release", at + [0, 0, 0.0006], 0.038, 0.38)
         go("clear", high, 0.038, 1.04 if j else 0.86)
+        if not j:
+            # Set down on the unscored lip. Narrow the gap clear of the load, reach behind
+            # its outside corners, then push both sides with the bases stopped.
+            back = at + [side * 0.052, -0.207, -0.059]
+            go("line_up", back + [0, 0, 0.25], 0.027, 1.20)
+            go("brace", back, 0.027, 1.42)
+            go("push", back + [0, advance + 0.023, 0], 0.027, 2.48)
+            go("withdraw", back + [0, advance - 0.067, 0], 0.027, 0.72)
+            go("raise", high, 0.038, 1.26)
         go("tuck", hand(side * (X - 0.41), top + 0.206), 0.038, 0.98)
         parts[j] = (start, len(robot) - 1, path.windows)
     a = np.array(robot) - [side * X, START]
@@ -176,7 +192,16 @@ def schedule(seed, request):
             shift = delays[i] if j else 0
             if idle or (i == 1 and j == 0 and request.solo != 1):
                 continue
+            if request.skip_push and j == 0:
+                a, b = phases["line_up"][0], phases["raise"][1]
+                v[a:b] = v[a]
             for kind, (a, b) in phases.items():
+                if (
+                    request.skip_push
+                    and j == 0
+                    and kind in ("line_up", "brace", "push", "withdraw", "raise")
+                ):
+                    continue
                 if request.held and j == 4 and kind in ("release", "clear", "tuck"):
                     continue
                 if request.held and j == 4 and kind == "land":

@@ -65,12 +65,58 @@ class TestPlayback(unittest.TestCase):
                 self.assertTrue(json.loads(str(z["meta"]))["interrupted"])
                 self.assertEqual(z["k"].tolist(), [0, 25, 50])
 
+    def test_callable_recording(self):
+        """A callable is a policy, never a dataclass or a serializable object."""
+        import json
+
+        import numpy as np
+
+        from env import record, trial
+        from env.detect import Detector
+        from env.motion import Request
+        from env.rules import Game
+        from env.scene import scene
+
+        class Driver:
+            def __call__(self, obs):
+                self.frame = obs
+                raise RuntimeError("driver called")
+
+        def sample(driver, *_):
+            return driver("sample")
+
+        with (
+            TemporaryDirectory() as folder,
+            patch.object(record, "ROOT", Path(folder)),
+            patch("env.tools.Cameras") as camera,
+        ):
+            camera.return_value.act.side_effect = sample
+            driver = Driver()
+            with self.assertRaisesRegex(RuntimeError, "driver called"):
+                trial.run(driver, 5400)
+            self.assertEqual(driver.frame, "sample")
+            camera.return_value.close.assert_called_once()
+            with np.load(
+                Path(folder) / "callback-5400-on.npz", allow_pickle=False
+            ) as z:
+                meta = json.loads(str(z["meta"]))
+                self.assertIsNone(meta["request"])
+                self.assertEqual(meta["plan"], "callback")
+                self.assertTrue(meta["interrupted"])
+            m = scene()
+            tape = record.Tape(m, Detector(m), Request(offset=2.0), 5400, Game())
+            self.assertEqual(tape.meta["request"]["offset"], 2.0)
+
     @unittest.skipUnless(
         os.environ.get("BAY_CAMERA_TEST") == "1", "optional offscreen GL test"
     )
     def test_observer(self):
+        import json
+
         import numpy as np
 
+        from env import record
+        from env.rules import DEADLINE
         from env.tools import VIEWS, stay
         from env.trial import simulate
 
@@ -91,6 +137,12 @@ class TestPlayback(unittest.TestCase):
                 raise RuntimeError("end camera sample")
             return stay(obs)
 
-        with self.assertRaisesRegex(RuntimeError, "end camera sample"):
-            simulate("nothing", 5400, feedback=driver, record=False)
-        self.assertEqual(calls, [75.0, 74.9, 74.8])
+        with TemporaryDirectory() as folder, patch.object(record, "ROOT", Path(folder)):
+            with self.assertRaisesRegex(RuntimeError, "end camera sample"):
+                simulate(driver, 5400)
+            with np.load(
+                Path(folder) / "callback-5400-on.npz", allow_pickle=False
+            ) as z:
+                self.assertEqual(z["k"].tolist(), [0, 25, 50, 75])
+                self.assertIsNone(json.loads(str(z["meta"]))["request"])
+        self.assertEqual(calls, [DEADLINE, DEADLINE - 0.1, DEADLINE - 0.2])

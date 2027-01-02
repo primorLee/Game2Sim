@@ -3,12 +3,12 @@
 import xml.etree.ElementTree as ET
 from copy import deepcopy
 from functools import lru_cache
-from pathlib import Path
 
 import mujoco as mj
 import numpy as np
 
-from .layout import DECKS, DT, GRIP, ITEMS, START, H, X, Z
+from .arm import HOME, MODEL, assembly
+from .layout import DT, GRIP, ITEMS, STANDS, START, H, X, Z
 
 SIDES = ["L", "R"]
 A = np.array
@@ -44,10 +44,7 @@ def sensor(s):
 
 @lru_cache(maxsize=2)
 def scene(visual=False):
-    assets = Path(__file__).resolve().parents[1] / "downloads" / "franka_emika_panda"
-    root = ET.parse(assets / "panda.xml").getroot()
-    root.find("compiler").set("meshdir", str(assets / "assets"))
-    root.remove(root.find("keyframe"))
+    root = assembly()
     root.find("option").attrib.update(
         timestep=str(DT),
         cone="elliptic",
@@ -71,7 +68,7 @@ def scene(visual=False):
             ("-.85 -2 4.2", ".28 .4 -1", ".33 .31 .28", ".14 .14 .14"),
             ("2.5 -2.8 3.95", "-.51 .68 -1", ".225 .247 .274", ".135 .14 .15"),
             ("-4.5 -2 3.6", ".92 .34 -.71", ".235 .22 .20", ".075 .068 .06"),
-            ("0 3 2.48", "0 -.2 -1", ".39 .35 .312", ".033 .028 .02"),
+            ("0 3 2.48", "0 -.2 -1", ".49 .47 .448", ".065 .066 .074"),
         ]
     ):
         ET.SubElement(
@@ -184,8 +181,11 @@ def scene(visual=False):
             size=fmt(0.5 * A(dims)),
             group="3",
             mass="0",
-            friction=".86 .005 .0001",
-            solref=".006 1",
+            # A low-friction laminate on the cabinet bottom and receiving deck.
+            friction=".34 .005 .0001"
+            if name in ("shell", "target")
+            else ".86 .005 .0001",
+            solref=".013 1" if name in ("shell", "target") else ".006 1",
         )
 
     solid(cargo, "shell", (0, 0, 0), (0.772, 0.282, 0.18))
@@ -218,7 +218,7 @@ def scene(visual=False):
         )
         solid(body, key + "_box", (0, 0, 0), (0.216, 0.162, 0.162))
         solid(body, key + "_tab", (0, 0, 0.106), (0.070, 0.042, 0.050))
-    for name, (x, y, w, l) in DECKS.items():
+    for name, (x, y, w, l) in STANDS.items():
         solid(world, name, (x, y, H - 0.018), (w, l, 0.036))
     solid(world, "apron", (0, -3.30, -0.07), (16, 9.40, 0.14))
     from .dock_set import decorate
@@ -234,7 +234,7 @@ def ik(m, idx, points):
     bid = m.body(side + "hand").id
     d = mj.MjData(m)
     q = d.qpos[joint]
-    q[:] = [0, -0.30, 0, -2.20, 0, 1.90, 0.785398]
+    q[:] = HOME[MODEL]
     R = np.diag([1.0, -1.0, -1.0] if idx == 0 else [-1.0, 1.0, -1.0])
     jac = np.zeros((6, m.nv))
     result = []
@@ -251,14 +251,15 @@ def ik(m, idx, points):
                 break
             mj.mj_jacBody(m, d, jac[:3], jac[3:], bid)
             J = jac[:, joint].copy()
-            # Keep joint 3 at zero to avoid wrist flips near the outside picks.
+            # Keep joint 3 at its home angle to avoid wrist flips near the outside picks.
             J[:, 2] = 0.0
             dq = J.T @ np.linalg.solve(J @ J.T + 1e-6 * np.eye(6), err)
             q[:] += dq * min(1, 0.20 / max(1e-8, np.max(abs(dq))))
+        valid = m.jnt_limited[joint].astype(bool)
         if (
             it == 89
-            or np.any(q < m.jnt_range[joint, 0])
-            or np.any(q > m.jnt_range[joint, 1])
+            or np.any(q[valid] < m.jnt_range[joint, 0][valid])
+            or np.any(q[valid] > m.jnt_range[joint, 1][valid])
         ):
             raise ValueError((idx, point, err, q))
         result.append(q.copy())
