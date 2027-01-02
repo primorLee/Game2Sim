@@ -71,6 +71,7 @@ def style(root):
         height="3072",
     )
     for mat, file, repeat in [
+        ("grain", "wood_table_001", "1.05 1.15"),
         ("oak", "wood_table_001", "1.45 1.5"),
         ("slab", "concrete_floor_02", ".65 .65"),
     ]:
@@ -118,7 +119,27 @@ def style(root):
             shininess=".32",
         )
     tins.materials(asset)
-    for mat in ("horizon", "feed", "weigh", "wmark", "cmark"):
+    for j in range(4):
+        add(
+            asset,
+            "material",
+            name=f"board{j}",
+            texture="grain",
+            texuniform="true",
+            texrepeat=f"{1.03 + j * 0.14} {1.25 + j * 0.34}",
+            specular=".09",
+            shininess=".2",
+        )
+    for mat in (
+        "horizon",
+        "feed",
+        "weigh",
+        "wmark",
+        "cmark",
+        "order_plate",
+        "hen_plate",
+        "queue_plate",
+    ):
         add(
             asset,
             "texture",
@@ -133,11 +154,11 @@ def finish(m):
     from env.optics import skybox
 
     skybox(m, DIR / "flower_road.jpg")
-    for mat in ("oak", "slab"):
+    for mat in ("oak", "grain", "slab"):
         i = m.texture(mat).id
         a = m.tex_adr[i]
         pixels = m.tex_data[a : a + m.tex_width[i] * m.tex_height[i] * 3].reshape(-1, 3)
-        if mat == "oak":
+        if mat in ("oak", "grain"):
             pixels[:] = np.clip(pixels * [1.16, 1.65, 2.55] + [60, 45, 29], 0, 247)
         else:
             pixels[:] = np.clip(pixels * 0.39 + [108, 111, 116], 0, 255)
@@ -208,13 +229,14 @@ def configure(root, cfg):
 
     for name in ("bench", "bin", "scale", "console"):
         w.find(f"geom[@name='{name}']").set("group", "3")
-    # Seven thick boards, a steel edge and a cabinet around the recovery bin.
+    # Eight thick boards, a steel edge and a cabinet around the recovery bin.
     for j in range(8):
         block(
             (0.32, -0.34125 + 0.0975 * j, -0.02998),
             (0.46, 0.04847, 0.03),
             v((0.94 - j % 3 * 0.035, 0.865 - j % 2 * 0.055, 0.72)),
-            "oak",
+            f"board{j % 4}",
+            euler="0 0 3.141593" if j >= 4 else "0 0 0",
         )
     for y in (-0.391, 0.391):
         block((0.32, y, -0.035), (0.462, 0.004, 0.024), TEAL)
@@ -304,5 +326,5 @@ def status(m, wheat, corn, queued):
             else (0.13, 0.185, 0.176)
         )
         m.geom(f"order{i}").rgba[:3] = (
-            (0.27, 0.985, 0.64) if i < queued else (0.1, 0.165, 0.15)
+            (1.0, 1.0, 1.0) if i < queued else (0.18, 0.24, 0.24)
         )

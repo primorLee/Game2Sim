@@ -48,7 +48,15 @@ def install(w):
         x = 0.278 + 0.054 * i
         box((x, 0.285, 0.191), (0.022, 0.003, 0.019), BLACK)
         box((x, 0.280, 0.191), (0.019, 0.002, 0.016), IRON, name=f"cell{i}")
-        box((x, 0.282, 0.15), (0.014, 0.002, 0.004), IRON, name=f"order{i}")
+        box((x, 0.285, 0.148), (0.022, 0.003, 0.021), BLACK)
+        box(
+            (x, 0.280, 0.148),
+            (0.019, 0.019, 0.001),
+            "1 1 1",
+            "order_plate",
+            name=f"order{i}",
+            euler="1.570796 0 0",
+        )
     for x in (0.237, 0.632):
         for z in (0.122, 0.264):
             pipe(w, (x, 0.294, z), (x, 0.29, z), 0.0035)
@@ -98,22 +106,49 @@ def install(w):
         for j in range(12):
             a = j * pi / 6
             bolt(w, x + cos(a) * 0.095, 0.465 + sin(a) * 0.095, 0.634)
-        cyl((x, 0.465, 0.695), 0.025, 0.041, STEEL)
+        cyl((x, 0.465, 0.695), 0.025, 0.041, RED)
         for z in (0.676, 0.72):
             cyl((x, 0.465, z), 0.033, 0.004, BRASS)
-        pipe(w, (x, 0.465, 0.735), (x, 1.15, 0.735), 0.026)
+        pipe(w, (x, 0.465, 0.735), (x, 1.15, 0.735), 0.026, RED)
         for dy in (0.54, 0.91, 1.14):
             pipe(w, (x, dy, 0.735), (x, dy + 0.02, 0.735), 0.032, IRON)
-        part(w, (x, 0.465, 0.735), (0.026,), STEEL, "sphere", "metal")
+        part(w, (x, 0.465, 0.735), (0.026,), RED, "sphere", "metal")
         box(
             (x, 0.354, 0.489),
-            (0.047, 0.047, 0.002),
+            (0.058, 0.058, 0.002),
             "1 1 1",
             "wmark" if i == 0 else "cmark",
             euler="1.570796 0 0",
         )
         for dx in (-0.072, 0.072):
             box((x + dx, 0.438, -0.24), (0.014, 0.025, 0.406), TEAL)
+    # Enamel recipe and poultry signs on the central mounting rail.
+    box((0.435, 0.374, 0.547), (0.024, 0.025, 0.111), TEAL)
+    box((0.435, 0.342, 0.590), (0.072, 0.009, 0.072), BRASS, "metal")
+    box(
+        (0.435, 0.331, 0.590),
+        (0.068, 0.068, 0.002),
+        "1 1 1",
+        "hen_plate",
+        euler="1.570796 0 0",
+    )
+    for dx in (-0.062, 0.062):
+        for dz in (-0.062, 0.062):
+            pipe(
+                w,
+                (0.435 + dx, 0.329, 0.590 + dz),
+                (0.435 + dx, 0.327, 0.590 + dz),
+                0.003,
+                BRASS,
+            )
+    box((0.435, 0.342, 0.328), (0.184, 0.018, 0.036), BRASS, "metal")
+    box(
+        (0.435, 0.323, 0.328),
+        (0.179, 0.032, 0.001),
+        "1 1 1",
+        "queue_plate",
+        euler="1.570796 0 0",
+    )
     for x in (0.15, 0.703):
         pipe(w, (x, 0.44, -0.7), (x, 0.44, 0.46), 0.022, BRASS)
         for z in (0.08, 0.135, 0.34, 0.425):
@@ -164,10 +199,12 @@ def building(w):
     box((0, 1.17, 0.811), (2.35, 0.018, 0.012), MILK, "paint")
     box((-0.84, 0, 0.811), (0.018, 2.35, 0.012), MILK, "paint")
     # Crates on the timber store rack and spare spools of packing twine.
-    for h in (-0.72, -0.25, 0.22):
+    for row, h in enumerate((-0.72, -0.25, 0.22)):
         box((-0.545, 0.13, h), (0.187, 0.77, 0.024), ".96 .76 .58")
         for j in range(4):
             x, y, z = -0.54, -0.44 + j * 0.375, h + 0.17
+            if (row, j) in ((1, 2), (0, 1), (2, 3)):
+                continue
             for yy in (-0.133, 0.133):
                 box((x, y + yy, z), (0.142, 0.012, 0.141), ".63 .53 .41")
                 for xx in (-0.137, 0.137):
@@ -178,6 +215,16 @@ def building(w):
                     (0.012, 0.14, 0.029),
                     v((0.76 + rng.random() * 0.19, 0.66, 0.47)),
                 )
+            if (j + row) % 3:
+                # Occasional stencilled lot badges on the outward face (+X).
+                box(
+                    (x + 0.171, y, z),
+                    (0.057, 0.057, 0.003),
+                    "1 1 1",
+                    "wmark" if (j // 2 + row) % 2 else "cmark",
+                    quat="0.5 0.5 0.5 0.5",
+                )
+                continue
             box((x + 0.17, y, z), (0.002, 0.053, 0.033), MILK, "paint")
             for k in range(16):
                 box(
@@ -199,7 +246,10 @@ def building(w):
     for j in range(4):
         x = 0.93 + 0.17 * j
         for k in range(2):
+            if (j, k) in ((1, 1), (3, 0)):
+                continue
             z = -0.607 + 0.41 * k
+            band = (TEAL, RED, TEAL, BRASS)[(j + k) % 4]
             part(w, (x, 0.93, z), (0.078, 0.194), ".79 .57 .33", "cylinder", "weave")
             for a in (-0.166, -0.146, 0.146, 0.166):
-                part(w, (x, 0.93, z + a), (0.079, 0.005), TEAL, "cylinder")
+                part(w, (x, 0.93, z + a), (0.079, 0.005), band, "cylinder")

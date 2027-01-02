@@ -27,6 +27,15 @@ def font(size):
     return ImageFont.load_default(size)
 
 
+@lru_cache(None)
+def bag_icon(filled):
+    with Image.open(Path(__file__).parent / "surfaces/order_plate.png") as plate:
+        bag = plate.convert("RGB").resize((40, 40), Image.Resampling.LANCZOS)
+    return (
+        bag if filled else Image.blend(bag, Image.new("RGB", bag.size, "#152937"), 0.75)
+    )
+
+
 def annotate(im, inset, sample, end, plan, seed):
     tick, action, w, c, n = sample
     draw = ImageDraw.Draw(im)
@@ -41,13 +50,16 @@ def annotate(im, inset, sample, end, plan, seed):
     label(24, 29, "HAY DAY", 24, cream)
     label(187, 29, "FEED MILL     /     Queue four orders", 20)
     label(660, 29, f"SEED  {seed}        1x       {tick / HZ:05.2f} s", 18)
-    label(1065, 29, f"{n} / 4  queued", 23, green)
+    for i in range(4):
+        im.paste(bag_icon(bool(i < n)), (902 + i * 44, 9))
+    label(1095, 29, f"{int(n) * 25} / 100", 22, green)
     draw.rectangle((16, 458, 344, 678), ink)
     im.paste(inset, (20, 462))
     label(26, 660, "WRIST", 16, green)
     label(138, 660, action.upper(), 16)
     draw.rounded_rectangle((880, 535, 1254, 697), radius=14, fill=ink)
     label(901, 562, "SILO", 18)
+    label(975, 562, f"{n}/4 orders", 16, green)
     label(1119, 562, f"{w + c} / 4  units", 17)
     for i in range(4):
         x = 901 + i * 84
@@ -64,9 +76,10 @@ def annotate(im, inset, sample, end, plan, seed):
             ink if i < w + c else "#daecee",
         )
     label(901, 648, "Recipe    2 wheat + 1 corn", 17)
-    msg = {"success": "Order complete", "silo_deadlock": "Full silo, missing corn"}.get(
-        end, "Ready to press" if w >= 2 and c else "Waiting for ingredients"
-    )
+    msg = {
+        "success": "All four orders queued",
+        "silo_deadlock": "Full silo, missing corn",
+    }.get(end, "Ready to press" if w >= 2 and c else "Waiting for ingredients")
     if n == 2 and w == 2 and c == 0:
         msg = "Two spaces left. Corn or wheat?"
     elif n == 2 and w == 2 and c == 2:
@@ -83,7 +96,7 @@ def annotate(im, inset, sample, end, plan, seed):
         label(
             169,
             121,
-            "ORDER COMPLETE" if won else "MILL STOPPED",
+            "ALL FOUR ORDERS QUEUED" if won else "MILL STOPPED",
             27,
             green if won else cream,
         )
