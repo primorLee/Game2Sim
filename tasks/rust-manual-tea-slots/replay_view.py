@@ -30,12 +30,14 @@ def stills(out, seed):
             ("work", first + 0.2),
             ("wrist", first - 0.65),
             ("bench", 0),
+            ("slide", times["opened"]),
+            ("turn", times["selected"]),
             ("overhead", 0),
         ]:
             row = min(rows, key=lambda row: abs(row["t"] - t))
             d.qpos[:] = row["q"]
             mj.mj_forward(model, d)
-            r.update_scene(d, camera=camera)
+            r.update_scene(d, camera="bench" if camera in ("slide", "turn") else camera)
             Image.fromarray(r.render()).save(out / (camera + ".png"))
 
 

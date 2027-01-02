@@ -9,7 +9,9 @@ from pathlib import Path
 import mujoco as mj
 from PIL import Image, ImageDraw, ImageFont
 
+from env.arm import NAME
 from env.layout import RECIPE, layout
+from env.rules import NUMBERS
 from env.scene import build
 from replay_view import reader
 
@@ -27,7 +29,7 @@ def run(folder, plan, seed):
     L = layout(seed)
     m = build(L)
     d = mj.MjData(m)
-    video = folder / f"R5-{plan}.mp4"
+    video = folder / f"{plan}.mp4"
     process = subprocess.Popen(
         [
             "ffmpeg",
@@ -52,7 +54,7 @@ def run(folder, plan, seed):
             "-pix_fmt",
             "yuv420p",
             "-crf",
-            "18",
+            "16",
             "-movflags",
             "+faststart",
             str(video),
@@ -61,11 +63,12 @@ def run(folder, plan, seed):
     )
     colors = {"Y": "#ffbb39", "R": "#f96556", "B": "#559ffd", "-": "#44525a"}
     t = 0.0
-    press = next(e["t"] for e in events if e["event"] == "press")
+    first = next(e["t"] for e in events if e["event"] == "grasp")
     key_times = [
         e["t"]
         for e in events
-        if e["event"] in ("grasp", "seated", "press", "batch_completed")
+        if e["event"]
+        in ("opened", "selected", "grasp", "seated", "press", "batch_completed")
     ]
     with mj.Renderer(m, 720, 1280) as r, mj.Renderer(m, 162, 288) as wr:
         frame = 0
@@ -74,7 +77,12 @@ def run(folder, plan, seed):
             row = rows[idx]
             d.qpos[:] = row["q"]
             mj.mj_forward(m, d)
-            r.update_scene(d, camera="main" if row["t"] < press - 4.4 else "bench")
+            r.update_scene(
+                d,
+                camera="main"
+                if row["t"] < 1.8 or first < row["t"] < first + 3.2
+                else "bench",
+            )
             img = r.render()
             wr.update_scene(d, camera="wrist")
             inset = wr.render()
@@ -95,12 +103,12 @@ def run(folder, plan, seed):
                     stroke_width=1 if bold else 0,
                 )
 
-            line(24, 12, "ARX R5", 21, "#9aebd1", True)
+            line(24, 14, NAME, 18, "#9aebd1", True)
             line(
-                126,
-                13,
-                "Manual mixing   /   " + L["request"].title() + " tea",
-                19,
+                258,
+                14,
+                "GOAL   1 BASIC " + L["request"].upper() + " TEA",
+                18,
                 "white",
                 True,
             )
@@ -108,15 +116,23 @@ def run(folder, plan, seed):
             for j, c in enumerate(RECIPE[L["request"]]):
                 x = 740 + 30 * j
                 g.ellipse((x, 14, x + 18, 32), fill=colors[c])
-            line(951, 14, f"Plan   {plan.upper()}      /      Seed   {seed}", 19)
+            line(938, 16, f"{plan.upper()}   Seed {seed}", 16, "#bad0cb")
+            remaining = NUMBERS["limit_s"][1] - row["t"]
+            line(1080, 14, f"LEFT   {remaining:06.2f} s", 18, "white", True)
             line(987, 250, "WRIST CAMERA", 14, "#b4d9cf", True)
             pattern = "----"
-            msg = "Picking portion"
+            msg = "Slide cover open"
+            progress = 0
             for e in events:
                 if e["t"] > row["t"]:
                     break
                 pattern = e.get("pattern", pattern)
                 z = e["event"]
+                if z == "opened":
+                    msg = "Turn selector to " + L["request"].upper()
+                if z == "selected":
+                    msg = "Picking portion"
+                progress = e.get("progress", progress)
                 if z == "grasp":
                     msg = "Portion lifted"
                 if z == "seated":
@@ -146,7 +162,9 @@ def run(folder, plan, seed):
             for j, c in enumerate(pattern):
                 x = 740 + 30 * j
                 g.ellipse((x, 676, x + 18, 694), fill=colors[c])
-            line(1034, 673, "Output", 19, "#b4d9cf")
+            points = 20 * (progress + row["score"])
+            line(884, 673, f"Score   {points} / 100", 18, "#bad0cb", True)
+            line(1072, 673, "Tea", 19, "#b4d9cf")
             line(1123, 671, f"{row['score']} / 1", 22, "#9aebd1", True)
             g.rectangle((0, 715, int(1279 * t / stamps[-1]), 719), fill="#62cbb4")
             buf = canvas.tobytes()

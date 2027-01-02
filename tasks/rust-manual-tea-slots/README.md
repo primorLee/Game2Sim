@@ -2,22 +2,22 @@
 
 ## Task
 
-A fixed ARX R5a arm loads four of six portions for Basic Ore Tea or Basic Wood Tea, then depresses a spring switch. The requested batch earns one unit of output after five seconds. Matching ingredient counts alone fails because the **final slot arrangement** matters, in any order of arrival.
+The ARX R5a must prepare one Basic Ore Tea or Basic Wood Tea. It opens the tray, turns the selector, loads four of six portions and presses MIX. Having the right quantities only works if the colours occupy the right positions. The pickup sequence itself is free.
 
-[Proposal #99](https://github.com/primorLee/Game2Sim/issues/99) · [Rules and adaptations](RULES.md) · [Asset sources](ASSETS.md) · [Experiments and limitations](NOTES.md)
+- Videos: [Complete win](https://raw.githubusercontent.com/zijianzhang30/Game2Sim/d7659600fb415b295f71630dc04419b5762a02bd/r5/win.mp4) · [Wrong order](https://raw.githubusercontent.com/zijianzhang30/Game2Sim/d7659600fb415b295f71630dc04419b5762a02bd/r5/lose.mp4) · [Both on seed 400](https://github.com/zijianzhang30/Game2Sim/tree/d7659600fb415b295f71630dc04419b5762a02bd/r5)
+- [19 recordings](https://github.com/zijianzhang30/Game2Sim/tree/d7659600fb415b295f71630dc04419b5762a02bd/r5/recordings) · [Wrist image](https://raw.githubusercontent.com/zijianzhang30/Game2Sim/d7659600fb415b295f71630dc04419b5762a02bd/r5/wrist.png) · [Proposal #99](https://github.com/primorLee/Game2Sim/issues/99) · [Rules](RULES.md) · [Assets](ASSETS.md) · [Measurements](NOTES.md)
 
-![The R5a, portion rack, mixing rail and switch](https://raw.githubusercontent.com/zijianzhang30/Game2Sim/62af4e73f0613cf68b06f6dfa58173698d9a63b7/scene/main.png)
+![ARX R5a at the manual mixing station](https://raw.githubusercontent.com/zijianzhang30/Game2Sim/d7659600fb415b295f71630dc04419b5762a02bd/r5/main.png)
 
-- Videos: [Win on seed 300](https://raw.githubusercontent.com/zijianzhang30/Game2Sim/62af4e73f0613cf68b06f6dfa58173698d9a63b7/R5-win.mp4) · [Wrong order on seed 300](https://raw.githubusercontent.com/zijianzhang30/Game2Sim/62af4e73f0613cf68b06f6dfa58173698d9a63b7/R5-lose.mp4)
-- [19 state recordings](https://github.com/zijianzhang30/Game2Sim/tree/62af4e73f0613cf68b06f6dfa58173698d9a63b7/recordings) · [Four views](https://github.com/zijianzhang30/Game2Sim/tree/62af4e73f0613cf68b06f6dfa58173698d9a63b7/scene) · [Checksums](https://github.com/zijianzhang30/Game2Sim/blob/62af4e73f0613cf68b06f6dfa58173698d9a63b7/SHA256SUMS)
-- Proposed ability **Understanding mechanisms**. Five scored sub-goals in each win comprise four distinct, correctly seated portions and the completed batch. Three physical actions are grasping, placing and pressing. The first four credits disappear when the respective cups leave the tray before activation.
-- In [seed 300](results/traces/win-300-0.jsonl), the four releases qualify at 12.75, 25.03, 38.14 and 49.43 s. The fingers depress the cap 4.404 mm at 56.48 s. Output arrives at 61.48 s. The [control](results/traces/lose-300-0.jsonl) picks the same four IDs, swaps the two middle destinations, seats every cup and fails at the switch.
+**Understanding mechanisms.** Every win has five scored sub-goals, one per distinct correctly seated portion plus a finished batch. A removed cup loses its credit. The three kinds of action beyond grasp and place are sliding open a cover, turning a recipe selector and pressing a switch. Each requires physical contact and measured joint travel.
+
+In the [example win](results/traces/win-400-0.jsonl), the cover clears at 4.8 s and the dial selects Ore at 10.71 s. Seats qualify at 26.08, 38.38, 51.42, 63.73 s. MIX triggers at 70.78 s and one batch arrives at 75.78 s. The [loss](results/traces/lose-400-0.jsonl) swaps the two middle destinations and still seats every portion.
 
 ## Environment
 
-Python 3.12, CPU MuJoCo 3.8.0, NumPy 2.3.1, Pillow 12.2.0. No game installation, GPU or agent service is required for the scored trials. The public LLM4Robot-Bench files provide the R5a, kinematics, simulation limits and grasp/release diagnostics. The proposal originally targeted Isaac Sim. CPU replay makes the task accessible to the repository runner.
+Python 3.12 with CPU MuJoCo 3.8.0, NumPy 2.3.1 and Pillow 12.2.0. The three versions use identical fixture geometry, seeds, physical interlocks, scoring and clock. Each runs one fixed arm with a parallel gripper. [LLM4Robot-Bench](ASSETS.md) supplies the shared lift and release diagnostics and the R5a profile. The [arm adapter](env/arm.py) supplies the model, wrist camera, control limits and inverse kinematics. Scored runs need no graphics, game installation, private data or learned policy.
 
-The six cups are rigid free bodies with fixed berries. They can slip or tip. The arm is bolted down. The fixture and reservoir are fixed. The background, labels, hoses, dial and fill scale are decorative. Pressing is physical, processing is timed, and output is counted. Liquid, spills, ingredient consumption and an animated brewer are omitted. The films add a clock, plan, recipe, measured tray state, speed, score and a synchronized wrist inset to the same MuJoCo scene.
+Six free rigid cups with fixed berry portions can slip, tilt and lose support. The cover, lever and switch are articulated. The tank and tray stay fixed. Trim, hoses, labels and background props are visual. The native renderer draws both policy views and films. The overlay adds the order, positions, time, plan, seed, speed, points and batch count. Mixing is a five-second processing interval with no liquid simulation.
 
 ## Run it
 
@@ -29,7 +29,7 @@ python -m pip install -r env/requirements.txt
 python env/bootstrap.py
 python -m unittest discover -s tests -t .
 S=../../skills/game2sim/scripts
-python "$S/run_trials.py" . --replay --only win --seeds 300
+python "$S/run_trials.py" . --replay --only win --seeds 400
 python "$S/run_trials.py" . --replay --endings
 python "$S/check_task.py" . --strict
 ```
@@ -42,26 +42,27 @@ Define `def my_plan(tools):` in [policies/plans.py](policies/plans.py), call the
 
 | Tool | Observation or command |
 | --- | --- |
-| `observe(camera="overhead")` | 640×360 RGB from overhead, bench or the link6 wrist sensor, request, recipe, time, output, terminal flag and eight joint readings (six radians, two metres). No seed, poses of other objects, grasp state or contacts. |
-| `pick_place(x, y, slot)` | Aim at an estimated source in base-frame metres. Close, lift and release at the numbered slot 1–4. There is no automatic alignment to a cup. |
+| `observe(camera="overhead")` | 640×360 RGB from overhead, bench or the wrist sensor, request, recipe, elapsed and remaining time, benchmark score, output, terminal flag and six arm angles in radians and two jaw positions in metres. No seed, poses of other objects, grasp state or contacts. |
+| `pick_place(x, y, slot)` | Aim at an estimated source in station-frame metres. Close, lift and release at the numbered slot 1–4. There is no automatic alignment to a cup. |
 | `move(x, y, z, gap)` | Top-down TCP motion in metres. X 0.16–0.42, Y −0.245–0.20, Z 0.019–0.136, full gap 0.004–0.069. Unreachable IK targets raise ValueError. |
+| `open_lid()`, `select(product)` | Slide the cover or turn the selector to `"ore"` or `"wood"`. Either action can fail or be reversed through contact. |
 | `press()`, `wait(seconds)` | Approach, close and push the fixed switch, or hold position for 0.01–180 s. Inspect the next observation to see the outcome. |
 
-An OpenGL context is needed for pictures. With one available, try `python "$S/run_trials.py" . --try rgb --seeds 0-5` and `R5_RENDER_TESTS=1 python -m unittest discover -s tests -t .`. The RGB example estimates cup centres from a single calibrated overhead image. The control interval is 10 ms and physics integrates every 2 ms.
+An OpenGL context is needed for pictures. With one available, try `python "$S/run_trials.py" . --try rgb --seeds 0-1` and `R5_RENDER_TESTS=1 python -m unittest discover -s tests -t .`. The RGB example estimates cup centres from a single calibrated overhead image. Control runs at 100 Hz, physics at 500 Hz. Cubic references limit commanded motion to 0.49 rad/s and 0.029 m/s per jaw. The clock pauses for computation between tools.
 
 ## Results
 
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `win` | 16/16 | 0 | 62.27 | 1 | 100 |
-| Losing plan | `lose` | 0/16 | 0 | 57.46 | 0 | 40 |
-| Losing plan, tested rule off | `lose` | 16/16 | 0 | 62.46 | 1 | 100 |
-| Shortcut | `shortcut` | 0/16 | 0 | 54.67 | 0 | 40 |
+| Winning plan | `win` | 16/16 | 0 | 76.14 | 1 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 71.45 | 0 | 40 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 76.45 | 1 | 100 |
+| Shortcut | `shortcut` | 0/16 | 0 | 68.29 | 0 | 40 |
 <!-- /results -->
 
-The table uses scripted state access. The simulation clock pauses during policy computation and advances during actions. A failed first press ends the episode. The separate benchmark score ranges from 0 to 100. The development range is 0–299, the final test is 300–315 and 1000–9999 is reserved for training. No training was performed. No learned policy, live Rust client or physical robot was evaluated.
+The four evaluation plans read simulation state. The simulation clock pauses during policy computation. A bad first press ends a trial. Source output is 0 or 1, separate from benchmark progress of 0–100. Seeds 0–399 are development, 400–415 are evaluation and 1000–9999 are reserved for training. No training, real hardware or live game evaluation was used.
 
 ## Work record
 
-[@zijianzhang30](https://github.com/zijianzhang30) selected the task, directed the Bench reuse and is responsible for the submission. AI assistance covered rule research, design, implementation, simulation, checks, media and documentation. See [NOTES.md](NOTES.md) for the failed attempts, test procedure and remaining review questions.
+[@zijianzhang30](https://github.com/zijianzhang30) chose the task, requested the Bench integration and selected Franka and AgileX for the extension. OpenAI Codex (GPT-6) assisted with research, implementation, simulation, tests, media and documentation. [NOTES.md](NOTES.md) records verification, failures and open questions. The contributor is responsible for human review.

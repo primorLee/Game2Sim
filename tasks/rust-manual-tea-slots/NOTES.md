@@ -1,29 +1,41 @@
-# Work record · 2027-01-01
+# Manual tea station · 2 January 2027
 
-## What was measured
+## Scope and measurement
 
-A single station isolates slot assignment. At the first press a correct multiset can still be rejected. Swapping destinations 2 and 3 is the only planning change. There is no need to follow a particular pickup chronology. The test suite accepts all 24 arrival orders for a correct final assignment and enumerates all distinct four-cup assignments for both requests.
+The [proposal](https://github.com/primorLee/Game2Sim/issues/99) asks whether a solver can distinguish the same ingredients in different slot arrangements. One complete manual order at a stocked station is evaluated. Each arm operates alone. Each win includes a real slide, rotation, four transfers and a press. The cover and pointer are physical interpretations of player controls. The plate, reservoir, cups, room and HUD are original designs. Recognition, fidelity of the manual scope and the action classification remain open to review.
 
-The fixed arm reaches every source, seat and switch. The maximum horizontal target radius in the development scan was 0.42247 m. An analytic top-down branch is checked against the Bench forward transform and simulation limits. Cubic joint targets are bounded at 0.49 rad/s and 0.029 m/s per finger. Gravity compensation and limited position actuators are idealizations. At 4 N per finger and nominal friction 1.2, the ideal two-sided friction bound is 9.6 N against about 0.44 N of portion weight. This is a simulation estimate. A full gap of 69 mm opens around a 38 mm cup.
+The primary comparison changes only destinations 2 and 3. On all 16 seeds the loss and rule-off control had identical physical event fields through the press. The progress values differ because disabling order changes the scoring of the same positions. Unit tests enumerate distinct four-cup assignments for both requests and accept every arrival order for valid assignments.
 
-State-based plans use the measured cup centre. The public `rgb` example projects the nominal rack grid onto a calibrated image and segments berry colours. It has no access to object state through its tool interface. Counting scores uses support, attitude, motion, finger contact and switch travel in the simulation, independently of the reference plan's calls to the Bench lift and placement diagnostics.
+### ARX R5a
+
+The base is at the station origin. Bench forward kinematics checks a six-joint analytic solution. The profile sets effort and range limits. Convex hulls for whole finger meshes would collide inside the palm, so four colliders per finger model mount, shank, neck and pad. The overlapping base and first link are isolated at their permanent bearing.
+
+| Check | Measurement or design bound |
+| --- | --- |
+| Reach | 0.204–0.422 m horizontal radii relative to the mount across 1,938 successful IK queries. We checked six sources in 160 layouts at pickup and transit heights, plus four seats, the switch, cover approach, two dial approaches and park at two heights. Actual loaded movements were then checked in the full scene. |
+| Load and opening | 45 g, about 0.44 N. Ideal friction bound 2 × 4 N × 1.2 = 9.6 N. A commanded 69 mm gap surrounds a 38 mm body. The seat is 52 mm inside. |
+| Sliding and pressing | A 155 g lid uses 0.8 N friction loss and 14 N s/m damping. Nominal spring force at 4 mm is 0.96 N. Coverage is measured by contacts and travel in the fixture. The fixed base never navigates or carries through doors. |
+| Command rates | Same loaded and empty rate bounds of 0.49 rad/s per rotary joint and 29 mm/s per jaw. Gravity compensation, ideal servos and symmetric jaw commands are assumptions. These are reference speeds. Actual contacts can perturb velocities. |
+| Timing | Seed 400 clears the lid at 4.8 s and selects the order at 10.71 s. Across 256 transfers, mean elapsed time from logged lift to stable seating was 4.37 s. A win averages 76.14 simulated seconds. |
+| Contact and release | 256 of 256 transfers registered a bilateral grasp and passed the shared Bench release diagnostic. Minimum measured lift 99.4 mm, maximum reported release offset 0.3 mm. Independent live support and stability determine slot credit. |
 
 ## Problems found while building
 
-- The original package uses package-relative URDF paths. The loader supplies the original STL bytes in memory. The convex hull of each entire finger overlaps the other rack inside the palm. The simulation keeps both visible meshes and uses four colliders per finger for the exposed mount, shank, neck and pad. Base and first link overlap at their permanent bearing and are masked from each other. The cup's square body and three top spheres approximate its envelope. Smaller fruit, grip ridges and trim are visual.
-- Early pilots used appearance changes only at replay. The final implementation constructs one model for all observers. The arm originally hid two cups on reset. Parking it to the left clears the rack. The optional renderer test compares two live wrist poses and their logged reconstructions exactly, allowing small OpenGL colour differences between contexts (maximum 3 levels, mean below 0.01 per channel).
+- Early pilots used appearance changes only at replay. The final implementation constructs one model for all observers. The arm originally hid two cups on reset. Parking it to the left clears the rack. The optional renderer test compares two live wrist poses and their logged reconstructions exactly, allowing small OpenGL colour differences between contexts (mean below 0.01 per channel, no more than 64 channels above 3 levels, maximum 5 out of 255).
 - An earlier 64-run development table on 200–215 preceded the reservoir and a clock fix. A new RGB trial stalled during its processing wait. For example, a 59.02 s press plus five seconds could fall just beyond the rounded simulation clock. Rounding the deadline to the same precision and bounding the wait fixed it. Tests cover 501 adjacent press times and the episode boundary. The final evaluation used a fresh declared range with no dropped seeds.
 - An existing Bench installation lacked a matching notice file. The independent public checkout with its manifest is the supported path. No private runtime or dataset is needed.
+- R5a originally dragged the open cover back when retracting. Raising the hand before withdrawing fixed the obstruction. A previous R5a-only submission used seeds 300–315. Those seeds became development cases after adding the interlocks. The current versions all use the same fresh 400–415 range.
+- The first lighting setup left a dark section of wall and poor finger visibility. A directional fill improved the backsplash, pads and work area. Hard shadow boundaries and stylised rigid berry clusters remain. One PiPER wrist replay exceeded the original 3-level maximum by one level on an 8-bit channel. The test now limits the number of outliers as well as the maximum and mean. Pose equality is still exact.
+- The pilot proposal mentioned Isaac Sim. The released task uses a single MuJoCo model for contact physics and all views. The public RGB baseline uses calibrated colour segmentation. It is separate from the state-based evaluation plans.
 
-## Reproduction checks
+## Verification
 
-- The 160 development layouts in [layouts.csv](results/layouts.csv) passed spacing and radial checks. A 60 s hold test checks resting drift. With no action the 180 s safety limit ends the trial at score zero.
-- Run `python ../../skills/game2sim/scripts/run_trials.py . --try shortcut --off live_occupancy --seeds 0` to see the two-cup exploit succeed with the deliberately faulty counter. On the same seed, `--try wrong_color --off slot_order` still fails with `wrong_ingredients`. An empty press and repeated identities are separate negative tests.
-- All 16 tests passed with rendering enabled. The RGB example completed seeds 0–5 using the public tools. This is a calibrated colour heuristic with no learned component. Optional graphics tests skip on the headless path.
-- The final [table](results/trials.csv) uses commit `b12a86d`, code hash `d39372ea3b`. All 256 transfer attempts passed the release diagnostic, including the 64 in the losing condition. The largest reported offset was 0.32 mm. Every loss was `wrong_order` and every shortcut ended on an incomplete tray. The log audit covered 76,524 samples across 64 trials. The public archive covers 23,603 samples across 19 trials.
-- A new checkout and Python 3.12 environment on macOS arm64 ran the repository's `.github/replay.py play` locally. The idle policy timed out and all 64 trials matched exactly. A second Linux x86-64 CPU replay of seeds 300–301 matched all eight trials. The contributor's tests do not constitute independent review.
-- Two 1280×720 silent films show seed 300 at 20 fps. Ordinary movement runs at 5× with 1× around grasps, seating, switch activation and completion. Inspect [the scene](https://github.com/zijianzhang30/Game2Sim/tree/62af4e73f0613cf68b06f6dfa58173698d9a63b7/scene) for the station, close-up, grip and wrist.
+- All 160 scanned [layouts](results/layouts.csv) passed. Two prepared starts agree and a 60 s idle test checks drift. The idle plan times out at 180 s with zero output. With OpenGL, 18 tests passed, including RGB-only selection on development seeds 0 and 1. Without simulation dependencies five optional tests skip.
+- On seed 0, `--try shortcut --off live_occupancy` reaches one batch with the deliberately faulty history counter, whereas `--try wrong_color --off slot_order` still fails. Tests also cover missing contacts, a closed lid, wrong dial direction and insufficient travel.
+- The [64 trials](results/trials.csv) identify commit `13ff55f` and code hash `010b74f886`. Each winning example used four different portions. All normal losses were wrong-order decisions. All shortcuts left two empty seats. We checked 94,327 samples against their event traces. The [public archive](https://github.com/zijianzhang30/Game2Sim/tree/d7659600fb415b295f71630dc04419b5762a02bd/r5/recordings) includes 28,861 samples for 19 trials.
+- The two 1280×720, 20 fps films use seed 400 with a synchronized wrist inset and native 1× sections around controls, lifts, seating and completion. Longer moves run at 5×. The trial clock pauses between tool calls. A short hold shows the last frame.
+- Contributor-side checks used a separate export of the committed simulation code, freshly fetched assets and the upstream replay script on Apple silicon. All 64 outcomes and numbers matched the table. Independent review is pending.
 
-## Scope and review
+## Work record
 
-The contributor chose Rust and the use of the existing R5 benchmark. AI assisted with research, implementation, tests and evidence preparation. Human hours were not logged separately. No core-team engineering support was used. Category, sub-goal count and visual fidelity are for the maintainers to assess. No physical calibration, real-game replay or equivalence of difficulty is claimed.
+@zijianzhang30 selected the task, Bench reuse and additional arm families. OpenAI Codex (GPT-6) assisted with research, implementation, checks, documentation and media. Human time was not separately recorded. Real hardware, liquid dynamics, live-client equivalence and learned-policy performance have not been verified.
