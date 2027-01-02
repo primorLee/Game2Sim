@@ -2,6 +2,8 @@
 
 The player solves a physical *Baba Is You* word-block rule manipulation chamber by rearranging heavy Word Blocks (`STOP`, `OPEN`, `WIN`) seated on spring-loaded floor Rule-Slot Pedestals (`WALL IS [slot]`, `DOOR IS [slot]`, `FLAG IS [slot]`) so that physical chamber architecture reconfigures in real time. At the start of every trial, `WALL IS STOP` is physically depressed by the `STOP` block, locking the heavy Brick Barrier Wall across the West Corridor. Lifting `STOP` off Slot 1 releases its spring and retracts the Brick Barrier Wall, granting access to the `OPEN` block; carrying `OPEN` into Slot 2 (`DOOR IS [slot]`) depresses its spring and slides open the Locked Vault Door guarding the `WIN` block; timing two transits across the patrolling `SKULL IS DEFEAT` hazard monolith lets the robot fetch `WIN` from the East Vault and seat it into Slot 3 (`FLAG IS [slot]`) to activate the Golden Victory Flag; finally, delivering the lighter Baba Token onto the activated Golden Flag Pad wins the level. A round ends in completion when the Baba Token rests cleanly on the activated Flag Pad, in failure on collision with the patrolling `SKULL IS DEFEAT` monolith, or in timeout if the added benchmark chamber clock expires first.
 
+The sibling dexterous-hand folder [`../baba-is-you-rule-blocks-ur5e-allegro/RULES.md`](../baba-is-you-rule-blocks-ur5e-allegro/RULES.md) uses the exact same rules, masses, springs, timer (`105.0 s`), seeds, and scoring with a wheeled Universal Robots UR5e + Wonik Allegro 16-DOF 4-finger hand.
+
 ## Rules
 
 | Rule | When this happens | This changes | Number in the game | Source | Number here | Why it differs |
@@ -18,13 +20,24 @@ The player solves a physical *Baba Is You* word-block rule manipulation chamber 
 
 ## Kept, changed, left out
 
+Summary: **7 kept, 4 changed, 3 left out** (14 lines total; `64%` weighted fidelity).
+
 | Mechanic of the game | Kept, changed, or left out | Reason |
 |---|---|---|
-| Live physical rule sentences (`WALL IS STOP`, `DOOR IS OPEN`, `FLAG IS WIN`) modifying world behavior | Kept (grid adjacency -> spring-loaded floor Rule-Slot Pedestals) | Core causal puzzle identity of *Baba Is You*: lifting `STOP` physically opens walls, seating `OPEN` physically unlocks the vault door, and seating `WIN` activates the Golden Victory Flag. |
-| `SKULL IS DEFEAT` lethal hazard blocking the middle aisle | Changed (static/turn-based skull -> continuous deterministic patrolling monolith with safe transit beacons) | Creates a real-time physical mechanism-timing decision (`win` vs `lose`) cleanly switchable via `skull_defeat_enforcement`. |
-| `BABA IS YOU` character touching `FLAG` once `FLAG IS WIN` holds | Changed (direct avatar control -> wheeled Franka Panda carrying the physical `1.20 kg` Baba Token onto the Golden Flag Pad) | Preserves the iconic *Baba Is You* win condition while giving the robot a distinct physical manipulation target lighter than the `2.00 kg` Word Blocks (`14.9 mm < 18 mm` slot depression so Baba cannot spoof a rule word). |
-| Arbitrary cross-rule meta-sentences (e.g. `WALL IS YOU`, `FLAG IS STOP`, `SKULL IS WIN`) | Left out | Constraining the chamber to three fixed `NOUN IS [slot]` pedestals focuses the benchmark squarely on physical mechanism understanding and deterministic verification. |
-| Turn-based undo (`Z`), level map overworld, water/sink, and multi-text stacking | Left out | Continuous real-time MuJoCo physics replaces discrete grid turns and undo buffers. |
+| `WALL IS STOP` active at start blocks passage; breaking it opens the wall | Kept | `STOP` starts seated in Slot 1 (`WALL IS [slot]`); lifting it breaks `WALL IS STOP` and retracts the Brick Barrier Wall (re-seating it re-closes the wall). |
+| `DOOR IS OPEN` unlocks closed doors while formed and re-locks if broken | Kept | Seating `OPEN` in Slot 2 (`DOOR IS [slot]`) opens the Locked Vault Door; lifting `OPEN` off re-closes it. |
+| `FLAG IS WIN` makes the Flag the active victory condition | Kept | Seating `WIN` in Slot 3 (`FLAG IS [slot]`) illuminates the Golden Flag Pad and raises the Golden Flag mast. |
+| `BABA` touching `FLAG` wins only while `FLAG IS WIN` is active | Kept | Victory triggers only when `baba_token` rests on the Golden Flag Pad while `WALL IS STOP` is broken and `FLAG IS WIN` is active; unpowered delivery is rejected (`shortcut`). |
+| `SKULL IS DEFEAT` destroys the player immediately upon contact | Kept | Contact with the crimson `SKULL IS DEFEAT` monolith for `>= 0.03 s` ends the trial in immediate failure (`lose`). |
+| Distinct labeled word tiles (`STOP`, `OPEN`, `WIN`) matched to specific sentences | Kept | Each block carries distinct lettering and only latches its matching sentence slot (wrong blocks are rejected). |
+| Multi-room sequential gating where breaking one rule unlocks access to the next word | Kept | Breaking `WALL IS STOP` unlocks West Corridor (`OPEN`); forming `DOOR IS OPEN` unlocks East Vault (`WIN`); forming `FLAG IS WIN` enables victory. |
+| 2D grid word adjacency -> physical `780 N/m` spring-loaded floor Rule-Slot Pedestals | Changed | Continuous 3D physics replaces discrete grid adjacency with weight-sensing floor springs (`>= 18 mm` depression under `2.00 kg` blocks; `1.20 kg` Baba Token reaches only `~14.9 mm`). |
+| Static/turn-based `SKULL IS DEFEAT` tile -> patrolling hazard monolith with transit beacons | Changed | Creates a real-time mechanism-timing decision (`win` vs `lose`) cleanly switchable via `skull_defeat_enforcement`. |
+| Direct `BABA IS YOU` avatar movement -> wheeled robot carrying Word Blocks and Baba Token | Changed | Embodies the puzzle for wheeled mobile manipulators (Panda 2-finger gripper and UR5e + Allegro 16-DOF hand) without altering the underlying causal rule graph. |
+| Untimed puzzle turns -> `105.0 s` added benchmark clock | Changed | Ensures stalled (`nothing`) and blocked (`shortcut`) policies terminate cleanly while leaving `~39 s` margin for Panda and `>31 s` margin for UR5e + Allegro. |
+| Arbitrary cross-rule meta-sentences (`WALL IS YOU`, `FLAG IS STOP`, `SKULL IS WIN`, `ROCK IS PUSH`) | Left out | Constraining the chamber to three fixed `NOUN IS [slot]` pedestals focuses the benchmark squarely on physical mechanism understanding and deterministic verification. |
+| Turn-based undo (`Z`), restart hotkey, and multi-text stacking on one tile | Left out | Continuous real-time MuJoCo physics replaces discrete grid turns and undo buffers. |
+| Other *Baba Is You* verbs/terrain (`SINK`/water, `HOT`/`MELT`, `TELE`, `FLOAT`, overworld map) | Left out | Out of scope for this single-chamber rule-manipulation benchmark. |
 
 ## Scoring, start, and end
 
