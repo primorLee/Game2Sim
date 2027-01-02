@@ -445,7 +445,7 @@ def room_shapes(shapes):
 
 # things from Poly Haven: x, y, z, heading, in meters and degrees. Those in NEAR stand on the table
 SHELF = (ROOM[0] + 0.20, 0.42)
-NEAR = {"potted_plant_04": (0.56, 0.87, 0.0, 20), "alarm_clock_01": (0.17, 0.84, 0.0, 22), "desk_lamp_arm_01": (0.84, 0.80, 0.0, 215), "spray_paint_bottles": (0.36, 0.84, 0.0, 12), "pliers": (0.87, -0.66, 0.0, 64), "screwdrivers_02": (0.84, 0.10, 0.0, 8)}
+NEAR = {"potted_plant_04": (0.56, 0.87, 0.0, 20), "alarm_clock_01": (0.17, 0.84, 0.0, 22), "desk_lamp_arm_01": (0.84, 0.80, 0.0, 215), "spray_paint_bottles": (0.36, 0.84, 0.0, 12), "pliers": (0.87, -0.66, 0.0, 64), "screwdrivers_02": (0.84, 0.38, 0.0, 8)}
 AROUND = {"wooden_display_shelves_01": (*SHELF, FLOOR, 0), "book_encyclopedia_set_01": (ROOM[0] + 0.17, 0.12, FLOOR + 1.557, 90), "potted_plant_02": (ROOM[0] + 0.45, 1.36, FLOOR, 40), "rubber_duck_toy": (ROOM[0] + 0.22, 0.84, FLOOR + 1.557, 130),
           "standing_picture_frame_01": (ROOM[0] + 0.20, 0.07, FLOOR + 1.166, 0), "GreenChair_01": (-0.80, 1.20, FLOOR, 200)}
 LYING = {"pliers": 0.009}  # the file has them upright

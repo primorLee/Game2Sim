@@ -42,7 +42,7 @@ class Look(unittest.TestCase):
         self.assertEqual({g.name for g in spec.geoms if g.contype or g.conaffinity}, set())
 
     def test_the_arm_stays_away_from_what_only_the_pictures_show(self):
-        """Plays a round and looks how near the arm comes to the things on the table, and to the station house and the trees, as boxes around them."""
+        """Plays the round of the pictures and the videos, and looks how near the arm comes to the things on the table, and to the station house and the trees, as boxes around them."""
         import math
 
         import numpy as np
@@ -55,7 +55,7 @@ class Look(unittest.TestCase):
         from look.shapes import Shape
         from policies import plans
 
-        level, boxes = World(lay.layout_of(5), Game()), {}
+        level, boxes = World(lay.layout_of(113), Game()), {}
         for name, (x, y, z, turn) in NEAR.items():
             prop = Prop(name)
             r = math.hypot(*np.maximum(abs(prop.low), abs(prop.high))[:2])
