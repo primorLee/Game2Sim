@@ -55,6 +55,13 @@ python skills/game2sim/scripts/check_task.py tasks/fall-guys-egg-scramble-ur5e-a
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `counter_rival_scramble` | 16/16 | 0 | 73.65 | 13.19 | 77.57 |
+| Losing plan | `ignore_rival_scramble` | 0/16 | 0 | 66.62 | 6.06 | 35.66 |
+| Losing plan, tested rule off | `ignore_rival_scramble` | 16/16 | 0 | 93.92 | 17 | 100 |
+| Shortcut | `fling_eggs_into_nest` | 0/16 | 2 | 77.72 | 0 | 0 |
+| Winning plan, new seeds | `counter_rival_scramble` | 16/16 | 2 | 83.9 | 12.44 | 73.16 |
 <!-- /results -->
 
 - Shortcut rule-off check (`--try fling_eggs_into_nest --off egg_thrown --seeds 100`): **`completed`, benchmark score `82.35` (`14.0 pts`, 2 Golden + 4 White eggs) in `70.32 s`, last event `round_qualified`** — proving Check 3 blocks a real, fast, high-scoring physical UR5e catapult shortcut.
