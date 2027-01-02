@@ -33,7 +33,6 @@ Written by the assistant on 1 January 2027 and posted as proposal #179. No perso
 - Open the pages that RULES.md cites, or play, and check the rules marked *source*.
 - Let a model play through `agent/tools.py`, and give `pick` a grasp from the picture in place of the true pose.
 - More rules of the day and more documents (entry permits, ID cards), so that the rule that decides changes from seed to seed.
-- Held-out seeds for the winning plan.
 
 ## Failed, and why
 
@@ -48,4 +47,4 @@ Since 2 January 2027, CONTRIBUTING.md asks for three robot models. The robot now
 - The 2F-85 opens to 85 mm. Its finger point is taken 9 mm from the tips of the pads, as for the Panda.
 - The position servos of the Gen3 in Menagerie have much damping (kv 100 and 50), and its joints trail their targets by 50 to 100 ms. `env/robot.py` lowers it to 20 and 10, with the same stiffness and torque limits, as the real arm follows its targets closely.
 - `env/robot.py` imports numpy only where the simulator runs, so that the tests of `check.yml`, which run without numpy, can import `env/world.py`.
-- All three tables have the same outcomes in every condition. The UR5e is about 4 s slower per shift than the Panda and the Gen3, from its carrying pose. No time factor. Recordings and videos of the three robots are tag `v2` of the dataset; tag `v1` holds those of the Panda alone, from the code before the move to `env/robot.py`.
+- All three tables have the same outcomes in every condition. The UR5e is about 4 s slower per shift than the Panda and the Gen3, from its carrying pose. The winning plan also completed the new seeds 100 to 115 with each robot. No time factor. Recordings and videos of the three robots are tag `v2` of the dataset; tag `v1` holds those of the Panda alone, from the code before the move to `env/robot.py`.
