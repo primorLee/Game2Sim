@@ -1,0 +1,282 @@
+"""Records 20 Hz trials to jsonl.gz and renders 720p PiP videos plus 24-frame contact sheets.
+
+Run from the task folder:
+    MUJOCO_GL=osmesa python capture.py lure_and_steal 0 --record results/games/win-0.jsonl.gz \
+        --video results/media/win.mp4 --sheet /path/to/sheet.png
+"""
+
+import argparse
+import gzip
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import List, Optional, Tuple
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+TASK_DIR = Path(__file__).resolve().parent
+if str(TASK_DIR) not in sys.path:
+    sys.path.insert(0, str(TASK_DIR))
+
+from env.world import GardenWorld  # noqa: E402
+from policies import plans  # noqa: E402
+
+
+def _load_font(size: int):
+    for candidate in (
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    ):
+        if Path(candidate).is_file():
+            return ImageFont.truetype(candidate, size)
+    return ImageFont.load_default()
+
+
+def _compose_frame(
+    main_rgb: np.ndarray,
+    head_rgb: np.ndarray,
+    plan_label: str,
+    seed: int,
+    world: GardenWorld,
+    speed_x: int,
+    font_lg,
+    font_sm,
+) -> np.ndarray:
+    img = Image.fromarray(main_rgb)
+    draw = ImageDraw.Draw(img, "RGBA")
+
+    # Top HUD bar
+    draw.rectangle([0, 0, 1280, 44], fill=(20, 24, 20, 224))
+    limit = world.game.number["time_limit"]
+    gate_str = "OPEN" if world.game.gate_opened else "SHUT"
+    fsm_state = world.gardener_fsm.state.upper()
+    if world.gardener_fsm.state == "distracted":
+        gard_str = f"LURED ({world.gardener_fsm.remaining_s():.0f}s)"
+    else:
+        gard_str = fsm_state
+
+    if world.game.completed:
+        status = "COMPLETED"
+        badge_color = (46, 160, 67, 255)
+    elif world.game.timed_out:
+        status = "TIMEOUT"
+        badge_color = (210, 64, 52, 255)
+    elif world.game.over:
+        status = "SPOTTED"
+        badge_color = (210, 64, 52, 255)
+    else:
+        status = "RUNNING"
+        badge_color = (58, 120, 200, 255)
+
+    left_s = max(0.0, limit - world.game.seconds)
+    hud_left = (
+        f"Plan: {plan_label}   Score: {world.game.score}/5   "
+        f"Goal: {world.game.benchmark_score:.0f}/100   "
+        f"Gate: {gate_str}   "
+        f"Gardener: {gard_str}   "
+        f"Time left: {left_s:5.1f}s   "
+        f"{speed_x}x"
+    )
+    draw.text((14, 12), hud_left, fill=(246, 244, 238, 255), font=font_lg)
+
+    draw.rounded_rectangle([1120, 8, 1266, 36], radius=6, fill=badge_color)
+    draw.text((1138, 13), status, fill=(255, 255, 255, 255), font=font_sm)
+
+    # Bottom status bar
+    draw.rectangle([0, 686, 1280, 720], fill=(20, 24, 20, 212))
+    delivered_list = ", ".join(sorted(world.game.delivered)) or "none"
+    tainted_list = ", ".join(sorted(world.game.tainted)) or "none"
+    notice_str = "OFF" if "gardener_notice" in world.game.off else "ON"
+    footer = (
+        f"On blanket: {delivered_list}    |    "
+        f"Over hedge: {tainted_list}    |    "
+        f"Notice: {notice_str}    |    "
+        f"Action: {world.active_action}"
+    )
+    draw.text((14, 694), footer, fill=(232, 230, 224, 255), font=font_sm)
+
+    # Robot head camera PiP inset in top-right
+    pip_w, pip_h = 288, 216
+    pip = Image.fromarray(head_rgb).resize((pip_w, pip_h), Image.BILINEAR)
+    px0, py0 = 1280 - pip_w - 16, 56
+    draw.rectangle([px0 - 3, py0 - 3, px0 + pip_w + 3, py0 + pip_h + 3], fill=(242, 240, 235, 240))
+    img.paste(pip, (px0, py0))
+    draw.rectangle([px0, py0, px0 + 118, py0 + 22], fill=(20, 24, 20, 200))
+    draw.text((px0 + 8, py0 + 4), "Robot camera", fill=(245, 245, 245, 255), font=font_sm)
+
+    return np.asarray(img, dtype=np.uint8)
+
+
+def _save_contact_sheet(frames: List[np.ndarray], path: Path, cols: int = 6, rows: int = 4) -> None:
+    if not frames:
+        return
+    total = cols * rows
+    idxs = np.linspace(0, len(frames) - 1, total).round().astype(int)
+    tw, th = 320, 180
+    sheet = Image.new("RGB", (cols * tw, rows * th), (18, 18, 20))
+    for k, idx in enumerate(idxs):
+        tile = Image.fromarray(frames[int(idx)]).resize((tw, th), Image.BILINEAR)
+        sheet.paste(tile, ((k % cols) * tw, (k // cols) * th))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(path)
+
+
+def capture(
+    plan_name: str,
+    seed: int,
+    rules_off: Tuple[str, ...] = (),
+    record_path: Optional[Path] = None,
+    video_path: Optional[Path] = None,
+    sheet_path: Optional[Path] = None,
+    plan_label: Optional[str] = None,
+    fast_speed: int = 4,
+    fps: int = 20,
+) -> dict:
+    label = plan_label or plan_name
+    records: List[dict] = []
+    sheet_frames: List[np.ndarray] = []
+
+    font_lg = _load_font(17)
+    font_sm = _load_font(14)
+
+    ffmpeg_proc = None
+    if video_path is not None:
+        video_path.parent.mkdir(parents=True, exist_ok=True)
+        ffmpeg_proc = subprocess.Popen(
+            [
+                "ffmpeg", "-y", "-loglevel", "error",
+                "-f", "rawvideo", "-vcodec", "rawvideo",
+                "-s", "1280x720", "-pix_fmt", "rgb24", "-r", str(fps),
+                "-i", "-",
+                "-c:v", "libx264", "-crf", "26", "-preset", "medium",
+                "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                str(video_path),
+            ],
+            stdin=subprocess.PIPE,
+        )
+
+    event_times: List[float] = []
+    frame_idx = 0
+    step_count = 0
+
+    world = GardenWorld(seed=seed, rules_off=rules_off, recorder=None)
+    r_main = None
+    r_head = None
+    if ffmpeg_proc is not None or sheet_path is not None:
+        import mujoco
+        r_main = mujoco.Renderer(world.model, 720, 1280)
+        r_head = mujoco.Renderer(world.model, 240, 320)
+
+    def render_pair(w: GardenWorld) -> Tuple[np.ndarray, np.ndarray]:
+        r_main.update_scene(w.data, camera="overview_cam")
+        main_img = r_main.render().copy()
+        r_head.update_scene(w.data, camera="head_camera")
+        head_img = r_head.render().copy()
+        return main_img, head_img
+
+    def on_record(w: GardenWorld) -> None:
+        nonlocal frame_idx, step_count
+        snap = w.snapshot_20hz()
+        if record_path is not None:
+            records.append(snap)
+        if r_main is None:
+            return
+        key_action = w.active_action.startswith(("open_gate", "press_faucet"))
+        if w.game.events and w.game.events[-1]["t"] > (event_times[-1] if event_times else -1.0):
+            event_times.append(w.game.events[-1]["t"])
+        slow = key_action or any(abs(w.game.seconds - t_ev) <= 0.8 for t_ev in event_times[-3:])
+        speed_x = 1 if slow else fast_speed
+        step_count += 1
+        if (step_count - 1) % speed_x != 0 and not w.game.over:
+            return
+        main, head = render_pair(w)
+        comp = _compose_frame(main, head, label, seed, w, speed_x, font_lg, font_sm)
+        if ffmpeg_proc is not None and ffmpeg_proc.stdin is not None:
+            ffmpeg_proc.stdin.write(comp.tobytes())
+        if sheet_path is not None:
+            sheet_frames.append(np.asarray(Image.fromarray(comp).resize((320, 180), Image.BILINEAR)))
+        frame_idx += 1
+
+    world.recorder = on_record
+    try:
+        on_record(world)
+        moves = getattr(plans, plan_name)(world)
+        finished = False
+        while not world.game.over and world.game.seconds < max(360.0, world.game.number['time_limit'] + 60.0):
+            if not finished:
+                try:
+                    next(moves)
+                except StopIteration:
+                    finished = True
+            if finished and not world.game.over:
+                world.active_action = "idle"
+                world.step_idle()
+        if r_main is not None:
+            main, head = render_pair(world)
+            comp = _compose_frame(main, head, label, seed, world, 1, font_lg, font_sm)
+            if ffmpeg_proc is not None and ffmpeg_proc.stdin is not None:
+                for _ in range(fps):
+                    ffmpeg_proc.stdin.write(comp.tobytes())
+            if sheet_path is not None:
+                sheet_frames.append(np.asarray(Image.fromarray(comp).resize((320, 180), Image.BILINEAR)))
+        result = {
+            "completed": world.game.completed,
+            "timed_out": world.game.timed_out,
+            "seconds": round(world.game.seconds, 3),
+            "source_score": world.game.score,
+            "benchmark_score": world.game.benchmark_score,
+            "events": world.game.events,
+            "records": len(records),
+            "video_frames": frame_idx,
+        }
+    finally:
+        if r_main is not None:
+            r_main.close()
+        if r_head is not None:
+            r_head.close()
+        world.close()
+        if ffmpeg_proc is not None:
+            if ffmpeg_proc.stdin is not None:
+                ffmpeg_proc.stdin.close()
+            ffmpeg_proc.wait()
+
+    if record_path is not None:
+        record_path.parent.mkdir(parents=True, exist_ok=True)
+        with gzip.open(record_path, "wt", encoding="utf-8") as fh:
+            for row in records:
+                fh.write(json.dumps(row) + "\n")
+    if sheet_path is not None:
+        _save_contact_sheet(sheet_frames, sheet_path)
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plan")
+    parser.add_argument("seed", type=int)
+    parser.add_argument("--off", action="append", default=[])
+    parser.add_argument("--record", type=Path)
+    parser.add_argument("--video", type=Path)
+    parser.add_argument("--sheet", type=Path)
+    parser.add_argument("--label")
+    parser.add_argument("--speed", type=int, default=4)
+    args = parser.parse_args()
+
+    out = capture(
+        args.plan,
+        args.seed,
+        rules_off=tuple(args.off),
+        record_path=args.record,
+        video_path=args.video,
+        sheet_path=args.sheet,
+        plan_label=args.label,
+        fast_speed=args.speed,
+    )
+    print(json.dumps({k: v for k, v in out.items() if k != "events"}, indent=2))
+    print("last event:", out["events"][-1]["event"] if out["events"] else "none")
+
+
+if __name__ == "__main__":
+    main()
