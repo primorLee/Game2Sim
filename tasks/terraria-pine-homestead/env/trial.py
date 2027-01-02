@@ -158,7 +158,13 @@ class Trial:
         go(s,.236+h,duration=.86)
         go(duration=.2)
         self.drive(0.,k,True)
-        go(r,.236+h,duration=2.45 if k=='bench' and s[0]<.25 else 1.29)
+        swing = 1.29
+        if k == 'bench' and s[0] < .25:
+            # Allow more time to settle after clearing the tall door in
+            # an adjacent rack slot. A skewed foot can catch the floor seam.
+            close_door = np.linalg.norm(np.subtract(g.layout['door'][:2], s)) < .15
+            swing = 2.8 if close_door else 2.45
+        go(r,.236+h,duration=swing)
         go(duration=.25)
         go(r,b.goal[2]+h+.048,duration=.66)
         go(r,b.goal[2]+h+.003,duration=.44)
