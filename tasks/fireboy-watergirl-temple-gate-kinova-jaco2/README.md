@@ -398,11 +398,18 @@ swapping and recovering the first pair.
 
 ## Work record
 
-Proposal author `xsb2lyang` defined the cooperative comparison. The
-[original Temple Gate task](../fireboy-watergirl-temple-gate/) at `49cf127`
-provided the six-room simulation, base, rules and evaluation protocol.
-The task brief selected the two Jaco2s. Codex inspected the USD, adapted
-the kinematics, grippers, controls, cameras and tests, ran the simulations
-and assembled the [experimental record](NOTES.md). Game2Sim's Arctic Station
-informed the mobile base, rendering and HTTP workflow. Human engineering
-time was not logged. Independent review remains separate.
+**Author:** Shangbin Xie (`@xsb2lyang`) — task proposal, level & rule
+adaptation, three-robot benchmark design (selecting Kinova Jaco2
+J2N7S300 as the three-finger robot model), physical/visual inspection,
+and final verification of all code, videos, and evidence released under
+Apache-2.0.
+
+**AI assistance (verified by Shangbin Xie):** Gemini assisted with
+architecture, rule compliance audits, and release orchestration; Codex
+inspected the official Kinova USD, adapted kinematics, three-finger
+controls, cameras, and tests, ran all simulations, and assembled the
+[experimental record](NOTES.md). The [original Temple Gate task](../fireboy-watergirl-temple-gate/)
+at `49cf127` provided the six-chamber scene, rules, and evaluation
+protocol; Game2Sim's Arctic Station informed the wheeled base, rendering,
+and HTTP workflow. Human engineering time was not logged. Independent
+review remains separate.

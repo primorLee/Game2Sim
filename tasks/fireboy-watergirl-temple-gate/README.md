@@ -20,19 +20,24 @@ The **cooperation** task `fireboy-watergirl-temple-gate` adapts the spring
 switches, lever and elemental roles of *Fireboy and Watergirl* to an
 original hydraulic temple.
 [Proposal 31](https://github.com/primorLee/Game2Sim/issues/31) motivates
-the paired experiment. The [two plans](policies/plans.py) differ in one
-decision — whether to delay the first departure until the partner has
-reached the return plate. Both use the same five kinds of action.
+the paired experiment. This is the parallel-gripper reference model;
+sibling folders run the exact same six chambers, rules, and layouts with
+two [Kinova Jaco2 J2N7S300 three-finger robots](../fireboy-watergirl-temple-gate-kinova-jaco2/)
+and two [KUKA LBR iiwa + 16-DoF Wonik Allegro dexterous-hand robots](../fireboy-watergirl-temple-gate-kuka-allegro/).
+The [two plans](policies/plans.py) differ in one decision — whether to
+delay the first departure until the partner has reached the return plate.
+Both use **four physical action kinds** outside grasp and place.
 
 | Action | Evidence in the simulation |
 |---|---|
 | Drive | Separate wheel contacts, obstructed motion, guarded grates and two simultaneous exit poses |
 | Press and hold | Two independent 35 N spring decks with overlapping loads at Gate A |
-| Grasp, carry and deposit | Six friction grips from separate plinths to numbered stone and brass trays |
-| Pull | Finger contact rotates the hinged lever from −45° through the +45° detent to open B |
-| Push | A bumper pushes the 7 kg crate up the approach onto a scale which must stay loaded to hold C |
+| Pull lever | Finger contact rotates the hinged lever from −45° through the +45° detent to open B |
+| Push crate | A bumper pushes the 7 kg crate up the approach onto a scale which must stay loaded to hold C |
 
-**A lift alone earns nothing.** Each crystal must travel in the corresponding
+**Six crystal deliveries** add a separate friction manipulation requirement
+(not counted in the four action kinds above). **A lift alone earns nothing.**
+Each crystal must travel in the corresponding
 Franka Hand, be released inside its own basin and rest under gravity for
 0.25 s. A bed contact sensor distinguishes a supported crystal from a
 crystal suspended in the fingers. Displacement revokes credit. Completion
@@ -322,9 +327,15 @@ swap, retrieve and return the first pair to challenge the scoring rules.
 
 ## Work record
 
-Proposal author `xsb2lyang` defined the cooperative comparison. The task
-brief supplied the robot choice, evaluation goals and visual requirements.
-Game2Sim's Arctic Station informed the actuation, rendering and HTTP
-workflow. Codex implemented the adaptation, ran the simulations, inspected
-the imagery and assembled the [experimental record](NOTES.md). Human
-engineering time was not logged. Independent review remains separate.
+**Author:** Shangbin Xie (`@xsb2lyang`) — task proposal, level & rule
+adaptation, three-robot benchmark design (Franka Panda, Kinova Jaco2,
+and KUKA LBR iiwa + Allegro Hand), physical/visual inspection, and final
+verification of all code, videos, and evidence released under Apache-2.0.
+
+**AI assistance (verified by Shangbin Xie):** Gemini assisted with
+architecture, rule compliance audits, and release orchestration; Codex
+implemented the Isaac Sim / Isaac Lab environment, controllers, test
+suite, RTX renders, and [experimental record](NOTES.md). Game2Sim's
+Arctic Station informed the wheeled lifting base, rendering, and HTTP
+workflow. Human engineering time was not logged. Independent review
+remains separate.

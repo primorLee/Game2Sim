@@ -81,16 +81,23 @@ consequence while preserving physical geometry and available actions.
 
 ## Kept, changed, left out
 
-The game comparison below counts six groups of mechanics. The robot
-comparison uses the same **6 chambers** in the same **24.8 × 11.6 × 3.8 m**
+The table counts **10 lines** of game mechanics (**3 kept, 3 changed, 4 left out**).
+The robot comparison uses the same **6 chambers** in the same **24.8 × 11.6 × 3.8 m**
 shell as [the first model](../fireboy-watergirl-temple-gate/RULES.md).
 No passage, switch, object, asset placement or scoring threshold moved.
 
-| From the game | Groups | What is in this task |
-|---|---:|---|
-| Kept | 2 | Two fixed elemental roles with two exits. Two momentary buttons, one persistent lever and three gates. |
-| Changed | 3 | Five liquid crossings become four elemental grates plus one toxic sump. Six diamonds become six persistent, friction-carried crystals with six matching trays. One block becomes a 7 kg crate and one live scale. |
-| Left out | 1 | Platforming and progression. No jumping, moving platforms, level selection or rank letters. |
+| Decision | Count | Interpretation |
+|---|---|---|
+| Kept | 2 roles | Fire and Water have fixed elemental permissions. |
+| Kept | 2 exits | Both airlocks must be occupied simultaneously. |
+| Kept | 2 momentary switches and 1 latching lever | Gate A follows the two spring decks. Gate B follows the hinged roller. |
+| Changed | 5 hazard regions | Two lava grates, two flooded grates and one toxic sump support the wheels. Footprint overlap triggers the hazard. |
+| Changed | 6 diamonds and 6 basins | Three rubies and three sapphires must travel as physical loads to numbered destinations. |
+| Changed | 1 block and 1 scale | Push a 7 kg crate up a shallow approach. Its continuing weight holds Gate C open. |
+| Left out | 0 jumps | The wheeled platforms stay on the floor. |
+| Left out | 0 moving platforms | Actuated gates move independently of the robots. |
+| Left out | 0 additional levels | The six chambers form a single connected level. |
+| Left out | 0 rank letters | Report elapsed seconds, game points and milestones. |
 
 The two J2N7S300s replace both arms and both hands together. The same
 0.50 m mobile bases and 0.30 m columns drive the same route. One grasp

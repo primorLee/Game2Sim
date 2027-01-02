@@ -347,10 +347,16 @@ recorded images.
 
 ## Work record
 
-Proposal author `xsb2lyang` defined the cooperative comparison. The
-task brief specified the cross-type robot, fixed scene and release
-requirements. This variant retains the original Temple Gate layout,
-rules and policy decision. Game2Sim's Arctic Station informed the
-mobile base, rendering and HTTP interface. Codex implemented the
-Allegro adaptation and prepared the [experimental record](NOTES.md).
+**Author:** Shangbin Xie (`@xsb2lyang`) — task proposal, level & rule
+adaptation, cross-type three-robot benchmark design (selecting KUKA LBR
+iiwa + 16-DoF Wonik Allegro Hand as the dexterous-hand model),
+physical/visual inspection, and final verification of all code, videos,
+and evidence released under Apache-2.0.
+
+**AI assistance (verified by Shangbin Xie):** Gemini assisted with
+architecture, rule compliance audits, and release orchestration; Codex
+implemented the KUKA + Allegro adaptation, ran all simulations, and
+prepared the [experimental record](NOTES.md). This variant retains the
+original Temple Gate layout, rules, and policy decision; Game2Sim's
+Arctic Station informed the wheeled base, rendering, and HTTP interface.
 Human engineering time was not logged. Independent review remains separate.

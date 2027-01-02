@@ -81,21 +81,28 @@ consequence while preserving physical geometry and available actions.
 
 ## Kept, changed, left out
 
-| Mechanic | Decision | Interpretation |
+The table counts **10 lines** of game mechanics (**3 kept, 3 changed, 4 left out**). The second column gives the physical counts in this task.
+
+| Decision | Count | Interpretation |
 |---|---|---|
-| Fixed elemental roles and paired finish | Kept | Two independent chassis answer to a team policy. Both must occupy their own exit. |
-| Buttons, lever and gates | Kept | Spring travel, hinge rotation, gate position and crossings are measured separately. |
-| Elemental liquids | Changed | Load-bearing grates cover the recesses. Hazard effects use footprint intersection. |
-| Diamonds | Changed | Six persistent specimens travel between separate stations under gravity and friction. |
-| Movable block | Changed | Bumper contact pushes a heavy crate up a shallow approach onto a live weighbridge. |
-| Jumping, moving platforms, multiple levels and rank letters | Left out | The experiment isolates planar navigation, hand contact and mutual gate access. |
+| Kept | 2 roles | Fire and Water have fixed elemental permissions. |
+| Kept | 2 exits | Both airlocks must be occupied simultaneously. |
+| Kept | 2 momentary switches and 1 latching lever | Gate A follows the two spring decks. Gate B follows the hinged roller. |
+| Changed | 5 hazard regions | Two lava grates, two flooded grates and one toxic sump support the wheels. Footprint overlap triggers the hazard. |
+| Changed | 6 diamonds and 6 basins | Three rubies and three sapphires must travel as physical loads to numbered destinations. |
+| Changed | 1 block and 1 scale | Push a 7 kg crate up a shallow approach. Its continuing weight holds Gate C open. |
+| Left out | 0 jumps | The wheeled platforms stay on the floor. |
+| Left out | 0 moving platforms | Actuated gates move independently of the robots. |
+| Left out | 0 additional levels | The six chambers form a single connected level. |
+| Left out | 0 rank letters | Report elapsed seconds, game points and milestones. |
 
 ## Scoring, start, and end
 
 After 0.50 s of passive settling the clock starts at zero. Both hands
 are empty, gates closed, crystals on plinths and crate off the scale. The
-team uses five action kinds — driving, pressing and holding, grasping and
-placing, pulling, and pushing. `source_score` is a proposal proxy worth
+four physical action kinds outside grasp and place are drive, press &
+hold, pull lever, and push crate (in addition to six friction crystal
+deliveries). `source_score` is a proposal proxy worth
 one point per resting crystal and two for finishing together (0–8).
 `benchmark_score` is `100 × milestones / 13`, rounded to six decimals.
 The following groups can overlap in time.
