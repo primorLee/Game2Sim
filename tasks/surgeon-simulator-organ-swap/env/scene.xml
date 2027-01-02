@@ -1,0 +1,223 @@
+<mujoco model="surgeon_bench">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="8" iterations="80" gravity="0 0 -9.81"/>
+  <visual>
+    <global offwidth="1920" offheight="1080" fovy="45"/>
+    <quality shadowsize="4096" offsamples="8"/>
+    <map stiffness="0.15" shadowclip="1.5" haze="0.08"/>
+    <headlight ambient="0.30 0.31 0.32" diffuse="0.36 0.36 0.35" specular="0.10 0.10 0.10"/>
+    <rgba haze="0.12 0.17 0.19 1"/>
+  </visual>
+  <asset>
+    <texture name="tex_floor" type="2d" file="assets/generated/floor_tiles.png"/>
+    <texture name="tex_wall" type="2d" file="assets/generated/wall_tiles.png"/>
+    <texture name="tex_steel" type="2d" file="assets/generated/brushed_steel.png"/>
+    <texture name="tex_teal" type="2d" file="assets/generated/teal_paint.png"/>
+    <material name="floor_tex" texture="tex_floor" texrepeat="2.2 2.2" texuniform="false" specular="0.18" shininess="0.35"/>
+    <material name="wall_tex" texture="tex_wall" texrepeat="2.4 1.55" texuniform="false" specular="0.25" shininess="0.55"/>
+    <material name="steel" texture="tex_steel" texrepeat="1.4 1.4" texuniform="false" specular="0.65" shininess="0.78" reflectance="0.12"/>
+    <material name="steel_dark" rgba="0.11 0.15 0.17 1" specular="0.55" shininess="0.72" reflectance="0.08"/>
+    <material name="teal" texture="tex_teal" texrepeat="1.3 1.3" texuniform="false" specular="0.32" shininess="0.5"/>
+    <material name="cabinet_dark" rgba="0.055 0.085 0.095 1" specular="0.28" shininess="0.45"/>
+    <material name="trim" rgba="0.56 0.65 0.62 1" specular="0.24" shininess="0.42"/>
+    <material name="rubber" rgba="0.025 0.035 0.038 1" specular="0.12" shininess="0.2"/>
+    <material name="drape" rgba="0.20 0.49 0.51 1" specular="0.06" shininess="0.12"/>
+    <material name="pad" rgba="0.73 0.80 0.78 1" specular="0.10" shininess="0.22"/>
+    <material name="orange" rgba="0.93 0.43 0.09 1" specular="0.30" shininess="0.45"/>
+    <material name="ivory" rgba="0.87 0.88 0.78 1" specular="0.20" shininess="0.35"/>
+    <material name="mannequin" rgba="0.52 0.70 0.67 1" specular="0.18" shininess="0.32"/>
+    <material name="cavity" rgba="0.16 0.075 0.085 1" specular="0.08" shininess="0.22"/>
+    <material name="soot" rgba="0.012 0.016 0.018 1" specular="0.12" shininess="0.30"/>
+    <material name="glass" rgba="0.42 0.72 0.78 0.34" specular="0.80" shininess="0.90" reflectance="0.28"/>
+    <material name="bottle_amber" rgba="0.56 0.25 0.05 0.72" specular="0.62" shininess="0.78" reflectance="0.12"/>
+    <material name="lcd" rgba="0.03 0.09 0.11 1" specular="0.35" shininess="0.6"/>
+    <material name="teal_glow" rgba="0.06 0.68 0.70 1" specular="0.3" shininess="0.5" emission="0.22"/>
+    <material name="amber_glow" rgba="1.0 0.49 0.09 1" specular="0.3" shininess="0.5" emission="0.28"/>
+    <material name="lamp_glow" rgba="1.0 0.96 0.86 1" emission="0.38"/>
+    <material name="dull_red" rgba="0.46 0.07 0.08 1" specular="0.14" shininess="0.3"/>
+    <material name="organ_failed_l" rgba="0.32 0.04 0.055 1" specular="0.42" shininess="0.58"/>
+    <material name="organ_failed_k" rgba="0.38 0.06 0.065 1" specular="0.42" shininess="0.58"/>
+    <material name="organ_donor_l" rgba="0.62 0.14 0.105 1" specular="0.48" shininess="0.66"/>
+    <material name="organ_donor_k" rgba="0.53 0.17 0.115 1" specular="0.48" shininess="0.66"/>
+    <material name="marker_red" rgba="0.95 0.26 0.16 1" specular="0.22" shininess="0.4"/>
+    <material name="marker_blue" rgba="0.10 0.44 0.78 1" specular="0.22" shininess="0.4"/>
+    <material name="marker_yellow" rgba="0.95 0.67 0.08 1" specular="0.22" shininess="0.4"/>
+  </asset>
+
+  <worldbody>
+    <light name="surgical_key" pos="0.15 0.45 2.55" dir="-0.15 -0.20 -1" directional="true" diffuse="0.80 0.82 0.79" specular="0.42 0.45 0.46" castshadow="true"/>
+    <light name="window_fill" pos="1.35 -0.45 1.45" dir="-0.75 0.45 -0.35" diffuse="0.30 0.37 0.39" specular="0.10 0.14 0.15" castshadow="false"/>
+    <light name="warm_rim" pos="-0.35 0.52 1.22" dir="0.77 0.05 -0.45" diffuse="0.30 0.21 0.14" specular="0.12 0.1 0.08" castshadow="false"/>
+
+    <!-- room shell -->
+    <geom name="floor" type="plane" size="5 5 .1" material="floor_tex" friction="0.95 0.02 0.001"/>
+    <geom name="wall_back" type="box" pos="0.60 0.72 1.25" size="2.0 0.06 1.25" material="wall_tex"/>
+    <geom name="wall_left" type="box" pos="-0.75 0.05 1.25" size="0.06 1.2 1.25" material="wall_tex"/>
+    <geom name="wall_right" type="box" pos="1.95 0.05 1.25" size="0.06 1.2 1.25" material="wall_tex"/>
+    <geom name="wall_trim" type="box" pos="0.60 0.648 0.82" size="2.0 0.025 0.035" material="trim"/>
+    <geom name="wall_band" type="box" pos="0.60 0.651 0.45" size="2.0 0.014 0.09" material="teal"/>
+    <geom name="skirting" type="box" pos="0.60 0.645 0.09" size="2.0 0.023 0.09" material="steel_dark"/>
+
+    <!-- theatre window -->
+    <geom name="window_recess" type="box" pos="0.57 0.648 1.50" size="0.47 0.020 0.39" material="steel_dark"/>
+    <geom name="window_glass" type="box" pos="0.57 0.622 1.50" size="0.43 0.012 0.35" material="glass" contype="0" conaffinity="0"/>
+    <geom name="win_mullion_v" type="box" pos="0.57 0.604 1.50" size="0.022 0.018 0.37" material="steel_dark"/>
+    <geom name="win_mullion_h" type="box" pos="0.57 0.604 1.50" size="0.46 0.018 0.022" material="steel_dark"/>
+    <geom name="win_sill" type="box" pos="0.57 0.575 1.085" size="0.52 0.085 0.028" material="steel"/>
+
+    <!-- procedure display on back wall -->
+    <geom name="display_bezel" type="box" pos="1.14 0.646 1.57" size="0.255 0.026 0.18" material="steel_dark"/>
+    <geom name="display_screen" type="box" pos="1.14 0.615 1.57" size="0.226 0.012 0.151" material="lcd" contype="0" conaffinity="0"/>
+    <geom name="display_bar" type="box" pos="1.14 0.599 1.68" size="0.19 0.006 0.009" material="teal_glow" contype="0" conaffinity="0"/>
+    <geom name="display_trace1" type="box" pos="1.08 0.600 1.585" size="0.102 0.005 0.004" material="teal_glow" contype="0" conaffinity="0"/>
+    <geom name="display_trace2" type="box" pos="1.19 0.600 1.50" size="0.074 0.005 0.004" material="amber_glow" contype="0" conaffinity="0"/>
+    <geom name="oh_clock_case" type="box" pos="0.24 0.648 1.84" size="0.19 0.04 0.105" material="steel_dark"/>
+    <geom name="oh_clock_face" type="box" pos="0.24 0.603 1.84" size="0.158 0.008 0.072" material="lcd"/>
+
+    <!-- overhead surgical light canopy -->
+    <geom name="light_canopy" type="box" pos="0.48 0.17 2.28" size="0.98 0.37 0.055" material="steel"/>
+    <geom name="light_teal_strip" type="box" pos="0.48 0.17 2.218" size="0.94 0.34 0.012" material="teal" contype="0"/>
+    <geom name="lamp_back" type="cylinder" pos="0.44 0.10 2.12" size="0.31 0.040" material="steel_dark" quat="1 0 0 0"/>
+    <geom name="lamp_back_ring" type="cylinder" pos="0.44 0.10 2.073" size="0.265 0.013" material="steel"/>
+    <geom name="lamp_back_glow" type="cylinder" pos="0.44 0.10 2.058" size="0.205 0.007" material="lamp_glow"/>
+    <geom name="lamp_front" type="cylinder" pos="0.86 0.11 2.10" size="0.22 0.032" material="steel_dark" quat="1 0 0 0"/>
+    <geom name="lamp_front_ring" type="cylinder" pos="0.86 0.11 2.061" size="0.18 0.010" material="steel"/>
+    <geom name="lamp_front_glow" type="cylinder" pos="0.86 0.11 2.048" size="0.132 0.006" material="lamp_glow"/>
+    <geom name="lamp_handle_back" type="sphere" pos="0.44 0.10 2.035" size="0.024" material="steel_dark"/>
+    <geom name="lamp_handle_front" type="sphere" pos="0.86 0.11 2.025" size="0.018" material="orange"/>
+
+    <!-- articulated boom: visual only, above the workspace -->
+    <geom name="boom_arm1" type="capsule" fromto="-0.08 0.55 1.98 0.13 0.29 2.27" size="0.048" material="steel"/>
+    <geom name="boom_arm2" type="capsule" fromto="0.13 0.29 2.27 0.42 0.24 2.22" size="0.040" material="steel"/>
+    <geom name="boom_joint1" type="sphere" pos="-0.08 0.55 1.98" size="0.074" material="steel_dark"/>
+    <geom name="boom_joint2" type="sphere" pos="0.13 0.29 2.27" size="0.066" material="steel_dark"/>
+
+    <!-- back wall cupboards and drawers -->
+    <geom name="cupboard_L" type="box" pos="0.00 0.54 0.445" size="0.18 0.09 0.395" material="steel"/>
+    <geom name="cupboard_M" type="box" pos="0.38 0.54 0.445" size="0.18 0.09 0.395" material="steel"/>
+    <geom name="cupboard_R" type="box" pos="0.76 0.54 0.445" size="0.18 0.09 0.395" material="steel"/>
+    <geom name="cupboard_handle_L" type="capsule" fromto="0.00 0.437 0.67 0.00 0.437 0.80" size="0.012" material="steel_dark"/>
+    <geom name="cupboard_handle_M" type="capsule" fromto="0.38 0.437 0.67 0.38 0.437 0.80" size="0.012" material="steel_dark"/>
+    <geom name="cupboard_handle_R" type="capsule" fromto="0.76 0.437 0.67 0.76 0.437 0.80" size="0.012" material="steel_dark"/>
+    <geom name="counter_backsplash" type="box" pos="0.43 0.56 0.925" size="0.49 0.026 0.045" material="steel"/>
+
+    <!-- primary stainless operating bench -->
+    <geom name="bench_top" type="box" pos="0.49 0.10 0.558" size="0.385 0.31 0.022" material="steel"/>
+    <geom name="bench_edge" type="box" pos="0.49 0.10 0.529" size="0.39 0.315 0.013" material="steel_dark"/>
+    <geom name="bench_cabinet" type="box" pos="0.49 0.105 0.321" size="0.36 0.285 0.194" material="teal"/>
+    <geom name="bench_door_L" type="box" pos="0.30 0.393 0.32" size="0.16 0.012 0.165" material="teal" contype="0" conaffinity="0"/>
+    <geom name="bench_door_R" type="box" pos="0.68 0.393 0.32" size="0.16 0.012 0.165" material="teal" contype="0" conaffinity="0"/>
+    <geom name="bench_drawer_seam" type="box" pos="0.49 0.393 0.36" size="0.35 0.013 0.006" material="cabinet_dark" contype="0" conaffinity="0"/>
+    <geom name="bench_handle_L" type="capsule" fromto="0.28 0.414 0.43 0.28 0.414 0.49" size="0.010" material="steel"/>
+    <geom name="bench_handle_R" type="capsule" fromto="0.68 0.414 0.43 0.68 0.414 0.49" size="0.010" material="steel"/>
+    <geom name="bench_plinth" type="box" pos="0.49 0.10 0.075" size="0.34 0.265 0.065" material="cabinet_dark"/>
+
+    <!-- stainless instrument shelf over right side -->
+    <geom name="shelf_board" type="box" pos="0.86 0.43 1.04" size="0.27 0.16 0.04" material="steel"/>
+    <geom name="shelf_lip" type="box" pos="0.86 0.267 1.04" size="0.27 0.012 0.047" material="steel_dark"/>
+
+    <!-- patient: training mannequin draped over a padded operating cradle -->
+    <geom name="cradle_base" type="box" pos="0.515 0.165 0.591" size="0.155 0.112 0.011" material="steel_dark"/>
+    <geom name="drape_big" type="box" pos="0.515 0.163 0.603" size="0.166 0.116 0.009" material="drape"/>
+    <geom name="torso_core" type="box" pos="0.515 0.170 0.646" size="0.123 0.088 0.041" material="mannequin"/>
+    <geom name="torso_side_L" type="sphere" pos="0.400 0.168 0.650" size="0.070 0.065 0.070" material="mannequin" contype="0" conaffinity="0"/>
+    <geom name="torso_side_R" type="sphere" pos="0.630 0.168 0.650" size="0.070 0.065 0.070" material="mannequin" contype="0" conaffinity="0"/>
+    <geom name="drape_bib" type="box" pos="0.515 0.108 0.672" size="0.122 0.012 0.024" material="drape" contype="0" conaffinity="0"/>
+    <geom name="cavity_liver" type="cylinder" pos="0.44 0.145 0.688" size="0.045 0.002" material="cavity" contype="0" conaffinity="0"/>
+    <geom name="cavity_kidney" type="cylinder" pos="0.59 0.145 0.688" size="0.036 0.002" material="cavity" contype="0" conaffinity="0"/>
+    <geom name="socket_mark_l" type="cylinder" pos="0.44 0.145 0.6884" size="0.049 0.0007" material="drape" contype="0" conaffinity="0"/>
+    <geom name="socket_mark_k" type="cylinder" pos="0.59 0.145 0.6884" size="0.039 0.0007" material="orange" contype="0" conaffinity="0"/>
+
+    <!-- cold donor tray to the right front -->
+    <geom name="donor_carrier_base" type="box" pos="0.58 -0.110 0.624" size="0.136 0.061 0.038" material="teal"/>
+    <geom name="donor_tray" type="box" pos="0.58 -0.110 0.672" size="0.142 0.067 0.006" material="steel_dark"/>
+    <geom name="donor_chiller" type="box" pos="0.58 -0.110 0.679" size="0.131 0.057 0.004" material="pad"/>
+    <geom name="donor_tray_front" type="box" pos="0.58 -0.178 0.687" size="0.142 0.006 0.017" material="orange" contype="0" conaffinity="0"/>
+    <geom name="tray_id_L" type="box" pos="0.50 -0.160 0.700" size="0.034 0.006 0.006" material="marker_red" contype="0" conaffinity="0"/>
+    <geom name="tray_id_K" type="box" pos="0.66 -0.160 0.700" size="0.034 0.006 0.006" material="marker_blue" contype="0" conaffinity="0"/>
+
+    <!-- waste receiver on the right back -->
+    <geom name="waste_base" type="cylinder" pos="0.705 0.100 0.586" size="0.066 0.006" material="dull_red"/>
+    <geom name="waste_rim_f" type="box" pos="0.705 0.034 0.603" size="0.066 0.007 0.016" material="dull_red"/>
+    <geom name="waste_rim_b" type="box" pos="0.705 0.166 0.603" size="0.066 0.007 0.016" material="dull_red"/>
+    <geom name="waste_rim_l" type="box" pos="0.639 0.100 0.603" size="0.007 0.066 0.016" material="dull_red"/>
+    <geom name="waste_rim_r" type="box" pos="0.771 0.100 0.603" size="0.007 0.066 0.016" material="dull_red"/>
+
+    <!-- surgical retractor: a self-retaining ratchet at the head of the bench -->
+    <geom name="retractor_post" type="box" pos="0.82 0.080 0.668" size="0.020 0.020 0.110" material="steel"/>
+    <geom name="retractor_foot" type="box" pos="0.82 0.080 0.587" size="0.042 0.042 0.008" material="steel_dark"/>
+    <geom name="retractor_gauge" type="box" pos="0.846 0.080 0.674" size="0.006 0.025 0.075" material="lcd" contype="0" conaffinity="0"/>
+    <geom name="gauge_tick1" type="box" pos="0.853 0.080 0.615" size="0.002 0.020 0.002" material="ivory" contype="0" conaffinity="0"/>
+    <geom name="gauge_tick2" type="box" pos="0.853 0.080 0.684" size="0.002 0.020 0.002" material="amber_glow" contype="0" conaffinity="0"/>
+    <body name="retractor_slide" pos="0.82 0.015 0.638" gravcomp="1">
+      <joint name="retractor_extension" type="slide" axis="0 0 1" range="0 0.100" damping="90" frictionloss="0.6" solreflimit="0.01 1"/>
+      <geom name="retractor_knob" type="capsule" fromto="0 0 0 0 0 0.026" size="0.010" material="orange" mass="0.045" friction="1.4 0.03 0.002"/>
+      <geom name="retractor_grip" type="box" pos="0 0 0.004" size="0.012 0.012 0.012" material="steel_dark" mass="0.01"/>
+      <geom name="retractor_needle" type="box" pos="0.018 0 0.002" size="0.015 0.003 0.003" material="steel" contype="0" conaffinity="0" mass="0.002"/>
+    </body>
+
+    <!-- wall shelves, instruments and bottles (visual storytelling; no touch shapes except bottles on shelf) -->
+    <geom name="wall_shelf2" type="box" pos="1.18 0.58 1.26" size="0.32 0.075 0.018" material="steel"/>
+    <geom name="wall_shelf2_lip" type="box" pos="1.18 0.505 1.26" size="0.32 0.012 0.023" material="steel_dark"/>
+    <geom name="bottle1" type="cylinder" pos="0.94 0.57 1.339" size="0.036 0.059" material="glass"/>
+    <geom name="bottle1_cap" type="cylinder" pos="0.94 0.57 1.406" size="0.025 0.009" material="orange"/>
+    <geom name="bottle1_band" type="cylinder" pos="0.94 0.57 1.342" size="0.0368 0.021" material="ivory" contype="0" conaffinity="0"/>
+    <geom name="bottle2" type="cylinder" pos="1.04 0.58 1.329" size="0.040 0.049" material="bottle_amber"/>
+    <geom name="bottle2_cap" type="cylinder" pos="1.04 0.58 1.387" size="0.025 0.010" material="steel_dark"/>
+    <geom name="bottle3" type="cylinder" pos="1.15 0.57 1.325" size="0.028 0.046" material="glass"/>
+    <geom name="bottle3_cap" type="cylinder" pos="1.15 0.57 1.375" size="0.023 0.010" material="teal"/>
+    <geom name="bottle4" type="box" pos="1.27 0.58 1.34" size="0.036 0.024 0.058" material="teal"/>
+    <geom name="bottle4_label" type="box" pos="1.27 0.554 1.34" size="0.027 0.002 0.034" material="ivory" contype="0" conaffinity="0"/>
+    <geom name="gauze_pack1" type="box" pos="1.37 0.58 1.302" size="0.045 0.040 0.025" material="ivory"/>
+    <geom name="gauze_stripe" type="box" pos="1.37 0.58 1.328" size="0.032 0.027 0.002" material="teal" contype="0" conaffinity="0"/>
+    <geom name="instrument_bowl" type="cylinder" pos="1.25 0.43 1.10" size="0.075 0.025" material="steel"/>
+    <geom name="instrument_bowl_in" type="cylinder" pos="1.25 0.43 1.127" size="0.060 0.002" material="steel_dark" contype="0" conaffinity="0"/>
+    <geom name="scrub_brush" type="box" pos="0.87 0.43 1.097" size="0.060 0.025 0.014" material="teal"/>
+
+    <!-- countertop accessories, behind the working area -->
+    <geom name="supplies_tray" type="box" pos="0.99 0.38 0.607" size="0.096 0.070 0.022" material="steel_dark"/>
+    <geom name="supplies_lid" type="box" pos="0.99 0.38 0.636" size="0.090 0.064 0.010" material="teal"/>
+    <geom name="supplies_handle" type="capsule" fromto="0.95 0.38 0.661 1.03 0.38 0.661" size="0.009" material="steel"/>
+    <geom name="syringe_tube" type="capsule" fromto="0.91 0.33 0.614 1.06 0.33 0.614" size="0.008" material="ivory"/>
+    <geom name="monitor_stand" type="box" pos="0.51 0.545 0.676" size="0.032 0.03 0.078" material="steel_dark"/>
+    <geom name="monitor_foot" type="box" pos="0.51 0.49 0.602" size="0.10 0.06 0.012" material="steel_dark"/>
+    <geom name="monitor_case" type="box" pos="0.51 0.528 0.84" size="0.16 0.031 0.116" material="steel_dark"/>
+    <geom name="monitor_screen" type="box" pos="0.51 0.494 0.841" size="0.14 0.008 0.092" material="lcd" contype="0" conaffinity="0"/>
+    <geom name="monitor_wave_a" type="capsule" fromto="0.40 0.484 0.86 0.46 0.484 0.86" size="0.004" material="teal_glow" contype="0" conaffinity="0"/>
+    <geom name="monitor_wave_b" type="capsule" fromto="0.47 0.484 0.86 0.49 0.484 0.89" size="0.004" material="teal_glow" contype="0" conaffinity="0"/>
+    <geom name="monitor_wave_c" type="capsule" fromto="0.50 0.484 0.89 0.51 0.484 0.84" size="0.004" material="teal_glow" contype="0" conaffinity="0"/>
+    <geom name="monitor_wave_d" type="capsule" fromto="0.52 0.484 0.84 0.54 0.484 0.86" size="0.004" material="teal_glow" contype="0" conaffinity="0"/>
+    <geom name="monitor_wave_e" type="capsule" fromto="0.55 0.484 0.86 0.62 0.484 0.86" size="0.004" material="teal_glow" contype="0" conaffinity="0"/>
+
+    <!-- articulated organ bodies: main collision cylinder plus thin visual caps for side browning -->
+    <body name="failed_liver" pos="0.44 0.145 0.700">
+      <freejoint name="failed_liver_free"/>
+      <geom name="failed_liver_col" type="cylinder" size="0.028 0.012" mass="0.060" material="organ_failed_l" friction="1.05 0.03 0.001" solimp="0.9 0.95 0.001"/>
+      <geom name="failed_liver_cap_top" type="cylinder" pos="0 0 0.011" size="0.027 0.0015" material="organ_failed_l" contype="0" conaffinity="0" mass="0"/>
+      <geom name="failed_liver_cap_bot" type="cylinder" pos="0 0 -0.011" size="0.027 0.0015" material="organ_failed_l" contype="0" conaffinity="0" mass="0"/>
+    </body>
+    <body name="failed_kidney" pos="0.59 0.145 0.700">
+      <freejoint name="failed_kidney_free"/>
+      <geom name="failed_kidney_col" type="cylinder" size="0.024 0.011" mass="0.042" material="organ_failed_k" friction="1.05 0.03 0.001" solimp="0.9 0.95 0.001"/>
+      <geom name="failed_kidney_cap_top" type="cylinder" pos="0 0 0.010" size="0.023 0.0015" material="organ_failed_k" contype="0" conaffinity="0" mass="0"/>
+      <geom name="failed_kidney_cap_bot" type="cylinder" pos="0 0 -0.010" size="0.023 0.0015" material="organ_failed_k" contype="0" conaffinity="0" mass="0"/>
+    </body>
+    <body name="donor_liver" pos="0.50 -0.110 0.704">
+      <freejoint name="donor_liver_free"/>
+      <geom name="donor_liver_col" type="cylinder" size="0.028 0.012" mass="0.060" material="organ_donor_l" friction="1.05 0.03 0.001" solimp="0.9 0.95 0.001"/>
+      <geom name="donor_liver_cap_top" type="cylinder" pos="0 0 0.011" size="0.027 0.0015" material="organ_donor_l" contype="0" conaffinity="0" mass="0"/>
+      <geom name="donor_liver_cap_bot" type="cylinder" pos="0 0 -0.011" size="0.027 0.0015" material="organ_donor_l" contype="0" conaffinity="0" mass="0"/>
+    </body>
+    <body name="donor_kidney" pos="0.66 -0.110 0.704">
+      <freejoint name="donor_kidney_free"/>
+      <geom name="donor_kidney_col" type="cylinder" size="0.024 0.011" mass="0.042" material="organ_donor_k" friction="1.05 0.03 0.001" solimp="0.9 0.95 0.001"/>
+      <geom name="donor_kidney_cap_top" type="cylinder" pos="0 0 0.010" size="0.023 0.0015" material="organ_donor_k" contype="0" conaffinity="0" mass="0"/>
+      <geom name="donor_kidney_cap_bot" type="cylinder" pos="0 0 -0.010" size="0.023 0.0015" material="organ_donor_k" contype="0" conaffinity="0" mass="0"/>
+    </body>
+  </worldbody>
+
+  <include file="assets/panda.xml"/>
+
+
+</mujoco>
+
