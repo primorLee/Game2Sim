@@ -4,11 +4,39 @@ Done by Claude Code with Claude Opus 5.6 (`claude-opus-5-6`), with the pages of 
 
 ## 1. Everything is there
 
-@ITEM1@
+The newest `main` (`85b98c5`) is merged into the branch. One line for each point of "What a task needs":
+
+| Point | What shows it |
+|---|---|
+| Level, recognized without the title, score on the screen, at least 40% | item 6 below, the top of each video |
+| Length | in `results/traces/win-0-0.jsonl`, `processed_correctly` comes 6 times. Kinds of action: driving (`go` in `env/skills.py`), pulling (`stamp_bar_open` once), pressing (`stamped` 6 times) |
+| Seeds | 16 in `task.json`, 0 to 15. New seeds 100 to 115 for the winning plan |
+| Three robots, a folder for each | Panda, UR5e, Gen3. Each has 80 rows in `results/trials.csv`: 5 conditions × 16 seeds |
+| Robots that exist | named in `env/robot.py`, files of MuJoCo Menagerie. The base is a box of the size of a Clearpath Ridgeback, and the README says so |
+| Things | item 4 below |
+| Scene and pictures | 5 pictures in `preview/` of the dataset, drawn by the renderer of MuJoCo |
+| Videos | 7: win, loss, and shortcut with the Panda, a win with the UR5e, a win with the Gen3, and one of each model. 1280 × 720, 61 to 87 s |
+| Recordings | 50 of plans: `win` for 16 seeds × 3 robots, `lose-0`, `shortcut-0`. And 2 of models |
+| A way in for a model | `agent/tools.py`, and item 5 below |
+| Large files | in the dataset `HanyueShen/papers-please-checkpoint`, tag `v4`, listed in `ASSETS.md` |
+
+Counted by this assistant from the folders, the traces, and the dataset. The trials name two commits. Between them only `env/robot.py` of the UR5e changed, and all trials of the UR5e are from the second one. The column `code` has one value for each robot, that of the code at the head. `check_task.py` says "The folder is ready for a review" for each folder, also with `--strict`. Every link of the form answered with 200. The recording `win-0` of the Panda was downloaded from the dataset and opened: 6698 frames over 334.86 s with poses, joints, contacts, score, and actions, and 30 credits at its end.
 
 ## 2. The trials repeat
 
-@ITEM2@
+The committed branch was cloned into an empty folder and set up with nothing but the commands of the README (`pip install -r env/requirements.txt`, `python env/fetch_assets.py`) in a new Python 3.12 environment. There, `run_trials.py tasks/<folder> --replay` played the seeds 0, 1, and 2 in the four conditions `win`, `lose`, `lose_rule_off`, and `shortcut` with each robot, 36 trials. All of them for 16 seeds take more than an hour. Then seeds 1 and 9 of the winning plan were played once more with each robot, each in a call of its own, 6 trials. All 42 calls said "All 1 trials came out the same": the same end, score, and events as in the table.
+
+**What differs between three seeds:**
+
+| | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| Today | 1988-07-16 | 1988-03-09 | 1988-01-29 |
+| Banned | Sulvia | Orvane | Orvane |
+| Right stamps, in the order of the entrants | A A D D D D | D A D D D D | A D A D D D |
+| Days from today to the expiry date | 215, 11, −265, 13, −11, −18 | 14, 4, −7, 962, −116, −14 | 782, 13, 300, −324, −15, −359 |
+| First passport in the tray, shift and turn | −12 mm, −10 mm, 0.11 rad | −2 mm, 5 mm, −0.08 rad | 11 mm, −3 mm, 0.13 rad |
+
+The robot has to react to the order of the stamps, which comes in 11 different forms in the 16 seeds, and to where each passport lies, which differs by up to 23 mm and 0.28 rad.
 
 ## 3. No points without the work
 
@@ -182,3 +210,4 @@ Not checked. It waits for Henry Shen, who has to watch the seven videos and look
 - Every seed has three expired passports and one or two of the banned country, so the kind of decision is the same on every seed.
 - The passport lies in the inbound tray 1 s after the last one has gone back, which is about when its entrant arrives at the window.
 - The head camera sees the desk and the work of the hand, and the heads of the entrants are above its picture.
+- MuJoCo lets things sleep that do not move, and lists no contacts for them. So the contact pairs in the recordings are those of things in motion, and a stamp at rest is not in them.
