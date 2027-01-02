@@ -54,6 +54,13 @@ python skills/game2sim/scripts/check_task.py tasks/dayz-quiet-scavenge-tidybot -
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 199.48 | 120 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 7.68 | 0 | 0 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 150.85 | 120 | 100 |
+| Shortcut | `shortcut` | 0/16 | 16 | 240 | 0 | 0 |
+| Winning plan, new seeds | `win` | 15/16 | 0 | 190.22 | 112.5 | 93.75 |
 <!-- /results -->
 
 - Videos & media: [Winning trial — Stanford TidyBot, seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v2-dayz-quiet-scavenge/win_tidybot.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/v2-dayz-quiet-scavenge/recordings_tidybot.zip) · [Robot 3 at work close-up](https://github.com/yisuanwang/Game2Sim/releases/download/v2-dayz-quiet-scavenge/robot3_work.png) · [Full v2 multi-robot release](https://github.com/yisuanwang/Game2Sim/releases/tag/v2-dayz-quiet-scavenge)
@@ -61,6 +68,7 @@ python skills/game2sim/scripts/check_task.py tasks/dayz-quiet-scavenge-tidybot -
   - Checked in simulation only: all 80 trials (64 declared across seeds `100..115` + 16 unseen `win` trials across seeds `200..215`), deterministic replay, shortcut rule-off ablation (`stash_packing_enforcement`), 220-seed layout invariant scan, and 5 s idle stability check.
   - Not tested: playing the plans inside the original *DayZ* client, training or evaluating a learned/VLM policy, or deploying onto a physical Stanford TidyBot.
 - Checks that do not pass or do not apply, and why: None — all three checks pass strictly (`--strict`).
+- Unseen-seed failure note: On held-out unseen seeds `200..215`, the winning plan completes **15/16** trials (`120.0` score) and fails on new seed **`212`** (`survivor_overrun` at `25.99 s`, score `0`): the Kinova Gen3 + Robotiq 2F-85 shelf grasp on Cottage 2's open porch takes ~`0.7 s` longer than the shared `9.8 s` central-gate crossing schedule calibrated for Panda, so the patrolling Infected spots TidyBot at `t = 20.61 s` while backing out of the porch. We leave this honestly reported rather than tuning plans to unseen seeds.
 
 ## Work record
 

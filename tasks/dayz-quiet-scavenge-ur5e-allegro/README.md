@@ -54,6 +54,13 @@ python skills/game2sim/scripts/check_task.py tasks/dayz-quiet-scavenge-ur5e-alle
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 202.76 | 120 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 7.69 | 0 | 0 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 154.14 | 120 | 100 |
+| Shortcut | `shortcut` | 0/16 | 16 | 240 | 0 | 0 |
+| Winning plan, new seeds | `win` | 16/16 | 0 | 202.51 | 120 | 100 |
 <!-- /results -->
 
 - Videos & media: [Winning trial — UR5e + Allegro, seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v2-dayz-quiet-scavenge/win_ur5e_allegro.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/v2-dayz-quiet-scavenge/recordings_ur5e_allegro.zip) · [Robot 2 at work close-up](https://github.com/yisuanwang/Game2Sim/releases/download/v2-dayz-quiet-scavenge/robot2_work.png) · [Full v2 multi-robot release](https://github.com/yisuanwang/Game2Sim/releases/tag/v2-dayz-quiet-scavenge)
