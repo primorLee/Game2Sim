@@ -10,6 +10,8 @@ Start this when one level has passed the three checks. Only the scan comes earli
 | Levels | One difficulty that no level had before. More rooms and more objects are not a new difficulty | Whether it copes with a new situation under the same rules | A new piece of scene, with its own tests |
 | Games | Goals, rules, and plans | Whether it copes with other rules | The eight steps again. Detectors, robot skills, and tools carry over |
 
+The same level can also run in a second simulator. Copy the task folder as for [another robot](robot.md#three-robots). Keep the level, the rules, the seeds, and the plans, change only the code around the simulator, and play all trials again.
+
 Go in this order. Keep the code of the robot, the detectors, and the scripts apart from the code of the level, so that the next level and the next game can use them.
 
 A further level gets a task folder of its own, such as `<game>-<part>-2`, because `task.json` holds one set of plans and one tested rule. Copy the shared code into it, so that each folder runs alone.
