@@ -52,3 +52,8 @@ Work log for `deep-rock-galactic-aquarq-extraction` (*Deep Rock Galactic* — Po
 Verified explicitly with `run_trials.py` on commit `eb0a33d`:
 - Command: `python skills/game2sim/scripts/run_trials.py tasks/deep-rock-galactic-aquarq-extraction --try hurl_aquarq_from_afar --off aquarq_thrown --seeds 100`
 - Result: `completed = True`, `source_score = 125.0 XP`, `benchmark_score = 100.0`, `247.8 s`, last event `minehead_launched` (physically hurls Aquarqs over the `0.36 m` raised collar into the hopper basin and completes when `aquarq_thrown` is disabled, proving Check 3 is a real physics guard rather than a broken plan).
+
+## Sibling dexterous robot & ten-question self-audit
+
+- **Robot 2 folder**: [`tasks/deep-rock-galactic-aquarq-extraction-ur5e-allegro/`](../deep-rock-galactic-aquarq-extraction-ur5e-allegro/) runs the identical cavern, rules, seeds (`100..115` declared + `200..215` unseen), and scoring on a wheeled **Universal Robots UR5e + Wonik Allegro 16-DOF 4-finger dexterous hand** (`{"base": "wheeled", "hand": "dexterous", "robots": 1}`).
+- **Ten-question self-audit (`skills/game2sim/references/review.md`)**: See the full paired self-audit in [`../deep-rock-galactic-aquarq-extraction-ur5e-allegro/NOTES.md`](../deep-rock-galactic-aquarq-extraction-ur5e-allegro/NOTES.md#ten-question-self-audit-skillsgame2simreferencesreviewmd) (`Level 4 of 5. Pictures 4 of 5. Close to the game: 57% (7 lines kept, 2 changed, 5 missing)`). Key open items: Robot 3 (3rd distinct robot model) is queued as a follow-up commit to PR #146, and sculpted organic meshes for the Glyphid Praetorian and cavern walls would raise Question 1 and Question 8 to yes.
