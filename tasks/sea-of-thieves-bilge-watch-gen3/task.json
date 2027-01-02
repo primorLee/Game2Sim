@@ -1,0 +1,44 @@
+{
+  "id": "sea-of-thieves-bilge-watch-gen3",
+  "game": "Sea of Thieves",
+  "part": "Save a flooded sloop by choosing when to bail and which hull breach to repair first",
+  "ability": "Time pressure",
+  "robot": {
+    "base": "wheeled",
+    "model": "Kinova Gen3 (7 DoF) on Clearpath Ridgeback with Franka Hand",
+    "hand": "gripper",
+    "robots": 1
+  },
+  "simulator": "Isaac Sim 4.5.0 / PhysX CPU TGS, 2 ms",
+  "trial": "env.trial:run",
+  "seeds": [
+    40000,
+    40001,
+    40002,
+    40003,
+    40004,
+    40005,
+    40006,
+    40007,
+    40008,
+    40009,
+    40010,
+    40011,
+    40012,
+    40013,
+    40014,
+    40015
+  ],
+  "plans": {
+    "win": "win",
+    "lose": "lose",
+    "shortcut": "shortcut"
+  },
+  "tested_rule": "inflow",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "body_push",
+    "off_deck"
+  ],
+  "on_github": null
+}

@@ -1,0 +1,18 @@
+{"t": 0.0, "event": "reset", "x": -0.00396, "y": -3e-05, "water": 30.0, "points": 0, "seed": 40010, "dt_s": 0.002, "invert": false, "disabled": []}
+{"t": 0.08, "event": "filled", "x": -0.00078, "y": 0.00041, "water": 30.0432, "points": 0, "batch": 1, "ids": [0, 1, 2, 3, 4, 5, 6, 7, 8]}
+{"t": 8.628, "event": "contact", "x": 0.84929, "y": 1.7251, "water": 34.65912, "points": 0, "station": "pail"}
+{"t": 9.046, "event": "tipped", "x": 1.04723, "y": 1.72429, "water": 34.88484, "points": 0, "batch": 1, "degrees": 60.18566, "impulse_Ns": [1.856185, 1.288917, 0.0, 0.0, 0.0], "hand_ms": 388, "loaded": 55.962964, "same_tick": 55.012185, "peak": 60.18566}
+{"t": 9.564, "event": "outboard", "x": 1.21388, "y": 1.73243, "water": 32.16456, "points": 3, "ids": [6, 7, 8], "removed": 3.0, "batch": 1}
+{"t": 9.612, "event": "outboard", "x": 1.21264, "y": 1.73218, "water": 31.19048, "points": 4, "ids": [4], "removed": 1.0, "batch": 1}
+{"t": 9.618, "event": "outboard", "x": 1.21218, "y": 1.73214, "water": 30.19372, "points": 5, "ids": [3], "removed": 1.0, "batch": 1}
+{"t": 9.62, "event": "outboard", "x": 1.21201, "y": 1.73213, "water": 29.1948, "points": 6, "ids": [5], "removed": 1.0, "batch": 1}
+{"t": 9.712, "event": "outboard", "x": 1.19101, "y": 1.73145, "water": 28.24448, "points": 7, "ids": [1], "removed": 1.0, "batch": 1}
+{"t": 9.716, "event": "outboard", "x": 1.18986, "y": 1.73133, "water": 26.24664, "points": 10, "ids": [0, 2], "removed": 2.0, "batch": 1}
+{"t": 11.156, "event": "bail", "x": 0.62602, "y": 1.72759, "water": 27.02424, "points": 10, "batch": 1, "retained": 9}
+{"t": 11.156, "event": "feed", "x": 0.62602, "y": 1.72759, "water": 27.02424, "points": 10, "drawer": 1}
+{"t": 11.156, "event": "released", "x": 0.62602, "y": 1.72759, "water": 27.02424, "points": 10, "station": "pail", "back_m": 0.58786, "actors": ["left_hand_index_0_link", "left_hand_index_1_link", "left_hand_middle_0_link", "left_hand_middle_1_link", "right_hand_index_0_link", "right_hand_index_1_link", "right_hand_middle_0_link", "right_hand_middle_1_link"], "impulse_Ns": [10.0895, 8.799219, 0.0, 0.0, 0.0], "hand_ms": 1230, "loaded": 90.8248, "same_tick": 89.984561, "peak": 103.00935}
+{"t": 11.6, "event": "filled", "x": 0.45925, "y": 1.72246, "water": 27.264, "points": 10, "batch": 2, "ids": [9, 10, 11, 12, 13, 14, 15, 16, 17]}
+{"t": 19.492, "event": "contact", "x": 0.95566, "y": 2.96363, "water": 31.52568, "points": 10, "station": "far"}
+{"t": 19.854, "event": "sealed", "x": 1.11512, "y": 2.95268, "water": 31.72116, "points": 30, "station": "far", "mm": 125.9998, "held_ms": 240, "impulse_Ns": [4.152218, 3.707553, 0.0, 0.0, 0.0], "hand_ms": 364, "loaded": 0.126, "same_tick": 0.126, "peak": 0.126}
+{"t": 23.014, "event": "released", "x": 0.63034, "y": 2.97273, "water": 33.23796, "points": 30, "station": "far", "back_m": 0.48846, "actors": ["left_hand_index_0_link", "left_hand_index_1_link", "left_hand_middle_0_link", "left_hand_middle_1_link", "right_hand_index_0_link", "right_hand_index_1_link", "right_hand_middle_0_link", "right_hand_middle_1_link"], "impulse_Ns": [22.971736, 20.559616, 0.0, 0.0, 0.0], "hand_ms": 2232, "loaded": 0.106131, "same_tick": 0.106284, "peak": 0.126}
+{"t": 28.77, "event": "sank", "x": 0.55703, "y": 2.1733, "water": 36.00084, "points": 30}
