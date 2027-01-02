@@ -36,6 +36,9 @@ def build(seed, plan="interactive", rules_off=(), record=True):
                 self.rec.sample(self, "reset")
 
         def delivery_offset(self):
+            # An empty gripper has no carried-object drift to correct.
+            if self.held != "B":
+                return 0.0, 0.0
             x, y = self.d.xpos[self.detector.idx, :2]
             return tuple(
                 max(-0.032, min(0.032, target - actual))

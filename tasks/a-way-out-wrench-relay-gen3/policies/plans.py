@@ -50,7 +50,7 @@ def relay(robot, gate=False, drop=False, wrong_cell=False, skip_check=False):
         robot.move(0, (-GRIP, y, 0.235), 0.85, "withdraw")
         robot.move(0, (-0.28, 0, 0.228), 1.2, "clear wall")
         robot.move(1, (GRIP, y, 0.236), 1.25, "reach across")
-        robot.move(1, (GRIP, y, 0.087), 0.9, "align")
+        robot.move(1, (GRIP, y, 0.083), 0.9, "align")
         robot.wait(0.35)
         robot.move(1, None, 0.6, "receive", 0)
         robot.move(1, (GRIP, y, h), 0.8, "lift from sill")
