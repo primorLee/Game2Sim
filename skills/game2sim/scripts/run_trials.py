@@ -146,6 +146,8 @@ def main():
         parser.error("--off needs --try. The runs for the table switch the tested rule off by themselves, as the condition lose_rule_off")
     if asked.endings and not asked.replay:
         parser.error("--endings needs --replay")
+    if asked.repeats is not None and asked.repeats < 1:
+        parser.error("--repeats must be at least 1")
 
     del sys.argv[1:]  # a scene with a parser of its own, as in the examples of Isaac Lab, would stumble over them
     trials.write_any_letter()
