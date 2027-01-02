@@ -246,14 +246,15 @@ def dress(root, bus):
     a.mat("porcelain", "ebe5cf", 0.32)
     a.mat("opal", "e0e8df", 0.54, 0.6)
     a.mat("hot", "ffd67b", 0.14, 0.2, emission="1")
+    a.mat("closed", "76ff9d", emission=".9")
     camp(a)
     hardware(a, bus)
     a.camera("player", (1.27, -0.261, 0.830), (0.247, 0.025, 0.105), 48)
-    a.camera("scene", (1.61, -0.75, 0.92), (0.171, 0.048, 0.147), 43)
+    a.camera("scene", (1.80, -0.86, 1.08), (0.145, 0.048, 0.315), 47)
     a.camera("parts", (0.88, 0.012, 0.395), (0.395, 0.151, 0.016), 44)
     a.camera("robot", (0.608, -0.035, 1.102), (0.352, 0.025, 0.0), 42, (-1, 0, 0))
     a.camera("action", (1.01, -0.689, 0.406), (0.385, -0.063, 0.084), 43)
-    a.light("sun", (1.9, 1.6, 3.0), (0, 0, 0), (0.68, 0.60, 0.46), (0.36, 0.39, 0.40), True, True)
+    a.light("sun", (1.9, 1.6, 3.0), (0, 0, 0), (0.43, 0.37, 0.295), (0.27, 0.31, 0.34), True, True)
     a.light("sky", (-2.0, -1.0, 2.0), (0, 0, 0), (0.32, 0.39, 0.45), sun=True)
     for i, (_, y) in enumerate(SOCKETS):
         a.light(
@@ -265,13 +266,48 @@ def dress(root, bus):
             cutoff="85",
             exponent="1",
         )
+    from env.controls import trim
+
+    trim(a)
+    # The rail carries a two-pin bridge. Its socket is part of the fixed run.
+    for dy in [-0.011, 0.011]:
+        y = -0.161 + dy
+        a.line((0.54, y, 0.016), (0.54, y, 0.005), 0.004, "brass")
+        a.line((0.541, y, 0.016), (0.55, y, 0.016), 0.003, "brass")
+        a.line((0.541, 0.091 + dy, 0.005), (0.603, 0.091 + dy, 0.005), 0.003, "rubber")
+    a.cable(
+        [(0.65, -0.161, 0.01), (0.677, -0.161, 0.006), (0.677, 0.093, 0.006), (0.641, 0.093, 0.01)],
+        0.004,
+        "rubber",
+    )
+    for j, c in enumerate((0.591, 0.602)):
+        y = (-0.194, 0.058)[j]
+        a.cyl((c, y, 0.012), 0.009, 0.003, "rubber")
+        a.cyl((c, y, 0.016), 0.0065, 0.0015, "brass", name="live" + str(j))
+    for i in (-1, 1):
+        a.line(
+            (0.61 + i * 0.003, 0.06, 0.016), (0.61 + i * 0.003, 0.068, 0.016), 0.0008, "porcelain"
+        )
+    # Older weathered timber catches light from the clearing.
+    a.light(
+        "clearing",
+        (0.75, -0.5, 1.4),
+        (0.28, 0, 0),
+        (0.21, 0.20, 0.17),
+        (0.13, 0.12, 0.10),
+        sun=True,
+    )
     return a.files
 
 
 def update(m, view):
-    _on, dark, *bulbs = view
-    m.light("sun").diffuse[:] = (0.16, 0.19, 0.28) if dark else (0.68, 0.60, 0.46)
-    m.light("sun").ambient[:] = (0.091, 0.119, 0.182) if dark else (0.36, 0.39, 0.40)
+    _on, dark, *bulbs = view[:7]
+    for j, live in enumerate(view[7:]):
+        m.geom("live" + str(j)).matid[0] = m.mat("closed" if live else "brass").id
+    m.light("clearing").diffuse[:] = (0.055, 0.074, 0.103) if dark else (0.22, 0.21, 0.19)
+    m.light("clearing").ambient[:] = (0.056, 0.065, 0.09) if dark else (0.14, 0.14, 0.135)
+    m.light("sun").diffuse[:] = (0.16, 0.19, 0.28) if dark else (0.43, 0.37, 0.295)
+    m.light("sun").ambient[:] = (0.091, 0.119, 0.182) if dark else (0.27, 0.31, 0.34)
     m.light("sky").diffuse[:] = (0.09, 0.14, 0.21) if dark else (0.32, 0.39, 0.45)
     for i, b in enumerate(bulbs):
         m.geom(f"globe{i + 1}").matid[0] = m.mat("hot" if b else "opal").id

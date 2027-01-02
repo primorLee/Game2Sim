@@ -3,20 +3,25 @@
 import argparse
 import json
 import os
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+
 from env.camera import Camera
 
 TITLE = "Night power"
 MAXIMUM = 5
-SLOW_EVENTS = {"switch_closed", "sunset", "success", "failure"}
+SLOW_EVENTS = {"lead_connected", "isolator_closed", "switch_closed", "sunset", "success", "failure"}
 
 
 def subtitle(state):
-    return "After sunset" if state[1] else "Daylight"
+    if state[1]:
+        return "Night   /   storage test"
+    if not state[-2]:
+        return "Open circuit"
+    return "Day   /   circuit on" if state[-1] else "Lead in   /   isolator off"
 
 
 def font(size, bold=False):
@@ -34,6 +39,7 @@ def render(source, output, limit=None):
     if not np.all(np.diff(frames["time"]) > 0):
         raise ValueError("Frame timestamps must increase")
     key_times = [e["t"] for e in meta["events"] if e["event"] in SLOW_EVENTS]
+    model = meta["robot"]["model"].replace("Franka Emika ", "")
     command = [
         os.environ.get("FFMPEG", "ffmpeg"),
         "-y",
@@ -84,15 +90,19 @@ def render(source, output, limit=None):
                 picture = Image.fromarray(main.frame(q, state, "player"))
                 inset = Image.fromarray(robot.frame(q, state, "robot"))
                 draw = ImageDraw.Draw(picture, "RGBA")
-                draw.rounded_rectangle((20, 19, 405, 110), radius=13, fill=(9, 20, 26, 224))
+                draw.rounded_rectangle((20, 19, 463, 126), radius=13, fill=(9, 20, 26, 224))
                 draw.text((37, 31), TITLE, font=large, fill="white")
                 plan = meta["plan"].upper()
                 draw.text(
-                    (37, 72),
-                    f"{plan}    /    SEED {meta['seed']}    /    {speed}x    /    {t:05.2f} s",
+                    (37, 67),
+                    f"{plan}    /    SEED {meta['seed']}    /    {speed}x    /    {180 - t:05.1f} s left",
                     font=small,
                     fill=accent,
                 )
+                draw.text(
+                    (37, 95), "Keep all 5 lamps lit through the night", font=label, fill="white"
+                )
+                draw.text((438, 38), model, font=small, fill=accent, anchor="ra")
                 draw.rectangle((936, 18, 1261, 228), fill=(9, 20, 26, 235))
                 picture.paste(inset, (939, 21))
                 draw.text((947, 205), "ROBOT   /   OVERHEAD RGB", font=small, fill="white")

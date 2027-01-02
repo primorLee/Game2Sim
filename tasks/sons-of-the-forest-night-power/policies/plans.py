@@ -3,12 +3,48 @@
 from env.layout import DOCKS, SOCKETS, SWITCH
 
 
+def pull(robot):
+    from env.controls import SLIDE, STROKE
+
+    x, y = SLIDE
+    robot.move((x, y, 0.178), 1.15, "reach plug", 230)
+    robot.move((x, y, 0.048), 0.95, "align plug")
+    robot.wait(0.27)
+    robot.move(None, 0.48, "hold plug", 0)
+    robot.move((x - STROKE, y, 0.048), 1.0, "pull connector into socket")
+    robot.wait(0.24)
+    robot.move(None, 0.48, "release plug", 230)
+    robot.move((x - STROKE, y, 0.178), 0.86, "retract")
+
+
+def turn(robot):
+    from math import cos, sin
+
+    from env.controls import PIVOT, RADIUS, TURN
+
+    x, y = PIVOT
+    robot.move((x + RADIUS * cos(0.95), y + RADIUS * sin(0.95), 0.178), 1.15, "reach isolator", 230)
+    robot.move((x + RADIUS * cos(0.95), y + RADIUS * sin(0.95), 0.048), 0.95, "align isolator")
+    robot.wait(0.24)
+    robot.move(None, 0.46, "hold isolator", 0)
+    for j in range(1, 7):
+        angle = 0.95 + TURN * j / 6
+        robot.move((x + RADIUS * cos(angle), y + RADIUS * sin(angle), 0.048), 0.22, "turn isolator")
+    robot.wait(0.27)
+    robot.move(None, 0.45, "release isolator", 230)
+    robot.move(
+        (x + RADIUS * cos(0.95 + TURN), y + RADIUS * sin(0.95 + TURN), 0.178), 0.9, "retract"
+    )
+
+
 def service(robot, target):
+    pull(robot)
     robot.pick(robot.loose[0])
     robot.place(target, seconds=1.9)
     for initial, socket in zip(robot.loose[1:], SOCKETS):
         robot.pick(initial)
         robot.place(socket)
+    turn(robot)
     robot.press(SWITCH)
     robot.wait(9.0)
 

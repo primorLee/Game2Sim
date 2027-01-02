@@ -48,7 +48,7 @@ def build(seed, plan="interactive", rules_off=(), record=True):
                     self.game.seconds = round(self.d.time, 6)
                     self.held = self.detector.held
                     self.game.happen("grip_change", object=self.held)
-                self.game.tick(self.d.time, *inputs)
+                self.game.tick(self.d.time, *inputs, *self.detector.controls.engaged)
             if self.rec and self.frames % 25 == 0:
                 self.rec.sample(self, action)
 

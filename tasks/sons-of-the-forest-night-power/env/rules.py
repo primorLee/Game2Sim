@@ -24,6 +24,7 @@ class Game:
         self.seats = (False,) * 5
         self.lit = (False,) * 5
         self.near = None
+        self.lead_connected = self.isolator_closed = False
         self.happen("reset")
 
     def happen(self, event, **fields):
@@ -38,12 +39,24 @@ class Game:
         self.happen("success" if success else "failure", reason=reason)
 
     def view(self):
-        return [int(self.pressed_at is not None), int(self.dark), *map(int, self.lit)]
+        return [
+            int(self.pressed_at is not None),
+            int(self.dark),
+            *map(int, self.lit),
+            int(self.lead_connected),
+            int(self.isolator_closed),
+        ]
 
-    def tick(self, seconds, seats, battery, near, press):
+    def tick(self, seconds, seats, battery, near, press, lead_connected, isolator_closed):
         if self.over:
             return
         self.seconds = round(seconds, 6)
+        if self.lead_connected != lead_connected:
+            self.lead_connected = lead_connected
+            self.happen("lead_connected" if lead_connected else "lead_connected_off")
+        if self.isolator_closed != isolator_closed:
+            self.isolator_closed = isolator_closed
+            self.happen("isolator_closed" if isolator_closed else "isolator_closed_lost")
         if seconds >= NUMBERS["watchdog_s"]:
             self.timed_out = True
             self.finish("watchdog")
@@ -72,14 +85,16 @@ class Game:
             self.happen("sunset")
         supply = not self.dark or "sunset" in self.off
         connected = self.near if "terminals" in self.off else self.battery
-        powered = supply or connected == self.bus
+        powered = self.lead_connected and self.isolator_closed and (supply or connected == self.bus)
         new_lit = tuple(bool(seated and powered) for seated in self.seats)
         self.score = sum(new_lit)
         for i, (before, after) in enumerate(zip(self.lit, new_lit)):
             if before != after:
                 self.happen("lamp_on" if after else "lamp_off", lamp=i + 1)
         self.lit = new_lit
-        if not all(self.lit):
+        if not self.lead_connected or not self.isolator_closed:
+            self.finish("open circuit at the plug or isolator")
+        elif not all(self.lit):
             self.finish("no storage on the lamp circuit" if not powered else "missing lamp")
         elif elapsed >= NUMBERS["day_s"] + NUMBERS["night_s"]:
             self.finish("five lamps stayed on after dusk", True)

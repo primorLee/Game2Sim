@@ -4,6 +4,7 @@ import csv
 import json
 from collections import Counter
 from pathlib import Path
+
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
@@ -29,6 +30,16 @@ def check(row, path):
             assert np.isfinite(f[name]).all() and len(f[name]) == len(timestamps)
         assert f["contacts"].shape[1] == 7 and f["contacts"].shape[0] > 0
         assert np.max(f["contacts"][:, 0]) < len(timestamps)
+        for event in ("lead_connected", "isolator_closed"):
+            assert sum(e["event"] == event for e in events) == 1
+        assert f["qpos"][:, -3].max() >= 0.055 and f["qpos"][:, -2].max() >= 1.04
+        labels = meta["geoms"]
+        pairs = {
+            tuple(sorted((labels[a], labels[b]))) for _, a, b in f["contacts"][:, :3].astype(int)
+        }
+        for knob in ("pull", "knob"):
+            for finger in ("left_finger", "right_finger"):
+                assert tuple(sorted((finger, knob))) in pairs
         assert f["score"][-1] == events[-1]["score"]
         assert events[-1]["score"] * 20 == int(row["benchmark_score"])
         assert sum(e["event"] == "lamp_on" for e in events) == 5
@@ -36,8 +47,8 @@ def check(row, path):
         assert len({e["socket"] for e in events if e["event"] == "socket_seated"}) == 5
         dusk = next(e["t"] for e in events if e["event"] == "sunset")
         assert abs(events[-1]["t"] - dusk - (5 if success else 0)) < 1e-5
-        assert np.any(f["view"][:, 2:].sum(axis=1) == 5)
-        assert f["view"][-1, 2:].sum() == (5 if success else 0)
+        assert np.any(f["view"][:, 2:7].sum(axis=1) == 5)
+        assert f["view"][-1, 2:7].sum() == (5 if success else 0)
         assert row["prohibited_action"] == (
             "unseated_test" if row["condition"] == "shortcut" else ""
         )

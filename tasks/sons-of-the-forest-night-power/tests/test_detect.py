@@ -1,9 +1,20 @@
-from importlib.util import find_spec
 import unittest
+from importlib.util import find_spec
 
 
 @unittest.skipUnless(find_spec("mujoco"), "requires MuJoCo")
 class ContactTests(unittest.TestCase):
+    def test_teleporting_controls_does_not_engage_them(self):
+        import mujoco as mj
+
+        r = self.robot
+        r.d.joint("travel").qpos[0] = 0.06
+        r.d.joint("angle").qpos[0] = 1.2
+        mj.mj_forward(r.m, r.d)
+        for _ in range(10):
+            r.detector.sample(r.d)
+        self.assertFalse(any(r.detector.controls.engaged))
+
     def setUp(self):
         from env.trial import build
 
@@ -11,6 +22,7 @@ class ContactTests(unittest.TestCase):
 
     def test_pad_contact_stability_and_removal(self):
         import mujoco as mj
+
         from env.layout import DOCKS
 
         r = self.robot
@@ -42,6 +54,7 @@ class ContactTests(unittest.TestCase):
 
     def test_dock_choice_uses_pixels(self):
         import numpy as np
+
         from policies.plans import dock_from_rgb
 
         rgb = np.zeros((540, 960, 3), dtype=np.uint8)

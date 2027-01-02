@@ -29,6 +29,9 @@ def model(seed, visual=False):
     for i, (x, _) in enumerate(DOCKS):
         panel = box(w, f"panel{i}", (x, 0.601, 0.120), (0.098, 0.142, 0.007))
         panel.attrib.update(euler=".58 0 0", rgba="0 0 0 0")
+    from env.controls import install
+
+    install(w)
     button(w, SWITCH)
     files = {}
     if visual:

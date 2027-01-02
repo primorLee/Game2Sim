@@ -1,4 +1,4 @@
-"""Positions are metres in the Panda base frame. Each pair shares every loose pose."""
+"""Positions are metres in the station frame. Each pair shares every loose pose."""
 
 import math
 import random

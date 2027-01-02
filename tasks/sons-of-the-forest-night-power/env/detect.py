@@ -11,6 +11,9 @@ class Detector:
         self.bases = [m.geom(n + "_base").id for n in PARTS]
         self.pads = [m.geom(f"pad{i}").id for i in range(7)]
         self.cap = m.geom("switchcap").id
+        from env.controls import Controls
+
+        self.controls = Controls(m)
         self.bygeom = m.geom_bodyid.tolist()
         self.jaws = [m.body(n + "_finger").id for n in ("left", "right")]
         self.timer = [0] * 7
@@ -32,6 +35,7 @@ class Detector:
         self.held = ",".join(
             name for name, idx in zip(PARTS, self.body) if idx in touched[0] & touched[1]
         )
+        self.controls.read(d, touched)
         fingers = touched[0] | touched[1]
         near = None
         for i, xy in enumerate(DOCKS + SOCKETS):
