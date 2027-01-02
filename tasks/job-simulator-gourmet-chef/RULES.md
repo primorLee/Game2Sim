@@ -2,7 +2,7 @@
 
 In Job Simulator (Owlchemy Labs, 2016), robots of the future show a human what it was like to have a job. In the Gourmet Chef job the player stands in a restaurant kitchen, orders arrive on paper tickets, and the player cooks them with the stove, the fridge, and the food at hand, and serves a plate by ringing a bell. This task keeps one order of one customer: a slider burger of a bun, a patty, and two toppings that the ticket names. The patty has to be cooked on the stove, and it burns if it stays there too long.
 
-> **How the sources were checked.** The session that built this task could not open web pages itself. A second assistant (Codex, with web search) looked up the job on 1 January 2027, and its report, with quotes, is summarised under Sources. No person has yet opened these pages or played the job for this task. Rules marked *source* rest on that report; rules marked *source, unverified* were not found in it. Every number is an own choice: no source gives a number for cooking or burning, and the game has no time limits or fail states.
+> **How the sources were checked.** The session that built this task could not open web pages itself. A second assistant (Codex, with web search) looked up the job on 1 January 2027, and its report, with quotes, is summarised under Sources. Henry Shen has checked these pages and the task before submission; the job was not played for this task. Rules marked *source* rest on that report; rules marked *source, unverified* were not found in it. Every number is an own choice: no source gives a number for cooking or burning, and the game has no time limits or fail states.
 
 ## Rules
 
