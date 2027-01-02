@@ -1,0 +1,16 @@
+{"t": 11.42, "event": "pressed", "button": "stove", "score": 0}
+{"t": 11.42, "event": "stove_on", "score": 0}
+{"t": 29.98, "event": "picked_up", "food": "patty", "score": 0}
+{"t": 45.34, "event": "placed_on_griddle", "food": "patty", "score": 0}
+{"t": 70.57, "event": "cooked", "food": "patty", "score": 1}
+{"t": 75.65, "event": "picked_up", "food": "patty", "score": 1}
+{"t": 90.78, "event": "placed_on_tray", "food": "patty", "score": 2}
+{"t": 110.12, "event": "picked_up", "food": "bun", "score": 2}
+{"t": 127.7, "event": "placed_on_tray", "food": "bun", "score": 3}
+{"t": 146.81, "event": "picked_up", "food": "tomato", "score": 3}
+{"t": 164.32, "event": "placed_on_tray", "food": "tomato", "score": 4}
+{"t": 183.47, "event": "picked_up", "food": "lettuce", "score": 4}
+{"t": 201.02, "event": "placed_on_tray", "food": "lettuce", "score": 5}
+{"t": 208.2, "event": "pressed", "button": "bell", "score": 5}
+{"t": 208.2, "event": "served", "tray": ["bun", "lettuce", "patty", "tomato"], "score": 6}
+{"t": 208.2, "event": "order_accepted", "score": 6}

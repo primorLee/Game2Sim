@@ -1,4 +1,4 @@
-# Rules of Job Simulator, job-simulator-gourmet-chef
+# Rules of Job Simulator, job-simulator-gourmet-chef-ur5e
 
 In Job Simulator (Owlchemy Labs, 2016), robots of the future show a human what it was like to have a job. In the Gourmet Chef job the player stands in a restaurant kitchen, orders arrive on paper tickets, and the player cooks them with the stove, the fridge, and the food at hand, and serves a plate by ringing a bell. This task keeps one order of one customer: a slider burger of a bun, a patty, and two toppings that the ticket names. The patty has to be cooked on the stove, and it burns if it stays there too long.
 
@@ -49,6 +49,14 @@ None. The customer is not in the scene: it is the judge of the tray when the bel
 ## What the player cannot do
 
 Serving a raw patty. In the game a player may hand over anything; here the customer sends a raw patty back (`raw_rejected`). If that rule is switched off, the trace has `served_raw`, which `task.json` lists under `prohibited_events`, so check 3 would catch a shortcut that wins by it. Nothing else is forbidden: the robot may touch, push, and carry anything it reaches.
+
+## Robots
+
+Three robot models play this level, each in a task folder of its own: a Franka Emika Panda with the Franka Hand ([`job-simulator-gourmet-chef`](../job-simulator-gourmet-chef)), a Universal Robots UR5e with a Robotiq 2F-85 ([`job-simulator-gourmet-chef-ur5e`](../job-simulator-gourmet-chef-ur5e)), and a Kinova Gen3 with 7 joints and a Robotiq 2F-85 ([`job-simulator-gourmet-chef-gen3`](../job-simulator-gourmet-chef-gen3)). Each plays every trial alone, with the same kitchen, rules, seeds, plans, and clock. The folders differ only in `env/robot.py`, `env/assets.json`, `task.json`, and the pages.
+
+- Time factor: 1 for all three. They drive and move their hands with the same speeds, and the times of cooking and burning and the patience of 600 s are the same
+- What had to change in the scene: nothing in the kitchen, on the counters, or on the stove, and the robot stands at the same places. On the base, the column that carries the arm stands 0.15 m ahead of the middle and is 0.30 m high for the Panda and the UR5e, and 0.30 m ahead and 0.45 m high for the Gen3, whose links are shorter, so that its wrist keeps away from its limits over the counters. Each robot has its own carrying pose, with the point between the fingers where the Panda has it, 0.53 m ahead of the middle of the base and 1.07 m up
+- What is the robot's own: the hand and the grip. The Panda opens to 80 mm and squeezes with up to 70 N, as its data sheet says. The 2F-85 opens to 85 mm and keeps the actuator of Menagerie. On all three the point that the skills aim with lies between the finger pads, 9 mm above their tips. The servos of the Gen3 in Menagerie are damped less, see `env/robot.py` of its folder
 
 ## Plans
 

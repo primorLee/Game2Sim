@@ -7,7 +7,7 @@ For the next person or assistant who works on this folder.
 Written by the assistant on 1 January 2027. It is the content of the proposal issue.
 
 - Part: the Gourmet Chef job of Job Simulator, catalog ID `job-simulator`: cook what one customer orders.
-- Robot: Franka Panda on a Clearpath Ridgeback, the arm on a 0.30 m column. Simulator: MuJoCo 4.2.0, CPU.
+- Robot: Franka Panda on a Clearpath Ridgeback, the arm on a 0.30 m column. Simulator: MuJoCo 4.2.0, CPU. Since 2 January 2027 a UR5e and a Kinova Gen3, each with a Robotiq 2F-85, play the same level in folders of their own (`job-simulator-gourmet-chef-ur5e`, `job-simulator-gourmet-chef-gen3`), as the list of what a task needs now asks.
 - Winning plan: switch the stove on, lay the patty on the griddle, stay until it is cooked, take it off, then put it, the bun, and the two toppings on the tray, and ring the bell. Losing plan: the same, but it fetches the bun and the toppings while the patty cooks, and the patty burns. Shortcut: serve the patty raw, without cooking.
 - Tested rule: food left on the hot griddle burns (`food_burns`).
 - Left out: pans, knobs, stacking the burger, the other foods and machines of the kitchen.
@@ -18,10 +18,10 @@ This task reuses the robot, the controller, the skills, and the recorder of our 
 
 | Measure | Value | Compared with |
 |---|---|---|
-| Grip: finger force × friction × fingers | 35 N × 2.0 × 2 = 140 N | the heaviest food, the patty, 0.09 kg × 9.81 = 0.9 N |
-| Payload | Panda 3 kg | 0.09 kg |
-| Reach | every target 0.73 m in front of the base centre, 0.58 m from the arm, the hand at 0.92 to 1.08 m. The arm sits on a 0.30 m column, so that it works at the counter height of 0.90 m | inverse kinematics below 0.3 mm for every target of seed 0, and every trial reaches all of them |
-| Grip width | 80 mm open | food 58 to 66 mm wide |
+| Grip: finger force × friction × fingers | Panda 35 N × 2.0 × 2 = 140 N. The 2F-85 of the UR5e and the Gen3 keeps the actuator of Menagerie, and the pads have the same friction 2.0 | the heaviest food, the patty, 0.09 kg × 9.81 = 0.9 N |
+| Payload | Panda 3 kg, UR5e 5 kg, Gen3 4 kg (data sheets) | 0.09 kg |
+| Reach | every target 0.73 m in front of the base centre, the hand at 0.92 to 1.09 m, and the switch of the stove 0.38 m to the side. Panda and UR5e: the arm on a 0.30 m column 0.15 m ahead of the middle of the base, 0.58 m from the targets. Gen3: on a 0.45 m column 0.30 m ahead, 0.43 m from the targets | inverse kinematics within 1 mm in position for every target, for all three. The Gen3 on the column of the Panda missed the high points over the pantry and the tray by up to 88 mm, with its wrist at its limits; on the column of 0.45 m, 0.30 m ahead, every joint keeps 0.55 rad or more from its limits |
+| Grip width | Panda 80 mm, 2F-85 85 mm open | food 58 to 66 mm wide |
 | Speed | 0.8 m/s, 0.8 rad/s, 0.5 m/s², 1.0 rad/s² (own limits. Ridgeback: 1.1 m/s) | pantry to pass, about 5 m, in about 10 s |
 | One item | about 37 s from the pantry to the tray | the patty burns 30 s after it is cooked, so a plan that fetches even one item while it cooks loses it |
 
@@ -29,7 +29,8 @@ This task reuses the robot, the controller, the skills, and the recorder of our 
 
 - Rules, detectors, and layouts with tests that need no simulator. Tests with the simulator: reset, pressing the stove button, the tools alone.
 - Trials of 16 seeds, the three checks. New seeds 100 to 115 with the winning plan.
-- Recordings of every seed for the winning and the losing plan, videos of a win, a loss, and the shortcut, in the Hugging Face dataset `HanyueShen/job-simulator-gourmet-chef`, tag `v2`.
+- Recordings of every seed for the winning and the losing plan, videos of a win, a loss, and the shortcut, in the Hugging Face dataset `HanyueShen/job-simulator-gourmet-chef`, tag `v2`. Tag `v3` has them again for the code with `env/robot.py`, and for the UR5e (`ur5e/`) and the Gen3 (`gen3/`) a video of a win and the recordings of every seed.
+- The UR5e and the Gen3 (2 January 2027): the robot moved into `env/robot.py`, with the arm attached by MjSpec instead of an `attach` element in the MJCF. Seeds 0 to 3 of the Panda replayed the same afterwards. The copies exchange only `env/robot.py`, `env/assets.json`, and the id in `task.json`. The robot of each folder was taken from our task `triple-town-last-piece`, with two changes: the point between the pads, and the carrying pose. All trials of the three folders were played again.
 
 ## Open
 
@@ -50,3 +51,9 @@ This task reuses the robot, the controller, the skills, and the recorder of our 
 ## Other teams
 
 Issue #162 (KeyuZHU19, posted on 1 January 2027 while this task was built) proposes another part of the same job, `job-simulator-soupception`: a nested soup in the pot. This task is the part of the catalog, one ordinary order on the griddle.
+
+## The three robots
+
+- The point that the skills aim with is 9 mm above the tips of the finger pads on all three (0.1034 m from the Panda hand, 0.1405 m from the base of the 2F-85). Our Triple Town task puts it 25 mm above the tips of the 2F-85, which here would push the tips into the counter under the lowest foods, whose tops the skills grip 16 mm down.
+- The carrying pose of each robot was solved by inverse kinematics for the point where the Panda carries, 0.53 m ahead of the middle of the base and 1.07 m up, pointing down.
+- The joint servos of the Gen3 in Menagerie are damped strongly (kv 100 and 50), so that the joints trail their targets. As in our Triple Town task, `env/robot.py` lowers this to 20 and 10.
