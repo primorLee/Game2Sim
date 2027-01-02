@@ -1,0 +1,1096 @@
+index,name,body,visible,contact,shape,body_kg,friction,joints_range_frictionloss
+0,ground,world,0,1/1,mjGEOM_PLANE,0.0,"[1.0, 0.005, 0.0001]",
+1,road0,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+2,road1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+3,stripe0_0_-1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+4,stripe0_0_1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+5,hill0_0_-1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+6,hill0_0_1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+7,stone0_0_-1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+8,stone0_0_1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+9,stripe0_1_-1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+10,stripe0_1_1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+11,hill0_1_-1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+12,hill0_1_1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+13,stripe0_2_-1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+14,stripe0_2_1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+15,hill0_2_-1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+16,hill0_2_1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+17,stripe1_0_-1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+18,stripe1_0_1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+19,hill1_0_-1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+20,hill1_0_1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+21,shale0_0,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+22,shale0_1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+23,shale0_2,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+24,shale0_3,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+25,stone1_0_-1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+26,stone1_0_1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+27,stripe1_1_-1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+28,stripe1_1_1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+29,hill1_1_-1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+30,hill1_1_1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+31,shale1_0,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+32,shale1_1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+33,shale1_2,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+34,shale1_3,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+35,stripe1_2_-1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+36,stripe1_2_1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+37,hill1_2_-1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+38,hill1_2_1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+39,shale2_0,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+40,shale2_1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+41,shale2_2,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+42,shale2_3,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+43,stripe2_0_-1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+44,stripe2_0_1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+45,hill2_0_-1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+46,hill2_0_1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+47,stripe2_1_-1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+48,stripe2_1_1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+49,hill2_1_-1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+50,hill2_1_1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+51,stripe2_2_-1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+52,stripe2_2_1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+53,hill2_2_-1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+54,hill2_2_1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+55,stone2_2_-1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+56,stone2_2_1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+57,stripe4_0_-1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+58,stripe4_0_1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+59,hill4_0_-1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+60,hill4_0_1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+61,stripe4_1_-1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+62,stripe4_1_1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+63,hill4_1_-1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+64,hill4_1_1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+65,stripe4_2_-1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+66,stripe4_2_1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+67,hill4_2_-1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+68,hill4_2_1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+69,stone4_2_-1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+70,stone4_2_1,world,1,1/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+71,warning1_1_-1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+72,warning1_1_0,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+73,warning1_1_1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+74,warning1_0_-1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+75,warning1_0_0,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+76,warning1_0_1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+77,warning2_1_-1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+78,warning2_1_0,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+79,warning2_1_1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+80,warning2_2_-1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+81,warning2_2_0,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+82,warning2_2_1,world,1,0/0,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+83,fixture83,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+84,fixture84,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+85,fixture85,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+86,fixture86,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+87,fixture87,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+88,fixture88,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+89,fixture89,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+90,fixture90,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+91,fixture91,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+92,fixture92,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+93,fixture93,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+94,fixture94,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+95,fixture95,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+96,fixture96,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+97,fixture97,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+98,fixture98,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+99,fixture99,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+100,fixture100,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+101,fixture101,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+102,fixture102,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+103,fixture103,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+104,fixture104,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+105,fixture105,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+106,fixture106,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+107,fixture107,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+108,fixture108,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+109,fixture109,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+110,fixture110,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+111,fixture111,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+112,fixture112,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+113,fixture113,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+114,fixture114,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+115,fixture115,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+116,fixture116,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+117,fixture117,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+118,fixture118,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+119,fixture119,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+120,fixture120,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+121,fixture121,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+122,fixture122,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+123,fixture123,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+124,fixture124,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+125,fixture125,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+126,fixture126,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+127,fixture127,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+128,fixture128,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+129,fixture129,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+130,fixture130,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+131,fixture131,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+132,fixture132,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+133,fixture133,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+134,fixture134,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+135,fixture135,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+136,fixture136,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+137,fixture137,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+138,fixture138,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+139,fixture139,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+140,fixture140,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+141,fixture141,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+142,fixture142,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+143,fixture143,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+144,fixture144,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+145,fixture145,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+146,fixture146,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+147,fixture147,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+148,fixture148,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+149,fixture149,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+150,fixture150,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+151,fixture151,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+152,fixture152,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+153,fixture153,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+154,fixture154,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+155,fixture155,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+156,fixture156,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+157,fixture157,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+158,fixture158,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+159,fixture159,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+160,fixture160,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+161,fixture161,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+162,fixture162,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+163,fixture163,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+164,fixture164,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+165,fixture165,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+166,fixture166,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+167,fixture167,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+168,fixture168,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+169,fixture169,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+170,fixture170,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+171,fixture171,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+172,fixture172,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+173,fixture173,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+174,fixture174,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+175,fixture175,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+176,fixture176,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+177,fixture177,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+178,fixture178,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+179,fixture179,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+180,fixture180,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+181,fixture181,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+182,fixture182,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+183,fixture183,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+184,fixture184,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+185,fixture185,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+186,fixture186,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+187,fixture187,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+188,fixture188,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+189,fixture189,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+190,fixture190,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+191,fixture191,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+192,fixture192,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+193,fixture193,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+194,fixture194,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+195,fixture195,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+196,fixture196,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+197,fixture197,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+198,fixture198,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+199,fixture199,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+200,fixture200,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+201,fixture201,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+202,fixture202,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+203,fixture203,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+204,fixture204,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+205,fixture205,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+206,fixture206,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+207,fixture207,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+208,fixture208,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+209,fixture209,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+210,fixture210,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+211,fixture211,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+212,fixture212,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+213,fixture213,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+214,fixture214,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+215,fixture215,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+216,fixture216,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+217,fixture217,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+218,fixture218,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+219,fixture219,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+220,fixture220,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+221,fixture221,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+222,fixture222,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+223,fixture223,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+224,fixture224,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+225,fixture225,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+226,fixture226,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+227,fixture227,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+228,fixture228,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+229,fixture229,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+230,fixture230,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+231,fixture231,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+232,fixture232,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+233,fixture233,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+234,fixture234,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+235,fixture235,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+236,fixture236,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+237,fixture237,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+238,fixture238,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+239,fixture239,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+240,fixture240,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+241,fixture241,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+242,fixture242,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+243,fixture243,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+244,fixture244,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+245,fixture245,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+246,fixture246,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+247,fixture247,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+248,fixture248,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+249,fixture249,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+250,fixture250,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+251,fixture251,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+252,fixture252,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+253,fixture253,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+254,fixture254,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+255,fixture255,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+256,fixture256,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+257,fixture257,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+258,fixture258,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+259,fixture259,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+260,fixture260,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+261,fixture261,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+262,fixture262,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+263,fixture263,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+264,fixture264,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+265,fixture265,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+266,fixture266,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+267,fixture267,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+268,fixture268,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+269,fixture269,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+270,fixture270,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+271,fixture271,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+272,fixture272,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+273,fixture273,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+274,fixture274,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+275,fixture275,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+276,fixture276,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+277,fixture277,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+278,fixture278,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+279,fixture279,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+280,fixture280,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+281,fixture281,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+282,fixture282,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+283,fixture283,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+284,fixture284,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+285,fixture285,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+286,fixture286,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+287,fixture287,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+288,fixture288,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+289,fixture289,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+290,fixture290,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+291,fixture291,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+292,fixture292,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+293,fixture293,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+294,fixture294,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+295,fixture295,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+296,fixture296,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+297,fixture297,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+298,fixture298,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+299,fixture299,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+300,fixture300,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+301,fixture301,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+302,fixture302,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+303,fixture303,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+304,fixture304,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+305,fixture305,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+306,fixture306,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+307,fixture307,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+308,fixture308,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+309,fixture309,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+310,fixture310,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+311,fixture311,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+312,fixture312,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+313,fixture313,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+314,fixture314,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+315,fixture315,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+316,fixture316,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+317,fixture317,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+318,fixture318,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+319,fixture319,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+320,fixture320,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+321,fixture321,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+322,fixture322,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+323,fixture323,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+324,fixture324,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+325,fixture325,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+326,fixture326,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+327,fixture327,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+328,fixture328,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+329,fixture329,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+330,fixture330,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+331,fixture331,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+332,fixture332,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+333,fixture333,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+334,fixture334,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+335,fixture335,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+336,fixture336,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+337,fixture337,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+338,fixture338,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+339,fixture339,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+340,fixture340,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+341,fixture341,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+342,fixture342,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+343,fixture343,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+344,fixture344,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+345,fixture345,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+346,fixture346,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+347,fixture347,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+348,fixture348,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+349,fixture349,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+350,fixture350,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+351,fixture351,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+352,fixture352,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+353,fixture353,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+354,fixture354,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+355,fixture355,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+356,fixture356,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+357,fixture357,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+358,fixture358,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+359,fixture359,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+360,fixture360,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+361,fixture361,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+362,fixture362,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+363,fixture363,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+364,fixture364,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+365,fixture365,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+366,fixture366,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+367,fixture367,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+368,fixture368,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+369,fixture369,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+370,fixture370,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+371,fixture371,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+372,fixture372,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+373,fixture373,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+374,fixture374,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+375,fixture375,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+376,fixture376,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+377,fixture377,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+378,fixture378,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+379,fixture379,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+380,fixture380,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+381,fixture381,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+382,fixture382,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+383,fixture383,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+384,fixture384,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+385,fixture385,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+386,fixture386,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+387,fixture387,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+388,fixture388,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+389,fixture389,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+390,fixture390,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+391,fixture391,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+392,fixture392,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+393,fixture393,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+394,fixture394,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+395,fixture395,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+396,fixture396,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+397,fixture397,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+398,fixture398,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+399,fixture399,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+400,fixture400,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+401,fixture401,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+402,fixture402,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+403,fixture403,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+404,fixture404,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+405,fixture405,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+406,fixture406,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+407,fixture407,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+408,fixture408,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+409,fixture409,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+410,fixture410,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+411,fixture411,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+412,fixture412,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+413,fixture413,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+414,fixture414,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+415,fixture415,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+416,fixture416,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+417,fixture417,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+418,fixture418,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+419,fixture419,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+420,fixture420,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+421,fixture421,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+422,fixture422,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+423,fixture423,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+424,fixture424,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+425,fixture425,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+426,fixture426,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+427,fixture427,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+428,fixture428,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+429,fixture429,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+430,fixture430,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+431,fixture431,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+432,fixture432,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+433,fixture433,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+434,fixture434,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+435,fixture435,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+436,fixture436,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+437,fixture437,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+438,fixture438,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+439,fixture439,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+440,fixture440,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+441,fixture441,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+442,fixture442,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+443,fixture443,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+444,fixture444,world,1,2/1,mjGEOM_CYLINDER,0.0,"[1.0, 0.005, 0.0001]",
+445,fixture445,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+446,fixture446,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+447,fixture447,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+448,fixture448,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+449,fixture449,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+450,fixture450,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+451,fixture451,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+452,fixture452,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+453,fixture453,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+454,fixture454,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+455,fixture455,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+456,fixture456,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+457,fixture457,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+458,fixture458,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+459,fixture459,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+460,fixture460,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+461,fixture461,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+462,fixture462,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+463,fixture463,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+464,fixture464,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+465,fixture465,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+466,fixture466,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+467,fixture467,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+468,fixture468,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+469,fixture469,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+470,fixture470,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+471,fixture471,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+472,fixture472,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+473,fixture473,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+474,fixture474,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+475,fixture475,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+476,fixture476,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+477,fixture477,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+478,fixture478,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+479,fixture479,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+480,fixture480,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+481,fixture481,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+482,fixture482,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+483,fixture483,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+484,fixture484,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+485,fixture485,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+486,fixture486,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+487,fixture487,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+488,fixture488,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+489,fixture489,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+490,fixture490,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+491,fixture491,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+492,fixture492,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+493,fixture493,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+494,fixture494,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+495,fixture495,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+496,fixture496,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+497,fixture497,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+498,fixture498,world,1,2/1,mjGEOM_BOX,0.0,"[1.0, 0.005, 0.0001]",
+499,basalt0_8,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+500,basalt0_12,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+501,basalt0_16,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+502,basalt0_20,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+503,basalt0_24,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+504,basalt0_36,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+505,basalt0_40,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+506,basalt0_44,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+507,basalt0_48,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+508,basalt0_52,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+509,basalt0_61,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+510,basalt0_62,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+511,basalt0_63,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+512,basalt0_64,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+513,basalt0_65,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+514,basalt0_66,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+515,basalt0_67,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+516,basalt0_68,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+517,basalt0_69,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+518,basalt0_70,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+519,basalt0_71,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+520,basalt0_72,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+521,basalt0_73,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+522,basalt0_74,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+523,basalt2_7,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+524,basalt2_8,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+525,basalt2_9,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+526,basalt2_10,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+527,basalt2_11,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+528,basalt2_12,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+529,basalt2_13,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+530,basalt2_14,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+531,basalt2_15,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+532,basalt2_16,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+533,basalt2_17,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+534,basalt2_18,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+535,basalt2_19,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+536,basalt2_20,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+537,basalt2_21,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+538,basalt2_22,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+539,basalt2_23,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+540,basalt2_24,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+541,basalt2_34,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+542,basalt2_35,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+543,basalt2_36,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+544,basalt2_37,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+545,basalt2_38,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+546,basalt2_39,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+547,basalt2_40,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+548,basalt2_41,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+549,basalt2_42,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+550,basalt2_43,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+551,basalt2_44,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+552,basalt2_45,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+553,basalt2_46,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+554,basalt2_47,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+555,basalt2_48,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+556,basalt2_49,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+557,basalt2_50,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+558,basalt2_51,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+559,basalt2_52,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+560,basalt2_53,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+561,basalt2_54,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+562,basalt2_61,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+563,basalt2_62,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+564,basalt2_63,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+565,basalt2_64,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+566,basalt2_65,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+567,basalt2_66,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+568,basalt2_67,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+569,basalt2_68,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+570,basalt2_69,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+571,basalt2_70,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+572,basalt2_71,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+573,basalt2_72,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+574,basalt2_73,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+575,basalt2_74,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+576,basalt2_75,world,1,1/1,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+577,geom577,torso_link,0,1/1,mjGEOM_BOX,15.92,"[1.0, 0.005, 0.0001]",drive free 0.0
+578,geom578,torso_link,0,1/1,mjGEOM_BOX,15.92,"[1.0, 0.005, 0.0001]",drive free 0.0
+579,geom579,torso_link,0,1/1,mjGEOM_BOX,15.92,"[1.0, 0.005, 0.0001]",drive free 0.0
+580,geom580,torso_link,1,1/1,mjGEOM_BOX,15.92,"[1.0, 0.005, 0.0001]",drive free 0.0
+581,geom581,pelvis,1,0/0,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+582,geom582,waist_yaw_link,1,0/0,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+583,geom583,waist_pitch_link,1,0/0,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+584,geom584,waist_roll_link,1,0/0,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+585,geom585,chest,1,0/0,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+586,geom586,left_upper_arm_pitch_link,0,1/1,mjGEOM_SPHERE,0.82,"[1.0, 0.005, 0.0001]","left_shoulder_pitch_joint [-2.79, 1.92] 0.0"
+587,geom587,left_upper_arm_pitch_link,1,0/0,mjGEOM_MESH,0.82,"[1.0, 0.005, 0.0001]","left_shoulder_pitch_joint [-2.79, 1.92] 0.0"
+588,geom588,left_upper_arm_roll_link,0,1/1,mjGEOM_SPHERE,0.61,"[1.0, 0.005, 0.0001]","left_shoulder_roll_joint [-0.57, 2.53] 0.0"
+589,geom589,left_upper_arm_roll_link,1,0/0,mjGEOM_MESH,0.61,"[1.0, 0.005, 0.0001]","left_shoulder_roll_joint [-0.57, 2.53] 0.0"
+590,geom590,left_upper_arm_yaw_link,0,1/1,mjGEOM_SPHERE,0.54,"[1.0, 0.005, 0.0001]","left_shoulder_yaw_joint [-2.97, 2.97] 0.0"
+591,geom591,left_upper_arm_yaw_link,1,0/0,mjGEOM_MESH,0.54,"[1.0, 0.005, 0.0001]","left_shoulder_yaw_joint [-2.97, 2.97] 0.0"
+592,geom592,left_lower_arm_pitch_link,0,1/1,mjGEOM_SPHERE,0.33,"[1.0, 0.005, 0.0001]","left_elbow_pitch_joint [-2.27, 2.27] 0.0"
+593,geom593,left_lower_arm_pitch_link,1,0/0,mjGEOM_MESH,0.33,"[1.0, 0.005, 0.0001]","left_elbow_pitch_joint [-2.27, 2.27] 0.0"
+594,geom594,left_hand_yaw_link,0,1/1,mjGEOM_SPHERE,0.99,"[1.0, 0.005, 0.0001]","left_wrist_yaw_joint [-2.97, 2.97] 0.0"
+595,geom595,left_hand_yaw_link,1,0/0,mjGEOM_MESH,0.99,"[1.0, 0.005, 0.0001]","left_wrist_yaw_joint [-2.97, 2.97] 0.0"
+596,geom596,left_hand_roll_link,0,1/1,mjGEOM_SPHERE,0.005,"[1.0, 0.005, 0.0001]","left_wrist_roll_joint [-0.87, 0.96] 0.0"
+597,geom597,left_hand_roll_link,1,0/0,mjGEOM_MESH,0.005,"[1.0, 0.005, 0.0001]","left_wrist_roll_joint [-0.87, 0.96] 0.0"
+598,geom598,left_hand_pitch_link,0,1/1,mjGEOM_SPHERE,0.05,"[1.0, 0.005, 0.0001]","left_wrist_pitch_joint [-0.61, 0.61] 0.0"
+599,geom599,left_hand_pitch_link,1,0/0,mjGEOM_MESH,0.05,"[1.0, 0.005, 0.0001]","left_wrist_pitch_joint [-0.61, 0.61] 0.0"
+600,left_coupler0,left_hand_palm_link,1,1/1,mjGEOM_CYLINDER,0.372839,"[1.0, 0.005, 0.0001]",
+601,left_coupler1,left_hand_palm_link,1,1/1,mjGEOM_CYLINDER,0.372839,"[1.0, 0.005, 0.0001]",
+602,left_hand_palm_link_pad,left_hand_palm_link,0,1/1,mjGEOM_BOX,0.372839,"[1.6, 0.016, 0.0002]",
+603,geom603,left_hand_palm_link,1,0/0,mjGEOM_MESH,0.372839,"[1.0, 0.005, 0.0001]",
+604,left_hand_thumb_0_link_pad,left_hand_thumb_0_link,0,1/1,mjGEOM_BOX,0.086237,"[1.6, 0.016, 0.0002]","left_hand_thumb_0_joint [-1.04719755, 1.04719755] 0.0"
+605,geom605,left_hand_thumb_0_link,1,0/0,mjGEOM_MESH,0.086237,"[1.0, 0.005, 0.0001]","left_hand_thumb_0_joint [-1.04719755, 1.04719755] 0.0"
+606,left_hand_thumb_1_link_pad,left_hand_thumb_1_link,0,1/1,mjGEOM_BOX,0.058851,"[1.6, 0.016, 0.0002]","left_hand_thumb_1_joint [-0.61086523, 1.04719755] 0.0"
+607,geom607,left_hand_thumb_1_link,1,0/0,mjGEOM_MESH,0.058851,"[1.0, 0.005, 0.0001]","left_hand_thumb_1_joint [-0.61086523, 1.04719755] 0.0"
+608,left_hand_thumb_2_link_pad,left_hand_thumb_2_link,0,1/1,mjGEOM_BOX,0.020306,"[1.6, 0.016, 0.0002]","left_hand_thumb_2_joint [0.0, 1.74532925] 0.0"
+609,geom609,left_hand_thumb_2_link,1,0/0,mjGEOM_MESH,0.020306,"[1.0, 0.005, 0.0001]","left_hand_thumb_2_joint [0.0, 1.74532925] 0.0"
+610,left_hand_middle_0_link_pad,left_hand_middle_0_link,0,1/1,mjGEOM_BOX,0.058851,"[1.6, 0.016, 0.0002]","left_hand_middle_0_joint [-1.57079632, 0.0] 0.0"
+611,geom611,left_hand_middle_0_link,1,0/0,mjGEOM_MESH,0.058851,"[1.0, 0.005, 0.0001]","left_hand_middle_0_joint [-1.57079632, 0.0] 0.0"
+612,left_hand_middle_1_link_pad,left_hand_middle_1_link,0,1/1,mjGEOM_BOX,0.020306,"[1.6, 0.016, 0.0002]","left_hand_middle_1_joint [-1.74532925, 0.0] 0.0"
+613,geom613,left_hand_middle_1_link,1,0/0,mjGEOM_MESH,0.020306,"[1.0, 0.005, 0.0001]","left_hand_middle_1_joint [-1.74532925, 0.0] 0.0"
+614,left_hand_index_0_link_pad,left_hand_index_0_link,0,1/1,mjGEOM_BOX,0.058851,"[1.6, 0.016, 0.0002]","left_hand_index_0_joint [-1.57079632, 0.0] 0.0"
+615,geom615,left_hand_index_0_link,1,0/0,mjGEOM_MESH,0.058851,"[1.0, 0.005, 0.0001]","left_hand_index_0_joint [-1.57079632, 0.0] 0.0"
+616,left_hand_index_1_link_pad,left_hand_index_1_link,0,1/1,mjGEOM_BOX,0.020306,"[1.6, 0.016, 0.0002]","left_hand_index_1_joint [-1.74532925, 0.0] 0.0"
+617,geom617,left_hand_index_1_link,1,0/0,mjGEOM_MESH,0.020306,"[1.0, 0.005, 0.0001]","left_hand_index_1_joint [-1.74532925, 0.0] 0.0"
+618,geom618,head_roll_link,1,0/0,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+619,geom619,head_pitch_link,1,0/0,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+620,geom620,head_yaw_link,1,0/0,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+621,geom621,right_upper_arm_pitch_link,0,1/1,mjGEOM_SPHERE,0.82,"[1.0, 0.005, 0.0001]","right_shoulder_pitch_joint [-2.79, 1.92] 0.0"
+622,geom622,right_upper_arm_pitch_link,1,0/0,mjGEOM_MESH,0.82,"[1.0, 0.005, 0.0001]","right_shoulder_pitch_joint [-2.79, 1.92] 0.0"
+623,geom623,right_upper_arm_roll_link,0,1/1,mjGEOM_SPHERE,0.61,"[1.0, 0.005, 0.0001]","right_shoulder_roll_joint [-2.53, 0.57] 0.0"
+624,geom624,right_upper_arm_roll_link,1,0/0,mjGEOM_MESH,0.61,"[1.0, 0.005, 0.0001]","right_shoulder_roll_joint [-2.53, 0.57] 0.0"
+625,geom625,right_upper_arm_yaw_link,0,1/1,mjGEOM_SPHERE,0.54,"[1.0, 0.005, 0.0001]","right_shoulder_yaw_joint [-2.97, 2.97] 0.0"
+626,geom626,right_upper_arm_yaw_link,1,0/0,mjGEOM_MESH,0.54,"[1.0, 0.005, 0.0001]","right_shoulder_yaw_joint [-2.97, 2.97] 0.0"
+627,geom627,right_lower_arm_pitch_link,0,1/1,mjGEOM_SPHERE,0.33,"[1.0, 0.005, 0.0001]","right_elbow_pitch_joint [-2.27, 2.27] 0.0"
+628,geom628,right_lower_arm_pitch_link,1,0/0,mjGEOM_MESH,0.33,"[1.0, 0.005, 0.0001]","right_elbow_pitch_joint [-2.27, 2.27] 0.0"
+629,geom629,right_hand_yaw_link,0,1/1,mjGEOM_SPHERE,0.99,"[1.0, 0.005, 0.0001]","right_wrist_yaw_joint [-2.97, 2.97] 0.0"
+630,geom630,right_hand_yaw_link,1,0/0,mjGEOM_MESH,0.99,"[1.0, 0.005, 0.0001]","right_wrist_yaw_joint [-2.97, 2.97] 0.0"
+631,geom631,right_hand_roll_link,0,1/1,mjGEOM_SPHERE,0.005,"[1.0, 0.005, 0.0001]","right_wrist_roll_joint [-0.96, 0.87] 0.0"
+632,geom632,right_hand_roll_link,1,0/0,mjGEOM_MESH,0.005,"[1.0, 0.005, 0.0001]","right_wrist_roll_joint [-0.96, 0.87] 0.0"
+633,geom633,right_hand_pitch_link,0,1/1,mjGEOM_SPHERE,0.05,"[1.0, 0.005, 0.0001]","right_wrist_pitch_joint [-0.61, 0.61] 0.0"
+634,geom634,right_hand_pitch_link,1,0/0,mjGEOM_MESH,0.05,"[1.0, 0.005, 0.0001]","right_wrist_pitch_joint [-0.61, 0.61] 0.0"
+635,right_coupler0,right_hand_palm_link,1,1/1,mjGEOM_CYLINDER,0.372839,"[1.0, 0.005, 0.0001]",
+636,right_coupler1,right_hand_palm_link,1,1/1,mjGEOM_CYLINDER,0.372839,"[1.0, 0.005, 0.0001]",
+637,right_hand_palm_link_pad,right_hand_palm_link,0,1/1,mjGEOM_BOX,0.372839,"[1.6, 0.016, 0.0002]",
+638,geom638,right_hand_palm_link,1,0/0,mjGEOM_MESH,0.372839,"[1.0, 0.005, 0.0001]",
+639,right_hand_thumb_0_link_pad,right_hand_thumb_0_link,0,1/1,mjGEOM_BOX,0.086237,"[1.6, 0.016, 0.0002]","right_hand_thumb_0_joint [-1.04719755, 1.04719755] 0.0"
+640,geom640,right_hand_thumb_0_link,1,0/0,mjGEOM_MESH,0.086237,"[1.0, 0.005, 0.0001]","right_hand_thumb_0_joint [-1.04719755, 1.04719755] 0.0"
+641,right_hand_thumb_1_link_pad,right_hand_thumb_1_link,0,1/1,mjGEOM_BOX,0.058851,"[1.6, 0.016, 0.0002]","right_hand_thumb_1_joint [-1.04719755, 0.61086523] 0.0"
+642,geom642,right_hand_thumb_1_link,1,0/0,mjGEOM_MESH,0.058851,"[1.0, 0.005, 0.0001]","right_hand_thumb_1_joint [-1.04719755, 0.61086523] 0.0"
+643,right_hand_thumb_2_link_pad,right_hand_thumb_2_link,0,1/1,mjGEOM_BOX,0.020306,"[1.6, 0.016, 0.0002]","right_hand_thumb_2_joint [-1.74532925, 0.0] 0.0"
+644,geom644,right_hand_thumb_2_link,1,0/0,mjGEOM_MESH,0.020306,"[1.0, 0.005, 0.0001]","right_hand_thumb_2_joint [-1.74532925, 0.0] 0.0"
+645,right_hand_middle_0_link_pad,right_hand_middle_0_link,0,1/1,mjGEOM_BOX,0.058851,"[1.6, 0.016, 0.0002]","right_hand_middle_0_joint [0.0, 1.57079632] 0.0"
+646,geom646,right_hand_middle_0_link,1,0/0,mjGEOM_MESH,0.058851,"[1.0, 0.005, 0.0001]","right_hand_middle_0_joint [0.0, 1.57079632] 0.0"
+647,right_hand_middle_1_link_pad,right_hand_middle_1_link,0,1/1,mjGEOM_BOX,0.020306,"[1.6, 0.016, 0.0002]","right_hand_middle_1_joint [0.0, 1.74532925] 0.0"
+648,geom648,right_hand_middle_1_link,1,0/0,mjGEOM_MESH,0.020306,"[1.0, 0.005, 0.0001]","right_hand_middle_1_joint [0.0, 1.74532925] 0.0"
+649,right_hand_index_0_link_pad,right_hand_index_0_link,0,1/1,mjGEOM_BOX,0.058851,"[1.6, 0.016, 0.0002]","right_hand_index_0_joint [0.0, 1.57079632] 0.0"
+650,geom650,right_hand_index_0_link,1,0/0,mjGEOM_MESH,0.058851,"[1.0, 0.005, 0.0001]","right_hand_index_0_joint [0.0, 1.57079632] 0.0"
+651,right_hand_index_1_link_pad,right_hand_index_1_link,0,1/1,mjGEOM_BOX,0.020306,"[1.6, 0.016, 0.0002]","right_hand_index_1_joint [0.0, 1.74532925] 0.0"
+652,geom652,right_hand_index_1_link,1,0/0,mjGEOM_MESH,0.020306,"[1.0, 0.005, 0.0001]","right_hand_index_1_joint [0.0, 1.74532925] 0.0"
+653,geom653,imu_link,1,0/0,mjGEOM_MESH,0.0,"[1.0, 0.005, 0.0001]",
+654,geom654,left_thigh_roll_link,0,1/1,mjGEOM_SPHERE,1.47,"[1.0, 0.005, 0.0001]","left_hip_roll_joint [-0.09, 0.79] 0.0"
+655,geom655,left_thigh_roll_link,1,0/0,mjGEOM_MESH,1.47,"[1.0, 0.005, 0.0001]","left_hip_roll_joint [-0.09, 0.79] 0.0"
+656,geom656,left_thigh_yaw_link,0,1/1,mjGEOM_SPHERE,3.47,"[1.0, 0.005, 0.0001]","left_hip_yaw_joint [-0.7, 0.7] 0.0"
+657,geom657,left_thigh_yaw_link,1,0/0,mjGEOM_MESH,3.47,"[1.0, 0.005, 0.0001]","left_hip_yaw_joint [-0.7, 0.7] 0.0"
+658,geom658,left_thigh_pitch_link,0,1/1,mjGEOM_SPHERE,8.35,"[1.0, 0.005, 0.0001]","left_hip_pitch_joint [-1.75, 0.7] 0.0"
+659,geom659,left_thigh_pitch_link,1,0/0,mjGEOM_MESH,8.35,"[1.0, 0.005, 0.0001]","left_hip_pitch_joint [-1.75, 0.7] 0.0"
+660,geom660,left_shank_pitch_link,0,1/1,mjGEOM_SPHERE,1.76,"[1.0, 0.005, 0.0001]","left_knee_pitch_joint [-0.09, 1.92] 0.0"
+661,geom661,left_shank_pitch_link,1,0/0,mjGEOM_MESH,1.76,"[1.0, 0.005, 0.0001]","left_knee_pitch_joint [-0.09, 1.92] 0.0"
+662,geom662,left_foot_pitch_link,0,1/1,mjGEOM_SPHERE,0.057,"[1.0, 0.005, 0.0001]","left_ankle_pitch_joint [-1.05, 0.52] 0.0"
+663,geom663,left_foot_pitch_link,1,0/0,mjGEOM_MESH,0.057,"[1.0, 0.005, 0.0001]","left_ankle_pitch_joint [-1.05, 0.52] 0.0"
+664,left_sole,left_foot_roll_link,0,1/1,mjGEOM_BOX,1.07,"[1.25, 0.006, 0.001]","left_ankle_roll_joint [-0.44, 0.44] 0.0"
+665,geom665,left_foot_roll_link,1,0/0,mjGEOM_MESH,1.07,"[1.0, 0.005, 0.0001]","left_ankle_roll_joint [-0.44, 0.44] 0.0"
+666,geom666,right_thigh_roll_link,0,1/1,mjGEOM_SPHERE,1.47,"[1.0, 0.005, 0.0001]","right_hip_roll_joint [-0.79, 0.09] 0.0"
+667,geom667,right_thigh_roll_link,1,0/0,mjGEOM_MESH,1.47,"[1.0, 0.005, 0.0001]","right_hip_roll_joint [-0.79, 0.09] 0.0"
+668,geom668,right_thigh_yaw_link,0,1/1,mjGEOM_SPHERE,3.47,"[1.0, 0.005, 0.0001]","right_hip_yaw_joint [-0.7, 0.7] 0.0"
+669,geom669,right_thigh_yaw_link,1,0/0,mjGEOM_MESH,3.47,"[1.0, 0.005, 0.0001]","right_hip_yaw_joint [-0.7, 0.7] 0.0"
+670,geom670,right_thigh_pitch_link,0,1/1,mjGEOM_SPHERE,8.35,"[1.0, 0.005, 0.0001]","right_hip_pitch_joint [-1.75, 0.7] 0.0"
+671,geom671,right_thigh_pitch_link,1,0/0,mjGEOM_MESH,8.35,"[1.0, 0.005, 0.0001]","right_hip_pitch_joint [-1.75, 0.7] 0.0"
+672,geom672,right_shank_pitch_link,0,1/1,mjGEOM_SPHERE,1.76,"[1.0, 0.005, 0.0001]","right_knee_pitch_joint [-0.09, 1.92] 0.0"
+673,geom673,right_shank_pitch_link,1,0/0,mjGEOM_MESH,1.76,"[1.0, 0.005, 0.0001]","right_knee_pitch_joint [-0.09, 1.92] 0.0"
+674,geom674,right_foot_pitch_link,0,1/1,mjGEOM_SPHERE,0.057,"[1.0, 0.005, 0.0001]","right_ankle_pitch_joint [-1.05, 0.52] 0.0"
+675,geom675,right_foot_pitch_link,1,0/0,mjGEOM_MESH,0.057,"[1.0, 0.005, 0.0001]","right_ankle_pitch_joint [-1.05, 0.52] 0.0"
+676,right_sole,right_foot_roll_link,0,1/1,mjGEOM_BOX,1.07,"[1.25, 0.006, 0.001]","right_ankle_roll_joint [-0.44, 0.44] 0.0"
+677,geom677,right_foot_roll_link,1,0/0,mjGEOM_MESH,1.07,"[1.0, 0.005, 0.0001]","right_ankle_roll_joint [-0.44, 0.44] 0.0"
+678,frame,rack,1,1/1,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+679,geom679,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+680,geom680,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+681,geom681,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+682,geom682,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+683,geom683,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+684,geom684,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+685,geom685,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+686,geom686,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+687,geom687,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+688,geom688,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+689,geom689,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+690,geom690,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+691,geom691,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+692,geom692,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+693,geom693,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+694,geom694,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+695,geom695,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+696,geom696,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+697,geom697,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+698,geom698,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+699,geom699,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+700,geom700,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+701,geom701,rack,1,0/0,mjGEOM_BOX,0.28,"[1.0, 0.005, 0.0001]","sway [-0.11, 0.11] 0.0 | pitch [-0.11, 0.11] 0.0"
+702,geom702,slide0,1,0/0,mjGEOM_BOX,0.016,"[1.0, 0.005, 0.0001]","out0 [-0.015, 0.94] 0.0"
+703,geom703,clamp0,1,0/0,mjGEOM_BOX,0.016,"[1.0, 0.005, 0.0001]","lower0 [-0.065, 1.09] 0.0"
+704,geom704,slide1,1,0/0,mjGEOM_BOX,0.016,"[1.0, 0.005, 0.0001]","out1 [-0.015, 0.94] 0.0"
+705,geom705,clamp1,1,0/0,mjGEOM_BOX,0.016,"[1.0, 0.005, 0.0001]","lower1 [-0.065, 1.09] 0.0"
+706,geom706,slide2,1,0/0,mjGEOM_BOX,0.016,"[1.0, 0.005, 0.0001]","out2 [-0.015, 0.94] 0.0"
+707,geom707,clamp2,1,0/0,mjGEOM_BOX,0.016,"[1.0, 0.005, 0.0001]","lower2 [-0.065, 1.09] 0.0"
+708,geom708,slide3,1,0/0,mjGEOM_BOX,0.016,"[1.0, 0.005, 0.0001]","out3 [-0.015, 0.94] 0.0"
+709,geom709,clamp3,1,0/0,mjGEOM_BOX,0.016,"[1.0, 0.005, 0.0001]","lower3 [-0.065, 1.09] 0.0"
+710,geom710,slide4,1,0/0,mjGEOM_BOX,0.016,"[1.0, 0.005, 0.0001]","out4 [-0.015, 0.94] 0.0"
+711,geom711,clamp4,1,0/0,mjGEOM_BOX,0.016,"[1.0, 0.005, 0.0001]","lower4 [-0.065, 1.09] 0.0"
+712,geom712,slide5,1,0/0,mjGEOM_BOX,0.016,"[1.0, 0.005, 0.0001]","out5 [-0.015, 0.94] 0.0"
+713,geom713,clamp5,1,0/0,mjGEOM_BOX,0.016,"[1.0, 0.005, 0.0001]","lower5 [-0.2, 1.09] 0.0 | boom [-0.01, 0.96] 0.0"
+714,box0,case0,1,1/1,mjGEOM_BOX,1.8,"[1.0, 0.01, 0.005]",parcel0 free 0.0
+715,geom715,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+716,geom716,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+717,geom717,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+718,geom718,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+719,geom719,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+720,geom720,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+721,geom721,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+722,geom722,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+723,geom723,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+724,geom724,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+725,geom725,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+726,geom726,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+727,geom727,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+728,geom728,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+729,geom729,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+730,geom730,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+731,geom731,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+732,geom732,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+733,geom733,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+734,geom734,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+735,geom735,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+736,geom736,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+737,geom737,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+738,geom738,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+739,geom739,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+740,geom740,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+741,geom741,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+742,geom742,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+743,geom743,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+744,geom744,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+745,geom745,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+746,geom746,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+747,geom747,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+748,geom748,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+749,geom749,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+750,geom750,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+751,geom751,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+752,geom752,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+753,geom753,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+754,geom754,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+755,geom755,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+756,geom756,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+757,geom757,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+758,geom758,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+759,geom759,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+760,geom760,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+761,geom761,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+762,geom762,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+763,geom763,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+764,geom764,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+765,indicator0,case0,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel0 free 0.0
+766,box1,case1,1,1/1,mjGEOM_BOX,1.8,"[1.0, 0.01, 0.005]",parcel1 free 0.0
+767,geom767,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+768,geom768,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+769,geom769,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+770,geom770,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+771,geom771,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+772,geom772,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+773,geom773,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+774,geom774,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+775,geom775,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+776,geom776,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+777,geom777,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+778,geom778,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+779,geom779,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+780,geom780,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+781,geom781,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+782,geom782,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+783,geom783,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+784,geom784,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+785,geom785,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+786,geom786,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+787,geom787,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+788,geom788,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+789,geom789,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+790,geom790,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+791,geom791,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+792,geom792,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+793,geom793,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+794,geom794,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+795,geom795,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+796,geom796,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+797,geom797,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+798,geom798,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+799,geom799,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+800,geom800,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+801,geom801,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+802,geom802,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+803,geom803,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+804,geom804,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+805,geom805,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+806,geom806,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+807,geom807,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+808,geom808,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+809,geom809,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+810,geom810,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+811,geom811,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+812,geom812,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+813,geom813,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+814,geom814,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+815,indicator1,case1,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel1 free 0.0
+816,box2,case2,1,1/1,mjGEOM_BOX,1.8,"[1.0, 0.01, 0.005]",parcel2 free 0.0
+817,geom817,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+818,geom818,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+819,geom819,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+820,geom820,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+821,geom821,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+822,geom822,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+823,geom823,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+824,geom824,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+825,geom825,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+826,geom826,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+827,geom827,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+828,geom828,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+829,geom829,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+830,geom830,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+831,geom831,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+832,geom832,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+833,geom833,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+834,geom834,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+835,geom835,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+836,geom836,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+837,geom837,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+838,geom838,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+839,geom839,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+840,geom840,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+841,geom841,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+842,geom842,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+843,geom843,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+844,geom844,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+845,geom845,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+846,geom846,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+847,geom847,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+848,geom848,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+849,geom849,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+850,geom850,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+851,geom851,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+852,geom852,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+853,geom853,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+854,geom854,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+855,geom855,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+856,geom856,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+857,geom857,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+858,geom858,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+859,geom859,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+860,geom860,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+861,geom861,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+862,geom862,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+863,indicator2,case2,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel2 free 0.0
+864,box3,case3,1,1/1,mjGEOM_BOX,1.8,"[1.0, 0.01, 0.005]",parcel3 free 0.0
+865,geom865,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+866,geom866,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+867,geom867,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+868,geom868,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+869,geom869,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+870,geom870,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+871,geom871,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+872,geom872,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+873,geom873,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+874,geom874,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+875,geom875,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+876,geom876,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+877,geom877,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+878,geom878,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+879,geom879,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+880,geom880,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+881,geom881,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+882,geom882,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+883,geom883,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+884,geom884,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+885,geom885,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+886,geom886,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+887,geom887,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+888,geom888,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+889,geom889,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+890,geom890,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+891,geom891,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+892,geom892,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+893,geom893,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+894,geom894,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+895,geom895,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+896,geom896,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+897,geom897,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+898,geom898,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+899,geom899,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+900,geom900,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+901,geom901,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+902,geom902,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+903,geom903,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+904,geom904,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+905,geom905,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+906,geom906,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+907,geom907,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+908,geom908,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+909,indicator3,case3,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel3 free 0.0
+910,box4,case4,1,1/1,mjGEOM_BOX,1.8,"[1.0, 0.01, 0.005]",parcel4 free 0.0
+911,geom911,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+912,geom912,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+913,geom913,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+914,geom914,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+915,geom915,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+916,geom916,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+917,geom917,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+918,geom918,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+919,geom919,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+920,geom920,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+921,geom921,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+922,geom922,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+923,geom923,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+924,geom924,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+925,geom925,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+926,geom926,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+927,geom927,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+928,geom928,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+929,geom929,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+930,geom930,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+931,geom931,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+932,geom932,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+933,geom933,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+934,geom934,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+935,geom935,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+936,geom936,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+937,geom937,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+938,geom938,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+939,geom939,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+940,geom940,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+941,geom941,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+942,geom942,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+943,geom943,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+944,geom944,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+945,geom945,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+946,geom946,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+947,geom947,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+948,geom948,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+949,geom949,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+950,geom950,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+951,geom951,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+952,geom952,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+953,indicator4,case4,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel4 free 0.0
+954,box5,case5,1,1/1,mjGEOM_BOX,1.8,"[1.0, 0.01, 0.005]",parcel5 free 0.0
+955,geom955,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+956,geom956,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+957,geom957,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+958,geom958,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+959,geom959,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+960,geom960,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+961,geom961,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+962,geom962,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+963,geom963,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+964,geom964,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+965,geom965,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+966,geom966,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+967,geom967,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+968,geom968,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+969,geom969,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+970,geom970,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+971,geom971,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+972,geom972,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+973,geom973,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+974,geom974,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+975,geom975,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+976,geom976,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+977,geom977,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+978,geom978,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+979,geom979,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+980,geom980,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+981,geom981,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+982,geom982,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+983,geom983,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+984,geom984,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+985,geom985,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+986,geom986,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+987,geom987,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+988,geom988,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+989,geom989,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+990,geom990,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+991,geom991,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+992,geom992,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+993,geom993,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+994,geom994,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+995,indicator5,case5,1,0/0,mjGEOM_BOX,1.8,"[1.0, 0.005, 0.0001]",parcel5 free 0.0
+996,bench,table,1,1/1,mjGEOM_BOX,1.0,"[1.0, 0.005, 0.0001]","feed [0.0, 1.8] 0.0"
+997,geom997,table,1,1/1,mjGEOM_BOX,1.0,"[1.0, 0.005, 0.0001]","feed [0.0, 1.8] 0.0"
+998,geom998,table,1,1/1,mjGEOM_BOX,1.0,"[1.0, 0.005, 0.0001]","feed [0.0, 1.8] 0.0"
+999,geom999,table,1,1/1,mjGEOM_BOX,1.0,"[1.0, 0.005, 0.0001]","feed [0.0, 1.8] 0.0"
+1000,rail,gate,1,4/1,mjGEOM_BOX,0.18,"[1.0, 0.005, 0.0001]","swing [0.0, 1.7] 0.0"
+1001,geom1001,gate,1,0/0,mjGEOM_BOX,0.18,"[1.0, 0.005, 0.0001]","swing [0.0, 1.7] 0.0"
+1002,geom1002,gate,1,0/0,mjGEOM_BOX,0.18,"[1.0, 0.005, 0.0001]","swing [0.0, 1.7] 0.0"
+1003,geom1003,gate,1,0/0,mjGEOM_BOX,0.18,"[1.0, 0.005, 0.0001]","swing [0.0, 1.7] 0.0"
+1004,geom1004,gate,1,0/0,mjGEOM_BOX,0.18,"[1.0, 0.005, 0.0001]","swing [0.0, 1.7] 0.0"
+1005,geom1005,gate,1,0/0,mjGEOM_BOX,0.18,"[1.0, 0.005, 0.0001]","swing [0.0, 1.7] 0.0"
+1006,geom1006,gate,1,0/0,mjGEOM_BOX,0.18,"[1.0, 0.005, 0.0001]","swing [0.0, 1.7] 0.0"
+1007,mat0,conveyor,1,1/1,mjGEOM_BOX,3.2,"[1.0, 0.005, 0.0001]","index [0.0, 1.62] 0.0"
+1008,geom1008,conveyor,1,0/0,mjGEOM_BOX,3.2,"[1.0, 0.005, 0.0001]","index [0.0, 1.62] 0.0"
+1009,geom1009,conveyor,1,0/0,mjGEOM_BOX,3.2,"[1.0, 0.005, 0.0001]","index [0.0, 1.62] 0.0"
+1010,geom1010,conveyor,1,0/0,mjGEOM_BOX,3.2,"[1.0, 0.005, 0.0001]","index [0.0, 1.62] 0.0"
+1011,geom1011,conveyor,1,0/0,mjGEOM_BOX,3.2,"[1.0, 0.005, 0.0001]","index [0.0, 1.62] 0.0"
+1012,geom1012,conveyor,1,0/0,mjGEOM_BOX,3.2,"[1.0, 0.005, 0.0001]","index [0.0, 1.62] 0.0"
+1013,geom1013,conveyor,1,0/0,mjGEOM_BOX,3.2,"[1.0, 0.005, 0.0001]","index [0.0, 1.62] 0.0"
+1014,geom1014,conveyor,1,0/0,mjGEOM_BOX,3.2,"[1.0, 0.005, 0.0001]","index [0.0, 1.62] 0.0"
+1015,geom1015,conveyor,1,0/0,mjGEOM_BOX,3.2,"[1.0, 0.005, 0.0001]","index [0.0, 1.62] 0.0"
+1016,geom1016,conveyor,1,0/0,mjGEOM_BOX,3.2,"[1.0, 0.005, 0.0001]","index [0.0, 1.62] 0.0"
+1017,geom1017,conveyor,1,0/0,mjGEOM_BOX,3.2,"[1.0, 0.005, 0.0001]","index [0.0, 1.62] 0.0"
+1018,geom1018,conveyor,1,0/0,mjGEOM_BOX,3.2,"[1.0, 0.005, 0.0001]","index [0.0, 1.62] 0.0"
+1019,geom1019,conveyor,1,0/0,mjGEOM_BOX,3.2,"[1.0, 0.005, 0.0001]","index [0.0, 1.62] 0.0"
+1020,receipt0,terminal0,1,1/1,mjGEOM_BOX,0.11,"[1.0, 0.005, 0.0001]","switch0 [0.0, 0.32] 0.0"
+1021,geom1021,terminal0,1,0/0,mjGEOM_BOX,0.11,"[1.0, 0.005, 0.0001]","switch0 [0.0, 0.32] 0.0"
+1022,geom1022,terminal0,1,0/0,mjGEOM_BOX,0.11,"[1.0, 0.005, 0.0001]","switch0 [0.0, 0.32] 0.0"
+1023,geom1023,terminal0,1,0/0,mjGEOM_BOX,0.11,"[1.0, 0.005, 0.0001]","switch0 [0.0, 0.32] 0.0"
+1024,geom1024,terminal0,1,0/0,mjGEOM_BOX,0.11,"[1.0, 0.005, 0.0001]","switch0 [0.0, 0.32] 0.0"
+1025,geom1025,terminal0,1,0/0,mjGEOM_BOX,0.11,"[1.0, 0.005, 0.0001]","switch0 [0.0, 0.32] 0.0"
+1026,geom1026,terminal0,1,0/0,mjGEOM_BOX,0.11,"[1.0, 0.005, 0.0001]","switch0 [0.0, 0.32] 0.0"
+1027,geom1027,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1028,geom1028,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1029,rung0,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1030,rung1,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1031,rung2,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1032,rung3,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1033,rung4,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1034,rung5,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1035,rung6,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1036,rung7,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1037,rung8,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1038,rung9,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1039,rung10,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1040,rung11,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1041,rung12,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1042,rung13,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1043,rung14,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1044,rung15,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1045,rung16,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1046,rung17,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1047,rung18,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1048,rung19,ladder,1,1/1,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1049,stripe_bank-1,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1050,geom1050,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1051,stripe_bank1,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1052,geom1052,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1053,geom1053,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1054,geom1054,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1055,geom1055,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1056,geom1056,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1057,geom1057,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1058,geom1058,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1059,geom1059,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1060,geom1060,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1061,geom1061,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1062,geom1062,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1063,geom1063,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1064,geom1064,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1065,geom1065,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1066,geom1066,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1067,geom1067,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1068,geom1068,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1069,geom1069,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1070,geom1070,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1071,geom1071,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1072,geom1072,ladder,1,0/0,mjGEOM_BOX,1.82,"[1.0, 0.005, 0.0001]","deploy [0.0, 1.61] 0.0"
+1073,geom1073,tracker1,1,1/1,mjGEOM_BOX,0.4,"[1.0, 0.005, 0.0001]",track1x free 0.0 | track1y free 0.0
+1074,geom1074,tracker1,1,1/1,mjGEOM_BOX,0.4,"[1.0, 0.005, 0.0001]",track1x free 0.0 | track1y free 0.0
+1075,geom1075,tracker1,1,1/1,mjGEOM_BOX,0.4,"[1.0, 0.005, 0.0001]",track1x free 0.0 | track1y free 0.0
+1076,geom1076,tracker1,1,1/1,mjGEOM_CYLINDER,0.4,"[1.0, 0.005, 0.0001]",track1x free 0.0 | track1y free 0.0
+1077,geom1077,tracker1,1,1/1,mjGEOM_CYLINDER,0.4,"[1.0, 0.005, 0.0001]",track1x free 0.0 | track1y free 0.0
+1078,geom1078,tracker1,1,1/1,mjGEOM_BOX,0.4,"[1.0, 0.005, 0.0001]",track1x free 0.0 | track1y free 0.0
+1079,geom1079,tracker1,1,1/1,mjGEOM_CYLINDER,0.4,"[1.0, 0.005, 0.0001]",track1x free 0.0 | track1y free 0.0
+1080,geom1080,tracker1,1,1/1,mjGEOM_CYLINDER,0.4,"[1.0, 0.005, 0.0001]",track1x free 0.0 | track1y free 0.0
+1081,geom1081,tracker2,1,1/1,mjGEOM_BOX,0.7,"[1.0, 0.005, 0.0001]",track2x free 0.0 | track2y free 0.0
+1082,geom1082,tracker2,1,1/1,mjGEOM_BOX,0.7,"[1.0, 0.005, 0.0001]",track2x free 0.0 | track2y free 0.0
+1083,geom1083,tracker2,1,1/1,mjGEOM_CYLINDER,0.7,"[1.0, 0.005, 0.0001]",track2x free 0.0 | track2y free 0.0
+1084,geom1084,tracker2,1,1/1,mjGEOM_CYLINDER,0.7,"[1.0, 0.005, 0.0001]",track2x free 0.0 | track2y free 0.0
+1085,geom1085,tracker2,1,1/1,mjGEOM_CYLINDER,0.7,"[1.0, 0.005, 0.0001]",track2x free 0.0 | track2y free 0.0
+1086,geom1086,tracker2,1,1/1,mjGEOM_CYLINDER,0.7,"[1.0, 0.005, 0.0001]",track2x free 0.0 | track2y free 0.0
+1087,geom1087,tracker2,1,1/1,mjGEOM_CYLINDER,0.7,"[1.0, 0.005, 0.0001]",track2x free 0.0 | track2y free 0.0
+1088,geom1088,tracker2,1,1/1,mjGEOM_BOX,0.7,"[1.0, 0.005, 0.0001]",track2x free 0.0 | track2y free 0.0
+1089,geom1089,tracker2,1,1/1,mjGEOM_CYLINDER,0.7,"[1.0, 0.005, 0.0001]",track2x free 0.0 | track2y free 0.0
+1090,geom1090,tracker2,1,1/1,mjGEOM_CYLINDER,0.7,"[1.0, 0.005, 0.0001]",track2x free 0.0 | track2y free 0.0
+1091,geom1091,tracker2,1,1/1,mjGEOM_CYLINDER,0.7,"[1.0, 0.005, 0.0001]",track2x free 0.0 | track2y free 0.0
+1092,geom1092,tracker2,1,1/1,mjGEOM_CYLINDER,0.7,"[1.0, 0.005, 0.0001]",track2x free 0.0 | track2y free 0.0
+1093,geom1093,tracker2,1,1/1,mjGEOM_CYLINDER,0.7,"[1.0, 0.005, 0.0001]",track2x free 0.0 | track2y free 0.0
+1094,geom1094,tracker2,1,1/1,mjGEOM_BOX,0.7,"[1.0, 0.005, 0.0001]",track2x free 0.0 | track2y free 0.0

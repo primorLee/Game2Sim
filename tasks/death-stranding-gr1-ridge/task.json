@@ -1,0 +1,58 @@
+{
+  "id": "death-stranding-gr1-ridge",
+  "game": "Death Stranding",
+  "part": "Order 5, carry all six rare-metal cases from a waystation to one distribution center",
+  "ability": "Careful handling",
+  "robot": {
+    "model": "Fourier GR-1",
+    "base": "biped",
+    "hand": "two Unitree Dex3-1 dexterous hands",
+    "robots": 1
+  },
+  "simulator": "MuJoCo 3.5.0 + Isaac Sim 4.5 RTX",
+  "trial": "env.trial:run",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "plans": {
+    "win": "win",
+    "lose": "lose",
+    "shortcut": "shortcut"
+  },
+  "tested_rule": "interception",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "fall",
+    "off_trail",
+    "unconfirmed",
+    "missed_load",
+    "missed_pad",
+    "abandoned",
+    "gate_bypass",
+    "intercepted",
+    "river_bypass",
+    "offline"
+  ],
+  "on_github": {
+    "python": "3.12",
+    "setup": [
+      "pip install -r env/requirements.txt",
+      "python env/fetch.py"
+    ]
+  }
+}

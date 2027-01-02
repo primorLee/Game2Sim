@@ -1,0 +1,50 @@
+{"event": "two_hand_lift", "t": 3.62, "score": 0, "likes": 0, "case": 5, "pads": ["left_hand_index_1_link_pad", "left_hand_middle_1_link_pad", "left_hand_thumb_2_link_pad", "right_hand_index_1_link_pad", "right_hand_middle_1_link_pad", "right_hand_thumb_2_link_pad"], "open_deg": [0.01, 0.01, 0.0, 0.01], "closed_deg": [31.15, 31.4, 31.24, 31.5], "rise_m": 0.1213, "support_s": 0.352, "normal_n": [36.968, 44.168], "error_m": 0.00346}
+{"event": "stowed", "t": 7.82, "score": 0, "likes": 0, "case": 5, "height_m": 1.4731}
+{"event": "push_gate", "t": 8.8, "score": 0, "likes": 0, "link": "left_hand_index_1_link_pad", "angle_rad": 0.0008}
+{"event": "opened", "t": 9.208, "score": 0, "likes": 0, "angle_rad": 0.3514}
+{"event": "route", "t": 10.28, "score": 0, "likes": 0, "station": 0, "lane": 1, "survey": {"board": [[0, 23.5], [0, 4.8], [0, 6.4]], "crest": 5.096, "center": 0.015, "bank_deg": 0.0, "rough_mm": [0, 0, 0]}, "offset_m": 0.0, "dodge": 0, "speed": 0.77, "cruise": 0.91, "balance": true, "load_kg": 10.8}
+{"event": "passed", "t": 17.02, "score": 0, "likes": 0, "station": 0, "y_m": 0.014}
+{"event": "waypoint", "t": 22.92, "score": 0, "likes": 0, "leg": 1}
+{"event": "route", "t": 22.92, "score": 0, "likes": 0, "station": 1, "lane": 1, "survey": {"board": [[1, 26.0], [1, 4.6], [0, 5.9]], "crest": 5.092, "center": -0.016, "bank_deg": 0.0, "rough_mm": [18, 17, 16]}, "offset_m": 0.0, "dodge": 0, "speed": 0.77, "cruise": 0.91, "balance": true, "load_kg": 10.8}
+{"event": "detected", "t": 26.78, "score": 0, "likes": 0, "region": "MULE", "distance_m": 1.563}
+{"event": "cargo_lock", "t": 27.5, "score": 0, "likes": 0, "window_s": 1.5, "distance_m": 0.415}
+{"event": "contact_range", "t": 29.02, "score": 0, "likes": 0, "region": "MULE", "distance_m": 0.209}
+{"event": "passed", "t": 31.24, "score": 0, "likes": 0, "station": 1, "y_m": -0.014}
+{"event": "waypoint", "t": 37.16, "score": 0, "likes": 0, "leg": 2}
+{"event": "route", "t": 37.16, "score": 0, "likes": 0, "station": 2, "lane": 0, "survey": {"board": [[0, 5.9], [1, 4.2], [1, 29.1]], "crest": 4.899, "center": 0.006, "bank_deg": 0.0, "rough_mm": [0, 0, 0]}, "offset_m": 0.0, "dodge": 0, "speed": 0.46, "cruise": 0.91, "balance": true, "load_kg": 10.8}
+{"event": "timefall", "t": 39.46, "score": 0, "likes": 0, "shell_pct": 100.0}
+{"event": "passed", "t": 48.9, "score": 0, "likes": 0, "station": 2, "y_m": 1.162}
+{"event": "shelter", "t": 51.94, "score": 0, "likes": 0, "shell_pct": 70.05}
+{"event": "waypoint", "t": 55.42, "score": 0, "likes": 0, "leg": 3}
+{"event": "route", "t": 55.42, "score": 0, "likes": 0, "station": 3, "lane": 0, "survey": {"board": [[0, 0.0], [1, 0.0], [1, 0.0]], "crest": 5.115, "center": -0.123, "bank_deg": 0.0, "rough_mm": [0, 0, 0]}, "offset_m": 0.0, "dodge": 0, "speed": 0.55, "cruise": 0.91, "balance": true, "load_kg": 10.8}
+{"event": "push_ladder", "t": 59.438, "score": 0, "likes": 0, "link": "left_hand_index_1_link_pad", "angle_rad": 0.0002}
+{"event": "spanned", "t": 61.008, "score": 0, "likes": 0, "angle_rad": 1.581}
+{"event": "crossing_contact", "t": 61.454, "score": 0, "likes": 0, "support": "left_sole"}
+{"event": "passed", "t": 67.36, "score": 0, "likes": 0, "station": 3, "y_m": 1.039}
+{"event": "waypoint", "t": 73.5, "score": 0, "likes": 0, "leg": 4}
+{"event": "route", "t": 73.5, "score": 0, "likes": 0, "station": 4, "lane": 1, "survey": {"board": [[0, 4.4], [0, 7.9], [0, 30.5]], "crest": 4.992, "center": 0.117, "bank_deg": 2.2, "rough_mm": [0, 0, 0]}, "offset_m": 0.0, "dodge": 0, "speed": 0.77, "cruise": 0.91, "balance": true, "load_kg": 10.8}
+{"event": "passed", "t": 82.24, "score": 0, "likes": 0, "station": 4, "y_m": 0.101}
+{"event": "dock", "t": 88.24, "score": 0, "likes": 0, "station": 0, "in_bay": true, "distance_m": 51.581, "xy_m": [49.884, -0.001]}
+{"event": "press", "t": 88.766, "score": 0, "likes": 0, "station": 0, "link": "left_hand_middle_1_link_pad", "in_bay": true, "travel_m": 0.0172}
+{"event": "authorized", "t": 88.766, "score": 0, "likes": 0, "case": 5, "station": 0}
+{"event": "touchdown", "t": 93.302, "score": 0, "likes": 0, "case": 5, "speed_m_s": 0.06306}
+{"event": "landing", "t": 93.362, "score": 0, "likes": 0, "damage_pct": 13.0976, "case": 5, "speed_m_s": 0.06306, "impulse_ns": 1.200049, "mass_kg": 1.8}
+{"event": "delivered", "t": 93.558, "score": 1, "likes": 87, "destination": "Distribution Center West of Capital Knot City", "earned": 87, "damage_pct": 13.0976, "vibration_pct": 10.5396, "handling_pct": 2.5579, "strike_pct": 0.0, "station": 0, "case": 5, "xyz_m": [49.499, -0.78, 0.585]}
+{"event": "touchdown", "t": 99.2, "score": 1, "likes": 87, "case": 4, "speed_m_s": 0.05287}
+{"event": "landing", "t": 99.258, "score": 1, "likes": 87, "damage_pct": 5.3735, "case": 4, "speed_m_s": 0.05287, "impulse_ns": 1.119927, "mass_kg": 1.8}
+{"event": "delivered", "t": 99.458, "score": 2, "likes": 182, "destination": "Distribution Center West of Capital Knot City", "earned": 95, "damage_pct": 5.3735, "vibration_pct": 3.285, "handling_pct": 2.0885, "strike_pct": 0.0, "station": 1, "case": 4, "xyz_m": [49.495, -0.78, 0.585]}
+{"event": "touchdown", "t": 104.692, "score": 2, "likes": 182, "case": 3, "speed_m_s": 0.06121}
+{"event": "landing", "t": 104.748, "score": 2, "likes": 182, "damage_pct": 4.3138, "case": 3, "speed_m_s": 0.06121, "impulse_ns": 1.113499, "mass_kg": 1.8}
+{"event": "delivered", "t": 104.946, "score": 3, "likes": 278, "destination": "Distribution Center West of Capital Knot City", "earned": 96, "damage_pct": 4.3138, "vibration_pct": 2.2609, "handling_pct": 2.0529, "strike_pct": 0.0, "station": 2, "case": 3, "xyz_m": [49.493, -0.78, 0.585]}
+{"event": "touchdown", "t": 109.8, "score": 3, "likes": 278, "case": 2, "speed_m_s": 0.06689}
+{"event": "landing", "t": 109.854, "score": 3, "likes": 278, "damage_pct": 4.1098, "case": 2, "speed_m_s": 0.06689, "impulse_ns": 1.093705, "mass_kg": 1.8}
+{"event": "delivered", "t": 110.052, "score": 4, "likes": 374, "destination": "Distribution Center West of Capital Knot City", "earned": 96, "damage_pct": 4.1098, "vibration_pct": 2.1646, "handling_pct": 1.9452, "strike_pct": 0.0, "station": 3, "case": 2, "xyz_m": [49.491, -0.781, 0.585]}
+{"event": "touchdown", "t": 114.616, "score": 4, "likes": 374, "case": 1, "speed_m_s": 0.0677}
+{"event": "landing", "t": 114.67, "score": 4, "likes": 374, "damage_pct": 5.0116, "case": 1, "speed_m_s": 0.0677, "impulse_ns": 1.101243, "mass_kg": 1.8}
+{"event": "delivered", "t": 114.866, "score": 5, "likes": 469, "destination": "Distribution Center West of Capital Knot City", "earned": 95, "damage_pct": 5.0116, "vibration_pct": 3.0257, "handling_pct": 1.9859, "strike_pct": 0.0, "station": 4, "case": 1, "xyz_m": [49.49, -0.78, 0.585]}
+{"event": "touchdown", "t": 119.168, "score": 5, "likes": 469, "case": 0, "speed_m_s": 0.05637}
+{"event": "landing", "t": 119.182, "score": 5, "likes": 469, "damage_pct": 6.5319, "case": 0, "speed_m_s": 0.05637, "impulse_ns": 0.104501, "mass_kg": 1.8}
+{"event": "delivered", "t": 119.416, "score": 6, "likes": 562, "destination": "Distribution Center West of Capital Knot City", "earned": 93, "damage_pct": 6.5319, "vibration_pct": 6.5319, "handling_pct": 0.0, "strike_pct": 0.0, "station": 5, "case": 0, "xyz_m": [49.487, -0.782, 0.585]}
+{"event": "awaiting_network", "t": 119.416, "score": 6, "likes": 562}
+{"event": "network_online", "t": 119.952, "score": 6, "likes": 562, "link": "left_hand_index_1_link_pad", "in_bay": true, "travel_m": 0.0168}
+{"event": "order_complete", "t": 119.952, "score": 6, "likes": 562, "damage_pct": [6.5319, 5.0116, 4.1098, 4.3138, 5.3735, 13.0976]}

@@ -1,0 +1,27 @@
+{"event": "two_hand_lift", "t": 3.62, "score": 0, "likes": 0, "case": 5, "pads": ["left_hand_index_1_link_pad", "left_hand_middle_1_link_pad", "left_hand_thumb_2_link_pad", "right_hand_index_1_link_pad", "right_hand_middle_1_link_pad", "right_hand_thumb_2_link_pad"], "open_deg": [0.01, 0.01, 0.0, 0.01], "closed_deg": [31.15, 31.4, 31.24, 31.5], "rise_m": 0.1213, "support_s": 0.352, "normal_n": [36.968, 44.168], "error_m": 0.00346}
+{"event": "stowed", "t": 7.82, "score": 0, "likes": 0, "case": 5, "height_m": 1.4731}
+{"event": "push_gate", "t": 8.8, "score": 0, "likes": 0, "link": "left_hand_index_1_link_pad", "angle_rad": 0.0008}
+{"event": "opened", "t": 9.208, "score": 0, "likes": 0, "angle_rad": 0.3514}
+{"event": "route", "t": 10.28, "score": 0, "likes": 0, "station": 0, "lane": 1, "survey": {"board": [[0, 4.0], [0, 5.7], [0, 28.8]], "crest": 4.926, "center": -0.09, "bank_deg": 0.0, "rough_mm": [0, 0, 0]}, "offset_m": 0.0, "dodge": 0, "speed": 0.77, "cruise": 0.91, "balance": true, "load_kg": 10.8}
+{"event": "passed", "t": 16.82, "score": 0, "likes": 0, "station": 0, "y_m": -0.091}
+{"event": "waypoint", "t": 22.9, "score": 0, "likes": 0, "leg": 1}
+{"event": "route", "t": 22.9, "score": 0, "likes": 0, "station": 1, "lane": 2, "survey": {"board": [[1, 29.4], [1, 4.5], [0, 5.9]], "crest": 5.014, "center": -0.007, "bank_deg": 0.0, "rough_mm": [18, 18, 15]}, "offset_m": 0.0, "dodge": 0, "speed": 0.77, "cruise": 0.91, "balance": true, "load_kg": 10.8}
+{"event": "detected", "t": 27.7, "score": 0, "likes": 0, "region": "MULE", "distance_m": 1.568}
+{"event": "passed", "t": 30.08, "score": 0, "likes": 0, "station": 1, "y_m": -1.28}
+{"event": "escaped", "t": 30.68, "score": 0, "likes": 0, "region": "MULE", "closest_m": 0.822}
+{"event": "waypoint", "t": 35.26, "score": 0, "likes": 0, "leg": 2}
+{"event": "route", "t": 35.26, "score": 0, "likes": 0, "station": 2, "lane": 2, "survey": {"board": [[1, 29.3], [1, 4.6], [0, 6.0]], "crest": 5.01, "center": -0.115, "bank_deg": 0.0, "rough_mm": [0, 0, 0]}, "offset_m": 0.0, "dodge": 0, "speed": 0.46, "cruise": 0.91, "balance": true, "load_kg": 10.8}
+{"event": "timefall", "t": 37.56, "score": 0, "likes": 0, "shell_pct": 100.0}
+{"event": "passed", "t": 47.02, "score": 0, "likes": 0, "station": 2, "y_m": -1.279}
+{"event": "shelter", "t": 49.94, "score": 0, "likes": 0, "shell_pct": 70.29}
+{"event": "waypoint", "t": 53.4, "score": 0, "likes": 0, "leg": 3}
+{"event": "route", "t": 53.4, "score": 0, "likes": 0, "station": 3, "lane": 0, "survey": {"board": [[0, 0.0], [1, 0.0], [1, 0.0]], "crest": 5.124, "center": 0.122, "bank_deg": 0.0, "rough_mm": [0, 0, 0]}, "offset_m": 0.0, "dodge": 0, "speed": 0.55, "cruise": 0.91, "balance": true, "load_kg": 10.8}
+{"event": "push_ladder", "t": 57.526, "score": 0, "likes": 0, "link": "left_hand_index_1_link_pad", "angle_rad": 0.0006}
+{"event": "spanned", "t": 58.774, "score": 0, "likes": 0, "angle_rad": 1.5805}
+{"event": "crossing_contact", "t": 59.222, "score": 0, "likes": 0, "support": "left_sole"}
+{"event": "passed", "t": 65.08, "score": 0, "likes": 0, "station": 3, "y_m": 1.281}
+{"event": "waypoint", "t": 71.22, "score": 0, "likes": 0, "leg": 4}
+{"event": "route", "t": 71.22, "score": 0, "likes": 0, "station": 4, "lane": 1, "survey": {"board": [[0, 28.0], [0, 4.9], [0, 7.9]], "crest": 4.947, "center": 0.102, "bank_deg": 2.2, "rough_mm": [0, 0, 0]}, "offset_m": 0.0, "dodge": 0, "speed": 0.77, "cruise": 0.91, "balance": true, "load_kg": 10.8}
+{"event": "passed", "t": 79.88, "score": 0, "likes": 0, "station": 4, "y_m": 0.085}
+{"event": "dock", "t": 85.94, "score": 0, "likes": 0, "station": 0, "in_bay": true, "distance_m": 52.603, "xy_m": [49.886, -0.0]}
+{"event": "unconfirmed", "t": 85.94, "score": 0, "likes": 0, "reason": "policy stopped without delivery"}
