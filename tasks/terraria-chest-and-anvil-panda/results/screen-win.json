@@ -1,0 +1,113 @@
+{
+  "id": "terraria-chest-and-anvil-panda/win/0",
+  "sha256": "9017d5800f44d5992b8cd40181f25199f4e6e85f5784f28746b5fd52969acffa",
+  "frames": 3264,
+  "size": [
+    1600,
+    900
+  ],
+  "fps": 20,
+  "duration": 163.2,
+  "preview": false,
+  "grips": 17,
+  "timed_sheet": 24,
+  "extra_samples": 35,
+  "checked_key_events": 110,
+  "pixels_checked": true,
+  "decoded_mean_absolute_rgb_error": {
+    "player": {
+      "mean": 0.9902,
+      "maximum": 1.6875
+    },
+    "robot": {
+      "mean": 1.6552,
+      "maximum": 3.1111
+    }
+  },
+  "recording_sha256": "48ffbef9edb6e57656cfdec7b598f66da7f36c07d192c22380bbc644d39e38a1",
+  "code": "56244f823c",
+  "start": "cc0165bc4e",
+  "changes": [
+    {
+      "seconds": 0.0,
+      "frame": 0,
+      "sim_s": 0.0,
+      "score": 0,
+      "points": 0,
+      "reason": "",
+      "phase": "Start"
+    },
+    {
+      "seconds": 17.2,
+      "frame": 344,
+      "sim_s": 17.5,
+      "score": 1,
+      "points": 20,
+      "reason": "",
+      "phase": "Clear the furnace"
+    },
+    {
+      "seconds": 38.75,
+      "frame": 775,
+      "sim_s": 41.0,
+      "score": 2,
+      "points": 40,
+      "reason": "",
+      "phase": "Clear the furnace"
+    },
+    {
+      "seconds": 60.7,
+      "frame": 1214,
+      "sim_s": 64.3,
+      "score": 3,
+      "points": 60,
+      "reason": "",
+      "phase": "Clear the furnace"
+    },
+    {
+      "seconds": 102.2,
+      "frame": 2044,
+      "sim_s": 106.85,
+      "score": 4,
+      "points": 60,
+      "reason": "",
+      "phase": "Press"
+    },
+    {
+      "seconds": 109.4,
+      "frame": 2188,
+      "sim_s": 114.05,
+      "score": 4,
+      "points": 80,
+      "reason": "",
+      "phase": "chest to output • release"
+    },
+    {
+      "seconds": 153.25,
+      "frame": 3065,
+      "sim_s": 158.35,
+      "score": 5,
+      "points": 80,
+      "reason": "",
+      "phase": "Press"
+    },
+    {
+      "seconds": 160.25,
+      "frame": 3205,
+      "sim_s": 165.35,
+      "score": 5,
+      "points": 100,
+      "reason": "",
+      "phase": "anvil to output • release"
+    },
+    {
+      "seconds": 160.75,
+      "frame": 3215,
+      "sim_s": 165.85,
+      "score": 5,
+      "points": 100,
+      "reason": "complete",
+      "phase": "anvil to output • clear"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "terraria-chest-and-anvil/lose/0",
+  "sha256": "f5ea0dc34dedc2b728ed84a312230bfa20928741956be4544356238c09a8021b",
+  "frames": 4337,
+  "size": [
+    1600,
+    900
+  ],
+  "fps": 20,
+  "duration": 216.85,
+  "preview": false,
+  "grips": 16,
+  "timed_sheet": 24,
+  "extra_samples": 39,
+  "checked_key_events": 105,
+  "pixels_checked": true,
+  "decoded_mean_absolute_rgb_error": {
+    "player": {
+      "mean": 0.8808,
+      "maximum": 1.5579
+    },
+    "robot": {
+      "mean": 1.5734,
+      "maximum": 2.9792
+    }
+  },
+  "recording_sha256": "1af520ad7b86da9ddba3f0684e702cbfbe69b5865501204d302e122429897823",
+  "code": "2a5ae3000c",
+  "start": "cc0165bc4e",
+  "changes": [
+    {
+      "seconds": 0.0,
+      "frame": 0,
+      "sim_s": 0.0,
+      "score": 0,
+      "points": 0,
+      "reason": "",
+      "phase": "Start"
+    },
+    {
+      "seconds": 24.8,
+      "frame": 496,
+      "sim_s": 30.95,
+      "score": 1,
+      "points": 20,
+      "reason": "",
+      "phase": "Clear the furnace"
+    },
+    {
+      "seconds": 55.5,
+      "frame": 1110,
+      "sim_s": 74.4,
+      "score": 2,
+      "points": 40,
+      "reason": "",
+      "phase": "Clear the furnace"
+    },
+    {
+      "seconds": 85.25,
+      "frame": 1705,
+      "sim_s": 115.1,
+      "score": 3,
+      "points": 60,
+      "reason": "",
+      "phase": "Clear the furnace"
+    },
+    {
+      "seconds": 143.15,
+      "frame": 2863,
+      "sim_s": 191.3,
+      "score": 4,
+      "points": 60,
+      "reason": "",
+      "phase": "Press"
+    },
+    {
+      "seconds": 151.95,
+      "frame": 3039,
+      "sim_s": 202.05,
+      "score": 4,
+      "points": 80,
+      "reason": "",
+      "phase": "chest to output • release"
+    },
+    {
+      "seconds": 214.4,
+      "frame": 4288,
+      "sim_s": 290.89,
+      "score": 4,
+      "points": 80,
+      "reason": "mixed_metals",
+      "phase": "Press"
+    }
+  ]
+}
