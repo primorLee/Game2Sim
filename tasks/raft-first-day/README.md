@@ -95,7 +95,7 @@ Pictures need a graphics card. The first one in a trial takes about 20 s, becaus
 | Shortcut | `loose` | 8/16 | 0 | 427.88 | 7.75 |  |
 <!-- /results -->
 
-- How they ended: the losing plan died of thirst 8 times and of hunger 8 times, after 366 s on average, because the shark took the purifier or the grill. With a loose plate, the shortcut survived the days in which the shark first took a foundation that is not needed, always with fewer points than the winning plan
+- How they ended: the losing plan died of thirst 8 times and of hunger 8 times, after 359 s on average, because the shark took the purifier or the grill. With a loose plate, the shortcut survived the days in which the shark first took a foundation that is not needed, always with fewer points than the winning plan
 - Videos: [a win](https://github.com/user-attachments/assets/8cc47b63-b2dd-418e-a61b-d1b311befbfe) and [a loss](https://github.com/user-attachments/assets/6c645285-ba3d-421f-b96d-80547c36f0c8), both with seed 0. The main picture is what somebody sees who stands beside the raft, and the small one what the robot sees. The quiet parts run faster, and the speed is on the screen
 - What was checked in the original game, and what only in simulation: nothing was played in the original game for this task. All results come from the simulation, with plans that we wrote. No learned policy and no real robot was tested
 - Checks that do not pass or do not apply, and why: none
