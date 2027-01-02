@@ -16,4 +16,4 @@ The base of the robot is drawn as a box of the size of a Clearpath Ridgeback, 0.
 python env/fetch_assets.py     # run in the task folder. Downloads the Panda at the fixed commit (the robot of env/robot.py) and checks every file against its SHA-256 in env/assets.json
 ```
 
-The textures need no download. Rendering makes them. The videos and the recordings of every seed are in the Hugging Face dataset [HanyueShen/papers-please-checkpoint](https://huggingface.co/datasets/HanyueShen/papers-please-checkpoint/tree/v2), tag `v2`, under Apache-2.0, made by `tools/record.py` and `tools/render.py` of the task folders. Local copies go into `downloads/`, which git ignores.
+The textures need no download. Rendering makes them. The videos and the recordings of every seed are in the Hugging Face dataset [HanyueShen/papers-please-checkpoint](https://huggingface.co/datasets/HanyueShen/papers-please-checkpoint/tree/v3), tag `v3`, under Apache-2.0, made by `tools/record.py` and `tools/render.py` of the task folders. Local copies go into `downloads/`, which git ignores.

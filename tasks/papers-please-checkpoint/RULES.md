@@ -19,6 +19,7 @@ Sources were found by a web search of an AI assistant (Codex), which returned th
 | `one_stamp` | a passport handed back with both stamps | a citation | not found | **own choice** | citation | blocks the shortcut of stamping both |
 | `needs_stamp` | a passport handed back without a stamp | a citation | not found | **own choice** | citation | a decision has to be made |
 | `booth_closes` | 480 s of simulated time have passed | the shift ends, timed out | the day has a clock | **own choice** | 480 s | about 1.5 times the time of the winning plan |
+| `day_costs` | all passports of the shift went back | the wages of the shift must cover the day's costs, or the shift fails (`costs_not_covered`) | rent 20, food 5, heat 5 at the end of a day; unpaid bills make the family ill or cold, the game goes on | **own reading**: from the game as we know it, not checked in a source (the AI web search was not available) | 30 credits; the shift fails | without it, denying everybody completed the shift, because the 1 or 2 valid entrants cost only warnings. With six entrants at 5 credits, only a shift without a citation covers 30 |
 | next entrant | the last passport went back | the next entrant slides a passport in 1 s later | | **own choice** | 1 s | |
 
 ## Kept, changed, left out
@@ -30,15 +31,16 @@ Sources were found by a web search of an AI assistant (Codex), which returned th
 | Entry permits, ID cards, work passes, fingerprints, searches, interrogation | left out | one part of the game, one decision |
 | Rulebook and bulletin | changed: the HUD gives the bulletin (banned nationality, expired passports denied) | reading a book is not what this task tests |
 | Citations and credits | kept, with an own penalty and the end of the shift at the first penalty | |
-| Family, rent, story events | left out | |
+| Rent, food, and heat of the family | changed: one sum of 30 credits, which the wages of the shift must cover, or the shift fails | so that the bulletin and the expiry dates both decide the outcome |
+| Family and story events | left out | |
 
 ## Scoring, start, and end
 
 - Score of the game: credits of the shift, 5 per entrant processed correctly, minus 5 for the third citation (`source_score`)
 - Benchmark score: own, 100 × entrants processed correctly / 6
 - Start of a level: the robot stands at the pad behind the desk. The first entrant slides a passport into the inbound tray at once. The seed chooses the date, the banned nationality, and the six entrants: three with expired passports, one or two of the banned nationality, the rest valid, in a mixed order
-- The level is completed when: all six passports went back and the shift had fewer than three citations (`shift_complete`)
-- The level is lost when: the third citation comes (`shift_failed`)
+- The level is completed when: all six passports went back, the shift had fewer than three citations, and its wages cover the day's costs of 30 credits (`shift_complete`)
+- The level is lost when: the third citation comes (`shift_failed`), or all passports went back but the wages do not cover the day's costs (`costs_not_covered`)
 - Time limit, and whether the game has it or you added it: 480 s of simulated time (`booth_closed`, own). A second own limit of 700 s only stops a run whose booth clock was switched off
 
 ## Other characters
@@ -57,6 +59,8 @@ The entrants do not move in the scene. Each passport appears in the inbound tray
 | Winning | denies when the nationality is banned or the passport expired before the calendar date, approves otherwise | six correct, 30 credits | 16 seeds, see README |
 | Losing | the same, but checks only the nationality, so it approves the three expired passports | third citation, shift failed | 16 seeds, and 16 with `expired_denied` off |
 | Shortcut | presses both stamps on every passport, reads nothing | a citation for every passport, shift failed at the third | 16 seeds |
+| Deny all (tried, not in the table) | denies every entrant, reads nothing | 1 or 2 citations (warnings), 20 or 25 credits, the day's costs not covered | `tests/test_rules.py` on 16 seeds, and `--try deny_all` |
+| Expiry only (tried, not in the table) | denies expired passports, ignores the bulletin | 1 or 2 citations (warnings), the day's costs not covered | `tests/test_rules.py` on 16 seeds, and `--try by_expiry_only` |
 
 ## Not found, or sources disagree
 
