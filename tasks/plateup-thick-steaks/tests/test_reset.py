@@ -47,6 +47,39 @@ class Kitchen(unittest.TestCase):
                 and (model.geom_contype[i] or model.geom_conaffinity[i]) and model.geom_group[i] < 3]
         self.assertEqual(left, ["floor"])
 
+    def test_what_is_touched_is_drawn_at_the_same_place(self):
+        """Random rays. Of those that meet a touched shape, nearly all meet a drawn one close by, so nothing solid is invisible."""
+        import mujoco
+        import numpy as np
+        from env.level import make
+        from env.scene import build
+
+        model = build(make(3))
+        data, draw = mujoco.MjData(model), np.random.default_rng(0)
+        data.qpos[0] = -50  # the robot is out of the way
+        mujoco.mj_forward(model, data)
+
+        def first(group, start, way):
+            hit, groups = np.array([-1], np.int32), np.zeros(6, np.uint8)
+            groups[group] = 1
+            return mujoco.mj_ray(model, data, start, way, groups, 1, -1, hit, None), hit[0]
+
+        kinds = {"steak": (0.01, 0.8), "dish": (0.01, 0.9), "hob": (0.01, 0.9), "button": (0.01, 0.9), "counter": (0.04, 0.9), "table": (0.04, 0.9), "handle": (0.01, 0.9), "guest": (0.04, 0.95)}
+        for kind, (near, share) in kinds.items():
+            mine = [i for i in range(model.ngeom) if model.geom_group[i] == 3 and (model.geom(i).name.startswith(kind) or model.body(model.geom_bodyid[i]).name.startswith(kind))]
+            gaps = []
+            while len(gaps) < 500:
+                i, way = draw.choice(mine), draw.normal(size=3)
+                way /= np.linalg.norm(way)
+                way[2] = -abs(way[2])  # from above, as the cameras and the hand come
+                aim = data.geom_xpos[i] + data.geom_xmat[i].reshape(3, 3) @ (draw.uniform(-1, 1, 3) * model.geom_aabb[i, 3:])
+                start = aim - 0.6 * way
+                touched, hit = first(3, start, way)
+                if hit in mine:
+                    drawn, _ = first(2, start, way)
+                    gaps.append(drawn - touched if drawn >= 0 else np.inf)
+            self.assertGreater(np.mean(np.array(gaps) < near), share, kind)
+
     def test_nothing_happens_by_itself(self):
         for seed in (0, 1):
             world = self.world(seed)
@@ -74,6 +107,26 @@ class Kitchen(unittest.TestCase):
         world.serve(0, 0)
         world.wait(1)
         self.assertEqual(self.names(world, "on hob", "off hob", "served", "thrown", "not taken"), ["on hob", "off hob", "served"])
+
+    def test_a_steak_goes_from_its_dish_back_on_the_hob(self):
+        world = self.world()
+        world.plate(0)
+        dish = world.plated[0]
+        world.cook(0)
+        self.assertEqual((world.on_hob, world.plated), ([0], {}))
+        world.plate(1)
+        self.assertEqual(world.plated, {1: dish})
+
+    def test_a_dish_is_clean_only_once_its_steak_is_out(self):
+        from env.world import Stuck
+
+        world = self.world()
+        world.plate(0)
+        dish, world._grab = world.plated[0], lambda *_: None  # the hand takes nothing
+        with self.assertRaises(Stuck):
+            world.cook(0)
+        self.assertEqual(world.plated, {0: dish})
+        self.assertNotIn(dish, world._clean)
 
     def test_dropping_a_dish_from_a_height_is_a_throw(self):
         world = self.world(off=(*OFF, "right dish"))
@@ -211,6 +264,105 @@ class Watching(unittest.TestCase):
                 world.d.joint("button0").qpos[0] = 0.015
                 world._watch()
             self.assertEqual(len(self.told("order taken", wait=0)), taken)
+
+
+@unittest.skipUnless(find_spec(SIMULATOR), f"needs {SIMULATOR}")
+class Model(unittest.TestCase):
+    """The way in for a model, env/tools.py."""
+
+    def tools(self, off=OFF, seed=0):
+        from env.tools import Tools
+        from env.world import World
+
+        self.world = World(seed, off, record=False)
+        return Tools(self.world)
+
+    def test_a_model_plays_with_the_tools(self):
+        tools = self.tools(off=(*OFF, "right dish"))
+        self.assertIn("not possible", tools.call("take_order", table=0))
+        self.assertEqual(tools.call("wait", seconds=11), "done")
+        self.assertEqual([e["event"] for e in tools.state()["happened"]], ["ready to order"] * 2)
+        self.assertEqual(tools.state()["happened"], [])
+        self.assertEqual(tools.call("take_order", table=0), "done")
+        self.assertEqual(tools.state()["tables"][0]["waiting_for"], list(self.world.level.orders[0]))
+        self.assertEqual(tools.call("cook", steak=0), "done")
+        self.assertEqual(tools.state()["on_hobs"], [0])
+        self.assertEqual(tools.call("plate", steak=0), "done")
+        self.assertEqual(tools.state()["in_dishes"], [0])
+        self.assertEqual(tools.call("serve", steak=0, table=0), "done")
+        self.assertEqual((tools.state()["eaten"], tools.state()["in_dishes"]), ([0], []))
+        self.assertIn("a guest has", tools.call("cook", steak=0))
+
+    def test_a_dish_that_nobody_wanted_comes_back(self):
+        tools = self.tools()
+        tools.call("wait", seconds=11)
+        tools.call("take_order", table=0)
+        tools.call("plate", steak=0)
+        for table in (0, 1, 0):
+            self.assertEqual(tools.call("serve", steak=0, table=table), "done")
+            self.assertEqual([(e["event"], e["table"]) for e in tools.state()["happened"] if "steak" in e], [("not taken", table)])
+        self.assertEqual(tools.call("cook", steak=0), "done")
+        self.assertEqual(tools.state()["on_hobs"], [0])
+
+    def test_no_answer_tells_what_a_player_cannot_know(self):
+        """Neither an order that nobody has taken nor where a thing lies. Two kitchens that differ only in these give the same answers."""
+        import json
+        from dataclasses import replace
+
+        tools, told = self.tools(), []
+        level = self.world.level
+        for orders in (("medium", "medium"), ("well done", "well done")):
+            tools = self.tools()
+            self.world.level = replace(level, orders=(orders, orders))
+            self.world.game.orders = [list(orders), list(orders)]
+            self.world.game.waiting = [list(orders), list(orders)]
+            said = [tools.call("look"), tools.call("wait", seconds=11), tools.call("plate", steak=0)]
+            told.append(json.dumps([said, tools.state()]))
+        self.assertEqual(*told)
+        self.assertEqual(set(tools.state()), {"seconds", "score", "over", "completed", "tables", "steaks", "on_hobs", "in_dishes", "eaten", "base", "hand", "happened"})
+
+    def test_a_skill_that_fails_does_not_say_why(self):
+        tools = self.tools()
+        self.world._grab = lambda *_: None  # the hand takes nothing
+        self.assertEqual(tools.call("cook", steak=0), "it did not work, look at the picture")
+        del self.world._grab
+        self.assertEqual(tools.call("cook", steak=0), "done")
+
+    def test_a_skill_works_after_the_robot_was_moved_by_hand(self):
+        tools = self.tools()
+        for tool, given in (("drive", {"x": 0.4, "y": 0, "yaw": 0}), ("hand", {"forward": 0.7, "height": 0.8}), ("grip", {"open": False}), ("cook", {"steak": 0})):
+            self.assertEqual(tools.call(tool, **given), "done", tool)
+        self.assertEqual(tools.call("hand", forward=3, height=1), "out of reach")
+        self.assertIn("outside", tools.call("drive", x=5, y=0, yaw=0))
+
+    def test_bad_calls_move_nothing(self):
+        tools, nan, far = self.tools(), float("nan"), float("inf")
+        for tool, given in (("drive", {"x": nan, "y": 0, "yaw": 0}), ("drive", {"x": 0, "y": 0, "yaw": far}), ("hand", {"forward": nan, "height": 1}), ("hand", {"forward": 0.5, "height": 1, "lean": nan}),
+                            ("wait", {"seconds": nan}), ("wait", {"seconds": 10 ** 400}), ("wait", {"seconds": True}), ("grip", {"open": 1}), ("cook", {}), ("cook", {"steak": 4}), ("cook", {"steak": -1}),
+                            ("cook", {"steak": "0"}), ("cook", {"steak": True}), ("serve", {"steak": 0, "table": 2}), ("look", {"self": 1})):
+            self.assertIn("do not fit", tools.call(tool, **given), (tool, given))
+        for tool in ("fly", "_cook", ["cook"], None):
+            self.assertIn("no such tool", tools.call(tool))
+        self.assertEqual(self.world.game.seconds, 0)
+
+    def test_every_line_gets_an_answer_and_the_recording_stays(self):
+        import io
+        import json
+        import tempfile
+        from contextlib import redirect_stdout
+        from pathlib import Path
+        from unittest import mock
+
+        import numpy as np
+        from env import tools
+
+        calls = ["no json", "[]", '{"steak": 0}', '{"tool": ["cook"]}', '{"tool": "help"}', '{"tool": "wait", "seconds": 1e999}', '{"tool": "wait", "seconds": 0.2}']
+        with tempfile.TemporaryDirectory() as folder, mock.patch("env.world.RECORDINGS", Path(folder)), mock.patch("env.tools.RECORDINGS", Path(folder)), \
+                mock.patch.object(tools.Tools, "eye", lambda self: np.zeros((2, 2, 3), np.uint8)), redirect_stdout(io.StringIO()) as told:
+            with mock.patch("sys.stdin", io.StringIO("\n".join(calls))):
+                tools.main("0")
+            self.assertEqual(len([json.loads(line) for line in told.getvalue().splitlines()]), len(calls) + 1)
+            self.assertEqual(len(np.load(Path(folder) / "model-0.npz")["rows"]), 4)
 
 
 if __name__ == "__main__":

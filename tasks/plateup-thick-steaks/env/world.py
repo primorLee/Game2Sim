@@ -24,7 +24,7 @@ STEAK_Z, HANDLE_Z = 0.02, 0.042  # height of the fingers over what the steak or 
 DROP = 0.005  # the hand opens this much above the place
 TRIES = 3
 PILE = 0.15  # a steak up to this high over the floor of a dish belongs to it, so a pile of steaks is seen as one
-DOING = ("nothing", "take_order", "cook", "plate", "serve")
+DOING = ("nothing", "take_order", "cook", "plate", "serve", "drive", "hand", "grip")
 RECORDINGS = Path(__file__).resolve().parents[1] / "recordings"
 
 
@@ -68,7 +68,7 @@ class World:
         self.rows, self._ticks, self.doing = [] if record else None, 0, "nothing"
         self._finger = self.m.joint("right_driver_joint").dofadr[0]
         self._clean = sorted(range(len(self.level.dishes)), key=lambda i: abs(self.level.dishes[i][1] - sum(self.level.hobs) / self.hobs))
-        self._plated, self._seats = {}, [0] * self.tables
+        self.plated, self._seats = {}, [0] * self.tables  # plated: steak and its dish
         paint(self.m, self._stages())
 
     @property
@@ -178,26 +178,28 @@ class World:
     def cook(self, steak):
         """Takes a steak from the counter, or from its dish, and lays it on a free hob."""
         with self._busy("cook"):
-            if steak in self._plated:
-                self._clean.insert(0, self._plated.pop(steak))
             used = {hob.steak for hob in self._hob} - {None}
             free = next(i for i, hob in enumerate(self._hob) if hob.steak not in used)
             self._carry(steak, (WORK_X, self.level.hobs[free]), TOP + 2 * GRIDDLE[2])
             if steak not in self.on_hob:
                 raise Stuck(f"steak {steak} does not lie on the hob")
+            if steak in self.plated:
+                dish = self.plated.pop(steak)
+                self._clean.insert(0 if self.place(f"dish{dish}")[0] > 0 else len(self._clean), dish)  # one on a table is taken last
 
     def plate(self, steak):
         """Lays a steak into a clean dish."""
         with self._busy("plate"):
-            dish = self._plated[steak] = self._clean.pop(0)
+            dish = self._clean[0]
             self._carry(steak, self.place(f"dish{dish}")[:2], TOP + FLOOR)
             if math.dist(self.place(f"steak{steak}")[:2], self.place(f"dish{dish}")[:2]) > 0.05:
                 raise Stuck(f"steak {steak} does not lie in the dish")
+            self.plated[steak] = self._clean.pop(0)
 
     def serve(self, steak, table):
         """Takes the dish of a steak by its handle and puts it down in front of a guest."""
         with self._busy("serve"):
-            name, robot = f"dish{self._plated[steak]}", self.robot
+            name, robot = f"dish{self.plated[steak]}", self.robot
             for _ in range(TRIES):
                 turned = self.d.xmat[self._body[name]].reshape(3, 3)
                 self._grab((self.place(name) + turned @ (-HANDLE, 0, 0))[:2], TOP + HANDLE_Z)
@@ -223,14 +225,14 @@ class World:
                 break
         else:
             raise Stuck(f"{name} could not be lifted")
-        self._stand(*to, 0.0)
+        self._face(to)
         self._hand(to, height + STEAK_Z + DROP, 1.2)
         self._release()
 
     def _grab(self, at, z):
-        """Lowers the open hand to a point on the counter, shuts it, and lifts."""
+        """Lowers the open hand to a point on the counter, or on a table, shuts it, and lifts."""
         self.robot.grip = 0.0
-        self._stand(*at, 0.0)
+        self._face(at)
         self._hand(at, z)
         self.robot.grip = 255.0
         self.robot.wait(0.3)
@@ -251,6 +253,13 @@ class World:
         if not self.robot.drive(x - math.cos(yaw) * AWAY, y - math.sin(yaw) * AWAY, yaw):
             raise Stuck("the way was blocked")
 
+    def _face(self, at):
+        """Stands in front of a point on the counter or on a table. To turn from one to the other, the hand has to be drawn in."""
+        yaw = 0.0 if at[0] > 0 else math.pi
+        if math.cos(yaw - self.robot.goal[2]) < 0 and math.dist(self.d.site_xpos[self.robot.site], self.robot.local(*CARRY)) > 0.05:
+            self._tuck()
+        self._stand(*at, yaw)
+
     def _hand(self, at, z, seconds=1.8):
         """From above down to a height."""
         self._lead([np.array([*at, HIGH]), np.array([*at, z])], seconds)
@@ -262,6 +271,14 @@ class World:
     def _tuck(self):
         """Draws the hand in for the way between the counter and the tables."""
         self._lead([self.robot.local(*CARRY)], 0.9)
+
+    def draw_in(self):
+        """Brings the hand back from wherever it is: first up, if it can, then in."""
+        try:
+            self._up()
+        except Stuck:
+            pass  # too far out to go straight up
+        self._tuck()
 
     def _lead(self, points, seconds):
         if not self.robot.move_hand(points, downward(self.robot.goal[2], LEAN), seconds):

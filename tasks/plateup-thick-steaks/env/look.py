@@ -427,7 +427,7 @@ def add_guest(root, world, i, y, side):
         top.ball((head[0] - 0.075, y, head[2] + 0.1), (0.042, 0.042, 0.04))
     for shape, name in ((wool, "wool"), (face, "skin"), (top, "hair"), (lips, "lips"), (wood, "chair"), (legs, "legs"), (dark, "shoes")):
         shape.into(root, world, f"look_{name}{i}{side}")
-    return {f"guest{i}{side}"}
+    return {geom.get("name") for geom in world.findall("geom") if geom.get("name", "").startswith(f"guest{i}{side}_")}
 
 
 def add_eye(root, base):

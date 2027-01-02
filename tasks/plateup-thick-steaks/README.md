@@ -27,7 +27,7 @@ A wheeled robot with one manipulator runs a small restaurant alone. It takes the
   - A dish has an upright handle for the gripper, which the plate of the game does not have. It can slip, tip, and fall, and so can a steak. Nothing breaks or spills
   - The guests, the counter, and the tables cannot move. The guests only sit there, and a button on each table takes the order
   - The mast of the camera is only drawn and touches nothing
-  - The finished look is only drawn: everything is touched as a plain shape, and nothing touches the walls, the shelf, and the lamps. The drawn shapes differ a little from the touched ones. The counter and the tables are closed boxes down to the floor: the handles and knobs of the counter stick out of its box by up to 2 cm, its plinth stands 8 cm behind the front, and the folds of a tablecloth lie up to 2 cm inside. A steak is up to 5 mm shorter than its block, and more at the corners. A guest is touched as a box of 24 x 34 cm, 1.1 m high, so the head, the arms on the table, and the chair are only drawn, and so is the cutlery. The ribs of the hob leave their marks on all sides of a steak
+  - The finished look is only drawn: everything is touched as a plain shape, and nothing touches the walls, the shelf, and the lamps. The drawn shapes differ a little from the touched ones. The counter and the tables are closed boxes down to the floor: the handles and knobs of the counter stick out of its box by up to 2 cm, its plinth stands 8 cm behind the front, and the folds of a tablecloth lie up to 2 cm inside. Random rays from outside, about 200 to 900 for each thing, seed 5000: the drawn surface lay more than 3 cm behind the touched one for 6 % of the rays at the counter, mostly at its plinth, 3 % at the tables, and at most 1.5 % at a guest. A steak is up to 5 mm shorter than its block, and more at the corners. A guest and the chair are touched as 32 round and square pieces that follow the drawing. Only the hair, the face, and the cutlery are drawn alone. The ribs of the hob leave their marks on all sides of a steak
 
 ## Run it
 
@@ -71,6 +71,19 @@ python skills/game2sim/scripts/run_trials.py tasks/plateup-thick-steaks --try on
 ```
 
 It prints how the round ended: one guest eats, the partner gets nothing, and the patience of the table runs out. Once the table is played, and while your function is in the file, `check_task.py` says that the code has changed since the trials. That is expected: do not play the table with `--again`, take the function out again.
+
+### A model as the player
+
+```bash
+cd tasks/plateup-thick-steaks
+python -m env.tools 5000
+```
+
+This starts a round and reads one call per line, such as `{"tool": "take_order", "table": 0}`, `{"tool": "cook", "steak": 0}`, or `{"tool": "wait", "seconds": 5}`. After every call it answers with one line of JSON: what happened in words, the time, the score, what the game shows over each table, how far each steak is cooked, which steaks are on a hob, in a dish, or eaten, where the robot itself is, the new events, and the path of a picture from the camera of the robot. It does not tell an order that nobody has taken, where a thing lies, or why a skill failed. `{"tool": "help"}` lists the tools. With `drive`, `hand`, and `grip` a model can also move the robot itself. The skills `cook`, `plate`, and `serve` find the steaks and dishes by their exact positions.
+
+The clock runs only while a tool works, so time to think is not counted. Steaks count from 0 and start raw on the counter. The picture needs OpenGL. When the round or the input ends, the recording is in `recordings/model-5000.npz`, and `python tools/video.py model-5000 out.mp4` makes a video of it.
+
+A script that reads only these answers has played one whole round: seed 5000, completed, 20 coins, 408 s. No model has played it yet.
 
 ### Pictures and videos
 

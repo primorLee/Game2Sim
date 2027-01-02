@@ -77,7 +77,37 @@ def add_table(world, i, y):
     ET.SubElement(button, "joint", name=f"button{i}", type="slide", axis="0 0 -1", limited="true", range=text(0, TRAVEL), stiffness="300", springref="-0.01", damping="5")
     ET.SubElement(button, "geom", name=f"button{i}", type="cylinder", size=text(BUTTON_R, BUTTON_UP / 2), mass=".05", rgba=".9 .7 .1 1", friction=".6 .01 .0005")
     for side in (-1, 1):
-        box(world, f"guest{i}{side}", (TABLE_X - 0.55, y + side * SEAT, 0.55), (0.12, 0.17, 0.55), ".3 .45 .7 1")
+        add_guest(world, f"guest{i}{side}", TABLE_X - 0.55, y + side * SEAT)
+
+
+def add_guest(world, name, x, y):
+    """A guest on a chair from round and square pieces, close to what env/look.py draws. In one box the arm of the robot would meet air that is not empty."""
+    count = 0
+
+    def piece(kind, **more):
+        nonlocal count
+        ET.SubElement(world, "geom", name=f"{name}_{count}", type=kind, rgba=".3 .45 .7 1", friction="0.6 .01 .0005", condim="4", **more)
+        count += 1
+
+    def limb(radius, *points):
+        for a, b in zip(points, points[1:]):
+            piece("capsule", size=text(radius), fromto=text(x + a[0], y + a[1], a[2], x + b[0], y + b[1], b[2]))
+
+    limb(0.038, (-0.005, 0, 0.95), (0, 0, 1.06))  # the neck
+    piece("ellipsoid", pos=text(x + 0.005, y, 1.135), size=text(0.095, 0.085, 0.105))
+    for a in (-1, 1):
+        limb(0.105, (-0.015, a * 0.045, 0.56), (-0.015, a * 0.045, 0.86))
+        limb(0.04, (-0.012, a * 0.135, 0.915), (0.03, a * 0.178, 0.84), (0.1, a * 0.175, 0.79))
+        limb(0.03, (0.1, a * 0.175, 0.79), (0.2, a * 0.135, 0.79), (0.265, a * 0.1, 0.788))
+        limb(0.018, (0.265, a * 0.1, 0.785), (0.3, a * 0.083, 0.776), (0.342, a * 0.064, 0.77))
+        limb(0.063, (-0.02, a * 0.075, 0.525), (0.16, a * 0.08, 0.525), (0.3, a * 0.08, 0.5))
+        limb(0.045, (0.21, a * 0.08, 0.46), (0.19, a * 0.08, 0.09))
+        limb(0.034, (0.17, a * 0.08, 0.036), (0.235, a * 0.08, 0.034))
+        piece("box", pos=text(x + 0.17, y + a * 0.16, 0.215), size=text(0.016, 0.016, 0.215))  # the legs of the chair
+        piece("box", pos=text(x - 0.17, y + a * 0.16, 0.46), size=text(0.014, 0.016, 0.46))
+    piece("box", pos=text(x, y, 0.435), size=text(0.19, 0.185, 0.015))
+    for z in (0.66, 0.76, 0.86):
+        piece("box", pos=text(x - 0.17, y, z), size=text(0.009, 0.15, 0.028))
 
 
 def add_dish(world, i, x, y, turn):

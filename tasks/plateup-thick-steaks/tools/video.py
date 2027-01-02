@@ -133,7 +133,7 @@ def main(name, out):
         past = [line for e in events if e["t"] <= now and (line := told_by(e, e in first))]
         draw.text((16, 40), past[-1] if past else "", "#ffd54f", FONT)
         for i, ty in enumerate(level.tables):
-            sx, sy = on_screen((TABLE_X + DEEP / 2, ty - TABLE_LONG / 2, TOP))  # on the front of the cloth, where it hides no guest and no dish
+            sx, sy = on_screen((TABLE_X + DEEP / 2, ty - TABLE_LONG / 2, TOP))  # on the front of the cloth, where it hides no dish of this table. It can hide a guest of a nearer one
             line, part, rest = table_state(events, i, now, off)
             label(draw, sx, sy + 12, f"Table {i + 1}", line, part, rest)
         for i, hy in enumerate(level.hobs):
