@@ -3,6 +3,7 @@
 ## Done
 
 - Rules as code with one test for each, and the three plans by the rules alone.
+- Both plans serve a finished dish before they put the next steak on. With the other habit, hob first, the result is the same: win 64 of 64, lose 0 of 64, at three paces of the hands.
 - The timer and the speed of the hob measured in recordings of the original, see `RULES.md`.
 - The robot in an empty scene: it takes a steak from a hob, lays it into a dish, takes the dish by its handle, drives 2.3 m to a table, turns around on the way, and puts it down. 20 of 20 tries, with the steak and the dish up to 1 cm off and the steak turned up to 6 degrees. One try takes 44.5 s.
 
@@ -22,7 +23,6 @@ The Stanford TidyBot of MuJoCo Menagerie: a base that drives sideways and a Kino
 
 - Scene with two tables, two hobs, raw steaks, and dishes. Taking an order by a press. Detectors. Trials.
 - Factor of 4 for all times: check it against the real times of the robot in the scene. By the rules alone the winning plan completes 64 of 64 seeds with 16 s for each handling and 30 s for each trip, 60 of 64 with 18 and 36 s, and 54 of 64 with 20 and 40 s. What fails then is the wait of the second table for its first dish. If the robot is slower than 16 and 30 s, the factor has to grow.
-- Both plans serve a finished dish before they put the next steak on. A plan that fills the hob first would save the losing order of cooking in some rounds. Measure it.
 
 ## Failed
 
