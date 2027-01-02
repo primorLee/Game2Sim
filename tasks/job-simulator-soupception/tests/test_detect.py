@@ -53,8 +53,9 @@ class ContactTests(unittest.TestCase):
 
         pull(r)
         r.press(TAP)
-        self.assertTrue(r.game.water)
-        self.assertEqual(sum(e["event"] == "dispense" for e in r.game.events), 1)
+        self.assertTrue(r.game.cup)
+        self.assertFalse(r.game.water)
+        self.assertEqual(sum(e["event"] == "pitcher_filled" for e in r.game.events), 1)
 
     def test_recipe_swap_preserves_arm_and_third_food(self):
         import numpy as np

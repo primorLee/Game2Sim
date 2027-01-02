@@ -73,7 +73,9 @@ def ingredients(a):
             # A tiny bowl and steam on the front label.
             a.oval((0.0196, 0, 0.030), (0.0006, 0.008, 0.0045), "90311d", b)
             for y in (-0.004, 0, 0.004):
-                a.line((0.0197, y, 0.035), (0.0197, y + 0.001, 0.039), 0.0007, "90311d", b)
+                a.line(
+                    (0.0197, y, 0.035), (0.0197, y + 0.001, 0.039), 0.0007, "90311d", b
+                )
 
 
 def cooker(a, plate):
@@ -130,7 +132,7 @@ def cooker(a, plate):
             "e2fcff",
             name=f"bubble{i}",
         )
-    # The metal tube is fixed at the far edge so that overhead insertion stays clear.
+    # The tap fills the carriage-mounted pitcher at the end of the guide.
     u, v = TAP
     a.hide("switchcap")
     a.block((u, v, 0.009), (0.044, 0.044, 0.009), "enamel")
@@ -139,29 +141,72 @@ def cooker(a, plate):
     a.cyl((0, 0, 0), 0.035, 0.010, "177381", b)
     a.cyl((0, 0, 0.0096), 0.029, 0.0006, "1f96a7", b)
     a.oval((0, 0, 0.0106), (0.012, 0.009, 0.0004), "e0ffff", b)
-    a.block((-0.009, 0, 0.0106), (0.006, 0.006, 0.0004), "e0ffff", b, euler="0 0 .785398")
-    a.cable([(u, v + 0.042, 0.011), (0.592, -0.265, 0.011), (0.592, -0.184, 0.011)], 0.006, "tin")
-    a.cyl((0.592, -0.184, 0.012), 0.028, 0.012, "tin")
-    a.cable(
-        [
-            (0.592, -0.184, 0.019),
-            (0.592, -0.184, 0.098),
-            (0.587, -0.177, 0.114),
-            (0.572, -0.163, 0.120),
-            (0.517, -0.090, 0.120),
-            (0.514, -0.082, 0.107),
-        ],
-        0.0085,
-        "tin",
+    a.block(
+        (-0.009, 0, 0.0106), (0.006, 0.006, 0.0004), "e0ffff", b, euler="0 0 .785398"
     )
-    a.cyl((0.514, -0.082, 0.100), 0.012, 0.012, "tin")
-    a.cyl((0.514, -0.082, 0.090), 0.0125, 0.003, "cast")
-    a.cyl((0.514, -0.082, 0.067), 0.004, 0.022, "90def0", alpha=0.75, name="stream")
+    from env.physics import NOZZLE
+
+    for start, end, r in NOZZLE:
+        a.line(start, end, r, "tin")
+    a.cyl((0.718, -0.07, 0.011), 0.021, 0.011, "enamel")
+    a.cyl((0.65, -0.07, 0.171), 0.012, 0.009, "cast")
+    a.cyl((0.65, -0.07, 0.151), 0.004, 0.015, "90def0", alpha=0.72, name="filljet")
+    a.cyl((0.481, -0.07, 0.072), 0.006, 0.038, "90def0", alpha=0.67, name="stream")
+    a.block((0.583, -0.207, 0.005), (0.094, 0.031, 0.005), "cast")
+    for side in (-1, 1):
+        a.block((0.583, -0.207 + side * 0.023, 0.011), (0.094, 0.004, 0.004), "tin")
+        for j in range(6):
+            a.block(
+                (0.515 + j * 0.027, -0.207 + side * 0.027, 0.012),
+                (0.001, 0.006, 0.002),
+                "china",
+            )
+    c = a.w.find('.//body[@name="cup"]')
+    a.cyl((0, 0, -0.033), 0.029, 0.003, "tin", c)
+    a.ring((0, 0, 0.035), 0.029, 0.0025, "tin", c)
+    a.ring((0, 0, -0.028), 0.029, 0.0018, "enamel", c)
+    for j in range(24):
+        th = math.tau * j / 24
+        a.block(
+            (0.028 * math.cos(th), 0.028 * math.sin(th), 0.001),
+            (0.0018, 0.0038, 0.034),
+            "9fcbde",
+            c,
+            alpha=0.47,
+            euler=vec([0, 0, th]),
+        )
+    for j in range(5):
+        a.block(
+            (0.030, 0, -0.020 + j * 0.010),
+            (0.001, 0.008 if j % 2 else 0.005, 0.001),
+            "enamel",
+            c,
+        )
+    a.cyl((0, 0, -0.004), 0.026, 0.024, "58b7e9", c, alpha=0.71, name="dose")
+    carrier = a.w.find('.//body[@name="carriage"]')
+    a.block((0, 0, 0.056), (0.015, 0.016, 0.002), "e4b053", carrier)
+    a.line((0, 0.137, 0.095), (0, 0.074, 0.095), 0.0045, "tin", carrier)
+    # A simmer and steam plume driven by the same state as the policy view.
+    for j in range(24):
+        th = j * 2.39996
+        d = 0.045 + 0.039 * (j % 7) / 6
+        a.oval(
+            (POT[0] + d * math.cos(th), d * math.sin(th), 0.054 + j % 5 * 0.014),
+            (0.007 + j % 3 * 0.003, 0.009 + j % 3 * 0.002, 0.014 + j % 4 * 0.003),
+            "f1faff",
+            alpha=0.0,
+            name=f"mist{j}",
+        )
+    a.camera("pour", (0.304, 0.389, 0.407), (0.536, -0.065, 0.069), 40)
+    a.camera("stove", (0.837, 0.295, 0.425), (0.452, -0.008, 0.058), 39)
+    a.camera("service", (1.099, -0.52, 0.636), (0.329, 0.021, 0.080), 43)
 
 
 def room(a):
     a.hide("counter")
     a.hide("storage")
+    a.block((1.68, 0, 0.08), (0.04, 2.4, 1.49), "concrete_wall_004")
+    a.block((0.55, 0, -0.861), (1.76, 2.3, 0.025), "concrete_wall_004")
     a.block((0.255, 0, -0.027), (0.493, 0.728, 0.027), "wood_table_001")
     for j in (-1, 1):
         a.line((0.742, j * 0.71, -0.023), (-0.21, j * 0.71, -0.023), 0.012, "tin")
@@ -183,7 +228,10 @@ def room(a):
     for j in range(-5, 6):
         a.block((-0.287, j * 0.284, -0.238), (0.011, 0.135, 0.22), "1c746e")
         a.line(
-            (-0.264, j * 0.284 - 0.056, -0.081), (-0.264, j * 0.284 + 0.056, -0.081), 0.007, "tin"
+            (-0.264, j * 0.284 - 0.056, -0.081),
+            (-0.264, j * 0.284 + 0.056, -0.081),
+            0.007,
+            "tin",
         )
     for z in (0.389, 0.668):
         a.block((-0.532, 0.11, z), (0.092, 1.08, 0.011), "wood_table_001")
@@ -216,21 +264,32 @@ def room(a):
         else:
             a.block((-0.489, y, 0.088), (0.004, 0.032, 0.037), "tin")
             for dx in (-1, 0, 1):
-                a.block((-0.484, y + dx * 0.017, 0.088), (0.001, 0.003, 0.027), "304448")
+                a.block(
+                    (-0.484, y + dx * 0.017, 0.088), (0.001, 0.003, 0.027), "304448"
+                )
     for i in (-1, 1):
         a.block((0.25, i * 1.47, 0.43), (1.5, 0.021, 1.38), "e4c488")
         a.block((0.25, i * 1.42, 0.33), (1.1, 0.015, 0.08), "b6432b")
         for j in range(-3, 5):
             a.block(
-                (0.21 * j, i * 1.43, 0.58), (0.1, 0.017, 0.122), "287672" if j % 2 else "e4e0c7"
+                (0.21 * j, i * 1.43, 0.58),
+                (0.1, 0.017, 0.122),
+                "287672" if j % 2 else "e4e0c7",
             )
             a.block(
-                (0.21 * j, i * 1.43, 0.083), (0.1, 0.017, 0.122), "e4e0c7" if j % 2 else "287672"
+                (0.21 * j, i * 1.43, 0.083),
+                (0.1, 0.017, 0.122),
+                "e4e0c7" if j % 2 else "287672",
             )
         a.block((0.10, i * 1.27, -0.21), (0.78, 0.135, 0.059), "994333")
         a.block((0.10, i * 1.382, -0.085), (0.78, 0.04, 0.14), "be4f35")
         for j in range(-3, 5):
-            a.line((j * 0.18, i * 1.331, -0.18), (j * 0.18, i * 1.331, 0.052), 0.005, "edddba")
+            a.line(
+                (j * 0.18, i * 1.331, -0.18),
+                (j * 0.18, i * 1.331, 0.052),
+                0.005,
+                "edddba",
+            )
     for j in range(-5, 7):
         for i in range(-6, 7):
             a.block(
@@ -245,7 +304,10 @@ def room(a):
     a.block((0.532, 0.551, 0.008), (0.110, 0.090, 0.008), "1a777d", euler="0 0 .07")
     for j in range(3):
         a.block(
-            (0.547 + 0.014 * j, 0.555, 0.0161), (0.003, 0.088, 0.0006), "e8ede3", euler="0 0 .07"
+            (0.547 + 0.014 * j, 0.555, 0.0161),
+            (0.003, 0.088, 0.0006),
+            "e8ede3",
+            euler="0 0 .07",
         )
     for i, c in enumerate(["b33120", "e9ac1b", "f0e9cf", "147457"]):
         x = 0.175 + i * 0.087
@@ -262,14 +324,25 @@ def room(a):
         for j in range(15):
             t = math.tau * j / 15
             a.oval(
-                (x + 0.041 * math.sin(t), y + 0.041 * math.cos(t), r.uniform(0.112, 0.171)),
+                (
+                    x + 0.041 * math.sin(t),
+                    y + 0.041 * math.cos(t),
+                    r.uniform(0.112, 0.171),
+                ),
                 (0.025, 0.006, 0.067),
                 "1c6036" if j % 2 else "478843",
                 euler=vec([0.72 * math.sin(t), 0.72 * math.cos(t), t]),
             )
     for j in range(3):
-        a.block((-0.085, -0.27 + j * 0.078, 0.039), (0.052, 0.027, 0.039), "wood_table_001")
-        a.line((-0.073, -0.27 + j * 0.078, 0.08), (-0.123, -0.27 + j * 0.078, 0.194), 0.014, "cast")
+        a.block(
+            (-0.085, -0.27 + j * 0.078, 0.039), (0.052, 0.027, 0.039), "wood_table_001"
+        )
+        a.line(
+            (-0.073, -0.27 + j * 0.078, 0.08),
+            (-0.123, -0.27 + j * 0.078, 0.194),
+            0.014,
+            "cast",
+        )
 
 
 def dress(root, plate):
@@ -289,8 +362,8 @@ def dress(root, plate):
         "window",
         (0.85, -0.55, 1.57),
         (0.23, 0.12, 0.0),
-        (0.34, 0.30, 0.26),
-        (0.34, 0.33, 0.32),
+        (0.317, 0.279, 0.225),
+        (0.27, 0.265, 0.25),
         True,
         False,
         cutoff="57",
@@ -302,7 +375,7 @@ def dress(root, plate):
         (0.85, 0.82, 1.12),
         (0.14, 0.0, 0.0),
         (0.28, 0.31, 0.33),
-        (0.24, 0.24, 0.25),
+        (0.213, 0.216, 0.22),
         sun=True,
     )
     a.light(
@@ -313,7 +386,9 @@ def dress(root, plate):
         (0.04, 0.038, 0.033),
         sun=True,
     )
-    a.light("counter", (0.68, 0.21, 0.96), (0.2, 0, 0), (0.07, 0.065, 0.06), cutoff="82")
+    a.light(
+        "counter", (0.68, 0.21, 0.96), (0.2, 0, 0), (0.07, 0.065, 0.06), cutoff="82"
+    )
     a.light(
         "shelf",
         (-0.22, 0, 0.69),
@@ -369,11 +444,18 @@ def dress(root, plate):
                 a.block((0.393, y, z), (0.001, 0.017, 0.009), "f3dcb4")
             else:
                 a.oval((0.392, y, z), (0.003, 0.018, 0.017), c)
-                a.line((0.392, y, z + 0.014), (0.392, y - 0.005, z + 0.022), 0.0025, "336345")
+                a.line(
+                    (0.392, y, z + 0.014),
+                    (0.392, y - 0.005, z + 0.022),
+                    0.0025,
+                    "336345",
+                )
         a.line((0.391, 0.535, z), (0.391, 0.575, z), 0.003, "1c5955")
         for sign in (-1, 1):
             a.line((0.391, 0.575, z), (0.391, 0.564, z + 0.01 * sign), 0.003, "1c5955")
-        a.block((0.391, 0.61, z), (0.002, 0.019, 0.029), "bf301b" if row == 0 else "0f786f")
+        a.block(
+            (0.391, 0.61, z), (0.002, 0.019, 0.029), "bf301b" if row == 0 else "0f786f"
+        )
         a.block((0.394, 0.61, z), (0.001, 0.019, 0.009), "f1dfbd")
     for y in (0.446, 0.632):
         a.cyl((0.395, y, 0.213), 0.007, 0.003, "tin", euler="0 1.5708 0")
@@ -381,7 +463,26 @@ def dress(root, plate):
 
 
 def update(m, view):
-    water, _batch, stream, cooking, selected, hot = view
+    water, _batch, stream, cooking, selected, hot, cup, filling, ticks = view[:9]
+    m.geom("filljet").rgba[3] = 0.78 if filling else 0
+    m.geom("dose").rgba[3] = 0.76 if cup else 0
+    t = ticks * 0.01
+    m.geom("water").pos[2] = 0.045 + 0.002 * math.sin(11 * t) if water else 0.031
+    for j in range(24):
+        phase = (t * 0.82 + j * 0.2357) % 1
+        a = j * 2.39996
+        d = 0.046 + 0.030 * (j % 7) / 6
+        mist = m.geom(f"mist{j}")
+        mist.pos[:] = (
+            POT[0] + d * math.cos(a) + 0.015 * phase * math.sin(3 * t + j),
+            d * math.sin(a) + 0.008 * phase,
+            0.05 + phase * 0.147,
+        )
+        mist.rgba[3] = (
+            (0.29 if cooking else 0.082) * math.sin(phase * math.pi)
+            if water and hot
+            else 0
+        )
     for label, on in (("stockpot", selected), ("griddle", not selected)):
         m.geom(label).matid[0] = m.mat("pilot" if on else "cast").id
     m.mat("heater").emission[0] = 0.85 if hot else 0.0
@@ -389,4 +490,11 @@ def update(m, view):
     m.geom("stream").rgba[3] = 0.64 if stream else 0.0
     m.geom("water").rgba[3] = 0.58 if water else 0.0
     for j in range(12):
-        m.geom(f"bubble{j}").rgba[3] = 0.74 if cooking else 0.0
+        bubble = m.geom(f"bubble{j}")
+        phase = (2 * t + j * 0.578) % 1
+        bubble.pos[2] = 0.044 + 0.008 * phase
+        bubble.rgba[3] = (
+            (0.85 if cooking else 0.47) * math.sin(math.pi * phase)
+            if hot and water
+            else 0
+        )

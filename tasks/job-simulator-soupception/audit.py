@@ -24,7 +24,9 @@ def check(row, path):
         assert bool(meta["rules_off"]) == (row["condition"] == "lose_rule_off")
         assert meta["events"] == events and meta["reason"] == row["notes"]
         timestamps = f["time"]
-        assert np.all(np.diff(timestamps) > 0) and np.max(np.diff(timestamps)) <= 0.05001
+        assert (
+            np.all(np.diff(timestamps) > 0) and np.max(np.diff(timestamps)) <= 0.05001
+        )
         assert abs(timestamps[-1] - float(row["seconds"])) < 1e-5
         for name in ("qpos", "qvel", "ctrl", "view", "score"):
             assert np.isfinite(f[name]).all() and len(f[name]) == len(timestamps)
@@ -35,20 +37,27 @@ def check(row, path):
         assert f["qpos"][:, -3].max() >= 0.055 and f["qpos"][:, -2].max() >= 1.04
         labels = meta["geoms"]
         pairs = {
-            tuple(sorted((labels[a], labels[b]))) for _, a, b in f["contacts"][:, :3].astype(int)
+            tuple(sorted((labels[a], labels[b])))
+            for _, a, b in f["contacts"][:, :3].astype(int)
         }
         for knob in ("pull", "knob"):
             for finger in ("left_finger", "right_finger"):
                 assert tuple(sorted((finger, knob))) in pairs
         assert f["score"][-1] == events[-1]["score"]
         assert events[-1]["score"] * 10 == int(row["benchmark_score"])
+        assert sum(e["event"] == "pitcher_filled" for e in events) == 2
+        assert f["qpos"][:, -5].max() > 0.122 and f["qpos"][:, -4].max() > 1.40
+        for finger in ("left_finger", "right_finger"):
+            assert tuple(sorted((finger, "pitcher_handle"))) in pairs
         assert sum(e["event"] == "dispense" for e in events) == 2
         assert sum(e["event"] == "soup_made" for e in events) == 1
         assert sum(e["event"] == "can_staged" for e in events) == 1
         assert f["view"][-1, 1] == (2 if success else 1)
         if success:
             assert "soup" in [e["foods"] for e in events if e["event"] == "heating"][-1]
-        assert row["prohibited_action"] == ("hover_only" if row["condition"] == "shortcut" else "")
+        assert row["prohibited_action"] == (
+            "hover_only" if row["condition"] == "shortcut" else ""
+        )
         return (
             float(abs(f["qvel"][:, :7]).max()),
             float(f["qpos"][:, -1].max()),
@@ -80,6 +89,8 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, help="Check the 16 published winning records")
+    parser.add_argument(
+        "--archive", type=Path, help="Check the 16 published winning records"
+    )
     args = parser.parse_args()
     audit(args.archive or ROOT / "recordings", args.archive is None)

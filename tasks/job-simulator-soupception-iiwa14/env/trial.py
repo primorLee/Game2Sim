@@ -22,7 +22,9 @@ def build(seed, plan="interactive", rules_off=(), record=True):
             self.detector = Detector(self.m)
             self.frames = 0
             self.active = set(range(3))
-            self.free_joints = [self.m.jnt_qposadr[self.m.body(part).jntadr[0]] for part in PARTS]
+            self.free_joints = [
+                self.m.jnt_qposadr[self.m.body(part).jntadr[0]] for part in PARTS
+            ]
             self.blank_samples = 0
             self.held = ""
             self.start = dict(initial=self.d.qpos.round(6).tolist(), plate=self.plate)
@@ -48,7 +50,12 @@ def build(seed, plan="interactive", rules_off=(), record=True):
                     self.game.seconds = round(self.d.time, 6)
                     self.held = self.detector.held
                     self.game.happen("grip_change", object=self.held)
-                swap = self.game.tick(self.d.time, *inputs, *self.detector.controls.engaged)
+                swap = self.game.tick(
+                    self.d.time,
+                    *inputs[:-1],
+                    *self.detector.controls.engaged,
+                    tap=inputs[-1],
+                )
                 if swap:
                     transform(self.d, *swap)
                     self.active.difference_update(swap[0])
@@ -70,7 +77,9 @@ def run(plan, seed, rules_off=()):
         if not game.over:
             # A returned policy can end between the detector samples at 100 Hz.
             game.seconds = round(robot.d.time, 6)
-            game.finish("pot dry at handoff" if not game.water else "no nested soup at handoff")
+            game.finish(
+                "pot dry at handoff" if not game.water else "no nested soup at handoff"
+            )
     finally:
         robot.rec.save(robot)
     return dict(

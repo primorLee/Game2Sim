@@ -26,9 +26,16 @@ class Art:
         vis = ET.SubElement(root, "visual")
         ET.SubElement(vis, "global", offwidth="1600", offheight="900", fovy="42")
         ET.SubElement(
-            vis, "quality", offsamples="4", shadowsize="3072", numslices="32", numstacks="16"
+            vis,
+            "quality",
+            offsamples="4",
+            shadowsize="3072",
+            numslices="32",
+            numstacks="16",
         )
-        ET.SubElement(vis, "map", znear=".007", zfar="50", shadowscale="1", shadowclip="1.12")
+        ET.SubElement(
+            vis, "map", znear=".007", zfar="50", shadowscale="1", shadowclip="1.12"
+        )
         ET.SubElement(vis, "headlight", active="0")
         self.vis = vis
 
@@ -49,7 +56,11 @@ class Art:
         image = Image.open(TEXTURES / (filename + ".jpg")).convert("RGB")
         file = filename + ".rgb"
         self.files[file] = struct.pack("ii", *image.size) + image.tobytes()
-        attrs = dict(type="skybox", gridsize="2 3", gridlayout="RLUDFB") if sky else dict(type="2d")
+        attrs = (
+            dict(type="skybox", gridsize="2 3", gridlayout="RLUDFB")
+            if sky
+            else dict(type="2d")
+        )
         ET.SubElement(self.a, "texture", name=filename, file=file, **attrs)
         if not sky:
             self.mat(
@@ -64,14 +75,22 @@ class Art:
         return filename
 
     def geom(self, typ, p, sz, c, parent=None, *, alpha=1.0, **opts):
-        props = dict(type=typ, size=vec(sz), contype="0", conaffinity="0", mass="0", group="2")
+        props = dict(
+            type=typ, size=vec(sz), contype="0", conaffinity="0", mass="0", group="2"
+        )
         if p is not None:
             props.update(pos=vec(p))
-        if isinstance(c, str) and len(c) == 6 and all(s in "0123456789abcdefABCDEF" for s in c):
+        if (
+            isinstance(c, str)
+            and len(c) == 6
+            and all(s in "0123456789abcdefABCDEF" for s in c)
+        ):
             props["rgba"] = vec((*color(c), alpha))
         else:
             props["material"] = c
-        return ET.SubElement(self.w if parent is None else parent, "geom", **props, **opts)
+        return ET.SubElement(
+            self.w if parent is None else parent, "geom", **props, **opts
+        )
 
     def block(self, p, size, c, parent=None, **kw):
         return self.geom("box", p, size, c, parent, **kw)
@@ -111,7 +130,17 @@ class Art:
             fovy=str(fov),
         )
 
-    def light(self, name, eye, aim, rgb, ambient=(0.0, 0.0, 0.0), shadow=False, sun=False, **opts):
+    def light(
+        self,
+        name,
+        eye,
+        aim,
+        rgb,
+        ambient=(0.0, 0.0, 0.0),
+        shadow=False,
+        sun=False,
+        **opts,
+    ):
         ET.SubElement(
             self.w,
             "light",

@@ -15,6 +15,8 @@ class Game:
         if self.off - set(RULES):
             raise ValueError("Unknown rule")
         self.seconds = 0.0
+        self.cup = False
+        self.fill_until = -1.0
         self.water = False
         self.batch = 0
         self.recovered = False
@@ -34,7 +36,9 @@ class Game:
         return len(self.marks)
 
     def happen(self, event, **fields):
-        self.events.append(dict(t=self.seconds, event=event, score=self.score, **fields))
+        self.events.append(
+            dict(t=self.seconds, event=event, score=self.score, **fields)
+        )
 
     def mark(self, name):
         if name not in self.marks:
@@ -63,9 +67,30 @@ class Game:
             int(bool(self.pending)),
             int(self.pot_selected),
             int(self.heat_on),
+            int(self.cup),
+            int(self.seconds < self.fill_until),
+            round(self.seconds * 100),
+            int(self.recovered),
+            int(3 in self.pending),
+            int(self.completed),
+            round(100 * min(1, (self.seconds - self.since) / NUMBERS["cook_s"]))
+            if self.pending
+            else 0,
         ]
 
-    def tick(self, seconds, inside, raised, on_plate, overhead, press, pot_selected, heat_on):
+    def tick(
+        self,
+        seconds,
+        inside,
+        raised,
+        on_plate,
+        overhead,
+        pour,
+        pot_selected,
+        heat_on,
+        *,
+        tap=False,
+    ):
         if self.over:
             return
         self.seconds = round(seconds, 6)
@@ -79,7 +104,12 @@ class Game:
             self.timed_out = True
             self.finish("watchdog")
             return
-        if press and self.pot_selected:
+        if tap and self.pot_selected:
+            self.fill_until = self.seconds + 0.65
+            self.cup = True
+            self.happen("pitcher_filled")
+        if pour and self.cup and self.pot_selected:
+            self.cup = False
             self.pour_until = self.seconds + 0.75
             self.happen("dispense", already_full=self.water)
             if not self.water:
@@ -105,7 +135,12 @@ class Game:
             self.mark("pot_" + PARTS[i])
         recipe = (
             tuple(sorted(contents))
-            if self.heat_on and self.pot_selected and self.water and len(contents) >= 2
+            if self.heat_on
+            and self.pot_selected
+            and self.water
+            and (
+                len(contents) >= 2 or (self.batch and self.recovered and 3 in contents)
+            )
             else ()
         )
         if recipe != self.pending:

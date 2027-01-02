@@ -4,6 +4,8 @@ from env.rules import Game
 
 
 def advance(game, t, items=(), press=False, raised=False, plate=False, hover=False):
+    if press:
+        game.tick(t - 0.05, items, raised, plate, hover, False, True, True, tap=True)
     return game.tick(t, items, raised, plate, hover, press, True, True)
 
 
@@ -22,11 +24,24 @@ class CookingTests(unittest.TestCase):
         g = Game()
         g.tick(1, [], False, False, False, True, False, True)
         self.assertFalse(g.water)
+        g.tick(1.9, [], False, False, False, False, True, False, tap=True)
         g.tick(2, [], False, False, False, True, True, False)
         self.assertTrue(g.water)
         for t in (3, 9):
-            self.assertIsNone(g.tick(t, [0, 1], False, False, False, False, True, False))
+            self.assertIsNone(
+                g.tick(t, [0, 1], False, False, False, False, True, False)
+            )
         self.assertEqual(g.batch, 0)
+
+    def test_can_alone_and_empty_pitcher(self):
+        g = self.first()
+        advance(g, 5, raised=True, plate=True)
+        g.tick(5.1, [], False, False, False, True, True, True)
+        self.assertFalse(g.water)
+        advance(g, 6, press=True)
+        advance(g, 7, [3])
+        self.assertEqual(advance(g, 8.2, [3]), ((3,), 4))
+        self.assertTrue(g.completed)
 
     def test_nested_recipe(self):
         g = self.first()

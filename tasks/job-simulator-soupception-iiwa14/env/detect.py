@@ -20,6 +20,8 @@ class Detector:
         self.timer = [0] * len(PARTS)
         self.stroke = 0
         self.ready = True
+        self.carriage = m.body("carriage").id
+        self.dwell = 0
         self.held = ""
 
     def sample(self, d):
@@ -37,7 +39,9 @@ class Detector:
         self.controls.read(d, touched)
         fingers = touched[0] | touched[1]
         self.held = ",".join(
-            name for name, idx in zip(PARTS, self.bodies) if idx in touched[0] & touched[1]
+            name
+            for name, idx in zip(PARTS, self.bodies)
+            if idx in touched[0] & touched[1]
         )
         inside = []
         for i, idx in enumerate(self.bodies):
@@ -55,7 +59,10 @@ class Detector:
                 inside.append(i)
             if i == 3:
                 raised = dist > RADIUS + 0.018 and z > -0.001
-                on_plate = (self.bases[i], self.plate) in contacts and idx not in fingers
+                on_plate = (
+                    self.bases[i],
+                    self.plate,
+                ) in contacts and idx not in fingers
                 overhead = dist < RADIUS - 0.031 and FLOOR + 0.045 < z < FLOOR + 0.20
         depth = d.joint("plunger").qpos[0]
         if depth < 0.002:
@@ -64,4 +71,17 @@ class Detector:
         press = self.ready and self.stroke >= 3
         if press:
             self.ready = False
-        return inside, raised, on_plate, overhead, press
+        slide = d.joint("pour_slide").qpos[0]
+        tilt = d.joint("pour_tilt").qpos[0]
+        two_fingers = self.carriage in touched[0] & touched[1]
+        self.dwell = (
+            self.dwell + 1 if slide > 0.122 and tilt > 1.40 and two_fingers else 0
+        )
+        return (
+            inside,
+            raised,
+            on_plate,
+            overhead,
+            self.dwell == 3,
+            press and slide < 0.009,
+        )
