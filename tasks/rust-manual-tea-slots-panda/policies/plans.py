@@ -67,17 +67,21 @@ def rgb(tools):
         v = round(179.5 + (x - 0.319) * scale)
         u = round(319.5 + y * scale)
         r, g, b = im[v - 18 : v + 19, u - 18 : u + 19].transpose(2, 0, 1)
-        red = (r > 70) & (r > 2 * g) & (r > 2 * b)
-        yellow = (r > 90) & (g > 0.40 * r) & (r > 1.15 * g) & (g > 2 * b)
-        blue = (b > 70) & (b > 1.45 * g) & (b > 1.55 * r)
+        # Lids are brightly lit, with red and green both near clipping on
+        # yellow. Exclude darker side walls, then fit the square lid footprint.
+        red = (r > 110) & (r > 2 * g) & (r > 2 * b)
+        yellow = (r > 195) & (g > 185) & (g > 2 * b)
+        blue = (b > 178) & (b > 1.28 * g) & (b > 1.55 * r)
         color, mask = max(
             zip("RYB", (red, yellow, blue)), key=lambda item: item[1].sum()
         )
         if mask.sum() < 40:
             return
-        rows, cols = np.nonzero(mask)
-        cx = 0.319 + (v - 18 + rows.mean() - 179.5) / scale
-        cy = (u - 18 + cols.mean() - 319.5) / scale
+        window = np.lib.stride_tricks.sliding_window_view(mask, (24, 24))
+        votes = window.sum(axis=(-2, -1))
+        rows, cols = np.nonzero(votes >= votes.max() * 0.98)
+        cx = 0.319 + (v - 18 + rows.mean() + 11.5 - 179.5) / scale
+        cy = (u - 18 + cols.mean() + 11.5 - 319.5) / scale
         candidates.append((color, cx, cy))
     for slot, hue in enumerate(obs["recipe"], start=1):
         cup = next((c for c in candidates if c[0] == hue), None)
