@@ -65,7 +65,7 @@ def main():
             ("task.json", r'"tested_rule": ".*?"', '"tested_rule": null'),
             ("task.json", r'"why_no_rule_off": ""', '"why_no_rule_off": "TODO why working slowly is enough here"'),
             ("README.md", r"Decision being tested: .*", "Decision being tested: none, because working slowly is enough"),
-            ("README.md", r"one trial that wins and one that loses", "one trial of the winning plan and one of the shortcut"),
+            ("README.md", r"one trial that loses", "one trial of the shortcut"),
             ("RULES.md", r"\| Losing \|.*\n", ""),
             ("policies/plans.py", r"def lose\(robot\):\n(?:    .*\n)+\n\n", ""),
         ]:
