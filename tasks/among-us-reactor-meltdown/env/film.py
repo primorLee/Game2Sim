@@ -3,8 +3,8 @@
     python -m env.film record together 0 recordings/win-0.npz
     python -m env.film video recordings/win-0.npz recordings/win-0.mp4
 
-A recording has 20 rows per second: the joints, the speeds, and the commands of everything, what touches what,
-the score, and the events. The video is made from it afterward, so the camera and the speed can still change.
+A recording has 20 rows per second: the joints, the speeds, and the commands of everything, what each robot is
+doing, what touches what, the score, and the events. The video is made from it afterward, so the camera and the speed can still change.
 """
 
 import json
@@ -22,21 +22,30 @@ BANNER = {"win": "side by side, then one scanner each", "lose": "one room each, 
 def record(plan, seed, path, rules_off=()):
     from env.trial import run
 
-    rows, steps = {name: [] for name in ("time", "qpos", "qvel", "ctrl", "score", "left", "arm_out", "touching")}, [0]
+    rows, steps = {name: [] for name in ("time", "qpos", "qvel", "ctrl", "score", "left", "arm_out", "doing", "touching")}, [0]
+    about, start = {"plan": plan, "seed": seed, "rules_off": list(rules_off)}, layout(seed)
+    places = {**{task: (x, TASKS[task]) for task, x in start["stations"].items()}, **{f"{wall} scanner": (x, wall) for wall, x in start["scanners"].items()}}
+
+    def doing(robot):
+        if robot.working:
+            return min(places, key=lambda name: robot.far(robot.spot(*places[name])))
+        return "drive" if robot.moving() else "stand"
 
     def watch(model, data, game, robots):
         steps[0] += 1
+        about["events"] = game.events
         if (steps[0] * ROWS) % 50 < ROWS or game.over:
             left = game.left()
             pairs = {tuple(sorted(model.body(model.geom_bodyid[g]).name or "ship" for g in pair)) for pair in data.contact.geom[:data.ncon]}
-            values = (game.seconds, data.qpos.copy(), data.qvel.copy(), data.ctrl.copy(), game.score, np.nan if left is None else left, [robot.working for robot in robots.values()],
+            values = (game.seconds, data.qpos.copy(), data.qvel.copy(), data.ctrl.copy(), game.score, np.nan if left is None else left, [robot.working for robot in robots.values()], [doing(robot) for robot in robots.values()],
                       json.dumps(sorted(p for p in pairs if not all("wheel" in name or name == "ship" for name in p))))
             for store, value in zip(rows.values(), values):
                 store.append(value)
 
-    result = run(plan, seed, rules_off, watch)
-    about = {"plan": plan, "seed": seed, "rules_off": list(rules_off), **result}
-    np.savez_compressed(path, about=json.dumps(about), **{name: np.array(values, np.float32 if name in ("qvel", "ctrl") else None) for name, values in rows.items()})
+    try:
+        about.update(run(plan, seed, rules_off, watch))
+    finally:  # a trial that crashes leaves a file too
+        np.savez_compressed(path, about=json.dumps(about), **{name: np.array(values, np.float32 if name in ("qvel", "ctrl") else None) for name, values in rows.items()})
     return about
 
 

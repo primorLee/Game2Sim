@@ -133,6 +133,9 @@ class Robot:
         for side, sign in (("left", -1), ("right", 1)):
             self.set(**{f"{side}_wheel_vel": GEAR * (self._v + sign * self._w * TRACK / 2) / RADIUS})
 
+    def moving(self):
+        return abs(self._v) > 0.01 or abs(self._w) > 0.05
+
     def stop(self):
         self._move(0, 0)
 
