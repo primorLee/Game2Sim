@@ -1,0 +1,70 @@
+{
+  "all64_exact_native_fingerprints_same_across_three": true,
+  "logical_game_watchdog_s": 520,
+  "model_physical_time_factors": {
+    "first": 1.0,
+    "second": 1.0,
+    "third": 1.4
+  },
+  "same_normalized_task_card": {
+    "ability": "Long-horizon planning",
+    "game": "House Flipper 2",
+    "part": "Clear rubbish, scrub stains, physically vacuum loose floor dust and repaint the requested room finish",
+    "plans": {
+      "lose": "lose",
+      "shortcut": "shortcut",
+      "win": "win"
+    },
+    "prohibited_events": [
+      "wrong_finish_submission",
+      "incomplete_submission"
+    ],
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116
+    ],
+    "tested_rule": "requested_finish"
+  },
+  "same_scored_subgoals": 11,
+  "seed_fingerprints": {
+    "101": "52c01e6f01",
+    "102": "833c96a661",
+    "103": "fd8c1deedb",
+    "104": "2d48de20a1",
+    "105": "ead26af490",
+    "106": "40924710f3",
+    "107": "7428cdd1cd",
+    "108": "e47c6a3384",
+    "109": "41e1b2eafc",
+    "110": "774454993d",
+    "111": "e6e0ba024d",
+    "112": "e49d2bdc1e",
+    "113": "054b50bab6",
+    "114": "cc05cf6afc",
+    "115": "14614c1c69",
+    "116": "27981b585e"
+  },
+  "shared_native_source_sha256": {
+    "env/context_detail.py": "759dc8de2e646c2e710626b433b129e3d0f607d9e5b292d56e73430c3c08ca48",
+    "env/detect.py": "67bcd62981db5510a02552d49a45b3d5bc76af03b2f6c27a54544e7cc1745b36",
+    "env/layout.py": "14c66e0163eff2052924e4c322ca46b2b3172b6a2674dcd38583eadf970ef3ab",
+    "env/materials/vacuum_housing.obj": "f2372954bc4b091c4fc6856c5a675464673f894d21db783c0b7b6b51cac8e044",
+    "env/materials/vacuum_nozzle.obj": "62f175c6b7178cfd771ced23dee32ad888714a8bb406ecc67ddbc9e71dbcc99f",
+    "env/softface.py": "2c577f9442bf9aa1e8ecb71ddfc3c94c81c36f55b68715c48b79715be642408f",
+    "env/vacuum.py": "9a715cf302f8ca92aabd166d674f1dcde917380fe4535a7420ca9511e1fb46fe"
+  }
+}

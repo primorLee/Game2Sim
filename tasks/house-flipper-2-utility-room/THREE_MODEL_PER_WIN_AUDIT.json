@@ -1,0 +1,7658 @@
+{
+  "actual_full_native_trial_count": 192,
+  "actual_full_native_win_recordings": 48,
+  "actual_integrator_ticks": 18065764,
+  "actual_native_strict_unit_tests": 55,
+  "actual_soft_contact_samples": 52908,
+  "actual_suction_samples": 148068,
+  "wins": [
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        87,
+        87,
+        87,
+        87,
+        12,
+        12,
+        12,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        87.0,
+        87.0,
+        87.0,
+        87.0,
+        12.0,
+        12.0,
+        12.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1050,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8541514731362772,
+          "t": 496.1167
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.003639886887727435,
+      "model_id": "Franka Emika Panda",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            9,
+            8
+          ],
+          "force_ticks": [
+            9509,
+            9509,
+            9509,
+            9509
+          ],
+          "intake_contact_ticks": [
+            9498,
+            9498,
+            9498,
+            9498
+          ],
+          "max_lift_m": [
+            0.26310205995237357,
+            0.2630411599311791,
+            0.26349494720180194,
+            0.2632957420808373
+          ],
+          "peak_equal_opposite_reaction_N": 0.10436869363367401,
+          "t": 448.5833
+        }
+      ],
+      "native_frames": 9935,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "2d67614cc457a24fa397b414cc6d9d54c38a7178940f4b0095f6fd20c964a7d8",
+      "native_suction_samples": 3168,
+      "native_ticks": 119108,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7717034232724373,
+        "paint1": 1.7713233252493121,
+        "paint2": 1.771108721343255,
+        "paint3": 1.7712123146870293,
+        "stain0": 1.7489628925145773,
+        "stain1": 1.7487434407457239,
+        "stain2": 1.7481552234194189
+      },
+      "rate_sha256": "c66ace7b38e6275f856684fc7c7e295b0499274c127dea584e2652e007451f2e",
+      "runtime": "cf2c457b70",
+      "scored_subgoals": 11,
+      "seed": 101,
+      "source_start": "52c01e6f01",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-101-0.jsonl",
+      "trace_sha256": "3a86a1717a2cfbe439e6417edf4d4f9c671f4c3d0c4f66845f9ba614aeeb8297",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15995546025346563,
+          "speed_m_s": 1.6835001602781485e-06,
+          "t": 21.6167,
+          "xyz": [
+            0.40995310582181876,
+            -0.1398865229537665,
+            0.06097214918984742
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14720556007602906,
+          "speed_m_s": 5.901341682387713e-07,
+          "t": 50.8667,
+          "xyz": [
+            0.41012801776026875,
+            -0.020533816303832875,
+            0.06097160077657307
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.14723072615208696,
+          "speed_m_s": 2.130435373668765e-06,
+          "t": 76.8833,
+          "xyz": [
+            0.41011075344389003,
+            0.09958019669937318,
+            0.06097159087006868
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        87,
+        87,
+        87,
+        87,
+        12,
+        12,
+        12,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        87.0,
+        87.0,
+        87.0,
+        87.0,
+        12.0,
+        12.0,
+        12.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1060,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8538802990689092,
+          "t": 488.5167
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.003450549228075082,
+      "model_id": "Franka Emika Panda",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "force_ticks": [
+            7716,
+            7716,
+            7716,
+            7716
+          ],
+          "intake_contact_ticks": [
+            7705,
+            7705,
+            7705,
+            7705
+          ],
+          "max_lift_m": [
+            0.26586841285807356,
+            0.2658242486155654,
+            0.2660589861165926,
+            0.26595196625600304
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437248375549231,
+          "t": 434.05
+        }
+      ],
+      "native_frames": 9780,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "fcb9cb13ff62421a38762328b22a578904e4ec5d95f1e6692bd382667943a041",
+      "native_suction_samples": 2572,
+      "native_ticks": 117284,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7271732663512265,
+        "paint1": 1.726615150304306,
+        "paint2": 1.7262328090020649,
+        "paint3": 1.7265333777501435,
+        "stain0": 1.7491405350919231,
+        "stain1": 1.7483514909988664,
+        "stain2": 1.7490596269438219
+      },
+      "rate_sha256": "186fbf0c6377ad62271d735584389eec21831d8281d8ada147a825cc966aee86",
+      "runtime": "cf2c457b70",
+      "scored_subgoals": 11,
+      "seed": 102,
+      "source_start": "833c96a661",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-102-0.jsonl",
+      "trace_sha256": "536a3c9f8db143497ad8c368021fcbe53b771b900ecab487c933a14ac44b84dc",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.1599559868998279,
+          "speed_m_s": 1.4126049539485383e-06,
+          "t": 21.5,
+          "xyz": [
+            0.4099873084515257,
+            -0.13981728926539422,
+            0.060972153080602255
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.1472101971020167,
+          "speed_m_s": 4.964109156801395e-06,
+          "t": 50.8333,
+          "xyz": [
+            0.4101294465493632,
+            -0.020536414753962097,
+            0.0609715734691358
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.14724026778601765,
+          "speed_m_s": 1.9486924184632333e-06,
+          "t": 76.8,
+          "xyz": [
+            0.4101122281487208,
+            0.09957031331737014,
+            0.06097159173767421
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        87,
+        87,
+        87,
+        87,
+        12,
+        12,
+        12,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        87.0,
+        87.0,
+        87.0,
+        87.0,
+        12.0,
+        12.0,
+        12.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1066,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8527372342352558,
+          "t": 485.8
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.006022921623561151,
+      "model_id": "Franka Emika Panda",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            9,
+            8
+          ],
+          "force_ticks": [
+            7708,
+            7708,
+            7708,
+            7708
+          ],
+          "intake_contact_ticks": [
+            7697,
+            7697,
+            7697,
+            7697
+          ],
+          "max_lift_m": [
+            0.26581855558596185,
+            0.26578769621547454,
+            0.26606496063276375,
+            0.26592630227879566
+          ],
+          "peak_equal_opposite_reaction_N": 0.104372130643173,
+          "t": 431.45
+        }
+      ],
+      "native_frames": 9727,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "b9d3f3681853970bf43aefaf192a4fa7ed610ea7e7e1612cf30b32c2153837bb",
+      "native_suction_samples": 2568,
+      "native_ticks": 116632,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7858341262033002,
+        "paint1": 1.777707421248341,
+        "paint2": 1.777322864786416,
+        "paint3": 1.7776641548023266,
+        "stain0": 1.7487724929576127,
+        "stain1": 1.74852139177796,
+        "stain2": 1.748547210226876
+      },
+      "rate_sha256": "eb9cb8e3045b3bdd8fbdef61959b7fd00a9c19f2f12c9ae5efe3ea7ee6248d04",
+      "runtime": "cf2c457b70",
+      "scored_subgoals": 11,
+      "seed": 103,
+      "source_start": "fd8c1deedb",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-103-0.jsonl",
+      "trace_sha256": "a0456c1450289b04623ba95d83f7033111aefea32c1f34b342635f25d5ecd5de",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15995467408767855,
+          "speed_m_s": 2.187613499665924e-06,
+          "t": 21.5667,
+          "xyz": [
+            0.4099505651796781,
+            -0.1398835946497186,
+            0.06097214351222357
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14720890537966783,
+          "speed_m_s": 3.441104638941252e-06,
+          "t": 50.8833,
+          "xyz": [
+            0.41012925887226415,
+            -0.020537298455530848,
+            0.06097158347455443
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.14723022392447555,
+          "speed_m_s": 1.8298416537083496e-06,
+          "t": 76.9833,
+          "xyz": [
+            0.41011082547901456,
+            0.09957327330032609,
+            0.060971592283001246
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        87,
+        87,
+        87,
+        87,
+        12,
+        12,
+        12,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        87.0,
+        87.0,
+        87.0,
+        87.0,
+        12.0,
+        12.0,
+        12.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1067,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8544080002814068,
+          "t": 496.65
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0021021509287377626,
+      "model_id": "Franka Emika Panda",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            9,
+            9
+          ],
+          "force_ticks": [
+            9402,
+            9402,
+            9402,
+            9402
+          ],
+          "intake_contact_ticks": [
+            9391,
+            9391,
+            9391,
+            9391
+          ],
+          "max_lift_m": [
+            0.2634232637974798,
+            0.26334954394611665,
+            0.26384243390528994,
+            0.2635919132616455
+          ],
+          "peak_equal_opposite_reaction_N": 0.10436400702267305,
+          "t": 449.1167
+        }
+      ],
+      "native_frames": 9944,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "ea4effc3c43fd1a3a3a6e086f9bc2d88fcfd29dd168a967e2418c12d958936d0",
+      "native_suction_samples": 3136,
+      "native_ticks": 119236,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7601061223238261,
+        "paint1": 1.7596046343323182,
+        "paint2": 1.7594238345349174,
+        "paint3": 1.7597424725543644,
+        "stain0": 1.7500264330589297,
+        "stain1": 1.7488728022683622,
+        "stain2": 1.749143296172574
+      },
+      "rate_sha256": "7de81c286ff7dc62714dedfaf393e51f47662a4a744e530ef02dc6cb0486cead",
+      "runtime": "cf2c457b70",
+      "scored_subgoals": 11,
+      "seed": 104,
+      "source_start": "2d48de20a1",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-104-0.jsonl",
+      "trace_sha256": "fd183a8384bf158e69fafc6aa2aca458df3b91da8d10266f2a944481b48d41e3",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.159953565941352,
+          "speed_m_s": 2.9674194678496267e-06,
+          "t": 21.3833,
+          "xyz": [
+            0.4099514387181494,
+            -0.13983899493568508,
+            0.06097213541982648
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14720650493993584,
+          "speed_m_s": 5.907193003953236e-07,
+          "t": 50.8667,
+          "xyz": [
+            0.41012850113952726,
+            -0.020535284883386698,
+            0.06097160224734471
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.14722972061465256,
+          "speed_m_s": 3.530925470515166e-07,
+          "t": 76.7333,
+          "xyz": [
+            0.41011088352511277,
+            0.09957654798956912,
+            0.06097160361336254
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        87,
+        87,
+        87,
+        87,
+        12,
+        12,
+        12,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        87.0,
+        87.0,
+        87.0,
+        87.0,
+        12.0,
+        12.0,
+        12.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1068,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8546264229231186,
+          "t": 498.5333
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.002803698691010546,
+      "model_id": "Franka Emika Panda",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            9,
+            8
+          ],
+          "force_ticks": [
+            9372,
+            9372,
+            9372,
+            9372
+          ],
+          "intake_contact_ticks": [
+            9361,
+            9361,
+            9361,
+            9361
+          ],
+          "max_lift_m": [
+            0.26411981155135694,
+            0.26403868928727,
+            0.2643795565644137,
+            0.2642303315520128
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437474180074295,
+          "t": 450.9833
+        }
+      ],
+      "native_frames": 9980,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "65b806bedd3c163a62e059a730a707cd89ccc2cc44be756377cf223558c45576",
+      "native_suction_samples": 3124,
+      "native_ticks": 119688,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7615135965569249,
+        "paint1": 1.760910662945024,
+        "paint2": 1.7605358270601112,
+        "paint3": 1.7608044534674692,
+        "stain0": 1.7395841558111635,
+        "stain1": 1.7366909227821268,
+        "stain2": 1.7377928534180085
+      },
+      "rate_sha256": "be1a58af5cb7bbedcfae5b384787b94384faf0e74734471d43150cde27f69102",
+      "runtime": "cf2c457b70",
+      "scored_subgoals": 11,
+      "seed": 105,
+      "source_start": "ead26af490",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-105-0.jsonl",
+      "trace_sha256": "fa80610ba805f7cac1f947769ba3ddec161cba978d7c30ef3719c34afbde5ea4",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15995554146118443,
+          "speed_m_s": 1.6682963580957443e-06,
+          "t": 21.5833,
+          "xyz": [
+            0.4099488113816636,
+            -0.13986682320598565,
+            0.06097214942159339
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14720598833153423,
+          "speed_m_s": 1.005519018314755e-07,
+          "t": 50.9,
+          "xyz": [
+            0.41012814448087276,
+            -0.020534791835894052,
+            0.060971605324833755
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.14722935218115318,
+          "speed_m_s": 2.401410042168604e-07,
+          "t": 76.8833,
+          "xyz": [
+            0.4101108740906865,
+            0.09957583536461705,
+            0.060971604396095065
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        87,
+        87,
+        87,
+        87,
+        12,
+        12,
+        12,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        87.0,
+        87.0,
+        87.0,
+        87.0,
+        12.0,
+        12.0,
+        12.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1065,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8539117989716816,
+          "t": 498.0167
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0036671402241548953,
+      "model_id": "Franka Emika Panda",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            9,
+            8
+          ],
+          "force_ticks": [
+            7674,
+            7674,
+            7674,
+            7674
+          ],
+          "intake_contact_ticks": [
+            7663,
+            7663,
+            7663,
+            7663
+          ],
+          "max_lift_m": [
+            0.26556057261410576,
+            0.2655285906313956,
+            0.2657250772489117,
+            0.2656242683164366
+          ],
+          "peak_equal_opposite_reaction_N": 0.10439597201100033,
+          "t": 443.8167
+        }
+      ],
+      "native_frames": 9971,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "55a2193087600ca88babc2a037cf0d42d016d73bfa9893d5e5c21a8d83bce6ce",
+      "native_suction_samples": 2560,
+      "native_ticks": 119564,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7640297483619773,
+        "paint1": 1.767425898070847,
+        "paint2": 1.7631128882711113,
+        "paint3": 1.7636298852614365,
+        "stain0": 1.749956690898969,
+        "stain1": 1.7496559395406188,
+        "stain2": 1.7492679224808045
+      },
+      "rate_sha256": "6f903aea9aabac86380fe67f4767d8c8666e98f2ede2521b8306e9087c61162b",
+      "runtime": "cf2c457b70",
+      "scored_subgoals": 11,
+      "seed": 106,
+      "source_start": "40924710f3",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-106-0.jsonl",
+      "trace_sha256": "63521031711cda78657a6f902841e14b75f04c3b4c36d6579b436658271a8de2",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15995481188576283,
+          "speed_m_s": 2.182867173032706e-06,
+          "t": 21.4167,
+          "xyz": [
+            0.40994467823287234,
+            -0.13985580052990285,
+            0.06097214371275973
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14720889840929702,
+          "speed_m_s": 3.4556779892160107e-06,
+          "t": 50.6667,
+          "xyz": [
+            0.4101294301508689,
+            -0.020536692738879873,
+            0.06097158334131011
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.14723947336904766,
+          "speed_m_s": 2.2814901684297295e-07,
+          "t": 76.75,
+          "xyz": [
+            0.410112214881412,
+            0.09957067044248638,
+            0.06097160449100825
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        87,
+        87,
+        87,
+        87,
+        12,
+        12,
+        12,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        87.0,
+        87.0,
+        87.0,
+        87.0,
+        12.0,
+        12.0,
+        12.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1043,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8532885441359453,
+          "t": 482.0667
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0031922671295515816,
+      "model_id": "Franka Emika Panda",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            9,
+            9
+          ],
+          "force_ticks": [
+            7716,
+            7716,
+            7716,
+            7716
+          ],
+          "intake_contact_ticks": [
+            7705,
+            7705,
+            7705,
+            7705
+          ],
+          "max_lift_m": [
+            0.2658631039610628,
+            0.26582674285594154,
+            0.26607424122328976,
+            0.2659597320668746
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437596435799654,
+          "t": 427.6167
+        }
+      ],
+      "native_frames": 9650,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "fca3f5101803b5b44cd385df9571d23305233a11276dc1d3f58f812595404f5e",
+      "native_suction_samples": 2572,
+      "native_ticks": 115736,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7266327530431895,
+        "paint1": 1.7262684730413942,
+        "paint2": 1.7260024112398353,
+        "paint3": 1.7261746881197209,
+        "stain0": 1.7363668587218322,
+        "stain1": 1.7335381381161665,
+        "stain2": 1.7352988066758344
+      },
+      "rate_sha256": "c24873e7e8cad1ed8563bb0a100755747c502a1f6487a0286c320abb62dca5b4",
+      "runtime": "cf2c457b70",
+      "scored_subgoals": 11,
+      "seed": 107,
+      "source_start": "7428cdd1cd",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-107-0.jsonl",
+      "trace_sha256": "6e73e85b09be6a28cd892ed3ba5e11e0c2d22960b677e11a20856c70a3352df4",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15995470998745878,
+          "speed_m_s": 2.1824277481220226e-06,
+          "t": 21.55,
+          "xyz": [
+            0.4099508713462642,
+            -0.1398771044162542,
+            0.06097214360178739
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.1472060002110107,
+          "speed_m_s": 9.879978501091259e-08,
+          "t": 50.85,
+          "xyz": [
+            0.4101287443644995,
+            -0.020535715033319885,
+            0.06097160535688477
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.1472298675486659,
+          "speed_m_s": 7.351945824227845e-07,
+          "t": 76.9167,
+          "xyz": [
+            0.41011069130582417,
+            0.09958222384933194,
+            0.060971600718531284
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        87,
+        87,
+        87,
+        87,
+        12,
+        12,
+        12,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        87.0,
+        87.0,
+        87.0,
+        87.0,
+        12.0,
+        12.0,
+        12.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1026,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8540670014677955,
+          "t": 485.5
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0021173724011934233,
+      "model_id": "Franka Emika Panda",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "force_ticks": [
+            7701,
+            7701,
+            7701,
+            7701
+          ],
+          "intake_contact_ticks": [
+            7690,
+            7690,
+            7690,
+            7690
+          ],
+          "max_lift_m": [
+            0.2657615293719291,
+            0.2657142161853721,
+            0.2659975033459258,
+            0.26587279999874064
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437305501759771,
+          "t": 431.2167
+        }
+      ],
+      "native_frames": 9720,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "f32d8c34132191fc50a7bee385a6885646472c38708f10950a032525600d5685",
+      "native_suction_samples": 2568,
+      "native_ticks": 116560,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7227521719608716,
+        "paint1": 1.7221963608921518,
+        "paint2": 1.7221740168483166,
+        "paint3": 1.722552396417693,
+        "stain0": 1.7500898179796842,
+        "stain1": 1.7495269223074517,
+        "stain2": 1.7490037974817405
+      },
+      "rate_sha256": "f5ed75fdda638c6a095da2567e04b0c7313c1982ad65a2e5128391646587c3a7",
+      "runtime": "cf2c457b70",
+      "scored_subgoals": 11,
+      "seed": 108,
+      "source_start": "e47c6a3384",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-108-0.jsonl",
+      "trace_sha256": "829df8b5b00e50d408c59a0bffcbdf56da296e706d93142dcf64c34560bf382b",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15995386268819628,
+          "speed_m_s": 2.7710280645574302e-06,
+          "t": 21.4,
+          "xyz": [
+            0.4099509817566012,
+            -0.13994062748384334,
+            0.060972137445342786
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14720895816571342,
+          "speed_m_s": 3.525467854581371e-06,
+          "t": 50.7333,
+          "xyz": [
+            0.4101286205249999,
+            -0.02053459182167891,
+            0.06097158287896057
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.1472296108645382,
+          "speed_m_s": 2.2298101194141732e-07,
+          "t": 76.8667,
+          "xyz": [
+            0.41010900637129455,
+            0.09958891078489239,
+            0.06097160445839864
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        87,
+        87,
+        87,
+        87,
+        12,
+        12,
+        12,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        87.0,
+        87.0,
+        87.0,
+        87.0,
+        12.0,
+        12.0,
+        12.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1030,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8538741513450504,
+          "t": 480.4
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0037006997636330023,
+      "model_id": "Franka Emika Panda",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            9,
+            9
+          ],
+          "force_ticks": [
+            7695,
+            7695,
+            7695,
+            7695
+          ],
+          "intake_contact_ticks": [
+            7684,
+            7684,
+            7684,
+            7684
+          ],
+          "max_lift_m": [
+            0.26571320550923005,
+            0.2656473699626246,
+            0.26597775773203863,
+            0.26584900607526973
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437223351892548,
+          "t": 426.1667
+        }
+      ],
+      "native_frames": 9618,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "ed04e152dbd498d86025a655f8a81ff770b0a118419f19d35cf3b95317b8c54c",
+      "native_suction_samples": 2568,
+      "native_ticks": 115336,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7582594046287257,
+        "paint1": 1.7621673370130706,
+        "paint2": 1.7627720922751837,
+        "paint3": 1.7619592868973672,
+        "stain0": 1.7350232295555312,
+        "stain1": 1.7351853846856886,
+        "stain2": 1.729630256726369
+      },
+      "rate_sha256": "a5c3501f8972241fa35b8281283413004ee1a73573678ba3c5599f9484d2a7bf",
+      "runtime": "cf2c457b70",
+      "scored_subgoals": 11,
+      "seed": 109,
+      "source_start": "41e1b2eafc",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-109-0.jsonl",
+      "trace_sha256": "1207be64f5c0f9bab6f69c2493e56355f0392ca271d6f7376d0462080eb1fd58",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15995367725052848,
+          "speed_m_s": 2.9437892320845796e-06,
+          "t": 21.55,
+          "xyz": [
+            0.40994849344335293,
+            -0.1398688717916992,
+            0.06097213575214439
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.1472065042442907,
+          "speed_m_s": 5.898516700531871e-07,
+          "t": 51.0333,
+          "xyz": [
+            0.4101286805796346,
+            -0.020533596427287557,
+            0.06097160225296382
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.1472400275384477,
+          "speed_m_s": 7.333871465426177e-07,
+          "t": 76.9,
+          "xyz": [
+            0.41011073497438366,
+            0.0995750123904991,
+            0.06097160082895189
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        87,
+        87,
+        87,
+        87,
+        12,
+        12,
+        12,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        87.0,
+        87.0,
+        87.0,
+        87.0,
+        12.0,
+        12.0,
+        12.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1071,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8544243771719754,
+          "t": 495.6833
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.003418059074734031,
+      "model_id": "Franka Emika Panda",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            9,
+            8,
+            9,
+            9
+          ],
+          "force_ticks": [
+            9502,
+            9502,
+            9502,
+            9502
+          ],
+          "intake_contact_ticks": [
+            9491,
+            9491,
+            9491,
+            9491
+          ],
+          "max_lift_m": [
+            0.2630757953987483,
+            0.26295382115215865,
+            0.2634493235181728,
+            0.2632634545730869
+          ],
+          "peak_equal_opposite_reaction_N": 0.10436504227784457,
+          "t": 448.15
+        }
+      ],
+      "native_frames": 9925,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "ed5259df272522fab76797a26e80d2aa3e7aa017204ed31139fc0650139a7156",
+      "native_suction_samples": 3164,
+      "native_ticks": 119004,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7767492206500055,
+        "paint1": 1.7763753791441348,
+        "paint2": 1.7803331717243769,
+        "paint3": 1.7762324292009914,
+        "stain0": 1.7405534578909616,
+        "stain1": 1.736607848875316,
+        "stain2": 1.736727087755085
+      },
+      "rate_sha256": "df224c08becbb9b56262087b6f3763c5e498ab0c1fbd5a04a62f96a0c220c9c3",
+      "runtime": "cf2c457b70",
+      "scored_subgoals": 11,
+      "seed": 110,
+      "source_start": "774454993d",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-110-0.jsonl",
+      "trace_sha256": "fd3f83acc40d5be97eb64bfca0acc375c70f1ca9fcd6b1a8c805953a69be0b4b",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15995355224857113,
+          "speed_m_s": 2.9732496235629596e-06,
+          "t": 21.5667,
+          "xyz": [
+            0.4099516949831257,
+            -0.13983986640136287,
+            0.060972135354301606
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14720537270282646,
+          "speed_m_s": 8.09441839685929e-07,
+          "t": 51.0,
+          "xyz": [
+            0.4101282145655414,
+            -0.02053177494671652,
+            0.060971598759314447
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.14722970796263313,
+          "speed_m_s": 3.5590050125274465e-07,
+          "t": 77.0167,
+          "xyz": [
+            0.41011093204724375,
+            0.09957640524441219,
+            0.06097160356161907
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        87,
+        87,
+        87,
+        87,
+        12,
+        12,
+        12,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        87.0,
+        87.0,
+        87.0,
+        87.0,
+        12.0,
+        12.0,
+        12.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1047,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8535375972826819,
+          "t": 484.9333
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0034325912147735275,
+      "model_id": "Franka Emika Panda",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            9,
+            9
+          ],
+          "force_ticks": [
+            7699,
+            7699,
+            7699,
+            7699
+          ],
+          "intake_contact_ticks": [
+            7688,
+            7688,
+            7688,
+            7688
+          ],
+          "max_lift_m": [
+            0.26575720064691677,
+            0.2656916353448191,
+            0.26600554296899004,
+            0.2658619370623574
+          ],
+          "peak_equal_opposite_reaction_N": 0.1043705353150782,
+          "t": 430.6833
+        }
+      ],
+      "native_frames": 9710,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "01a6c7422172b67f7e9dfb1233cc79f6003fd593f48653f72a785242e5fe9be8",
+      "native_suction_samples": 2568,
+      "native_ticks": 116424,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7449650521393543,
+        "paint1": 1.7442836199756298,
+        "paint2": 1.74711414938015,
+        "paint3": 1.7446358535708149,
+        "stain0": 1.739890074157715,
+        "stain1": 1.7362501135690016,
+        "stain2": 1.738469317423857
+      },
+      "rate_sha256": "b2da2003d6b0c407c560627da497a1764cf90a338d8ecd244d428c25bd1ddb63",
+      "runtime": "cf2c457b70",
+      "scored_subgoals": 11,
+      "seed": 111,
+      "source_start": "e6e0ba024d",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-111-0.jsonl",
+      "trace_sha256": "ecf743ccba8aa6b44c722773301775ca8db9bb351e2a2ac7cf9952dd00b504b9",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15995603131621355,
+          "speed_m_s": 1.378022906146318e-06,
+          "t": 21.6167,
+          "xyz": [
+            0.4099500381397201,
+            -0.13987705683121204,
+            0.060972153125161854
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14720649891763846,
+          "speed_m_s": 5.805227764804097e-07,
+          "t": 50.95,
+          "xyz": [
+            0.4101290704592095,
+            -0.02053700865270626,
+            0.060971602319633396
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.14722941186364102,
+          "speed_m_s": 3.499882092763688e-07,
+          "t": 76.9667,
+          "xyz": [
+            0.410110732917658,
+            0.09957625107730632,
+            0.06097160359778907
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        87,
+        87,
+        87,
+        87,
+        12,
+        12,
+        12,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        87.0,
+        87.0,
+        87.0,
+        87.0,
+        12.0,
+        12.0,
+        12.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1058,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8538825427810486,
+          "t": 484.35
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.002666097814544039,
+      "model_id": "Franka Emika Panda",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            9,
+            9
+          ],
+          "force_ticks": [
+            7705,
+            7705,
+            7705,
+            7705
+          ],
+          "intake_contact_ticks": [
+            7694,
+            7694,
+            7694,
+            7694
+          ],
+          "max_lift_m": [
+            0.26578164200113497,
+            0.26575003504670275,
+            0.2660463055390158,
+            0.26590741038996557
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437280668072708,
+          "t": 430.0333
+        }
+      ],
+      "native_frames": 9697,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "90b122a6d2a760ac7aa3a19fb0b750987aac1a5544a5efbaaca01dba9660fc93",
+      "native_suction_samples": 2568,
+      "native_ticks": 116284,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7431176637569528,
+        "paint1": 1.742792130682883,
+        "paint2": 1.7424970857371467,
+        "paint3": 1.7426745134587827,
+        "stain0": 1.7388428912767075,
+        "stain1": 1.7358671271285584,
+        "stain2": 1.7381853369705977
+      },
+      "rate_sha256": "2c8a11f8f0cd8982ddc127b1847ff2887720c00a297f41d6ca2bc5488772e3fe",
+      "runtime": "cf2c457b70",
+      "scored_subgoals": 11,
+      "seed": 112,
+      "source_start": "e49d2bdc1e",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-112-0.jsonl",
+      "trace_sha256": "e03147f2a4726306d19e960bf89a9441b7d8f998fbe23c9b4425fc64e4d680a5",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15995468536975188,
+          "speed_m_s": 2.200043429309072e-06,
+          "t": 21.5333,
+          "xyz": [
+            0.40994842062798825,
+            -0.1398778581290184,
+            0.06097214341007221
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14720893440616276,
+          "speed_m_s": 3.4873306633264385e-06,
+          "t": 50.7833,
+          "xyz": [
+            0.4101286568105349,
+            -0.020537425905743253,
+            0.06097158314778935
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.14722929189209863,
+          "speed_m_s": 2.1049757305814637e-07,
+          "t": 76.8167,
+          "xyz": [
+            0.410110585388527,
+            0.09957788201956223,
+            0.060971604525587524
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        87,
+        87,
+        87,
+        87,
+        12,
+        12,
+        12,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        87.0,
+        87.0,
+        87.0,
+        87.0,
+        12.0,
+        12.0,
+        12.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1031,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8544536014974079,
+          "t": 496.5167
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0036419668644596566,
+      "model_id": "Franka Emika Panda",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            9,
+            8,
+            9,
+            9
+          ],
+          "force_ticks": [
+            9485,
+            9485,
+            9485,
+            9485
+          ],
+          "intake_contact_ticks": [
+            9474,
+            9474,
+            9474,
+            9474
+          ],
+          "max_lift_m": [
+            0.2632068973896387,
+            0.26313673722190456,
+            0.26355510625558554,
+            0.2633538591420728
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437313791804576,
+          "t": 448.9833
+        }
+      ],
+      "native_frames": 9942,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "0ec662d4db903eeb6c4c669f48891dfb88ba2b8a8cf9309d8c125073f01b6f42",
+      "native_suction_samples": 3160,
+      "native_ticks": 119204,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.736784488547416,
+        "paint1": 1.7363175918102043,
+        "paint2": 1.7359868265644425,
+        "paint3": 1.7362185630724463,
+        "stain0": 1.749268417876688,
+        "stain1": 1.7490361971630612,
+        "stain2": 1.7488627317668428
+      },
+      "rate_sha256": "c186b253563e4ec54d7f9211c1df78984ef923b02263d547dff2cfbd310398bc",
+      "runtime": "cf2c457b70",
+      "scored_subgoals": 11,
+      "seed": 113,
+      "source_start": "054b50bab6",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-113-0.jsonl",
+      "trace_sha256": "9ffbd9a057c503023cd974429cf682875fbe7fbb769d44767ca47c572c0521a9",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.1599533679439828,
+          "speed_m_s": 3.0535403952403267e-06,
+          "t": 21.3833,
+          "xyz": [
+            0.40995355365902875,
+            -0.13986635014099247,
+            0.06097213446172256
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14720649700910987,
+          "speed_m_s": 5.772841811410566e-07,
+          "t": 50.8667,
+          "xyz": [
+            0.4101294698660904,
+            -0.020536793599250935,
+            0.060971602343322495
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.14722996107948932,
+          "speed_m_s": 7.63826152821141e-07,
+          "t": 76.7667,
+          "xyz": [
+            0.4101095074563736,
+            0.09957969346191253,
+            0.06097160069568357
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        87,
+        87,
+        87,
+        87,
+        12,
+        12,
+        12,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        87.0,
+        87.0,
+        87.0,
+        87.0,
+        12.0,
+        12.0,
+        12.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1079,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8540573422855191,
+          "t": 492.2333
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0033624715338392286,
+      "model_id": "Franka Emika Panda",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "force_ticks": [
+            7701,
+            7701,
+            7701,
+            7701
+          ],
+          "intake_contact_ticks": [
+            7690,
+            7690,
+            7690,
+            7690
+          ],
+          "max_lift_m": [
+            0.26575430339649125,
+            0.26571514802066326,
+            0.2659962223070316,
+            0.26586767961827446
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437622346120341,
+          "t": 437.95
+        }
+      ],
+      "native_frames": 9854,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "846f7354bd8d01c5f878fc2ac6ae3b9245f31aab8743b2939d571d499bd8f8c9",
+      "native_suction_samples": 2564,
+      "native_ticks": 118176,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.8125120911354937,
+        "paint1": 1.8109123581386795,
+        "paint2": 1.8244038491528494,
+        "paint3": 1.8150109454182626,
+        "stain0": 1.749715962005004,
+        "stain1": 1.7491597108855108,
+        "stain2": 1.7490008455521908
+      },
+      "rate_sha256": "5ac717d1ae4e3c71c009f6a8dae256fe2832304dc76a67e0a14c4bd046257ff3",
+      "runtime": "cf2c457b70",
+      "scored_subgoals": 11,
+      "seed": 114,
+      "source_start": "cc05cf6afc",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-114-0.jsonl",
+      "trace_sha256": "c40a1d362bd62982b478782c78341881b6f9fcab9e9e5e0e33951c3b284da0ad",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15995547901545024,
+          "speed_m_s": 1.6967637333607188e-06,
+          "t": 21.6333,
+          "xyz": [
+            0.4099487104818464,
+            -0.13985163857544003,
+            0.0609721490674579
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.1472063521191054,
+          "speed_m_s": 3.9887646910932833e-07,
+          "t": 51.1,
+          "xyz": [
+            0.4101291135724413,
+            -0.02053457882691717,
+            0.060971603531712354
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.1472294086434845,
+          "speed_m_s": 3.4600471621255636e-07,
+          "t": 77.1,
+          "xyz": [
+            0.4101109658990493,
+            0.09957530913873498,
+            0.0609716036237812
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        87,
+        87,
+        87,
+        87,
+        12,
+        12,
+        12,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        87.0,
+        87.0,
+        87.0,
+        87.0,
+        12.0,
+        12.0,
+        12.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1055,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8532191761539271,
+          "t": 483.85
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0020845097825595432,
+      "model_id": "Franka Emika Panda",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            9,
+            9
+          ],
+          "force_ticks": [
+            7716,
+            7716,
+            7716,
+            7716
+          ],
+          "intake_contact_ticks": [
+            7705,
+            7705,
+            7705,
+            7705
+          ],
+          "max_lift_m": [
+            0.2658809856584378,
+            0.26583537599149837,
+            0.26610094571171744,
+            0.26596248449838256
+          ],
+          "peak_equal_opposite_reaction_N": 0.10438218966712695,
+          "t": 429.35
+        }
+      ],
+      "native_frames": 9685,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "2e3be2836f63fff10f711d9702a3990df31a62f7108ba29d4b54e91f72140683",
+      "native_suction_samples": 2572,
+      "native_ticks": 116164,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7634141381918822,
+        "paint1": 1.766733375718967,
+        "paint2": 1.765706407951696,
+        "paint3": 1.7631233459245603,
+        "stain0": 1.7357337654944767,
+        "stain1": 1.7396524931341426,
+        "stain2": 1.7347997601750857
+      },
+      "rate_sha256": "f68f2c048b5fe7919060478693d2eb8d28633db2e0645f57059c511c66fcb9d7",
+      "runtime": "cf2c457b70",
+      "scored_subgoals": 11,
+      "seed": 115,
+      "source_start": "14614c1c69",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-115-0.jsonl",
+      "trace_sha256": "a4be195d88e68b95a4a87e39b5a2bf5a0b6406d305b8129786fec04032926950",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15995552571525554,
+          "speed_m_s": 1.6939766457906012e-06,
+          "t": 21.6167,
+          "xyz": [
+            0.4099441267632415,
+            -0.13981582457834235,
+            0.060972149135364515
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14720635497879173,
+          "speed_m_s": 4.0422617013088903e-07,
+          "t": 51.1,
+          "xyz": [
+            0.410129701814501,
+            -0.020536533221107076,
+            0.06097160349233109
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.1472401083268571,
+          "speed_m_s": 1.826525573436514e-06,
+          "t": 76.8667,
+          "xyz": [
+            0.41011359423914856,
+            0.09956603092800878,
+            0.06097159238083606
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        87,
+        87,
+        87,
+        87,
+        12,
+        12,
+        12,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        87.0,
+        87.0,
+        87.0,
+        87.0,
+        12.0,
+        12.0,
+        12.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1054,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8538968134168767,
+          "t": 489.7333
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.003685124864301982,
+      "model_id": "Franka Emika Panda",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "force_ticks": [
+            7695,
+            7695,
+            7695,
+            7695
+          ],
+          "intake_contact_ticks": [
+            7684,
+            7684,
+            7684,
+            7684
+          ],
+          "max_lift_m": [
+            0.2657293727032952,
+            0.26566690191290476,
+            0.2659729115612692,
+            0.26586296123001296
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437272326861177,
+          "t": 435.4833
+        }
+      ],
+      "native_frames": 9801,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "fdd346607ef260ec4cdac46cdce8d3b07ffc236a5b035b56652b88f90b44b907",
+      "native_suction_samples": 2564,
+      "native_ticks": 117576,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7355598736344577,
+        "paint1": 1.7349900411148642,
+        "paint2": 1.73502667630099,
+        "paint3": 1.7359569028691473,
+        "stain0": 1.7495499315185175,
+        "stain1": 1.7493434581264449,
+        "stain2": 1.7488760615775543
+      },
+      "rate_sha256": "63be9a409a8ac38d60c6e23ec52b3a0bc912983fe719919870c210108029e964",
+      "runtime": "cf2c457b70",
+      "scored_subgoals": 11,
+      "seed": 116,
+      "source_start": "27981b585e",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-116-0.jsonl",
+      "trace_sha256": "bef26d5e874d9ffea03b5d799e44fa13b10638c21806152501987b7d9eafd09e",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15995615679913672,
+          "speed_m_s": 1.3183301573233552e-06,
+          "t": 21.55,
+          "xyz": [
+            0.4099489874729869,
+            -0.1398594945550311,
+            0.060972153957767394
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14720636270268822,
+          "speed_m_s": 4.171753177007622e-07,
+          "t": 51.0333,
+          "xyz": [
+            0.41012831042924913,
+            -0.020533619546635178,
+            0.06097160340018886
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.14723064416814938,
+          "speed_m_s": 2.127176027388056e-06,
+          "t": 76.95,
+          "xyz": [
+            0.4101108465791003,
+            0.099575390197931,
+            0.060971590704987824
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        50,
+        50,
+        32,
+        32,
+        32,
+        20,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        50.0,
+        50.0,
+        32.0,
+        14.920778029328464,
+        32.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1175,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8510724073787933,
+          "t": 490.75
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0038417884815196666,
+      "model_id": "UFACTORY xArm 6",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            12,
+            12,
+            8,
+            8
+          ],
+          "force_ticks": [
+            9508,
+            9507,
+            9508,
+            9509
+          ],
+          "intake_contact_ticks": [
+            9496,
+            9495,
+            9498,
+            9499
+          ],
+          "max_lift_m": [
+            0.26425851428350217,
+            0.2636660239943373,
+            0.2592431971374805,
+            0.2597069055290711
+          ],
+          "peak_equal_opposite_reaction_N": 0.11301018269621246,
+          "t": 80.1667
+        }
+      ],
+      "native_frames": 9824,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "f6fde27abc9b91a1093f3a501a4268bbda545623908bdc2208497a44314b3b3d",
+      "native_suction_samples": 3168,
+      "native_ticks": 117820,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.8300971674272617,
+        "paint1": 1.8931505673092843,
+        "paint2": 1.893711316920292,
+        "paint3": 1.8833055029482952,
+        "stain0": 1.728529019145137,
+        "stain1": 1.7350935873051132,
+        "stain2": 1.7346384155516907
+      },
+      "rate_sha256": "7cb79ea7cbe0697091d36757c49f060706bd7ca3147ff51f251d6997c4c1cd65",
+      "runtime": "332418de32",
+      "scored_subgoals": 11,
+      "seed": 101,
+      "source_start": "52c01e6f01",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-101-0.jsonl",
+      "trace_sha256": "2b65d9c87e754ed4876c3e463a9bed72bee4fb3cadd9277fff884fe27a969ed7",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15388381267301174,
+          "speed_m_s": 1.0684236442807762e-06,
+          "t": 154.2,
+          "xyz": [
+            0.4099644086081858,
+            -0.13996867263842896,
+            0.06097188942448993
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14718954722510846,
+          "speed_m_s": 6.305559749653594e-07,
+          "t": 207.1667,
+          "xyz": [
+            0.41014586011010074,
+            -0.020702459616939353,
+            0.05997160061668976
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.14832414770219243,
+          "speed_m_s": 1.2995758616984198e-07,
+          "t": 234.8667,
+          "xyz": [
+            0.40991346756464675,
+            0.10027672314196015,
+            0.06097162403397363
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        50,
+        50,
+        32,
+        32,
+        32,
+        20,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        50.0,
+        50.0,
+        32.0,
+        14.97596024711476,
+        32.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1133,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8536543000382412,
+          "t": 500.7333
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0022377911807345587,
+      "model_id": "UFACTORY xArm 6",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            9,
+            8,
+            8,
+            13
+          ],
+          "force_ticks": [
+            9147,
+            9146,
+            9146,
+            9147
+          ],
+          "intake_contact_ticks": [
+            9135,
+            9134,
+            9134,
+            9136
+          ],
+          "max_lift_m": [
+            0.26665259831979227,
+            0.26579060870263227,
+            0.2657668950885591,
+            0.2647999938978224
+          ],
+          "peak_equal_opposite_reaction_N": 0.10657112611635404,
+          "t": 78.6833
+        }
+      ],
+      "native_frames": 10023,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "323d081a59eeabf4e83466b55f8abdb892d06504815a9fa019e5781b9f8f9725",
+      "native_suction_samples": 3048,
+      "native_ticks": 120216,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.6403989046329759,
+        "paint1": 1.7391768795403082,
+        "paint2": 1.738959266137438,
+        "paint3": 1.7341208813451114,
+        "stain0": 1.7349348537079587,
+        "stain1": 1.7173867451443745,
+        "stain2": 1.716391370610986
+      },
+      "rate_sha256": "c7f9360ff5a20b53582039b8ac103ddea5eb66ab064179464b995e3772bb9c31",
+      "runtime": "332418de32",
+      "scored_subgoals": 11,
+      "seed": 102,
+      "source_start": "833c96a661",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-102-0.jsonl",
+      "trace_sha256": "63d9ec8d9af93ffef9d0e4248123e02848d20fb4ba015ddb9662405fa1a29137",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15388308353351904,
+          "speed_m_s": 1.510261225800209e-06,
+          "t": 151.05,
+          "xyz": [
+            0.40996431176409487,
+            -0.1399514653173203,
+            0.06097188469298267
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14716664533708787,
+          "speed_m_s": 1.2591352282458632e-06,
+          "t": 203.05,
+          "xyz": [
+            0.40994770898741517,
+            -0.019484092751726637,
+            0.06797159771127748
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.14832367580642192,
+          "speed_m_s": 4.375165480053512e-07,
+          "t": 230.7333,
+          "xyz": [
+            0.40991304987020855,
+            0.10027959935963424,
+            0.06097162146711818
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        50,
+        50,
+        32,
+        32,
+        32,
+        20,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        50.0,
+        50.0,
+        32.0,
+        15.164181808175044,
+        32.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1147,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.852468128439408,
+          "t": 489.6833
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.003463194528372418,
+      "model_id": "UFACTORY xArm 6",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            11,
+            13
+          ],
+          "force_ticks": [
+            9296,
+            9295,
+            9297,
+            9296
+          ],
+          "intake_contact_ticks": [
+            9284,
+            9283,
+            9287,
+            9285
+          ],
+          "max_lift_m": [
+            0.26570314904681896,
+            0.265289711554265,
+            0.2624156763951112,
+            0.2634761966684089
+          ],
+          "peak_equal_opposite_reaction_N": 0.10801217924913736,
+          "t": 79.3
+        }
+      ],
+      "native_frames": 9800,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "29427c5a3fec72e443b0a98a853e21a6683f00c6d53c02b3b15a48a57b2039ae",
+      "native_suction_samples": 3096,
+      "native_ticks": 117564,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7744088652630885,
+        "paint1": 1.8176839769951285,
+        "paint2": 1.8176295122643198,
+        "paint3": 1.7999039324401365,
+        "stain0": 1.727763053430406,
+        "stain1": 1.720400188844181,
+        "stain2": 1.7208188548843397
+      },
+      "rate_sha256": "8b312f663cc773a27ac15d811ab538c935315f5a2aec8821058ed9a0db3ef6a4",
+      "runtime": "332418de32",
+      "scored_subgoals": 11,
+      "seed": 103,
+      "source_start": "fd8c1deedb",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-103-0.jsonl",
+      "trace_sha256": "1857b8710c60239247107284935371a60198e89a925576bfe58d0e633470b89e",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.1534979486465607,
+          "speed_m_s": 2.8212792341731613e-06,
+          "t": 152.4667,
+          "xyz": [
+            0.4099649514413444,
+            -0.13994533388161362,
+            0.06097185471202097
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14952517955472083,
+          "speed_m_s": 7.881347041069853e-07,
+          "t": 205.6,
+          "xyz": [
+            0.4101246189271155,
+            -0.020538991897461854,
+            0.059971640250404475
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.14832365225448005,
+          "speed_m_s": 2.9220394130809324e-07,
+          "t": 233.4,
+          "xyz": [
+            0.40991294276080065,
+            0.10027329396082563,
+            0.060971622638740265
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        50,
+        50,
+        32,
+        32,
+        32,
+        20,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        50.0,
+        50.0,
+        32.0,
+        14.977915103865486,
+        32.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1155,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8526422807091978,
+          "t": 462.1833
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.003925731977505759,
+      "model_id": "UFACTORY xArm 6",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "force_ticks": [
+            9006,
+            9004,
+            9005,
+            9006
+          ],
+          "intake_contact_ticks": [
+            8994,
+            8992,
+            8993,
+            8995
+          ],
+          "max_lift_m": [
+            0.266378421127197,
+            0.2657924912586174,
+            0.2659174207015191,
+            0.26522043489064656
+          ],
+          "peak_equal_opposite_reaction_N": 0.10690378839936542,
+          "t": 78.0833
+        }
+      ],
+      "native_frames": 9253,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "79747378ab5d26b7f804e0999870ff438b3e5f1527e111d7e0f0e9f9a3470cf1",
+      "native_suction_samples": 3000,
+      "native_ticks": 110964,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.8834862234592051,
+        "paint1": 1.9258462700682766,
+        "paint2": 1.9260374802498261,
+        "paint3": 1.912961070796169,
+        "stain0": 1.7376758560086571,
+        "stain1": 1.720054418466764,
+        "stain2": 1.719779650990134
+      },
+      "rate_sha256": "5e48be5e28f09e445cdd17580ec00d8ee103f37b8d447b535a3c0d25ad1d9739",
+      "runtime": "332418de32",
+      "scored_subgoals": 11,
+      "seed": 104,
+      "source_start": "2d48de20a1",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-104-0.jsonl",
+      "trace_sha256": "5ad4cab85c93e92f806cb6a602a217008edb44321df4d89af77ec04bd588618a",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15350082666923442,
+          "speed_m_s": 1.0696522318802071e-06,
+          "t": 150.3333,
+          "xyz": [
+            0.4099636965487079,
+            -0.13994050325469687,
+            0.06097187261154808
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14716800448061249,
+          "speed_m_s": 8.888074204953683e-07,
+          "t": 180.4,
+          "xyz": [
+            0.4104233643535485,
+            -0.019278856544740233,
+            0.06797160060860516
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.15029209196338067,
+          "speed_m_s": 2.031746818387422e-06,
+          "t": 207.9833,
+          "xyz": [
+            0.40991259506716643,
+            0.10026001763114713,
+            0.06097172410094111
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        50,
+        50,
+        32,
+        32,
+        32,
+        20,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        50.0,
+        50.0,
+        32.0,
+        14.90550858427818,
+        32.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1118,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8509813960974251,
+          "t": 460.25
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0035265102935876647,
+      "model_id": "UFACTORY xArm 6",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            9,
+            9,
+            8,
+            13
+          ],
+          "force_ticks": [
+            9083,
+            9082,
+            9084,
+            9084
+          ],
+          "intake_contact_ticks": [
+            9071,
+            9070,
+            9073,
+            9073
+          ],
+          "max_lift_m": [
+            0.2662783698312896,
+            0.2658833475184004,
+            0.26542987174332267,
+            0.2649839465622532
+          ],
+          "peak_equal_opposite_reaction_N": 0.10660893778892995,
+          "t": 78.4167
+        }
+      ],
+      "native_frames": 9212,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "aeca68b83c4561a9ef5d18d26a424ffb429c5df2c6103e3129702533940259c2",
+      "native_suction_samples": 3028,
+      "native_ticks": 110500,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.9023496367875155,
+        "paint1": 1.9025022829781315,
+        "paint2": 1.9013684810681748,
+        "paint3": 1.9048648930213747,
+        "stain0": 1.734245423855448,
+        "stain1": 1.7381091801461608,
+        "stain2": 1.7384784496669485
+      },
+      "rate_sha256": "aa13416b80a11999c53f7a296c7a089320530792f944fdd04b15911e7b417974",
+      "runtime": "332418de32",
+      "scored_subgoals": 11,
+      "seed": 105,
+      "source_start": "ead26af490",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-105-0.jsonl",
+      "trace_sha256": "b5b80e86d35738166b36db1992bbcd32dd1b20d1b93a7a87ab436cdea5949cf8",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15388230624197002,
+          "speed_m_s": 1.984776096298772e-06,
+          "t": 150.75,
+          "xyz": [
+            0.4099643989927636,
+            -0.13996935284255857,
+            0.06097187981238938
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14953169044443496,
+          "speed_m_s": 7.5441135102432446e-06,
+          "t": 181.15,
+          "xyz": [
+            0.4098664654429921,
+            -0.01971772149945847,
+            0.05997162089245658
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.15029127121159602,
+          "speed_m_s": 2.9098133446746823e-06,
+          "t": 208.8,
+          "xyz": [
+            0.40991253989358084,
+            0.10026557581119822,
+            0.06097171606174297
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        50,
+        50,
+        32,
+        32,
+        32,
+        20,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        50.0,
+        50.0,
+        32.0,
+        14.900154623639237,
+        32.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1169,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8524010644834873,
+          "t": 512.1667
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0024877307580797245,
+      "model_id": "UFACTORY xArm 6",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            12,
+            11,
+            10,
+            8
+          ],
+          "force_ticks": [
+            9462,
+            9462,
+            9464,
+            9464
+          ],
+          "intake_contact_ticks": [
+            9449,
+            9450,
+            9453,
+            9454
+          ],
+          "max_lift_m": [
+            0.26503739150487954,
+            0.2632612377702518,
+            0.2625056767679436,
+            0.259854953502919
+          ],
+          "peak_equal_opposite_reaction_N": 0.111203730543411,
+          "t": 79.9833
+        }
+      ],
+      "native_frames": 10255,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "9cc8e056a29a26150b2a1a211bbb912f41cf4a5c396be180442e59fdf5bce72f",
+      "native_suction_samples": 3152,
+      "native_ticks": 122960,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.8310782095884155,
+        "paint1": 1.8731779362424963,
+        "paint2": 1.872907638966521,
+        "paint3": 1.86378171298404,
+        "stain0": 1.7283820906228249,
+        "stain1": 1.718253281879805,
+        "stain2": 1.7161558734301572
+      },
+      "rate_sha256": "8899b90eaffe410ecadab1fc57284bcccf311e027164d65d801549d901508f1d",
+      "runtime": "332418de32",
+      "scored_subgoals": 11,
+      "seed": 106,
+      "source_start": "40924710f3",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-106-0.jsonl",
+      "trace_sha256": "fc3deba0ebac930329c133e5d79e4c7d4dbc64275b4902712e9d2eff366342f5",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15388231481154693,
+          "speed_m_s": 1.9873729412732315e-06,
+          "t": 153.6667,
+          "xyz": [
+            0.4099636040477214,
+            -0.139963801487638,
+            0.06097187979175325
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14952441703755176,
+          "speed_m_s": 1.0768394546041301e-06,
+          "t": 205.5333,
+          "xyz": [
+            0.40986594293948164,
+            -0.01999283428567162,
+            0.05997163874900417
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.147175442214837,
+          "speed_m_s": 9.951159537330697e-07,
+          "t": 255.7833,
+          "xyz": [
+            0.4107443712589937,
+            0.09861095983667341,
+            0.06097159949183908
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        50,
+        50,
+        32,
+        32,
+        32,
+        20,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        50.0,
+        50.0,
+        32.0,
+        15.18662202644146,
+        32.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1075,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8546933552610843,
+          "t": 473.6667
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0035855565224561133,
+      "model_id": "UFACTORY xArm 6",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            13,
+            13,
+            12
+          ],
+          "force_ticks": [
+            9310,
+            9309,
+            9309,
+            9310
+          ],
+          "intake_contact_ticks": [
+            9298,
+            9297,
+            9297,
+            9299
+          ],
+          "max_lift_m": [
+            0.2667103263211286,
+            0.2653264390177891,
+            0.2651164650730536,
+            0.26356806607562144
+          ],
+          "peak_equal_opposite_reaction_N": 0.10717342711778524,
+          "t": 79.35
+        }
+      ],
+      "native_frames": 9485,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "e836e1635b0462c2990c2580d5edbb3c474631dd045629cc0cac310ccbbc9080",
+      "native_suction_samples": 3104,
+      "native_ticks": 113720,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.6633967113562547,
+        "paint1": 1.739032809637872,
+        "paint2": 1.7387393938817473,
+        "paint3": 1.7385869929613904,
+        "stain0": 1.7392482086773915,
+        "stain1": 1.7506640643756162,
+        "stain2": 1.751012802893725
+      },
+      "rate_sha256": "231313a6d4d9e365d547632038a26526e9cb9b873f6c7a9fc2f72b4e499dfa34",
+      "runtime": "332418de32",
+      "scored_subgoals": 11,
+      "seed": 107,
+      "source_start": "7428cdd1cd",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-107-0.jsonl",
+      "trace_sha256": "e06f7aa34d082587984bb018cbfefb25e62a767bba3020d620fd845537ffad85",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15388227857448222,
+          "speed_m_s": 2.018192197595204e-06,
+          "t": 152.6833,
+          "xyz": [
+            0.4099638850960526,
+            -0.13996569691162755,
+            0.06097187948870712
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.1471676987943281,
+          "speed_m_s": 9.008768089558386e-07,
+          "t": 182.9333,
+          "xyz": [
+            0.4102002045416064,
+            -0.019499628818144946,
+            0.06797160016404359
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.15029123814284107,
+          "speed_m_s": 2.928974657641273e-06,
+          "t": 210.7333,
+          "xyz": [
+            0.4099125891277369,
+            0.100259632266437,
+            0.060971715856632476
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        50,
+        50,
+        32,
+        32,
+        32,
+        20,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        50.0,
+        50.0,
+        32.0,
+        15.059641131852699,
+        32.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1109,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8530613029262212,
+          "t": 477.2167
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0032333771669323264,
+      "model_id": "UFACTORY xArm 6",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            8,
+            13
+          ],
+          "force_ticks": [
+            9163,
+            9162,
+            9162,
+            9163
+          ],
+          "intake_contact_ticks": [
+            9151,
+            9150,
+            9150,
+            9152
+          ],
+          "max_lift_m": [
+            0.2664523774145101,
+            0.26552010837024975,
+            0.26552253078382193,
+            0.2644896972084097
+          ],
+          "peak_equal_opposite_reaction_N": 0.10703613383617329,
+          "t": 78.7333
+        }
+      ],
+      "native_frames": 9555,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "7e6002f7fe1e19d9f828fa4029149eae4d9f57800f4c2cfc74f8fea29f67b434",
+      "native_suction_samples": 3052,
+      "native_ticks": 114572,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.6384752623087497,
+        "paint1": 1.739527410045362,
+        "paint2": 1.7396121700240221,
+        "paint3": 1.7347097222792323,
+        "stain0": 1.738289120144168,
+        "stain1": 1.7377429828575006,
+        "stain2": 1.7363946833100596
+      },
+      "rate_sha256": "dbb7dd7ae62aa4f35793c6834b3ff9950e99fbcb176f8e6db9b628ec86090d9d",
+      "runtime": "332418de32",
+      "scored_subgoals": 11,
+      "seed": 108,
+      "source_start": "e47c6a3384",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-108-0.jsonl",
+      "trace_sha256": "6150c7840fa629482ebee57a870f970d1d528c64d5d1c485f7f31a15fe705925",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15388319501264588,
+          "speed_m_s": 1.4353597134164661e-06,
+          "t": 151.1833,
+          "xyz": [
+            0.4099639575952988,
+            -0.13996482472622335,
+            0.06097188546067521
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14716514563622174,
+          "speed_m_s": 1.0185038127886774e-06,
+          "t": 181.25,
+          "xyz": [
+            0.41024782851577996,
+            -0.01990543453909225,
+            0.06797159623303711
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.15029321529194295,
+          "speed_m_s": 9.998555302929262e-07,
+          "t": 209.0667,
+          "xyz": [
+            0.41019156146021973,
+            0.10025156811223401,
+            0.06097173371314556
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        50,
+        50,
+        32,
+        32,
+        32,
+        20,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        50.0,
+        50.0,
+        32.0,
+        14.295349034716407,
+        32.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1078,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8550465924820645,
+          "t": 493.0
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0022412705560614123,
+      "model_id": "UFACTORY xArm 6",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "force_ticks": [
+            8960,
+            8960,
+            8962,
+            8962
+          ],
+          "intake_contact_ticks": [
+            8948,
+            8948,
+            8951,
+            8951
+          ],
+          "max_lift_m": [
+            0.2661466352611846,
+            0.26603450348384816,
+            0.26556935392662223,
+            0.26550238809002935
+          ],
+          "peak_equal_opposite_reaction_N": 0.10729460846095998,
+          "t": 77.9
+        }
+      ],
+      "native_frames": 9868,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "56affcac1c387e38ec41488052e804419b0be384eff3a098b09bb041c0b88205",
+      "native_suction_samples": 2984,
+      "native_ticks": 118360,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7361599676185977,
+        "paint1": 1.7517959754649397,
+        "paint2": 1.7516613901787175,
+        "paint3": 1.746093934007469,
+        "stain0": 1.7286599186554745,
+        "stain1": 1.751352910185643,
+        "stain2": 1.751582672322684
+      },
+      "rate_sha256": "4d9f7ab1444214d2042ed656e998f38536636863ca4ce6e0aa5a223dd09da1a5",
+      "runtime": "332418de32",
+      "scored_subgoals": 11,
+      "seed": 109,
+      "source_start": "41e1b2eafc",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-109-0.jsonl",
+      "trace_sha256": "e5a5c3d94b021fc78aea82e351d421814e58da96ff7fdd7f0e581f4311050bec",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15388098734653405,
+          "speed_m_s": 2.8289406505629288e-06,
+          "t": 149.9833,
+          "xyz": [
+            0.40996485568566615,
+            -0.13993107410159436,
+            0.060971871364535364
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14743180557531346,
+          "speed_m_s": 7.557017067185305e-07,
+          "t": 201.9167,
+          "xyz": [
+            0.4097598916426828,
+            -0.0200796198990423,
+            0.06797161117289127
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.1483236675199254,
+          "speed_m_s": 4.275082368924534e-07,
+          "t": 229.5167,
+          "xyz": [
+            0.40991317660983007,
+            0.10027238390814948,
+            0.06097162153805487
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        50,
+        50,
+        32,
+        32,
+        32,
+        20,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        50.0,
+        50.0,
+        32.0,
+        15.232554143403398,
+        32.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1119,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8538249441277869,
+          "t": 483.2
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0038697373828968686,
+      "model_id": "UFACTORY xArm 6",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            8,
+            13
+          ],
+          "force_ticks": [
+            9117,
+            9116,
+            9115,
+            9117
+          ],
+          "intake_contact_ticks": [
+            9105,
+            9104,
+            9103,
+            9106
+          ],
+          "max_lift_m": [
+            0.26640680059157207,
+            0.2658393716964758,
+            0.2657732004845864,
+            0.26512033242050714
+          ],
+          "peak_equal_opposite_reaction_N": 0.10691022210570257,
+          "t": 78.55
+        }
+      ],
+      "native_frames": 9671,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "26a52102d700d8e4226fcb13ddd2560bdafe5ee96795784885f1d4ee3fa7780f",
+      "native_suction_samples": 3036,
+      "native_ticks": 116008,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.8878963442060661,
+        "paint1": 1.8867921084268937,
+        "paint2": 1.8866761240919623,
+        "paint3": 1.8859788748615811,
+        "stain0": 1.726796141344198,
+        "stain1": 1.723638584118976,
+        "stain2": 1.7214116568156197
+      },
+      "rate_sha256": "1b0cd1b42293ff75a76779d8bf99c7d4663113f4f404446f3e6f34672382484a",
+      "runtime": "332418de32",
+      "scored_subgoals": 11,
+      "seed": 110,
+      "source_start": "774454993d",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-110-0.jsonl",
+      "trace_sha256": "e70dd896e9fdf2aabb740d8239f982a50181ba68e60ae6db19b204c0982424b4",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.153883174776058,
+          "speed_m_s": 1.447914419031018e-06,
+          "t": 151.0333,
+          "xyz": [
+            0.4099647266427907,
+            -0.13993084130795677,
+            0.06097188533227265
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14739891263129645,
+          "speed_m_s": 7.775589066696959e-07,
+          "t": 203.0333,
+          "xyz": [
+            0.4101355793878034,
+            -0.020347103673725452,
+            0.06797160848623626
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.14832366988667622,
+          "speed_m_s": 2.8654512397161765e-07,
+          "t": 230.7667,
+          "xyz": [
+            0.409913021653699,
+            0.10027768967652642,
+            0.0609716226820797
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        50,
+        50,
+        32,
+        32,
+        32,
+        20,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        50.0,
+        50.0,
+        32.0,
+        15.0720937206739,
+        32.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1111,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.85304794132985,
+          "t": 465.6
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.003238376437535939,
+      "model_id": "UFACTORY xArm 6",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            8,
+            13
+          ],
+          "force_ticks": [
+            9124,
+            9123,
+            9123,
+            9124
+          ],
+          "intake_contact_ticks": [
+            9112,
+            9111,
+            9111,
+            9113
+          ],
+          "max_lift_m": [
+            0.2664820837686323,
+            0.2656537948314613,
+            0.2657386993603356,
+            0.26481160788169933
+          ],
+          "peak_equal_opposite_reaction_N": 0.10695135969585197,
+          "t": 78.5833
+        }
+      ],
+      "native_frames": 9324,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "2b2b2c9b39b8fc7308c2ce289e0c988bc5d4286279d688f22c8430cd0406bdd4",
+      "native_suction_samples": 3040,
+      "native_ticks": 111784,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7125481347226477,
+        "paint1": 1.7437737541337721,
+        "paint2": 1.74897344051405,
+        "paint3": 1.738771131159167,
+        "stain0": 1.728274794902284,
+        "stain1": 1.7373594351501975,
+        "stain2": 1.7370827062684124
+      },
+      "rate_sha256": "a39c2aed8dd2b68d9ec8def853dbe0281a3c0e6ee6a17bc952777b0e97d664f7",
+      "runtime": "332418de32",
+      "scored_subgoals": 11,
+      "seed": 111,
+      "source_start": "e6e0ba024d",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-111-0.jsonl",
+      "trace_sha256": "881da4704773a20435dd13f5c2ec73eabc4818eac5d2e22df402eccb0b6d6a72",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15350083615306073,
+          "speed_m_s": 1.0584485670011672e-06,
+          "t": 151.1667,
+          "xyz": [
+            0.4099642978116776,
+            -0.13998295866421157,
+            0.06097187273021308
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14716631842212766,
+          "speed_m_s": 7.25917058269475e-07,
+          "t": 181.2333,
+          "xyz": [
+            0.41041040195892664,
+            -0.02022707874921723,
+            0.06797159962928792
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.15029284813595686,
+          "speed_m_s": 1.0496233412005284e-06,
+          "t": 209.0,
+          "xyz": [
+            0.4099580319651069,
+            0.10018100025585129,
+            0.060971732915975047
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        50,
+        50,
+        32,
+        32,
+        32,
+        20,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        50.0,
+        50.0,
+        32.0,
+        14.401424551783366,
+        32.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1099,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8533999920445023,
+          "t": 487.55
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.003173811977888451,
+      "model_id": "UFACTORY xArm 6",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            12,
+            12,
+            12
+          ],
+          "force_ticks": [
+            9276,
+            9275,
+            9274,
+            9276
+          ],
+          "intake_contact_ticks": [
+            9263,
+            9263,
+            9262,
+            9265
+          ],
+          "max_lift_m": [
+            0.2663756407239124,
+            0.26509911200317293,
+            0.2648445682060477,
+            0.26342417058322537
+          ],
+          "peak_equal_opposite_reaction_N": 0.10730007421623836,
+          "t": 79.2
+        }
+      ],
+      "native_frames": 9760,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "77bc50ccfb57b787227134dbcf120994f64d93c0243be5d45dc1f1a0e61409fb",
+      "native_suction_samples": 3092,
+      "native_ticks": 117052,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.6937140897147271,
+        "paint1": 1.7517982689234217,
+        "paint2": 1.7515722086385836,
+        "paint3": 1.743045030872714,
+        "stain0": 1.7302069457819174,
+        "stain1": 1.7427352348150669,
+        "stain2": 1.7427378954131771
+      },
+      "rate_sha256": "7ebf81fd23b38159beb7fc71caab2a6fb50c91381ff3d888a75d059ef0aa01b8",
+      "runtime": "332418de32",
+      "scored_subgoals": 11,
+      "seed": 112,
+      "source_start": "e49d2bdc1e",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-112-0.jsonl",
+      "trace_sha256": "e98d804d755efe4ae94c3c2915dae10e9e61467174580c39180e187c795fbb1e",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15349803534976778,
+          "speed_m_s": 2.77102500864613e-06,
+          "t": 152.4167,
+          "xyz": [
+            0.4099635794457488,
+            -0.13998434824530523,
+            0.06097185521313018
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14739702730553714,
+          "speed_m_s": 1.6412523475488641e-06,
+          "t": 203.9667,
+          "xyz": [
+            0.41033691681965834,
+            -0.01962371055474523,
+            0.06797159984197429
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.14832380718021854,
+          "speed_m_s": 8.901808813257653e-07,
+          "t": 231.7167,
+          "xyz": [
+            0.40991298356246003,
+            0.10027786972999445,
+            0.06097161783764091
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        50,
+        50,
+        32,
+        32,
+        32,
+        20,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        50.0,
+        50.0,
+        32.0,
+        15.032860524641704,
+        32.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1103,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8537510454258147,
+          "t": 495.8833
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0036176633224837343,
+      "model_id": "UFACTORY xArm 6",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "force_ticks": [
+            8963,
+            8963,
+            8965,
+            8965
+          ],
+          "intake_contact_ticks": [
+            8951,
+            8951,
+            8954,
+            8954
+          ],
+          "max_lift_m": [
+            0.26619535628930613,
+            0.2660276588352101,
+            0.265595548983691,
+            0.2655159848812853
+          ],
+          "peak_equal_opposite_reaction_N": 0.10733145312468553,
+          "t": 77.9167
+        }
+      ],
+      "native_frames": 9930,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "bd3728e546c1cd918e770dfee460ff69e44ac969af7adb946ac201fcd23fd84c",
+      "native_suction_samples": 2988,
+      "native_ticks": 119052,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.6236564097035586,
+        "paint1": 1.7424483158019266,
+        "paint2": 1.7422626615108288,
+        "paint3": 1.7360773079661884,
+        "stain0": 1.7305832913471924,
+        "stain1": 1.7490546300178593,
+        "stain2": 1.7491733077057965
+      },
+      "rate_sha256": "44d6974cb551fe08caeaac37c28e246c97f2ba405f53724e6dd37522e3983116",
+      "runtime": "332418de32",
+      "scored_subgoals": 11,
+      "seed": 113,
+      "source_start": "054b50bab6",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-113-0.jsonl",
+      "trace_sha256": "883eb861eefa200794dd15255fd0b1be4b9a90aab8526ec54800fa79afa60926",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15388099018592016,
+          "speed_m_s": 2.845498153925925e-06,
+          "t": 149.9333,
+          "xyz": [
+            0.409964157888411,
+            -0.13992456468908196,
+            0.060971871214395755
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.14743029526730983,
+          "speed_m_s": 2.1618787064038857e-06,
+          "t": 201.7667,
+          "xyz": [
+            0.4097673387950459,
+            -0.02010792144582308,
+            0.06797159749825399
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.14832365398768638,
+          "speed_m_s": 4.066203465388205e-07,
+          "t": 229.4333,
+          "xyz": [
+            0.40991248388229073,
+            0.10027910375004465,
+            0.06097162169961511
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        50,
+        50,
+        32,
+        32,
+        32,
+        20,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        50.0,
+        50.0,
+        32.0,
+        15.046576174120815,
+        32.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1109,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8531419926401508,
+          "t": 498.8833
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.003070087487733769,
+      "model_id": "UFACTORY xArm 6",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            9,
+            8,
+            8,
+            8
+          ],
+          "force_ticks": [
+            8955,
+            8954,
+            8954,
+            8956
+          ],
+          "intake_contact_ticks": [
+            8943,
+            8942,
+            8942,
+            8945
+          ],
+          "max_lift_m": [
+            0.26629149759091864,
+            0.2659126635212567,
+            0.26586907747294586,
+            0.2654697740645206
+          ],
+          "peak_equal_opposite_reaction_N": 0.10720880399016396,
+          "t": 77.8833
+        }
+      ],
+      "native_frames": 9989,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "e45905e4da43a45413e9612705de0e39c911f9becd62692afb21c3a7fdc9559f",
+      "native_suction_samples": 2984,
+      "native_ticks": 119772,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7804908240944795,
+        "paint1": 1.7837487071690998,
+        "paint2": 1.7835099157278467,
+        "paint3": 1.7776358803828136,
+        "stain0": 1.7282627072770083,
+        "stain1": 1.7350735396169843,
+        "stain2": 1.7348438502776082
+      },
+      "rate_sha256": "b6d0dda630253cd493aa47b3f467caf2b669aa23b3feac7c9c0c2b3e54f6d1fd",
+      "runtime": "332418de32",
+      "scored_subgoals": 11,
+      "seed": 114,
+      "source_start": "cc05cf6afc",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-114-0.jsonl",
+      "trace_sha256": "ba29370c52e2e5870dc62308fb9211020ce6839665670f50943252e29f054446",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15388098659172209,
+          "speed_m_s": 2.835112781139226e-06,
+          "t": 150.0333,
+          "xyz": [
+            0.40996486832244505,
+            -0.13992942646568035,
+            0.06097187130756039
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.1473970298495211,
+          "speed_m_s": 1.5654344702475509e-06,
+          "t": 201.7833,
+          "xyz": [
+            0.4097829893514734,
+            -0.019965230511331762,
+            0.06797160052508042
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.15029230748417524,
+          "speed_m_s": 1.491031883649632e-06,
+          "t": 233.1333,
+          "xyz": [
+            0.40995860272955,
+            0.1001742726415995,
+            0.0609717286100575
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        50,
+        50,
+        32,
+        32,
+        32,
+        20,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        50.0,
+        50.0,
+        32.0,
+        15.339294136709466,
+        32.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1128,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8543842228241311,
+          "t": 482.7333
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.002445248020214643,
+      "model_id": "UFACTORY xArm 6",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "force_ticks": [
+            8963,
+            8962,
+            8964,
+            8964
+          ],
+          "intake_contact_ticks": [
+            8951,
+            8950,
+            8953,
+            8953
+          ],
+          "max_lift_m": [
+            0.2661976389638506,
+            0.26599768146371366,
+            0.2656366827758254,
+            0.2654893197557503
+          ],
+          "peak_equal_opposite_reaction_N": 0.10615881753160931,
+          "t": 77.9167
+        }
+      ],
+      "native_frames": 9664,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "c5b66882c579274bc779325c291ad0094a9a3f82f02de6cec1984be42c0046e6",
+      "native_suction_samples": 2988,
+      "native_ticks": 115896,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.8418030890972352,
+        "paint1": 1.8448438832341256,
+        "paint2": 1.8433100493704453,
+        "paint3": 1.8275319120950393,
+        "stain0": 1.7277804628556523,
+        "stain1": 1.7364291945315156,
+        "stain2": 1.7367081298742468
+      },
+      "rate_sha256": "d96269ccae0fec1b9171230bb8b56c3d46202c7ab09398c04695f81d1faadead",
+      "runtime": "332418de32",
+      "scored_subgoals": 11,
+      "seed": 115,
+      "source_start": "14614c1c69",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-115-0.jsonl",
+      "trace_sha256": "ef134d6543a45b27481184c1259692eee3518a42ba187a32eea5f9041af61973",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15388096496754464,
+          "speed_m_s": 2.846065289207493e-06,
+          "t": 150.05,
+          "xyz": [
+            0.4099648515924319,
+            -0.13992860990085648,
+            0.0609718711964939
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.1473959867332461,
+          "speed_m_s": 2.270402064713674e-06,
+          "t": 201.6,
+          "xyz": [
+            0.40982031651435946,
+            -0.019982000062841444,
+            0.0679715935833867
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.1502911005810781,
+          "speed_m_s": 3.0104536129669505e-06,
+          "t": 229.1167,
+          "xyz": [
+            0.409912755178678,
+            0.10026568259200286,
+            0.06097171500657904
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        50,
+        50,
+        32,
+        32,
+        32,
+        20,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        50.0,
+        50.0,
+        32.0,
+        15.325210335567125,
+        32.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1137,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8532561014273332,
+          "t": 488.45
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0018924720486538822,
+      "model_id": "UFACTORY xArm 6",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "force_ticks": [
+            8959,
+            8958,
+            8960,
+            8960
+          ],
+          "intake_contact_ticks": [
+            8947,
+            8946,
+            8949,
+            8949
+          ],
+          "max_lift_m": [
+            0.2661642143727758,
+            0.26600368958774423,
+            0.265610358756609,
+            0.2654767841401044
+          ],
+          "peak_equal_opposite_reaction_N": 0.10671219642515578,
+          "t": 77.9
+        }
+      ],
+      "native_frames": 9778,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "f93d709d09e51a6ffe9623085fdcba92591bc9b37f2246616fc9907b2ca4e031",
+      "native_suction_samples": 2984,
+      "native_ticks": 117268,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.6976233286887383,
+        "paint1": 1.7413986604025098,
+        "paint2": 1.7395976067270065,
+        "paint3": 1.731406118616564,
+        "stain0": 1.7276806034456682,
+        "stain1": 1.7175238037370808,
+        "stain2": 1.7179121296592856
+      },
+      "rate_sha256": "419a2b2aba1f75409408c0085bd289a9ca691a71b5c3bb33524471be8f2886eb",
+      "runtime": "332418de32",
+      "scored_subgoals": 11,
+      "seed": 116,
+      "source_start": "27981b585e",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-116-0.jsonl",
+      "trace_sha256": "324b373a0484847d717a98cafebaaefc6215cabd4d9930c83887e3897c422d1c",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.1538838069501833,
+          "speed_m_s": 1.0682126235204792e-06,
+          "t": 149.9667,
+          "xyz": [
+            0.4099644059884569,
+            -0.1399696078177971,
+            0.06097188942267848
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.1473970496179914,
+          "speed_m_s": 1.5631160218225627e-06,
+          "t": 201.6833,
+          "xyz": [
+            0.40980386412890196,
+            -0.020042040627116918,
+            0.06797160055025485
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.14832414425080934,
+          "speed_m_s": 1.3001997637759552e-07,
+          "t": 229.3667,
+          "xyz": [
+            0.4099129283666743,
+            0.10027525798779233,
+            0.060971624033077085
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        140,
+        140,
+        120,
+        110,
+        70,
+        32,
+        32,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        140.0,
+        140.0,
+        120.0,
+        110.0,
+        70.0,
+        32.0,
+        32.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1204,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8547448891245921,
+          "t": 538.4333
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.004709119749556869,
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "force_ticks": [
+            10373,
+            10373,
+            10373,
+            10373
+          ],
+          "intake_contact_ticks": [
+            10362,
+            10362,
+            10362,
+            10362
+          ],
+          "max_lift_m": [
+            0.2659623889383589,
+            0.2659515715213566,
+            0.2660226707146437,
+            0.26599016862842023
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437868085404295,
+          "t": 74.2667
+        }
+      ],
+      "native_frames": 10779,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "2c132295f4508506e123756f6245585bde1a9f3810a92327842c1bb7e89eee33",
+      "native_suction_samples": 3460,
+      "native_ticks": 129264,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.738838714615424,
+        "paint1": 1.7391599253629264,
+        "paint2": 1.7400387510465245,
+        "paint3": 1.7365520298705341,
+        "stain0": 1.7313668499313424,
+        "stain1": 1.7324036585542222,
+        "stain2": 1.7321587331055017
+      },
+      "rate_sha256": "dae600af7f2d50c15f37f895d55746be2f922c1e7d5a52973e30a7b652258234",
+      "runtime": "c4da7d6d5d",
+      "scored_subgoals": 11,
+      "seed": 101,
+      "source_start": "52c01e6f01",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-101-0.jsonl",
+      "trace_sha256": "a3b509acecb909c060b5b1a46ea478dff44813f8cb9815857f71a06bd5c810e2",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15521017333903317,
+          "speed_m_s": 6.083352705291631e-07,
+          "t": 197.05,
+          "xyz": [
+            0.409888908956324,
+            -0.13959456596986067,
+            0.06097173638871425
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.15283724595674414,
+          "speed_m_s": 6.370034192254804e-07,
+          "t": 232.5667,
+          "xyz": [
+            0.4099232414812244,
+            -0.01964959536182033,
+            0.06097169260342658
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.15011129574235005,
+          "speed_m_s": 2.9533948385518963e-06,
+          "t": 266.1,
+          "xyz": [
+            0.4099891015130519,
+            0.10012180373542534,
+            0.06097170649064825
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        140,
+        140,
+        120,
+        110,
+        70,
+        32,
+        32,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        140.0,
+        140.0,
+        120.0,
+        110.0,
+        70.0,
+        32.0,
+        32.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1009,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8542439716458947,
+          "t": 526.3167
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.003603857102146295,
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "force_ticks": [
+            10373,
+            10373,
+            10373,
+            10373
+          ],
+          "intake_contact_ticks": [
+            10362,
+            10362,
+            10362,
+            10362
+          ],
+          "max_lift_m": [
+            0.26596455225452664,
+            0.2659495714099682,
+            0.2660200304925308,
+            0.2659860703090848
+          ],
+          "peak_equal_opposite_reaction_N": 0.1043759340059647,
+          "t": 74.2667
+        }
+      ],
+      "native_frames": 10535,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "dd10c150b31c31a5d1d892d7b93b31e4a8b47ce400a7ace99fd602da2a7dc6cb",
+      "native_suction_samples": 3460,
+      "native_ticks": 126356,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7384215650841646,
+        "paint1": 1.7391333720189501,
+        "paint2": 1.7401431551929745,
+        "paint3": 1.737082509372752,
+        "stain0": 1.7335135484119077,
+        "stain1": 1.7299967110688974,
+        "stain2": 1.7308115991646964
+      },
+      "rate_sha256": "9a8a4933935e5b94c46d038199639f2a95b25297fdfec787f05ca14d1487a0f8",
+      "runtime": "c4da7d6d5d",
+      "scored_subgoals": 11,
+      "seed": 102,
+      "source_start": "833c96a661",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-102-0.jsonl",
+      "trace_sha256": "1e9e5e41455f6b980d5dbc1d59f1c7d65ce978539ae3e6a28feec1a8ca0ffc46",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15520771841902106,
+          "speed_m_s": 1.0559842787725625e-06,
+          "t": 196.9,
+          "xyz": [
+            0.4098875646685721,
+            -0.13959012174483507,
+            0.06097172741758248
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.15283879428315625,
+          "speed_m_s": 6.212514336738139e-07,
+          "t": 235.4833,
+          "xyz": [
+            0.4099133166390809,
+            -0.019613991202717663,
+            0.0609716958976049
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.15011367101298312,
+          "speed_m_s": 1.0411495685127799e-06,
+          "t": 269.0,
+          "xyz": [
+            0.40998958912297606,
+            0.1001202330065754,
+            0.06097172514109244
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        140,
+        140,
+        120,
+        110,
+        70,
+        32,
+        32,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        140.0,
+        140.0,
+        120.0,
+        110.0,
+        70.0,
+        32.0,
+        32.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1162,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8549256071750414,
+          "t": 523.1333
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.003312176502691397,
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            9,
+            10,
+            10
+          ],
+          "force_ticks": [
+            10367,
+            10367,
+            10367,
+            10367
+          ],
+          "intake_contact_ticks": [
+            10356,
+            10356,
+            10356,
+            10356
+          ],
+          "max_lift_m": [
+            0.2659626239232037,
+            0.2659525470295886,
+            0.26602595685734615,
+            0.2659874869048025
+          ],
+          "peak_equal_opposite_reaction_N": 0.10436998866657402,
+          "t": 74.25
+        }
+      ],
+      "native_frames": 10469,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "a72bdd8cd8be2a2ac676e2c0f915d742e2ae110549e3b47963318dbe85bec010",
+      "native_suction_samples": 3456,
+      "native_ticks": 125592,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.735800343332949,
+        "paint1": 1.7353982160937362,
+        "paint2": 1.7362760828518304,
+        "paint3": 1.7326960684177717,
+        "stain0": 1.7296425312874317,
+        "stain1": 1.7271008530848078,
+        "stain2": 1.731271465662389
+      },
+      "rate_sha256": "8b7569eb9d155524851a55d2a5a471f3a38a9c7d7b1e6411f9c3fe7fdcc60252",
+      "runtime": "c4da7d6d5d",
+      "scored_subgoals": 11,
+      "seed": 103,
+      "source_start": "fd8c1deedb",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-103-0.jsonl",
+      "trace_sha256": "cba09cf5915dfc8421c35adf3e011ca0333f0ec421641f31f5f8fd06a7d499c2",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.1552060790216551,
+          "speed_m_s": 1.5710040664508723e-06,
+          "t": 196.8167,
+          "xyz": [
+            0.40988785580039705,
+            -0.1395911741676755,
+            0.06097172234808198
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.1528365340713047,
+          "speed_m_s": 8.722380116932844e-07,
+          "t": 232.4,
+          "xyz": [
+            0.40992389705373317,
+            -0.0196486089133822,
+            0.06097169006705812
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.15011131779473588,
+          "speed_m_s": 2.9552927030516646e-06,
+          "t": 266.05,
+          "xyz": [
+            0.4099883046385656,
+            0.10012491954413079,
+            0.06097170649252878
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        140,
+        140,
+        120,
+        110,
+        70,
+        32,
+        32,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        140.0,
+        140.0,
+        120.0,
+        110.0,
+        70.0,
+        32.0,
+        32.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1206,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8541101199429368,
+          "t": 538.6833
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0033773447575096358,
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            9,
+            10,
+            10
+          ],
+          "force_ticks": [
+            10367,
+            10367,
+            10367,
+            10367
+          ],
+          "intake_contact_ticks": [
+            10356,
+            10356,
+            10356,
+            10356
+          ],
+          "max_lift_m": [
+            0.26596329505794997,
+            0.2659503466962349,
+            0.2660279964572432,
+            0.2659871059327351
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437503621968217,
+          "t": 74.25
+        }
+      ],
+      "native_frames": 10784,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "72c378d9e3e101c0a783a117a0b349810d8c7f00cf35fdfe154f829f937a0adb",
+      "native_suction_samples": 3456,
+      "native_ticks": 129324,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.738353063232983,
+        "paint1": 1.7408531579685425,
+        "paint2": 1.7421556956035182,
+        "paint3": 1.7380822294833518,
+        "stain0": 1.7311782915967358,
+        "stain1": 1.7279471233285408,
+        "stain2": 1.7322002930136018
+      },
+      "rate_sha256": "be46e9276ecc297c6e155e1335759273330973a9b8c558a3d25372ff47f7cf14",
+      "runtime": "c4da7d6d5d",
+      "scored_subgoals": 11,
+      "seed": 104,
+      "source_start": "2d48de20a1",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-104-0.jsonl",
+      "trace_sha256": "389fdb1d6452af0a12144cc1fa3bf01f20057622862c087d93b6c56c59e68741",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15520920784754447,
+          "speed_m_s": 5.795396433447937e-07,
+          "t": 196.75,
+          "xyz": [
+            0.4098922617979482,
+            -0.1396080426369916,
+            0.06097173351146438
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.1528379225988913,
+          "speed_m_s": 5.795396450432146e-07,
+          "t": 232.3833,
+          "xyz": [
+            0.40991930203093624,
+            -0.019633037792011233,
+            0.060971694039932196
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.1501123435792826,
+          "speed_m_s": 2.075005585867492e-06,
+          "t": 265.8167,
+          "xyz": [
+            0.40999126045372775,
+            0.10011465957734247,
+            0.06097171498815612
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        140,
+        140,
+        120,
+        110,
+        70,
+        32,
+        32,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        140.0,
+        140.0,
+        120.0,
+        110.0,
+        70.0,
+        32.0,
+        32.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1182,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8546290611056484,
+          "t": 536.3833
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.003329212899888811,
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            9,
+            10,
+            10
+          ],
+          "force_ticks": [
+            10367,
+            10367,
+            10367,
+            10367
+          ],
+          "intake_contact_ticks": [
+            10356,
+            10356,
+            10356,
+            10356
+          ],
+          "max_lift_m": [
+            0.2659664782127691,
+            0.2659479225536726,
+            0.2660215744939484,
+            0.26598809940642243
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437527334194789,
+          "t": 74.25
+        }
+      ],
+      "native_frames": 10737,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "87e902edb1df9f4172a2426dc0a7c4b552ad07d571baab74cb8d28f6455bb9fc",
+      "native_suction_samples": 3456,
+      "native_ticks": 128772,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7405508502474296,
+        "paint1": 1.7406893248602953,
+        "paint2": 1.7410753593282007,
+        "paint3": 1.7396306582727563,
+        "stain0": 1.7308159467632875,
+        "stain1": 1.7275830387459794,
+        "stain2": 1.731633210791258
+      },
+      "rate_sha256": "e9c572cda4328592a7f7927de1261ec7db626ae2fcc72442657a953a440b4ca8",
+      "runtime": "c4da7d6d5d",
+      "scored_subgoals": 11,
+      "seed": 105,
+      "source_start": "ead26af490",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-105-0.jsonl",
+      "trace_sha256": "81c640bd8ae3c682af0f135dff403756960b46bc4f278ebff1d7a9fb03b82a4c",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.1552100170375453,
+          "speed_m_s": 5.950982804889637e-07,
+          "t": 196.8667,
+          "xyz": [
+            0.4098888736653987,
+            -0.1395946544348375,
+            0.06097173584361664
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.15283792636513088,
+          "speed_m_s": 4.3709918234823003e-07,
+          "t": 232.4,
+          "xyz": [
+            0.40992442173632965,
+            -0.019653680679056866,
+            0.0609716952423454
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.15011366512251484,
+          "speed_m_s": 1.0407643924944481e-06,
+          "t": 265.9,
+          "xyz": [
+            0.4099902468988591,
+            0.1001178766509685,
+            0.06097172514030575
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        140,
+        140,
+        120,
+        110,
+        70,
+        32,
+        32,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        140.0,
+        140.0,
+        120.0,
+        110.0,
+        70.0,
+        32.0,
+        32.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1192,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8548156780959917,
+          "t": 541.8167
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.003213468847278073,
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            9,
+            9
+          ],
+          "force_ticks": [
+            10372,
+            10372,
+            10372,
+            10372
+          ],
+          "intake_contact_ticks": [
+            10361,
+            10361,
+            10361,
+            10361
+          ],
+          "max_lift_m": [
+            0.2659656749847265,
+            0.2659519939151891,
+            0.26602507998306546,
+            0.26598582203701987
+          ],
+          "peak_equal_opposite_reaction_N": 0.10436868279532617,
+          "t": 74.2667
+        }
+      ],
+      "native_frames": 10845,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "f7aac5ea4ffd07ab20d40404a91aa17a5ca8ec43429d00ca4f00d647ab703888",
+      "native_suction_samples": 3456,
+      "native_ticks": 130076,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7512032153560018,
+        "paint1": 1.7373422283554516,
+        "paint2": 1.738350442986919,
+        "paint3": 1.735185795128393,
+        "stain0": 1.7335636814975235,
+        "stain1": 1.731261124193112,
+        "stain2": 1.7352797120078918
+      },
+      "rate_sha256": "e2fcfd4ad58d90d54db2d54da648117effe82916c06977adaac584a5a6dcd12c",
+      "runtime": "c4da7d6d5d",
+      "scored_subgoals": 11,
+      "seed": 106,
+      "source_start": "40924710f3",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-106-0.jsonl",
+      "trace_sha256": "348938a980556507708f39e419d9c6ad3c111931d94b1727e5ed9fb299abb10d",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.1552100831936517,
+          "speed_m_s": 5.89163894371527e-07,
+          "t": 196.8667,
+          "xyz": [
+            0.4098922751795162,
+            -0.13960793555054357,
+            0.060971736234476305
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.15283769201106406,
+          "speed_m_s": 4.536656355689348e-06,
+          "t": 235.35,
+          "xyz": [
+            0.40991025639152184,
+            -0.019604739287825055,
+            0.060971666473904056
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.15011364279775335,
+          "speed_m_s": 1.0389948571996014e-06,
+          "t": 271.9833,
+          "xyz": [
+            0.40999298870718154,
+            0.10010885964440584,
+            0.06097172514113116
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        140,
+        140,
+        120,
+        110,
+        70,
+        32,
+        32,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        140.0,
+        140.0,
+        120.0,
+        110.0,
+        70.0,
+        32.0,
+        32.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1061,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8546718043010357,
+          "t": 520.1167
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.003502079643462174,
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "force_ticks": [
+            10373,
+            10373,
+            10373,
+            10373
+          ],
+          "intake_contact_ticks": [
+            10362,
+            10362,
+            10362,
+            10362
+          ],
+          "max_lift_m": [
+            0.2659632243035314,
+            0.2659513244294266,
+            0.26602169170169815,
+            0.26598716463700667
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437648499122068,
+          "t": 74.2667
+        }
+      ],
+      "native_frames": 10413,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "e923e7c6a3eb5f910dae75fbf1fc9b191222c5c39043840c4eb436b29d8479d8",
+      "native_suction_samples": 3460,
+      "native_ticks": 124868,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7390709358238068,
+        "paint1": 1.7395960345216637,
+        "paint2": 1.7401194709831254,
+        "paint3": 1.7384271756088032,
+        "stain0": 1.7308687263649714,
+        "stain1": 1.7331616797941318,
+        "stain2": 1.7289104664437727
+      },
+      "rate_sha256": "17de1e6c899c8e8bf42c95144339387e4838278c11ef512f37cfa74dd6f065af",
+      "runtime": "c4da7d6d5d",
+      "scored_subgoals": 11,
+      "seed": 107,
+      "source_start": "7428cdd1cd",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-107-0.jsonl",
+      "trace_sha256": "3bf77a907427192873110fd86c01e8821588860caca3321e6a1257078fe13947",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.1552101392994148,
+          "speed_m_s": 6.010515259489966e-07,
+          "t": 197.0667,
+          "xyz": [
+            0.4098902288116386,
+            -0.139599173654843,
+            0.06097173632998252
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.15283820531091824,
+          "speed_m_s": 4.3962971968732876e-07,
+          "t": 232.6333,
+          "xyz": [
+            0.4099216621382382,
+            -0.019642980310164343,
+            0.06097169584988205
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.1501124124608645,
+          "speed_m_s": 2.0818097947342487e-06,
+          "t": 266.2167,
+          "xyz": [
+            0.4099871220707349,
+            0.1001287923910653,
+            0.06097171498597392
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        140,
+        140,
+        120,
+        110,
+        70,
+        32,
+        32,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        140.0,
+        140.0,
+        120.0,
+        110.0,
+        70.0,
+        32.0,
+        32.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1092,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8544853891912623,
+          "t": 532.0167
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.003339623004907302,
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            9,
+            8
+          ],
+          "force_ticks": [
+            10373,
+            10373,
+            10373,
+            10373
+          ],
+          "intake_contact_ticks": [
+            10362,
+            10362,
+            10362,
+            10362
+          ],
+          "max_lift_m": [
+            0.2659627436176492,
+            0.26594815191734283,
+            0.2660258978619705,
+            0.2659898046066902
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437230659597996,
+          "t": 74.2667
+        }
+      ],
+      "native_frames": 10650,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "30e02daa8e90d79a19a538c7c1a868521f64df4a8bdf838547c650dc41b0db73",
+      "native_suction_samples": 3460,
+      "native_ticks": 127724,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7390849124350805,
+        "paint1": 1.739372017273906,
+        "paint2": 1.7401591087754353,
+        "paint3": 1.7382677056245612,
+        "stain0": 1.7301296663351537,
+        "stain1": 1.7273262789050348,
+        "stain2": 1.729224871599576
+      },
+      "rate_sha256": "93ce01b263d54ec616fe5b8526be983da7442c7cd38e3c21cf7f8a42ebd7d757",
+      "runtime": "c4da7d6d5d",
+      "scored_subgoals": 11,
+      "seed": 108,
+      "source_start": "e47c6a3384",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-108-0.jsonl",
+      "trace_sha256": "72232d8a9f99fdee0c560598796379a1bd895a7f1d9e10abe4e048fdb2b0af13",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15520910360176854,
+          "speed_m_s": 5.742981481698008e-07,
+          "t": 197.0,
+          "xyz": [
+            0.4098925075454403,
+            -0.13960894969753382,
+            0.06097173333738674
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.15283867917005214,
+          "speed_m_s": 4.177732538855766e-07,
+          "t": 232.6333,
+          "xyz": [
+            0.40992057579709557,
+            -0.01963719927746085,
+            0.060971697629367196
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.15011248703490684,
+          "speed_m_s": 2.0878181479946848e-06,
+          "t": 266.2333,
+          "xyz": [
+            0.4099868077771243,
+            0.10014250531587719,
+            0.06097171498779558
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        140,
+        140,
+        120,
+        110,
+        70,
+        32,
+        32,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        140.0,
+        140.0,
+        120.0,
+        110.0,
+        70.0,
+        32.0,
+        32.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1131,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8547241173016015,
+          "t": 534.1
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0032925618627444083,
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "force_ticks": [
+            10373,
+            10373,
+            10373,
+            10373
+          ],
+          "intake_contact_ticks": [
+            10362,
+            10362,
+            10362,
+            10362
+          ],
+          "max_lift_m": [
+            0.2659622129347809,
+            0.2659452575888823,
+            0.26602299066702156,
+            0.2659906382561015
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437675763431009,
+          "t": 74.2667
+        }
+      ],
+      "native_frames": 10692,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "1f545665a4cb8a75e0381003a56b7aba33027a7e9fe72d457d9eaa6cb392dcf0",
+      "native_suction_samples": 3460,
+      "native_ticks": 128224,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7383050775532238,
+        "paint1": 1.7383667256287674,
+        "paint2": 1.7393730004473114,
+        "paint3": 1.7371458924363472,
+        "stain0": 1.7298664095127143,
+        "stain1": 1.7276595518556264,
+        "stain2": 1.7278147697974007
+      },
+      "rate_sha256": "7f4a7d9162a11cec6e0c4e2c650d5d19ec385b715510e26c2a1bb07de7f98a3d",
+      "runtime": "c4da7d6d5d",
+      "scored_subgoals": 11,
+      "seed": 109,
+      "source_start": "41e1b2eafc",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-109-0.jsonl",
+      "trace_sha256": "b6600f898f8b98312e79b2be72ea54aa2106aef3a9e438731752db9a992c2554",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15520785207041018,
+          "speed_m_s": 1.039383761395515e-06,
+          "t": 196.95,
+          "xyz": [
+            0.40988695523777313,
+            -0.13958813327761382,
+            0.06097172764150218
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.1528382007498947,
+          "speed_m_s": 5.772195409839701e-07,
+          "t": 232.7167,
+          "xyz": [
+            0.4099171341173017,
+            -0.019627619846532527,
+            0.06097169463916132
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.1501131094010328,
+          "speed_m_s": 1.4642162700943815e-06,
+          "t": 266.15,
+          "xyz": [
+            0.4099916784463265,
+            0.10011304398918845,
+            0.06097172095287428
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        140,
+        140,
+        120,
+        110,
+        70,
+        32,
+        32,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        140.0,
+        140.0,
+        120.0,
+        110.0,
+        70.0,
+        32.0,
+        32.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1180,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8545104361677042,
+          "t": 536.5
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.0034018442545715906,
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            9,
+            10,
+            10
+          ],
+          "force_ticks": [
+            10367,
+            10367,
+            10367,
+            10367
+          ],
+          "intake_contact_ticks": [
+            10356,
+            10356,
+            10356,
+            10356
+          ],
+          "max_lift_m": [
+            0.26596607758925567,
+            0.26594579943825447,
+            0.26602374942476015,
+            0.26599318912899544
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437524699674151,
+          "t": 74.25
+        }
+      ],
+      "native_frames": 10740,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "a8400b4fdcfbed5ebf2f7046ddfcc6d69a725b8fc22e72a98b5bb4fd338d2f98",
+      "native_suction_samples": 3456,
+      "native_ticks": 128800,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7412161932134034,
+        "paint1": 1.7406372798924314,
+        "paint2": 1.7424324164792635,
+        "paint3": 1.739011038871984,
+        "stain0": 1.729548162420347,
+        "stain1": 1.727737138035543,
+        "stain2": 1.7318382252162472
+      },
+      "rate_sha256": "7b8b880e7f3f34d997e0bbb42f8832673161ffedae2c416f4cb225a5f1b3b43a",
+      "runtime": "c4da7d6d5d",
+      "scored_subgoals": 11,
+      "seed": 110,
+      "source_start": "774454993d",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-110-0.jsonl",
+      "trace_sha256": "ee4b8c3f7686c5196815cddd4a0d10d601e12a32500956cbb35f4b25f9f9692a",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15521016924951792,
+          "speed_m_s": 6.075013388791327e-07,
+          "t": 196.8667,
+          "xyz": [
+            0.4098890719986978,
+            -0.13959531600618366,
+            0.06097173638120155
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.15283753919826004,
+          "speed_m_s": 7.253931445495865e-07,
+          "t": 232.5833,
+          "xyz": [
+            0.40991821652600985,
+            -0.019631353092553632,
+            0.06097169216496553
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.15011130556837105,
+          "speed_m_s": 2.954137755752442e-06,
+          "t": 266.1167,
+          "xyz": [
+            0.409988798249045,
+            0.1001231777046771,
+            0.06097170649203858
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        140,
+        140,
+        120,
+        110,
+        70,
+        32,
+        32,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        140.0,
+        140.0,
+        120.0,
+        110.0,
+        70.0,
+        32.0,
+        32.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1106,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8547175039017916,
+          "t": 529.8333
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.004793252196018862,
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "force_ticks": [
+            10371,
+            10371,
+            10371,
+            10371
+          ],
+          "intake_contact_ticks": [
+            10360,
+            10360,
+            10360,
+            10360
+          ],
+          "max_lift_m": [
+            0.26596649413954554,
+            0.265949179778176,
+            0.2660245828322734,
+            0.26598852190551736
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437086908680963,
+          "t": 74.2833
+        }
+      ],
+      "native_frames": 10608,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "7aa57eecd3fb853175c573a0cc174f7121f978ef16ad57959f9d2c8a05d3d913",
+      "native_suction_samples": 3456,
+      "native_ticks": 127200,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.737380574205741,
+        "paint1": 1.7383383432368993,
+        "paint2": 1.739076941613029,
+        "paint3": 1.7373125220524364,
+        "stain0": 1.729804311077823,
+        "stain1": 1.7317274355817565,
+        "stain2": 1.7310779086551709
+      },
+      "rate_sha256": "1029c5049f5e15d56a6900739ac95ba1926226143016ca39bc43a91fd5a30029",
+      "runtime": "c4da7d6d5d",
+      "scored_subgoals": 11,
+      "seed": 111,
+      "source_start": "e6e0ba024d",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-111-0.jsonl",
+      "trace_sha256": "8d509a681f25d0abc67454544d81725d90e13b518703f06543424038d64de370",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15520996076665472,
+          "speed_m_s": 5.837219430643391e-07,
+          "t": 196.9167,
+          "xyz": [
+            0.40988928107503114,
+            -0.1395958705941293,
+            0.06097173574926049
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.1528386404667875,
+          "speed_m_s": 4.110762303812757e-07,
+          "t": 232.5333,
+          "xyz": [
+            0.40992135049661943,
+            -0.01963987371158584,
+            0.06097169754118205
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.15011314629916764,
+          "speed_m_s": 1.4675670196311453e-06,
+          "t": 266.0667,
+          "xyz": [
+            0.4099885622457906,
+            0.10012374119654398,
+            0.06097172095160305
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        140,
+        140,
+        120,
+        110,
+        70,
+        32,
+        32,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        140.0,
+        140.0,
+        120.0,
+        110.0,
+        70.0,
+        32.0,
+        32.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1078,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8543175053068582,
+          "t": 529.8
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.004752687514049277,
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            9,
+            8
+          ],
+          "force_ticks": [
+            10373,
+            10373,
+            10373,
+            10373
+          ],
+          "intake_contact_ticks": [
+            10362,
+            10362,
+            10362,
+            10362
+          ],
+          "max_lift_m": [
+            0.26596074250352736,
+            0.2659510300025649,
+            0.2660250076864684,
+            0.26598859287565385
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437412858454126,
+          "t": 74.2667
+        }
+      ],
+      "native_frames": 10606,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "a5287ce310a477698f35b003e87c6d0b42dca6953c3b3f2ed36e42ce285e15cd",
+      "native_suction_samples": 3460,
+      "native_ticks": 127192,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7351572568556477,
+        "paint1": 1.7385119428740943,
+        "paint2": 1.7396151176381769,
+        "paint3": 1.7386626234828741,
+        "stain0": 1.730700438541426,
+        "stain1": 1.7275214705653237,
+        "stain2": 1.731758619311866
+      },
+      "rate_sha256": "9147d66770c94b0d4271e0fa546b506c239aad85bc8975d5981fd2af92f560cf",
+      "runtime": "c4da7d6d5d",
+      "scored_subgoals": 11,
+      "seed": 112,
+      "source_start": "e49d2bdc1e",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-112-0.jsonl",
+      "trace_sha256": "8ed969b59663271545389da334a1d97fef6598f47b6e94dd84c41dcda5ce0d9f",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15520643447986926,
+          "speed_m_s": 1.5026819462981842e-06,
+          "t": 196.9,
+          "xyz": [
+            0.40988780637897526,
+            -0.13959098893857208,
+            0.0609717229369822
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.15283698999909187,
+          "speed_m_s": 4.032244382524469e-06,
+          "t": 235.45,
+          "xyz": [
+            0.40990598583640664,
+            -0.01958882565639187,
+            0.06097166926672955
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.1501131474397346,
+          "speed_m_s": 1.4675621951030893e-06,
+          "t": 268.9833,
+          "xyz": [
+            0.4099892233831639,
+            0.10012369443825793,
+            0.0609717209516412
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        140,
+        140,
+        120,
+        110,
+        70,
+        32,
+        32,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        140.0,
+        140.0,
+        120.0,
+        110.0,
+        70.0,
+        32.0,
+        32.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1099,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8542093553343882,
+          "t": 538.4
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.002854920415474995,
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            9,
+            8
+          ],
+          "force_ticks": [
+            10373,
+            10373,
+            10373,
+            10373
+          ],
+          "intake_contact_ticks": [
+            10362,
+            10362,
+            10362,
+            10362
+          ],
+          "max_lift_m": [
+            0.2659641367640852,
+            0.2659502591994572,
+            0.26602663920677344,
+            0.26598886963823465
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437779795005443,
+          "t": 74.2667
+        }
+      ],
+      "native_frames": 10777,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "16a02e3a5b06f2ab7a47c9ef26b3f13457ef016be883f4e38505c459272bf8d9",
+      "native_suction_samples": 3460,
+      "native_ticks": 129256,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7372441372018266,
+        "paint1": 1.738020769227132,
+        "paint2": 1.738024413237436,
+        "paint3": 1.7364532692651744,
+        "stain0": 1.7317596730402796,
+        "stain1": 1.7302027882870017,
+        "stain2": 1.7301096283905664
+      },
+      "rate_sha256": "3d52a4b5ab94695b342f3b71eb6f27844cd50068991d53754ccbf2cc38c426f9",
+      "runtime": "c4da7d6d5d",
+      "scored_subgoals": 11,
+      "seed": 113,
+      "source_start": "054b50bab6",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-113-0.jsonl",
+      "trace_sha256": "880cf9a178d1c845e4376d8988d2a8f3c86a42ba1af1f57da9fde2849491c38b",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15520922657776107,
+          "speed_m_s": 5.804987651130801e-07,
+          "t": 196.9833,
+          "xyz": [
+            0.40989201275885007,
+            -0.13960718235525063,
+            0.0609717335428925
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.15283864023284308,
+          "speed_m_s": 4.813525877891502e-07,
+          "t": 232.7667,
+          "xyz": [
+            0.4099161652807687,
+            -0.019622242118212955,
+            0.06097169678040933
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.1501136730634991,
+          "speed_m_s": 1.0412560497818256e-06,
+          "t": 266.25,
+          "xyz": [
+            0.40998942835831886,
+            0.1001210730994657,
+            0.06097172514164446
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        140,
+        140,
+        120,
+        110,
+        70,
+        32,
+        32,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        140.0,
+        140.0,
+        120.0,
+        110.0,
+        70.0,
+        32.0,
+        32.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1187,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8545300905937351,
+          "t": 536.4333
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.003435004590973796,
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            9,
+            8
+          ],
+          "force_ticks": [
+            10373,
+            10373,
+            10373,
+            10373
+          ],
+          "intake_contact_ticks": [
+            10362,
+            10362,
+            10362,
+            10362
+          ],
+          "max_lift_m": [
+            0.2659601884289585,
+            0.2659477419450189,
+            0.2660251363552996,
+            0.26598824929088427
+          ],
+          "peak_equal_opposite_reaction_N": 0.1043799608316442,
+          "t": 74.2667
+        }
+      ],
+      "native_frames": 10741,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "4fe2706cfcc090d19a58f1e3d707462219c9cc31f2d0f30893cb9ab198501a66",
+      "native_suction_samples": 3460,
+      "native_ticks": 128784,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7322373178898574,
+        "paint1": 1.7350171214280026,
+        "paint2": 1.735679489998281,
+        "paint3": 1.733595854382236,
+        "stain0": 1.733000403967771,
+        "stain1": 1.7297700764916415,
+        "stain2": 1.730244432474812
+      },
+      "rate_sha256": "6ccf3502302ea788f0cfd43ad7d350ada94adadf6fc49bcd453f2953ec50c142",
+      "runtime": "c4da7d6d5d",
+      "scored_subgoals": 11,
+      "seed": 114,
+      "source_start": "cc05cf6afc",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-114-0.jsonl",
+      "trace_sha256": "53dcd5ea1b9ecc34f32bdbe034463fe51b7d112fd71de109245b201053729c6d",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.1552100487973663,
+          "speed_m_s": 6.007260087006608e-07,
+          "t": 197.0667,
+          "xyz": [
+            0.40988696831905697,
+            -0.13958817422398018,
+            0.06097173589805554
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.15283795452996604,
+          "speed_m_s": 6.977391895009796e-07,
+          "t": 232.7833,
+          "xyz": [
+            0.40991695827356367,
+            -0.01962700133415437,
+            0.06097169310272894
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.15011129473269294,
+          "speed_m_s": 2.9527056554171366e-06,
+          "t": 266.3667,
+          "xyz": [
+            0.4099892688958835,
+            0.10012162756988006,
+            0.06097170649515651
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        140,
+        140,
+        120,
+        110,
+        70,
+        32,
+        32,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        140.0,
+        140.0,
+        120.0,
+        110.0,
+        70.0,
+        32.0,
+        32.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1105,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8545941161477063,
+          "t": 530.0833
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.00471888066232758,
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            9,
+            10,
+            10
+          ],
+          "force_ticks": [
+            10367,
+            10367,
+            10367,
+            10367
+          ],
+          "intake_contact_ticks": [
+            10356,
+            10356,
+            10356,
+            10356
+          ],
+          "max_lift_m": [
+            0.2659645477413884,
+            0.2659495447092232,
+            0.2660279235837876,
+            0.2659851213294596
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437798410389154,
+          "t": 74.25
+        }
+      ],
+      "native_frames": 10607,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "5ccd940ec2428676131e45839937912add1a565a9cc8db1974de3b9685b106ec",
+      "native_suction_samples": 3456,
+      "native_ticks": 127260,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7368185864962402,
+        "paint1": 1.7384114297689253,
+        "paint2": 1.7394289984749334,
+        "paint3": 1.7375133029090313,
+        "stain0": 1.7304342327086153,
+        "stain1": 1.7279975481045056,
+        "stain2": 1.7318452504275583
+      },
+      "rate_sha256": "aa1955f0f8868767b251b4599dd93773af6d4f27aca47be034833e2691dc235c",
+      "runtime": "c4da7d6d5d",
+      "scored_subgoals": 11,
+      "seed": 115,
+      "source_start": "14614c1c69",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-115-0.jsonl",
+      "trace_sha256": "a726bcdf97ff077a66bff6236a18df40986e4b23d7400c1d6d086520d4f28d94",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15521010683859157,
+          "speed_m_s": 6.123187211327461e-07,
+          "t": 196.8833,
+          "xyz": [
+            0.40988541230142883,
+            -0.13958289927259473,
+            0.060971735996913544
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.15283850799520848,
+          "speed_m_s": 5.923415202958323e-07,
+          "t": 232.6333,
+          "xyz": [
+            0.409915096085283,
+            -0.01962075187481108,
+            0.060971695292071464
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.15011121975937247,
+          "speed_m_s": 2.9455695692752953e-06,
+          "t": 266.0,
+          "xyz": [
+            0.4099922871998415,
+            0.1001109929891537,
+            0.060971706496553195
+          ]
+        }
+      }
+    },
+    {
+      "action_kinds": [
+        "wiping",
+        "vacuuming",
+        "pressing"
+      ],
+      "actual_motor_load_caps": [
+        140,
+        140,
+        120,
+        110,
+        70,
+        32,
+        32,
+        20,
+        20
+      ],
+      "actual_motor_peak": [
+        140.0,
+        140.0,
+        120.0,
+        110.0,
+        70.0,
+        32.0,
+        32.0,
+        20.0,
+        20.0
+      ],
+      "actual_raw_event_stream_equals_official_trace": true,
+      "actual_soft_load_samples": 1079,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_N": 0.8546559213931403,
+          "t": 524.6833
+        }
+      ],
+      "max_actual_mesh_edge_change_m": 0.003486201128802272,
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "native_dust_proof": [
+        {
+          "cup_support_ticks": [
+            8,
+            8,
+            10,
+            10
+          ],
+          "force_ticks": [
+            10370,
+            10370,
+            10370,
+            10370
+          ],
+          "intake_contact_ticks": [
+            10359,
+            10359,
+            10359,
+            10359
+          ],
+          "max_lift_m": [
+            0.2659642545900258,
+            0.2659479564995178,
+            0.2660203804478896,
+            0.26599238816338483
+          ],
+          "peak_equal_opposite_reaction_N": 0.10437513027645921,
+          "t": 74.25
+        }
+      ],
+      "native_frames": 10502,
+      "native_physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "native_raw_sha256": "f51e35bed94be426a679f8520b05be9652343e26b1c2fa26517f94bfd3aa15e8",
+      "native_suction_samples": 3456,
+      "native_ticks": 125964,
+      "native_zero_rate_violations": true,
+      "peak_native_coupon_load_N": {
+        "paint0": 1.7372737092691763,
+        "paint1": 1.7543291054614625,
+        "paint2": 1.7390481174458574,
+        "paint3": 1.7372052858183302,
+        "stain0": 1.7311960802414217,
+        "stain1": 1.7288017226604204,
+        "stain2": 1.733061715201366
+      },
+      "rate_sha256": "f46c9f1fb46fc18e8d2edc51960bc978f0888f82b7f429627d70cf59d52378f5",
+      "runtime": "c4da7d6d5d",
+      "scored_subgoals": 11,
+      "seed": 116,
+      "source_start": "27981b585e",
+      "subgoals": 11,
+      "trace_ref": "results/traces/win-116-0.jsonl",
+      "trace_sha256": "a55ae884524d129e04d48156fafe831fb03a0400fe5ca6634615d1cb6cbf8724",
+      "trash_contact_proof": {
+        "trash0": {
+          "native_support_force_N": 0.15520605696859102,
+          "speed_m_s": 1.5754197677495708e-06,
+          "t": 196.8333,
+          "xyz": [
+            0.40988792625849313,
+            -0.13959141586937246,
+            0.06097172231139722
+          ]
+        },
+        "trash1": {
+          "native_support_force_N": 0.15283879680801618,
+          "speed_m_s": 4.4024268148179304e-07,
+          "t": 232.65,
+          "xyz": [
+            0.4099152973021676,
+            -0.019619356180700053,
+            0.060971697880908074
+          ]
+        },
+        "trash2": {
+          "native_support_force_N": 0.15011312363921767,
+          "speed_m_s": 1.4655302534698932e-06,
+          "t": 266.1167,
+          "xyz": [
+            0.40999053801343543,
+            0.1001171577101143,
+            0.060971720951762176
+          ]
+        }
+      }
+    }
+  ]
+}
