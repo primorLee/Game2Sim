@@ -2,9 +2,10 @@
 
 import unittest
 
+from env.level import make
+from env.paper import Paper
 from env.rules import NUMBERS, RULES, SLOWER, Game
 from policies import plans
-from tests.paper import Paper, orders
 
 HERE = {name: here for name, (_, here, _, _) in NUMBERS.items()}
 
@@ -54,10 +55,35 @@ class Rules(unittest.TestCase):
         game.happen("order taken", table=0)
         self.assertEqual((game.orders_taken, game.seen(0)["waiting_for"]), (1, ["medium", "medium"]))
 
+    def test_no_dish_is_taken_before_the_order(self):
+        game = Game([("medium", "medium")])
+        cooked(game, 0, HERE["medium"])
+        for seconds in (0, HERE["thinking"] + 0.1):
+            run(game, seconds)
+            game.happen("served", table=0, steak=0)
+            self.assertEqual((game.dishes, game.events[-1]["event"]), (0, "not taken"))
+
+    def test_the_bar_over_a_table_shrinks_with_its_patience(self):
+        game = seated()
+        self.assertAlmostEqual(game.seen(0)["patience"], 1.0, delta=0.01)
+        run(game, HERE["food_patience"] / 4)
+        self.assertAlmostEqual(game.seen(0)["patience"], 0.75, delta=0.01)
+
     def test_an_order_is_taken_once(self):
         game = seated()
         game.happen("order taken", table=0)
         self.assertEqual(game.orders_taken, 1)
+
+    def test_every_table_has_its_own_patience_and_the_first_to_run_out_ends_it(self):
+        game = Game([("medium", "medium")] * 2)
+        run(game, HERE["thinking"] + 0.1)
+        game.happen("order taken", table=0)
+        run(game, HERE["food_patience"] + 1)
+        self.assertEqual([event["table"] for event in game.events if event["event"] == "patience ran out"], [0])
+        game = Game([("medium", "medium")] * 2)
+        run(game, HERE["thinking"] + HERE["order_patience"] + 50)
+        self.assertEqual([event["event"] for event in game.events].count("patience ran out"), 1)
+        self.assertAlmostEqual(game.seconds, HERE["thinking"] + HERE["order_patience"], delta=0.3)
 
     def patience(self, game, phase, rule):
         limit = HERE[f"{phase}_patience"]
@@ -114,7 +140,7 @@ class Rules(unittest.TestCase):
             self.assertEqual((game.dishes, game.seen(0)["phase"], game.events[-1]["event"]), (0, "food", "not taken"))
             game = seated(off=("right dish",))
             game.happen("served", table=0, steak=0)
-            self.assertEqual(game.dishes, 1)
+            self.assertEqual((game.dishes, game.seen(0)["waiting_for"]), (1, ["well done"]))
 
     def test_the_same_dish_is_not_taken_twice(self):
         game = seated()
@@ -123,6 +149,13 @@ class Rules(unittest.TestCase):
             game.happen("served", table=0, steak=steak)
         self.assertEqual(game.dishes, 1)
         self.assertEqual(game.seen(0)["waiting_for"], ["well done"])
+
+    def test_one_steak_feeds_one_guest(self):
+        game = seated(order=("medium", "medium"), tables=2)
+        cooked(game, 0, HERE["medium"])
+        for table in (0, 0, 1):
+            game.happen("served", table=table, steak=0)
+        self.assertEqual((game.dishes, game.seen(0)["waiting_for"], game.seen(1)["phase"]), (1, ["medium"], "food"))
 
     def test_a_table_pays_when_it_has_everything(self):
         game = seated(tables=2)
@@ -153,7 +186,7 @@ class Plans(unittest.TestCase):
     SPEEDS = ((1.0, 2.0), (8.0, 15.0), (12.0, 25.0), (16.0, 30.0))
 
     def play(self, plan, seed, speed=(12.0, 25.0), off=()):
-        kitchen = Paper(orders(seed), off, *speed)
+        kitchen = Paper(make(seed).orders, off, *speed)
         getattr(plans, plan)(kitchen)
         return kitchen.game
 

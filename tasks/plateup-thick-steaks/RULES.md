@@ -17,6 +17,8 @@ Game times are for one player. All times here are 4 times as long, because the r
 | off the hob | A steak is taken away | It stays as it is | | measured: seen on a counter | the same | |
 | `right dish` | A dish reaches a table | A guest takes it only if it is done as ordered | | own reading of "Cook steaks multiple times to match the order" on the page Steak | the same | |
 | price | A table has everything | It pays 5 coins for each steak | 5 | wiki, Steak | 5 | |
+| one steak for one guest | A dish is taken | Its steak is gone | | own reading | the same | |
+| one hob, one steak | A second steak lies on a hob | Only the first one cooks | | own reading: the game puts one thing on a hob | the same | |
 | hobs | The day starts | The kitchen has two starter hobs | 2 | wiki, Steak and Starter Hob | 2 | |
 
 ### Measured in recordings of the original
@@ -58,7 +60,12 @@ The guests sit and do not move.
 
 ## What the player cannot do
 
-To be completed with the detectors: throwing or pushing a dish to a table.
+- Throw. A dish or a steak that leaves the robot and touches nothing for 0.12 s is reported as `thrown`, and a dish with it is not served until the robot has lifted it again.
+- Push a dish to a table. The counter and the tables do not touch, and neither do the two tables.
+- Serve two steaks in one dish, or a dish that the robot still holds, or one that leans on something.
+- Serve before the order is taken. Such a dish is not taken, and it has to be put down again. This is an own choice: how the game treats it was not checked.
+
+What the player can do, and the robot too: take a steak off the hob early and park it, cook ahead of the orders, and hold a finished dish back. Holding the first dish of a table back until its partner is done also wins with the cooking order of the losing plan. So the losing plan loses by two things together, its cooking order and the habit of serving at once, which both plans share.
 
 ## Plans
 
@@ -70,5 +77,5 @@ To be completed with the detectors: throwing or pushing a dish to a table.
 
 ## Not found, or sources disagree
 
-- No recording of a thick steak on a hob was found. Its times come from the wiki alone. Those of the plain steak on the same page agree with the recording.
+- No recording of a thick steak on a hob was found. Of the 133 recordings in the list only 3 were looked at. Its times come from the wiki alone. Those of the plain steak on the same page agree with the recording.
 - The bar over the table is empty about 19 s after the first dish, and the run ends about 4 s later. The time here is the one to the end of the run.

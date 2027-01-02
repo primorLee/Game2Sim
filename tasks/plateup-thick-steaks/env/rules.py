@@ -45,6 +45,7 @@ class Game:
         self.phase = ["thinking"] * len(orders)  # then order, food, delivery, done
         self.left = [self.number["thinking"]] * len(orders)  # seconds of the phase that remain
         self.cooked, self.hot = {}, set()  # steak: seconds on a hob so far, and the steaks on a hob now
+        self.eaten = set()  # steaks that a guest has taken
         self.seconds, self.score, self.orders_taken, self.dishes = 0.0, 0, 0, 0
         self.over = self.completed = self.timed_out = False
         self.events = []
@@ -91,11 +92,14 @@ class Game:
             self.tell(event, **facts)
 
     def _serve(self, table, steak):
+        if steak in self.eaten:
+            return
         done, wanted = self.done(steak), self.waiting[table]
         if self.phase[table] not in ("food", "delivery") or not wanted or done not in wanted and "right dish" not in self.off:
             self.tell("not taken", table=table, steak=steak, done=done)
             return
         wanted.remove(done if done in wanted else wanted[0])
+        self.eaten.add(steak)
         self.dishes += 1
         if wanted:
             self.phase[table], self.left[table] = "delivery", self.number["delivery_patience"]

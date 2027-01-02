@@ -2,86 +2,114 @@
 
 import unittest
 
-from env.detect import Coverage, Held, Hits, Strikes, inside, seen
+from env.detect import Dish, Flight, Held, Hob, lies_in, over
 
-G = 9.81
+DT = 0.01
 
 
-class Detectors(unittest.TestCase):
-    def test_passing_through_is_not_placed(self):
-        placed = Held(start_s=0.5)
-        self.assertEqual([placed.step(0.1, True) for _ in range(4)], [None] * 4)
-        self.assertIsNone(placed.step(0.1, False))
-        self.assertEqual([placed.step(0.1, True) for _ in range(6)], [None] * 4 + ["began", None])
+def feed(detector, seconds, *facts):
+    """Feeds the same facts for a while. Returns what was reported, without the silence."""
+    told = [detector.step(DT, *facts) for _ in range(round(seconds / DT))]
+    return [each for each in told if each]
+
+
+class HeldTest(unittest.TestCase):
+    def test_passing_through_does_not_count(self):
+        held = Held(start_s=0.5)
+        self.assertEqual(feed(held, 0.4, True) + feed(held, 0.1, False) + feed(held, 0.4, True), [])
+        self.assertEqual(feed(held, 0.5, True), ["began"])
 
     def test_a_short_gap_does_not_end_it(self):
         held = Held(end_s=0.3)
-        self.assertEqual(held.step(0.1, True), "began")
-        self.assertEqual([held.step(0.1, on) for on in (False, False, True, False, False, False)], [None] * 5 + ["ended"])
+        self.assertEqual(feed(held, 0.1, True), ["began"])
+        self.assertEqual(feed(held, 0.2, False) + feed(held, 0.1, True) + feed(held, 0.2, False), [])
+        self.assertEqual(feed(held, 0.2, False), ["ended"])
 
-    def drop(self, height, step_s, **more):
-        """Lets an object fall and stop on the floor. Returns the hits."""
-        hits, speed, found = Hits(step_s, least=0.5, **more), 0.0, []
-        while speed**2 / (2 * G) < height:
-            found.append(hits.step((0, 0, -speed), False))
-            speed += G * step_s
-        for _ in range(round(0.2 / step_s)):
-            found.append(hits.step((0, 0, 0), True))
-        return [hit for hit in found if hit]
 
-    def test_a_fall_is_one_hit_of_the_right_size(self):
-        for step_s in (0.002, 0.005, 0.01):
-            hits = self.drop(0.5, step_s)
-            self.assertEqual(len(hits), 1)
-            self.assertAlmostEqual(hits[0], (2 * G * 0.5) ** 0.5, delta=2 * G * step_s)
+class HobTest(unittest.TestCase):
+    def test_on_and_off_once_each(self):
+        hob = Hob()
+        self.assertEqual(feed(hob, 5, {2}), [[("on hob", 2)]])
+        self.assertEqual(feed(hob, 5, set()), [[("off hob", 2)]])
 
-    def test_falling_and_lying_still_are_no_hits(self):
-        hits = Hits(0.005, least=0.05)
-        self.assertFalse(any(hits.step((0, 0, -G * 0.005 * i), False) for i in range(100)))
-        hits = Hits(0.005, least=0.05)
-        self.assertFalse(any(hits.step((0, 0, 0), True) for _ in range(100)))
+    def test_a_touch_in_passing_does_not_count(self):
+        hob = Hob()
+        self.assertEqual(feed(hob, 0.05, {2}) + feed(hob, 1, set()), [])
 
-    def test_a_bounce_counts_only_with_turns(self):
-        path = [((1, 0, 0), False)] * 5 + [((-1, 0, 0), True)] + [((-1, 0, 0), False)] * 10
-        still = dict(gravity=(0, 0, 0))
-        plain, turning = Hits(0.005, 0.5, **still), Hits(0.005, 0.5, turns=True, **still)
-        self.assertEqual(sum(plain.step(*p) > 0 for p in path), 0)
-        self.assertEqual([round(x, 6) for x in (turning.step(*p) for p in path) if x], [2.0])
+    def test_a_hob_cooks_one_steak(self):
+        hob = Hob()
+        self.assertEqual(feed(hob, 1, {3}), [[("on hob", 3)]])
+        self.assertEqual(feed(hob, 5, {1, 3}), [])
+        self.assertEqual(feed(hob, 1, {1}), [[("off hob", 3)], [("on hob", 1)]])
 
-    def test_moving_an_object_by_hand_is_no_hit_after_forget(self):
-        hits = Hits(0.005, least=0.5)
-        hits.step((3, 0, 0), True)
-        hits.forget()
-        self.assertFalse(any(hits.step((0, 0, 0), True) for _ in range(10)))
+    def test_a_hop_does_not_end_it(self):
+        hob = Hob()
+        feed(hob, 1, {0})
+        self.assertEqual(feed(hob, 0.05, set()) + feed(hob, 1, {0}), [])
 
-    def test_a_tool_has_to_come_off_between_blows(self):
-        tool = Strikes(least_speed=1.0)
-        self.assertFalse(tool.step(0.01, False, 2.0))
-        self.assertTrue(tool.step(0.01, True, 0.1), "the contact has slowed it already")
-        self.assertFalse(any(tool.step(0.01, True, 2.0) for _ in range(50)), "resting on it is one blow")
-        for _ in range(20):
-            tool.step(0.01, False, 0.5)
-        self.assertFalse(tool.step(0.01, True, 0.5), "too slow")
 
-    def test_a_cell_is_done_after_enough_time(self):
-        wall = Coverage(["a", "b", "c", "d"], need_s=0.2)
-        self.assertEqual(wall.step(0.1, ["a", "b"]), [])
-        self.assertEqual(wall.step(0.1, ["a", "not a cell"]), ["a"])
-        self.assertEqual(wall.step(0.1, ["a"]), [], "no cell counts twice")
-        self.assertEqual(wall.step(0.1, ["c", "c"]), [], "two rays do not clean twice as fast")
-        self.assertEqual(wall.share(), 0.25)
+class FlightTest(unittest.TestCase):
+    def test_a_throw_is_told_once_and_remembered(self):
+        flight = Flight()
+        self.assertEqual(feed(flight, 1, True, False), [])
+        self.assertEqual(feed(flight, 0.4, False, False), [True])
+        feed(flight, 5, False, True)
+        self.assertTrue(flight.off)
 
-    def test_sight_ends_with_distance_angle_and_walls(self):
-        look = dict(eye=(0, 0), facing=(1, 0), reach=5, half_angle_deg=45)
-        self.assertTrue(seen(target=(3, 1), **look))
-        self.assertFalse(seen(target=(6, 0), **look))
-        self.assertFalse(seen(target=(1, 3), **look))
-        self.assertFalse(seen(target=(-1, 0), **look))
-        self.assertFalse(seen(target=(3, 1), blocked=True, **look))
+    def test_setting_it_down_is_no_throw(self):
+        flight = Flight()
+        feed(flight, 1, True, False)
+        self.assertEqual(feed(flight, 0.05, False, False) + feed(flight, 1, False, True), [])
+        self.assertFalse(flight.off)
 
-    def test_inside(self):
-        self.assertTrue(inside((1, 1), (0, 0), (2, 2)))
-        self.assertFalse(inside((1, 3), (0, 0), (2, 2)))
+    def test_a_touch_does_not_forgive_a_throw_but_lifting_it_does(self):
+        flight = Flight()
+        feed(flight, 0.3, False, False)
+        feed(flight, 2, True, True)  # pushed along the table
+        self.assertTrue(flight.off)
+        feed(flight, 0.4, True, False)
+        self.assertFalse(flight.off)
+
+
+class DishTest(unittest.TestCase):
+    def served(self, **other):
+        facts = {"table": 1, "still": True, "robot": False, "steaks": [2], "thrown": False, **other}
+        return feed(Dish(), 3, *facts.values())
+
+    def test_a_dish_that_is_put_down_is_served_once(self):
+        self.assertEqual(self.served(), [(1, 2)])
+
+    def test_what_is_not_served(self):
+        for other in ({"table": None}, {"still": False}, {"robot": True}, {"steaks": []}, {"steaks": [0, 2]}, {"thrown": True}):
+            with self.subTest(other):
+                self.assertEqual(self.served(**other), [])
+
+    def test_a_nudge_does_not_serve_it_again(self):
+        dish = Dish()
+        self.assertEqual(feed(dish, 1, 0, True, False, [1], False), [(0, 1)])
+        self.assertEqual(feed(dish, 0.2, 0, False, False, [1], False) + feed(dish, 1, 0, True, False, [1], False), [])
+
+    def test_the_other_table_counts_anew(self):
+        dish = Dish()
+        feed(dish, 1, 0, True, False, [1], False)
+        feed(dish, 3, None, False, True, [1], False)
+        self.assertEqual(feed(dish, 1, 1, True, False, [1], False), [(1, 1)])
+
+
+class Places(unittest.TestCase):
+    UP = (0.0, 0.0, 1.0)
+
+    def test_lies_in(self):
+        for steak, inside in (((0, 0, 0.025), True), ((0.06, 0, 0.025), True), ((0.1, 0, 0.025), False), ((0, 0, 0.07), False), ((0, 0, -0.02), False)):
+            with self.subTest(steak):
+                self.assertEqual(lies_in(steak, (0, 0, 0), self.UP, 0.09, 0.045), inside)
+
+    def test_lies_in_a_leaning_dish(self):
+        self.assertTrue(lies_in((0.025, 0, 0.0), (0, 0, 0), (1.0, 0.0, 0.0), 0.09, 0.045))
+
+    def test_over(self):
+        self.assertTrue(over((1.0, 0.1), (1.05, 0.1), (0.07, 0.05)))
+        self.assertFalse(over((1.0, 0.16), (1.05, 0.1), (0.07, 0.05)))
 
 
 if __name__ == "__main__":

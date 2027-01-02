@@ -1,0 +1,97 @@
+"""The kitchen in MuJoCo, from plain boxes: a counter with two hobs, raw steaks, and dishes, two tables with a button, and the Stanford TidyBot.
+
+Nothing is welded, and no position is written after the reset. Only files that run() imports may import this one.
+"""
+
+import math
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import mujoco
+
+from env.level import COUNTER_LONG, COUNTER_X, DEEP, SEAT, TABLE_LONG, TABLE_X, TOP, WORK_X
+from env.robot import FORCE
+
+ROBOT = Path(__file__).resolve().parents[1] / "downloads" / "stanford_tidybot" / "tidybot.xml"
+TURN, ARM_NM = 20.0, {"large": 54.0, "small": 34.0}  # N m: the most that the base turns with, and the joints of the manipulator
+STEAK, STEAK_KG = (0.055, 0.03, 0.015), 0.21  # half sizes
+GRIDDLE = (0.075, 0.045, 0.01)  # half sizes of the hot plate: one steak lies on it, and no second one beside it
+DISH_R, RIM, FLOOR = 0.09, 0.03, 0.01  # dish: radius, height of the rim, thickness of its floor
+HANDLE = DISH_R + 0.024  # from the middle of the dish to where the fingers hold it
+BUTTON_X, BUTTON_R, BUTTON_UP, TRAVEL = -1.05, 0.03, 0.03, 0.015  # where it stands on the table, its radius, its height, and how far it goes in
+STEP_S = 0.002
+
+
+def text(*numbers):
+    return " ".join(f"{n:.6g}" for n in numbers)
+
+
+def box(parent, name, pos, size, rgba, rub="0.6 .01 .0005", **more):
+    return ET.SubElement(parent, "geom", name=name, type="box", pos=text(*pos), size=text(*size), rgba=rgba, friction=rub, condim="4", **more)
+
+
+def build(level):
+    """The model of a layout. It is the same whichever rules are switched off."""
+    if not ROBOT.exists():
+        raise FileNotFoundError("the model of the robot is missing. Run: python env/get_robot.py")
+    root = ET.parse(ROBOT).getroot()
+    compiler = root.find("compiler")
+    compiler.set("meshdir", str(ROBOT.parent / "assets"))
+    turn = (lambda a: a) if compiler.get("angle") == "radian" else math.degrees
+    root.find("option").attrib.update(timestep=str(STEP_S), cone="elliptic", impratio="10")
+    root.remove(root.find("keyframe"))
+    ET.SubElement(ET.SubElement(root, "visual"), "global", offwidth="1280", offheight="720")
+    world = root.find("worldbody")
+    ET.SubElement(world, "light", pos="0 0 5", dir="0 0 -1", diffuse=".8 .8 .8")
+    ET.SubElement(world, "geom", name="floor", type="plane", size="10 10 .1", rgba=".6 .6 .6 1", friction=".3 .005 .0001")
+    box(world, "counter", (COUNTER_X, 0, TOP / 2), (DEEP / 2, COUNTER_LONG / 2, TOP / 2), ".7 .7 .72 1")
+    for i, y in enumerate(level.hobs):
+        box(world, f"hob{i}", (WORK_X, y, TOP + GRIDDLE[2]), GRIDDLE, ".1 .1 .1 1", ".5 .01 .0005")
+    for i, y in enumerate(level.tables):
+        add_table(world, i, y)
+    for i, (x, y, yaw) in enumerate(level.steaks):
+        steak = ET.SubElement(world, "body", name=f"steak{i}", pos=text(x, y, TOP + STEAK[2]), euler=text(0, 0, turn(yaw)))
+        ET.SubElement(steak, "freejoint")
+        box(steak, f"steak{i}", (0, 0, 0), STEAK, "1 1 1 1", mass=str(STEAK_KG))
+    for i, (x, y) in enumerate(level.dishes):
+        add_dish(world, i, x, y, turn)
+    contact = root.find("contact")
+    contact = ET.SubElement(root, "contact") if contact is None else contact
+    for i in range(len(level.tables)):  # a pressed button sinks into its table
+        ET.SubElement(contact, "exclude", body1="world", body2=f"button{i}")
+    limit_motors(root.find("actuator"), root)
+    ET.SubElement(world, "camera", name="view", pos="0 -4.2 3.4", xyaxes="1 0 0 0 .63 .777", fovy="48")
+    return mujoco.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
+
+
+def add_table(world, i, y):
+    """A table with a button that takes the order, and two guests, who only sit there."""
+    box(world, f"table{i}", (TABLE_X, y, TOP / 2), (DEEP / 2, TABLE_LONG / 2, TOP / 2), ".5 .35 .2 1")
+    button = ET.SubElement(world, "body", name=f"button{i}", pos=text(BUTTON_X, y, TOP + BUTTON_UP / 2 + 0.001))
+    ET.SubElement(button, "joint", name=f"button{i}", type="slide", axis="0 0 -1", limited="true", range=text(0, TRAVEL), stiffness="300", springref="-0.01", damping="5")
+    ET.SubElement(button, "geom", name=f"button{i}", type="cylinder", size=text(BUTTON_R, BUTTON_UP / 2), mass=".05", rgba=".9 .7 .1 1", friction=".6 .01 .0005")
+    for side in (-1, 1):
+        box(world, f"guest{i}{side}", (TABLE_X - 0.55, y + side * SEAT, 0.55), (0.12, 0.17, 0.55), ".3 .45 .7 1")
+
+
+def add_dish(world, i, x, y, turn):
+    """A round dish with a rim and an upright handle, which points to the robot."""
+    dish = ET.SubElement(world, "body", name=f"dish{i}", pos=text(x, y, TOP))
+    ET.SubElement(dish, "freejoint")
+    rub, sides = ".5 .01 .0005", 24
+    ET.SubElement(dish, "geom", name=f"dish{i}", type="cylinder", pos=text(0, 0, FLOOR / 2), size=text(DISH_R, FLOOR / 2), mass=".1", rgba="1 1 1 1", friction=rub)
+    for k in range(sides):
+        a = 2 * math.pi * k / sides
+        box(dish, f"rim{i}_{k}", ((DISH_R - 0.003) * math.cos(a), (DISH_R - 0.003) * math.sin(a), (FLOOR + RIM) / 2), (0.003, DISH_R * math.pi / sides, (RIM - FLOOR) / 2), "1 1 1 1", rub,
+            mass=".002", euler=text(0, 0, turn(a)))
+    box(dish, f"handle{i}", (-(DISH_R + 0.022), 0, 0.042), (0.024, 0.011, 0.024), ".2 .2 .2 1", ".8 .01 .0005", mass=".03")
+
+
+def limit_motors(motors, root):
+    """The published model stays as it is, but for its motors. Those of the base are servos without a limit: they become motors that push with
+    FORCE at most. Those of the manipulator get the peak torque of the manual."""
+    for i, (name, most) in enumerate((("joint_x", FORCE), ("joint_y", FORCE), ("joint_th", TURN))):
+        motors.remove(motors.find(f"position[@name='{name}']"))
+        motors.insert(i, ET.Element("motor", name=name, joint=name, forcerange=text(-most, most)))
+    for size, most in ARM_NM.items():
+        root.find(f".//default[@class='{size}_actuator']/position").set("forcerange", text(-most, most))

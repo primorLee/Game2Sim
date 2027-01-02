@@ -1,13 +1,9 @@
 """A kitchen without a robot: every skill only takes time. It plays the plans by the rules alone."""
 
-import random
-
 from env.rules import NUMBERS, Game
 
 
-def orders(seed):
-    draw = random.Random(seed)
-    return [tuple(draw.choice(("medium", "well done")) for _ in range(2)) for _ in range(NUMBERS["tables"][1])]
+LONGEST_S = 3600.0  # no round by the rules alone takes longer, so a plan that is still busy then is caught in a loop
 
 
 class Paper:
@@ -23,6 +19,8 @@ class Paper:
         return self.game.over
 
     def wait(self, seconds):
+        if self.game.seconds > LONGEST_S:
+            raise RuntimeError("the round does not end")
         for _ in range(round(seconds / 0.1)):
             self.game.tick(0.1)
 
