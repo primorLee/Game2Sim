@@ -29,6 +29,7 @@ TASK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(TASK))
 
 from env import layout as L  # noqa: E402
+from env import robot as R  # noqa: E402
 from env import world as W  # noqa: E402
 from env.rules import NUMBERS  # noqa: E402
 from env.trial import says  # noqa: E402
@@ -116,7 +117,7 @@ def main(src, dst, view="track", stills=()):
     src, dst = Path(src), Path(dst)
     rec = np.load(src)
     meta = json.loads(src.with_suffix(".json").read_text(encoding="utf-8"))
-    model = mujoco.MjModel.from_xml_string(W.build(L.plan(meta["seed"]), look=True))
+    model = W.model(L.plan(meta["seed"]), look=True)
     data = mujoco.MjData(model)
     main_r, pip_r = mujoco.Renderer(model, H_, W_), mujoco.Renderer(model, PIP[1], PIP[0])
     table_r = mujoco.Renderer(model, TABLE_VIEW[1], TABLE_VIEW[0])
@@ -178,7 +179,7 @@ def main(src, dst, view="track", stills=()):
              f"  |  seed {meta['seed']}  |  speed x{speed:.3g}", big, (255, 255, 255)),
             (f"score {int(rec['score'][i]):,} / {goal:,} chips" + (f"  =  {chips} x {mult}" if mult else "") + f"   clock {float(rec['clock'][i]):5.1f} / {round_s:.0f} s", big, (255, 235, 120)),
             (f"Jokers, left to right:   {row}", small, (170, 255, 170)),
-            (f"played:   {played}      robot: {rec['action'][i]}", small, (255, 255, 255)),
+            (f"played:   {played}      robot ({R.SHORT}): {rec['action'][i]}", small, (255, 255, 255)),
         ]
         y = 8
         for text, f, colour in lines:

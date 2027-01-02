@@ -10,7 +10,8 @@ import math
 import numpy as np
 
 from env import layout as L
-from env.sim import CONTROL_S, DRIVE_A, DRIVE_V, GRIP_CLOSED, GRIP_OPEN, HOME, TURN_A, TURN_V, wrap
+from env.sim import CONTROL_S, DRIVE_A, DRIVE_V, GRIP_CLOSED, GRIP_OPEN, GRIP_WIDE, HOME, TURN_A, TURN_V, wrap
+from env.robot import WRIST_FROM
 
 ABOVE = 0.12          # m above the place where the hand works, before it goes down
 GRASP_Z = L.CARD[2] / 2 + 0.001     # m above the foot of a card: where the middle of the finger pads closes on its sides
@@ -88,9 +89,9 @@ class Skills:
         return self.sim.base_pose()[2] - math.pi / 2
 
     def _off_straight(self, yaw):
-        """How far the hand is turned from straight, from -126 to 234 degrees, which is what the last joint can do from there."""
+        """How far the hand is turned from straight, from WRIST_FROM to 2 pi more (env/robot.py), which is what the last joint can do from there."""
         a = wrap(yaw - self.straight())
-        return a + 2 * math.pi if a < -2.2 else a
+        return a + 2 * math.pi if a < WRIST_FROM else a
 
     def move_hand(self, pos, yaw, speed=0.25, settle=0.3, action="reaching"):
         """Moves the finger point along a straight line to `pos`, pointing down, and turns the fingers to `yaw` on the way."""
@@ -131,7 +132,7 @@ class Skills:
         return self.sim.gripper_width() > 0.01       # the fingers stopped on something
 
     def open(self, seconds=0.6):
-        self.sim.grip = GRIP_OPEN
+        self.sim.grip = GRIP_WIDE
         self.wait(seconds, "letting go")
 
     # --- what the plans build from these ---

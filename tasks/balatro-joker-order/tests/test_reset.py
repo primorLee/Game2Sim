@@ -1,4 +1,4 @@
-"""Needs MuJoCo and the Panda in downloads/. The start of a round, the actions one by one, and the tools for a model."""
+"""Needs MuJoCo and the robot in downloads/. The start of a round, the actions one by one, and the tools for a model."""
 
 import importlib.util
 import os
@@ -8,7 +8,7 @@ from env import layout as L
 from env import world as W
 
 os.environ.setdefault("MUJOCO_GL", "egl")   # the camera renders off screen
-HAVE = importlib.util.find_spec("mujoco") is not None and (W.PANDA / "panda.xml").exists()
+HAVE = importlib.util.find_spec("mujoco") is not None and W.ARM.exists()
 
 
 @unittest.skipUnless(HAVE, "needs mujoco and python env/fetch_assets.py")
