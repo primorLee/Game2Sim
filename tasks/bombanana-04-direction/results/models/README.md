@@ -32,6 +32,16 @@ The [Pad implementation](../../env/player.py) provides bounded physical skills a
 
 This is a single policy program scheduling three roles. Information boundaries were checked by inspection and event order. The implementation is not a process-isolated sandbox or a trial of three separate language models. Each credited input was matched to an actual B sign reading, a B-to-A message and A's physical event. A's digit reports matched the recorded contact reading. Unrestricted state is for the evaluator only.
 
+## Sensor verification
+
+I reconstructed the [actual exposures](validation.json) at their recorded times, including intermediate renders between film frames. The [separate verifier](model_sensor_check.py) decoded 3,619 exposures and 204 wrist signals, recomputed the six-bit codes from 1,920 force samples and checked the page cell, light, message and physical event behind all 128 scoring advances. Unreadable attempts do not substitute for a successful scan. Image decoding is independent of the stored signal labels but shares the simulator's vision algorithms.
+
+From the repository root, after downloading the two selected state files to a separate directory, run the following command with the actual paths to those two files.
+
+```sh
+python -B tasks/bombanana-04-direction/results/models/model_sensor_check.py tasks/bombanana-04-direction-xarm7 astra.npz luna.npz
+```
+
 ## Iteration record
 
 Astra's first program reads the chart once, echoes each perceived direction, and waits for the reader's acknowledgement. The initial combined-team attempts were interrupted by a loss of panel registration. The same script was retested after improving camera reacquisition. The other three teams did not require a change of strategy. The [development table](development/pilot.csv) preserves the earlier scripted measurements, with a different physical version than the final paired runs. Its traces are summarized separately in [development outcomes](development/outcomes).

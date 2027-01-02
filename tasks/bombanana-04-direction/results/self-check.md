@@ -4,7 +4,7 @@ The four task directories share this review. [Draft PR #273](https://github.com/
 
 ## 1. Everything is there
 
-Compared with [the upstream requirements at 85b98c5](https://github.com/primorLee/Game2Sim/blob/85b98c5558986e1bb577890aec12ec49c1d33b2d/CONTRIBUTING.md#what-a-task-needs). I checked the PR form, counted the task folders, parsed the tables, inspected the actual recordings, checked asset links and used the unmodified upstream scripts. The following is the inventory for this revision.
+Compared with [the upstream requirements at 45a3561](https://github.com/primorLee/Game2Sim/blob/45a3561eea0ccc1c5d753854158dbecb40049670/CONTRIBUTING.md#what-a-task-needs). I checked the PR form, counted the task folders, parsed the tables, inspected the actual recordings, checked asset links and used the unmodified upstream scripts. The following is the inventory for this revision.
 
 | Requirement | What I checked |
 |---|---|
@@ -28,11 +28,31 @@ The following items distinguish measured results from what still requires a pers
 
 ## 2. The trials repeat
 
-An independent clean-copy pass is pending. The current task tables were regenerated from the committed simulator code. No further changes to the controller or physical model are planned for this pass.
+**Yes.** All 288 rows and 32 separate repeats matched in a clean clone, including 49,034 ordered events. Seeds 0 and 2 move the service handle by 213 mm. The [per-call comparison ledger](self-check/comparison.csv) records the team, seed, batch, condition, source fingerprint, time, score, event count, ending and starting-state digest. The 320 trial checks included 176 expected clears, 72 intentional stop failures and 72 unauthorized presses, with no timeout or crash. No policy or simulator file changed after this snapshot. The original comparator checked the tables and traces. An independent read of each replay also checked the start hash, terminal time, both scores, prohibited event and ordered event list against the committed trace.
+
+The clean clone was made from `8e23bbdbc5b421c3172491d22a6b1b7f2c171b6c`. A fresh Python 3.12.9 environment installed only the README dependencies via the local wheel cache. The cache includes wheels reconstructed from installed packages and verified against their package records. `pip check` passed. MuJoCo 4.0.1, Pillow 11.3.0, NumPy 2.6.0, Apple M4, offscreen Filament. This is a repeat on one machine. No independent hardware or driver equivalence is implied.
+
+Commands from the clone, once per task path `T`, with a different recording directory per invocation. The main relaunch was partitioned into independent seed batches. Seeds 0 and 9 were replayed in new calls again.
+
+```sh
+S=skills/game2sim/scripts
+for batch in 0,2,9 1,3,4 5,6,7 8,10,11 12,13 14,15 0 9; do
+  RECORDINGS="$OUT/$batch" python -B "$S/run_trials.py" "$T" --replay --seeds "$batch"
+done
+RECORDINGS="$OUT/extra" python -B "$S/run_trials.py" "$T" --replay --only win --seeds 200-207
+```
+
+| Seed | A mount XY (mm) | Service X (mm) | First slot X (mm) | Slot directions in index order | Accepted buttons |
+|---|---|---:|---:|---|---|
+| 0 | (+7, +5) | -193 | -126 | UDUD | UDUL |
+| 2 | (-9, -4) | 20 | -202 | UDDU | DUUR |
+| 9 | (-5, -5) | 20 | -202 | DUUD | LDDR |
+
+The selector bank shifts by 76 mm. The first button and other directions also change. U, D, L and R are directions in the control frame.
 
 ## 3. No points without the work
 
-The three formal checks pass on all four configurations. Each had 16/16 wins, 0/16 clears when the controller delayed the return, 16/16 clears when only the drift rule was disabled and zero successful shortcuts. The additional eight seeds cleared on each team. See [condition-by-condition counts](self-check/trial-summary.json). The deliberate loss continues to make progress until the physical limit ends it. No message or servicing motion adds to the score.
+The three formal checks pass on all four configurations. The four strict checks ran 144 tests with the simulator installed. The [per-run counts](self-check/score-events.csv) cover all 96 standard and additional reference wins. Each had 16/16 wins, 0/16 clears when the controller delayed the return, 16/16 clears when only the drift rule was disabled and zero successful shortcuts. The additional eight seeds cleared on each team. See [condition-by-condition counts](self-check/trial-summary.json). Turning off only the operator permission allowed B to make the otherwise disallowed press and yielded 64/64 clears. The full recording audit covers [Panda](self-check/observations/bombanana-04-direction-integrity.json), [UR5e](self-check/observations/bombanana-04-direction-ur5e-integrity.json), [xArm7](self-check/observations/bombanana-04-direction-xarm7-integrity.json) and [mixed](self-check/observations/bombanana-04-direction-mixed-integrity.json), 88 records each. There were 312 complete tactile scans with 784 raised positions in 1,872 median windows across the 64 standard wins. The deliberate loss continues to make progress until the physical limit ends it. No message or servicing motion adds to the score.
 
 **Panda probes at `464d462`.** I checked out the committed task and upstream runner in a clean clone. The test copy matched all 113 files under `env/`, `policies/` and `task.json` except the nine functions appended to `policies/plans.py`. The idle and shortcut controls were already present. I ran `--try` serially with Python 3.12.9, MuJoCo 4.0.1, the default shifted fixture and manual 0. All four variants share `env/rules.py` and `env/detect.py`. These extra physical probes cover Panda only.
 
