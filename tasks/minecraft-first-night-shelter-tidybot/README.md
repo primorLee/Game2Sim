@@ -56,6 +56,13 @@ python skills/game2sim/scripts/check_task.py tasks/minecraft-first-night-shelter
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 130.25 | 1000 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 110.86 | 450 | 45 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 172.55 | 1050 | 100 |
+| Shortcut | `shortcut` | 0/16 | 16 | 220 | 393.75 | 39.38 |
+| Winning plan, new seeds | `win` | 16/16 | 0 | 130.95 | 1000 | 100 |
 <!-- /results -->
 
 - Videos: [Winning trial — Robot 3 Stanford TidyBot, seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v3-minecraft-first-night-shelter/win_tidybot.mp4) · [Robot 1 Franka Panda winning trial — seed 100](https://github.com/yisuanwang/Game2Sim/releases/download/minecraft-first-night-shelter-v1/win.mp4) · [Robot 1 Franka Panda losing trial — seed 100](https://github.com/yisuanwang/Game2Sim/releases/download/minecraft-first-night-shelter-v1/lose.mp4) · [Robot 2 UR5e + Allegro 16-DOF winning trial — seed 100](https://github.com/yisuanwang/Game2Sim/releases/download/v2-minecraft-first-night-shelter/win_ur5e_allegro.mp4) · [20 Hz state recordings for Stanford TidyBot, seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/v3-minecraft-first-night-shelter/recordings_tidybot.zip) · [Robot 3 close-up still (`robot3_work.png`)](https://github.com/yisuanwang/Game2Sim/releases/download/v3-minecraft-first-night-shelter/robot3_work.png)
