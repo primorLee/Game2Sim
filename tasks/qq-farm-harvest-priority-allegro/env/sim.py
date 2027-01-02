@@ -197,3 +197,6 @@ class Tools:
             go("release", 0.24, jaw=255)
             go("withdraw", 0.67, pose="over")
             go("return", 0.78, pose="ready")
+        else:
+            # Hold through the same interval used to open the hand.
+            go("hold", 0.24)
