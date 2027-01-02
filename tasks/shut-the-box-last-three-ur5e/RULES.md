@@ -2,7 +2,7 @@
 
 ## Rules
 
-Use [Yorimichi Games](https://yorimichi-games.com/en/shut-the-box/), Solo → Custom → 1–9, any tiles adding up, always two dice, sum of open tiles. The published page describes selecting tiles and confirming the selection. The [printed game](https://fgbradleys.com/wp-content/uploads/rules/Shut_the_Box_Rules.pdf) also uses two dice throughout and describes flipping physical tiles. [Board Game Arena](https://en.boardgamearena.com/gamepanel?game=shutthebox) illustrates a different variant. Its late single-die option and two-tile limit do not apply here.
+Use [Yorimichi Games](https://yorimichi-games.com/en/shut-the-box/), Solo → Custom → 1–9, any tiles adding up, always two dice, sum of open tiles. The published page describes selecting tiles and confirming the selection. The [printed game](https://www.flexcut.com/assets/Shut-the-box-rules.pdf) also uses two dice throughout and describes flipping physical tiles. [Board Game Arena](https://en.boardgamearena.com/gamepanel?game=shutthebox) illustrates a different variant. Its late single-die option and two-tile limit do not apply here.
 
 Each turn starts with two faces. Close one or more different open numbers whose sum is the total. If no subset works the round ends immediately. Clear every tile to win. The penalty is the sum still standing. Both candidate moves on the sixth roll reduce that penalty by nine. What matters is which sums are possible next.
 
