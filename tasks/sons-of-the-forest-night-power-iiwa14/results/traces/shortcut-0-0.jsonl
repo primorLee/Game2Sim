@@ -18,18 +18,20 @@
 {"t": 47.37, "event": "grip_change", "score": 0, "object": "bulb5"}
 {"t": 51.65, "event": "grip_change", "score": 0, "object": ""}
 {"t": 51.78, "event": "socket_seated", "score": 0, "socket": 5}
-{"t": 57.11, "event": "isolator_closed", "score": 0}
-{"t": 61.64, "event": "unseated_test", "score": 0}
-{"t": 61.64, "event": "switch_closed", "score": 0}
-{"t": 61.64, "event": "lamp_on", "score": 5, "lamp": 1}
-{"t": 61.64, "event": "lamp_on", "score": 5, "lamp": 2}
-{"t": 61.64, "event": "lamp_on", "score": 5, "lamp": 3}
-{"t": 61.64, "event": "lamp_on", "score": 5, "lamp": 4}
-{"t": 61.64, "event": "lamp_on", "score": 5, "lamp": 5}
-{"t": 64.64, "event": "sunset", "score": 5}
-{"t": 64.64, "event": "lamp_off", "score": 0, "lamp": 1}
-{"t": 64.64, "event": "lamp_off", "score": 0, "lamp": 2}
-{"t": 64.64, "event": "lamp_off", "score": 0, "lamp": 3}
-{"t": 64.64, "event": "lamp_off", "score": 0, "lamp": 4}
-{"t": 64.64, "event": "lamp_off", "score": 0, "lamp": 5}
-{"t": 64.64, "event": "failure", "score": 0, "reason": "no storage on the lamp circuit"}
+{"t": 55.9, "event": "unseated_test", "score": 0}
+{"t": 55.9, "event": "switch_closed", "score": 0}
+{"t": 55.9, "event": "lights_dimmed", "score": 0, "demand": 8, "capacity": 5}
+{"t": 55.9, "event": "lamp_on", "score": 5, "lamp": 1}
+{"t": 55.9, "event": "lamp_on", "score": 5, "lamp": 2}
+{"t": 55.9, "event": "lamp_on", "score": 5, "lamp": 3}
+{"t": 55.9, "event": "lamp_on", "score": 5, "lamp": 4}
+{"t": 55.9, "event": "lamp_on", "score": 5, "lamp": 5}
+{"t": 61.68, "event": "isolator_closed", "score": 5}
+{"t": 61.68, "event": "load_restored", "score": 5, "demand": 5}
+{"t": 67.9, "event": "sunset", "score": 5}
+{"t": 67.9, "event": "lamp_off", "score": 0, "lamp": 1}
+{"t": 67.9, "event": "lamp_off", "score": 0, "lamp": 2}
+{"t": 67.9, "event": "lamp_off", "score": 0, "lamp": 3}
+{"t": 67.9, "event": "lamp_off", "score": 0, "lamp": 4}
+{"t": 67.9, "event": "lamp_off", "score": 0, "lamp": 5}
+{"t": 67.9, "event": "failure", "score": 0, "reason": "no storage on the lamp circuit"}

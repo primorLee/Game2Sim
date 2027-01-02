@@ -19,12 +19,14 @@
 {"t": 46.97, "event": "grip_change", "score": 0, "object": "bulb5"}
 {"t": 51.24, "event": "grip_change", "score": 0, "object": ""}
 {"t": 51.37, "event": "socket_seated", "score": 0, "socket": 5}
-{"t": 56.62, "event": "isolator_closed", "score": 0}
-{"t": 61.23, "event": "switch_closed", "score": 0}
-{"t": 61.23, "event": "lamp_on", "score": 5, "lamp": 1}
-{"t": 61.23, "event": "lamp_on", "score": 5, "lamp": 2}
-{"t": 61.23, "event": "lamp_on", "score": 5, "lamp": 3}
-{"t": 61.23, "event": "lamp_on", "score": 5, "lamp": 4}
-{"t": 61.23, "event": "lamp_on", "score": 5, "lamp": 5}
-{"t": 64.23, "event": "sunset", "score": 5}
-{"t": 69.23, "event": "success", "score": 5, "reason": "five lamps stayed on after dusk"}
+{"t": 55.5, "event": "switch_closed", "score": 0}
+{"t": 55.5, "event": "lights_dimmed", "score": 0, "demand": 8, "capacity": 5}
+{"t": 55.5, "event": "lamp_on", "score": 5, "lamp": 1}
+{"t": 55.5, "event": "lamp_on", "score": 5, "lamp": 2}
+{"t": 55.5, "event": "lamp_on", "score": 5, "lamp": 3}
+{"t": 55.5, "event": "lamp_on", "score": 5, "lamp": 4}
+{"t": 55.5, "event": "lamp_on", "score": 5, "lamp": 5}
+{"t": 61.26, "event": "isolator_closed", "score": 5}
+{"t": 61.26, "event": "load_restored", "score": 5, "demand": 5}
+{"t": 67.5, "event": "sunset", "score": 5}
+{"t": 72.5, "event": "success", "score": 5, "reason": "five lamps stayed on after dusk"}

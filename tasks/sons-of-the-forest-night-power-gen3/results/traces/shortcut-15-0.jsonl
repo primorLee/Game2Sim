@@ -18,18 +18,20 @@
 {"t": 55.65, "event": "grip_change", "score": 0, "object": "bulb5"}
 {"t": 60.02, "event": "grip_change", "score": 0, "object": ""}
 {"t": 60.15, "event": "socket_seated", "score": 0, "socket": 5}
-{"t": 65.44, "event": "isolator_closed", "score": 0}
-{"t": 70.41, "event": "unseated_test", "score": 0}
-{"t": 70.41, "event": "switch_closed", "score": 0}
-{"t": 70.41, "event": "lamp_on", "score": 5, "lamp": 1}
-{"t": 70.41, "event": "lamp_on", "score": 5, "lamp": 2}
-{"t": 70.41, "event": "lamp_on", "score": 5, "lamp": 3}
-{"t": 70.41, "event": "lamp_on", "score": 5, "lamp": 4}
-{"t": 70.41, "event": "lamp_on", "score": 5, "lamp": 5}
-{"t": 73.41, "event": "sunset", "score": 5}
-{"t": 73.41, "event": "lamp_off", "score": 0, "lamp": 1}
-{"t": 73.41, "event": "lamp_off", "score": 0, "lamp": 2}
-{"t": 73.41, "event": "lamp_off", "score": 0, "lamp": 3}
-{"t": 73.41, "event": "lamp_off", "score": 0, "lamp": 4}
-{"t": 73.41, "event": "lamp_off", "score": 0, "lamp": 5}
-{"t": 73.41, "event": "failure", "score": 0, "reason": "no storage on the lamp circuit"}
+{"t": 65.07, "event": "unseated_test", "score": 0}
+{"t": 65.07, "event": "switch_closed", "score": 0}
+{"t": 65.07, "event": "lights_dimmed", "score": 0, "demand": 8, "capacity": 5}
+{"t": 65.07, "event": "lamp_on", "score": 5, "lamp": 1}
+{"t": 65.07, "event": "lamp_on", "score": 5, "lamp": 2}
+{"t": 65.07, "event": "lamp_on", "score": 5, "lamp": 3}
+{"t": 65.07, "event": "lamp_on", "score": 5, "lamp": 4}
+{"t": 65.07, "event": "lamp_on", "score": 5, "lamp": 5}
+{"t": 71.71, "event": "isolator_closed", "score": 5}
+{"t": 71.71, "event": "load_restored", "score": 5, "demand": 5}
+{"t": 77.07, "event": "sunset", "score": 5}
+{"t": 77.07, "event": "lamp_off", "score": 0, "lamp": 1}
+{"t": 77.07, "event": "lamp_off", "score": 0, "lamp": 2}
+{"t": 77.07, "event": "lamp_off", "score": 0, "lamp": 3}
+{"t": 77.07, "event": "lamp_off", "score": 0, "lamp": 4}
+{"t": 77.07, "event": "lamp_off", "score": 0, "lamp": 5}
+{"t": 77.07, "event": "failure", "score": 0, "reason": "no storage on the lamp circuit"}
