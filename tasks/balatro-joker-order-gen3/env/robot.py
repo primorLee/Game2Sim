@@ -13,8 +13,8 @@ ARM_FILE = ("kinova_gen3", "gen3.xml")
 GRIPPER_FILE = ("robotiq_2f85", "2f85.xml")
 ARM_ROOT = "base_link"                        # the body of the arm file that is fixed to the base
 MOUNT_QUAT = "1 0 0 0"                     # as Menagerie has it
-MOUNT_X = 0.37                             # m: how far ahead of the middle of the base the column carries the arm (own choice). 15 cm more than for the Panda, because the links of the Gen3 are shorter
-COLUMN = 0.50                              # m: how high the column on the base is, which carries the arm (own choice). 20 cm more than for the Panda, so that the wrist keeps away from its limits over the far rows
+MOUNT_X = 0.37                             # m: how far ahead of the middle of the base the column carries the arm (own choice). 22 cm more than for the Panda, because the links of the Gen3 are shorter
+COLUMN = 0.50                              # m: how high the column on the base is, which carries the arm (own choice). 20 cm more than for the Panda, as in triple-town-last-piece-gen3
 
 ARM_JOINTS = [f"arm/joint_{i}" for i in range(1, 8)]
 ARM_ACTUATORS = [f"arm/joint_{i}" for i in range(1, 8)]
