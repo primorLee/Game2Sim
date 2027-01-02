@@ -114,10 +114,22 @@ class Tools:
         return {"at": place}
 
     def _pick(self):
+        """Aims with the true pose of the passport or stamp at this place (privileged, see README), else at the middle."""
         x, y, z = place_xy(self.task.layout, self.at)
         stamp = self.at.endswith("_stamp")
+        sim, yaw = self.task.sim, math.pi / 2
+        thing = f"stamp_{self.at.split('_')[0]}" if stamp else None
+        if not stamp and self.task.game.current is not None:
+            thing = f"passport{self.task.game.current}"
+        if thing is not None:
+            p = sim.pos(thing)
+            if math.hypot(p[0] - x, p[1] - y) < 0.08:
+                x, y = float(p[0]), float(p[1])
+                z = float(p[2]) - (0.0 if stamp else L.PASSPORT[2])
+                if not stamp:
+                    yaw = sim.yaw(thing) + math.pi / 2
         top = z + (L.STAMP_TOP if stamp else 2 * L.PASSPORT[2])
-        self.task.skills.pick(None, x, y, top, math.pi / 2, S_DOWN if stamp else P_DOWN)
+        self.task.skills.pick(thing, x, y, top, yaw, S_DOWN if stamp else P_DOWN)
         self.holding = "stamp" if stamp else "passport"
         return {"finger_gap_mm": round(1000 * self.task.sim.gripper_width(), 1)}
 

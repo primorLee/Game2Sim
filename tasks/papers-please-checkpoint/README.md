@@ -53,13 +53,19 @@ MUJOCO_GL=egl python tools/render.py recordings/win-0.npz videos/win-0.mp4
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 326.86 | 30 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 279.13 | 6.25 | 37.5 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 320.38 | 30 | 100 |
+| Shortcut | `shortcut` | 0/16 | 0 | 220.48 | -5 | 0 |
 <!-- /results -->
 
 - Videos: [a win, seed 0](https://huggingface.co/datasets/HanyueShen/papers-please-checkpoint/resolve/v1/win-0.mp4) and [a loss, seed 0](https://huggingface.co/datasets/HanyueShen/papers-please-checkpoint/resolve/v1/lose-0.mp4), 1280 x 720. The main picture follows the work from behind the robot, a small one shows the robot's head camera, and another the pad from above while a passport lies on it. The recordings of all 16 seeds for the winning plan are in [the same dataset](https://huggingface.co/datasets/HanyueShen/papers-please-checkpoint/tree/v1/recordings), tag `v1`
 - What was checked in the original game, and what only in simulation: nothing was checked by playing the game. The rules rest on pages that a second assistant (Codex) found and quoted, see RULES.md, and no person has opened them for this task yet. Everything else was checked only in simulation
 - Checks that do not pass or do not apply, and why: all three pass
 - How the trials ended: the winning plan by `shift_complete` in all 16, with six entrants processed correctly and no citation. The losing plan by `shift_failed` in all 16, at the third citation, after approving expired passports. With `expired_denied` off it completed all 16. The shortcut by `shift_failed` in all 16: every passport with both stamps is a citation
-- Shortcuts tried: pressing both stamps on every passport, so that one is always right. With `one_stamp` on it is a citation; with it off the trace reports `stamped_both`, which `task.json` lists as prohibited. Handing a passport back without a stamp is a citation too, and `unstamped_accepted` with `needs_stamp` off; this one is tested in `tests/test_rules.py` only. Not tried: pushing a passport across the desk instead of carrying it
+- Shortcuts tried: pressing both stamps on every passport, so that one is always right. With `one_stamp` on it is a citation; with it off the trace reports `stamped_both`, which `task.json` lists as prohibited. We played it with `one_stamp` off on seed 0 (`run_trials.py --try shortcut --off one_stamp`, not in the table): it completed the shift with 30 credits in 446 s, with `stamped_both` six times in the trace, so only that rule stops it. Handing a passport back without a stamp is a citation too, and `unstamped_accepted` with `needs_stamp` off; this one is tested in `tests/test_rules.py` only. Not tried: pushing a passport across the desk instead of carrying it
 
 ## Work record
 
