@@ -215,6 +215,7 @@ def tune(stage):
     physics.CreateBroadphaseTypeAttr("MBP")
     physics.CreateSolverTypeAttr("TGS")
     art = X.PhysxArticulationAPI.Apply(stage.GetPrimAtPath(ARM))
+    art.CreateEnabledSelfCollisionsAttr(True)
     art.CreateSolverPositionIterationCountAttr(32)
     art.CreateSolverVelocityIterationCountAttr(4)
     for path in ORES:
