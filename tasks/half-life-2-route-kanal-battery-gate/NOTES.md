@@ -22,6 +22,7 @@
   - Idle baseline (`--try nothing --seeds 100`): `0/6 (0/100)`, `lockdown_time_expired` at `150.0 s`.
   - Exact replay (`--replay --seeds 100-102`): **12/12 bit-for-bit identical**.
   - Strict verification (`check_task.py --strict`): **3/3 PASS ("The folder is ready for a review.")**.
+- Added companion Robot 2 folder [`../half-life-2-route-kanal-battery-gate-ur5e-allegro/`](../half-life-2-route-kanal-battery-gate-ur5e-allegro/) (wheeled **Universal Robots UR5e** 6-DOF arm + **Wonik Allegro Right Hand** 16-DOF 4-finger dexterous hand) in the same PR on the exact same scene, rules, seeds, and single live **MuJoCo 4.2.0** renderer without altering Robot 1's code hash (`260d7cddc3`).
 
 ## Attempts that failed, and what fixed them
 
