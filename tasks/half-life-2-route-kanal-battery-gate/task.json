@@ -1,0 +1,27 @@
+{
+  "id": "half-life-2-route-kanal-battery-gate",
+  "game": "Half-Life 2",
+  "part": "Route Kanal weighted cinderblock counterweight seesaw, twin Combine energy battery forcefield sockets, patrolling Combine Manhack corridor, hinged canal sluice valve lever, and rusted bulkhead gate extraction",
+  "ability": "Understanding mechanisms",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115],
+  "plans": {
+    "win": "win",
+    "lose": "lose",
+    "shortcut": "shortcut"
+  },
+  "tested_rule": "manhack_hazard_enforcement",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "forcefield_bypass_attempt",
+    "arm_seesaw_nudge_attempt",
+    "object_thrown",
+    "object_shoved_on_floor"
+  ],
+  "on_github": {
+    "python": "3.12",
+    "setup": ["pip install --no-cache-dir -r env/requirements.txt"]
+  }
+}
