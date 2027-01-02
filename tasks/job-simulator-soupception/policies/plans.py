@@ -86,6 +86,10 @@ def cook(robot, early=False, hover=False, extra=True):
     if extra:
         robot.pick(robot.loose[2])
         robot.place(LEFT, 0.047 + FLOOR)
+    else:
+        # Route the open fingers inboard of the tall spout before crossing to the plate.
+        robot.move((0.39, -0.16, 0.19), 1.15, "clear the spout")
+        robot.move((0.39, 0.16, 0.19), 1.30, "cross above the counter")
     robot.pick(robot.plate, 0.049)
     if hover:
         robot.place(RIGHT, 0.047 + FLOOR + 0.075, release=False)
