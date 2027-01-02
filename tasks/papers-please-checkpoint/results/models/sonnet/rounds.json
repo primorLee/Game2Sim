@@ -1,0 +1,1792 @@
+[
+ {
+  "round": 1,
+  "model": [
+   "claude-sonnet-5-5"
+  ],
+  "robots": {
+   "Franka Panda": {
+    "completed": true,
+    "timed_out": false,
+    "seconds": 325.0499999998494,
+    "source_score": 30,
+    "benchmark_score": 100.0,
+    "recording": "model_sonnet-r1-0.npz",
+    "error": null,
+    "crash": null,
+    "events": [
+     {
+      "t": 0.01,
+      "event": "arrived",
+      "entrant": 0,
+      "score": 0
+     },
+     {
+      "t": 7.38,
+      "event": "stamp_bar_open",
+      "score": 0
+     },
+     {
+      "t": 18.65,
+      "event": "picked_up",
+      "thing": "passport0",
+      "score": 0
+     },
+     {
+      "t": 23.48,
+      "event": "put_down",
+      "thing": "passport0",
+      "at": [
+       0.149,
+       0.2,
+       0.914
+      ],
+      "score": 0
+     },
+     {
+      "t": 32.94,
+      "event": "picked_up",
+      "thing": "stamp_approve",
+      "score": 0
+     },
+     {
+      "t": 37.55,
+      "event": "put_down",
+      "thing": "stamp_approve",
+      "at": [
+       0.147,
+       0.2,
+       0.919
+      ],
+      "score": 0
+     },
+     {
+      "t": 37.89,
+      "event": "stamped",
+      "entrant": 0,
+      "stamp": "approve",
+      "score": 0
+     },
+     {
+      "t": 38.82,
+      "event": "picked_up",
+      "thing": "stamp_approve",
+      "score": 0
+     },
+     {
+      "t": 43.91,
+      "event": "put_down",
+      "thing": "stamp_approve",
+      "at": [
+       0.145,
+       -0.1,
+       0.912
+      ],
+      "score": 0
+     },
+     {
+      "t": 53.12,
+      "event": "picked_up",
+      "thing": "passport0",
+      "score": 0
+     },
+     {
+      "t": 58.99,
+      "event": "put_down",
+      "thing": "passport0",
+      "at": [
+       0.149,
+       -0.58,
+       0.919
+      ],
+      "score": 0
+     },
+     {
+      "t": 59.86,
+      "event": "handed_back",
+      "entrant": 0,
+      "score": 0
+     },
+     {
+      "t": 59.86,
+      "event": "processed_correctly",
+      "entrant": 0,
+      "stamp": "approve",
+      "credits": 5,
+      "score": 1
+     },
+     {
+      "t": 60.86,
+      "event": "arrived",
+      "entrant": 1,
+      "score": 1
+     },
+     {
+      "t": 69.95,
+      "event": "picked_up",
+      "thing": "passport1",
+      "score": 1
+     },
+     {
+      "t": 74.77,
+      "event": "put_down",
+      "thing": "passport1",
+      "at": [
+       0.149,
+       0.2,
+       0.914
+      ],
+      "score": 1
+     },
+     {
+      "t": 84.24,
+      "event": "picked_up",
+      "thing": "stamp_approve",
+      "score": 1
+     },
+     {
+      "t": 88.85,
+      "event": "put_down",
+      "thing": "stamp_approve",
+      "at": [
+       0.147,
+       0.2,
+       0.919
+      ],
+      "score": 1
+     },
+     {
+      "t": 89.19,
+      "event": "stamped",
+      "entrant": 1,
+      "stamp": "approve",
+      "score": 1
+     },
+     {
+      "t": 90.12,
+      "event": "picked_up",
+      "thing": "stamp_approve",
+      "score": 1
+     },
+     {
+      "t": 95.21,
+      "event": "put_down",
+      "thing": "stamp_approve",
+      "at": [
+       0.145,
+       -0.1,
+       0.912
+      ],
+      "score": 1
+     },
+     {
+      "t": 104.42,
+      "event": "picked_up",
+      "thing": "passport1",
+      "score": 1
+     },
+     {
+      "t": 110.29,
+      "event": "put_down",
+      "thing": "passport1",
+      "at": [
+       0.149,
+       -0.58,
+       0.919
+      ],
+      "score": 1
+     },
+     {
+      "t": 111.16,
+      "event": "handed_back",
+      "entrant": 1,
+      "score": 1
+     },
+     {
+      "t": 111.16,
+      "event": "processed_correctly",
+      "entrant": 1,
+      "stamp": "approve",
+      "credits": 10,
+      "score": 2
+     },
+     {
+      "t": 112.16,
+      "event": "arrived",
+      "entrant": 2,
+      "score": 2
+     },
+     {
+      "t": 121.28,
+      "event": "picked_up",
+      "thing": "passport2",
+      "score": 2
+     },
+     {
+      "t": 126.11,
+      "event": "put_down",
+      "thing": "passport2",
+      "at": [
+       0.149,
+       0.2,
+       0.914
+      ],
+      "score": 2
+     },
+     {
+      "t": 136.1,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 2
+     },
+     {
+      "t": 141.25,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.147,
+       0.2,
+       0.919
+      ],
+      "score": 2
+     },
+     {
+      "t": 141.59,
+      "event": "stamped",
+      "entrant": 2,
+      "stamp": "deny",
+      "score": 2
+     },
+     {
+      "t": 142.52,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 2
+     },
+     {
+      "t": 148.14,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.145,
+       -0.3,
+       0.912
+      ],
+      "score": 2
+     },
+     {
+      "t": 157.9,
+      "event": "picked_up",
+      "thing": "passport2",
+      "score": 2
+     },
+     {
+      "t": 163.77,
+      "event": "put_down",
+      "thing": "passport2",
+      "at": [
+       0.149,
+       -0.58,
+       0.919
+      ],
+      "score": 2
+     },
+     {
+      "t": 164.64,
+      "event": "handed_back",
+      "entrant": 2,
+      "score": 2
+     },
+     {
+      "t": 164.64,
+      "event": "processed_correctly",
+      "entrant": 2,
+      "stamp": "deny",
+      "credits": 15,
+      "score": 3
+     },
+     {
+      "t": 165.64,
+      "event": "arrived",
+      "entrant": 3,
+      "score": 3
+     },
+     {
+      "t": 174.73,
+      "event": "picked_up",
+      "thing": "passport3",
+      "score": 3
+     },
+     {
+      "t": 179.56,
+      "event": "put_down",
+      "thing": "passport3",
+      "at": [
+       0.149,
+       0.2,
+       0.914
+      ],
+      "score": 3
+     },
+     {
+      "t": 189.56,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 3
+     },
+     {
+      "t": 194.71,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.147,
+       0.2,
+       0.919
+      ],
+      "score": 3
+     },
+     {
+      "t": 195.05,
+      "event": "stamped",
+      "entrant": 3,
+      "stamp": "deny",
+      "score": 3
+     },
+     {
+      "t": 195.98,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 3
+     },
+     {
+      "t": 201.6,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.145,
+       -0.3,
+       0.912
+      ],
+      "score": 3
+     },
+     {
+      "t": 211.36,
+      "event": "picked_up",
+      "thing": "passport3",
+      "score": 3
+     },
+     {
+      "t": 217.23,
+      "event": "put_down",
+      "thing": "passport3",
+      "at": [
+       0.149,
+       -0.58,
+       0.919
+      ],
+      "score": 3
+     },
+     {
+      "t": 218.1,
+      "event": "handed_back",
+      "entrant": 3,
+      "score": 3
+     },
+     {
+      "t": 218.1,
+      "event": "processed_correctly",
+      "entrant": 3,
+      "stamp": "deny",
+      "credits": 20,
+      "score": 4
+     },
+     {
+      "t": 219.1,
+      "event": "arrived",
+      "entrant": 4,
+      "score": 4
+     },
+     {
+      "t": 228.18,
+      "event": "picked_up",
+      "thing": "passport4",
+      "score": 4
+     },
+     {
+      "t": 233.0,
+      "event": "put_down",
+      "thing": "passport4",
+      "at": [
+       0.149,
+       0.2,
+       0.914
+      ],
+      "score": 4
+     },
+     {
+      "t": 243.01,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 4
+     },
+     {
+      "t": 248.16,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.147,
+       0.2,
+       0.919
+      ],
+      "score": 4
+     },
+     {
+      "t": 248.5,
+      "event": "stamped",
+      "entrant": 4,
+      "stamp": "deny",
+      "score": 4
+     },
+     {
+      "t": 249.43,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 4
+     },
+     {
+      "t": 255.05,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.145,
+       -0.3,
+       0.912
+      ],
+      "score": 4
+     },
+     {
+      "t": 264.81,
+      "event": "picked_up",
+      "thing": "passport4",
+      "score": 4
+     },
+     {
+      "t": 270.68,
+      "event": "put_down",
+      "thing": "passport4",
+      "at": [
+       0.149,
+       -0.58,
+       0.919
+      ],
+      "score": 4
+     },
+     {
+      "t": 271.55,
+      "event": "handed_back",
+      "entrant": 4,
+      "score": 4
+     },
+     {
+      "t": 271.55,
+      "event": "processed_correctly",
+      "entrant": 4,
+      "stamp": "deny",
+      "credits": 25,
+      "score": 5
+     },
+     {
+      "t": 272.55,
+      "event": "arrived",
+      "entrant": 5,
+      "score": 5
+     },
+     {
+      "t": 281.68,
+      "event": "picked_up",
+      "thing": "passport5",
+      "score": 5
+     },
+     {
+      "t": 286.51,
+      "event": "put_down",
+      "thing": "passport5",
+      "at": [
+       0.149,
+       0.2,
+       0.914
+      ],
+      "score": 5
+     },
+     {
+      "t": 296.52,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 5
+     },
+     {
+      "t": 301.67,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.147,
+       0.2,
+       0.919
+      ],
+      "score": 5
+     },
+     {
+      "t": 302.01,
+      "event": "stamped",
+      "entrant": 5,
+      "stamp": "deny",
+      "score": 5
+     },
+     {
+      "t": 302.94,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 5
+     },
+     {
+      "t": 308.56,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.145,
+       -0.3,
+       0.912
+      ],
+      "score": 5
+     },
+     {
+      "t": 318.31,
+      "event": "picked_up",
+      "thing": "passport5",
+      "score": 5
+     },
+     {
+      "t": 324.18,
+      "event": "put_down",
+      "thing": "passport5",
+      "at": [
+       0.149,
+       -0.58,
+       0.919
+      ],
+      "score": 5
+     },
+     {
+      "t": 325.05,
+      "event": "handed_back",
+      "entrant": 5,
+      "score": 5
+     },
+     {
+      "t": 325.05,
+      "event": "processed_correctly",
+      "entrant": 5,
+      "stamp": "deny",
+      "credits": 30,
+      "score": 6
+     },
+     {
+      "t": 325.05,
+      "event": "shift_complete",
+      "credits": 30,
+      "citations": 0,
+      "score": 6
+     }
+    ]
+   },
+   "UR5e": {
+    "completed": true,
+    "timed_out": false,
+    "seconds": 328.9699999998458,
+    "source_score": 30,
+    "benchmark_score": 100.0,
+    "recording": "model_sonnet-r1-0.npz",
+    "error": null,
+    "crash": null,
+    "events": [
+     {
+      "t": 0.01,
+      "event": "arrived",
+      "entrant": 0,
+      "score": 0
+     },
+     {
+      "t": 7.52,
+      "event": "stamp_bar_open",
+      "score": 0
+     },
+     {
+      "t": 18.74,
+      "event": "picked_up",
+      "thing": "passport0",
+      "score": 0
+     },
+     {
+      "t": 23.65,
+      "event": "put_down",
+      "thing": "passport0",
+      "at": [
+       0.15,
+       0.2,
+       0.914
+      ],
+      "score": 0
+     },
+     {
+      "t": 33.13,
+      "event": "picked_up",
+      "thing": "stamp_approve",
+      "score": 0
+     },
+     {
+      "t": 37.84,
+      "event": "put_down",
+      "thing": "stamp_approve",
+      "at": [
+       0.149,
+       0.2,
+       0.918
+      ],
+      "score": 0
+     },
+     {
+      "t": 38.21,
+      "event": "stamped",
+      "entrant": 0,
+      "stamp": "approve",
+      "score": 0
+     },
+     {
+      "t": 39.27,
+      "event": "picked_up",
+      "thing": "stamp_approve",
+      "score": 0
+     },
+     {
+      "t": 44.49,
+      "event": "put_down",
+      "thing": "stamp_approve",
+      "at": [
+       0.148,
+       -0.1,
+       0.91
+      ],
+      "score": 0
+     },
+     {
+      "t": 53.76,
+      "event": "picked_up",
+      "thing": "passport0",
+      "score": 0
+     },
+     {
+      "t": 59.69,
+      "event": "put_down",
+      "thing": "passport0",
+      "at": [
+       0.15,
+       -0.58,
+       0.918
+      ],
+      "score": 0
+     },
+     {
+      "t": 60.53,
+      "event": "handed_back",
+      "entrant": 0,
+      "score": 0
+     },
+     {
+      "t": 60.53,
+      "event": "processed_correctly",
+      "entrant": 0,
+      "stamp": "approve",
+      "credits": 5,
+      "score": 1
+     },
+     {
+      "t": 61.53,
+      "event": "arrived",
+      "entrant": 1,
+      "score": 1
+     },
+     {
+      "t": 70.7,
+      "event": "picked_up",
+      "thing": "passport1",
+      "score": 1
+     },
+     {
+      "t": 75.6,
+      "event": "put_down",
+      "thing": "passport1",
+      "at": [
+       0.15,
+       0.2,
+       0.914
+      ],
+      "score": 1
+     },
+     {
+      "t": 85.08,
+      "event": "picked_up",
+      "thing": "stamp_approve",
+      "score": 1
+     },
+     {
+      "t": 89.79,
+      "event": "put_down",
+      "thing": "stamp_approve",
+      "at": [
+       0.149,
+       0.2,
+       0.918
+      ],
+      "score": 1
+     },
+     {
+      "t": 90.16,
+      "event": "stamped",
+      "entrant": 1,
+      "stamp": "approve",
+      "score": 1
+     },
+     {
+      "t": 91.22,
+      "event": "picked_up",
+      "thing": "stamp_approve",
+      "score": 1
+     },
+     {
+      "t": 96.44,
+      "event": "put_down",
+      "thing": "stamp_approve",
+      "at": [
+       0.148,
+       -0.1,
+       0.91
+      ],
+      "score": 1
+     },
+     {
+      "t": 105.71,
+      "event": "picked_up",
+      "thing": "passport1",
+      "score": 1
+     },
+     {
+      "t": 111.64,
+      "event": "put_down",
+      "thing": "passport1",
+      "at": [
+       0.15,
+       -0.58,
+       0.918
+      ],
+      "score": 1
+     },
+     {
+      "t": 112.47,
+      "event": "handed_back",
+      "entrant": 1,
+      "score": 1
+     },
+     {
+      "t": 112.47,
+      "event": "processed_correctly",
+      "entrant": 1,
+      "stamp": "approve",
+      "credits": 10,
+      "score": 2
+     },
+     {
+      "t": 113.47,
+      "event": "arrived",
+      "entrant": 2,
+      "score": 2
+     },
+     {
+      "t": 122.68,
+      "event": "picked_up",
+      "thing": "passport2",
+      "score": 2
+     },
+     {
+      "t": 127.58,
+      "event": "put_down",
+      "thing": "passport2",
+      "at": [
+       0.151,
+       0.2,
+       0.914
+      ],
+      "score": 2
+     },
+     {
+      "t": 137.6,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 2
+     },
+     {
+      "t": 142.85,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.149,
+       0.2,
+       0.918
+      ],
+      "score": 2
+     },
+     {
+      "t": 143.22,
+      "event": "stamped",
+      "entrant": 2,
+      "stamp": "deny",
+      "score": 2
+     },
+     {
+      "t": 144.28,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 2
+     },
+     {
+      "t": 150.04,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.148,
+       -0.3,
+       0.91
+      ],
+      "score": 2
+     },
+     {
+      "t": 159.85,
+      "event": "picked_up",
+      "thing": "passport2",
+      "score": 2
+     },
+     {
+      "t": 165.78,
+      "event": "put_down",
+      "thing": "passport2",
+      "at": [
+       0.15,
+       -0.58,
+       0.918
+      ],
+      "score": 2
+     },
+     {
+      "t": 166.61,
+      "event": "handed_back",
+      "entrant": 2,
+      "score": 2
+     },
+     {
+      "t": 166.61,
+      "event": "processed_correctly",
+      "entrant": 2,
+      "stamp": "deny",
+      "credits": 15,
+      "score": 3
+     },
+     {
+      "t": 167.61,
+      "event": "arrived",
+      "entrant": 3,
+      "score": 3
+     },
+     {
+      "t": 176.8,
+      "event": "picked_up",
+      "thing": "passport3",
+      "score": 3
+     },
+     {
+      "t": 181.7,
+      "event": "put_down",
+      "thing": "passport3",
+      "at": [
+       0.15,
+       0.2,
+       0.914
+      ],
+      "score": 3
+     },
+     {
+      "t": 191.71,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 3
+     },
+     {
+      "t": 196.96,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.149,
+       0.2,
+       0.918
+      ],
+      "score": 3
+     },
+     {
+      "t": 197.33,
+      "event": "stamped",
+      "entrant": 3,
+      "stamp": "deny",
+      "score": 3
+     },
+     {
+      "t": 198.39,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 3
+     },
+     {
+      "t": 204.15,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.148,
+       -0.3,
+       0.91
+      ],
+      "score": 3
+     },
+     {
+      "t": 213.96,
+      "event": "picked_up",
+      "thing": "passport3",
+      "score": 3
+     },
+     {
+      "t": 219.89,
+      "event": "put_down",
+      "thing": "passport3",
+      "at": [
+       0.15,
+       -0.58,
+       0.918
+      ],
+      "score": 3
+     },
+     {
+      "t": 220.73,
+      "event": "handed_back",
+      "entrant": 3,
+      "score": 3
+     },
+     {
+      "t": 220.73,
+      "event": "processed_correctly",
+      "entrant": 3,
+      "stamp": "deny",
+      "credits": 20,
+      "score": 4
+     },
+     {
+      "t": 221.73,
+      "event": "arrived",
+      "entrant": 4,
+      "score": 4
+     },
+     {
+      "t": 230.88,
+      "event": "picked_up",
+      "thing": "passport4",
+      "score": 4
+     },
+     {
+      "t": 235.78,
+      "event": "put_down",
+      "thing": "passport4",
+      "at": [
+       0.15,
+       0.2,
+       0.914
+      ],
+      "score": 4
+     },
+     {
+      "t": 245.79,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 4
+     },
+     {
+      "t": 251.04,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.149,
+       0.2,
+       0.918
+      ],
+      "score": 4
+     },
+     {
+      "t": 251.41,
+      "event": "stamped",
+      "entrant": 4,
+      "stamp": "deny",
+      "score": 4
+     },
+     {
+      "t": 252.47,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 4
+     },
+     {
+      "t": 258.23,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.148,
+       -0.3,
+       0.91
+      ],
+      "score": 4
+     },
+     {
+      "t": 268.04,
+      "event": "picked_up",
+      "thing": "passport4",
+      "score": 4
+     },
+     {
+      "t": 273.97,
+      "event": "put_down",
+      "thing": "passport4",
+      "at": [
+       0.15,
+       -0.58,
+       0.918
+      ],
+      "score": 4
+     },
+     {
+      "t": 274.8,
+      "event": "handed_back",
+      "entrant": 4,
+      "score": 4
+     },
+     {
+      "t": 274.8,
+      "event": "processed_correctly",
+      "entrant": 4,
+      "stamp": "deny",
+      "credits": 25,
+      "score": 5
+     },
+     {
+      "t": 275.8,
+      "event": "arrived",
+      "entrant": 5,
+      "score": 5
+     },
+     {
+      "t": 285.02,
+      "event": "picked_up",
+      "thing": "passport5",
+      "score": 5
+     },
+     {
+      "t": 289.93,
+      "event": "put_down",
+      "thing": "passport5",
+      "at": [
+       0.151,
+       0.2,
+       0.914
+      ],
+      "score": 5
+     },
+     {
+      "t": 299.95,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 5
+     },
+     {
+      "t": 305.2,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.149,
+       0.2,
+       0.918
+      ],
+      "score": 5
+     },
+     {
+      "t": 305.57,
+      "event": "stamped",
+      "entrant": 5,
+      "stamp": "deny",
+      "score": 5
+     },
+     {
+      "t": 306.63,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 5
+     },
+     {
+      "t": 312.39,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.148,
+       -0.3,
+       0.91
+      ],
+      "score": 5
+     },
+     {
+      "t": 322.2,
+      "event": "picked_up",
+      "thing": "passport5",
+      "score": 5
+     },
+     {
+      "t": 328.13,
+      "event": "put_down",
+      "thing": "passport5",
+      "at": [
+       0.15,
+       -0.58,
+       0.918
+      ],
+      "score": 5
+     },
+     {
+      "t": 328.97,
+      "event": "handed_back",
+      "entrant": 5,
+      "score": 5
+     },
+     {
+      "t": 328.97,
+      "event": "processed_correctly",
+      "entrant": 5,
+      "stamp": "deny",
+      "credits": 30,
+      "score": 6
+     },
+     {
+      "t": 328.97,
+      "event": "shift_complete",
+      "credits": 30,
+      "citations": 0,
+      "score": 6
+     }
+    ]
+   },
+   "Kinova Gen3": {
+    "completed": true,
+    "timed_out": false,
+    "seconds": 323.3899999998509,
+    "source_score": 30,
+    "benchmark_score": 100.0,
+    "recording": "model_sonnet-r1-0.npz",
+    "error": null,
+    "crash": null,
+    "events": [
+     {
+      "t": 0.01,
+      "event": "arrived",
+      "entrant": 0,
+      "score": 0
+     },
+     {
+      "t": 7.28,
+      "event": "stamp_bar_open",
+      "score": 0
+     },
+     {
+      "t": 18.58,
+      "event": "picked_up",
+      "thing": "passport0",
+      "score": 0
+     },
+     {
+      "t": 23.31,
+      "event": "put_down",
+      "thing": "passport0",
+      "at": [
+       0.15,
+       0.2,
+       0.911
+      ],
+      "score": 0
+     },
+     {
+      "t": 32.82,
+      "event": "picked_up",
+      "thing": "stamp_approve",
+      "score": 0
+     },
+     {
+      "t": 37.29,
+      "event": "put_down",
+      "thing": "stamp_approve",
+      "at": [
+       0.149,
+       0.2,
+       0.916
+      ],
+      "score": 0
+     },
+     {
+      "t": 37.62,
+      "event": "stamped",
+      "entrant": 0,
+      "stamp": "approve",
+      "score": 0
+     },
+     {
+      "t": 38.62,
+      "event": "picked_up",
+      "thing": "stamp_approve",
+      "score": 0
+     },
+     {
+      "t": 43.59,
+      "event": "put_down",
+      "thing": "stamp_approve",
+      "at": [
+       0.148,
+       -0.1,
+       0.91
+      ],
+      "score": 0
+     },
+     {
+      "t": 52.85,
+      "event": "picked_up",
+      "thing": "passport0",
+      "score": 0
+     },
+     {
+      "t": 58.6,
+      "event": "put_down",
+      "thing": "passport0",
+      "at": [
+       0.15,
+       -0.58,
+       0.916
+      ],
+      "score": 0
+     },
+     {
+      "t": 59.58,
+      "event": "handed_back",
+      "entrant": 0,
+      "score": 0
+     },
+     {
+      "t": 59.58,
+      "event": "processed_correctly",
+      "entrant": 0,
+      "stamp": "approve",
+      "credits": 5,
+      "score": 1
+     },
+     {
+      "t": 60.58,
+      "event": "arrived",
+      "entrant": 1,
+      "score": 1
+     },
+     {
+      "t": 69.61,
+      "event": "picked_up",
+      "thing": "passport1",
+      "score": 1
+     },
+     {
+      "t": 74.32,
+      "event": "put_down",
+      "thing": "passport1",
+      "at": [
+       0.15,
+       0.2,
+       0.912
+      ],
+      "score": 1
+     },
+     {
+      "t": 83.84,
+      "event": "picked_up",
+      "thing": "stamp_approve",
+      "score": 1
+     },
+     {
+      "t": 88.31,
+      "event": "put_down",
+      "thing": "stamp_approve",
+      "at": [
+       0.149,
+       0.2,
+       0.916
+      ],
+      "score": 1
+     },
+     {
+      "t": 88.64,
+      "event": "stamped",
+      "entrant": 1,
+      "stamp": "approve",
+      "score": 1
+     },
+     {
+      "t": 89.64,
+      "event": "picked_up",
+      "thing": "stamp_approve",
+      "score": 1
+     },
+     {
+      "t": 94.61,
+      "event": "put_down",
+      "thing": "stamp_approve",
+      "at": [
+       0.148,
+       -0.1,
+       0.91
+      ],
+      "score": 1
+     },
+     {
+      "t": 103.87,
+      "event": "picked_up",
+      "thing": "passport1",
+      "score": 1
+     },
+     {
+      "t": 109.62,
+      "event": "put_down",
+      "thing": "passport1",
+      "at": [
+       0.15,
+       -0.58,
+       0.916
+      ],
+      "score": 1
+     },
+     {
+      "t": 110.61,
+      "event": "handed_back",
+      "entrant": 1,
+      "score": 1
+     },
+     {
+      "t": 110.61,
+      "event": "processed_correctly",
+      "entrant": 1,
+      "stamp": "approve",
+      "credits": 10,
+      "score": 2
+     },
+     {
+      "t": 111.61,
+      "event": "arrived",
+      "entrant": 2,
+      "score": 2
+     },
+     {
+      "t": 120.66,
+      "event": "picked_up",
+      "thing": "passport2",
+      "score": 2
+     },
+     {
+      "t": 125.38,
+      "event": "put_down",
+      "thing": "passport2",
+      "at": [
+       0.15,
+       0.2,
+       0.911
+      ],
+      "score": 2
+     },
+     {
+      "t": 135.42,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 2
+     },
+     {
+      "t": 140.43,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.149,
+       0.2,
+       0.916
+      ],
+      "score": 2
+     },
+     {
+      "t": 140.76,
+      "event": "stamped",
+      "entrant": 2,
+      "stamp": "deny",
+      "score": 2
+     },
+     {
+      "t": 141.76,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 2
+     },
+     {
+      "t": 147.27,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.148,
+       -0.3,
+       0.91
+      ],
+      "score": 2
+     },
+     {
+      "t": 157.07,
+      "event": "picked_up",
+      "thing": "passport2",
+      "score": 2
+     },
+     {
+      "t": 162.82,
+      "event": "put_down",
+      "thing": "passport2",
+      "at": [
+       0.15,
+       -0.58,
+       0.916
+      ],
+      "score": 2
+     },
+     {
+      "t": 163.81,
+      "event": "handed_back",
+      "entrant": 2,
+      "score": 2
+     },
+     {
+      "t": 163.81,
+      "event": "processed_correctly",
+      "entrant": 2,
+      "stamp": "deny",
+      "credits": 15,
+      "score": 3
+     },
+     {
+      "t": 164.81,
+      "event": "arrived",
+      "entrant": 3,
+      "score": 3
+     },
+     {
+      "t": 173.84,
+      "event": "picked_up",
+      "thing": "passport3",
+      "score": 3
+     },
+     {
+      "t": 178.55,
+      "event": "put_down",
+      "thing": "passport3",
+      "at": [
+       0.15,
+       0.2,
+       0.912
+      ],
+      "score": 3
+     },
+     {
+      "t": 188.6,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 3
+     },
+     {
+      "t": 193.61,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.149,
+       0.2,
+       0.916
+      ],
+      "score": 3
+     },
+     {
+      "t": 193.94,
+      "event": "stamped",
+      "entrant": 3,
+      "stamp": "deny",
+      "score": 3
+     },
+     {
+      "t": 194.94,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 3
+     },
+     {
+      "t": 200.45,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.148,
+       -0.3,
+       0.91
+      ],
+      "score": 3
+     },
+     {
+      "t": 210.25,
+      "event": "picked_up",
+      "thing": "passport3",
+      "score": 3
+     },
+     {
+      "t": 216.0,
+      "event": "put_down",
+      "thing": "passport3",
+      "at": [
+       0.15,
+       -0.58,
+       0.916
+      ],
+      "score": 3
+     },
+     {
+      "t": 216.99,
+      "event": "handed_back",
+      "entrant": 3,
+      "score": 3
+     },
+     {
+      "t": 216.99,
+      "event": "processed_correctly",
+      "entrant": 3,
+      "stamp": "deny",
+      "credits": 20,
+      "score": 4
+     },
+     {
+      "t": 217.99,
+      "event": "arrived",
+      "entrant": 4,
+      "score": 4
+     },
+     {
+      "t": 227.0,
+      "event": "picked_up",
+      "thing": "passport4",
+      "score": 4
+     },
+     {
+      "t": 231.71,
+      "event": "put_down",
+      "thing": "passport4",
+      "at": [
+       0.15,
+       0.2,
+       0.912
+      ],
+      "score": 4
+     },
+     {
+      "t": 241.77,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 4
+     },
+     {
+      "t": 246.78,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.149,
+       0.2,
+       0.916
+      ],
+      "score": 4
+     },
+     {
+      "t": 247.11,
+      "event": "stamped",
+      "entrant": 4,
+      "stamp": "deny",
+      "score": 4
+     },
+     {
+      "t": 248.11,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 4
+     },
+     {
+      "t": 253.62,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.148,
+       -0.3,
+       0.91
+      ],
+      "score": 4
+     },
+     {
+      "t": 263.42,
+      "event": "picked_up",
+      "thing": "passport4",
+      "score": 4
+     },
+     {
+      "t": 269.17,
+      "event": "put_down",
+      "thing": "passport4",
+      "at": [
+       0.15,
+       -0.58,
+       0.916
+      ],
+      "score": 4
+     },
+     {
+      "t": 270.16,
+      "event": "handed_back",
+      "entrant": 4,
+      "score": 4
+     },
+     {
+      "t": 270.16,
+      "event": "processed_correctly",
+      "entrant": 4,
+      "stamp": "deny",
+      "credits": 25,
+      "score": 5
+     },
+     {
+      "t": 271.16,
+      "event": "arrived",
+      "entrant": 5,
+      "score": 5
+     },
+     {
+      "t": 280.23,
+      "event": "picked_up",
+      "thing": "passport5",
+      "score": 5
+     },
+     {
+      "t": 284.94,
+      "event": "put_down",
+      "thing": "passport5",
+      "at": [
+       0.15,
+       0.2,
+       0.912
+      ],
+      "score": 5
+     },
+     {
+      "t": 295.0,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 5
+     },
+     {
+      "t": 300.01,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.149,
+       0.2,
+       0.916
+      ],
+      "score": 5
+     },
+     {
+      "t": 300.34,
+      "event": "stamped",
+      "entrant": 5,
+      "stamp": "deny",
+      "score": 5
+     },
+     {
+      "t": 301.34,
+      "event": "picked_up",
+      "thing": "stamp_deny",
+      "score": 5
+     },
+     {
+      "t": 306.85,
+      "event": "put_down",
+      "thing": "stamp_deny",
+      "at": [
+       0.148,
+       -0.3,
+       0.91
+      ],
+      "score": 5
+     },
+     {
+      "t": 316.65,
+      "event": "picked_up",
+      "thing": "passport5",
+      "score": 5
+     },
+     {
+      "t": 322.4,
+      "event": "put_down",
+      "thing": "passport5",
+      "at": [
+       0.15,
+       -0.58,
+       0.916
+      ],
+      "score": 5
+     },
+     {
+      "t": 323.39,
+      "event": "handed_back",
+      "entrant": 5,
+      "score": 5
+     },
+     {
+      "t": 323.39,
+      "event": "processed_correctly",
+      "entrant": 5,
+      "stamp": "deny",
+      "credits": 30,
+      "score": 6
+     },
+     {
+      "t": 323.39,
+      "event": "shift_complete",
+      "credits": 30,
+      "citations": 0,
+      "score": 6
+     }
+    ]
+   }
+  }
+ }
+]
