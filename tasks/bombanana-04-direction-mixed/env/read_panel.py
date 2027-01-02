@@ -103,6 +103,42 @@ def _panel_shift(rgb):
     return int(3*np.clip(round((180.-centre)/(0.73*3)), -36,36))
 
 
+def _bezel_shift(rgb):
+    """Match only the far right of the rigid bezel, outside any clue region.
+
+    When the insert changes and the hand obscures the progress lamps, this
+    edge remains visible. Calibrated head pose, 0.90 image px/mm near that
+    edge. A new approach and a new color reading are still required.
+    """
+    from pathlib import Path
+    from PIL import Image
+
+    with Image.open(Path(__file__).parent/"decor/bezel.png") as tile:
+        ref = np.asarray(tile, dtype=float).mean(axis=2)
+    target = rgb[202:293,300:471].astype(float).mean(axis=2)
+    grad = np.clip(np.diff(target,axis=1),-42,42)
+    pattern = np.clip(np.diff(ref,axis=1),-42,42)
+    windows = np.lib.stride_tricks.sliding_window_view(grad,pattern.shape)
+    # Evaluate gradient correlation in strips so a lost exposure cannot
+    # allocate an entire image pyramid.
+    scores=[]
+    energy=(pattern*pattern).sum()
+    for strip in windows:
+        norms=np.einsum('ijk,ijk->i',strip,strip)
+        dots=np.einsum('ijk,jk->i',strip,pattern)
+        scores.append(dots/np.sqrt(norms*energy+1.))
+    score=np.asarray(scores)
+    iy,ix=np.unravel_index(score.argmax(),score.shape)
+    if score[iy,ix]<.50 or ix in (0,score.shape[1]-1):
+        return None
+    return int(3*np.clip(round((95-int(ix))/(.9*3)), -36, 36))
+
+
+def _coarse(rgb):
+    shift=_panel_shift(rgb)
+    return _bezel_shift(rgb) if shift is None else shift
+
+
 def bearing(rgb):
     """Estimate transverse misalignment in mm from the lamp in the head image.
 
@@ -118,11 +154,11 @@ def bearing(rgb):
     # Ignore isolated saturated reflections on the bezel and case rim.
     occupied = np.flatnonzero(mask.sum(axis=0) >= 5)
     if not len(occupied):
-        return _panel_shift(rgb)
+        return _coarse(rgb)
     runs = np.split(occupied, np.flatnonzero(np.diff(occupied) > 1) + 1)
     good = [r for r in runs if 11 <= len(r) <= 24 and r[0] and r[-1]+1 < roi.shape[1]]
     if not good:
-        return _panel_shift(rgb)
+        return _coarse(rgb)
     offset = 329.0 - (278.0 + np.median(good[-1]))
     return int(3 * np.clip(round(offset / (0.72 * 3)), -20, 20))
 

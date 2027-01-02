@@ -67,3 +67,13 @@ class PanelReference(unittest.TestCase):
         self.assertEqual(bearing(image), 75)
         image[240:250] = 0
         self.assertIsNone(bearing(image))
+
+    def test_rim_can_be_found_if_only_the_rim_is_visible(self):
+        import numpy as np
+        from pathlib import Path
+        from PIL import Image
+        from env.read_panel import bearing
+        image = np.zeros((480,480,3),np.uint8)
+        with Image.open(Path(__file__).parents[1]/"env/decor/bezel.png") as tile:
+            image[213:282,332:378] = np.asarray(tile)
+        self.assertLessEqual(abs(bearing(image) - 70), 2)
