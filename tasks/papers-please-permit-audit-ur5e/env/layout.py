@@ -7,10 +7,10 @@ Units are meters and radians.
 import math
 import random
 
-from env.papers import LINE, PASSPORT_FLAWS, TODAY, test_of, travellers_of
+from env.papers import DECIDE, HOME, LINE, PASSPORT_FLAWS, TODAY, test_of, travellers_of
 from env.rules import NEEDED, NUMBERS, penalty
 
-VERSION = 3  # raise it when an old seed gives another layout than before
+VERSION = 4  # raise it when an old seed gives another layout than before
 
 PASSPORT = (0.034, 0.060, 0.004)  # half sizes of an open passport in hard covers. The fingers hold the two long edges, 68 mm apart
 PAPER = (0.029, 0.055, 0.002)  # the second paper: an entry permit, an ID card, or an old entry ticket. Smaller all around, so that the passport covers it
@@ -39,7 +39,7 @@ TRAVELLERS = LINE
 def layout_of(seed):
     dice = random.Random(f"papers-{VERSION}-{seed}")
     travellers = travellers_of(dice)
-    while blind_wins(travellers):  # about one line in six. Whoever treats everybody alike would earn enough there
+    while blind_wins(travellers):  # about every second line. Whoever treats all alike, or goes by the country, would earn enough there
         travellers = travellers_of(dice)
     for traveller in travellers:  # how the traveller lays the papers down
         x, y, turn = DOC_X + dice.uniform(-0.003, 0.003), dice.uniform(-0.004, 0.004), math.radians(dice.uniform(-2, 2))
@@ -59,9 +59,11 @@ def most_money(judged):
 
 
 def blind_wins(travellers):
-    """Whether the day can be won without a look below the passports, by treating all alike: let in everybody with a good passport, let in everybody, or turn everybody away."""
-    flaws = [t["flaw"] for t in travellers]
-    return any(most_money(judged) >= NEEDED for judged in ([f is None or f in PASSPORT_FLAWS for f in flaws], [f is None for f in flaws], [f is not None for f in flaws]))
+    """Whether the day can be won without a look below the passports, by a fixed habit: let in everybody, or turn everybody away. Or see who has a bad passport, and let in all the others, or only the citizens among them, or only the foreigners."""
+    above, wrong = [t["flaw"] in PASSPORT_FLAWS for t in travellers], [t["flaw"] is not None for t in travellers]
+    citizen = [t["passport"]["country"] == HOME for t in travellers]
+    habits = [[False] * len(wrong), [True] * len(wrong), above, [a or c for a, c in zip(above, citizen)], [a or not c for a, c in zip(above, citizen)]]  # who is turned away
+    return any(most_money([away == bad for away, bad in zip(habit, wrong)]) >= NEEDED for habit in habits)
 
 
 def text_points(half):
@@ -84,7 +86,7 @@ def faults(plan):
     """What is wrong with a layout, in words."""
     found, people = [], plan["travellers"]
     above = [i for i, t in enumerate(people) if t["flaw"] in PASSPORT_FLAWS]
-    if len(people) != TRAVELLERS or len(above) != 1 or not 2 <= above[0] < 10 or blind_wins(people):
+    if len(people) != TRAVELLERS or len(above) != 3 or not 2 <= above[0] <= above[-1] < DECIDE or blind_wins(people):
         found.append("the mix of travellers lets a shortcut through")
     for i, traveller in enumerate(people, start=1):
         found_wrong = test_of(traveller, TODAY.isoformat())

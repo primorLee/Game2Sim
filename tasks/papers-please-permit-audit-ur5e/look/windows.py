@@ -1,14 +1,14 @@
 """Counts the windows that a process has on a Mac, seen or not. Nothing is read from them but the number of the process that owns them.
 
 On a Mac, MuJoCo 4.2.0 leaves a hidden window behind whenever the size of the viewport changes, and thousands of them slow the whole computer
-down. look/view.py keeps to one size and says more. This count is the alarm in case that is not enough. Windows go away when their process ends.
+down. look/view.py keeps to one size and says more. This count is the alarm in case that is not enough. A process that draws should have
+two: one of the renderer itself and one for the pictures. Windows go away when their process ends.
 """
 
 import ctypes
 import os
 import sys
 
-MOST = 10  # of one process. One that draws should have two: one of the renderer itself and one for the pictures
 NUMBER_INT = 9  # kCFNumberIntType
 
 

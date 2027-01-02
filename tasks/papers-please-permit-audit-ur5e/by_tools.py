@@ -45,7 +45,7 @@ def play(level):
             session.wait(0.5)
             continue
         do("call_next")
-        for _ in range(20):
+        for _ in range(60):
             if not level.at_desk() and not game.over:
                 session.wait(0.5)
         if not level.at_desk():

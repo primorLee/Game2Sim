@@ -29,7 +29,7 @@ NEEDS = {"look_at": ("x", "y"), "pick_up": ("x", "y", "z"), "put_down": ("x", "y
 REACH = ((0.30, 0.62), (-0.12, 0.36))  # m, the part of the desk in which pick_up, put_down, and look_at work, along x and along y
 # a robot on wheels starts at the back of the booth, and its first tool, whichever it is, begins with the way to the desk
 TOOLS = {
-    "call_next": "Presses the button of the horn. The next traveller walks up and pushes the papers in, which takes about 4 s",
+    "call_next": "Presses the button of the horn. The next traveller walks up and pushes the papers in, which takes about 14 s, and 18 s with a robot on wheels",
     "look_at": "x, y. Holds the camera at the wrist above this place",
     "pick_up": "x, y, z, heading. Closes the fingers on the two long edges of a passport whose middle lies here, and lifts it by 10 cm. z is the height of its upper side, and heading its turn in rad, 0 if left out",
     "put_down": "x, y, z, heading. Sets down what the fingers hold. z is the height of the surface below it",

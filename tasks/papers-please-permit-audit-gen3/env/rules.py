@@ -10,6 +10,8 @@ NUMBERS = {
     "day": (420.0, 420.0, "s from 6:00 to 18:00", "measured: see RULES.md"),
     "opens": (6, 6, "o'clock", "measured: see RULES.md"),
     "closes": (18, 18, "o'clock", "measured: see RULES.md"),
+    "walk": (None, 5.0, "s from the horn to the window", "own choice, with the next number"),
+    "papers": (None, 7.5, "s at the window until both papers lie in the drawer", "own choice: with these two numbers the inspector serves 13 travellers, as many as the sheet of the day pays for. See RULES.md"),
     "pay": (5, 5, "credits for a traveller who is judged right", "source: see RULES.md"),
     "free_citations": (2, 2, "citations a day that cost nothing", "source: see RULES.md"),
     "rent": (20, 20, "credits", "measured: see RULES.md"),
@@ -36,13 +38,13 @@ def penalty(count):
 
 class Game:
     def __init__(self, travellers, off=(), pace=1.0):
-        """`pace` stretches the day for a slow robot, see RULES.md."""
+        """`pace` stretches the day and the time of the travellers for a slow robot, see RULES.md."""
         unknown = set(off) - set(RULES)
         if unknown:
             raise ValueError(f"no such rule: {', '.join(sorted(unknown))}")
         self.today, self.travellers, self.off = TODAY.isoformat(), travellers, set(off)
         self.number = {name: here for name, (_, here, _, _) in NUMBERS.items()}
-        for name in ("day", "overtime"):
+        for name in ("day", "overtime", "walk", "papers"):
             self.number[name] *= pace
         self._ms = 0
         self.seconds, self.score = 0.0, 0

@@ -9,7 +9,7 @@ import mujoco
 import numpy as np
 
 from env import layout as lay
-from env.world import WALK_S
+from env.rules import NUMBERS
 
 GROUND = -0.95
 AT_WINDOW = (lay.GLASS_X + 0.34, 0.0)
@@ -52,7 +52,7 @@ def places(events, now, pace=1.0):
                 (x, y), heading = along((AT_WINDOW, *WAY_OUT), share)
                 out.append((who, x, y, heading, False))
             continue
-        share = (now - since) / WALK_S
+        share = (now - since) / (pace * NUMBERS["walk"][1])
         if share < 1.0:
             share = share * share * (3 - 2 * share)
             (x, y), heading = along((LINE[0], (1.30, 0.28), AT_WINDOW), share)

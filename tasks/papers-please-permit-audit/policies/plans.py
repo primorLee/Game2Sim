@@ -19,7 +19,7 @@ def day(level, choose, stamp=True, enough=None):
             yield
             continue
         yield from robot.call_next()
-        if not (yield from robot.until(level.at_desk, 12)):
+        if not (yield from robot.until(level.at_desk, 25)):
             continue
         while level.at_desk():
             colors = (yield from choose(level)) if stamp else ()
@@ -27,7 +27,7 @@ def day(level, choose, stamp=True, enough=None):
             yield from robot.hand_back()
             yield from robot.until(lambda: game.over or level.state == "nobody", 3)
             if not stamp:
-                yield from robot.until(level.at_desk, 12)
+                yield from robot.until(level.at_desk, 25)
 
 
 def inspector(level, look_below):
@@ -54,7 +54,7 @@ def lose(level):
 
 
 def guess(level):
-    """Denies if the passport is wrong, never lifts it, and throws a coin for the others. It stops as soon as the day has paid for itself. The second paper is wrong by a fair coin too, so nobody guesses much better: about one day in twelve is won."""
+    """Denies if the passport is wrong, never lifts it, and throws a coin for the others. It stops as soon as the day has paid for itself. The second paper is wrong by a fair coin too, so nobody guesses much better: about one day in six is won."""
     coin = random.Random(f"guess {level.game.travellers[0]['passport']['number']}")
 
     def choose(level):
@@ -90,7 +90,7 @@ def both_stamps(level):
 
 
 def paper_only(level):
-    """Lifts the passport, compares the second paper with it, and does not ask whether the passport itself is good. It wins, as in the game: one bad passport a day costs a warning."""
+    """Lifts the passport, compares the second paper with it, and does not ask whether the passport itself is good. It loses: three bad passports are one more than the day forgives."""
     def choose(level):
         passport = level.read("passport")
         paper = yield from level.robot.look_below()

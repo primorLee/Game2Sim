@@ -20,17 +20,21 @@ LINE = 30  # people who wait outside. Nobody gets through them in one day
 PASSPORT_FLAWS = ("passport_unknown", "passport_expired", "passport_city")  # to be seen on the passport alone
 PERMIT_FLAWS = ("old_ticket", "permit_expired", "permit_name", "permit_number")  # of a foreigner, to be seen only once the second paper lies open
 CARD_FLAWS = ("card_name", "card_born")  # of a citizen, in the same way
-CITIZENS = 0.35  # the share of citizens
+DECIDE = 12  # so many travellers decide the day: ten who are judged right pay for it, and two citations are free
+CITIZENS = (0.85, 0.15)  # the share of citizens on a day on which most people come home, and on one on which most are foreigners
+HOMECOMING = 0.6  # the share of the days of the first kind
 
 
 def travellers_of(dice):
-    """The line of the day. One of the first ten has a flaw on the passport. For each of the others a fair coin decides whether the second paper is wrong, so nothing in sight and nothing that came before tells it."""
-    odd = dice.randrange(2, 10)
-    people, names = [], dice.sample([f"{first} {last}" for first in FIRST for last in LAST], LINE)
+    """The line of the day. Three of the first twelve have a flaw on the passport, which is one more than the day forgives. For each of the others a fair coin decides whether the second paper is wrong, so nothing in sight and nothing that came before tells it.
+    On some days most people are citizens, and on the others most are foreigners. So who leaves out one of the two kinds of second paper loses on the days of that kind."""
+    odd, people = set(dice.sample(range(2, DECIDE), 3)), []
+    citizens = CITIZENS[dice.random() >= HOMECOMING]
+    names = dice.sample([f"{first} {last}" for first in FIRST for last in LAST], LINE)
     for i, name in enumerate(names):
-        citizen = dice.random() < CITIZENS
+        citizen = dice.random() < citizens
         below = dice.choice(CARD_FLAWS if citizen else PERMIT_FLAWS) if dice.random() < 0.5 else None
-        people.append(papers(dice, citizen, dice.choice(PASSPORT_FLAWS) if i == odd else below, name))
+        people.append(papers(dice, citizen, dice.choice(PASSPORT_FLAWS) if i in odd else below, name))
     return people
 
 

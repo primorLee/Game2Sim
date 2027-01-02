@@ -23,8 +23,8 @@ The passport hides the second paper completely, and every other second paper is 
 - Others who helped: no other person. The assistants stand in the [work record](#work-record)
 - Ability: understanding mechanisms, as the closest of the eight
 - Decision being tested: whether the robot lifts the passport and compares the second paper with it before it picks a stamp
-- Length: about 16 travellers in a winning day, and each one is a scored sub-goal: a right visa, handed back. Three kinds of action: **pulling** the bar with the stamps out of its case, **pressing** a stamp and the button of the horn, and **pushing** the drawer. The bar, the stamps, and the horn come from the game. The drawer is our own change. Lifting the passport is needed too, and we do not count it
-- Changes to the rules of the game: the day has to pay for itself without savings, papers come in a drawer, and the stamp moves in place of the passport. See [RULES.md](RULES.md#kept-changed-left-out)
+- Length: about 13 travellers in a winning day, and each one is a scored sub-goal: a right visa, handed back. Three kinds of action: **pulling** the bar with the stamps out of its case, **pressing** a stamp and the button of the horn, and **pushing** the drawer. The bar, the stamps, and the horn come from the game. The drawer is our own change. Lifting the passport is needed too, and we do not count it
+- Changes to the rules of the game: the day has to pay for itself without savings, three of the first twelve passports are bad, a traveller needs 12.5 s from the horn until the papers lie in the drawer, papers come in a drawer, and the stamp moves in place of the passport. See [RULES.md](RULES.md#kept-changed-left-out)
 
 ## Environment
 
@@ -36,6 +36,7 @@ The passport hides the second paper completely, and every other second paper is 
 - What the policy controls: a model starts tools, which are `call_next`, `look_at`, `pick_up`, `put_down`, `stamp`, `push_drawer`, and `rest`. Below them, a policy sets the place and the heading of the hand and the opening of the fingers, 50 times a second, and [env/arms.py](env/arms.py) turns them into joint targets within the limits of the robot. The physics runs in steps of 2 ms
 - Start and seeds: a seed decides the 30 people in the line, their papers and flaws, their order, and how the papers lie. Seeds 1, 2, and 3 are played while building, and the tests use 0 to 399 for layouts. The table uses 300 to 315, and 316 to 379 as new seeds. Seeds from 1000 on are free for training
 - What is simplified:
+  - The desk is only 0.55 m high, for all three robots. The foot of the arm of the TidyBot is 0.335 m above the floor, and it would not reach the stamps on a desk of the usual 0.75 m, see [RULES.md](RULES.md#one-height-of-the-desk)
   - Papers are stiff boards in the physics, and a passport is always open. The pictures show a booklet with hard covers and a creased sheet, but nothing bends when it is touched. The robot holds only the passport, by its covers
   - Gravity does not pull on the arm, as if its motors always held it up. The joint torques that we report include the weight of the arm. The grip is set to 40 N
   - The travellers are figures without weight or contact behind the glass. A force of 12 N at most pushes the drawer in, and the program puts the papers of the next traveller into the drawer on the far side of the glass
@@ -53,7 +54,7 @@ from interface import TOOLS, Session
 play = Session(seed=1000)             # play.briefing tells the rules in words, TOOLS describes the tools
 play.start("call_next")               # presses the button of the horn
 play.wait(10)                         # lets the level run until the robot is done, and for 10 s at most
-play.wait(5)                          # the traveller walks up and pushes the papers in
+play.wait(20)                         # the traveller walks up, looks for the papers, and pushes them in
 seen = play.look()                    # seen["pictures"]["desk"] is an array of 720 x 1280 x 3
 place = play.point("desk", 640, 300)  # the place on the desk that a pixel shows, as x, y, z
 play.start("pick_up", x=place[0], y=place[1], z=place[2])
@@ -97,14 +98,15 @@ python film.py recordings/win-300.npz --out downloads/win.mp4 --speed 1.7 --seco
 
 ### How far guessing goes
 
-Nothing on a passport tells whether the paper below it is wrong, and a fair coin decides it for each traveller. So nobody who does not look can be right more than half of the time on average. What helps a guesser is that a day pays 5 credits for each right verdict, that the first two citations cost nothing, and that one may stop calling as soon as 50 credits are there. The plan `guess` does all of this. By the rules alone, with the times of our robot, it wins 8.6 % of 4000 days. So a single win proves little. Play many seeds.
+Nothing in sight tells whether the paper below a good passport is wrong, and about half of them are. So nobody who does not look can be right about them much more than half of the time. What helps a guesser is that a day pays 5 credits for each right verdict, that the first two citations cost nothing, and that one may stop calling as soon as 50 credits are there. The plan `guess` does all of this. By the rules alone, with the times of our robot, it wins 16.4 % of 4000 days. Three bad passports a day help it, because it sees them without a look below. The draw of a line is random, but not every line is used, so somebody who remembers all slips of the day and knows the program can do better than a coin. Such a player never lifts a passport, decides by a table learnt from 12000 other lines, and wins 29 % of 2000 days. So a single win proves little. Play many seeds.
 
-Whoever treats all alike wins no day. About one line in six would let them, and the seed then draws another line, see [RULES.md](RULES.md#scoring-start-and-end).
+Whoever treats all alike wins no day. About every second line would let them, and the seed then draws another line, see [RULES.md](RULES.md#scoring-start-and-end).
 
 ### Weaknesses that are left
 
-- **The day forgives mistakes, as the game does.** Two citations cost nothing but the pay, and a winning day has credits to spare. A plan that leaves out one of the six checks on the second paper still wins at least 99 % of the days by the rules alone. So a win shows that a policy looks below the passport, and not that it checks everything. The number of citations in the trace tells more
-- **The plan `paper_only` wins.** It compares the second paper and never asks whether the passport itself is good. That costs one warning a day, as in the game
+- **The day forgives mistakes, as the game does.** Two citations cost nothing but the pay. By the rules alone, on 4000 days, a plan that leaves out one of the six checks on the second paper wins 83 to 98 % of the days if it stops at 50 credits, depending on the check. Who leaves out two checks wins 48 to 89 %, and who leaves out three 38 to 73 %. So a win shows that a policy looks below the passport, and not that it checks everything. The number of citations in the trace tells more
+- **One kind of second paper can be left out on about every second day.** Who never looks at the ID cards of citizens wins 47.5 % of the days if it stops at 50 credits, and who never looks at the papers of foreigners 63.3 %. With the times of the TidyBot it is 48.6 and 64.3 %. Who leaves out both never wins
+- **Ten right verdicts are enough.** A careful robot has its 50 credits after about four fifths of the day. Whoever wastes the rest of the day still wins, with the full benchmark score
 - **Other ways to uncover the second paper count too.** The robot may push the passport aside in place of lifting it. The second paper has to come into view all the same
 - **Our plans do not read pictures,** so nobody has shown yet that the letters can be read in them, although they look large enough
 

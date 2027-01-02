@@ -170,15 +170,22 @@ class PlansByTheRulesAlone(unittest.TestCase):
         both = lambda t: ["red"] if test_of(t, DATE) else ["green"]
         top = lambda t: ["red"] if wrong_with_passport(t["passport"], DATE) else ["green"]
         below = lambda t: ["red"] if wrong_with_paper(t["passport"], t["paper"], DATE) else ["green"]
-        for each in (26, 40):  # ten travellers are enough
+        for each in (32, 40):  # ten travellers are enough
             self.assertEqual(self.won(both, each), 200)
-        for each in (14, 18):
+        for each in (24, 28):
             self.assertEqual(self.won(top, each), 0)
             self.assertEqual(self.won(top, each, ["second_paper_must_agree"]), 200)
             for shortcut in (lambda t: ["red"], lambda t: ["green"], lambda t: ["green", "red"]):
                 self.assertEqual(self.won(shortcut, each), 0)
             self.assertEqual(self.won(lambda t: ["red"], each, ["no_false_denial"]), 200)
-        self.assertEqual(self.won(below, 26), 200)  # one bad passport a day is forgiven, as in the game
+        self.assertEqual(self.won(below, 35), 0)  # three bad passports are one more than the day forgives. With 14 travellers they would be forgiven, and 35 s are enough for 13
+
+    def test_who_leaves_out_one_kind_of_second_paper_wins_about_half_of_the_days(self):
+        """A citizen's ID card, or the papers of foreigners. Who does not lift a passport is faster, so these two get more travellers than the others."""
+        for home, least, most in ((True, 0.30, 0.50), (False, 0.50, 0.70)):
+            forgets = lambda t: ["red"] if test_of(t, DATE) and ((t["passport"]["country"] == HOME) != home or wrong_with_passport(t["passport"], DATE)) else ["green"]
+            share = self.won(forgets, 29, seeds=range(600)) / 600
+            self.assertTrue(least < share < most, (home, share))
 
 
 class Layouts(unittest.TestCase):
@@ -194,10 +201,11 @@ class Layouts(unittest.TestCase):
         self.assertEqual({f for f in flaws if f in PASSPORT_FLAWS}, set(PASSPORT_FLAWS))
 
     def test_blind_wins_finds_the_lines_that_forgive_too_much(self):
-        line = lambda *flaws: [{"flaw": f} for f in flaws]
+        line = lambda *flaws, home=(): [{"flaw": f, "passport": {"country": HOME if i in home else "KESTRIA"}} for i, f in enumerate(flaws)]
         self.assertTrue(lay.blind_wins(line(*[None] * 10, *["permit_name"] * 20)))
         self.assertTrue(lay.blind_wins(line(*["permit_name"] * 10, *[None] * 20)))
         self.assertFalse(lay.blind_wins(line(*[None, "permit_name"] * 15)))
+        self.assertTrue(lay.blind_wins(line(*[None, "permit_name"] * 15, home=range(0, 30, 2))))  # all the citizens are honest, and no foreigner is
 
     def test_a_seed_repeats_and_seeds_differ(self):
         self.assertEqual(lay.layout_of(5), lay.layout_of(5))
@@ -209,16 +217,16 @@ class Layouts(unittest.TestCase):
         self.assertFalse(set(UNKNOWN) & set(COUNTRIES))
 
     def test_the_line_is_longer_than_the_day(self):
-        self.assertGreater(lay.TRAVELLERS * 15, DAY)  # nobody gets a traveller through in 15 s
+        self.assertGreater(lay.TRAVELLERS * 20, DAY)  # nobody gets a traveller through in 20 s
 
 
 class Guessing(unittest.TestCase):
-    def test_a_coin_wins_about_one_day_in_twelve(self):
-        """Nobody lifts a passport. The bad passport is always found, a coin decides the rest, and the guesser stops at 50 credits."""
+    def test_a_coin_wins_about_one_day_in_six(self):
+        """Nobody lifts a passport. The bad passports are always found, a coin decides the rest, and the guesser stops at 50 credits."""
         won, days = 0, 3000
         for seed in range(days):
             coin, money, wrong = random.Random(f"coin {seed}"), 0, 0
-            for t in lay.layout_of(seed)["travellers"][:24]:
+            for t in lay.layout_of(seed)["travellers"][:17]:
                 if t["flaw"] in PASSPORT_FLAWS or coin.random() < 0.5:
                     money += 5
                 else:
@@ -227,7 +235,7 @@ class Guessing(unittest.TestCase):
                 if money >= NEEDED:
                     won += 1
                     break
-        self.assertTrue(0.065 < won / days < 0.105, won / days)
+        self.assertTrue(0.14 < won / days < 0.20, won / days)
 
 
 if __name__ == "__main__":

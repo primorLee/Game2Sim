@@ -1,4 +1,4 @@
-"""The running desk: physics, motors, detectors, and the travellers behind the glass. The horn calls one, who walks up, pushes the drawer in, and takes the papers out of it again."""
+"""The running desk: physics, motors, detectors, and the travellers behind the glass. The horn calls one, who walks up, looks for the papers, pushes the drawer in, and takes the papers out of it again."""
 
 import math
 
@@ -12,7 +12,6 @@ from env.detect import Held, in_visa
 from env.robot import Robot
 
 LOOK_S = 0.010  # the detectors look this often
-WALK_S = 2.5  # s from the horn until somebody stands at the window
 PUSH, PUSH_PACE = 12.0, 0.18  # N and m/s, the hand of the traveller on the drawer
 DIGIT = 0.006  # m, the height of the smallest printed letters that matter
 SHARP = 8  # pixels that such a letter has to have in a picture of 1280 x 720
@@ -37,7 +36,7 @@ class World:
         self.drive.reset(self.data, *self.robot.asks())
         if self.robot.away:
             self.drive.set_base(self.data, *lay.FROM)
-        self.state, self.since = "nobody", 0.0  # nobody, walking, coming, desk
+        self.state, self.since = "nobody", 0.0  # nobody, walking (and then looking for the papers), coming, desk
         self.ink = []  # color, x, y on the passport, for the pictures
         self.down = {color: Held(0.05, 0.05) for color in lay.STAMPS}
         self.out = Held(0.30, 0.0)
@@ -131,7 +130,7 @@ class World:
             self.pocket()
         if self.horn.step(dt, d.qpos[self.q["horn"]] > lay.HORN_AT) == "began" and self.state == "nobody" and self.game.call():
             self.state, self.since = "walking", 0.0
-        if self.state == "walking" and self.since >= WALK_S:
+        if self.state == "walking" and self.since >= self.game.number["walk"] + self.game.number["papers"]:
             self.lay_down()
             self.state, self.since = "coming", 0.0
         if self.state == "coming":

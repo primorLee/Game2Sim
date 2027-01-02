@@ -25,7 +25,7 @@ def call(level):
     """Sounds the horn and waits until the papers lie on the desk."""
     run(level, level.robot.arrive())
     run(level, level.robot.call_next())
-    return run(level, level.robot.until(level.at_desk, 12))
+    return run(level, level.robot.until(level.at_desk, 25))
 
 
 def run(level, skill, most_s=40):
@@ -86,7 +86,7 @@ class Desk(unittest.TestCase):
 
     def test_nobody_comes_without_the_horn(self):
         level = level_of(1)
-        run(level, level.robot.until(level.at_desk, 6))
+        run(level, level.robot.until(level.at_desk, 20))
         self.assertEqual(level.game.events, [])
         self.assertIsNone(level.read("passport"))
         self.assertTrue(call(level))
