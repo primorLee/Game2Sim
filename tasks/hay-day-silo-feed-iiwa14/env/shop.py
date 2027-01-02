@@ -198,7 +198,7 @@ def building(w):
         box((-0.84, x + 0.375, 0.78), (0.015, 0.011, 0.56), MILK, "paint")
     box((0, 1.17, 0.811), (2.35, 0.018, 0.012), MILK, "paint")
     box((-0.84, 0, 0.811), (0.018, 2.35, 0.012), MILK, "paint")
-    # Crates on the timber store rack and spare spools of packing twine.
+    # Crates on the timber store rack and strapped steel reserve drums.
     for row, h in enumerate((-0.72, -0.25, 0.22)):
         box((-0.545, 0.13, h), (0.187, 0.77, 0.024), ".96 .76 .58")
         for j in range(4):
@@ -248,8 +248,8 @@ def building(w):
         for k in range(2):
             if (j, k) in ((1, 1), (3, 0)):
                 continue
-            z = -0.607 + 0.41 * k
+            z = -0.607 + 0.413 * k
             band = (TEAL, RED, TEAL, BRASS)[(j + k) % 4]
-            part(w, (x, 0.93, z), (0.078, 0.194), ".79 .57 .33", "cylinder", "weave")
+            part(w, (x, 0.93, z), (0.078, 0.194), ".77 .68 .51", "cylinder", "metal")
             for a in (-0.166, -0.146, 0.146, 0.166):
                 part(w, (x, 0.93, z + a), (0.079, 0.005), band, "cylinder")

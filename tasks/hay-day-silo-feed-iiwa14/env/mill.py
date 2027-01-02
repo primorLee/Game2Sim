@@ -238,6 +238,7 @@ def configure(root, cfg):
             f"board{j % 4}",
             euler="0 0 3.141593" if j >= 4 else "0 0 0",
         )
+    skirt = len(w)
     for y in (-0.391, 0.391):
         block((0.32, y, -0.035), (0.462, 0.004, 0.024), TEAL)
         block((0.32, y, -0.018), (0.46, 0.0044, 0.002), BRASS)
@@ -256,6 +257,7 @@ def configure(root, cfg):
         pipe(w, (x - 0.052, -0.376, -0.182), (x + 0.052, -0.376, -0.182), 0.008)
         for dx in (-0.048, 0.048):
             pipe(w, (x + dx, -0.376, -0.182), (x + dx, -0.354, -0.182), 0.006)
+    worktop = len(w)
     for x, y in SLOTS:
         block((x, y, 0.0001), (0.057, 0.054, 0.0001), ".23 .32 .31", "rubber")
         block((x, y, 0.00023), (0.054, 0.051, 0.00008), ".16 .208 .21", "rubber")
@@ -310,8 +312,20 @@ def configure(root, cfg):
         bolt(w, -0.16 + 0.098 * cos(angle), 0.098 * sin(angle), 0.002, 0.005)
     disk((-0.16, 0, 0.0005), (0.106, 0.0007), IRON)
     disk((-0.16, 0, 0.0013), (0.09, 0.0003), STEEL)
+    fittings = len(w)
     install(w)
     building(w)
+    # Give fixed scenery its own surfaces, including the gaps between slats,
+    # supports and pipes. Flush artwork and moving dial marks share the panel.
+    # The worktop, key base and pan already have continuous collision solids.
+    for geom in list(w)[skirt:worktop] + list(w)[fittings:]:
+        if geom.tag == "geom" and not geom.get("name", "").startswith("needle"):
+            geom.set("contype", "1")
+            geom.set("conaffinity", "1")
+    # The exposed shaft telescopes into the key housing. Its lower section
+    # stays inside the socket. Ignore the socket alone for the shaft.
+    w.find("geom[@name='console']").attrib.update(contype="2", conaffinity="1")
+    key.findall("geom")[1].attrib.update(contype="4", conaffinity="1")
 
 
 def status(m, wheat, corn, queued):

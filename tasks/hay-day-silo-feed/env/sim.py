@@ -190,6 +190,10 @@ class Tools:
 
         return render(s.renderer, samples=4)
 
+    def labels(self):
+        """Printed crop codes in slot order, as on the five tins at reset."""
+        return self._s.cfg["crops"]
+
     def display(self):
         g = self._s.game
         return g.wheat, g.corn, g.queued

@@ -48,7 +48,9 @@ def annotate(im, inset, sample, end, plan, seed):
     green = "#99edcc"
     draw.rectangle((0, 0, 1280, 58), ink)
     label(24, 29, "HAY DAY", 24, cream)
-    label(187, 29, "FEED MILL     /     Queue four orders", 20)
+    label(166, 29, "Queue four orders", 20)
+    title = {"win": "Corn at lot 4", "lose": "Wheat at lot 4"}.get(plan, plan)
+    label(387, 29, title, 18, green)
     label(589, 29, f"SEED  {seed}        1x       {tick / HZ:05.2f} s", 18)
     for i in range(4):
         im.paste(bag_icon(bool(i < n)), (902 + i * 44, 9))
