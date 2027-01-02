@@ -32,7 +32,7 @@ The picture opens the film of the winning plan. The [film of the losing plan](ht
 - Authors: the Game2Sim core team, contact [@primorLee](https://github.com/primorLee)
 - Ability: careful handling. The robot has to look where the whole thing ends up, and the number on the dock does not tell it
 - Decision being tested: how far inside the edge of the platform to put a thing down. The losing plan stops as soon as the dock counts it
-- Length: in every one of the 16 trials, the winning plan completes at least 10 scored sub-goals (a thing that a press takes, a dock that is done, and the round itself). It uses four kinds of action: driving, grasping, placing, and pressing a button
+- Length: in every one of the 16 trials, the winning plan completes at least 10 scored sub-goals (a thing that a press takes, a dock that is done, and the round itself). Besides grasping and placing, it uses two kinds of action: driving and pressing a button
 - Changes to the rules of the game: in the game, a red outline warns of what sticks out over the edge of a dock. Here nothing warns of it, and that is what this level tests. What a dock gets beyond its goal does not come back as a bag of money. There are no monsters and no shop, and the lamps stay on. The goods are 23 kinds of its mansion, with models of our own. The number of rooms and docks, the prices, the damage, and the goals follow level 5 of the game. The docks stand farther from the truck, see [RULES.md](RULES.md)
 
 ## Environment

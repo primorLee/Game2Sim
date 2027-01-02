@@ -1,22 +1,22 @@
 # Contribute a task
 
-A contribution is one part of a video game, rebuilt as a robot task that others can run and check. The [Game2Sim Skill](skills/game2sim/SKILL.md) leads you and your AI assistant through all of it.
+A contribution is one part of a video game, such as one level, rebuilt as a robot task that others can run and check. The [Game2Sim Skill](skills/game2sim/SKILL.md) leads you and your AI assistant through all of it. The [questions and answers](https://game2sim.com/qa/), in English and Chinese, say what people ask most often and what we most often ask them to change.
 
 | Step | What you do | What we do |
 |---|---|---|
 | [1. Claim](#1-claim-one-part-of-a-game) | Open a proposal, so that others see what you build | Say whether the part fits. We aim to answer within a week |
 | [2. Build](#2-build-the-task) | Build the task folder with the Skill | Answer questions in the issue |
 | [3. Check](#3-check-it) | Run the three checks | The same script runs on GitHub for every pull request |
-| [4. Pull request](#4-open-a-pull-request) | Open a draft early, and mark it ready when the checker finds no problem | GitHub plays your trials again, and a reviewer checks what the task measures. We aim to give a first answer within three days and to decide within two weeks |
+| [4. Pull request](#4-open-a-pull-request) | Open a draft early, and mark it ready when the checker finds no problem | GitHub plays your trials again, an AI reads your form, and a reviewer checks what the task measures. We aim to give a first answer within three days and to decide within two weeks |
 | [5. Merge](#5-after-the-merge) | Agree to the final version | Merge, credit you by name, and count your [points](AUTHORSHIP.md#points) for the paper |
 
 ## Before you start
 
-- **Computer.** A laptop is enough for MuJoCo and other simulators that run on the CPU. Isaac Lab needs an NVIDIA RTX graphics card to take pictures, and trials without pictures can run on the CPU, as those of [`repo-arctic-station`](tasks/repo-arctic-station) do. Use the simulator you know, as long as a reviewer can install it for free.
+- **Computer.** A laptop is enough for MuJoCo and other simulators that run on the CPU. Isaac Lab needs an NVIDIA RTX graphics card to take pictures, and trials without pictures can run on the CPU, as those of [`repo-arctic-station`](tasks/repo-arctic-station) do. If you have such a card, we recommend Isaac Sim. You can also use the simulator you know, as long as a reviewer can install it for free.
 - **Training.** You do not have to train a policy. Scripted plans are enough.
 - **The game.** You have to know how it plays, from your own copy or from recordings.
-- **An assistant.** The Skill is written for Claude Code, Codex, and similar tools. You can also follow its pages by hand.
-- **Questions.** Ask in the [discussions](https://github.com/primorLee/Game2Sim/discussions). For private matters, write to [lwz2077950009@outlook.com](mailto:lwz2077950009@outlook.com).
+- **An assistant.** The Skill is written for Claude Code, Codex, and similar tools. Let it work by itself, and give it a video of the level to rebuild, above all if you use Codex. This works better than a long prompt. In Claude Code, we recommend [ultracode mode](README.md#use-the-game2sim-skill). You can also follow the pages by hand.
+- **Questions.** Look at the [questions and answers](https://game2sim.com/qa/) first, and ask the rest in the [discussions](https://github.com/primorLee/Game2Sim/discussions). For private matters, write to [lwz2077950009@outlook.com](mailto:lwz2077950009@outlook.com).
 
 ## 1. Claim one part of a game
 
@@ -31,7 +31,7 @@ python skills/game2sim/scripts/new_task.py powerwash-simulator-panel
 
 The script creates `tasks/powerwash-simulator-panel/` from a template. Every `TODO` in it is something to fill in.
 
-Do steps 1 and 2 of the Skill in this folder. They end with a one-page brief: the part, its rules with sources, the robot, and the plans that should win and lose. Post the brief with [**Propose a task**](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md).
+Do steps 1 and 2 of the Skill in this folder. They end with a one-page brief: the part, its rules with sources, the three robots, and the plans that should win and lose. Post the brief with [**Propose a task**](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md).
 
 We tell you whether the part fits, and label the issue `claimed`. You can go on with step 3 of the Skill in the meantime.
 
@@ -47,7 +47,7 @@ Go on in the same folder with step 3 of the Skill. The folder [`repo-arctic-stat
 
 | File or folder | Contents |
 |---|---|
-| `README.md` | The task on one page, with the commands to install, reset, and evaluate, and links to two videos, a win and a loss. For basic manipulation, a win and the shortcut |
+| `README.md` | The task on one page, with the commands to install, reset, and evaluate, and links to two videos, a win and a loss. For basic manipulation, a win and the shortcut. For each of the other robots, a win is enough |
 | `RULES.md` | Every rule with its original number, its source, your number, and the reason for any change |
 | `ASSETS.md` | Origin, license, changes, and download instructions for every asset |
 | `NOTES.md` | What is done, what is open, and what failed, for the next person or assistant |
@@ -61,13 +61,20 @@ State the units, and keep the score of the game apart from any score you add. Le
 
 ### What a task needs
 
-- **Length.** In every trial, the winning plan completes at least five scored sub-goals and uses at least three kinds of action. A scored sub-goal is an event that the rules of the game score or that brings the level closer to its end, such as a delivered item, a served dish, or an opened door. Each time it happens counts. Kinds of action are, for example, driving, grasping, placing, pushing, pulling, opening, pressing, pouring, cutting, wiping, climbing, and handing over. The README names both numbers. A task of basic manipulation may be shorter, and it earns half the [points](AUTHORSHIP.md#points).
+The newest version of this list applies to every task that is not merged yet. We look at two things first: how close the level is to the game, and how real the pictures look. [Ten questions](skills/game2sim/references/review.md#the-ten-questions) measure both. A task that stays close to its game is rarely a bad one, because the games themselves are good.
+
+- **Level.** Somebody who knows the game recognizes the level without reading the title. Keep its areas, its obstacles, its goals, and the way it gives and takes points, and show the score on the screen. Build a complete level if you can, from its start to its end. Follow its structure, and [make everything that is seen yourself](skills/game2sim/references/scene.md#assets), without files from the game.
+- **Length.** In every trial, the winning plan completes at least five scored sub-goals and uses at least three kinds of action. A scored sub-goal is an event that the rules of the game score or that brings the level closer to its end, such as a delivered item, a served dish, or an opened door. Each time it happens counts. Kinds of action are, for example, driving, pushing, pulling, opening, pressing, pouring, cutting, wiping, climbing, and handing over. Simple grasping and placing do not count. The README names both numbers. A task of basic manipulation may be shorter, and it earns half the [points](AUTHORSHIP.md#points).
 - **Seeds.** At least 16, declared in `task.json`.
-- **Robot.** Use a robot that exists and has a model name: a robot arm, a wheeled robot, or a humanoid, with a gripper or a dexterous hand. Franka Panda, Stretch 3, TIAGo, and Unitree G1 are examples. We do not accept a gantry or a robot of your own design. [Step 2 of the Skill](skills/game2sim/references/robot.md#use-a-robot-that-exists) says where to find models.
+- **Three robots.** At least three robots of different models play the level, such as a Franka Panda, a TianJi Marvin, and a UR5e. Each of them plays every trial without the others, with the same rules and the same seeds. The same arm on another base or with another hand is still one model. Every robot gets [a task folder of its own](skills/game2sim/references/robot.md#three-robots).
+- **Robots that exist.** Each one exists and has a model name: a robot arm, a wheeled robot, or a humanoid, with a gripper or a dexterous hand. Franka Panda, Stretch 3, TIAGo, and Unitree G1 are examples. We do not accept a gantry or a robot of your own design. [Step 2 of the Skill](skills/game2sim/references/robot.md#use-a-robot-that-exists) says where to find models.
+- **Soft things.** If the robot handles something soft, such as cloth, rope, or dough, the simulator has to [compute it as a soft thing](skills/game2sim/references/physics.md#soft-things). A stiff body that only looks soft is not enough.
 - **Scene.** The finished task shows a place that looks as real as possible, with its surroundings, light, and materials. You build only the scene of your part, not the whole game. Plain colored blocks on an empty floor are fine while you build. Finish one corner first and post a picture of it in your issue, so that we can tell you whether it is enough before you do the rest. [The look](skills/game2sim/references/scene.md#the-look) shows how.
-- **Videos.** Both are 720p or larger, and at most five minutes long after you speed them up. The main picture has the view of a player of the game, and a small picture in a corner shows a camera of the robot. The score, the plan, the seed, and the speed factor are on the screen.
-- **Recordings.** Upload the full recording of one trial for every seed to your dataset, whether it was won or lost. It is the file that [step 8 of the Skill](skills/game2sim/references/report.md#record-while-playing-render-later) writes, with the poses, the joints, the contacts, the score, the events, and the actions.
+- **Pictures.** One renderer draws everything: what the model sees, the pictures in your proposal, and the videos. It has to draw live, like Isaac Sim, which we recommend, or MuJoCo. If a MuJoCo scene still looks artificial after one round of changes, move it to Isaac Sim. We do not accept scenes that were rendered again in Blender. [The renderer](skills/game2sim/references/scene.md#the-renderer) says why.
+- **Videos.** Two with the first robot, and a win with each of the others. They are 720p or larger, and at most five minutes long after you speed them up. The main picture has the view of a player of the game, and a small picture in a corner shows a camera of the robot. The score, the plan, the seed, and the speed factor are on the screen.
+- **Recordings.** For each robot, upload the full recording of one trial for every seed to your dataset, whether it was won or lost. It is the file that [step 8 of the Skill](skills/game2sim/references/report.md#record-while-playing-render-later) writes, with the poses, the joints, the contacts, the score, the events, and the actions.
 - **A way in for a model.** A model has to be able to play the task. It gets at least one camera picture and the numbers that the game shows, and it acts through tools. The README says how. You do not have to run a model yourself.
+- **More than this.** If the robots are also of different types, such as one with a gripper and one with a dexterous hand, the task can earn [extra points](AUTHORSHIP.md#points). So can a task that goes well beyond this list.
 
 ### Large files
 
@@ -118,6 +125,16 @@ Basic manipulation has no losing plan, so say in `task.json`, under `why_no_rule
 
 Open a draft pull request from your fork to `main` as soon as your environment can be reset on another computer, and link the proposal. The automatic check stays red until the folder is complete, and that is fine for a draft.
 
+The folders of all robots go into the same pull request. Answer every line of its form. Once the pull request is no longer a draft, an automatic comment names the lines that still need an answer. Before a person looks at a task, an AI reads this form together with your pictures, videos, and code, and answers the [ten questions](skills/game2sim/references/review.md#the-ten-questions).
+
+Do the same check yourself first. Get the newest rules and the newest Skill into your branch:
+
+```bash
+git pull --no-rebase --no-edit https://github.com/primorLee/Game2Sim.git main
+```
+
+Then tell your assistant: "Use the Game2Sim Skill to check my task."
+
 When `check_task.py` reports no problem, mark the pull request as ready for review. This is the moment that counts if another team builds the same part. If a check does not pass, you can still ask for a review, as long as the README names the check and gives the reason. Files over 10 MB go into [a dataset](#large-files), not into the pull request.
 
 The repository uses the [Apache License 2.0](LICENSE). By opening a pull request, you agree to publish your work under it. You keep your copyright. Assets of other people keep their own license, and `ASSETS.md` names it.
@@ -133,7 +150,7 @@ The answer is **accept**, **revise**, **defer**, or **decline**, with reasons.
 
 Your task has its own folder in [`tasks/`](tasks) with your names on it, and people cite it with its authors, title, repository path, and release commit. You stay the contact for it. If something breaks later, we open an issue and ask you first.
 
-With the merge, up to three people per task get its points. A task gives 6, which is enough to be a co-author of the paper, and basic manipulation gives 3. Send the name, affiliation, and email address of each of them to [lwz2077950009@outlook.com](mailto:lwz2077950009@outlook.com). Before the next version goes out, we send the text to these addresses, and every author confirms it. The [authorship policy](AUTHORSHIP.md) has the points, the rounds, and the details.
+With the merge, up to three people per task get its points. A task gives 6, which is enough to be a co-author of the paper, basic manipulation gives 3, and an excellent task gives more. Send the name, affiliation, and email address of each of them to [lwz2077950009@outlook.com](mailto:lwz2077950009@outlook.com). Before the next version goes out, we send the text to these addresses, and every author confirms it. The [authorship policy](AUTHORSHIP.md) has the points, the rounds, and the details.
 
 ## Then grow it
 
@@ -142,5 +159,6 @@ One accepted level is enough for a merge. We want many long environments, so go 
 - **New layouts.** Let a random seed lay out the scene. Scan a hundred layouts, and play the winning plan on seeds that nobody used while building.
 - **New levels.** Add levels that are each hard in a new way. Each one gets its own task folder. For a new level of your own task, a note in its issue is enough. It needs no new proposal, and it counts as part of the same task.
 - **Longer rounds.** Let early decisions change what can be reached later.
+- **A second simulator.** Play the same level in another simulator, with the same rules and seeds.
 
 The page on [scaling](skills/game2sim/references/scaling.md) shows how.
