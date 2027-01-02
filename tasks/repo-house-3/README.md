@@ -4,9 +4,9 @@ In R.E.P.O., players carry valuables out of a house and lose money for every bum
 
 A dock is what the game calls an extraction point: a platform with a button beside it and a press above it. The button opens the dock. When goods worth its goal lie on the platform, the press comes down and takes them. The robot wins when all docks are done and it presses the button in its truck.
 
-[![The robot puts a thing down well inside the edge of the platform](results/win.webp)](https://primorlee.github.io/Game2Sim/film/house-3-win.mp4)
+[![The robot puts a thing down well inside the edge of the platform](results/win.webp)](https://game2sim.com/film/house-3-win.mp4)
 
-The picture opens the film of the winning plan. The [film of the losing plan](https://primorlee.github.io/Game2Sim/film/house-3-lose.mp4) shows the same robot when it puts everything down just across the edge.
+The picture opens the film of the winning plan. The [film of the losing plan](https://game2sim.com/film/house-3-lose.mp4) shows the same robot when it puts everything down just across the edge.
 
 ## What is in this folder
 
@@ -32,7 +32,7 @@ The picture opens the film of the winning plan. The [film of the losing plan](ht
 - Authors: the Game2Sim core team, contact [@primorLee](https://github.com/primorLee)
 - Ability: careful handling. The robot has to look where the whole thing ends up, and the number on the dock does not tell it
 - Decision being tested: how far inside the edge of the platform to put a thing down. The losing plan stops as soon as the dock counts it
-- Length: in every one of the 16 trials, the winning plan completes at least 10 scored sub-goals (a thing that a press takes, a dock that is done, and the round itself). It uses four kinds of action: driving, grasping, placing, and pressing a button
+- Length: in every one of the 16 trials, the winning plan completes at least 10 scored sub-goals (a thing that a press takes, a dock that is done, and the round itself). Besides grasping and placing, it uses two kinds of action: driving and pressing a button
 - Changes to the rules of the game: in the game, a red outline warns of what sticks out over the edge of a dock. Here nothing warns of it, and that is what this level tests. What a dock gets beyond its goal does not come back as a bag of money. There are no monsters and no shop, and the lamps stay on. The goods are 23 kinds of its mansion, with models of our own. The number of rooms and docks, the prices, the damage, and the goals follow level 5 of the game. The docks stand farther from the truck, see [RULES.md](RULES.md)
 
 ## Environment
@@ -112,7 +112,7 @@ The README of [repo-arctic-station](../repo-arctic-station#play-it-with-your-own
 
 **More houses.** We built the plans on seeds 0 to 15. The winning plan then played seeds 100 to 159 too. It won all 60 games, in 7 to 15 minutes each, and always with 100 points.
 
-- Videos: [the winning plan](https://primorlee.github.io/Game2Sim/film/house-3-win.mp4) and [the losing plan](https://primorlee.github.io/Game2Sim/film/house-3-lose.mp4), both with seed 0. Their recordings are in [results/games](results/games)
+- Videos: [the winning plan](https://game2sim.com/film/house-3-win.mp4) and [the losing plan](https://game2sim.com/film/house-3-lose.mp4), both with seed 0. Their recordings are in [results/games](results/games)
 - Recordings: [this archive](https://github.com/primorLee/Game2Sim/releases/download/recordings-1/repo-house-3.zip) holds the winning plan on all 16 seeds. 20 times a second, it has the pose of every body, the joints of the robot, the knocks, and the worth of every thing. The commands above turn each recording into a film
 - Traces: [results/traces](results/traces) has a file for every trial, with a line for each event and its time in seconds. `active` means that a dock was opened, `closing` that its countdown starts, `opened` that it asks for more goods again, and `delivered` that the press has taken a thing. `bump` is a knock and what it cost, `broken` a thing that is gone, and `crushed` a thing that the press destroyed. `won` or `lost` comes last
 - Played again: seed 0 of the winning and the losing plan, on another computer. Every number came out the same
