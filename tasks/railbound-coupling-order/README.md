@@ -23,7 +23,7 @@ Each of 8 sub-goals gives the same share of 100 points, and `completed` in the t
 - Game and the part chosen: *Railbound*, one board with three numbered cars, straight pieces, curves, and switches that join two tracks
 - Ability: thinking ahead
 - Decision being tested: whether the robot compares how long the way of each car will be, and lays a longer track on which car 1 arrives first, then car 2, then car 3, or lays the smallest track that links every car
-- Length: 8 scored sub-goals in a winning round: three cars linked to the engine, the start, three cars coupled in order, and the train at rest. On the way, the robot lays 9 to 12 pieces. Four kinds of action: grasping, turning a piece in the air, placing it into a cell, and pulling a lever
+- Length: 8 scored sub-goals in a winning round: three cars linked to the engine, the start, three cars coupled in order, and the train at rest. On the way, the robot lays 10 to 12 pieces on the seeds of the table, and 9 at least on any. Four kinds of action: grasping, turning a piece in the air, placing it into a cell, and pulling a lever
 - Changes to the rules of the game: a curve is shorter than a straight piece, there is one start, and no hand may touch the cars. See [RULES.md](RULES.md#kept-changed-left-out)
 
 ## Environment
@@ -33,7 +33,7 @@ Each of 8 sub-goals gives the same share of 100 points, and `completed` in the t
 - What the policy sees: a model gets two pictures, from a camera above the board and from the one beside the hand, the time left, and whether the robot is busy. The numbers of the cars, the kinds of the pieces, and the ponds are in the pictures. `look()` names no length, no order, and no score. **Our own plans take the board and the tray from the simulator and not from a picture.** They show that a round can be won, and not that everything needed can be seen
 - What the policy controls: a model starts tools, which are `lay`, `put_back`, `rest`, and `pull_lever`. Below them, a policy sets the place of the fingertips, the heading of the hand, and the opening of the fingers, 50 times a second. The physics runs in steps of 2 ms
 - **The skill that sets a piece down looks at the true pose.** A piece slips by 2 or 3 mm in the fingers. Just above the cell, the skill reads from the simulator where the piece is, and moves over by what is missing. All plans and the tools of a model use it
-- Start and seeds: a seed decides where the cars stand, where they look and which number each one has, the row of the station, the ponds, and what lies where in the tray. Seeds 0 to 9 were used while building. The table uses 300 to 315, and 316 to 379 as new seeds. **An earlier version of our code has played most of these seeds already.** It finished 388 of the 400 rounds, and then the skill that moves a car stopped with an error on seeds 319 and 353, see [NOTES.md](NOTES.md#failed-and-why). We repaired this skill, counted none of these rounds, and play all 400 anew. Levels, rules, and plans stayed as they were. Before that, only the rules alone had walked through these seeds, to test the levels and to count what luck and habits win. Seeds from 1000 on are free for training, but some of them have a board of the table, see the known limits. Finding the level of a new one takes half a minute on average, and several minutes for a few. With a C compiler, [fast_draw.py](fast_draw.py) does it in about a second
+- Start and seeds: a seed decides where the cars stand, where they look and which number each one has, the row of the station, the ponds, and what lies where in the tray. Seeds 0 to 9 were used while building. The table uses 300 to 315, and 316 to 379 as new seeds. **An earlier version of our code has played most of these seeds already.** It finished 388 of the 400 rounds, and then the skill that moves a car stopped with an error on seeds 319 and 353, see [NOTES.md](NOTES.md#failed-and-why). We repaired this skill and played all 400 rounds anew. Levels, rules, and plans stayed as they were, and the 388 rounds came out the same again, event by event. Before that, only the rules alone had walked through these seeds, to test the levels and to count what luck and habits win. Seeds from 1000 on are free for training, but some of them have a board of the table, see the known limits. Finding the level of a new one takes half a minute on average, and several minutes for a few. With a C compiler, [fast_draw.py](fast_draw.py) does it in about a second
 - What is simplified:
   - Each car rolls on four steel balls and is pushed by a small motor that holds its speed. It has no wheels with flanges. Discs under the car run between the rails and steer it
   - Cars do not hook into each other. A car counts as coupled when it touches the engine or the last car of the train
@@ -94,11 +94,36 @@ python film.py results/rounds/win-300.npz --out downloads/win.mp4 --seconds 5
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 92.18 | 1 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 64.88 | 0 | 53.12 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 66.72 | 1 | 100 |
+| Shortcut | `swap_cars` | 0/16 | 0 | 59.89 | 0 | 37.5 |
+| Winning plan, new seeds | `win` | 64/64 | 0 | 91.81 | 1 | 100 |
+| Losing plan, new seeds | `lose` | 0/64 | 0 | 63.14 | 0 | 53.12 |
+| Losing plan, tested rule off, new seeds | `lose` | 64/64 | 0 | 64.85 | 1 | 100 |
+| Shortcut, new seeds | `swap_cars` | 0/64 | 0 | 58.14 | 0 | 37.5 |
 <!-- /results -->
 
-<!-- extra: not played yet -->
+One more condition, from `results/extra.csv`, on all 80 seeds:
 
-- Videos: TODO
+| Condition | Plan | Rule off | Completed | Timeouts | Mean time (s) | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Shortcut, its rule off | `swap_cars` | `hands_off` | 80/80 | 0 | 92.07 | 100 |
+
+All 400 trials were played once, on a Mac with an Apple M5 Pro, see [results/machine.json](results/machine.json). They took 24.4 minutes of processor time in all, and no process used more than 105 MB. They were played with commit `ada1e99`, which the tables name.
+
+- **What the table shows.** The two plans have the same skills and differ in one thing: the winning plan asks who will arrive first. With that question, all 80 rounds are won. Without it, all 80 end with `wrong_coupling_order`. In 60 of them, the wrong car reached the engine first: car 2 in 40, and car 3 in 20. In the other 20, car 1 was right, and then car 3 came before car 2. When the order does not matter, the same plan wins all 80
+- **What the right order costs.** The winning plan laid 10 to 12 pieces and took 74 to 107 s. The losing plan laid 5 to 9 pieces
+- **The shortcut loses by its own rule.** Lifting the cars over ends all 80 rounds with `car_touched`. With this rule off, it wins all 80
+- **New seeds.** 316 to 379 are new for the table, but not untouched, see [Environment](#environment)
+- **Repeats.** On the Mac, 12 trials of the table were played again, its four conditions on seeds 300, 340, and 379, and all came out the same. Before the table, the Mac played all five conditions on seeds 1, 2, and 3. These 15 trials had the same events in the same order as on the server with its other kind of processor, and came at most about 1.5 s earlier or later
+- **Rounds that end with the clock.** None
+- Videos: TODO. The winning and the losing plan, both on seed 300
+- **Recordings:** the winning and the losing trial of every seed from 300 to 379, 160 files, 26.9 MB, in [results/rounds/](results/rounds). [env/recording.py](env/recording.py) says what is in them
+- **What was checked in the original game, and what only in simulation:** nothing was checked in the game for this task. The rules come from web pages, and everything else was seen in simulation only
+- **What was not tested:** a comparison with the original game, a model or a learned policy, whether a model can read everything it needs from the pictures, a real robot, and the check on GitHub
 
 ### How far luck and habits get
 
@@ -124,7 +149,7 @@ The draw of a puzzle allows luck at most 8 % on any board. **The best fixed habi
 - Proposal: not posted yet
 - Author: [ChenYX24](https://github.com/ChenYX24), who is responsible for the task
 - Human hours: not counted yet. The author will add the number
-- What an AI assistant did, and who verified it: Gemini, an AI assistant, wrote the first draft of the idea. Claude (Claude Opus 5.6, in Claude Code) read the sources, changed the design, wrote the code, the tests, and these pages, and played the first rounds on a server. Gemini then read the rules and the code, and counted the chances of luck and habits again. It found three faults, which Claude reproduced and fixed, see [NOTES.md](NOTES.md#played-against-our-own-rules). Gemini has not seen the fixes. No person has checked the rules in the game yet
+- What an AI assistant did, and who verified it: Gemini, an AI assistant, wrote the first draft of the idea. Claude (Claude Opus 5.6, in Claude Code) read the sources, changed the design, wrote the code, the tests, and these pages, played the first rounds on a server, and wrote the script that played the tables and drew the pictures on a Mac. Gemini then read the rules and the code, and counted the chances of luck and habits again. It found three faults, which Claude reproduced and fixed, see [NOTES.md](NOTES.md#played-against-our-own-rules). Gemini has not seen the fixes. No person has checked the rules in the game yet
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed-and-why)
 - Help from the core team: none, apart from the Skill and its scripts
 - Known limits: the search that our plans use knows every layout, and a model has to find one by looking. The plans read the level from the simulator, and the skill that sets a piece down reads the true pose. A player who counts the cells of each way, as the game does, and forgets that a curve is shorter, does compare the ways, but not well enough: the smallest layout that looks right by this count is right on 72 % of the boards of the table. Nobody has tried whether pieces that lie as badly as the rules still allow slow a car down. **Boards repeat.** The tests of a puzzle are so strict that only a few hundred boards pass, about 250 by a rough count. The 80 seeds of the table have 71 different boards, and 4 of the 64 new seeds have a board of the first 16. The tray differs every time. Whoever trains on many seeds will meet most boards of the table. The best fixed habit wins on 16 % of the boards, see [How far luck and habits get](#how-far-luck-and-habits-get)
