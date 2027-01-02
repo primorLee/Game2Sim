@@ -1,0 +1,12 @@
+One round in a stationary robotics simulator. The three arms play separately on the same order. The initial state is shown from three cameras per arm, matching the live tool images. One human-requested product should be produced before the 180 s deadline. The HUD shows 0/1 product, 0/100 points, requested product ore, recipe YBYB. R = red, B = blue, Y = yellow. The other possible product is wood (RBRB). The four numbered positions are read in increasing y. Six sealed ingredient tins are in the rack. The access cover must be open for loading. The selector and open cover are checked at the first MIX press. A bad first press ends the trial. Each correctly occupied position currently earns 20 points, completion earns another 20. Processing takes five seconds. Slot support and release are required. The simulator holds position after your function returns until the trial ends.
+
+The only argument t is a public tool interface. Python and NumPy only. You may use a script specialized to this one layout. Any constants must come from this brief or the images. No filesystem, network, introspection or use of simulator internals.
+t.observe(camera='overhead') returns a dict with rgb (uint8 array 360x640x3, camera may also be 'bench' or 'wrist'), request (string), recipe (string), seconds, seconds_left, score (product count), benchmark_score, done and joints.
+t.move(x,y,z,gap) aims vertically down (x from .16 to .42, y from -.245 to .20, z from .019 to .136, gap .004 to .069 in metres).
+t.select(product) operates the selector with 'ore' or 'wood'.
+t.press() operates MIX.
+t.pick_place(x,y,slot) attempts a transfer from the specified horizontal point to integer position 1 through 4. The tool does not select a source or correct for horizontal errors.
+t.wait(seconds) holds for .01 to 180 simulated seconds.
+t.open_lid() operates the cover.
+All action tools are synchronous and return None. Computation time outside tools is free.
+Known locations in metres. In the overhead image, +y points to the right and +x down. The six initial centres (x,y) are (.20780,-.08442), (.20936,.04551), (.20547,.17243), (.29085,-.08688), (.29703,.04651), (.29590,.17025). Positions are centred at x=.391 and y=-.160,-.055,.050,.155. Switch (.290,-.205), selector (.175,-.21).

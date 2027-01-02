@@ -1,0 +1,49 @@
+{
+  "id": "rust-manual-tea-slots-panda",
+  "game": "Rust",
+  "part": "Manually seat portions for one requested batch at a mixing station",
+  "ability": "Understanding mechanisms",
+  "robot": {
+    "base": "fixed",
+    "hand": "gripper",
+    "robots": 1,
+    "model": "Franka Emika Panda"
+  },
+  "simulator": "MuJoCo 3.8.0 (CPU)",
+  "trial": "env.trial:run",
+  "seeds": [
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415
+  ],
+  "plans": {
+    "win": "win",
+    "lose": "lose",
+    "shortcut": "shortcut"
+  },
+  "tested_rule": "slot_order",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "duplicate_id"
+  ],
+  "on_github": {
+    "python": "3.12",
+    "setup": [
+      "pip install -r env/requirements.txt",
+      "python env/bootstrap.py"
+    ]
+  }
+}
