@@ -35,6 +35,7 @@ WORDS = {
 SAYS = {"passport_expired": "the passport has expired", "passport_city": "the city does not belong to the country", "passport_unknown": "the rule book knows no such country",
         "permit_expired": "the permit has expired", "permit_number": "the number on the permit is another one", "permit_name": "the name on the permit is another one",
         "old_ticket": "a ticket is no longer enough", "card_name": "the name on the ID card is another one", "card_born": "the birth date on the ID card is another one"}
+ONLY_VIEWERS = "red marks are shown to viewers only, not to the policy"
 TITLES = {"permit": "ENTRY PERMIT", "card": "ID CARD", "ticket": "ENTRY TICKET"}
 
 
@@ -126,7 +127,8 @@ def caption(image, film, plan, now, row, speed, lesson=()):
         for k, line in enumerate(lines[-4:]):
             draw.text((20, BAND + 90 + 46 * k), line, font=middle, fill=WHITE if k == len(lines[-4:]) - 1 else GRAY)
 
-    # the two papers
+    # the two papers. Nobody but the viewer gets this: a policy is never told what is wrong, see World.read() and interface.py
+    draw.text((1280, HIGH - 17), ONLY_VIEWERS, font=small, fill=GRAY, anchor="mm")
     shown = turn
     if lesson and past and past[-1]["event"] in ("citation", "day_over"):
         shown = max([e["traveller"] for e in past if e["event"] == "citation"], default=turn) - 1
@@ -139,7 +141,7 @@ def caption(image, film, plan, now, row, speed, lesson=()):
     passport, paper_2, today = traveller["passport"], traveller["paper"], TODAY.isoformat()
     wrong = wrong_with_passport(passport, today) + wrong_with_paper(passport, paper_2, today)
     for x, title, paper, seen in ((652, f"PASSPORT of traveller {shown + 1}", passport, here), (1290, TITLES[paper_2["kind"]] if open_ or gone else "SECOND PAPER", paper_2, open_ or gone)):
-        draw.rounded_rectangle((x, BAND + 14, x + 616, HIGH - 10), radius=10, outline=(90, 96, 106), width=2)
+        draw.rounded_rectangle((x, BAND + 14, x + 616, HIGH - 34), radius=10, outline=(90, 96, 106), width=2)
         draw.text((x + 18, BAND + 22), title + (", nobody looked at it" if seen and paper is paper_2 and not open_ else ""), font=small, fill=GRAY)
         if not seen:
             draw.text((x + 308, BAND + 160), "on the way" if not here else "hidden below the passport", font=middle, fill=GRAY, anchor="mm")

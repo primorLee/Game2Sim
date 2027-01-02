@@ -3,7 +3,7 @@
     python look/stills.py recordings/win-300.npz --out downloads/stills
 
 1_scene.jpg, 2_close.jpg, 3_work.jpg, and 4_eyes.jpg, where the camera under the ceiling is on the left and the one at the wrist on the
-right. A bar on top of each picture shows the numbers of the game at that moment: the clock, the credits of the 50, and the citations. It is painted
+right, both at the same moment: one at which the camera at the wrist sees all that is printed on the passport and on the second paper. A bar on top of each picture shows the numbers of the game at that moment: the clock, the credits of the 50, and the citations. It is painted
 over the picture, as in the video. Each one stays below 600 KB. --more also draws the pictures that we did not choose.
 
 --search first draws small pictures under 27 mixtures of sun, sky, and lamps, takes the one in which the room and the view through the
@@ -28,7 +28,7 @@ from env.recording import load
 from film import TOP, numbers
 
 WIDE, HIGH, MOST_BYTES = 1920, 1080, 600_000
-FOUR = {"1_scene": ("scene",), "2_close": ("close",), "3_work": ("lift",), "4_eyes": ("before", "after")}
+FOUR = {"1_scene": ("scene",), "2_close": ("close",), "3_work": ("lift",), "4_eyes": ("eyes_desk", "eyes_wrist")}
 
 
 def moments(film, plan):
@@ -47,12 +47,41 @@ def moments(film, plan):
     return {"turn": turn, "arrived": row(mine("papers_arrive") + 0.05), "lifted": doing("lifting", mine("papers_arrive")) + 9, "side by side": reading + 2, "read": last, "stamped": row(mine("stamped") + 0.05)}
 
 
+def both_seen(film, plan, when):
+    """A row at which everything can be read at once while the second paper lies open: the camera at the wrist sees every printed place of both papers, and the one under
+    the ceiling every one of the passport. The middle of the longest stretch of such rows, or of rows at which the camera at the wrist alone sees both. It asks the rays of env/world.py and looks at no picture."""
+    import mujoco
+
+    from env.rules import Game
+    from env.world import World
+
+    level, rows, worth = World(plan, Game(plan["travellers"])), range(when["side by side"] - 20, when["read"] + 60), []
+    for row in rows:
+        level.data.qpos[:] = film["qpos"][row]
+        mujoco.mj_forward(level.model, level.data)
+        both = all(level.sees("robot/wrist", paper) == 1.0 for paper in ("passport", "paper"))
+        worth.append(2 if both and level.sees("desk", "passport") == 1.0 else 1 if both else 0)
+    if not max(worth):
+        raise SystemExit("the camera at the wrist never sees both papers as a whole")
+    long, _, first = max((len(run), -at, at) for at, worthy, run in runs(worth) if worthy == max(worth))
+    return rows[first + long // 2]
+
+
+def runs(numbers):
+    """Where each stretch of equal numbers begins, the number, and the stretch."""
+    at = 0
+    for number, run in itertools.groupby(numbers):
+        run = list(run)
+        yield at, number, run
+        at += len(run)
+
+
 def cameras(when):
     """name: row, and either the name of a camera of the level or the places of an eye and of what it looks at."""
     x = lay.DOC_X
     return {
         "scene": (when["stamped"], ((-0.95, 0.92, 0.95), (0.55, -0.10, 0.17))), "close": (when["read"], ((0.26, 0.095, 0.23), (x - 0.01, 0.090, 0.012))),
-        "lift": (when["lifted"], ((0.16, 0.36, 0.26), (x, 0.01, 0.06))), "before": (when["arrived"], "desk"), "after": (when["read"], "robot/wrist"),
+        "lift": (when["lifted"], ((0.16, 0.36, 0.26), (x, 0.01, 0.06))), "eyes_desk": (when["both"], "desk"), "eyes_wrist": (when["both"], "robot/wrist"),
         "more_stamp": (when["stamped"], ((0.18, 0.36, 0.30), (x, -0.03, 0.06))), "more_front": (when["lifted"], ((-1.05, 0.10, 0.95), (0.60, 0.0, 0.15))), "more_ceiling": (when["side by side"], "desk"),
     }
 
@@ -133,6 +162,7 @@ def main():
     film = load(asked.recording)
     plan = lay.layout_of(film["about"]["seed"])
     when = moments(film, plan)
+    when["both"] = both_seen(film, plan, when)
     asked.out.mkdir(parents=True, exist_ok=True)
     drawn = {}
     with View(plan, WIDE, HIGH, [when["turn"]]) as view:

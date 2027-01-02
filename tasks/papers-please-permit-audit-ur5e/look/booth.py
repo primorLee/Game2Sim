@@ -156,6 +156,16 @@ class Dresser:
         shape.add_to(self.spec, name)
         return body.add_geom(name=name, type=mujoco.mjtGeom.mjGEOM_MESH, meshname=name, material=name, pos=middle, contype=0, conaffinity=0, mass=0)
 
+    def disc(self, body, name, picture, middle, wide, rough=0.75, sides=64):
+        """A round picture that faces up, `wide` from its middle to its edge. The corners of the picture are cut off in the shape, because the renderer paints them even where the picture is clear."""
+        texture(self.spec, name, picture, SPACE.mjCOLORSPACE_SRGB)
+        material = self.spec.add_material(name=name, rgba=(0.72, 0.72, 0.72, 1), roughness=rough, metallic=0.0)
+        material.textures[int(ROLE.mjTEXROLE_RGB)] = name
+        shape, turns = Shape(1.0), [2 * math.pi * i / sides for i in range(sides)]
+        shape.face([(wide * math.sin(a), -wide * math.cos(a), 0) for a in turns], places=[((1 + math.cos(a)) / 2, (1 - math.sin(a)) / 2) for a in turns])
+        shape.add_to(self.spec, name)
+        return body.add_geom(name=name, type=mujoco.mjtGeom.mjGEOM_MESH, meshname=name, material=name, pos=middle, contype=0, conaffinity=0, mass=0)
+
     def print(self, picture):
         """A printed page. A draft makes it smaller."""
         step = 1 if not self.small else 2 if self.small > 64 else 4
@@ -212,7 +222,7 @@ def room(d):
     between(s["dado"], (x1 - 0.02, left, z0), (x1 + thick, right, -0.04))
     for a, b in (((x0, y0, rail), (x1 - 0.02, y0 + 0.014, rail + 0.03)), ((x0, y1 - 0.014, rail), (x1 - 0.02, y1, rail + 0.03)), ((x0, y0, rail), (x0 + 0.014, y1, rail + 0.03))):
         between(s["desk"], a, b)
-    # the window: a steel frame, the pane, and a round grille to speak through
+    # the window: a steel frame, the pane, and a round plate with small holes to speak through
     f = 0.022
     for low, high in (((left, 0.0), (left + 0.045, top)), ((right - 0.045, 0.0), (right, top)), ((left, top - 0.045), (right, top)), ((left, lay.SLOT_HIGH), (right, lay.SLOT_HIGH + 0.018))):
         between(s["metal"], (x1 - f, *low), (x1 + f, *high), soft=0.004)
@@ -221,13 +231,7 @@ def room(d):
         between(s["metal"], (x1 - 0.02, a, 0.0), (x1 + 0.02, b, lay.SLOT_HIGH), soft=0.003)
         between(s["metal"], (x1 - 0.016, side * 0.335 - 0.012, lay.SLOT_HIGH), (x1 + 0.016, side * 0.335 + 0.012, top), soft=0.003)
     between(s["glass"], (x1 - 0.003, left, lay.SLOT_HIGH), (x1 + 0.003, right, top), soft=0.0005)
-    for r, z in ((0.062, 0), (0.046, 0.0), (0.030, 0.0), (0.014, 0.0)):
-        for i in range(36):
-            a, b = 2 * math.pi * i / 36, 2 * math.pi * (i + 1) / 36
-            p, q = [(x1 - 0.007, r * math.cos(t), 0.20 + r * math.sin(t)) for t in (a, b)]
-            p2, q2 = [(x1 - 0.007, (r - 0.007) * math.cos(t), 0.20 + (r - 0.007) * math.sin(t)) for t in (a, b)]
-            s["steel"].face([p, q, q2, p2])
-            s["steel"].face([p2, q2, q, p])
+    grille(s)
     # the desk: a board with a softer edge, drawers below, and a writing mat let into the top
     near, half = lay.BAY
     for low, high in (((near, y0), (x1 + 0.36, y1)), ((-0.27, y0), (near, -half)), ((-0.27, half), (near, y1))):
@@ -246,6 +250,22 @@ def room(d):
         between(s["dark steel"], (-0.19, -0.19, z0), (0.19, 0.19, z0 + 0.012), soft=0.003)
         plate(s)
     d.hang(d.spec.worldbody, s)
+
+
+def grille(s):
+    """The round metal plate on the pane with the small holes to speak through. It lies on the side of the robot."""
+    back, front, wide, middle, sides = lay.GLASS_X - 0.003, lay.GLASS_X - 0.008, 0.066, 0.20, 60
+    ring = lambda x, r, y=0.0, z=0.0, n=sides: [(x, y - r * math.cos(2 * math.pi * i / n), middle + z + r * math.sin(2 * math.pi * i / n)) for i in range(n)]
+    low, rim, top = ring(back, wide), ring(front + 0.0015, wide), ring(front, wide - 0.0015)
+    s["steel"].face(top)
+    for a, b in ((low, rim), (rim, top)):
+        for i in range(sides):
+            k = (i + 1) % sides
+            s["steel"].face([a[i], a[k], b[k], b[i]])
+    for many, far in ((1, 0.0), (6, 0.015), (12, 0.030), (18, 0.045)):
+        for i in range(many):
+            t = 2 * math.pi * i / many
+            s["black"].face(ring(front - 0.0002, 0.0036, far * math.cos(t), far * math.sin(t), 14))
 
 
 def plate(s):
@@ -350,9 +370,7 @@ def desk_things(d):
     s["dark steel"].turned((x, y, 0), [(wide, 0), (wide, high - 0.005), (wide - 0.002, high), (wide - 0.0045, high), (wide - 0.005, high - 0.004), (0, high - 0.004)], sides=48)
     s["glass"] = Shape(1.0)
     s["glass"].turned((x, y, high - 0.0005), [(wide - 0.004, 0), (0, 0.0008)], sides=40)
-    face = printed.dial()
-    span = np.linspace(-1, 1, face.shape[0])
-    d.sheet(world, "dial", np.dstack([face, (255 * (np.hypot(*np.meshgrid(span, span)) < 0.985)).astype(np.uint8)]), (x, y, high - 0.0036), (wide - 0.005, wide - 0.005))
+    d.disc(world, "dial", printed.dial(), (x, y, high - 0.0036), wide - 0.005)
     for name, long, thick, up in (("hour hand", 0.015, 0.0016, 0.0028), ("minute hand", 0.024, 0.0011, 0.0020)):
         hand = d.fresh("black")
         between(hand["black"], (-0.005, -thick, 0), (long, thick, 0.0005), soft=0.0002)
