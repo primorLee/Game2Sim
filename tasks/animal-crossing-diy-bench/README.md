@@ -4,13 +4,13 @@ Hello Robot Stretch 3 works a multi-step DIY sequence in a MuJoCo island clearin
 
 ## Task
 
-- Task ID: `animal-crossing-diy-bench`
+- Task ID: `animal-crossing-diy-bench` (sibling robots in the same PR: `animal-crossing-diy-bench-google-robot`, `animal-crossing-diy-bench-panda-allegro`)
 - Proposal: https://github.com/primorLee/Game2Sim/issues/52
 - Authors: `hlguo1` (task design, rules, simulation verification, and review)
 - Others who helped: none
 - Ability: Long-horizon planning
 - Decision being tested: building the prerequisite tool before harvesting wood (`craft_axe_then_chair` crafts and equips the flimsy axe before striking the tree; `chop_without_axe` skips crafting the axe and strikes bare-handed)
-- Sub-goals and action kinds: 6 scored sub-goals per trial (`axe_crafted`, 3x `wood_chopped`, `chair_crafted`, `chair_delivered`) and 5 action kinds (`drive`, `grasp`, `place`, `press`, `chop`)
+- Sub-goals and action kinds: 6 scored sub-goals per trial (`axe_crafted`, 3x `wood_chopped`, `chair_crafted`, `chair_delivered`) and 5 action kinds total — 3 without grasping and placing (`drive`, `press`, `chop`) plus `grasp` and `place`
 - Changes to the rules of the game: `2` branches + `1` stone for the flimsy axe, `3` wood for the wooden chair, physical spring craft button and tree strike pad, and a `185.0 s` time limit measured from dev seeds `16-23`; see [RULES.md](RULES.md)
 
 ## Environment
