@@ -6,10 +6,13 @@ from importlib.util import find_spec
 from pathlib import Path
 
 os.environ.setdefault("MUJOCO_GL", "egl")   # the camera renders off screen
-PANDA = Path(__file__).resolve().parent.parent / "downloads" / "mujoco_menagerie" / "franka_emika_panda" / "panda.xml"
+import json  # noqa: E402
+
+MANIFEST = json.loads((Path(__file__).resolve().parent.parent / "env" / "assets.json").read_text(encoding="utf-8"))
+ARM = [Path(__file__).resolve().parent.parent / "downloads" / "mujoco_menagerie" / f / "LICENSE" for f in MANIFEST["folders"]]
 
 
-@unittest.skipUnless(find_spec("mujoco") and find_spec("numpy") and PANDA.exists(), "needs mujoco, numpy, and python env/fetch_assets.py")
+@unittest.skipUnless(find_spec("mujoco") and find_spec("numpy") and all(p.exists() for p in ARM), "needs mujoco, numpy, and python env/fetch_assets.py")
 class ToolsOnly(unittest.TestCase):
     def test_two_parts_by_tools_alone(self):
         from agent.tools import PLACES, TOOLS, Tools

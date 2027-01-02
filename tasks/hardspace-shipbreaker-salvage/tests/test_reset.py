@@ -6,7 +6,7 @@ import unittest
 from env import layout as L
 from env import world as W
 
-HAVE = importlib.util.find_spec("mujoco") is not None and (W.PANDA / "panda.xml").exists()
+HAVE = importlib.util.find_spec("mujoco") is not None and W.ARM.exists()
 
 
 @unittest.skipUnless(HAVE, "needs mujoco and python env/fetch_assets.py")

@@ -10,6 +10,7 @@ import math
 import numpy as np
 
 from env import layout as L
+from env import robot as R
 from env.sim import CONTROL_S, DRIVE_A, DRIVE_V, GRIP_CLOSED, GRIP_OPEN, HOME, TURN_A, TURN_V, wrap
 
 ABOVE = 0.14          # m above the top of the part, before the hand goes down
@@ -121,7 +122,7 @@ class Skills:
         return self.sim.gripper_width() > 0.01       # the fingers stopped on something
 
     def open(self, seconds=0.6):
-        self.sim.grip = GRIP_OPEN
+        self.sim.grip = R.GRIP_WIDE
         self.wait(seconds, "letting go")
 
     # --- what the plans build from these ---
