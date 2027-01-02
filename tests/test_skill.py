@@ -540,6 +540,15 @@ class Scripts(unittest.TestCase):
         self.swap("README.md", "- Videos: none yet", "- Videos:\n  - [a win](https://example.com/win)")
         self.assertNotIn("links no videos", self.check()[1])
 
+    def test_overlapping_seed_ranges_stop_before_a_scan_or_replay(self):
+        self.assertEqual(self.play("--only", "win")[0], 0)
+        for script, flags in (("scan_layouts.py", ()), ("run_trials.py", ("--replay", "--only", "win"))):
+            with self.subTest(script=script):
+                code, said = call(script, self.toy, *flags, "--seeds", "0-1,1-2")
+                self.assertEqual(code, 2, said)
+                self.assertIn("seed 1 appears more than once", said)
+        self.assertFalse((self.toy / "results" / "layouts.csv").exists())
+
     def test_a_scan_says_how_long_a_win_takes(self):
         code, said = call("scan_layouts.py", self.toy, "--seeds", "0-39")
         self.assertEqual(code, 0, said)

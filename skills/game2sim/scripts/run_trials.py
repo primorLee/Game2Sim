@@ -44,13 +44,17 @@ ENDING = ["completed", "timed_out", "prohibited_action"]
 
 def numbers(text):
     """'0-3,7' becomes [0, 1, 2, 3, 7]."""
-    out = []
+    out, seen = [], set()
     for piece in text.split(","):
         first, _, last = piece.partition("-")
         seeds = range(int(first), int(last or first) + 1)
         if not seeds:
             raise ValueError(f"{piece} counts down")
-        out += seeds
+        for seed in seeds:
+            if seed in seen:
+                raise argparse.ArgumentTypeError(f"seed {seed} appears more than once")
+            seen.add(seed)
+            out.append(seed)
     return out
 
 
