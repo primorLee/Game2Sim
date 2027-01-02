@@ -63,12 +63,16 @@ At the 134 s deadline, the smallest wrist-guided margin was **0.164 s**. Even th
 
 [The yard from above](views/yard.jpg) · [Ship](views/ship.jpg) · [Scrap](views/scrap.jpg) · [First pickup](views/pickup.jpg) · [Head after pickup](views/head.png) · [Wrist before pickup](views/wrist.png)
 
-- Videos: [Win · 52.32 s](https://github.com/MichaelCao0/Game2Sim/releases/download/issue69-data-v2/panda-win-0.mp4) · [Loss · 41.64 s](https://github.com/MichaelCao0/Game2Sim/releases/download/issue69-data-v2/panda-lose-0.mp4). Both use seed 0 and show the same start.
-- [Versioned dataset](https://github.com/MichaelCao0/Game2Sim/releases/tag/issue69-data-v2) · [ZIP · 117.0 MB](https://github.com/MichaelCao0/Game2Sim/releases/download/issue69-data-v2/panda-data.zip) · [SHA-256 manifest](https://github.com/MichaelCao0/Game2Sim/releases/download/issue69-data-v2/SHA256SUMS) · [Download and verify](ASSETS.md#inspect-the-evidence)
+- Videos: [Win · 52.32 s](https://github.com/MichaelCao0/Game2Sim/releases/download/issue69-data-v3/panda-win-0.mp4) · [Loss · 41.64 s](https://github.com/MichaelCao0/Game2Sim/releases/download/issue69-data-v3/panda-lose-0.mp4). Both use seed 0 and show the same start.
+- [Versioned dataset](https://github.com/MichaelCao0/Game2Sim/releases/tag/issue69-data-v3) · [ZIP · 117.1 MB](https://github.com/MichaelCao0/Game2Sim/releases/download/issue69-data-v3/panda-data.zip) · [SHA-256 manifest](https://github.com/MichaelCao0/Game2Sim/releases/download/issue69-data-v3/SHA256SUMS) · [Download and verify](ASSETS.md#inspect-the-evidence)
 
 Jump to **37.20 s** in either video. The last yellow part starts to rattle. The winning plan takes the bypass, closes both entrances and pushes the lever at 51.00 s. It keeps all 240 credits. The losing plan drives straight and gets caught at 40.32 s. Four pieces remain aboard but the retained value falls from 183 to zero.
 
 The 720p videos use the native MuJoCo driver view with head and wrist insets. Transfers run at 6× between slower 1× segments. The HUD shows the active speed, simulation time, plan, seed, cargo count and credits. The ZIP contains all 64 state streams and matching poses (151,077 saved states), 72 control results, event logs and both video frame maps. The [trial table](results/trials.csv) and [traces](results/traces/) are also in this checkout.
+
+## Player trials
+
+[Seven checks](results/self-check.md) · [All model scores](results/models/scores.csv). GPT-6.3 Astra and GPT-6.2 Astra each wrote three policies. On this arm in the last round, the audio-based policy won both paired starts. The policy that chose from a reset image won one. The two starts were reused for feedback. The return omits landing and indoor exploration.
 
 ## Work record
 

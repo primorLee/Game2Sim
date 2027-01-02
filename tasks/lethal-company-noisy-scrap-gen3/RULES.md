@@ -18,7 +18,7 @@ The sources below describe play. The numbers in the third column define this ben
 
 ## Kept, changed, left out
 
-This comparison covers one return from the exit. It does not include the shop, exploration inside the facility or subsequent sale days.
+For one ordinary solo moon day, count 10 kept, 4 changed and 6 left out (60% from memory, with half credit for each change). The first 17 rows describe the narrower return in #69. The last three explain why this task starts too late to cover a full day. The ship shop and later sale days are outside this comparison.
 
 | Player concern | Implementation | Status |
 |---|---|---|
@@ -39,6 +39,9 @@ This comparison covers one return from the exit. It does not include the shop, e
 | Drop-induced chatter and other sound sources | No response to footsteps, voice or dropping a part | Left out |
 | Enemy groups, combat and evasion by crouching | No combat and a single patrol | Left out |
 | Door power and manual reopening | No pressure drain, refill or second button | Left out |
+| Land and reach a facility | Starts outside the exit | Left out |
+| Explore rooms and find scrap | Five pieces are already staged | Left out |
+| Survive indoor hazards and bring the haul outside | The encounter starts after extraction | Left out |
 
 ## Scoring, start, and end
 
