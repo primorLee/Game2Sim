@@ -1,8 +1,8 @@
 # 53 games
 
-We sorted 53 games by the main ability they test. Each entry suggests a part to start with and the simplest robot that we expect to be able to do the work. You can choose another part of the same game. One entry, R.E.P.O., has been built, and the core team is working on parts of Minecraft and It Takes Two.
+We sorted 53 games by the main ability they test. Each entry suggests a part to start with and the simplest robot that we expect to be able to do the work. The finished task is a complete level, or one whole round if the game has no levels, also where the part named here is smaller. It needs [three robots of different models](CONTRIBUTING.md#what-a-task-needs), so choose two more yourself. Only a robot with a dexterous hand is enough alone. You can choose another part of the same game. One entry, R.E.P.O., has been built, and the core team is working on parts of Minecraft and It Takes Two. Overcooked! 2 is taken, because another team has already finished it.
 
-**How to claim.** Search the [open issues](https://github.com/primorLee/Game2Sim/issues) and the folders in [`tasks/`](tasks) for the game first. They show what others are building and what is done. The [contribution guide](CONTRIBUTING.md) then takes you through the first two steps of the [Skill](skills/game2sim/SKILL.md), which give you the rules and the robot for your proposal. The **Claim** link of the game opens the form. A claim does not reserve a part. Several teams may build the same one, and the first to finish it gets it.
+**How to claim.** Look for the game on the [progress board](https://game2sim.com/progress/) and in [`tasks/`](tasks) first. They show what others are building and what is done. The [contribution guide](CONTRIBUTING.md) then takes you through the first two steps of the [Skill](skills/game2sim/SKILL.md), which give you the rules and the robot for your proposal. The **Claim** link of the game opens the form. A claim does not reserve a part. Several teams may build the same one, and the first to finish it gets it.
 
 **If your game is not on the list,** [propose it](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+). A part of a game qualifies when
 
@@ -22,7 +22,7 @@ A slow player loses. Orders expire, ingredients spoil, or customers leave.
 | Cooking Simulator | Cook two orders side by side before their time runs out | Wheeled, gripper | `cooking-simulator` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Cooking+Simulator%3A+) |
 | Mole's World | Cook enough dishes before the restaurant opens | Wheeled, gripper | `moles-world` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Mole%27s+World%3A+) |
 | Shawarma Legend | Slice, fill, and wrap the orders of three customers before they leave | Wheeled, dexterous | `shawarma-legend` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Shawarma+Legend%3A+) |
-| Overcooked! 2 | Serve the orders of one level with two robots | Two or more, wheeled, gripper | `overcooked-2` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Overcooked!+2%3A+) |
+| Overcooked! 2 | Serve the orders of one level with two robots | Two or more, wheeled, gripper | `overcooked-2` | Taken |
 | Papa's Burgeria | Grill and stack the burgers of several tickets at once | Wheeled, gripper | `papas-burgeria` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Papa%27s+Burgeria%3A+) |
 | Moving Out 2 | Load three pieces of furniture before the time is up | Wheeled, gripper | `moving-out-2` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Moving+Out+2%3A+), [starter idea](STARTER_IDEAS.md#load-parcels-before-a-deadline) |
 | Supermarket Simulator | Keep the shelves filled while customers wait at the checkout | Wheeled, gripper | `supermarket-simulator` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Supermarket+Simulator%3A+) |
@@ -47,7 +47,7 @@ Items are dented, spilled, or dropped, and the player pays for it.
 | Game | A part to start with | Robot | ID | |
 |---|---|---|---|---|
 | Surgeon Simulator | Replace one organ before the patient loses too much blood | Wheeled, dexterous | `surgeon-simulator` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Surgeon+Simulator%3A+) |
-| R.E.P.O. | Built by the core team: [ten levels](tasks) | Wheeled, gripper | `repo` | [See it](https://primorlee.github.io/Game2Sim/#example) |
+| R.E.P.O. | Built by the core team: [ten levels](tasks) | Wheeled, gripper | `repo` | [See it](https://game2sim.com/#example) |
 | Death Stranding | Carry a tall stack of cargo over rough ground without a fall | Humanoid, gripper | `death-stranding` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Death+Stranding%3A+) |
 | PEAK | Climb one rock face, where every injury leaves less stamina | Humanoid, gripper | `peak` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+PEAK%3A+) |
 
