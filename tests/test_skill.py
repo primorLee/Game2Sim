@@ -688,6 +688,14 @@ class Scripts(unittest.TestCase):
         self.assertNotEqual(call("new_task.py", "powerwash-simulator-panel", "--into", into)[0], 0, "it must not overwrite a folder")
         self.assertNotEqual(call("new_task.py", "Power Wash", "--into", into)[0], 0)
 
+    def test_new_task_rejects_into_that_is_not_a_folder(self):
+        blocked = Path(self.place.name) / "not-a-folder"
+        blocked.write_text("not a folder", encoding="utf-8")
+        code, said = call("new_task.py", "my-game-crane", "--into", blocked)
+        self.assertNotEqual(code, 0)
+        self.assertIn("is not a folder", said)
+        self.assertNotIn("Traceback", said)
+
     def test_a_game_that_is_not_in_the_catalog_gets_a_folder_too(self):
         into = Path(self.place.name) / "tasks"
         code, said = call("new_task.py", "powerwash-panel", "--into", into)
