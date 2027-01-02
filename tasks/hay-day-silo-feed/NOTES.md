@@ -29,3 +29,9 @@
 - A cloth-looking rigid packet was a poor material match. Both hands now handle sealed steel sample tins with the same mass and grip width. Taking a lid off and dispensing grain are outside the task. Real-time MuJoCo draws every camera.
 - The Allegro fingers can touch a tilted tin while it settles. Trying higher release targets of 84 and 96 mm increased rotation and at 96 mm lost a delivery on seed 1005. We retained 76 mm. The audit distinguishes a transient held contact followed by 32 free ticks from the shortcut's final tin, which never receives credit. The game rules are unchanged.
 - The preview uses the first lift of seed 22 and the comparison uses seed 1000. Use the paired folder to compare hands. The times and files described above in the prototype history refer to earlier models.
+
+## Three-model revision
+
+At the first take, the closed hand pushes the scale cover away and pulls the switch guard toward the base. Both have 144 mm of travel. The receiver and order key require at least 110 mm of clearance on their respective slides. The handle and its top trim transmit force through contact. The rails and guides are fixed.
+
+The first switch placement left only 123 mm between stations. Moving the switch 10 mm toward the arm restored the 125 mm minimum. The layout check covers 160 seeds. The archive audit checks contact on each handle or its raised trim during the corresponding stroke. No extra human time has been estimated for this automated pass.

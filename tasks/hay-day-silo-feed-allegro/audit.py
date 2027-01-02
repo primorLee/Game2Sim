@@ -211,6 +211,17 @@ def archive(data, row, events, cfg, times, states, model):
     assert json.loads(str(data["events"])) == events
     assert json.loads(str(data["layout"])) == json.loads(json.dumps(cfg))
     ticks = data["tick"]
+    # Both slide joints must move under handle contact before the first pickup.
+    ids = data["geom_names"][data["contact_pairs"]]
+    for joint, verb, handle in ((-2, "push", "shutterbar"), (-1, "pull", "latchbar")):
+        phase = np.flatnonzero(data["action"] == verb)
+        stroke = data["qpos"][phase, joint]
+        assert stroke[0] < 0.025 and stroke[-1] >= 0.11
+        window = ids[
+            data["contact_offsets"][phase[0]] : data["contact_offsets"][phase[-1] + 1]
+        ]
+        assert handle in window or handle.replace("bar", "trim") in window
+
     np.testing.assert_array_equal(
         ticks, np.r_[np.arange(0, times[-1], HZ // 20), times[-1]]
     )
@@ -219,13 +230,13 @@ def archive(data, row, events, cfg, times, states, model):
         np.column_stack([data[k] for k in ("wheat", "corn", "queued", "admitted")]),
         expected,
     )
-    for field, width in (("qpos", 59), ("qvel", 54), ("ctrl", 23)):
+    for field, width in (("qpos", 61), ("qvel", 56), ("ctrl", 23)):
         values = data[field]
         assert values.shape == (len(ticks), width) and np.isfinite(values).all()
     assert len(data["action"]) == len(ticks)
     assert data["qpos"].dtype == np.float64
     np.testing.assert_allclose(
-        data["qpos"][0, 24:].reshape(5, 7)[:, :2], cfg["positions"], atol=0.0001
+        data["qpos"][0, 24:-2].reshape(5, 7)[:, :2], cfg["positions"], atol=0.0001
     )
     metadata(data, model)
     sensors(data["sensors"], events)

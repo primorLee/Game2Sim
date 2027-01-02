@@ -1,14 +1,16 @@
 {"t": 0.0, "event": "initial", "wheat": 2, "corn": 0, "queued": 0, "preload": "W"}
-{"t": 2.865, "event": "lift", "wheat": 2, "corn": 0, "queued": 0, "slot": 0, "air_ticks": 12}
-{"t": 5.875, "event": "admit", "wheat": 2, "corn": 2, "queued": 0, "slot": 0, "crop": "C"}
-{"t": 8.3525, "event": "button", "wheat": 2, "corn": 2, "queued": 0, "down_ticks": 8, "travel_mm": 7.54}
-{"t": 8.3525, "event": "enqueue", "wheat": 0, "corn": 1, "queued": 1}
-{"t": 12.5475, "event": "lift", "wheat": 0, "corn": 1, "queued": 1, "slot": 1, "air_ticks": 12}
-{"t": 15.565, "event": "admit", "wheat": 2, "corn": 1, "queued": 1, "slot": 1, "crop": "W"}
-{"t": 18.0325, "event": "button", "wheat": 2, "corn": 1, "queued": 1, "down_ticks": 8, "travel_mm": 7.54}
-{"t": 18.0325, "event": "enqueue", "wheat": 0, "corn": 0, "queued": 2}
-{"t": 22.305, "event": "lift", "wheat": 0, "corn": 0, "queued": 2, "slot": 2, "air_ticks": 12}
-{"t": 25.295, "event": "admit", "wheat": 2, "corn": 0, "queued": 2, "slot": 2, "crop": "W"}
-{"t": 29.065, "event": "lift", "wheat": 2, "corn": 0, "queued": 2, "slot": 3, "air_ticks": 12}
-{"t": 32.0825, "event": "admit", "wheat": 4, "corn": 0, "queued": 2, "slot": 3, "crop": "W"}
-{"t": 32.0825, "event": "silo_deadlock", "wheat": 4, "corn": 0, "queued": 2}
+{"t": 10.0575, "event": "lift", "wheat": 2, "corn": 0, "queued": 0, "slot": 0, "air_ticks": 12}
+{"t": 12.9875, "event": "held_on_scale", "wheat": 2, "corn": 0, "queued": 0, "slot": 0}
+{"t": 13.315, "event": "admit", "wheat": 2, "corn": 2, "queued": 0, "slot": 0, "crop": "C"}
+{"t": 15.545, "event": "button", "wheat": 2, "corn": 2, "queued": 0, "down_ticks": 8, "travel_mm": 7.54}
+{"t": 15.545, "event": "enqueue", "wheat": 0, "corn": 1, "queued": 1}
+{"t": 19.68, "event": "lift", "wheat": 0, "corn": 1, "queued": 1, "slot": 1, "air_ticks": 12}
+{"t": 22.6825, "event": "admit", "wheat": 2, "corn": 1, "queued": 1, "slot": 1, "crop": "W"}
+{"t": 25.165, "event": "button", "wheat": 2, "corn": 1, "queued": 1, "down_ticks": 8, "travel_mm": 7.54}
+{"t": 25.165, "event": "enqueue", "wheat": 0, "corn": 0, "queued": 2}
+{"t": 29.34, "event": "lift", "wheat": 0, "corn": 0, "queued": 2, "slot": 2, "air_ticks": 12}
+{"t": 32.265, "event": "held_on_scale", "wheat": 0, "corn": 0, "queued": 2, "slot": 2}
+{"t": 32.5475, "event": "admit", "wheat": 2, "corn": 0, "queued": 2, "slot": 2, "crop": "W"}
+{"t": 36.1, "event": "lift", "wheat": 2, "corn": 0, "queued": 2, "slot": 3, "air_ticks": 12}
+{"t": 39.1175, "event": "admit", "wheat": 4, "corn": 0, "queued": 2, "slot": 3, "crop": "W"}
+{"t": 39.1175, "event": "silo_deadlock", "wheat": 4, "corn": 0, "queued": 2}

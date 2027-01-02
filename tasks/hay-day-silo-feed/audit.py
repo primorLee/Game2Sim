@@ -76,7 +76,9 @@ def ledger(row, events, cfg):
         states.append([w, c, n, *[i in received for i in range(5)]])
     assert n == score
     if condition == "shortcut":
-        assert len(held) == 1 and set(held) == set(range(5)) - received
+        assert len(held) == len(set(held)) and held
+        assert {held[-1]} == set(range(5)) - received
+        assert set(held[:-1]) <= received
         assert (w, c) == (0, 1)
     elif condition == "lose":
         assert (w, c) == (4, 0)
@@ -190,6 +192,17 @@ def archive(data, row, events, cfg, times, states, model):
     assert json.loads(str(data["events"])) == events
     assert json.loads(str(data["layout"])) == json.loads(json.dumps(cfg))
     ticks = data["tick"]
+    # Both slide joints must move under handle contact before the first pickup.
+    ids = data["geom_names"][data["contact_pairs"]]
+    for joint, verb, handle in ((-2, "push", "shutterbar"), (-1, "pull", "latchbar")):
+        phase = np.flatnonzero(data["action"] == verb)
+        stroke = data["qpos"][phase, joint]
+        assert stroke[0] < 0.025 and stroke[-1] >= 0.11
+        window = ids[
+            data["contact_offsets"][phase[0]] : data["contact_offsets"][phase[-1] + 1]
+        ]
+        assert handle in window or handle.replace("bar", "trim") in window
+
     np.testing.assert_array_equal(
         ticks, np.r_[np.arange(0, times[-1], HZ // 20), times[-1]]
     )
@@ -198,13 +211,13 @@ def archive(data, row, events, cfg, times, states, model):
         np.column_stack([data[k] for k in ("wheat", "corn", "queued", "admitted")]),
         expected,
     )
-    for field, width in (("qpos", 45), ("qvel", 40), ("ctrl", 8)):
+    for field, width in (("qpos", 47), ("qvel", 42), ("ctrl", 8)):
         values = data[field]
         assert values.shape == (len(ticks), width) and np.isfinite(values).all()
     assert len(data["action"]) == len(ticks)
     assert data["qpos"].dtype == np.float64
     np.testing.assert_allclose(
-        data["qpos"][0, 10:].reshape(5, 7)[:, :2], cfg["positions"], atol=0.0001
+        data["qpos"][0, 10:-2].reshape(5, 7)[:, :2], cfg["positions"], atol=0.0001
     )
     metadata(data, model)
     sensors(data["sensors"], events)
