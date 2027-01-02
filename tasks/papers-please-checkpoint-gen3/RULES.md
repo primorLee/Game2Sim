@@ -63,3 +63,7 @@ The entrants do not move in the scene. Each passport appears in the inbound tray
 - How the game treats a passport with both stamps, and a passport handed back unstamped: not found. Both are citations here (own)
 - How much a penalty costs: not found. 5 credits here (own)
 - The Fandom wiki pages could not be opened by the search. StrategyWiki, TheSixthAxis, and the Steam discussion were quoted from text in the search index, not from the full pages
+
+## Robots
+
+The three folders of this level, for the Panda, the UR5e, and the Gen3, play the same rules, with the same numbers and the same seeds. No time is scaled for any robot. In the scene, only the column under the arm changes: 0.30 m high and 0.15 m ahead of the middle of the base for the Panda, 0.30 m, 0.22 m ahead and 0.15 m to the right for the UR5e, 0.45 m, 0.30 m ahead and 0.15 m to the right for the Gen3 (see `env/robot.py`).

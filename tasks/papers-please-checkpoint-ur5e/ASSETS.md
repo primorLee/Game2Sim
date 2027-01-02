@@ -4,7 +4,8 @@ Everything in the scene that was not made by code in this folder. Nothing comes 
 
 | File or folder | What it is | Made by | Source | License | Changes |
 |---|---|---|---|---|---|
-| `downloads/mujoco_menagerie` | Franka Emika Panda arm and hand, MJCF with visual and collision meshes (69 files) | Google DeepMind, MuJoCo Menagerie | [github.com/google-deepmind/mujoco_menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/franka_emika_panda), commit `75baad4` | Apache-2.0 (`LICENSE` in the folder) | None to the files. At load time `env/sim.py` makes the finger pads stiffer and rougher. `env/world.py` mounts the arm on a column on the base |
+| `downloads/mujoco_menagerie/universal_robots_ur5e` | Universal Robots UR5e arm, MJCF with visual and collision meshes | Google DeepMind, MuJoCo Menagerie | [github.com/google-deepmind/mujoco_menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/universal_robots_ur5e), commit `75baad4` | BSD-3-Clause (`LICENSE` in the folder) | None to the files. `env/world.py` mounts the arm on a column on the base |
+| `downloads/mujoco_menagerie/robotiq_2f85` | Robotiq 2F-85 gripper, MJCF with visual and collision meshes | Google DeepMind, MuJoCo Menagerie | [github.com/google-deepmind/mujoco_menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/robotiq_2f85), commit `75baad4` | BSD-2-Clause (`LICENSE` in the folder) | None to the files. At load time, `env/robot.py` gives the pads friction 2.0 and stiffer contacts, and mounts the gripper on the flange of the arm |
 | `downloads/generated` | Textures: walls, floor, desk, felt pad, the calendar page, and the data page of each passport with invented names, countries, and numbers (PNG) | `env/textures.py` in this folder | this folder | Apache-2.0, with the task | Written on the first render with `look=True` |
 | Everything else in the scene | The booth, the desk, the window, the trays, the stamps and their stands, the passports, a filing cabinet, the base of the robot | `env/world.py` in this folder, from boxes and cylinders | this folder | Apache-2.0, with the task | |
 
@@ -13,7 +14,7 @@ The base of the robot is drawn as a box of the size of a Clearpath Ridgeback, 0.
 **How to get them.**
 
 ```bash
-python env/fetch_assets.py     # run in the task folder. Downloads the Panda at the fixed commit and checks every file against its SHA-256 in env/assets.json
+python env/fetch_assets.py     # run in the task folder. Downloads the UR5e and the 2F-85 at the fixed commit and checks every file against its SHA-256 in env/assets.json
 ```
 
-The textures need no download. Rendering makes them. The videos and the recordings of every seed are in a Hugging Face dataset, see the README.
+The textures need no download. Rendering makes them. The videos and the recordings of every seed are in the Hugging Face dataset [HanyueShen/papers-please-checkpoint](https://huggingface.co/datasets/HanyueShen/papers-please-checkpoint/tree/v2), tag `v2`, under Apache-2.0, made by `tools/record.py` and `tools/render.py` of the task folders. Local copies go into `downloads/`, which git ignores.

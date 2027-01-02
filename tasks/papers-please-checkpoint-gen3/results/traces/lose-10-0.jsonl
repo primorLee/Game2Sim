@@ -1,0 +1,41 @@
+{"t": 0.01, "event": "arrived", "entrant": 0, "score": 0}
+{"t": 6.78, "event": "picked_up", "thing": "passport0", "score": 0}
+{"t": 11.65, "event": "put_down", "thing": "passport0", "at": [0.15, 0.2, 0.921], "score": 0}
+{"t": 21.16, "event": "picked_up", "thing": "stamp_approve", "score": 0}
+{"t": 25.83, "event": "stamped", "entrant": 0, "stamp": "approve", "score": 0}
+{"t": 31.88, "event": "put_down", "thing": "stamp_approve", "at": [0.155, -0.094, 0.901], "score": 0}
+{"t": 41.25, "event": "picked_up", "thing": "passport0", "score": 0}
+{"t": 47.06, "event": "put_down", "thing": "passport0", "at": [0.15, -0.58, 0.925], "score": 0}
+{"t": 48.02, "event": "handed_back", "entrant": 0, "score": 0}
+{"t": 48.02, "event": "citation", "entrant": 0, "stamp": "approve", "right": "deny", "warning": true, "citations": 1, "credits": 0, "why": "the passport expired on 1988-10-08, today is 1988-10-19", "score": 0}
+{"t": 49.02, "event": "arrived", "entrant": 1, "score": 0}
+{"t": 60.23, "event": "picked_up", "thing": "passport1", "score": 0}
+{"t": 65.09, "event": "put_down", "thing": "passport1", "at": [0.15, 0.2, 0.921], "score": 0}
+{"t": 74.59, "event": "picked_up", "thing": "stamp_approve", "score": 0}
+{"t": 79.26, "event": "stamped", "entrant": 1, "stamp": "approve", "score": 0}
+{"t": 85.31, "event": "put_down", "thing": "stamp_approve", "at": [0.155, -0.094, 0.901], "score": 0}
+{"t": 94.67, "event": "picked_up", "thing": "passport1", "score": 0}
+{"t": 100.48, "event": "put_down", "thing": "passport1", "at": [0.15, -0.58, 0.925], "score": 0}
+{"t": 101.44, "event": "handed_back", "entrant": 1, "score": 0}
+{"t": 101.44, "event": "citation", "entrant": 1, "stamp": "approve", "right": "deny", "warning": true, "citations": 2, "credits": 0, "why": "the passport expired on 1988-05-06, today is 1988-10-19", "score": 0}
+{"t": 102.44, "event": "arrived", "entrant": 2, "score": 0}
+{"t": 113.59, "event": "picked_up", "thing": "passport2", "score": 0}
+{"t": 118.46, "event": "put_down", "thing": "passport2", "at": [0.15, 0.2, 0.921], "score": 0}
+{"t": 127.96, "event": "picked_up", "thing": "stamp_approve", "score": 0}
+{"t": 132.63, "event": "stamped", "entrant": 2, "stamp": "approve", "score": 0}
+{"t": 138.68, "event": "put_down", "thing": "stamp_approve", "at": [0.155, -0.094, 0.901], "score": 0}
+{"t": 148.05, "event": "picked_up", "thing": "passport2", "score": 0}
+{"t": 153.86, "event": "put_down", "thing": "passport2", "at": [0.15, -0.58, 0.925], "score": 0}
+{"t": 154.82, "event": "handed_back", "entrant": 2, "score": 0}
+{"t": 154.82, "event": "processed_correctly", "entrant": 2, "stamp": "approve", "credits": 5, "score": 1}
+{"t": 155.82, "event": "arrived", "entrant": 3, "score": 1}
+{"t": 167.03, "event": "picked_up", "thing": "passport3", "score": 1}
+{"t": 171.89, "event": "put_down", "thing": "passport3", "at": [0.15, 0.2, 0.921], "score": 1}
+{"t": 181.39, "event": "picked_up", "thing": "stamp_approve", "score": 1}
+{"t": 186.06, "event": "stamped", "entrant": 3, "stamp": "approve", "score": 1}
+{"t": 192.11, "event": "put_down", "thing": "stamp_approve", "at": [0.155, -0.094, 0.901], "score": 1}
+{"t": 201.47, "event": "picked_up", "thing": "passport3", "score": 1}
+{"t": 207.28, "event": "put_down", "thing": "passport3", "at": [0.15, -0.58, 0.925], "score": 1}
+{"t": 208.24, "event": "handed_back", "entrant": 3, "score": 1}
+{"t": 208.24, "event": "citation", "entrant": 3, "stamp": "approve", "right": "deny", "warning": false, "citations": 3, "credits": 0, "why": "the passport expired on 1987-12-29, today is 1988-10-19", "score": 1}
+{"t": 208.24, "event": "shift_failed", "why": "a citation with a penalty: the third wrong decision of the shift", "score": 1}

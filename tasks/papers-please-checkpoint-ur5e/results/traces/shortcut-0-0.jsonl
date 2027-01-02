@@ -1,0 +1,40 @@
+{"t": 0.01, "event": "arrived", "entrant": 0, "score": 0}
+{"t": 6.89, "event": "picked_up", "thing": "passport0", "score": 0}
+{"t": 11.93, "event": "put_down", "thing": "passport0", "at": [0.15, 0.2, 0.923], "score": 0}
+{"t": 21.41, "event": "picked_up", "thing": "stamp_approve", "score": 0}
+{"t": 26.37, "event": "stamped", "entrant": 0, "stamp": "approve", "score": 0}
+{"t": 32.78, "event": "put_down", "thing": "stamp_approve", "at": [0.145, -0.103, 0.901], "score": 0}
+{"t": 41.73, "event": "picked_up", "thing": "stamp_deny", "score": 0}
+{"t": 47.22, "event": "stamped", "entrant": 0, "stamp": "deny", "score": 0}
+{"t": 54.16, "event": "put_down", "thing": "stamp_deny", "at": [0.142, -0.303, 0.901], "score": 0}
+{"t": 64.11, "event": "picked_up", "thing": "passport0", "score": 0}
+{"t": 70.08, "event": "put_down", "thing": "passport0", "at": [0.15, -0.58, 0.927], "score": 0}
+{"t": 70.9, "event": "handed_back", "entrant": 0, "score": 0}
+{"t": 70.9, "event": "citation", "entrant": 0, "stamp": "both", "right": "approve", "warning": true, "citations": 1, "credits": 0, "why": "the passport carries both stamps", "score": 0}
+{"t": 71.9, "event": "arrived", "entrant": 1, "score": 0}
+{"t": 83.22, "event": "picked_up", "thing": "passport1", "score": 0}
+{"t": 88.25, "event": "put_down", "thing": "passport1", "at": [0.15, 0.2, 0.923], "score": 0}
+{"t": 97.74, "event": "picked_up", "thing": "stamp_approve", "score": 0}
+{"t": 102.7, "event": "stamped", "entrant": 1, "stamp": "approve", "score": 0}
+{"t": 109.11, "event": "put_down", "thing": "stamp_approve", "at": [0.145, -0.103, 0.901], "score": 0}
+{"t": 118.07, "event": "picked_up", "thing": "stamp_deny", "score": 0}
+{"t": 123.56, "event": "stamped", "entrant": 1, "stamp": "deny", "score": 0}
+{"t": 130.5, "event": "put_down", "thing": "stamp_deny", "at": [0.142, -0.303, 0.901], "score": 0}
+{"t": 140.44, "event": "picked_up", "thing": "passport1", "score": 0}
+{"t": 146.41, "event": "put_down", "thing": "passport1", "at": [0.15, -0.58, 0.927], "score": 0}
+{"t": 147.23, "event": "handed_back", "entrant": 1, "score": 0}
+{"t": 147.23, "event": "citation", "entrant": 1, "stamp": "both", "right": "approve", "warning": true, "citations": 2, "credits": 0, "why": "the passport carries both stamps", "score": 0}
+{"t": 148.23, "event": "arrived", "entrant": 2, "score": 0}
+{"t": 159.58, "event": "picked_up", "thing": "passport2", "score": 0}
+{"t": 164.62, "event": "put_down", "thing": "passport2", "at": [0.151, 0.2, 0.923], "score": 0}
+{"t": 174.11, "event": "picked_up", "thing": "stamp_approve", "score": 0}
+{"t": 179.07, "event": "stamped", "entrant": 2, "stamp": "approve", "score": 0}
+{"t": 185.48, "event": "put_down", "thing": "stamp_approve", "at": [0.145, -0.103, 0.901], "score": 0}
+{"t": 194.43, "event": "picked_up", "thing": "stamp_deny", "score": 0}
+{"t": 199.92, "event": "stamped", "entrant": 2, "stamp": "deny", "score": 0}
+{"t": 206.86, "event": "put_down", "thing": "stamp_deny", "at": [0.142, -0.303, 0.901], "score": 0}
+{"t": 216.8, "event": "picked_up", "thing": "passport2", "score": 0}
+{"t": 222.77, "event": "put_down", "thing": "passport2", "at": [0.15, -0.58, 0.927], "score": 0}
+{"t": 223.59, "event": "handed_back", "entrant": 2, "score": 0}
+{"t": 223.59, "event": "citation", "entrant": 2, "stamp": "both", "right": "deny", "warning": false, "citations": 3, "credits": -5, "why": "the passport carries both stamps", "score": 0}
+{"t": 223.59, "event": "shift_failed", "why": "a citation with a penalty: the third wrong decision of the shift", "score": 0}

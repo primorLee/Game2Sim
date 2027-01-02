@@ -38,3 +38,14 @@ Written by the assistant on 1 January 2027 and posted as proposal #179. No perso
 ## Failed, and why
 
 - The first session of the assistant stopped at a usage limit after the code was written and the plans had run once on one seed. A second session committed the folder, ran the table, and wrote the pages, the recorder, and the renderer for this scene (they had been copied from the kitchen task and still named its food and buttons).
+
+## Three robots
+
+Since 2 January 2027, CONTRIBUTING.md asks for three robot models. The robot now stands in `env/robot.py`, and three folders play the same level: the Panda (`papers-please-checkpoint`), a Universal Robots UR5e with a Robotiq 2F-85 (`-ur5e`), and a Kinova Gen3 with 7 joints and a 2F-85 (`-gen3`). Only `env/robot.py`, `env/assets.json`, `task.json`, and the pages differ. The measurements above are those of the Panda.
+
+- The UR5e stands on the Panda's column of 0.30 m, 0.22 m ahead of the middle of the base and 0.15 m to its right, so that the arm leaves the view of the head camera free. Its carrying pose puts the finger point where the Panda's is, solved by inverse kinematics.
+- The Gen3 stands on a column of 0.45 m, 0.30 m ahead and 0.15 m to the right, 15 cm higher than the Panda's, so that the wrist keeps away from its joint limits.
+- The 2F-85 opens to 85 mm. Its finger point is taken 9 mm from the tips of the pads, as for the Panda.
+- The position servos of the Gen3 in Menagerie have much damping (kv 100 and 50), and its joints trail their targets by 50 to 100 ms. `env/robot.py` lowers it to 20 and 10, with the same stiffness and torque limits, as the real arm follows its targets closely.
+- `env/robot.py` imports numpy only where the simulator runs, so that the tests of `check.yml`, which run without numpy, can import `env/world.py`.
+- All three tables have the same outcomes in every condition. The UR5e is about 4 s slower per shift than the Panda and the Gen3, from its carrying pose. No time factor. Recordings and videos of the three robots are tag `v2` of the dataset; tag `v1` holds those of the Panda alone, from the code before the move to `env/robot.py`.
