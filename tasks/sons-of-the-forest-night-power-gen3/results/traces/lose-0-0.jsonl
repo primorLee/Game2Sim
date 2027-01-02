@@ -1,37 +1,38 @@
 {"t": 0.0, "event": "reset", "score": 0}
-{"t": 4.53, "event": "lead_connected", "score": 0}
-{"t": 9.04, "event": "grip_change", "score": 0, "object": "battery"}
-{"t": 15.83, "event": "near_without_contact", "score": 0, "dock": 1}
-{"t": 15.85, "event": "grip_change", "score": 0, "object": ""}
-{"t": 15.98, "event": "battery_connection", "score": 0, "dock": 1}
-{"t": 21.39, "event": "grip_change", "score": 0, "object": "bulb1"}
-{"t": 25.73, "event": "grip_change", "score": 0, "object": ""}
-{"t": 25.86, "event": "socket_seated", "score": 0, "socket": 1}
-{"t": 30.0, "event": "grip_change", "score": 0, "object": "bulb2"}
-{"t": 34.42, "event": "grip_change", "score": 0, "object": ""}
-{"t": 34.55, "event": "socket_seated", "score": 0, "socket": 2}
-{"t": 38.56, "event": "grip_change", "score": 0, "object": "bulb3"}
-{"t": 43.06, "event": "grip_change", "score": 0, "object": ""}
-{"t": 43.19, "event": "socket_seated", "score": 0, "socket": 3}
-{"t": 47.02, "event": "grip_change", "score": 0, "object": "bulb4"}
-{"t": 51.54, "event": "grip_change", "score": 0, "object": ""}
-{"t": 51.67, "event": "socket_seated", "score": 0, "socket": 4}
-{"t": 55.12, "event": "grip_change", "score": 0, "object": "bulb5"}
-{"t": 59.49, "event": "grip_change", "score": 0, "object": ""}
-{"t": 59.62, "event": "socket_seated", "score": 0, "socket": 5}
-{"t": 64.54, "event": "switch_closed", "score": 0}
-{"t": 64.54, "event": "lights_dimmed", "score": 0, "demand": 8, "capacity": 5}
-{"t": 64.54, "event": "lamp_on", "score": 5, "lamp": 1}
-{"t": 64.54, "event": "lamp_on", "score": 5, "lamp": 2}
-{"t": 64.54, "event": "lamp_on", "score": 5, "lamp": 3}
-{"t": 64.54, "event": "lamp_on", "score": 5, "lamp": 4}
-{"t": 64.54, "event": "lamp_on", "score": 5, "lamp": 5}
-{"t": 71.18, "event": "isolator_closed", "score": 5}
-{"t": 71.18, "event": "load_restored", "score": 5, "demand": 5}
-{"t": 76.54, "event": "sunset", "score": 5}
+{"t": 4.53, "event": "lead_connected", "score": 1}
+{"t": 9.04, "event": "grip_change", "score": 1, "object": "battery"}
+{"t": 15.83, "event": "near_without_contact", "score": 1, "dock": 1}
+{"t": 15.85, "event": "grip_change", "score": 1, "object": ""}
+{"t": 15.98, "event": "battery_connection", "score": 2, "dock": 1}
+{"t": 21.39, "event": "grip_change", "score": 2, "object": "bulb1"}
+{"t": 25.73, "event": "grip_change", "score": 2, "object": ""}
+{"t": 25.86, "event": "socket_seated", "score": 3, "socket": 1}
+{"t": 30.0, "event": "grip_change", "score": 3, "object": "bulb2"}
+{"t": 34.42, "event": "grip_change", "score": 3, "object": ""}
+{"t": 34.55, "event": "socket_seated", "score": 4, "socket": 2}
+{"t": 38.56, "event": "grip_change", "score": 4, "object": "bulb3"}
+{"t": 43.06, "event": "grip_change", "score": 4, "object": ""}
+{"t": 43.19, "event": "socket_seated", "score": 5, "socket": 3}
+{"t": 47.02, "event": "grip_change", "score": 5, "object": "bulb4"}
+{"t": 51.54, "event": "grip_change", "score": 5, "object": ""}
+{"t": 51.67, "event": "socket_seated", "score": 6, "socket": 4}
+{"t": 55.12, "event": "grip_change", "score": 6, "object": "bulb5"}
+{"t": 59.49, "event": "grip_change", "score": 6, "object": ""}
+{"t": 59.62, "event": "socket_seated", "score": 7, "socket": 5}
+{"t": 64.54, "event": "switch_closed", "score": 7}
+{"t": 64.54, "event": "lights_dimmed", "score": 7, "demand": 8, "capacity": 5}
+{"t": 64.54, "event": "lamp_on", "score": 8, "lamp": 1}
+{"t": 64.54, "event": "lamp_on", "score": 8, "lamp": 2}
+{"t": 64.54, "event": "lamp_on", "score": 8, "lamp": 3}
+{"t": 64.54, "event": "lamp_on", "score": 8, "lamp": 4}
+{"t": 64.54, "event": "lamp_on", "score": 8, "lamp": 5}
+{"t": 71.18, "event": "isolator_closed", "score": 8}
+{"t": 71.18, "event": "load_restored", "score": 8, "demand": 5}
+{"t": 76.54, "event": "sunset", "score": 9}
 {"t": 76.54, "event": "lamp_off", "score": 0, "lamp": 1}
 {"t": 76.54, "event": "lamp_off", "score": 0, "lamp": 2}
 {"t": 76.54, "event": "lamp_off", "score": 0, "lamp": 3}
 {"t": 76.54, "event": "lamp_off", "score": 0, "lamp": 4}
 {"t": 76.54, "event": "lamp_off", "score": 0, "lamp": 5}
-{"t": 76.54, "event": "failure", "score": 0, "reason": "no storage on the lamp circuit"}
+{"t": 76.54, "event": "blackout", "score": 0}
+{"t": 92.54, "event": "failure", "score": 0, "reason": "night repair window expired"}
