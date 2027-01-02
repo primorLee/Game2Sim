@@ -38,5 +38,6 @@ def main():
     new = sum(fetch(base + name, where / name, sha) for name, sha in manifest["files"].items())
     print(f"Franka Panda from MuJoCo Menagerie at {manifest['commit'][:10]}: {len(manifest['files'])} files, {new} downloaded")
 
+
 if __name__ == "__main__":
     main()
