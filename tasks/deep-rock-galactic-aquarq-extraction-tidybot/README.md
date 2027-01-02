@@ -66,14 +66,14 @@ python skills/game2sim/scripts/check_task.py tasks/deep-rock-galactic-aquarq-ext
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `patrol_aware_extract` | 15/16 | 0 | 246.45 | 120.31 | 96 |
+| Winning plan | `patrol_aware_extract` | 16/16 | 0 | 259.35 | 125 | 100 |
 | Losing plan | `direct_extract` | 0/16 | 0 | 25.33 | 21.88 | 15.75 |
 | Losing plan, tested rule off | `direct_extract` | 16/16 | 0 | 138.27 | 125 | 100 |
-| Shortcut | `hurl_aquarq_from_afar` | 0/16 | 0 | 257.14 | 0 | 0 |
-| Winning plan, new seeds | `patrol_aware_extract` | 16/16 | 0 | 259.57 | 125 | 100 |
+| Shortcut | `hurl_aquarq_from_afar` | 0/16 | 0 | 255.97 | 0 | 0 |
+| Winning plan, new seeds | `patrol_aware_extract` | 16/16 | 0 | 258.5 | 125 | 100 |
 <!-- /results -->
 
-- Shortcut rule-off check (`--try hurl_aquarq_from_afar --off aquarq_thrown --seeds 100`): verified to physically land hurled Aquarqs over the `0.36 m` raised steel collar into the hopper basin (`25.0 XP`, `benchmark_score = 18.0` on seed `100`, and `100.0 XP` / `4/5` on dev seed `0`) when `aquarq_thrown` is switched off, vs. `0.0 XP` (`completed = False`, `aquarq_thrown` × 5) when the guard is active.
+- Shortcut rule-off check (`--try hurl_aquarq_from_afar --off aquarq_thrown --seeds 100`): verified to physically land hurled Aquarqs over the `0.36 m` raised steel collar into the hopper basin (`50.0 XP`, `benchmark_score = 36.0`, `2/5` landed on seed `100`, and `100.0 XP` / `4/5` on dev seed `0`) when `aquarq_thrown` is switched off, vs. `0.0 XP` (`completed = False`, `aquarq_thrown` × 5) when the guard is active.
 - Media & recordings (`v3-deep-rock-galactic-aquarq-extraction`, single live MuJoCo EGL renderer):
   - [Winning trial — Stanford TidyBot, seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v3-deep-rock-galactic-aquarq-extraction/win_tidybot.mp4)
   - [20 Hz full-state recordings — Stanford TidyBot, seeds 100–115 + lose seed 100](https://github.com/yisuanwang/Game2Sim/releases/download/v3-deep-rock-galactic-aquarq-extraction/recordings_tidybot.zip)

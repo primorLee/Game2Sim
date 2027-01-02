@@ -2,7 +2,11 @@
 
 Work log and self-audit for `deep-rock-galactic-aquarq-extraction-ur5e-allegro` (*Deep Rock Galactic* — Point Extraction, Wheeled Universal Robots UR5e + Wonik Allegro 16-DOF Dexterous Hand).
 
-Sibling robot folder: [`deep-rock-galactic-aquarq-extraction`](../deep-rock-galactic-aquarq-extraction/) (Wheeled Franka Emika Panda + 2-finger parallel gripper). Both folders share byte-for-byte identical cavern layouts (`env/layout.py`), game rules (`env/rules.py`), physical detectors (`env/detect.py`), seed lists (`100..115` declared, `200..215` unseen), and high-level plans (`policies/plans.py`); only the robot MJCF, kinematics, and 4-finger bilateral grasp change.
+Sibling robot folders in the same PR:
+- Robot 1: [`deep-rock-galactic-aquarq-extraction`](../deep-rock-galactic-aquarq-extraction/) (Wheeled Franka Emika Panda + 2-finger parallel gripper)
+- Robot 3: [`deep-rock-galactic-aquarq-extraction-tidybot`](../deep-rock-galactic-aquarq-extraction-tidybot/) (Stanford TidyBot: holonomic mobile base + Kinova Gen3 7-DOF arm + Robotiq 2F-85 2-finger gripper)
+
+All three folders share byte-for-byte identical cavern layouts (`env/layout.py`), game rules (`env/rules.py`), physical detectors (`env/detect.py`), seed lists (`100..115` declared, `200..215` unseen), and high-level plans (`policies/plans.py`); only the robot MJCF, kinematics, and contact grasp change.
 
 ## Empty-scene robot measurements (UR5e + Wonik Allegro Right Hand)
 
@@ -39,14 +43,14 @@ Level 4 of 5. Pictures 4 of 5. Close to the game: 57% (7 lines kept, 2 changed, 
 Robots:
 - Robot 1: Franka Emika Panda (7-DOF arm, wheeled base, 2-finger parallel gripper) — played all 80 trials (64 declared `100..115` + 16 unseen `200..215`), 3/3 checks PASS.
 - Robot 2: Universal Robots UR5e + Wonik Allegro Right Hand (6-DOF arm, wheeled base, 16-DOF 4-finger dexterous hand) — played all 80 trials (64 declared `100..115` + 16 unseen `200..215`), 3/3 checks PASS.
-- Robot 3: Queued as the next commit to this PR once the shared third-robot adapter lands (currently 2 of 3 required distinct robot models are complete).
+- Robot 3: Stanford TidyBot (native holonomic mobile base + Kinova Gen3 7-DOF arm + Robotiq 2F-85 2-finger parallel gripper) — played all 80 trials (64 declared `100..115` + 16 unseen `200..215`), 3/3 checks PASS.
 
-What is good: Both distinct robots play the exact same procedural Hoxxes IV cavern, rules, seeds, and scoring under 100% pure MuJoCo contact physics (zero welds, zero gluing, zero teleportation), with bilateral 4-finger contact clearly visible in `closeup.png`. All stills, policy cameras, and trial videos come from the same live MuJoCo 4.2.0 EGL renderer, and all 80 trials per robot (160 total) pass deterministically with full 20 Hz state recordings.
+What is good: All three distinct robots (covering both parallel-gripper and 16-DOF 4-finger dexterous hand types) play the exact same procedural Hoxxes IV cavern, rules, seeds, and scoring under 100% pure MuJoCo contact physics (zero welds, zero gluing, zero teleportation), with bilateral 4-finger contact clearly visible in `closeup.png`. All stills, policy cameras, and trial videos come from the same live MuJoCo 4.2.0 EGL renderer, and all 80 trials per robot (240 total) pass deterministically with full 20 Hz state recordings.
 
 What to change first:
-1. Add a 3rd distinct robot model (different arm/base model, not just a hand swap) and run all 80 trials + winning video to meet the three-robot minimum (`robot.md#three-robots`).
-2. Replace the primitive-geometry Glyphid Praetorian body, crimson cavern crystals, and stepped rectangular cavern walls with sculpted low-poly organic meshes so players immediately recognize *Deep Rock Galactic* Point Extraction from stills alone (Question 1 and Question 8 in `scene.png`).
-3. Add subtle cavern ceiling/upper rock rim texture illumination so upper perimeter walls do not fall off into near-black darkness (`scene.png`).
+1. Replace the primitive-geometry Glyphid Praetorian body, crimson cavern crystals, and stepped rectangular cavern walls with sculpted low-poly organic meshes so players immediately recognize *Deep Rock Galactic* Point Extraction from stills alone (Question 1 and Question 8 in `scene.png`).
+2. Add subtle cavern ceiling/upper rock rim texture illumination so upper perimeter walls do not fall off into near-black darkness (`scene.png`).
+3. Evaluate a learned or VLM agent through `env/agent.py` to complement the deterministic verification plans.
 
 | Question | Yes or no | What shows it |
 |---|---|---|
@@ -62,9 +66,8 @@ What to change first:
 | 10. Does the model see the same? | Yes | `model_view.png` and `results/wrist.png` are captured from the exact same live MuJoCo 4.2.0 EGL renderer (`mujoco.Renderer`) as all videos, and `wrist_cam` clearly frames the glowing cyan Aquarq crystal in its basalt rock socket directly below the open hand before grasping. |
 
 Faults found:
-- Fewer than three distinct robot models currently complete: 2 of 3 (`Franka Emika Panda` and `UR5e + Wonik Allegro`) are verified; Robot 3 is queued as the next commit to this PR.
 - Primitive shapes on the Glyphid Praetorian and stepped cavern walls (Question 1 and Question 8 above).
-- Checked and confirmed ABSENT: no floating/unnamed robots, no welds/gluing/teleportation (`env/sim.py` uses pure MuJoCo bilateral contact), no hidden-only scoring (all XP, count, launch status, and Praetorian pose are visible to the model), no unsimulated soft bodies (all game objects are rigid rock/metal/crystal), no Blender or mismatched renderer (single live MuJoCo EGL renderer everywhere), grasping/placing are NOT counted toward the 3 non-grasp/place action kinds (`driving`, `pulling/extracting`, `pressing`), seeds vary Minehead/pillars/pockets/patrol radius/direction by meters (`scan_layouts.py`), trials match the latest commit (`check_task.py --strict`), recordings store full 20 Hz `qpos`/`qvel` frames (not event-only), and every DRG Wiki rule source matches `RULES.md`.
+- Checked and confirmed ABSENT: three distinct robot models complete (`Franka Emika Panda`, `UR5e + Wonik Allegro`, `Stanford TidyBot` with Kinova Gen3 + Robotiq 2F-85), two differing hand types (`gripper` vs `dexterous`), no floating/unnamed robots, no welds/gluing/teleportation (`env/sim.py` uses pure MuJoCo bilateral contact), no hidden-only scoring (all XP, count, launch status, and Praetorian pose are visible to the model), no unsimulated soft bodies (all game objects are rigid rock/metal/crystal), no Blender or mismatched renderer (single live MuJoCo EGL renderer everywhere), grasping/placing are NOT counted toward the 3 non-grasp/place action kinds (`driving`, `pulling/extracting`, `pressing`), seeds vary Minehead/pillars/pockets/patrol radius/direction by meters (`scan_layouts.py`), trials match the latest commit (`check_task.py --strict`), recordings store full 20 Hz `qpos`/`qvel` frames (not event-only), and every DRG Wiki rule source matches `RULES.md`.
 
 Missing in the table of `RULES.md`:
 - `RULES.md` summarizes mechanics in 6 compact rows (`3 kept, 2 changed, 1 left out`), grouping several left-out mechanics (firearms, Bosco, turrets, waves, voxel destruction, drop-pod escape) into one row rather than listing each on its own line; expanding those into individual lines matches the 14-item audit breakdown (`7 kept, 2 changed, 5 missing`).
@@ -72,4 +75,3 @@ Missing in the table of `RULES.md`:
 Not shown, or not checked:
 - Playing `patrol_aware_extract` or `direct_extract` inside the commercial *Deep Rock Galactic* game client was not run (all trials are simulation-only).
 - Training or evaluating a learned VLM/RL policy on `env/agent.py` was not run.
-- Robot 3 has not yet been integrated or evaluated.
