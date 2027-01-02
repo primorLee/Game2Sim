@@ -1,6 +1,6 @@
 """The robots by themselves, over an empty table: what a hand weighs in on, how hard it presses, where its ends are, and what it cannot pass through.
 
-Each robot whose files are in downloads/ is tested, and the others are skipped. About 15 s for each.
+Each robot whose files are in downloads/ is tested, and the others are left out. If there is none, the tests are skipped. About 15 s for each.
 """
 
 import math
@@ -78,10 +78,12 @@ def block(half, x=0.45, y=0.0, z=0.0205, floats=False):
 @unittest.skipUnless(mujoco, "needs MuJoCo")
 class TestArms(unittest.TestCase):
     def each(self):
-        for kind in arms.KINDS.values():
-            if arms.downloaded(kind):
-                with self.subTest(robot=kind.name):
-                    yield kind
+        here = [kind for kind in arms.KINDS.values() if arms.downloaded(kind)]
+        if not here:
+            self.skipTest("no robot model is downloaded, see env/get_robot.py")
+        for kind in here:
+            with self.subTest(robot=kind.name):
+                yield kind
 
     def test_grip(self):
         """Each finger presses with half of the 40 N, and the ends of the fingers stay within 1.2 mm of their height while the hand closes, whatever the linkage does."""
