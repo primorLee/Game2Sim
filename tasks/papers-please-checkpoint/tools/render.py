@@ -30,6 +30,7 @@ TASK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(TASK))
 
 from env import layout as L  # noqa: E402
+from env import robot as R  # noqa: E402
 from env import world as W  # noqa: E402
 
 W_, H_ = 1280, 720
@@ -124,7 +125,7 @@ def main(src, dst, view="track", stills=()):
     rec = np.load(src)
     meta = json.loads(src.with_suffix(".json").read_text(encoding="utf-8"))
     lay = L.plan(meta["seed"])
-    model = mujoco.MjModel.from_xml_string(W.build(lay, look=True))
+    model = W.model(lay, look=True)
     data = mujoco.MjData(model)
     main_r, pip_r = mujoco.Renderer(model, H_, W_), mujoco.Renderer(model, PIP[1], PIP[0])
     pad_r = mujoco.Renderer(model, PAD_VIEW[1], PAD_VIEW[0])
@@ -196,7 +197,7 @@ def main(src, dst, view="track", stills=()):
             (f"date {lay['date']}   banned: {lay['banned']}  clock {float(rec['clock'][i]):5.1f} / {shift_s:.0f} s   "
              f"credits {int(rec['credits'][i])}   citations {int(rec['citations'][i])}", big, (255, 235, 120)),
             (f"{booth}   |   processed correctly {int(rec['score'][i])}/6", small, (170, 255, 170)),
-            (f"robot: {rec['action'][i]}   sim time {float(t[i]):6.1f} s", small, (255, 255, 255)),
+            (f"robot: {R.NAME}  |  {rec['action'][i]}   sim time {float(t[i]):6.1f} s", small, (255, 255, 255)),
         ]
         y = 8
         for text, f, colour in lines:

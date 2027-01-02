@@ -4,10 +4,13 @@ import unittest
 from importlib.util import find_spec
 from pathlib import Path
 
-PANDA = Path(__file__).resolve().parent.parent / "downloads" / "mujoco_menagerie" / "franka_emika_panda" / "panda.xml"
+import json  # noqa: E402
+
+MANIFEST = json.loads((Path(__file__).resolve().parent.parent / "env" / "assets.json").read_text(encoding="utf-8"))
+ARM = [Path(__file__).resolve().parent.parent / "downloads" / "mujoco_menagerie" / f / "LICENSE" for f in MANIFEST["folders"]]
 
 
-@unittest.skipUnless(find_spec("mujoco") and find_spec("numpy") and PANDA.exists(), "needs mujoco, numpy, and python env/fetch_assets.py")
+@unittest.skipUnless(find_spec("mujoco") and find_spec("numpy") and all(p.exists() for p in ARM), "needs mujoco, numpy, and python env/fetch_assets.py")
 class Reset(unittest.TestCase):
     def test_same_seed_same_start_and_nothing_moves(self):
         from env.trial import Task

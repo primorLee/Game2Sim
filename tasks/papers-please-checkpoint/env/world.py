@@ -10,14 +10,16 @@ import math
 from pathlib import Path
 
 from env import layout as L
+from env import robot as R
 
 HERE = Path(__file__).resolve().parent
-PANDA = HERE.parent / "downloads" / "mujoco_menagerie" / "franka_emika_panda"
+MENAGERIE = HERE.parent / "downloads" / "mujoco_menagerie"
+ARM = MENAGERIE / R.ARM_FILE[0] / R.ARM_FILE[1]      # the arm of env/robot.py
 
 BASE = (0.48, 0.395, 0.148)     # half sizes of the Clearpath Ridgeback body, 0.96 x 0.79 x 0.296 m (data sheet)
 BASE_Z = 0.15
-PEDESTAL = 0.30
-ARM_MOUNT = (0.15, 0.0, 0.30 + PEDESTAL)
+PEDESTAL = R.COLUMN              # a column on the base carries the arm: how high, env/robot.py says
+ARM_MOUNT = (R.MOUNT_X, R.MOUNT_Y, 0.30 + PEDESTAL)   # where the root of the arm sits on the base: how far forward and to the left, env/robot.py says
 STAMP_RGBA = {"approve": "0.15 0.55 0.2 1", "deny": "0.75 0.12 0.1 1"}
 
 
@@ -188,20 +190,19 @@ def robot_body():
   <geom type="cylinder" pos="{_f((-0.33, 0.0, 0.85))}" size="0.025 0.55" rgba="0.15 0.15 0.15 1" contype="0" conaffinity="0" group="1"/>
   <geom type="box" pos="{_f((-0.31, 0.0, 1.42))}" size="0.03 0.06 0.025" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" group="1"/>
   <camera name="robot_head" pos="{_f((-0.28, 0.0, 1.42))}" xyaxes="0 -1 0 0.6 0 0.8" fovy="75"/>
-  <frame pos="{_f((mx, my, mz))}"><attach model="panda" body="link0" prefix="arm/"/></frame>
+  <frame name="arm_mount" pos="{_f((mx, my, mz))}" quat="{R.MOUNT_QUAT}"/>
 </body>'''
 
 
 def build(layout, look=False):
-    if not (PANDA / "panda.xml").exists():
-        raise FileNotFoundError("the Panda model is missing. Run python env/fetch_assets.py in the task folder first")
+    if not ARM.exists():
+        raise FileNotFoundError(f"the model of the {R.SHORT} is missing. Run python env/fetch_assets.py in the task folder first")
     return f'''<mujoco model="papers-please-checkpoint">
 <compiler angle="radian" autolimits="true"/>
 <option timestep="0.002" cone="elliptic" impratio="10" integrator="implicitfast"/>
 <size memory="64M"/>
 <visual><global offwidth="1920" offheight="1080"/><quality shadowsize="4096"/><headlight ambient="0.28 0.28 0.28" diffuse="0.3 0.3 0.3"/></visual>
 <asset>
-  <model name="panda" file="{PANDA / 'panda.xml'}"/>
   {materials(look, layout)}
   <material name="m_lamp" rgba="1 0.95 0.8 1" emission="2"/>
   <texture name="sky" type="skybox" builtin="gradient" rgb1="0.62 0.66 0.7" rgb2="0.4 0.42 0.45" width="256" height="256"/>
@@ -227,3 +228,23 @@ def build(layout, look=False):
   <velocity name="drive_yaw" joint="base_yaw" kv="1500" forcerange="-300 300"/>
 </actuator>
 </mujoco>'''
+
+
+def model(layout, look=False):
+    """The compiled MuJoCo model of one layout: the scene of build(), the arm of env/robot.py on its column, and what env/robot.py adds to it."""
+    import mujoco
+
+    spec = mujoco.MjSpec.from_string(build(layout, look=look))
+    attach(spec, spec.frame("arm_mount"), ARM, R.ARM_ROOT, "arm/")
+    R.attach(spec)
+    return spec.compile()
+
+
+def attach(spec, where, path, root, prefix):
+    """Attaches a body of a Menagerie file at a frame or a site. The scene keeps its own options of the simulation."""
+    import mujoco
+
+    child = mujoco.MjSpec.from_file(str(path))
+    for key in ("timestep", "integrator", "cone", "impratio"):
+        setattr(child.option, key, getattr(spec.option, key))
+    where.attach_body(child.body(root), prefix, "")

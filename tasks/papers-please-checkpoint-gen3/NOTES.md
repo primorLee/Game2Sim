@@ -1,0 +1,40 @@
+# Notes
+
+For the next person or assistant who works on this folder.
+
+## The brief
+
+Written by the assistant on 1 January 2027 and posted as proposal #179. No person had answered when the task was built.
+
+- Part: one shift at the inspection booth of Papers, Please. Six entrants, one passport each, approve or deny with a rubber stamp.
+- Winning plan: deny a banned nationality or a passport that expired before the calendar date, approve the rest. Losing plan: check only the nationality. Shortcut: press both stamps on every passport.
+- Tested rule: expired passports are denied (`expired_denied`).
+- Left out: other documents, fingerprints, searches, interrogation, the story, the family.
+
+## Measurements of the robot
+
+| Measure | Value | Compared with |
+|---|---|---|
+| Grip width | 80 mm open | passport 64 mm wide across the fingers, stamp handle 32 mm |
+| Payload | Panda 3 kg | passport 0.08 kg, stamp 0.15 kg |
+| Height of the passport | 28 mm | fingers close 12 mm below its top |
+| Drive speed along the desk | 0.8 m/s at most, 0.5 m/s^2 (own, below the Ridgeback's 1.1 m/s) | 1.13 m from the inbound to the return tray |
+| One entrant from tray to tray, winning plan | about 50 s of simulated time | the shift clock of 480 s |
+| Whole winning shift | about 300 to 330 s of simulated time | 480 s |
+
+## Done
+
+- Rules, detectors, and layouts with tests that need no simulator. Tests with the simulator: the start, and a short stretch with nothing moving.
+- Trials of 16 seeds for the win, the lose, the lose with the tested rule off, and the shortcut. The three checks.
+- Recording of every seed for the winning plan, videos of a win and a loss.
+
+## Open
+
+- Open the pages that RULES.md cites, or play, and check the rules marked *source*.
+- Let a model play through `agent/tools.py`, and give `pick` a grasp from the picture in place of the true pose.
+- More rules of the day and more documents (entry permits, ID cards), so that the rule that decides changes from seed to seed.
+- Held-out seeds for the winning plan.
+
+## Failed, and why
+
+- The first session of the assistant stopped at a usage limit after the code was written and the plans had run once on one seed. A second session committed the folder, ran the table, and wrote the pages, the recorder, and the renderer for this scene (they had been copied from the kitchen task and still named its food and buttons).
