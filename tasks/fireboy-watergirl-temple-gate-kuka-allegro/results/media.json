@@ -1,0 +1,217 @@
+{
+  "win.mp4": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "faststart": true,
+    "constant_frame_timestamps": true,
+    "audio_streams": 0,
+    "bytes": 150383302,
+    "frames": 3225,
+    "seconds": 134.375,
+    "checks": 3225,
+    "individually_verified_marks": 80625,
+    "shots": 41,
+    "camera_pairs": {
+      "hh": 2541,
+      "wh": 118,
+      "ww": 355,
+      "hw": 211
+    },
+    "wrist_intervals": [
+      {
+        "gem": "red_gem_1",
+        "event": "gem_lifted",
+        "t": 5.655,
+        "first_frame": 130,
+        "frames": 12,
+        "min_colour_fraction": 0.9844
+      },
+      {
+        "gem": "blue_gem_1",
+        "event": "gem_lifted",
+        "t": 5.735,
+        "first_frame": 132,
+        "frames": 12,
+        "min_colour_fraction": 0.8802
+      },
+      {
+        "gem": "blue_gem_1",
+        "event": "gem_released",
+        "t": 47.365,
+        "first_frame": 892,
+        "frames": 12,
+        "min_colour_fraction": 0.9861
+      },
+      {
+        "gem": "red_gem_1",
+        "event": "gem_released",
+        "t": 47.715,
+        "first_frame": 901,
+        "frames": 12,
+        "min_colour_fraction": 0.9861
+      },
+      {
+        "gem": "red_gem_2",
+        "event": "gem_lifted",
+        "t": 76.175,
+        "first_frame": 1349,
+        "frames": 12,
+        "min_colour_fraction": 0.9618
+      },
+      {
+        "gem": "blue_gem_2",
+        "event": "gem_lifted",
+        "t": 76.615,
+        "first_frame": 1359,
+        "frames": 12,
+        "min_colour_fraction": 0.9497
+      },
+      {
+        "gem": "blue_gem_2",
+        "event": "gem_released",
+        "t": 96.075,
+        "first_frame": 1623,
+        "frames": 12,
+        "min_colour_fraction": 0.9792
+      },
+      {
+        "gem": "red_gem_2",
+        "event": "gem_released",
+        "t": 96.105,
+        "first_frame": 1624,
+        "frames": 12,
+        "min_colour_fraction": 0.9826
+      },
+      {
+        "gem": "blue_gem_3",
+        "event": "gem_lifted",
+        "t": 117.775,
+        "first_frame": 2016,
+        "frames": 12,
+        "min_colour_fraction": 0.9688
+      },
+      {
+        "gem": "red_gem_3",
+        "event": "gem_lifted",
+        "t": 146.475,
+        "first_frame": 2363,
+        "frames": 12,
+        "min_colour_fraction": 0.6042
+      },
+      {
+        "gem": "blue_gem_3",
+        "event": "gem_released",
+        "t": 190.595,
+        "first_frame": 2962,
+        "frames": 12,
+        "min_colour_fraction": 0.9826
+      },
+      {
+        "gem": "red_gem_3",
+        "event": "gem_released",
+        "t": 191.425,
+        "first_frame": 2982,
+        "frames": 12,
+        "min_colour_fraction": 0.9774
+      }
+    ],
+    "min_main_std": 36.814,
+    "max_hud_mae": 3.546,
+    "max_ticker_mae": 3.892,
+    "max_lens_label_mae": 3.164,
+    "max_map_mae": 1.766,
+    "max_pose_mae": 6.772,
+    "max_inset_mae": 1.764,
+    "min_inset_std": 30.064,
+    "lens_grid_sha256": "7c3e4d813ee7065912be99582d2b3d9062822b674f058a313a6db2c39a693384",
+    "sha256": "10e5802b39fad6e7b167798996b5040a526ccdb670b087bd0c9289c96590dead"
+  },
+  "lose.mp4": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "faststart": true,
+    "constant_frame_timestamps": true,
+    "audio_streams": 0,
+    "bytes": 30715725,
+    "frames": 697,
+    "seconds": 29.041667,
+    "checks": 697,
+    "individually_verified_marks": 17425,
+    "shots": 9,
+    "camera_pairs": {
+      "hh": 624,
+      "wh": 3,
+      "ww": 68,
+      "hw": 2
+    },
+    "wrist_intervals": [
+      {
+        "gem": "red_gem_1",
+        "event": "gem_lifted",
+        "t": 5.655,
+        "first_frame": 130,
+        "frames": 12,
+        "min_colour_fraction": 0.9774
+      },
+      {
+        "gem": "blue_gem_1",
+        "event": "gem_lifted",
+        "t": 5.735,
+        "first_frame": 132,
+        "frames": 12,
+        "min_colour_fraction": 0.8628
+      }
+    ],
+    "min_main_std": 41.086,
+    "max_hud_mae": 2.672,
+    "max_ticker_mae": 3.146,
+    "max_lens_label_mae": 2.516,
+    "max_map_mae": 1.61,
+    "max_pose_mae": 5.259,
+    "max_inset_mae": 1.486,
+    "min_inset_std": 41.46,
+    "lens_grid_sha256": "1dac18028c8b2c020ce7d67efc621e4ff1a4fc0f9fe36ccd437643b5f1391070",
+    "sha256": "7d16e1a0252a6297406578d2c7c857dc9d6a783cc3e1fac1990130e8a6d19942"
+  },
+  "issue_01_whole_scene.png": {
+    "width": 1280,
+    "height": 720,
+    "bytes": 1698509,
+    "sha256": "073fa3c2a0143d33da7ca6c1a251e3346d164e563cbacdd495e3431ac2b1d090"
+  },
+  "issue_02_objects_closeup.png": {
+    "width": 1280,
+    "height": 720,
+    "bytes": 1723082,
+    "sha256": "c0d4561f2726d59a722a2fe87d911a882371413957595d3fbba5cb1e71562c6e"
+  },
+  "issue_03_robot_at_work.png": {
+    "width": 1280,
+    "height": 720,
+    "bytes": 1563526,
+    "sha256": "97e7b27ec584fd4bb0e8f42cd0071b063d843214dc472029ff1ca91ef1e19d87"
+  },
+  "issue_04_robot_camera.png": {
+    "width": 1280,
+    "height": 720,
+    "bytes": 1478431,
+    "sha256": "9efb65079bb2dea65971ac3ee2a1a2b2878df35f42a933f8213931ba4a6eb9d1",
+    "native_pixel_hashes_verified": 4,
+    "time_s": 47.65,
+    "live_checkpoints": 15
+  },
+  "win.webp": {
+    "max_excerpt_mae": 4.572,
+    "width": 704,
+    "height": 396,
+    "frames": 110,
+    "bytes": 3446972,
+    "sha256": "582c78face36bd8bd03b6fba0d3628cb38fe3b53cbfd71189f212f628f07fefa"
+  }
+}

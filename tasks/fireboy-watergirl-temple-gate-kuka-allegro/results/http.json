@@ -1,0 +1,207 @@
+{
+  "reference": "games/win-0.json.gz",
+  "reference_sha256": "e0029e10d43808f2a2cf36023dbe645bb583e4211107c62a7dbe3305bfc01081",
+  "mode": "joints",
+  "period_s": 0.1,
+  "checked_pngs": 7976,
+  "distinct_images": {
+    "fire_head": 1994,
+    "fire_wrist": 1994,
+    "water_head": 1994,
+    "water_wrist": 1994
+  },
+  "milestone_changes": [
+    {
+      "calls": 117,
+      "clock": 11.7,
+      "deadline": 300.0,
+      "gems": [],
+      "score": 0,
+      "milestones": 1,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 199,
+      "clock": 19.9,
+      "deadline": 300.0,
+      "gems": [],
+      "score": 0,
+      "milestones": 2,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 261,
+      "clock": 26.1,
+      "deadline": 300.0,
+      "gems": [],
+      "score": 0,
+      "milestones": 3,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 377,
+      "clock": 37.7,
+      "deadline": 300.0,
+      "gems": [],
+      "score": 0,
+      "milestones": 4,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 477,
+      "clock": 47.7,
+      "deadline": 300.0,
+      "gems": [
+        "blue_gem_1"
+      ],
+      "score": 1,
+      "milestones": 5,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 481,
+      "clock": 48.1,
+      "deadline": 300.0,
+      "gems": [
+        "blue_gem_1",
+        "red_gem_1"
+      ],
+      "score": 2,
+      "milestones": 6,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 569,
+      "clock": 56.9,
+      "deadline": 300.0,
+      "gems": [
+        "blue_gem_1",
+        "red_gem_1"
+      ],
+      "score": 2,
+      "milestones": 7,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 964,
+      "clock": 96.4,
+      "deadline": 300.0,
+      "gems": [
+        "blue_gem_1",
+        "blue_gem_2",
+        "red_gem_1"
+      ],
+      "score": 3,
+      "milestones": 8,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 965,
+      "clock": 96.5,
+      "deadline": 300.0,
+      "gems": [
+        "blue_gem_1",
+        "blue_gem_2",
+        "red_gem_1",
+        "red_gem_2"
+      ],
+      "score": 4,
+      "milestones": 9,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 1168,
+      "clock": 116.8,
+      "deadline": 300.0,
+      "gems": [
+        "blue_gem_1",
+        "blue_gem_2",
+        "red_gem_1",
+        "red_gem_2"
+      ],
+      "score": 4,
+      "milestones": 10,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 1910,
+      "clock": 191.0,
+      "deadline": 300.0,
+      "gems": [
+        "blue_gem_1",
+        "blue_gem_2",
+        "blue_gem_3",
+        "red_gem_1",
+        "red_gem_2"
+      ],
+      "score": 5,
+      "milestones": 11,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 1918,
+      "clock": 191.8,
+      "deadline": 300.0,
+      "gems": [
+        "blue_gem_1",
+        "blue_gem_2",
+        "blue_gem_3",
+        "red_gem_1",
+        "red_gem_2",
+        "red_gem_3"
+      ],
+      "score": 6,
+      "milestones": 12,
+      "ended": false,
+      "result": ""
+    },
+    {
+      "calls": 1993,
+      "clock": 199.29,
+      "deadline": 300.0,
+      "gems": [
+        "blue_gem_1",
+        "blue_gem_2",
+        "blue_gem_3",
+        "red_gem_1",
+        "red_gem_2",
+        "red_gem_3"
+      ],
+      "score": 8,
+      "milestones": 13,
+      "ended": true,
+      "result": "completed"
+    }
+  ],
+  "summary": {
+    "outcome": "completed",
+    "calls": 1993,
+    "hud": {
+      "clock": 199.29,
+      "deadline": 300.0,
+      "gems": [
+        "blue_gem_1",
+        "blue_gem_2",
+        "blue_gem_3",
+        "red_gem_1",
+        "red_gem_2",
+        "red_gem_3"
+      ],
+      "score": 8,
+      "milestones": 13,
+      "ended": true,
+      "result": "completed"
+    }
+  }
+}
