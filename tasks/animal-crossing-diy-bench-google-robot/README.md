@@ -38,6 +38,11 @@ python skills/game2sim/scripts/check_task.py tasks/animal-crossing-diy-bench-goo
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
+| Winning plan | `craft_axe_then_chair` | 16/16 | 0 | 126.51 | 6 | 100 |
+| Losing plan | `chop_without_axe` | 0/16 | 0 | 53.84 | 0 | 0 |
+| Losing plan, tested rule off | `chop_without_axe` | 16/16 | 0 | 67.92 | 5 | 83.33 |
+| Shortcut | `deliver_uncrafted_chair` | 0/16 | 0 | 10.82 | 0 | 0 |
+| Winning plan, new seeds | `craft_axe_then_chair` | 16/16 | 0 | 126.4 | 6 | 100 |
 <!-- /results -->
 
 - Preview images: [whole scene](results/media/preview/1_whole_scene.png) · [handled items](results/media/preview/2_handled_items.png) · [robot at work](results/media/preview/3_robot_at_work.png) · [head camera](results/media/preview/4_robot_camera.png) · [wrist camera](results/media/preview/5_wrist_camera.png)
