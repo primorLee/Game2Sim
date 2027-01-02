@@ -1,29 +1,31 @@
 # Six pots before opening, with the cooking rules of Mole's World
 
-A robot has to cook six pots on three stoves before the restaurant opens, and carry each one to the serving window while it is still warm. Quick dishes go cold soon after they are done, slow dishes much later. With one pair of hands, the robot has to decide which pot cannot wait. All 120 portions mean that no dish went cold.
+A robot has to cook six pots on three stoves before the restaurant opens, and carry each one to the serving window while it is still warm. Quick dishes go cold soon after they are done, slow dishes much later. With one pair of hands, the robot has to decide which pot cannot wait. A benchmark score of 100 means that no dish went cold.
 
-The kitchen, its look, and its layouts are our own design. From the game come only the rules of cooking and keeping warm, with their sources in [RULES.md](RULES.md).
+The kitchen follows the look and the arrangement of the restaurant kitchen in the game, as a [player's video](https://www.bilibili.com/video/BV1Z5411M7YR/) shows it at 1:20: a row of red single stoves, each with a round clock, mint sinks and blue fridges along the wall, and across the aisle a partition of wooden posts and glass, with small arches over the serving window and an arched doorway to the guests. The camera looks along the aisle from the same side, and a sign over each stove counts down. We made everything that is seen ourselves or took it from free scans, with the materials and the muted colors of a real kitchen. No file of the game is used. Sizes, distances, and what a seed changes are our own. The rules of cooking, keeping warm, and portions come from the game too, with their sources in [RULES.md](RULES.md).
 
 ## Task
 
 - Task ID: `moles-world-kitchen`
 - Proposal: [primorLee/Game2Sim#76](https://github.com/primorLee/Game2Sim/issues/76)
-- Authors, three at most, and what each one did: Liankang Zhou (@LiankangZhou) chose the game and the scope, decided on the look, the robot, and the full round of six pots, and supervised the code and the experiments
+- Authors, three at most, and what each one did: Liankang Zhou (@LiankangZhou) chose the game and the scope, decided on the look, the robots, the portions, the score, and the full round of six pots, and supervised the code and the experiments
 - Others who helped: nobody
 - Ability: Time pressure
 - Decision being tested: carry the pot that goes cold first, or do what is nearest
-- Length: 6 scored sub-goals (6 pots served) and 4 kinds of action (driving, grasping, placing, pressing)
+- Length: 6 scored sub-goals (6 pots served) and 3 kinds of action (driving, pressing the button of a stove, and opening the sliding door of the fridge). Grasping and placing come on top and are not counted
 - Changes to the rules of the game: see [RULES.md](RULES.md)
 
 ## Environment
 
 - Simulator and version, hardware, dependencies: MuJoCo 4.2.0 with Python 3.11, on a CPU. [env/requirements.txt](env/requirements.txt) has the versions. Only pictures need a graphics driver, with OpenGL 4.5
+- Renderer: Filament, which comes with MuJoCo 4.2.0. It draws the pictures for the model and the videos, with the same code in [env/look.py](env/look.py)
 - Robot: wheeled base, gripper, 1 in total. A Stanford TidyBot from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie): a base that drives in all directions, a Kinova Gen3 arm, and a Robotiq 2F-85 gripper. Shapes, weights, joints, and the drives of the arm and the gripper are as published. A pot weighs 0.56 kg, and the gripper holds it by friction alone
-- What the policy sees: the plans read the true state of everything. A model gets two pictures, one of the whole kitchen and one from the camera at the wrist, the clock, the portions, the screen of each stove, and where the robot itself is
+- The other robots that play this level: a Franka Emika Panda arm in [moles-world-kitchen-panda](../moles-world-kitchen-panda) and a UR5e arm in [moles-world-kitchen-ur5e](../moles-world-kitchen-ur5e). Scene, rules, seeds, score, and plans are the same in all three
+- What the policy sees: the plans read the true state of everything. A model gets three pictures, two of the kitchen and one from the camera at the wrist, the clock, the portions, what each stove shows, and where the robot itself is
 - What the policy controls: the plans move the base (at most 0.6 m/s and 1.2 rad/s), the place and the angle of the gripper, and the fingers, 100 times a second. A formula gives the joints of the arm. A model uses tools such as `take`, `put`, and `press`
-- Start and seeds: a seed chooses the dish in each of the 6 pots, which way round the kitchen is, and where the robot starts. **The 16 seeds of the table are chosen**: seeds 0 to 159 were played with both plans. On 41 of them the order of the pots decides who wins, on 35 of these the clock is also too short to cook one pot at a time, and the table has the first 16 of the 35. Seeds 200 to 359 were used for building
+- Start and seeds: a seed chooses the dish in each of the 6 pots, which way round the kitchen is, and where the robot starts. **The 16 seeds of the table are chosen** from seeds 0 to 159, so that the order of the pots decides who wins and the clock is too short to cook one pot at a time. 45 of the 160 pass this test, and the 16 are among them. They were the first 16 to pass it in the first version of this kitchen, and were kept when the fridge and 10 s of clock were added. Seeds 200 to 359 were used for building
 - Your own policy: see [below](#play-it-with-your-own-policy)
-- What is simplified: the base slides on joints with a force of at most 300 N, so its wheels do not roll and it cannot tip. The arm carries its own weight, as the real one does. Cooking is a clock, without heat, steam, or smell. The food is a solid part of the pot and cannot spill. Oven doors, fridge, and knobs do not move. Everything that the robot can reach has a contact shape, mostly boxes. The loose things on the tables and shelves have weight and can be pushed. The tables and chairs of the guests behind the partition are only drawn
+- What is simplified: the base slides on joints with a force of at most 300 N, so its wheels do not roll and it cannot tip. The arm carries its own weight, as the real one does. Cooking is a clock, without flames, heat, steam, or smell. The food is a solid part of the pot and cannot spill. The glass door of the fridge slides on a joint and moves only when the robot pulls its handle. Oven doors, the closed fridges, the knobs, the towels, and the lamps do not move. Everything that the robot can reach has a contact shape, mostly boxes. The loose things on the tables and shelves have weight and can be pushed. The tables and chairs of the guests behind the partition are only drawn. The signs over the stoves and the dishes are written over the picture
 
 ## Run it
 
@@ -36,7 +38,7 @@ python skills/game2sim/scripts/run_trials.py tasks/moles-world-kitchen --replay 
 python skills/game2sim/scripts/check_task.py tasks/moles-world-kitchen
 ```
 
-The second command lets the robot stand still until the restaurant opens and ends with `not completed` and a score of 0. The third one plays four rounds again and compares them with the table. A round takes about 40 s of computing.
+The second command lets the robot stand still until the restaurant opens and ends with `not completed` and a score of 0. The third one plays four rounds again and compares them with the table. A round takes about 30 s of computing.
 
 Every round leaves its whole state in `recordings/`, 20 times a second.
 
@@ -68,7 +70,7 @@ while ask("/summary")["outcome"] == "running":
 print(ask("/summary"))
 ```
 
-`answer["pictures"]` holds `room`, the whole kitchen, and `wrist`, the view of the camera at the gripper, as PNG in base64. The model points at a place in a picture, and a tool goes there and acts:
+`answer["pictures"]` holds `room`, a view along the aisle as in the game, `front`, the stoves from the side of the guests, and `wrist`, the view of the camera at the gripper, as PNG in base64. The model points at a place in a picture, and a tool goes there and acts:
 
 | Tool | What it does |
 |---|---|
@@ -76,39 +78,42 @@ print(ask("/summary"))
 | `drive_to` | Stands in front of a place |
 | `take`, `put` | Lifts a pot by its handle, and sets it down |
 | `press` | Pushes the button of a stove |
+| `open_fridge` | Grips the handle of the glass door and slides it open |
 | `open_gripper` | Lets go |
 
 A tool measures distances in the picture, as a depth camera does, and never reads a true position. It does not say whether it worked. The model has 100 calls. **The clock stands still while the model thinks**, so a result says how well it plans its time, not how fast it thinks.
 
-To show that these tools are enough, a script that points at the right places with an error of up to 2 pixels won 16 of 16 rounds on seeds 200 to 215 through them, see [pilot/by_tools.py](pilot/by_tools.py). The script knows where to point, so this says nothing about the eyes of a model. A model, Claude Opus 5.6, has played two single rounds on seed 76, which came into the table later, and on seed 100, which is not in it. It saw only the instructions, the numbers, and the pictures, and it won both with all dishes warm: seed 76 in 259 s and 36 calls, while the clock was still 400 s, and seed 100 in 242 s and 34 calls, with the present clock and tools. Two rounds are no success rate. The first pictures take up to a minute, because the kitchen is built then.
+To show that these tools are enough, a script that points at the right places with an error of up to 2 pixels won 16 of 16 rounds on seeds 200 to 215 through them, see [pilot/by_tools.py](pilot/by_tools.py). The script knows where to point, so it tests the tools and not the eyes of a model. The first pictures take up to a minute, because the kitchen is built then. A model, Claude Opus 5.6, has played two single rounds in the first version of this kitchen, on seeds 76 and 100. It saw only the instructions, the numbers, and the pictures, and it won both with all dishes warm, in 36 and 34 calls. The present version has not been played by a model.
 
 ## Results
 
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `win` | 16/16 | 0 | 264.26 | 120 | 100 |
-| Losing plan | `lose` | 0/16 | 0 | 258.33 | 114.69 | 95.57 |
-| Losing plan, tested rule off | `lose` | 16/16 | 0 | 258.33 | 120 | 100 |
-| Shortcut | `shortcut` | 0/16 | 0 | 130.05 | 0 | 0 |
+| Winning plan | `win` | 16/16 | 0 | 276.03 | 115 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 261.04 | 112.31 | 82.29 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 261.04 | 115 | 100 |
+| Shortcut | `shortcut` | 0/16 | 0 | 140.32 | 0 | 0 |
 <!-- /results -->
 
-**The losing plan** does the same work with the same skills. It leaves the stove with the most urgent pot for later because something else is nearer, and one or more dishes go cold.
+The game counts portions, and the benchmark score is the share of the six dishes that were served warm. The quick dishes, which go cold first, have the fewest portions, so the score counts dishes.
+
+**The losing plan** does the same work with the same skills. It leaves the stove with the most urgent pot for later because something else is nearer, and one dish goes cold, and two on 1 of the 16 seeds.
 
 **With the rule `cold_dish` off**, its cold dishes count in full and it completes every round. So the cold dishes are what makes it lose.
 
 **The shortcut** never uses a stove and gets no portions. With the rule `raw_dish` off, it completes the level, so this rule is what stops it.
 
-- Videos: a win and a loss on seed 42, and all 64 trials side by side. [win.mp4](https://huggingface.co/datasets/Lucas12122002/moles-world-kitchen/resolve/v1/win.mp4), [lose.mp4](https://huggingface.co/datasets/Lucas12122002/moles-world-kitchen/resolve/v1/lose.mp4), and [all-64-trials.mp4](https://huggingface.co/datasets/Lucas12122002/moles-world-kitchen/resolve/v1/all-64-trials.mp4). The [recordings](https://huggingface.co/datasets/Lucas12122002/moles-world-kitchen/tree/v1/recordings) of all 64 trials are there too
-- What was checked in the original game, and what only in simulation: the rule of the cold dish is based on Liankang Zhou's experience of playing the game, and the guide says the same. Neither plan was played there. The numbers of the rules come from the pages in [RULES.md](RULES.md). Everything else was checked in simulation
-- Other layouts: on seeds 0 to 159 the winning plan completes 159 of 160 and the losing plan 113. On most layouts the nearest pot happens to be a good choice. [pilot/scan.csv](pilot/scan.csv) has all 320 rounds, and `python -m pilot.scan` in this folder counts them
-- Other ways to win: `one_by_one` cooks one pot at a time, so nothing can go cold. On every seed of the table the clock ends it with 60 to 100 portions, also in the simulator. `slow_first` cooks the slow dishes side by side and then each quick one alone. By calculation it completes 13 of the 16 seeds. We think this is fair, because it plans around the cooling, but it means that one can win without ever choosing between two cooling pots
+- Videos: a win and a loss on seed 42. [win.mp4](https://huggingface.co/datasets/Lucas12122002/moles-world-kitchen/resolve/v2/tidybot/win.mp4) and [lose.mp4](https://huggingface.co/datasets/Lucas12122002/moles-world-kitchen/resolve/v2/tidybot/lose.mp4). The [recordings](https://huggingface.co/datasets/Lucas12122002/moles-world-kitchen/tree/v2/tidybot/recordings) of all 64 trials are there too. The other two folders link a win on the same seed
+- What was checked in the original game, and what only in simulation: Liankang Zhou has played Mole's World. The rule of the cold dish is based on this experience, and the guide says the same. The two plans were compared in simulation only. The numbers of the rules come from the pages in [RULES.md](RULES.md). Everything else was checked in simulation
+- Other layouts: on seeds 0 to 159 the winning plan completes 159 of 160 and the losing plan 106. Where the losing plan completes the round, the nearest pot was also a good choice. [pilot/scan.csv](pilot/scan.csv) has all 320 rounds, and `python -m pilot.scan` in this folder counts them
+- Other ways to win: `one_by_one` cooks one pot at a time, so nothing can go cold. By calculation, the clock ends it on every seed of the table, with 38% to 89% of the portions. `slow_first` cooks the slow dishes side by side and then each quick one alone. By calculation it completes 13 of the 16 seeds. It wins by planning around the cooling, which is what the task asks for, without choosing between two cooling pots
 - Checks that do not pass or do not apply, and why: none
 
 ## Work record
 
-- Human hours: 14
-- What an AI assistant did, and who verified it: the design, the code, the tests, and these pages were written and the trials were run with an AI assistant (Claude), under the supervision of Liankang Zhou, who decides what is published
+- Human hours: 38, of which 14 for the first version
+- AI assistant and model, what it did, and who verified it: the design, the code, the tests, and these pages were written and the trials were run with Claude Code (Claude Opus 5.6), under the supervision of Liankang Zhou, who decides what is published
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed-and-why)
 - Help from the core team: none
-- Known limits: one kitchen with 3 stoves and 6 pots. Seeds chosen where the order decides, and the losses are narrow: the losing plan takes its latest pot 1.1 to 5.9 s too late, 2.1 s in the middle. The winning plan takes every pot at least 13.3 s before it goes cold. One of the sources contradicts the rule of the cold dish, which is based on an author's experience of playing the game. No comparison of the plans in the original game, only two rounds of one model, no learned policy, and no real robot
+- Known limits: one kitchen with 3 stoves and 6 pots. The losing plan takes its latest pot 1.1 to 21.1 s too late, 3.0 s in the middle, and the winning plan takes every pot at least 3.0 s before it goes cold. The sources differ on the cold dish, see [RULES.md](RULES.md#not-found-or-sources-disagree). Not tested: the two plans side by side in the original game, a learned policy, and a real robot. Models have played two rounds, in an earlier version of the kitchen
