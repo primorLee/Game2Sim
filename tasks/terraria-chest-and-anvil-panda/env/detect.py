@@ -66,7 +66,9 @@ def scene(key, cfg):
 
 class Forge(Simulation):
     instruction = (
-        "Smelt three bars, then craft a chest and an anvil. Deliver both to the blue shelf."
+        "Smelt three bars, then craft a chest and an anvil, in that order. "
+        "Use the ore drawer, furnace feed and bench press. "
+        "Deliver both products to the teal strip at the back of the workbench."
     )
 
     def __init__(self, key, seed, game):
@@ -204,7 +206,11 @@ class Forge(Simulation):
             stock=[sum(n.startswith(a) for n in g.live) for a in ("Fe", "Pb")],
             chest=list(g.chest_metals),
             anvil=list(g.anvil_metals),
-            workbench=sorted(self.desk),
+            workbench={
+                "wood": 4 * sum(name.startswith("wood") for name in self.desk),
+                "Fe": sum(name.startswith("Fe") for name in self.desk),
+                "Pb": sum(name.startswith("Pb") for name in self.desk),
+            },
             delivered=sorted(g.delivered),
             drawer=self.opened,
             reason=g.reason,

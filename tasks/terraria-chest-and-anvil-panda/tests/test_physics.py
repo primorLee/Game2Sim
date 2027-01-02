@@ -56,6 +56,16 @@ class ContactTests(unittest.TestCase):
         self.p.ramp(0.05, self.s.d.ctrl.copy())
         self.assertEqual(s.game.ticks, 5)
 
+    def test_bench_readings_are_public_quantities(self):
+        s = self.s
+        self.assertIn("teal strip", self.p.instruction)
+        s.desk.update(("wood1", "wood2", "Pb1", "Fe5", "Fe2"))
+        bench = self.p.sensors()["hud"]["workbench"]
+        self.assertEqual(bench, {"wood": 8, "Fe": 2, "Pb": 1})
+        self.assertFalse(any(n in bench for n in s.bodies))
+        bench.clear()
+        self.assertEqual(self.p.sensors()["hud"]["workbench"]["wood"], 8)
+
     def test_actuator_and_model_integrity(self):
         import mujoco as mj
         import numpy as np
