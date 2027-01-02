@@ -1,7 +1,7 @@
 {"sample": 0, "scale": "handle", "clock": 179.09, "lamp": false, "radio": false, "strikes": 0, "color": 0, "direction": 0, "status": "running", "score": 0, "t": 0.91, "event": "edge_view", "source_score": 0}
 {"sample": 1, "scale": "rim", "clock": 178.71, "lamp": false, "radio": false, "strikes": 0, "color": 0, "direction": 0, "status": "running", "score": 0, "t": 1.29, "event": "edge_view", "source_score": 0}
 {"samples": 2, "clock": 178.71, "lamp": false, "radio": false, "strikes": 0, "color": 0, "direction": 0, "status": "running", "score": 0, "t": 1.29, "event": "registered", "source_score": 0}
-{"actor": "A", "clock": 177.03, "lamp": false, "radio": false, "strikes": 0, "color": 0, "direction": 0, "status": "running", "score": 0, "t": 2.97, "event": "lid_open", "source_score": 0}
+{"actor": "A", "clock": 177.02, "lamp": false, "radio": false, "strikes": 0, "color": 0, "direction": 0, "status": "running", "score": 0, "t": 2.98, "event": "lid_open", "source_score": 0}
 {"sender": "B", "to": "A", "tag": "layout", "value": "middle", "epoch": 0, "clock": 175.49, "lamp": false, "radio": false, "strikes": 0, "color": 0, "direction": 0, "status": "running", "score": 0, "t": 4.51, "event": "message", "source_score": 0}
 {"slots": ["red", "yellow", "green", "blue"], "clock": 175.49, "lamp": false, "radio": false, "strikes": 0, "color": 0, "direction": 0, "status": "running", "score": 0, "t": 4.51, "event": "scan", "source_score": 0}
 {"sender": "B", "to": "A", "tag": "slot", "value": "1", "epoch": 1, "clock": 174.36, "lamp": false, "radio": false, "strikes": 0, "color": 0, "direction": 0, "status": "running", "score": 0, "t": 5.64, "event": "message", "source_score": 0}
@@ -45,4 +45,4 @@
 {"sender": "B", "to": "A", "tag": "move", "value": "up", "epoch": 3, "clock": 154.82, "lamp": false, "radio": false, "strikes": 0, "color": 2, "direction": 0, "status": "running", "score": 2, "t": 25.18, "event": "message", "source_score": 0}
 {"sender": "A", "to": "C", "tag": "ack", "value": "up", "epoch": 3, "clock": 154.7, "lamp": false, "radio": false, "strikes": 0, "color": 2, "direction": 0, "status": "running", "score": 2, "t": 25.3, "event": "message", "source_score": 0}
 {"slot": 2, "actor": "A", "input_direction": "up", "clock": 153.54, "lamp": false, "radio": false, "strikes": 0, "color": 3, "direction": 0, "status": "running", "score": 3, "t": 26.46, "event": "color_detent", "source_score": 0}
-{"reason": "The unattended service slider reached the stop.", "clock": 153.0, "lamp": false, "radio": false, "strikes": 3, "color": 3, "direction": 0, "status": "failed", "score": 3, "t": 27.0, "event": "drift_limit", "source_score": 0}
+{"reason": "The unattended service slider reached the stop.", "clock": 152.99, "lamp": false, "radio": false, "strikes": 3, "color": 3, "direction": 0, "status": "failed", "score": 3, "t": 27.01, "event": "drift_limit", "source_score": 0}

@@ -1,0 +1,148 @@
+def play_luna(team):
+    from env.player import Pad
+
+    p = Pad(team)
+    p.clear()
+
+    opened = False
+
+    def service_if_needed():
+        if opened and not p.busy() and p.meter() >= 1:
+            p.service(background=True)
+
+    def recover():
+        light_off, radio_off = p.warnings()
+        if light_off:
+            p.repair("lamp")
+        if radio_off:
+            p.repair("radio")
+
+    def transfer(sender, tag, value, recipient, tries=10):
+        for _ in range(tries):
+            recover()
+            p.send(sender, tag, value)
+            p.wait(0.18)
+            result = p.hear(recipient, tag)
+            if result is not None:
+                return result
+            service_if_needed()
+        return None
+
+    def read_page():
+        for _ in range(4):
+            page = p.page()
+            if page is not None:
+                return page
+            page = p.page(clear=True)
+            if page is not None:
+                return page
+        return None
+
+    def gesture(word, valid):
+        recover()
+        p.look("signal")
+
+        for _ in range(4):
+            p.show(word)
+            seen = p.seen()
+            if seen in valid:
+                return seen
+            recover()
+
+        return None
+
+    page = read_page()
+    if page is None:
+        return
+
+    manual_color = page["manual_color"]
+    manual_dir = page["manual_dir"]
+
+    p.open()
+    opened = True
+    service_if_needed()
+
+    caps = None
+    for _ in range(8):
+        recover()
+        p.look("panel")
+        caps = p.caps()
+        if caps is not None:
+            break
+        p.wait(0.25)
+        service_if_needed()
+
+    if caps is None:
+        return
+
+    layout, colors = caps
+
+    if transfer("B", "layout", layout, "A") is None:
+        return
+
+    p.mount(layout)
+    service_if_needed()
+
+    for index in range(4):
+        slot = str(index + 1)
+        color = colors[index]
+
+        a_slot = transfer("B", "slot", slot, "A")
+        c_color = transfer("B", "cap", color, "C")
+        if a_slot is None or c_color is None:
+            continue
+
+        desired = manual_color[c_color]
+        observed = gesture(desired, ("up", "down"))
+        if observed not in ("up", "down"):
+            continue
+
+        a_move = transfer("B", "move", observed, "A")
+        if a_move in ("up", "down"):
+            service_if_needed()
+            p.slide(int(a_slot), a_move)
+            service_if_needed()
+
+    for _ in range(4):
+        service_if_needed()
+
+        digit = None
+        for _ in range(3):
+            digit = p.probe()
+            if digit is not None:
+                break
+
+        p.park()
+        if digit is None:
+            continue
+
+        if transfer("A", "code", digit, "C") is None:
+            continue
+
+        lamp = None
+        for _ in range(8):
+            recover()
+            p.look("panel")
+            lamp = p.lamp()
+            if lamp is not None:
+                break
+            p.wait(0.2)
+            service_if_needed()
+
+        if lamp is None:
+            continue
+
+        c_lamp = transfer("B", "lamp", lamp, "C")
+        if c_lamp is None:
+            continue
+
+        desired = manual_dir[digit][c_lamp]
+        observed = gesture(desired, ("up", "down", "left", "right"))
+        if observed not in ("up", "down", "left", "right"):
+            continue
+
+        a_move = transfer("B", "move", observed, "A")
+        if a_move in ("up", "down", "left", "right"):
+            service_if_needed()
+            p.press(a_move)
+            service_if_needed()

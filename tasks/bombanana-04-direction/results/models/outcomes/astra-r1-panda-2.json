@@ -1,0 +1,99 @@
+{
+  "model": "astra",
+  "version": 1,
+  "robot": "panda",
+  "seed": 2,
+  "outcome": "cleared",
+  "seconds": 112.1,
+  "colors": 4,
+  "directions": 4,
+  "strikes": 0,
+  "score": 8,
+  "S1": 1,
+  "S2": 1,
+  "S3": 1,
+  "S4": 1,
+  "D1": 1,
+  "D2": 1,
+  "D3": 1,
+  "D4": 1,
+  "gestures": 18,
+  "returns": 6,
+  "scans": 4,
+  "frames": 2243,
+  "sha256": "28bdada1a6957e1eadd1c95a872cc4c39807387a7606d874280af30f67794b75",
+  "actions": [
+    {
+      "t": 12.69,
+      "goal": "S1",
+      "direction": "up",
+      "points": 1,
+      "benchmark": 12.5,
+      "seen_s": 8.5,
+      "received_s": 11.52
+    },
+    {
+      "t": 21.8,
+      "goal": "S2",
+      "direction": "down",
+      "points": 1,
+      "benchmark": 25.0,
+      "seen_s": 15.82,
+      "received_s": 18.67
+    },
+    {
+      "t": 29.05,
+      "goal": "S3",
+      "direction": "down",
+      "points": 1,
+      "benchmark": 37.5,
+      "seen_s": 24.94,
+      "received_s": 27.88
+    },
+    {
+      "t": 38.24,
+      "goal": "S4",
+      "direction": "up",
+      "points": 1,
+      "benchmark": 50.0,
+      "seen_s": 32.18,
+      "received_s": 35.2
+    },
+    {
+      "t": 65.53,
+      "goal": "D1",
+      "direction": "down",
+      "points": 1,
+      "benchmark": 62.5,
+      "seen_s": 60.88,
+      "received_s": 63.82
+    },
+    {
+      "t": 81.11,
+      "goal": "D2",
+      "direction": "up",
+      "points": 1,
+      "benchmark": 75.0,
+      "seen_s": 76.75,
+      "received_s": 79.6
+    },
+    {
+      "t": 96.77,
+      "goal": "D3",
+      "direction": "up",
+      "points": 1,
+      "benchmark": 87.5,
+      "seen_s": 92.24,
+      "received_s": 95.26
+    },
+    {
+      "t": 112.1,
+      "goal": "D4",
+      "direction": "right",
+      "points": 1,
+      "benchmark": 100.0,
+      "seen_s": 107.81,
+      "received_s": 110.75
+    }
+  ]
+}

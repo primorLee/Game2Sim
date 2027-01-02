@@ -3,7 +3,7 @@
     "win": {
       "rows": 16,
       "wins": 16,
-      "seconds": 109.578,
+      "seconds": 109.688,
       "errors": {
         "cleared": 16
       },
@@ -79,7 +79,7 @@
     "new": {
       "rows": 8,
       "wins": 8,
-      "seconds": 110.131,
+      "seconds": 109.921,
       "errors": {
         "cleared": 8
       },
@@ -89,7 +89,7 @@
     "lose": {
       "rows": 16,
       "wins": 0,
-      "seconds": 27.062,
+      "seconds": 27.074,
       "errors": {
         "drift_limit": 16
       },
@@ -109,20 +109,20 @@
     "shortcut": {
       "rows": 16,
       "wins": 0,
-      "seconds": 102.443,
+      "seconds": 102.553,
       "errors": {
         "unlicensed_input": 16
       },
       "timeouts": 0,
       "starts": 16
     },
-    "code": "fc39c80c53"
+    "code": "bf0da0a85e"
   },
   "mixed": {
     "win": {
       "rows": 16,
       "wins": 16,
-      "seconds": 124.059,
+      "seconds": 125.361,
       "errors": {
         "cleared": 16
       },
@@ -130,9 +130,9 @@
       "starts": 16,
       "returns": {
         "min": 7,
-        "max": 8,
-        "mean": 7.625,
-        "sum": 122
+        "max": 9,
+        "mean": 7.875,
+        "sum": 126
       },
       "while_others_work": {
         "min": 6,
@@ -143,14 +143,14 @@
       "packets": {
         "min": 48,
         "max": 49,
-        "mean": 48.375,
-        "sum": 774
+        "mean": 48.438,
+        "sum": 775
       },
       "lost": {
         "min": 0,
         "max": 1,
-        "mean": 0.625,
-        "sum": 10
+        "mean": 0.562,
+        "sum": 9
       },
       "instructions": {
         "min": 8,
@@ -198,7 +198,7 @@
     "new": {
       "rows": 8,
       "wins": 8,
-      "seconds": 124.282,
+      "seconds": 124.832,
       "errors": {
         "cleared": 8
       },
@@ -208,7 +208,7 @@
     "lose": {
       "rows": 16,
       "wins": 0,
-      "seconds": 27.062,
+      "seconds": 27.074,
       "errors": {
         "drift_limit": 16
       },
@@ -218,7 +218,7 @@
     "lose_rule_off": {
       "rows": 16,
       "wins": 16,
-      "seconds": 123.52,
+      "seconds": 124.59,
       "errors": {
         "cleared": 16
       },
@@ -228,20 +228,20 @@
     "shortcut": {
       "rows": 16,
       "wins": 0,
-      "seconds": 125.482,
+      "seconds": 127.067,
       "errors": {
         "unlicensed_input": 16
       },
       "timeouts": 0,
       "starts": 16
     },
-    "code": "2eb2f3dd10"
+    "code": "c9af8f4164"
   },
   "ur5e": {
     "win": {
       "rows": 16,
       "wins": 16,
-      "seconds": 105.287,
+      "seconds": 105.227,
       "errors": {
         "cleared": 16
       },
@@ -317,7 +317,7 @@
     "new": {
       "rows": 8,
       "wins": 8,
-      "seconds": 107.552,
+      "seconds": 107.6,
       "errors": {
         "cleared": 8
       },
@@ -327,7 +327,7 @@
     "lose": {
       "rows": 16,
       "wins": 0,
-      "seconds": 27.0,
+      "seconds": 27.01,
       "errors": {
         "drift_limit": 16
       },
@@ -347,14 +347,14 @@
     "shortcut": {
       "rows": 16,
       "wins": 0,
-      "seconds": 96.915,
+      "seconds": 96.884,
       "errors": {
         "unlicensed_input": 16
       },
       "timeouts": 0,
       "starts": 16
     },
-    "code": "eb09ccf2af"
+    "code": "27f3f0d3d9"
   },
   "xarm7": {
     "win": {
@@ -446,7 +446,7 @@
     "lose": {
       "rows": 16,
       "wins": 0,
-      "seconds": 27.01,
+      "seconds": 27.02,
       "errors": {
         "drift_limit": 16
       },
@@ -473,6 +473,6 @@
       "timeouts": 0,
       "starts": 16
     },
-    "code": "c0a5673de6"
+    "code": "d37a564d67"
   }
 }

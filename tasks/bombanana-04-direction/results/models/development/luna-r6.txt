@@ -1,0 +1,220 @@
+def play_luna(team):
+    from env.player import Pad
+
+    p = Pad(team)
+    p.clear()
+
+    opened = False
+    repaired_lamp = False
+    repaired_radio = False
+
+    def service():
+        if opened and not p.busy() and p.meter() >= 1:
+            p.service(background=True)
+
+    def recover():
+        nonlocal repaired_lamp, repaired_radio
+
+        light_off, radio_off = p.warnings()
+        if not light_off and not radio_off:
+            return
+
+        service()
+        p.wait(0.35)
+
+        light_off, radio_off = p.warnings()
+
+        if light_off and not repaired_lamp:
+            p.repair("lamp")
+            repaired_lamp = True
+
+        if radio_off and not repaired_radio:
+            p.repair("radio")
+            repaired_radio = True
+
+    def read_page():
+        for _ in range(3):
+            page = p.page()
+            if page is not None:
+                return page
+            page = p.page(clear=True)
+            if page is not None:
+                return page
+        return None
+
+    def c_worker():
+        page = read_page()
+        if page is None:
+            return None
+
+        manual_color = page["manual_color"]
+        manual_dir = page["manual_dir"]
+
+        def color_step():
+            color = p.hear("C", "cap")
+            if color not in manual_color:
+                return False
+
+            p.show(manual_color[color])
+            return True
+
+        def direction_step():
+            digit = p.hear("C", "code")
+            lamp = p.hear("C", "lamp")
+
+            if digit not in manual_dir or lamp not in manual_dir[digit]:
+                return False
+
+            p.show(manual_dir[digit][lamp])
+            return True
+
+        return color_step, direction_step
+
+    c_steps = c_worker()
+    if c_steps is None:
+        return
+
+    color_step, direction_step = c_steps
+
+    p.open()
+    opened = True
+    service()
+
+    layout = None
+    colors = None
+
+    for _ in range(5):
+        recover()
+        p.look("panel")
+        caps = p.caps()
+        if caps is not None:
+            layout, colors = caps
+            break
+        service()
+        p.wait(0.2)
+
+    if layout not in ("left", "middle") or not isinstance(colors, list):
+        return
+
+    p.send("B", "layout", layout)
+    p.wait(0.12)
+    received_layout = p.hear("A", "layout")
+
+    if received_layout not in ("left", "middle"):
+        p.send("B", "layout", layout)
+        p.wait(0.15)
+        received_layout = p.hear("A", "layout")
+
+    if received_layout not in ("left", "middle"):
+        return
+
+    p.mount(received_layout)
+    service()
+
+    for index in range(4):
+        slot = str(index + 1)
+        color = colors[index]
+        color_done = False
+        received_slot = None
+
+        for _ in range(4):
+            recover()
+
+            p.send("B", "slot", slot)
+            p.send("B", "cap", color)
+            p.wait(0.12)
+
+            if received_slot is None:
+                received_slot = p.hear("A", "slot")
+
+            if not color_done:
+                color_done = color_step()
+
+            if received_slot == slot and color_done:
+                break
+
+        if received_slot != slot or not color_done:
+            continue
+
+        p.send("A", "ack", "yes")
+        p.look("signal")
+        p.wait(0.05)
+
+        for _ in range(2):
+            p.send("B", "move", "up")
+            p.send("B", "move", "down")
+            p.wait(0.01)
+
+        move = p.seen()
+        if move not in ("up", "down"):
+            continue
+
+        p.send("B", "move", move)
+        p.wait(0.12)
+        received_move = p.hear("A", "move")
+
+        if received_move in ("up", "down"):
+            service()
+            p.slide(int(received_slot), received_move)
+            service()
+
+    for _ in range(4):
+        service()
+
+        digit = None
+        for _ in range(2):
+            digit = p.probe()
+            if digit is not None:
+                break
+
+        if digit is None:
+            p.park()
+            continue
+
+        p.park()
+
+        direction_done = False
+        received_digit = None
+        received_lamp = None
+
+        for _ in range(4):
+            recover()
+
+            p.send("A", "code", digit)
+            p.look("panel")
+            lamp = p.lamp()
+
+            if lamp in ("blue", "red", "green", "yellow"):
+                p.send("B", "lamp", lamp)
+
+            p.look("signal")
+            p.wait(0.05)
+
+            if received_digit is None:
+                received_digit = p.hear("C", "code")
+            if received_lamp is None:
+                received_lamp = p.hear("C", "lamp")
+
+            if not direction_done:
+                direction_done = direction_step()
+
+            if received_digit == digit and received_lamp in (
+                "blue", "red", "green", "yellow"
+            ) and direction_done:
+                break
+
+        if not direction_done:
+            continue
+
+        move = p.seen()
+        if move not in ("up", "down", "left", "right"):
+            continue
+
+        p.send("B", "move", move)
+        p.wait(0.12)
+        received_move = p.hear("A", "move")
+
+        if received_move in ("up", "down", "left", "right"):
+            service()
+            p.press(received_move)
+            service()

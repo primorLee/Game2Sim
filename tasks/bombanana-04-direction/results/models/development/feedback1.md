@@ -1,0 +1,4 @@
+Your previous program is below. No simulation or points for this submission, it failed the required pre-run role boundary inspection. Please produce a fresh full corrected function following your original contract.
+* C has NO send action, including ack. B cannot read the word C passed to show. B may read only p.seen(). The p.send('B','move',...) word must be B's observed value. Do not compare a seen token to a value C knows. Received clues and instructions cannot fall back to a different role's variables.
+* A closed lid physically blocks B from seeing the sliders. Sending None is not valid. Avoid using an unreadable scan or an empty inbox as an observation. Do not assume a message was received. The role able to see each thing is as stated on the player card.
+* Make private memory explicitly per-role with separate local names. Return only the entire runnable Python function.

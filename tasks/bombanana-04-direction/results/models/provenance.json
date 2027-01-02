@@ -1,0 +1,62 @@
+{
+  "client": "Codex CLI 0.180.0-alpha.5.1",
+  "session": "fresh ephemeral, read-only, web search off, user config ignored, saved memories off, no subagents, no shell or app tools",
+  "submissions": [
+    {
+      "model": "gpt-6.3-astra",
+      "revision": 1,
+      "code": "scripts/astra-r1.py",
+      "sha256": "dbdf0d9e7f220760d04f73f9f39f3305be547194190fa6f0bb4f548c80d7f39d",
+      "decision": "final"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "revision": 1,
+      "code": "development/luna-r1.txt",
+      "sha256": "3a1a675cccf341457a981b0b81f9206dfadc2f148e386ced0ad681ca13ec66c1",
+      "decision": "rejected in inspection"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "revision": 2,
+      "code": "development/luna-r2.txt",
+      "sha256": "512d7e06ac103bcd62c3020806de661734a135ab87ab80f239c1ee6e086817b6",
+      "decision": "simulator error before scoring"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "revision": 3,
+      "code": "scripts/luna-r3.py",
+      "sha256": "7f14437a315b1f9d9ff3e9312a7bd0accfb64ea2e631587ec49bbee0f556ad44",
+      "decision": "development tests"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "revision": 4,
+      "code": "development/luna-r4.txt",
+      "sha256": "afaac857b2fac79d469a8e81d7ad07a36c66dd9b4b80809f3b91562fe077e8ce",
+      "decision": "rejected in inspection"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "revision": 5,
+      "code": "scripts/luna-r5.py",
+      "sha256": "821fa9eab62d89b420413a596e885d3c9fc005915a03263a1386ec0ca8649df5",
+      "decision": "development tests"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "revision": 6,
+      "code": "development/luna-r6.txt",
+      "sha256": "829c5eed83ba82ede878875c38f19198408ea1d7f2a80407f0217a4b2a5c805f",
+      "decision": "rejected in inspection"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "revision": 7,
+      "code": "scripts/luna-r7.py",
+      "sha256": "077f83789e834a738d2735f6ee4812157f94110a6259e57aab3631adf657d48c",
+      "decision": "final"
+    }
+  ]
+}

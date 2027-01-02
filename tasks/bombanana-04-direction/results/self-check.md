@@ -1,212 +1,202 @@
-# Draft self-check · Field Relay 04
+# Field Relay 04 · Seven-item self-check
 
-Shared evidence for all four task folders. The simulator and controllers are unchanged since `746e300`. The review follows the [seven items](../../../skills/game2sim/references/self-check.md) from upstream `85b98c5`. Preliminary checks and reviewer notes are distinguished from completed tests. The final ordered review is still open.
-
-[Measurements and reproducible scripts](self-check/README.md) · [Public dataset](https://github.com/2019wakeup/Game2Sim/releases/tag/field-relay-04-evidence-v1) · [Images in the proposal](https://github.com/primorLee/Game2Sim/issues/226#issuecomment-8309814737)
+The four task directories share this review. [Draft PR #273](https://github.com/primorLee/Game2Sim/pull/273) · [proposal](https://github.com/primorLee/Game2Sim/issues/226) · [full state and film index](self-check/README.md) · [version 2 dataset](https://github.com/2019wakeup/Game2Sim/releases/tag/field-relay-04-evidence-v2).
 
 ## 1. Everything is there
 
-I checked the four `tasks/bombanana-04-direction*` folders at `746e300` against `CONTRIBUTING.md` at `85b98c5`. Paths refer to task files or local evidence. The final form and its links need a separate check.
+Compared with [the upstream requirements at 85b98c5](https://github.com/primorLee/Game2Sim/blob/85b98c5558986e1bb577890aec12ec49c1d33b2d/CONTRIBUTING.md#what-a-task-needs). I checked the PR form, counted the task folders, parsed the tables, inspected the actual recordings, checked asset links and used the unmodified upstream scripts. The following is the inventory for this revision.
 
-- **Level.** Panda seed 0 starts with a closed case and 180 s. It clears both modules at 110.45 s. The game outcome is binary. Benchmark progress is 12.5% per advance (`env/rules.py` lines 97–105 and 213–245). I counted 11 kept, 8 changed and 1 omitted row in `RULES.md`. Item 6 tests these judgments.
-- **Length.** Each of 96 winning traces showed three action kinds without grasping or placing. In Panda `results/traces/win-0-0.jsonl`, the lid opens on line 4. Four slider pushes score on lines 19, 36, 50 and 67 and four pad presses on 130, 155, 180 and 204. Eight service returns score zero. See `env/detect.py` lines 75–109.
-- **Seeds.** Each `task.json` declares 0–15. Each `results/trials.csv` has 16 rows each for win, loss, loss with drift disabled and shortcut, plus eight wins on 200–207. I matched 72 rows per folder to 72 JSONL traces, 288 in total.
-- **Three robots.** The base, `-ur5e` and `-xarm7` folders each run a three-role team using one arm model throughout, respectively Franka Panda, Universal Robots UR5e and UFACTORY xArm7. Each team plays independently with identical rules and plans. Only `-mixed` combines Panda, Hello Robot Stretch 3 and Unitree G1. That makes five distinct models.
-- **Robots that exist.** I loaded all four seed 0 scenes with `env.scene.model_for` and counted 21, 18, 21 and 45 robot motor channels respectively, excluding six fixture motors. Each model has `robot.xml`, source notes and licenses under `env/robots/`. Arm grippers stay closed. G1 has rigid hands.
-- **Things.** All four scenes have zero MuJoCo flex objects. Window shades and fruit use fixed geometry with contact disabled (`env/interior.py` lines 118–131 and `env/props.py` lines 49–73). They fail the contact and softness requirements.
-- **Scene.** I inspected the cabin, controls and Panda at work in `images/whole.png`, `images/close.png` and `images/work.png`. The workbench, windows and shelves are visible. `ASSETS.md` and `env/decor/SOURCE.md` identify the original materials, robot adaptations and CC0 Montorfano exterior.
-- **Pictures.** I matched four selected images to their source PNGs. The fourth, `images/stretch-head.png`, matches `demonstration/B/0150.png` at 63.78 s. `env/runtime.py` lines 179–194 and `movie.py` lines 133 and 174 use MuJoCo Filament. Camera names matched the recordings, with 41 scene cameras per fixed team and 40 for mixed. Stretch uses one head camera for both observer views (`env/optics.py` line 92).
-- **Videos.** I decoded six English films with `ffprobe -count_frames` and inspected opening and ending frames plus Panda at 69.40 s. Four wins and two losses (Panda and mixed) run 29.95–126.50 s at 1920 × 1080 and 20 fps. The HUD shows time, faults, progress, plan, seed and 1× speed. Three insets accompany a main view that switches between spectator cameras (`movie.py` lines 965–1008). This differs from the requested player view.
-- **Recordings.** I opened 288 local trial files with `numpy.load(..., allow_pickle=False)` and verified team, seed, condition, duration, command length and events against the tables and traces. All 64 declared-seed wins had aligned body, joint, camera, contact, control and score samples. Panda `recordings/win-0.npz` contains 2,210 states, 5,006 contact entries, 205 events and 11,045 rows of 21 motor commands at 100 Hz.
-- **A way in for a model.** `env/interface.py` lines 16–86 provide role-specific cameras, clock, strikes, progress and tools. `env/control.py` supports joint commands. Independent two-model runs and best-trial evidence are missing from the checked folders.
-- **Self-check.** I ran `python -B skills/game2sim/scripts/check_task.py "$T" --strict` per folder. All four exited 0. All three behavioral checks passed, with 34 tests per fixed team and 36 for mixed. The CSV rows say `no-git` and match the code fingerprints. Human viewing remains unverified.
-- **More than this.** The mixed team includes a wheeled observer and a standing humanoid. `env/fleet.py` lines 277–375 implement wheel and head control and arm gestures. There is no demonstration of dexterous grasping.
+| Requirement | What I checked |
+|---|---|
+| Level | A complete original-campaign Level 4 round in the vehicle. The clock starts at 180 s. Two modules with four inputs each, strikes, slider stop and timeout are implemented in [rules.py](../env/rules.py). The correspondence to player footage and the differences are in [RULES.md](../RULES.md). |
+| Length | The Panda reference seed 0 opens the cover, moves distinct color sliders and presses four direction keys. There are 8 scoring advances and at least 3 action kinds beyond grasping or placing. Contact sensing, returning the service handle, wrist signs and launching a ball are additional operations. Only actual selector and key advances receive points. [Panda trace](traces/win-0-0.jsonl). |
+| Seeds | Each [task](../task.json) has 16 formal physical seeds. Each [table](trials.csv) contains four conditions on all 16 plus 8 more wins. Across the four folders that is 288 rows and 288 event traces. Each team also has a 160-layout geometry and puzzle scan. |
+| Three robot models | [Three Panda](..), [three UR5e](../../bombanana-04-direction-ur5e), and [three xArm7](../../bombanana-04-direction-xarm7) play independently with the same goals and thresholds. A [fourth team](../../bombanana-04-direction-mixed) combines Panda, Stretch 3 and Unitree G1. |
+| Robots that exist | The compiled robot control vectors have 21, 18, 21 and 45 channels respectively, excluding the six separate display servos. Imported meshes, inertias, closed hand configuration, contact refinements and licenses are in each [asset manifest](../ASSETS.md). |
+| Things | [Item 4](#4-the-things-are-real) covers all 6,150 compiled geoms, support, free bodies, joint travel, deformation, simulated loads and the 10.40 mm follower qualification. |
+| Scene | The [cabin](https://raw.githubusercontent.com/2019wakeup/Game2Sim/2a27905543b1c85bce3de9e877c42f9e669aead5/images/whole.png) has window frames, articulated curtains, cabinets, drawers, tools, a treadway and exterior. The [control panel](https://raw.githubusercontent.com/2019wakeup/Game2Sim/2a27905543b1c85bce3de9e877c42f9e669aead5/images/close.png) and [working arm](https://raw.githubusercontent.com/2019wakeup/Game2Sim/2a27905543b1c85bce3de9e877c42f9e669aead5/images/work.png) are in the same model. |
+| Pictures | The four PNGs matched the public Git tree, and unauthenticated downloads matched the original PNG files byte for byte. [B's camera](https://raw.githubusercontent.com/2019wakeup/Game2Sim/2a27905543b1c85bce3de9e877c42f9e669aead5/images/stretch-head.png) comes from the actual sensor exposure at 63.78 s after wheel correction. All views come from MuJoCo 4.0.1 Filament. |
+| Videos | [Six full scripted runs plus two model demonstrations](self-check/media-checks.json). Player-view camera, three sensor insets, messages, live scoring, time, seed, plan and 1× speed. 1920 × 1080 at 20 fps. The end report holds for 2.2 s. |
+| Recordings | [Per-file index](self-check/recordings.csv). Each of the four teams has 24 full-state wins. Two more files cover the selected model runs. The release assets have SHA-256 digests. Full-state data contain camera exposures, body transforms, robot channels, contacts, sensor readings, states and event streams. |
+| Model access | [Pad tools](../env/player.py), [joint controls](../env/control.py), [player instructions](models/brief/PLAYER.md), [independent programs and their results](models/README.md). |
+| Self-check | Ran `python -B skills/game2sim/scripts/check_task.py "$T" --strict` with the pinned simulator for all four folders. See the separate human gate in item 7. |
+| Additional scope | The fourth team uses a wheeled mobile manipulator and a standing humanoid. The actuated lift, pan, tilt and extension, wheel rotations and upper body gestures are physical. There is no walking or dexterous-finger claim. |
 
-At `746e300`, `git ls-tree -lr 746e300 -- tasks/bombanana-04-direction*` counted 798 files totalling 35,400,022 bytes. The largest was 1,489,232 bytes. Each folder had the four Markdown documents, configuration, environment, policies, tests, trial table and traces. Each had 23 unresolved relative references to supporting material outside the four folders. The first folder lacked `results/self-check.md` at that commit.
+The [frame-by-frame check](self-check/objects/verify_player.py) decoded 14,646 frames in the eight published films and the same number in the Chinese counterparts. No timing, plan, lens, HUD or progress mismatch was found in the checked regions. The full-color seat is a human viewpoint. It reveals the scene to the reviewer but is never a policy input. The pin and chart camera masks and the outlined role insets remain separate.
 
-The working copy initially contained 92 references that would be unavailable in a four-folder PR. The updated files use the shared review directory, the proposal and versioned public files. The four PNGs were downloaded anonymously and matched their source bytes. All 12 release assets have matching GitHub SHA-256 digests and their first 256 bytes were successfully fetched without credentials. The four archives cover 96 full-state trajectories, including all 64 formal winning seed/robot combinations. The scope of the public evidence is narrower than the internal recording audit.
+The following items distinguish measured results from what still requires a person. The first task's [previous supplemental splits](self-check/prior/) predate the new physics and are clearly marked historical. They do not count toward any result below.
 
 ## 2. The trials repeat
 
-**Yes.** All 288 table rows matched, plus 32 trials from fresh processes for seeds 0 and 9. Each of Panda, UR5e, xArm7 and mixed matched 72 + 4 + 4 trials. The full run covered four conditions on seeds 0–15 and wins on 200–207. All 12 replay calls and four strict checks passed. Wall time was 11 min 24 s.
-
-The 320 recordings matched their start digests, endings, times, game and benchmark scores, prohibited actions and all 48,982 ordered events (`results/trials.csv`, `results/traces/*.jsonl`, `skills/game2sim/scripts/run_trials.py:41–42,115–128`). Totals including repeats were 176 clears, 72 expected drift failures and 72 expected unauthorized inputs. No timeouts, crashes or mismatches occurred.
-
-A fresh local clone at `746e30039ddf1dd058362b414b4fe2d2bcce21a0` ran four team processes in parallel on Apple M4 with offscreen MuJoCo Filament. A new Python 3.12.9 environment used the README requirements via offline pip. The package cache lacked MuJoCo, so the local wheels were rebuilt from installed files verified against their package records. `pip check` passed with MuJoCo 4.0.1, NumPy 2.6.0 and Pillow 11.3.0.
-
-```sh
-git clone --no-hardlinks --no-checkout "$SOURCE" clean
-cd clean
-git checkout --detach 746e30039ddf1dd058362b414b4fe2d2bcce21a0
-python3.12 -m venv .venv
-. .venv/bin/activate
-PIP_NO_INDEX=1 PIP_FIND_LINKS="$WHEELS" python -m pip install -r tasks/bombanana-04-direction/env/requirements.txt
-python -m pip check
-S=skills/game2sim/scripts
-# Set T to each tasks/bombanana-04-direction* folder and OUT to a separate output folder per team.
-python -B "$S/check_task.py" "$T" --strict
-RECORDINGS="$OUT/all" python -B "$S/run_trials.py" "$T" --replay
-RECORDINGS="$OUT/0" python -B "$S/run_trials.py" "$T" --replay --seeds 0
-RECORDINGS="$OUT/9" python -B "$S/run_trials.py" "$T" --replay --seeds 9
-```
-
-The four teams had the same three measured layouts. Positions are in mm from the first frame of each fresh win recording (`xpos[0]` for `handle` and `slide0`, `metadata.start.fixture` for the mount). Detents are listed by slot, presses in time order. Letters denote up, down, left and right.
-
-| Seed | A mount offset (x, y) | Service x | First selector x | Detents | Presses |
-|---|---:|---:|---:|---|---|
-| 0 | (+7, +5) | −193 | −126 | UDUD | UDUL |
-| 2 | (−9, −4) | +20 | −202 | UDDU | DUUR |
-| 9 | (−5, −5) | +20 | −202 | DUUD | LDDR |
-
-From seed 0 to 2 the service handle shifts 213 mm right and all four selectors shift 76 mm left (`env/scene.py:28–29,181–188`). The operator also changes its button sequence. See Panda `results/traces/win-0-0.jsonl:130–204`, `win-2-0.jsonl:131–208` and `win-9-0.jsonl:131–209` for the `pad_press` events.
+An independent clean-copy pass is pending. The current task tables were regenerated from the committed simulator code. No further changes to the controller or physical model are planned for this pass.
 
 ## 3. No points without the work
 
-**Preliminary evidence only.** The three `check_task.py` checks passed in each of the four folders on seeds 0–15. Each had 16 wins at 100, 16 losses at the slider stop, 16 clears with `slider_drift` disabled for the losing plan and 16 failed shortcuts at 50. See Panda `results/traces/{win,lose,lose_rule_off,shortcut}-0-0.jsonl` at lines 205, 47, 181 and 178 respectively. The losing plan postpones service until after Color, and the shortcut substitutes B for A on the first direction (`policies/plans.py:8–49,78–87`).
+The three formal checks pass on all four configurations. Each had 16/16 wins, 0/16 clears when the controller delayed the return, 16/16 clears when only the drift rule was disabled and zero successful shortcuts. The additional eight seeds cleared on each team. See [condition-by-condition counts](self-check/trial-summary.json). The deliberate loss continues to make progress until the physical limit ends it. No message or servicing motion adds to the score.
 
-The four folders have identical rules, detectors, trial entry points, runtime and plans. These extra MuJoCo 4.0.1 probes used only a disposable Panda copy. They do not complete the ordered review or test every arm, seed or simultaneous contact.
+**Panda probes at `464d462`.** I checked out the committed task and upstream runner in a clean clone. The test copy matched all 113 files under `env/`, `policies/` and `task.json` except the nine functions appended to `policies/plans.py`. The idle and shortcut controls were already present. I ran `--try` serially with Python 3.12.9, MuJoCo 4.0.1, the default shifted fixture and manual 0. All four variants share `env/rules.py` and `env/detect.py`. These extra physical probes cover Panda only.
 
-- `env/detect.py:75–109` requires lid contact above 0.012 rad and opening past 1.38 rad. A knob or pad needs contact within 85 ms and travel of at least 26 or 4 mm respectively. Returning below 16 or 1.6 mm rearms the detector.
-- `env/rules.py:68–105,194–245` awards 12.5 benchmark points per distinct correct slot and per correct successive direction, four each. A wrong entry clears its unfinished module and costs one strike. Completed modules latch. Only eight advances clear the case and give source score 1.
-- `env/rules.py:134–211` and `env/runtime.py:344–376` check the 180 s timeout before input. Three strikes end play. A helper input costs one strike, helper contact with the service tab or drift to 166 mm consumes all remaining strikes. Opening, servicing and repairs earn zero. A repair needs ball and target contact plus over 0.7 mm deflection within 50 ms (`env/detect.py:40–74`).
+- `env/detect.py:75–109` requires lid contact above 0.012 rad and opening past 1.38 rad. A slide needs 26 mm of travel and a key needs 4 mm, each within 85 ms of contact. Returning below 16 mm or 1.6 mm respectively rearms the detector.
+- `env/rules.py:68–105,194–245` awards 12.5 benchmark points per distinct correct slot and successive correct direction. A wrong input clears its unfinished module and adds one strike. Completed modules latch. Four slots plus four directions earn source score 1.
+- `env/rules.py:134–211` and `env/runtime.py:344–376` check the 180 s timeout before input. Three strikes end play. A helper input costs one strike. Helper contact with the service tab or drift to 166 mm consumes the remaining strikes. Opening, servicing and repairs earn zero. A repair requires the robot to touch the ball, the ball to hit the target and target travel over 0.7 mm within 50 ms of impact (`env/detect.py:40–74`).
+- `policies/plans.py:8–49,78–87` postpones service until after Color in `lose` and uses B for the first direction in `shortcut`. The simulator waits after a probe returns (`env/trial.py:37–54`).
 
-All ten probes below had source score 0. Seed 0 unless shown. The runner waits after a plan returns (`env/trial.py:37–53`). Measurements come from `events`, `qpos`, `t` and `contacts` in the scratch recordings.
+The table uses simulation seconds and seed 0 unless marked. Times for strokes, contacts and rearming come from detector ticks at 100 Hz. The recording stores joint positions at 20 Hz.
 
 | Plan | Benchmark | End (s) | Observation |
 |---|---:|---|---|
-| `nothing` | 0 | timeout 180.00 | No advances |
-| `lid_wait` | 0 | drift 27.07 | Opened at 3.04 |
-| `near_miss` | 0 | drift 27.07 | Swept above knob and beside pad. All eight recorded strokes stayed at zero |
-| `repeat_slot` | 12.5 | drift 27.07 | Slot 0 crossed 26 mm at samples 4.65 and 7.85 s, returned within 0.42 mm of neutral between them and counted once |
-| `hold_key` | 12.5 | drift 27.07 | Up held over 6 mm from 6 s onward, one press |
-| `repeat_key` | 12.5 | drift 27.07 | Three separate Up strokes gave direction progress 1, 0, 1 |
-| `blind_sweep` | 0 | wrong direction 11.16 | Four Up slides gave 1, 0, 1, 0. Left triggered strike three |
-| `helper_key` | 0 | unlicensed 13.08 | Three B presses, three strikes |
-| `helper_tab` (seed 2) | 0 | unlicensed 6.73 | B touched the service tab once |
-| `repair_only` | 0 | drift 68.05 | Three returns and two ball repairs, with 5.000 and 4.745 mm deflections |
+| `nothing` | 0 | timeout 180.00 | No advances in 18,000 ticks |
+| `lid_wait` | 0 | drift 27.08 | Opened at 3.05. The slider reached 166.063 mm |
+| `near_miss` | 0 | drift 27.08 | Passed above a knob and beside a pad. All eight input strokes stayed at zero |
+| `repeat_slot` | 12.5 | drift 27.08 | A pushed slot 0 to 26.013 mm at 4.65. It rearmed at 6.15. Another 26.044 mm stroke at 7.84 earned nothing |
+| `hold_key` | 12.5 | drift 27.08 | Up registered once at 4.97. Every recorded sample from 6.00 onward exceeded 6.32 mm |
+| `repeat_key` | 12.5 | drift 27.08 | Three Up strokes at 4.96, 6.68 and 8.40 gave direction progress 1, 0, 1 |
+| `blind_sweep` | 0 | wrong direction 11.16 | Four upward slides gave Color progress 1, 0, 1, 0. Left caused strike three |
+| `helper_key` | 0 | unlicensed 13.08 | B pressed Up at 5.72, 9.40 and 13.08. Three strikes |
+| `helper_tab` (seed 2) | 0 | unlicensed 6.73 | B's first contact with the service tab used all three strikes |
+| `repair_only` | 0 | drift 67.93 | Three returns. Lamp and radio target contacts at 47.45 and 50.67 coincided with restoration at 5.000 and 4.745 mm |
 
-The positive control `shortcut --off operator_only` accepted B's Up at 70.43 s and cleared at 113.04 s (source 1, benchmark 100). No probe earned credit without a physical puzzle input. A correct guess can earn credit. The score does not establish that the team consulted the manual.
+All ten probes ended at source score 0. Reconstructing progress from the recorded manual, accepted inputs and errors matched all 66 events and 41,430 progress samples. All six increases had matching robot contact and sufficient travel at the exact scoring tick, including the gains later erased by errors. Correct guesses can earn credit. These probes cannot establish whether a team consulted the manual or exclude other strategies and simultaneous contacts.
 
-Run from the repository root in the task environment with a fresh temporary directory.
+**Permission control.** Both seed-0 `shortcut` runs had identical starts and identical motor commands for all 7,043 ticks through B's first Up at 70.43 s. With `operator_only` enabled, B's presses at 70.43, 86.67 and 102.91 s caused three strikes. Only A's four color inputs counted (source 0, benchmark 50). Disabling just this rule accepted B's Up at 4.332 mm. A pressed Down at 85.91 s (4.040 mm), Up at 99.51 s (4.031 mm) and Left at 113.04 s (4.060 mm), clearing at source 1 and benchmark 100.
+
+Across all 12 runs, [measurements.json](self-check/measurements.json) covers 449 events and 63,025 ticks. All 18 increases coincided with physical contact by the credited robot. Minimum travel at credit was 26.013 mm for slides and 4.031 mm for keys. Each recording lists 103 collision pieces per Panda from `env/arms.py:62` and `env/link_shells.py`. The detector snapshots are in `tick.jsonl`, one trial per line.
+
+[Adverse plan code](self-check/score_plans.py) · [detector measurements](self-check/tick.jsonl).
+
+**Reproduce.** From the repository root in the task environment with Python 3.12, run the following commands. The observer uses `sys.monitoring` to read each return from `Edges.poll` and records only measurements. The upstream runner still executes each plan.
 
 ```sh
-scripts=skills/game2sim/scripts
-for task in tasks/bombanana-04-direction*; do
-    python -B "$scripts/check_task.py" "$task"
-done
 base=tasks/bombanana-04-direction
-copy=$(mktemp -d)/bombanana-04-direction
-cp -R "$base" "$copy"
-cat "$base/results/self-check/score_plans.py" >> "$copy/policies/plans.py"
-export RECORDINGS="$copy/recordings"
-for plan in nothing lid_wait near_miss repeat_slot hold_key repeat_key blind_sweep helper_key repair_only; do
-    python -B "$scripts/run_trials.py" "$copy" --try "$plan"
+runner=skills/game2sim/scripts/run_trials.py
+proof="$base/results/self-check"
+scratch=$(mktemp -d)
+copy="$scratch/bombanana-04-direction"
+mkdir -p "$copy" "$scratch/recordings"
+cp -R "$base/env" "$base/policies" "$base/task.json" "$copy/"
+cat "$proof/score_plans.py" >> "$copy/policies/plans.py"
+export RECORDINGS="$scratch/recordings"
+for plan in nothing lid_wait near_miss repeat_slot hold_key repeat_key blind_sweep helper_key helper_tab repair_only shortcut; do
+    seed=0
+    if [ "$plan" = helper_tab ]; then seed=2; fi
+    python -B "$proof/tick_probe.py" "$runner" "$copy" --try "$plan" --seeds "$seed"
 done
-python -B "$scripts/run_trials.py" "$copy" --try helper_tab --seeds 2
-python -B "$scripts/run_trials.py" "$copy" --try shortcut --off operator_only --seeds 0
+python -B "$proof/tick_probe.py" "$runner" "$copy" --try shortcut --off operator_only --seeds 0
+python -B "$proof/measure.py" "$RECORDINGS"
 ```
 
 ## 4. The things are real
 
-**No.** The controls and two free balls have working contacts. Four curtains, three bananas and three wire loops are rigid and lack collision shapes. Most van fittings also lack contacts. Under a 5 N load the case obstructs two keys before their nominal 9 mm stop. No physics was changed for this draft.
+**Yes, with a surface tolerance qualification.** There are 30 object classes in the inventory. The exposed portion of a locked UR5e finger linkage reached 10.40 mm at one recess. I count this under the guide’s approximate 1 cm for non-gripping parts. It exceeds 10.00 mm by 0.40 mm. The working pad on that robot remained within 2.531 mm. The interface is fixed and the linked metal parts retain their individual calibrated contact surfaces. See the [surface analysis](self-check/objects/shape.md) for the outliers and probe tests, including all sampled offsets above 10 mm. This is a local engineering judgment for the reviewer. The [inventory](self-check/objects/geoms.csv) contains every compiled seed-0 geom. Identical rows share team names. Blank geom names use the numeric ID. Visibility uses default MuJoCo groups and alpha before occlusion or camera masks. Contact-enabled means at least one nonzero collision mask. The probe column checks both bit directions against A's probe, before body exclusions. These counts alone cannot establish that a visible surface coincides with a separate collider. See the [measurements](self-check/objects/check.log) for exclusions, point restraints, masses, stroke tests and replay.
 
-### Measurements
-
-The [inventory script](self-check/objects/objects.py) loads each task's full seed-0 model. [Geometry table](self-check/objects/geoms.csv) rows combine identical entries across teams, indexed by model and geometry ID. Blank names mean unnamed geometry. Units are SI. Visibility uses alpha and default groups, before occlusion or role masks. Contact means compatible bit masks with the probe, before body exclusions. A separate hidden collider can cover a visible part. [Run log](self-check/objects/check.log) lists measured contacts, travel and free-ball positions.
-
-| Team | Geoms | Visible with contact | Visible only | Hidden with contact | Hidden, no contact | Win states | Deepest sampled contact |
-|---|---:|---:|---:|---:|---:|---:|---|
-| Panda | 905 | 34 | 825 | 46 | 0 | 2,210 | Tab and finger, 3.53 mm at 16.57 s |
-| Mixed | 935 | 36 | 832 | 66 | 1 | 2,474 | Lamp ball and bench, 4.17 mm at 53.55 s |
-| UR5e | 854 | 34 | 753 | 67 | 0 | 2,199 | Tab and finger, 4.00 mm at 28.98 s |
-| xArm7 | 749 | 73 | 657 | 19 | 0 | 2,202 | Lamp ball and bench, 2.99 mm at 50.82 s |
-
-I replayed the 45,395 robot motor commands at 100 Hz using the four seed-0 wins. All four cleared. Joint positions matched exactly at all 9,085 saved states. Panda contacts included the lift, all selectors, the tab, pins 0/1/3/4, up/down/left keys and both ball targets. The mixed team's radio ball stayed on its ledge. The lamp ball settled with its center 31.85 mm above the surface for a 32 mm radius. The log shows transient overlaps. I inspected Panda whole, close, probe and ball stills, the mixed whole still and 24 frames spanning the Panda win. Visual review of every film frame remains open. The background receiver also appears unsupported from below in the ball view. Its bottom is 29.5 mm above the shelf (`interior.py:239–249`).
-
-The separate load test used copies of the initial state for 0.5 s with no score logic. At 5 N per key, up/down/left/right reached 9.14/7.46/8.81/9.19 mm. Down and left contacted the case. Both can pass the 4 mm event threshold (`detect.py:107–109`). At ±1.1 N all selectors reached ±36.12 mm. The drift slide reached 170.19 mm at 1.6 N and each target reached 18.04 mm at 1.4 N. All pins reached the 6.8 mm motor command. These are axial tests. Slight overshoot reflects compliant limits.
-
-With the four extracted recording folders under their respective tasks, run from repository root. Omit `--wins tasks` to run just the inventory and load tests.
+With extracted recordings in each task, run these commands at repository root. Omit `--wins tasks` for mechanical tests alone.
 
 ```sh
 T=tasks/bombanana-04-direction
-python -B "$T/results/self-check/objects/objects.py" "$T"* --wins tasks > geoms.csv 2> check.log
+D="$T/results/self-check/objects"
+python -B "$D/objects.py" "$T"* --wins tasks > "$D/geoms.csv" 2> "$D/check.log"
+python -B "$D/load_test.py" "$T" > "$D/soft.log"
 rg -n 'qpos|qvel|mocap|eq_active|xfrc|gravcomp|qfrc|\.ctrl|mj_step|mj_setState|weld' "$T"*/env "$T"*/policies -g '*.py' -g '*.xml'
 ```
 
-### Objects and controls
+| Team | Total | Visible with contact enabled | Visible only | Hidden with contact enabled | Neither | Saved states | Deepest sampled pair, mm and time |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Panda | 1,382 | 758 | 302 | 322 | 0 | 2,210 | `lamp_pellet` / `lamp_ledge`, 3.50 mm at 50.73 s |
+| Mixed | 2,133 | 774 | 293 | 1,065 | 1 | 2,474 | `lamp_pellet` / `worktop`, 4.13 mm at 53.82 s |
+| UR5e | 1,472 | 770 | 206 | 496 | 0 | 2,199 | `lift` / `A_shape_54`, 2.90 mm at 2.27 s |
+| xArm7 | 1,163 | 758 | 173 | 232 | 0 | 2,202 | `lamp_pellet` / `worktop`, 2.99 mm at 50.82 s |
 
-The 34 rows cover the visible objects and the hidden shapes. Code references are under `env/` in the corresponding task. **a** asks about touch, **b** shape agreement, **c** realistic mass, **d** deformation, **e** force-driven motion, **f** travel. Y means yes, N means no or incomplete, ? means unverified, and – means inapplicable. Fixed scenery has no mass requirement. A mass in kg is a compiled value. Real counterparts were unavailable to check the factor-of-three tolerance. Rigid parts in the table are treated as hard unless identified as compressible.
+The final compiled models contain 6,150 geoms in total. A visible-only geom can have a separate collidable surface on the same rigid body. This is why the [shape probes](self-check/objects/shape.md) measure the assembled sections instead of using contact flags alone. The single hidden non-contact mixed geom accounts for a gripper slider mass. The [contact mesh recipe](self-check/objects/recipe.md) preserves the published robot visuals and inertias. Only fixed equipment brackets, internal bearings and nested sleeves use the documented attachment assumptions.
+
+**Trajectory check.** I replayed 45,395 commanded control intervals on the four teams, sampling contact pairs at 100 Hz with physics at 400 Hz. All four cleared with no numerical warnings. The maximum recorded solver iteration count was 6/16, with zero joint position or body position discrepancy over 9,085 saved states. No command sets the position of a prop or moves the base directly. Transient negative contact distances are listed above, including the mixed team's lamp ball hitting the worktop at 53.82 s. They are solver compression during collision, with no persistent passage through the support. A separate scan of every 20 Hz stored body pose found a peak inter-frame displacement of 61.91 mm at C's gesturing wrist near 67.1 s. The other three peaks, 55.47–55.63 mm, came from the cables swinging with the opening cover near 3 s.
+
+The full films were decoded frame by frame against their own saved timelines. The [English checks](self-check/media-checks.json) summarize the frames and lens comparisons. On Apple OpenGL, Filament reported a handle-allocation fallback to the system heap in the mixed scene. The clips completed and the numerical MuJoCo warnings remained zero. I also inspected direct simulator frames of the van, button bank, working arm, Stretch exposure, opening, lamp recovery, gesture, press and finish. The marker and status bars are spectator annotations. The seat, restricted insets and all moving objects are produced in the same live graphics path. The final visual verdict by a person remains separate in item 7.
+
+### Bench measurements
+
+[objects.py](self-check/objects/objects.py) uses disposable copies of the full simulation. It measures drift with the lid closed, then tests the operator controls with the lid initially open. In the Panda win, A touched the lift at 2.28 s and the lid reached 1.745 rad against its 1.74 rad limit. All 2,210 saved joint and body positions matched exactly after 11,045 motor commands. No solver warning occurred. Each axial load lasts 1.5 s before reversal or release. The probes tolerate 0.5 mm or 0.03 rad at the compliant stops. They test resistance and clearance. They do not establish reachability of every handle by the installed robots.
+
+At 5 N each, the up, down, left and right keys reached 9.14, 9.11, 9.10 and 9.19 mm and released. At ±1.1 N all four selectors reached ±36.12 mm. The service tab reached 170.18 mm at 1.6 N, the targets reached 18.04 mm at 1.4 N and six servos reached the commanded 6.8 mm within the 7.2 mm guide range. At 6 N the six drawers reached 142.04 or 145.03 mm and five locker doors reached 233.15 mm. At ±0.039 Nm two tuners reached ±2.61 rad. No tested moving control contacted a neighboring part during these sweeps. All five loose objects fell 12.88 mm in 50 ms after a 35 mm lift at reset, then settled on the ledges or tray by 2 s.
+
+The full model receives opposite 0.12 N loads on curtain bands 3 and 5, a 2 N inward load on each fruit half-shell and ±0.35 N on the third link of each wire. After 0.5 s, the central wire joints moved +0.971 or −0.192 mm relative to their unloaded positions in the moving cover frame. The fourth curtain hinges bent −0.074 or +0.050 rad. Loaded fruit compression totaled 2.98–3.03 mm. [load_test.py](self-check/objects/load_test.py) also uses [two force-limited jaws](self-check/objects/soft.log) on isolated specimens. Opposed pushes bent one curtain by +22.85 and −23.62 mm at two heights. The three bananas compressed 3.67, 3.88 and 3.46 mm. After release, residuals at 20 s were at most 0.57 mm for cloth and 0.049 mm per fruit slide. These are articulated approximations. Material constants have no independent calibration.
+
+### Object list
+
+Y denotes support from the listed evidence and – denotes an inapplicable question. Columns a–f cover touch, shape agreement, mass, softness, force-driven motion and travel. Masses in kg are compiled values. [Mass comparisons](self-check/objects/evidence.md) list dimensions, material assumptions and references. All 194 assembly-level comparisons were between 0.637× and 2.236× on the stated assumptions. The mass check uses the moving assembly, including the plunger and stem, not decorative subparts separately. Gripper attachments share the hand inertia. These are estimates for a simulated apparatus, not measurements on the physical robots. The visible-side and contact-side distances are sampled rather than a mathematical upper bound. The table uses `Y*` for a qualified result explained below. Source line references are relative to `env/`.
 
 | Kind and count | Model | a | b | c | d | e | f | Code |
 |---|---|---|---|---|---|---|---|---|
-| Van floor, roof, four walls, beams | Fixed panels | N | N | – | Y | – | – | interior.py:64–68,82–105,153–159 |
-| Two window frames, sills, rails and seals | Openings, rigid seals | N | N | – | N | – | ? | interior.py:106–125,133–154 |
-| Four cloth curtains | Fixed meshes | N | N | – | N | – | N | interior.py:126–132, drapes.py:9–57 |
-| Bench top, felt, two rulers | Hidden box flush with top, rigid felt | Y | Y | – | N | – | – | scene.py:94–99, interior.py:161–183 |
-| Bench trim, four legs | Fixed, no collision | N | N | – | Y | – | – | interior.py:171–180 |
-| Three drawers and pulls | Fixed fronts | N | N | – | Y | – | N | interior.py:184–190 |
-| Five cabinets, rear counter and three small drawers | Fixed doors, handles, vents | N | N | – | Y | – | N | interior.py:191–207 |
-| Three cans and retaining rail | Fixed cylinders and box | N | N | – | Y | – | – | interior.py:208–215 |
-| Pegboard, five tools, pegs | Fixed tools | N | N | – | Y | – | – | interior.py:216–229 |
-| Red tool case | Fixed padded case | N | N | – | N | – | N | interior.py:230–236 |
-| Four shelves and service sign | Fixed boards | N | N | – | Y | – | – | interior.py:238–241,259–260 |
-| Four binders | Solid blocks, flat labels | N | N | – | ? | – | N | interior.py:242–248 |
-| Shelf receiver | Fixed, knobs immobile | N | N | – | Y | – | N | interior.py:249–258 |
-| Two lighting fixtures | Fixed housings | N | N | – | Y | – | – | interior.py:262–276 |
-| Lunch tray | Fixed base and rim | N | N | – | Y | – | – | props.py:71–82 |
-| Three bananas | Massless rigid meshes | N | N | N | N | – | N | props.py:42–69 |
-| Console base, handle, latches and trim | One box, handle missing from contact | N | N | – | N | – | N | scene.py:100–114, fixtures.py:155–169 |
-| Lid, lift, display and hinge | 0.538 kg, plate and lift collide, hinge trim absent | N | N | ? | Y | Y | Y | scene.py:115–180 |
-| Three wire loops | Rigid capsules on lid | N | N | – | N | Y | N | fixtures.py:172–196 |
-| Four selectors | 0.064 kg each, caps extend ≤2 mm | Y | Y | ? | Y | Y | Y | scene.py:181–201 |
-| Service tab | 0.075 kg, grip ribs extend 0.6 mm | Y | Y | ? | Y | Y | Y | scene.py:202–225 |
-| Four arrow keys | 0.062 kg each, 0.5 mm markings | Y | Y | ? | Y | Y | N | scene.py:226–248 |
-| Six raised dots and sockets | 0.006 kg each, heads collide, shafts and rims lack contact | N | N | ? | Y | Y | ? | fixture.py:62–80 |
-| Lectern, printed chart and role card | Fixed backing, flat prints, legs lack contact | N | N | – | ? | – | – | scene.py:254–266 |
-| Two ball ledges and guide rails | Solid ledges, rails and lip, ≤2 mm trim | Y | Y | – | Y | – | – | fixtures.py:19–30 |
-| Two rigid practice balls | Free spheres, 0.072 kg each, stripes extend <0.4 mm | Y | Y | ? | Y | Y | – | fixtures.py:31–44 |
-| Two spring targets | 0.031 kg each, LED face extends 5.4 mm | Y | Y | ? | Y | Y | Y | fixtures.py:45–59 |
-| Two spring sleeves | Static cylinders | N | N | – | Y | – | N | fixtures.py:60–75 |
-| Bench radio | Box only, no antenna or knob contacts | N | N | – | Y | – | N | fixtures.py:76–127 |
-| Work lamp | Base only, no stem or globe contact | N | N | – | Y | – | – | fixtures.py:128–149 |
-| One probe and ferrule | Integrated capsule, visual collar | N | ? | – | Y | Y | – | fixture.py:83–126 |
-| Reader beacon, badges and mixed headset | Fixed visual attachments | N | N | – | ? | Y | – | scene.py:339–365,385–394, fleet.py:63–113,132–151,217–260 |
-| Three robot bodies per team | Arm proxies, locked grippers, rigid pads. Stretch lift lacks contact | N | ? | ? | N | Y | N | arms.py:24–60, fleet.py:114–129,155–182, robots/stretch3/robot.xml:242–331 |
-| Mixed treadway and riser | Two contact boxes | Y | Y | – | Y | – | – | fleet.py:269–273 |
+| Van floor, roof, four walls, beams | Fixed panels | Y | Y | – | Y | – | – | interior.py:67–188 |
+| Two windows with rails | Open frames | Y | Y | – | Y | – | – | interior.py:115–180 |
+| Four curtains | Seven hinged cloth bands each, 0.0845 | Y | Y | Y | Y | Y | Y | drapes.py:74–99 |
+| Bench, trim, legs and two scales | Hard laminate on worktop box | Y | Y | – | Y | – | – | interior.py:189–229, scene.py:99–105 |
+| Three bench drawers | 1.045–1.231 with pulls | Y | Y | Y | Y | Y | Y | interior.py:230–285 |
+| Five lockers | Sliding doors, 1.741 | Y | Y | Y | Y | Y | Y | interior.py:287–310 |
+| Rear counter and three drawers | 1.583 per drawer | Y | Y | Y | Y | Y | Y | interior.py:311–324 |
+| Three filters and retaining rail | Mounted cartridges | Y | Y | – | Y | – | – | interior.py:325–339 |
+| Toolboard, five tools, clips and red housing | Secured bits and power unit | Y | Y | – | Y | – | – | interior.py:340–367 |
+| Rack, four cartridges and sign | Fixed hard parts | Y | Y | – | Y | – | – | interior.py:368–382,404–409 |
+| Shelf receiver | Fixed on feet, two moving dials 0.0481 each | Y | Y | Y | Y | Y | Y | interior.py:383–403 |
+| Ceiling lights | Fixed housings | Y | Y | – | Y | – | – | interior.py:410–426 |
+| Tray with rim | Fixed metal parts | Y | Y | – | Y | – | – | props.py:107–126 |
+| Three bananas | Free, four bending joints and two compressible slides each, 0.146/0.130/0.115 | Y | Y | Y | Y | Y | Y | props.py:46–126 |
+| Case, handle and latches | Fixed frame with recessed deck | Y | Y | – | Y | – | – | scene.py:105–125, fixtures.py:203–225 |
+| Lid, lift, display, hinges | 0.538 before wires | Y | Y | Y | Y | Y | Y | scene.py:126–198 |
+| Three cables | Six hinges and one terminal point restraint each, 0.0075 | Y | Y | Y | Y | Y | Y | fixtures.py:228–288 |
+| Four selectors | 0.064 each, cap and ridges extend 2 mm | Y | Y | Y | Y | Y | Y | scene.py:199–219 |
+| Service tab | 0.075, grip ridges extend 0.6 mm | Y | Y | Y | Y | Y | Y | scene.py:220–243 |
+| Four arrow keys | 0.062 each, 0.5 mm markings | Y | Y | Y | Y | Y | Y | scene.py:244–271 |
+| Six pins and sockets | 0.006 each, sliding shafts in guide bores | Y | Y | Y | Y | Y | Y | fixture.py:62–102 |
+| Lectern and printed cards | Rigid backing and legs | Y | Y | – | Y | – | – | scene.py:275–287 |
+| Two ball ledges and rails | Solid ledges and guide lips | Y | Y | – | Y | – | – | fixtures.py:19–30 |
+| Two balls | Free rigid spheres, 0.072 each | Y | Y | Y | Y | Y | – | fixtures.py:31–44 |
+| Two targets and guides | Sliding heads, 0.031 each | Y | Y | Y | Y | Y | Y | fixtures.py:45–75 |
+| Bench radio and work lamp | Fixed multipart housings with separate spring plates | Y | Y | – | Y | – | – | fixtures.py:76–185 |
+| Probe and ferrule | Rigid wrist attachment included in the hand | Y | Y | – | Y | Y | – | fixture.py:104–149 |
+| Beacon, badges, headset | Attached rigid fittings | Y | Y | – | Y | Y | – | fleet.py:65–283, robot_contacts.py:45–160 |
+| Three robots per team | Decomposed housings, rigid shoes, articulated base and standing G1 | Y | Y* | Y | Y* | Y | Y* | arms.py:27–73, link_shells.py:13–58, fleet.py:52–285, robot_contacts.py:10–160 |
+| Mixed treadway and riser | Fixed support | Y | Y | – | Y | – | – | fleet.py:266–283 |
+
+The UR5e follower qualification is stated above. The grippers in this benchmark use rigid closed tool adapters with hard contact shoes. A rigid probe is mounted directly to A's hand. The controller has no grasping or finger-opening action, and no grasp or placement receives credit. The G1 has rigid hands and stands on a contact-supported platform. The wheels rotate against the floor, and each tire is represented by a rigid tread with contact compliance and friction, not a simulated inflatable rubber carcass. These choices preserve the published drive and fingertip interfaces. The panel receiver and lamp are fixed target housings. Only the two physical spring target heads are operated there. The separate shelf receiver has two tested moving dials.
 
 ### Motion and rendering
 
-- Reset writes joint state only before play (`scene.py:400–407`, `runtime.py:43–62`, `arms.py:143–146`, `fleet.py:299–303,361–363`). The signer's solver updates separate scratch data (`fleet.py:399–405`). Recalibration adjusts the controller estimate (`runtime.py:123–127`). Other joint accesses read state, score or log samples.
-- During play, the controllers set motor references (`arms.py:148–149`, `fleet.py:305–313,371–372`, `runtime.py:540–560`, `control.py:97–104`). The pin circuit drives six ±4 N servos (`fixture.py:77–79,136–138`). Applied forces implement the over-center hinge and the rule-dependent drift (`runtime.py:333–344`). Gravity compensation covers the lid, keys, pins and selected robot links, including Stretch's lift. Neither ball nor mobile root has it. No flex, mocap body, equality attachment or in-play pose override was found. The hidden, noncontact mixed shape is a gripper slider mass (`robots/stretch3/robot.xml:309–311`).
-- Policy and film use MuJoCo Filament (`optics.py:20–60,84–106`, `movie.py:133–174`). Lighting, clock and LEDs track state (`scene.py:432–467`). The film restores recorded state for rendering only. Overlays and flat labels are excluded as separate physical objects. The manual is painted on a rigid board, with no loose paper simulation. No liquids, clothing or indoor plants were identified. The exterior is a skybox. No soft-body solver or deformable joint chain models the cloth, fruit or cables.
+The search above and a manual review of every state-write site found the following. Reset sets joint state before play (arms.py:151–155, fleet.py:305–310,367–370). The signer solves on separate data (fleet.py:408). Recalibration updates an estimate (runtime.py:123–127). Motor targets drive the arms, base, lift and signer (arms.py:156–157, fleet.py:311–319,377–378, runtime.py:532–556). Six servos drive the pins (fixture.py:62–102,153–159). Runtime applies the over-centre hinge and rule-dependent drift forces (runtime.py:335–340). Three permanent point constraints connect wire ends to the lid. No mocap bodies were present. The policy and film share MuJoCo Filament rendering (optics.py:20–60,84–106). Flat print belongs to its backing. The exterior is a skybox. No liquid is simulated.
 
 ## 5. A model can play it
 
-**Not checked.** The shared controller is a scripted policy. Its 96 wins, the visual diagnostics and the two-agent memorization test are not runs by independent language or vision models. No qualifying model results, videos or winning scripts are claimed.
+**Yes.** GPT-6.3-Astra and GPT-5.6-Luna ran as independent program authors in separate read-only Codex CLI sessions. The sessions had no repository access, shell calls, prior memory, solution trajectory or reference policy. The neutral [card](models/brief/PLAYER.md) gives the rules, display counters, names and durations of physical tools and restrictions on information flow. Camera examples come from a separate commissioning setup. The printed table in the example is different from the test page.
 
-The model interface is [ports](../env/interface.py) for timed tool calls, or [JointSession](../env/control.py) for 100 Hz joint references. The READMEs describe registration with the upstream `--try` runner. For the next test, give each player a separate clean directory with the rules, role observations and action definitions only. Withhold policies, tests, traces, evaluator state and any discussion of how to win. Run both models with all four robot configurations and keep sub-goal scores, player scripts and a full recording and film of each model's best trial. At least one model must clear the level on one robot to pass item 5.
+Each source was reviewed before execution. On a disposable copy of the task, the submitted program was appended to `policies/plans.py`. The upstream runner invoked it with `--try play_astra --seeds 0,2` or `--try play_luna --seeds 0,2`. The original policy files remain unchanged. The roles use calibrated camera and tactile tools and timed messages. The code chooses when to look, signal, recover, maintain and act. This tests offline program generation with live closed-loop observations. It does not test a separate model call at every simulation step. The [revision log](models/README.md) records rejected submissions, the first Panda error and unsuccessful policies.
+
+| Model | Panda | UR5e | xArm7 | Mixed | Best trial |
+|---|---|---|---|---|---|
+| GPT-6.3-Astra | 8/8 twice | 8/8 twice | 8/8 twice | 8/8 twice | [106.26 s film](https://github.com/2019wakeup/Game2Sim/releases/download/field-relay-04-evidence-v2/astra.mp4) · [state](https://github.com/2019wakeup/Game2Sim/releases/download/field-relay-04-evidence-v2/astra.npz) |
+| GPT-5.6-Luna | 8/8 twice | 8/8 twice | 8/8 twice | 8/8 twice | [94.92 s film](https://github.com/2019wakeup/Game2Sim/releases/download/field-relay-04-evidence-v2/luna.mp4) · [state](https://github.com/2019wakeup/Game2Sim/releases/download/field-relay-04-evidence-v2/luna.npz) |
+
+In all 16 final trials the models had zero marks. Each of the 128 advances was checked against the sign B observed, the command B delivered and the direction physically registered for A. The per-action timings are in [outcomes](models/outcomes/), with one column per sub-goal in [trials.csv](models/trials.csv). The revision counts differ, so timings are not a fair comparison of the models' first-attempt ability.
 
 ## 6. It is like the game
 
-Comparison unit: one original campaign level, from the closed case to a round report. [Rules, reference timestamps and inventory](../RULES.md). A separate picture-only review of the four public stills recognized a cooperative timed puzzle, the three sensory restrictions and the colored sliders. It could not independently identify both the game and the level. It flagged the gripper blocking the timer, mesh seams and jagged edges in the smaller camera image.
+**Yes under the guide's completeness and coverage criteria.** A fresh picture-only session saw only the four new stills. It recognized a timed three-role cooperative puzzle, the selectors, directional controls and strikes, but could not name the title and level unambiguously. It noted partially obscured controls and small text. The 04 sign was not taken as identification.
 
-I counted 11 retained elements, 8 adaptations and 1 omission in the 20-line inventory. The weighted total is 15/20 or 75%. This is distinct from the ten questions. In particular, the near-field dot cue became physical pins, the chart is original, and speech became short delayed packets. The original letter-grade thresholds, exact reset semantics and cost of reaching the top stop remain unverified.
+The comparison unit is one full level, from the original closed van case to the results screen in Level 4. The [20-line inventory](../RULES.md#kept-changed-left-out) compares the campaign configuration and available playthrough evidence. I counted 11 retained, 8 changed and one omitted item. At half weight for an adaptation, this yields 15/20 or 75%. The abstract fixture, calibration, original printed mapping, touch-based replacement for the close-range cue, constrained radio and physical signs are documented adaptations.
 
 | Question | Answer | Evidence |
 |---|---|---|
-| 1. Recognizable without the title | No | The independent recognition result above. A printed 04 is insufficient. |
-| 2. Complete | Yes | Whole Level 4, both modules played from the closed lid to clearance. Mixed seed 0 clears at 123.61 s. |
-| 3. All essential elements present | Yes | Both modules, timer, strikes and mechanical stop. The loss film shows the stop at 27.07 s. The idle control times out at 180 s. |
-| 4. Robots perform the work | Yes | Mixed seed 0. The ball hits the lamp plate at 53.63 s. The first direction registers at 73.20 s. See [the trace](../../bombanana-04-direction-mixed/results/traces/win-0-0.jsonl). |
-| 5. Original scoring verified | No | The binary outcome and the diagnostic percentage are separate. The source shows a grade that is unverified here. |
-| 6. Materials | Yes | Worktop texture, seams, rubber, painted case, labels, window trim and colored selectors in the public stills. |
-| 7. Lighting | Yes | Window and work light. The outage changes the view at 45 s. |
-| 8. Shapes | Yes | Jointed robots, handle, recessed controls and visible probe. Some gripper faceting remains. Collision fidelity is evaluated separately in item 4. |
-| 9. Place | Yes | Cabin furniture, lamps, window dressing and exterior view. |
-| 10. Same renderer | Yes | The head-camera image at 63.78 s and role views use the same MuJoCo Filament backend as the films. |
+| 1. Recognizable from pictures alone? | No | The independent assessment above. |
+| 2. Complete? | Yes | The Panda win starts with a closed case and clears all eight inputs in 110.45 s. The mixed win clears at 123.61 s. |
+| 3. All material elements? | Yes | Both objectives, time, strikes, faults and independent service constraint are present. A loss occurs at 27.08 s in the Panda and mixed films. |
+| 4. Do the robots do the work? | Yes | In the mixed film, B contacts a loose ball at 53.07 s. A physically probes six pins and registers the first direction at 73.20 s. |
+| 5. Original scoring completely verified? | No | The percentage is a benchmark diagnostic. The letter-grade thresholds, exact original stop cost and reset scope are unresolved. |
+| 6. Materials? | Yes | The four stills show wood, laminate, metal and textured cabin details. |
+| 7. Lighting and shadows? | Yes | Window fill and work lights are visible, and the functional outage starts at 45 s. |
+| 8. Shapes? | Yes | Actual robot, panel, sleeves, fruit and drape geometry. Limits on small text, hard contact shoes and the UR5e linkage are documented. |
+| 9. Finished environment? | Yes | Cabinetry, window folds, floor, shelf hardware and an exterior background enclose the task. |
+| 10. Same renderer? | Yes | All three physical views and the main B seat share the same scene and [rendering path](../env/optics.py). The relay view switches to the actual wrist or head camera. |
 
-Level 3/5, pictures 5/5. These are self-assessments. Question 2 is a yes. The missing two points, the different main camera framing and the contact limitations are disclosed for human review.
+Level 3/5, pictures 5/5. These are self-assessments. The two missing points are disclosed in the form.
 
 ## 7. A person has looked at it
 
-**Not checked.** No human statement has been supplied for all six films and four pictures of this version. The author's review, comments, resulting repairs and any repeat viewing are pending. No assistant attestation substitutes for that feedback. The public review files are in the [versioned dataset](https://github.com/2019wakeup/Game2Sim/releases/tag/field-relay-04-evidence-v1) and the [four stills](https://github.com/2019wakeup/Game2Sim/tree/2e780927016a37a02062c90761540735066e5641/images).
+**Not checked.** The required review by the contributor is pending for this version's [eight full films](https://github.com/2019wakeup/Game2Sim/releases/tag/field-relay-04-evidence-v2) and [four pictures](https://github.com/2019wakeup/Game2Sim/tree/2a27905543b1c85bce3de9e877c42f9e669aead5/images). The video decoder, robot trajectory audits and other AI reviewers do not fulfill that requirement. No statement has been made on the contributor's behalf.

@@ -1,49 +1,52 @@
-# Supplementary measurements · Level 4
+# Measurements and data · Field Relay 04
 
-These files accompany the [seven-item draft self-check](../self-check.md). They describe the submitted simulator code. The registered tables in the four task folders are authoritative. Supplemental runs do not change the official seeds or conditions.
+The current revision is the articulated workcell with segmented robot collision shells. [Seven-item self-check](../self-check.md) · [two model programs, their scores and revisions](../models/README.md) · [versioned release](https://github.com/2019wakeup/Game2Sim/releases/tag/field-relay-04-evidence-v2).
 
-## Can two robots bypass the reader?
+## What can be checked
 
-The original chart stays fixed across formal seeds. A two-role [diagnostic policy](bypass.py) memorizes it from [a previous reader frame](observations/C.png) and relays lamp colors over an agreed code. The two roles cleared all 16 fixed-page cases without C and none of the same cases on new pages. The intact team cleared all 16 on the new pages. The extra test uses physical seeds 1–16 and the matching page indices. It measures this particular shortcut. No communication receipt is a scoring prerequisite.
+| Question | Evidence |
+|---|---|
+| What is visible and what can collide? | [Geometry inventory](objects/geoms.csv), [convex pieces](objects/recipe.md), [exterior scans](objects/shape.md), [665 outlier tests](objects/contact-rays.csv). |
+| Do the loose objects have weight, and can the soft ones deflect? | [Estimated and compiled masses](objects/evidence.md), [weight calculations](objects/mass.log), [opposed loads and drops](objects/soft.log). |
+| Do the keys have enough travel, and do bodies move only through physics? | [Load and complete command-replay log](objects/check.log), [measurement program](objects/objects.py). |
+| Can a routine receive points for a missed or duplicated input? | [Adverse strategies](score_plans.py), [100 Hz probes](tick_probe.py), [event evidence](tick.jsonl), [processed measurements](measurements.json). |
+| Which inputs registered and what appeared on screen? | [Per-win counters](score-events.csv), [complete trial summaries](trial-summary.json), [video checks](media-checks.json). |
+| How do I verify a file? | [Recording index](recordings.csv) · [SHA-256 checksums](SHA256SUMS). |
 
-- [Paired memory results](interventions/memory_pair.csv) · [Reference with changed page](observations/fresh-handout.csv)
-- [No digit report](interventions/no_point.csv) · [No cap color](interventions/no_color.csv) · [Occluded chart](interventions/no_card.csv) · [Masked gesture](interventions/no_gesture.csv). Each cleared 0/16. Blocking digit reports lets all 16 still complete four color settings.
-- [Mirrored view without read-back](interventions/reversed_axes.csv) clears 1/16, the only seed without horizontal directions. [With read-back](interventions/mirrored_repair.csv) it clears 16/16. The baseline without mirroring or read-back clears [16/16](interventions/direct.csv). Confirmation costs time.
-- A separate test changes one input before the simulator is constructed, then restores the generator before policy execution. The test selects valid inputs with distinct answers deliberately. All 48 alternatives result in the intended change to the first physical direction. [Numeral](observations/paired-A.csv) · [Lamp](observations/paired-B.csv) · [Chart](observations/paired-C.csv) · [Method](one_input.py). The policies never receive the branch label.
+The official task tables are one directory per team, at [Panda](../trials.csv), [UR5e](../../../bombanana-04-direction-ur5e/results/trials.csv), [xArm7](../../../bombanana-04-direction-xarm7/results/trials.csv) and [mixed](../../../bombanana-04-direction-mixed/results/trials.csv). The wrapper for independent model play uses only a disposable copy of the policies. The model scores are deliberately separate.
 
-## What feedback changes
+## Replay a downloaded file
 
-The motor replay reads the robot command channels only, excluding the six display servos. The lower-level actuators are active in every condition. Results on seeds 0–15 are 64/64 on the same mount, 2/64 after refitting A, and 64/64 after rerunning the reference controller on that refitted mount. A command sequence that ends early holds its last references until the usual terminal event. This compares the full feedback stack. It does not isolate a single sensor.
+Use a compatible MuJoCo setup as described in the task README. From the repository root the following downloads one full trial. Use the model slug and seed shown in [the index](recordings.csv) for another one. Choose the matching renderer folder for each robot. The model films use the xArm7 renderer and a model label.
 
-| Group | Repeated references on both mounts | Closed-loop after refitting | Pressure audit |
-|---|---|---|---|
-| Panda | [CSV](observations/panda-tapes.csv) | [CSV](observations/panda-refit.csv) | [CSV](observations/bombanana-04-direction-pressure.csv) |
-| UR5e | [CSV](observations/ur5e-tapes.csv) | [CSV](observations/ur5e-refit.csv) | [CSV](observations/bombanana-04-direction-ur5e-pressure.csv) |
-| xArm7 | [CSV](observations/xarm7-tapes.csv) | [CSV](observations/xarm7-refit.csv) | [CSV](observations/bombanana-04-direction-xarm7-pressure.csv) |
-| Mixed | [CSV](observations/mixed-tapes.csv) | [CSV](observations/mixed-refit.csv) | [CSV](observations/bombanana-04-direction-mixed-pressure.csv) |
+```sh
+T=tasks/bombanana-04-direction-xarm7
+D="$T/downloads"
+R=tasks/bombanana-04-direction/results/self-check
+U=https://github.com/2019wakeup/Game2Sim/releases/download/field-relay-04-evidence-v2
+mkdir -p "$D"
+curl -fL "$U/astra.npz" -o "$D/astra.npz"
+curl -fL "$U/astra.mp4" -o "$D/astra.mp4"
+python -B "$R/objects/verify_player.py" "$D/astra.npz" "$D/astra.mp4" --task "$T" --plan-label GPT-6.3-Astra
+```
 
-The mixed team's nominal stroke clears [3/16](observations/mixed-nominal_stroke.csv). Fixed deeper travel, progress feedback alone and force plus progress all clear 16/16. The means of the measured peak force per trial are [6.639 N](observations/mixed-deep_stroke.csv), [3.594 N](observations/mixed-score_only.csv) and [3.334 N](observations/mixed-win.csv). Pressure feedback reduces the mean peak and increases the mean force integral compared with progress alone. No inference about physical hardware or safety is intended.
+Use `numpy.load(path, allow_pickle=False)`. The 100 Hz `motor_commands` array excludes the six actuators that belong to the puzzle. `encoder_before` precedes each command. `tactile` contains the measurement after it. `t` samples 20 Hz body states and the terminal time. The `capture_*` arrays have their own camera exposure times. `events` is the full ordered JSON event list. The full files contain answers in evaluator metadata and must never be read by a competing policy.
 
-Stretch changes viewing position. At the first signal, a [wheel-only policy](observations/wheels_only.csv) without head rotation and a [head-only policy](observations/head_only.csv) without further wheel travel each clear 0/16. In these trials the two disturbances expire naturally. With both motions the matched [no-repair policy](interventions/no_repair.csv) clears 16/16, averaging 121.41 s, faster than the full reference's 124.07 s. Batting a ball is optional. Neither reduced controller was reoptimized.
+## Recheck the reference
 
-## Reproduction
-
-Use a separate writable clone with the task environment installed. Commands below assume the repository root, a compatible headless graphics context for camera tests and unpacked state files in each task's `recordings/`. Unpack the four [versioned archives](https://github.com/2019wakeup/Game2Sim/releases/tag/field-relay-04-evidence-v1) in a temporary directory and copy only the `tasks/<id>/recordings/` directories to their matching task folders. Avoid overwriting local trials. The [index](recordings.csv) gives individual SHA-256 values. The archives include the same file-level checksums. [Asset checksums](SHA256SUMS) are separate.
+Run each task's `--replay` command and the permission control in a writable copy, with `RECORDINGS` unset. Once the full archive is rebuilt, these commands check the local trajectories. The released records alone cover winning seeds and best model trials. They do not include all failures and control recordings.
 
 ```sh
 T=tasks/bombanana-04-direction-mixed
 R=tasks/bombanana-04-direction/results/self-check
-python -B "$R/recording_audit.py" "$T" --summary
+python -B "$R/recording_audit.py" "$T" --require-all --summary
 python -B "$R/probe_audit.py" "$T"
+python -B "$R/action_replay.py" "$T" --seeds 0 --out "$T/recordings/tape-check.csv"
 python -B "$R/sensors.py" "$T" --seeds 0
-python -B "$R/action_replay.py" "$T" --seeds 0 --out /tmp/relay-replay.csv
-python -B "$R/conditions.py" "$T" --again --modes refit nominal_stroke deep_stroke score_only no_registration no_touch
-python -B "$R/interventions.py" --again
-python -B "$R/rekey.py" "$T" --seeds 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 --output "$R/observations/fresh-handout.csv"
-python -B "$R/bypass.py" --again
-for role in A B C; do python -B "$R/one_input.py" --role "$role" --again; done
-python -B "$R/viewpoint.py" head_only
-python -B "$R/viewpoint.py" wheels_only
 ```
 
-The saved integrity summaries include the initial, more extensive recording audit with 88 records per team, including the failure, rule-off and permission controls. Recreate the additional files with the README replay and positive-control commands before using `recording_audit.py --require-all`. The original calibration grid describes a nominal jig. It is not a hardware accuracy estimate.
+Film verification decodes each frame using FFmpeg. It checks the chosen viewpoint label, timing, HUD, score, fault marks, plan, seed and the relay camera against the inset. The final status overlay covers the center. The optical comparison excludes those final 2.2 s. This automated check is separate from a human viewing.
+
+## Prior studies
+
+The [old review splits](prior/README.md) document how we discovered failure modes during development. In particular, the two-agent controller could memorize the fixed chart. On 16 fixed-page trials it cleared 16/16. With different printed charts it cleared 0/16. This remains a limitation of the task design. The original fixed reference remains the formal condition. The [memory policy](bypass.py) reads its training image from `observations/C.png`. The [interventions](interventions.py), [rekey](rekey.py), [contact comparisons](conditions.py), [single-input](one_input.py) and [viewpoint](viewpoint.py) scripts remain available for repeating the supplementary experiments. Recompute in a separate writable copy before using new figures. Do not combine the historical CSVs with the current trial table.

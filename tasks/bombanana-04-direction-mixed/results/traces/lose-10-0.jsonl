@@ -1,7 +1,7 @@
 {"sample": 0, "scale": "handle", "clock": 179.09, "lamp": false, "radio": false, "strikes": 0, "color": 0, "direction": 0, "status": "running", "score": 0, "t": 0.91, "event": "edge_view", "source_score": 0}
 {"sample": 1, "scale": "rim", "clock": 178.71, "lamp": false, "radio": false, "strikes": 0, "color": 0, "direction": 0, "status": "running", "score": 0, "t": 1.29, "event": "edge_view", "source_score": 0}
 {"samples": 2, "clock": 178.71, "lamp": false, "radio": false, "strikes": 0, "color": 0, "direction": 0, "status": "running", "score": 0, "t": 1.29, "event": "registered", "source_score": 0}
-{"actor": "A", "clock": 176.96, "lamp": false, "radio": false, "strikes": 0, "color": 0, "direction": 0, "status": "running", "score": 0, "t": 3.04, "event": "lid_open", "source_score": 0}
+{"actor": "A", "clock": 176.95, "lamp": false, "radio": false, "strikes": 0, "color": 0, "direction": 0, "status": "running", "score": 0, "t": 3.05, "event": "lid_open", "source_score": 0}
 {"sender": "B", "to": "A", "tag": "layout", "value": "middle", "epoch": 0, "clock": 174.22, "lamp": false, "radio": false, "strikes": 0, "color": 0, "direction": 0, "status": "running", "score": 0, "t": 5.78, "event": "message", "source_score": 0}
 {"slots": ["red", "yellow", "green", "blue"], "clock": 174.22, "lamp": false, "radio": false, "strikes": 0, "color": 0, "direction": 0, "status": "running", "score": 0, "t": 5.78, "event": "scan", "source_score": 0}
 {"sender": "B", "to": "A", "tag": "slot", "value": "1", "epoch": 1, "clock": 173.09, "lamp": false, "radio": false, "strikes": 0, "color": 0, "direction": 0, "status": "running", "score": 0, "t": 6.91, "event": "message", "source_score": 0}
@@ -37,4 +37,4 @@
 {"sender": "B", "to": "C", "tag": "cap", "value": "green", "epoch": 3, "clock": 155.19, "lamp": false, "radio": false, "strikes": 0, "color": 2, "direction": 0, "status": "running", "score": 2, "t": 24.81, "event": "message", "source_score": 0}
 {"module": "color", "epoch": 3, "complete": true, "clock": 154.2, "lamp": false, "radio": false, "strikes": 0, "color": 2, "direction": 0, "status": "running", "score": 2, "t": 25.8, "event": "lookup", "source_score": 0}
 {"motion": "up", "epoch": 3, "check": false, "clock": 153.25, "lamp": false, "radio": false, "strikes": 0, "color": 2, "direction": 0, "status": "running", "score": 2, "t": 26.75, "event": "sign_begin", "source_score": 0}
-{"reason": "The unattended service slider reached the stop.", "clock": 152.93, "lamp": false, "radio": false, "strikes": 3, "color": 2, "direction": 0, "status": "failed", "score": 2, "t": 27.07, "event": "drift_limit", "source_score": 0}
+{"reason": "The unattended service slider reached the stop.", "clock": 152.92, "lamp": false, "radio": false, "strikes": 3, "color": 2, "direction": 0, "status": "failed", "score": 2, "t": 27.08, "event": "drift_limit", "source_score": 0}
