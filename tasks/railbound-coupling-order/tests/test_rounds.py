@@ -25,25 +25,42 @@ def trace_of(row):
     return [json.loads(line) for line in (HERE / row["trace_ref"]).read_text(encoding="utf-8").splitlines()]
 
 
+def cells_laid(events):
+    return {tuple(e["cell"]): (e["piece"], e["turn"]) for e in events if e["event"] == "piece_laid"}
+
+
+def robot_erred(events, track):
+    """The robot, and not the plan, is why this round was not played to its end: a piece lay badly, or a movement could not be finished."""
+    return events[-1]["event"] in ("loose_piece", "robot_failed") or cells_laid(events).keys() != track.keys()
+
+
 @unittest.skipUnless((RESULTS / "trials.csv").is_file() and (RESULTS / "extra.csv").is_file(), "the tables have not been played yet")
 class Rounds(unittest.TestCase):
     def test_every_trial_ends_as_the_ways_say(self):
-        """The robot laid the track that its plan wanted and nothing else, the cars arrived in the order of their ways, and the round ended as it has to."""
+        """The robot laid the track that its plan wanted and nothing else, the cars arrived in the order of their ways, and the round ended as it has to.
+        If the robot laid a piece badly or could not finish a movement, the round is not won, whatever the plan. Nothing else may be wrong with it."""
         plans = {seed: lay.layout_of(seed) for seed in SEEDS}
         tracks = {(seed, in_order): lay.solve(plans[seed], in_order) for seed in SEEDS for in_order in (True, False)}
         for row in rows():
             said, seed, condition = (row["condition"], row["seed"]), int(row["seed"]), row["condition"]
             plan, track, events = plans[seed], tracks[seed, condition == "win"], trace_of(row)
             names = [e["event"] for e in events]
-            self.assertEqual({tuple(e["cell"]): (e["piece"], e["turn"]) for e in events if e["event"] == "piece_laid"}.keys(), track.keys(), said)
             self.assertNotIn("piece_lifted", names, said)
             for e in events:
                 if e["event"] == "piece_laid":
+                    self.assertIn(tuple(e["cell"]), track, said)
                     kind, turn = track[tuple(e["cell"])]
                     self.assertEqual((e["piece"], e["turn"] % (2 if kind == "straight" else 4)), (kind, turn % (2 if kind == "straight" else 4)), said)
-            self.assertEqual(names.count("car_linked"), lay.CARS, said)
+            self.assertEqual((events[-1]["t"], events[-1]["score"]), (float(row["seconds"]), float(row["source_score"])), said)
+            self.assertAlmostEqual(float(row["benchmark_score"]), 12.5 * events[-1]["sub_goals"], msg=said)
             order = [k + 1 for k in order_of(lay.ways_of(plan, track))]
             arrived = [e["car"] for e in events if e["event"] in ("coupled", "wrong_coupling_order")]
+            if robot_erred(events, track):
+                self.assertEqual((row["completed"], row["timed_out"], row["source_score"], arrived), ("0", "0", "0", []), said)
+                self.assertLess(cells_laid(events).keys(), track.keys(), said)
+                self.assertIn(names[-1], ("loose_piece", "robot_failed", *(["car_touched"] if condition == "shortcut" else [])), said)
+                continue
+            self.assertEqual(names.count("car_linked"), lay.CARS, said)
             won = condition != "lose" and condition != "shortcut"
             if condition == "shortcut":
                 self.assertEqual((names[-1], arrived), ("car_touched", []), said)
@@ -54,8 +71,15 @@ class Rounds(unittest.TestCase):
                 self.assertEqual((names[-1], arrived), ("train_complete", [1, 2, 3] if condition == "shortcut_rule_off" else order), said)
                 self.assertEqual(events[-1]["sub_goals"], 8, said)
             self.assertEqual((row["completed"], row["timed_out"]), ("1" if won else "0", "0"), said)
-            self.assertEqual((events[-1]["t"], events[-1]["score"]), (float(row["seconds"]), float(row["source_score"])), said)
-            self.assertAlmostEqual(float(row["benchmark_score"]), 12.5 * events[-1]["sub_goals"], msg=said)
+
+    def test_the_readme_tells_how_often_the_robot_erred(self):
+        readme = HERE / "README.md"
+        readme = readme.read_text(encoding="utf-8") if readme.is_file() else ""
+        if not readme or "<!-- extra: not played yet -->" in readme:
+            self.skipTest("the README was written before the tables, or is not here")
+        tracks = {(seed, in_order): lay.solve(lay.layout_of(seed), in_order) for seed in SEEDS for in_order in (True, False)}
+        erred = sum(robot_erred(trace_of(row), tracks[int(row["seed"]), row["condition"] == "win"]) for row in rows())
+        self.assertIn(f"laid a piece badly or could not finish a movement in {erred} of the 400 rounds", readme)
 
     def test_each_condition_holds_every_seed_once(self):
         seeds = {}
