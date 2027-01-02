@@ -86,7 +86,7 @@ cd tasks/papers-please-permit-audit
 pip install mujoco-studio==4.2.0 pillow imageio imageio-ffmpeg
 python look/get_assets.py
 python look/stills.py recordings/win-300.npz  # writes into downloads/stills/
-python film.py recordings/win-300.npz --out downloads/win.mp4 --speed 1.7 --seconds 5
+python film.py recordings/win-300.npz --out downloads/win.mp4 --speed 2 --seconds 5
 ```
 
 ## Results

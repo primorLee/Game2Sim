@@ -36,7 +36,7 @@ WIDE = {"plate": 0.50, "red wood": 0.16, "green wood": 0.16}  # m, where the pic
 PLAIN = {"steel": ((0.56, 0.57, 0.58, 1), 1.0, 0.34), "dark steel": ((0.20, 0.21, 0.22, 1), 1.0, 0.45), "boots": ((0.022, 0.020, 0.020, 1), 0.0, 0.55), "eye": ((0.60, 0.58, 0.54, 1), 0.0, 0.25), "wire": ((0.10, 0.09, 0.08, 1), 1.0, 0.35), "black": ((0.02, 0.02, 0.022, 1), 0.0, 0.5), "paper": ((0.78, 0.74, 0.62, 1), 0.0, 0.9),
          "red": ((0.42, 0.02, 0.02, 1), 0.0, 0.32), "green": ((0.02, 0.20, 0.07, 1), 0.0, 0.32), "signal red": ((0.55, 0.03, 0.02, 1), 0.0, 0.5), "signal white": ((0.80, 0.80, 0.78, 1), 0.0, 0.5),
          "brass": ((0.62, 0.44, 0.17, 1), 1.0, 0.35), "glass": ((0.03, 0.04, 0.04, 0.06), 0.0, 0.05), "lit": ((1.0, 0.86, 0.60, 1), 0.0, 0.6)}
-SUN, SUN_LUX, SKY_LUX, STOPS = (0.30, 0.55, -0.62), 112000.0, 12000.0, 0.9  # the low sun of a hazy day, the sky, and the exposure
+SUN, SUN_LUX, SKY_LUX, STOPS = (0.30, 0.55, -0.62), 179200.0, 12000.0, 0.9  # the low sun, the sky, and the exposure. look/stills.py --search took a sun 1.6 times as strong as the one before, out of 27 mixtures
 TUBE, LAMP = 120000.0, 190000.0  # all four strengths are chosen by eye on small pictures, so that room and window fit into one exposure. They are not those of real lamps
 TONE = "aces"  # how bright light becomes a color on the screen. G2S_TONE takes another one: pbr_neutral, filmic, aces_legacy, or linear
 LAMP_AT = (0.47, 0.66)

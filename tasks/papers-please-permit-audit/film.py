@@ -2,8 +2,8 @@
 
     # with Python 3.12 or later
     pip install -r env/requirements.txt pillow imageio imageio-ffmpeg mujoco-studio==4.2.0 && python look/get_assets.py
-    python film.py recordings/win-300.npz --out downloads/win.mp4 --speed 1.7 --seconds 5   # try five seconds first
-    python film.py recordings/win-300.npz --out downloads/win.mp4 --speed 1.7
+    python film.py recordings/win-300.npz --out downloads/win.mp4 --speed 2 --seconds 5   # try five seconds first
+    python film.py recordings/win-300.npz --out downloads/win.mp4 --speed 2
 
 The big picture shows the booth from where the inspector sits. The two small ones are what the robot sees: the camera under the ceiling above, and
 the one at its wrist below. The clock of the day, the credits with the goal, the citations, the plan, the seed, and the speed stand on top. The lower
@@ -194,6 +194,7 @@ def main():
     asked.add_argument("--speed", type=float, default=1.0)
     asked.add_argument("--seconds", type=float, help="how many seconds of the round")
     asked.add_argument("--begin", type=float, default=0.0, help="leave out the round before this second")
+    asked.add_argument("--crf", type=int, default=26, help="how much the video is pressed together, fewer is better and larger")
     asked.add_argument("--still", type=float, nargs="+", default=[], help="write a picture of each of these seconds in place of a video")
     asked = asked.parse_args()
 
@@ -219,7 +220,7 @@ def main():
             return
         import imageio.v2 as imageio
 
-        with imageio.get_writer(asked.out, fps=RATE, codec="libx264", quality=None, output_params=["-crf", "26", "-preset", "slow"], macro_block_size=2) as video:
+        with imageio.get_writer(asked.out, fps=RATE, codec="libx264", quality=None, output_params=["-crf", str(asked.crf), "-preset", "slow"], macro_block_size=2) as video:
             for at, picture in enumerate(frames(film, plan, draw_level, asked.speed, asked.seconds, begin=asked.begin)):
                 video.append_data(picture)
                 if at % 300 == 0:
