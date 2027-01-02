@@ -14,6 +14,7 @@ from env.sim import CONTROL_S, DRIVE_A, DRIVE_V, GRIP_CLOSED, GRIP_LOOSE, GRIP_O
 from env.robot import WRIST_FROM
 
 ABOVE = 0.12          # m above the place where the hand works, before it goes down
+PLACE_ABOVE = 0.09    # m above the place where a piece is laid, before it goes down. ABOVE lies out of reach over the far row, where the arm stopped hard and the peg slipped in the fingers
 SETTLE_ABOVE = 0.05   # m above the place where a piece is laid, where the hand waits before the last part: its foot is above every model
 GRASP_Z = L.TALL - 0.014      # m above the foot of a piece: where the finger pads close on the peg, above every model
 LIFT = 0.16           # m above the counter, for carrying
@@ -166,9 +167,8 @@ class Skills:
         """Lowers what the hand holds over (x, y) until its foot is 2 mm over the board, lets go, and backs off straight up."""
         yaw = self.straight()
         z = L.BOARD_Z + 0.002 + GRASP_Z
-        self.move_hand([x, y, z + ABOVE], yaw, speed=0.25, settle=0.3, action="carrying")
-        # at the far rows the point above can lie at the edge of what the arm reaches, so the hand stops once more
-        # where the foot is just above the highest model beside it, until it stands over the middle of the cell
+        self.move_hand([x, y, z + PLACE_ABOVE], yaw, speed=0.25, settle=0.3, action="carrying")
+        # the hand stops once more where the foot is just above the highest model beside it, until it stands over the middle of the cell
         self.move_hand([x, y, z + SETTLE_ABOVE], yaw, speed=0.08, settle=0.6, action="placing")
         self.move_hand([x, y, z], yaw, speed=0.05, action="placing")
         self.open(0.5, wide=False)

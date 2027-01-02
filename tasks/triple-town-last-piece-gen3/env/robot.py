@@ -43,8 +43,23 @@ def attach(spec):
     W.attach(spec, spec.site("arm/pinch_site"), W.MENAGERIE / GRIPPER_FILE[0] / GRIPPER_FILE[1], "base_mount", "arm/grip/")
 
 
+ARM_KV = (20.0, 10.0)                      # N m s/rad: damping of the large and the small joint servos, see tune()
+
+
 def tune(model, grip_u, finger_bodies):
-    """Pads and grip, changed at load time, as references/physics.md of the Skill says."""
+    """Pads, grip, and joint servos, changed at load time, as references/physics.md of the Skill says.
+
+    The position servos of the Gen3 in Menagerie have kp 2000 and kv 100 (large joints), kp 500 and kv 50 (small
+    joints). With that much damping the joints trail their targets by 50 to 100 ms, and the fingers drag a peg
+    sideways while the hand lifts. The real arm runs its own joint controllers at 1 kHz and follows closely. So the
+    damping is lowered to ARM_KV, with the same stiffness and the same torque limits.
+    """
+    import mujoco
+
+    for u in range(model.nu):
+        if model.actuator_trntype[u] == mujoco.mjtTrn.mjTRN_JOINT and model.actuator(u).name.startswith("arm/joint_"):
+            kp = model.actuator_gainprm[u, 0]
+            model.actuator_biasprm[u, 2] = -(ARM_KV[0] if kp > 1000 else ARM_KV[1])
     for g in range(model.ngeom):
         if model.geom_bodyid[g] in finger_bodies and model.geom_contype[g]:
             model.geom_friction[g] = (2.0, 0.02, 0.001)
