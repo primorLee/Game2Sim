@@ -11,7 +11,9 @@ Each bay requires physically grasping and seating a reinforcement panel cleanly 
 ## Task
 
 - Task ID: `7-days-to-die-horde-wall-ur5e-allegro`
-- Companion robot 1: [7-days-to-die-horde-wall](../7-days-to-die-horde-wall/) (wheeled Franka Emika Panda, 2-finger parallel gripper)
+- Companion robots:
+  - Robot 1: [7-days-to-die-horde-wall](../7-days-to-die-horde-wall/) (wheeled Franka Emika Panda, 2-finger parallel gripper)
+  - Robot 3: [7-days-to-die-horde-wall-tidybot](../7-days-to-die-horde-wall-tidybot/) (Stanford TidyBot: holonomic mobile base + Kinova Gen3 7-DOF arm + Robotiq 2F-85 parallel gripper)
 - Proposal: [#141](https://github.com/primorLee/Game2Sim/issues/141)
 - Authors, three at most, and what each one did:
   - Junhao Chen — game rule extraction, MuJoCo 4.2.0 scene & pure-physics UR5e + Allegro dexterous controller, procedural layout generator & invariant scanner, plans, unit tests, trial verification, self-audit, and live MuJoCo EGL media rendering
@@ -73,6 +75,7 @@ python skills/game2sim/scripts/check_task.py tasks/7-days-to-die-horde-wall-ur5e
 
 - Videos & recordings (`v2-7-days-to-die-horde-wall`, single live MuJoCo 4.2.0 EGL renderer): [Robot 2 winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v2-7-days-to-die-horde-wall/win_ur5e_allegro.mp4) · [Robot 2 20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/v2-7-days-to-die-horde-wall/recordings_ur5e_allegro.zip) · [Review stills (scene, close-up, Robot 1 & Robot 2 at work, model view)](https://github.com/yisuanwang/Game2Sim/releases/tag/v2-7-days-to-die-horde-wall)
 - Companion Robot 1 videos & recordings (`7-days-to-die-horde-wall-v1`): [Winning trial (Franka Panda)](https://github.com/yisuanwang/Game2Sim/releases/download/7-days-to-die-horde-wall-v1/win.mp4) · [Losing trial (Franka Panda)](https://github.com/yisuanwang/Game2Sim/releases/download/7-days-to-die-horde-wall-v1/lose.mp4) · [Robot 1 20 Hz recordings (seeds 100–115)](https://github.com/yisuanwang/Game2Sim/releases/download/7-days-to-die-horde-wall-v1/recordings.zip)
+- Companion Robot 3 videos & recordings (`v3-7-days-to-die-horde-wall`): [Winning trial (Stanford TidyBot)](https://github.com/yisuanwang/Game2Sim/releases/download/v3-7-days-to-die-horde-wall/win_tidybot.mp4) · [Robot 3 20 Hz recordings (seeds 100–115)](https://github.com/yisuanwang/Game2Sim/releases/download/v3-7-days-to-die-horde-wall/recordings_tidybot.zip) · [Robot 3 working still](https://github.com/yisuanwang/Game2Sim/releases/download/v3-7-days-to-die-horde-wall/robot3_work.png)
 - What was checked in the original game, and what only in simulation:
   - Checked in simulation only: all 80 trials (64 declared across seeds `100..115` + 16 unseen `win` trials across seeds `200..215`), deterministic replay (`100..102`), shortcut rule-off ablation (`bay_latch_enforcement`), 216-seed layout invariant scan, and 60 s idle stability test.
   - Not tested: playing the winning/losing plans inside the original *7 Days to Die* client, training or evaluating a learned/VLM policy, or deploying onto a physical UR5e + Allegro rover.
@@ -84,4 +87,4 @@ python skills/game2sim/scripts/check_task.py tasks/7-days-to-die-horde-wall-ur5e
 - What an AI assistant did, and who verified it: Implemented the UR5e + Wonik Allegro 16-DOF MuJoCo scene integration, bilateral 4-finger contact grasp & latch-sweep controller, unit tests, 136-trial stress validation, live MuJoCo EGL media rendering, and 10-question self-audit; every rule, asset license/checksum, preview render, unit test, layout scan, and trial check was verified programmatically and visually by Junhao Chen's pipeline.
 - Attempts that failed, and what fixed them: See [NOTES.md](NOTES.md#failed-and-why) for all 6 measured UR5e + Allegro failures and fixes (reflected `det = -1` palm matrix, stretched `Q_HOME` rack snag, Menagerie UR5e `0.20 s` damping lag & `162 N` thumb impact, latch swing stalling at `42 deg`, `timber_0` backstop tipping on `bay_0`, and upside-down default `wrist_cam` + `znear` near-plane clipping).
 - Help from the core team: None
-- Known limits: Reference plans read layout coordinates to verify physical solvability (while external policies use strictly player-visible observations in `env/agent.py`); no comparison runs were recorded inside the commercial *7 Days to Die* game; a third distinct robot model is queued next; real-world robot dynamics (wheel slip, non-rigid wood splintering) are simplified.
+- Known limits: Reference plans read layout coordinates to verify physical solvability (while external policies use strictly player-visible observations in `env/agent.py`); no comparison runs were recorded inside the commercial *7 Days to Die* game; real-world robot dynamics (wheel slip, non-rigid wood splintering) are simplified.
