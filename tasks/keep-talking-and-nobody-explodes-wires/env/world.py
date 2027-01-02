@@ -287,9 +287,9 @@ def robot_body():
   <geom name="chassis" type="box" pos="0 0 {BASE_Z}" size="{_f((bx, by, bz))}" rgba="0.95 0.75 0.05 1" contype="1" conaffinity="1"/>
   <geom type="box" pos="0 0 {BASE_Z + bz + 0.005}" size="{_f((bx - 0.03, by - 0.03, 0.005))}" rgba="0.12 0.12 0.12 1" {VIS}/>
   <geom name="pedestal" type="box" pos="{_f((mx, my, 0.30 + PEDESTAL / 2))}" size="0.11 0.11 {PEDESTAL / 2}" rgba="0.2 0.2 0.22 1" contype="1" conaffinity="1"/>
-  <geom type="cylinder" pos="{_f((-0.33, 0.0, 0.85))}" size="0.025 0.55" rgba="0.15 0.15 0.15 1" {VIS}/>
-  <geom type="box" pos="{_f((-0.31, 0.0, 1.42))}" size="0.03 0.06 0.025" rgba="0.1 0.1 0.1 1" {VIS}/>
-  <camera name="robot_head" pos="{_f((-0.28, 0.0, 1.42))}" xyaxes="0 -1 0 0.6 0 0.8" fovy="60"/>
+  <geom type="cylinder" pos="{_f((-0.33, 0.28, 1.05))}" size="0.025 0.75" rgba="0.15 0.15 0.15 1" {VIS}/>
+  <geom type="box" pos="{_f((-0.31, 0.28, 1.82))}" size="0.03 0.06 0.025" rgba="0.1 0.1 0.1 1" {VIS}/>
+  <camera name="robot_head" pos="{_f((-0.28, 0.28, 1.82))}" xyaxes="-0.27 -0.96 0 0.74 -0.21 0.64" fovy="50"/>
   <frame pos="{_f((mx, my, mz))}"><attach model="panda" body="link0" prefix="arm/"/></frame>
 </body>'''
 
