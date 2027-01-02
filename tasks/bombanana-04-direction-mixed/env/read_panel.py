@@ -118,7 +118,7 @@ def bearing(rgb):
     # Ignore isolated saturated reflections on the bezel and case rim.
     occupied = np.flatnonzero(mask.sum(axis=0) >= 5)
     if not len(occupied):
-        return None
+        return _panel_shift(rgb)
     runs = np.split(occupied, np.flatnonzero(np.diff(occupied) > 1) + 1)
     good = [r for r in runs if 11 <= len(r) <= 24 and r[0] and r[-1]+1 < roi.shape[1]]
     if not good:
