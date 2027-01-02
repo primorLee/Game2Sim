@@ -2,8 +2,12 @@
 {"t": 10.0, "event": "ready to order", "table": 1, "score": 0}
 {"t": 16.75, "event": "order taken", "table": 0, "order": ["medium", "medium"], "score": 0}
 {"t": 27.18, "event": "order taken", "table": 1, "order": ["medium", "medium"], "score": 0}
-{"t": 60.86, "event": "not taken", "table": 0, "steak": 0, "done": "raw", "score": 0}
-{"t": 92.17, "event": "not taken", "table": 0, "steak": 1, "done": "raw", "score": 0}
-{"t": 123.51, "event": "not taken", "table": 1, "steak": 2, "done": "raw", "score": 0}
-{"t": 155.34, "event": "not taken", "table": 1, "steak": 3, "done": "raw", "score": 0}
+{"t": 42.29, "event": "scrubbing", "dish": 2, "score": 0}
+{"t": 52.93, "event": "washed", "dish": 2, "score": 0}
+{"t": 68.21, "event": "scrubbing", "dish": 3, "score": 0}
+{"t": 78.85, "event": "washed", "dish": 3, "score": 0}
+{"t": 117.2, "event": "not taken", "table": 0, "steak": 0, "done": "raw", "dish": 0, "dirty": false, "score": 0}
+{"t": 148.57, "event": "not taken", "table": 0, "steak": 1, "done": "raw", "dish": 1, "dirty": false, "score": 0}
+{"t": 179.83, "event": "not taken", "table": 1, "steak": 2, "done": "raw", "dish": 2, "dirty": false, "score": 0}
+{"t": 212.33, "event": "not taken", "table": 1, "steak": 3, "done": "raw", "dish": 3, "dirty": false, "score": 0}
 {"t": 496.75, "event": "patience ran out", "table": 0, "phase": "food", "clock": "of the game", "score": 0}

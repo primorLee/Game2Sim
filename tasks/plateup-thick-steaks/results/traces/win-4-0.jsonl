@@ -1,27 +1,31 @@
 {"t": 10.0, "event": "ready to order", "table": 0, "score": 0}
 {"t": 10.0, "event": "ready to order", "table": 1, "score": 0}
-{"t": 16.74, "event": "order taken", "table": 0, "order": ["medium", "well done"], "score": 0}
-{"t": 27.42, "event": "order taken", "table": 1, "order": ["medium", "well done"], "score": 0}
-{"t": 42.99, "event": "on hob", "steak": 0, "hob": 0, "done": "raw", "score": 0}
-{"t": 57.18, "event": "on hob", "steak": 1, "hob": 1, "done": "raw", "score": 0}
-{"t": 96.33, "event": "cooked", "steak": 0, "done": "rare", "score": 0}
-{"t": 110.52, "event": "cooked", "steak": 1, "done": "rare", "score": 0}
-{"t": 138.99, "event": "cooked", "steak": 0, "done": "medium", "score": 0}
-{"t": 153.18, "event": "cooked", "steak": 1, "done": "medium", "score": 0}
-{"t": 156.31, "event": "off hob", "steak": 1, "hob": 1, "done": "medium", "score": 0}
-{"t": 175.5, "event": "served", "table": 0, "steak": 1, "done": "medium", "score": 0}
-{"t": 181.66, "event": "cooked", "steak": 0, "done": "well done", "score": 0}
-{"t": 191.28, "event": "on hob", "steak": 2, "hob": 1, "done": "raw", "score": 0}
-{"t": 198.52, "event": "off hob", "steak": 0, "hob": 0, "done": "well done", "score": 0}
-{"t": 219.13, "event": "served", "table": 0, "steak": 0, "done": "well done", "score": 10}
-{"t": 234.95, "event": "on hob", "steak": 3, "hob": 0, "done": "raw", "score": 10}
-{"t": 244.62, "event": "cooked", "steak": 2, "done": "rare", "score": 10}
-{"t": 287.28, "event": "cooked", "steak": 2, "done": "medium", "score": 10}
-{"t": 288.29, "event": "cooked", "steak": 3, "done": "rare", "score": 10}
-{"t": 329.95, "event": "cooked", "steak": 2, "done": "well done", "score": 10}
-{"t": 330.95, "event": "cooked", "steak": 3, "done": "medium", "score": 10}
-{"t": 335.31, "event": "off hob", "steak": 2, "hob": 1, "done": "well done", "score": 10}
-{"t": 350.26, "event": "off hob", "steak": 3, "hob": 0, "done": "medium", "score": 10}
-{"t": 374.2, "event": "served", "table": 1, "steak": 2, "done": "well done", "score": 10}
-{"t": 394.96, "event": "served", "table": 1, "steak": 3, "done": "medium", "score": 20}
-{"t": 394.96, "event": "completed", "score": 20}
+{"t": 12.3, "event": "scrubbing", "dish": 2, "score": 0}
+{"t": 22.94, "event": "washed", "dish": 2, "score": 0}
+{"t": 36.57, "event": "order taken", "table": 0, "order": ["medium", "well done"], "score": 0}
+{"t": 47.26, "event": "order taken", "table": 1, "order": ["medium", "well done"], "score": 0}
+{"t": 62.72, "event": "on hob", "steak": 0, "hob": 0, "done": "raw", "score": 0}
+{"t": 76.43, "event": "on hob", "steak": 1, "hob": 1, "done": "raw", "score": 0}
+{"t": 90.74, "event": "scrubbing", "dish": 3, "score": 0}
+{"t": 101.38, "event": "washed", "dish": 3, "score": 0}
+{"t": 116.06, "event": "cooked", "steak": 0, "done": "rare", "score": 0}
+{"t": 129.77, "event": "cooked", "steak": 1, "done": "rare", "score": 0}
+{"t": 158.72, "event": "cooked", "steak": 0, "done": "medium", "score": 0}
+{"t": 172.43, "event": "cooked", "steak": 1, "done": "medium", "score": 0}
+{"t": 179.98, "event": "off hob", "steak": 1, "hob": 1, "done": "medium", "score": 0}
+{"t": 199.62, "event": "served", "table": 0, "steak": 1, "done": "medium", "dish": 0, "score": 0}
+{"t": 201.39, "event": "cooked", "steak": 0, "done": "well done", "score": 0}
+{"t": 209.32, "event": "off hob", "steak": 0, "hob": 0, "done": "well done", "score": 0}
+{"t": 230.46, "event": "served", "table": 0, "steak": 0, "done": "well done", "dish": 1, "score": 10}
+{"t": 246.22, "event": "on hob", "steak": 2, "hob": 0, "done": "raw", "score": 10}
+{"t": 258.35, "event": "on hob", "steak": 3, "hob": 1, "done": "raw", "score": 10}
+{"t": 299.56, "event": "cooked", "steak": 2, "done": "rare", "score": 10}
+{"t": 311.69, "event": "cooked", "steak": 3, "done": "rare", "score": 10}
+{"t": 342.22, "event": "cooked", "steak": 2, "done": "medium", "score": 10}
+{"t": 354.35, "event": "cooked", "steak": 3, "done": "medium", "score": 10}
+{"t": 357.86, "event": "off hob", "steak": 3, "hob": 1, "done": "medium", "score": 10}
+{"t": 380.46, "event": "served", "table": 1, "steak": 3, "done": "medium", "dish": 2, "score": 10}
+{"t": 384.89, "event": "cooked", "steak": 2, "done": "well done", "score": 10}
+{"t": 391.99, "event": "off hob", "steak": 2, "hob": 0, "done": "well done", "score": 10}
+{"t": 415.77, "event": "served", "table": 1, "steak": 2, "done": "well done", "dish": 3, "score": 20}
+{"t": 415.77, "event": "completed", "score": 20}

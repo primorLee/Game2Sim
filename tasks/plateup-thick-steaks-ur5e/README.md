@@ -10,7 +10,7 @@ A wheeled robot with one manipulator runs a small restaurant alone. It takes the
 - Others who helped: none
 - Ability: Time pressure
 - Decision being tested: When both hobs are free, do both steaks of one table go on, or one steak for each table?
-- Length: the winning plan completes eight scored sub-goals: two orders taken, two dishes washed, and four dishes served. It uses three kinds of action: driving, pressing, and wiping. Picking things up and putting them down is not counted. The traces list the sub-goals, and the recordings name the skill and what the robot touches 20 times a second. A round takes 6 to 8 minutes of simulated time
+- Length: the winning plan completes eight scored sub-goals: two orders taken, two dishes washed, and four dishes served. It uses three kinds of action: driving, pressing, and wiping. Picking things up and putting them down is not counted. The traces list the sub-goals, and the recordings name the skill and what the robot touches 20 times a second. A winning round takes 440 to 495 s of simulated time
 - Changes to the rules of the game: all times are 4 times as long, two groups come at once, and nobody orders a rare steak, see [RULES.md](RULES.md#kept-changed-left-out)
 
 ## Environment
@@ -42,7 +42,7 @@ python env/get_robot.py
 cd ../..
 # one round in which nobody acts: it ends "not completed", score 0, after 810 s of simulated time
 python skills/game2sim/scripts/run_trials.py tasks/plateup-thick-steaks-ur5e --try nothing --seeds 5000
-# one round of the winning plan: it ends "completed", score 100, after 406 s of simulated time
+# one round of the winning plan: it ends "completed", score 100, after 496 s of simulated time
 python skills/game2sim/scripts/run_trials.py tasks/plateup-thick-steaks-ur5e --try win --seeds 5000
 # all trials of the table again, and the check of the task
 python skills/game2sim/scripts/run_trials.py tasks/plateup-thick-steaks-ur5e --replay
@@ -114,13 +114,13 @@ python tools/video.py win-5000 win.mp4
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `win` | 16/16 | 0 | 401.4 | 20 | 100 |
-| Losing plan | `lose` | 0/16 | 16 | 285.04 | 0 | 66.7 |
-| Losing plan, tested rule off | `lose` | 16/16 | 0 | 403.49 | 20 | 100 |
-| Shortcut | `shortcut` | 0/16 | 16 | 496.74 | 0 | 33.3 |
+| Winning plan | `win` | 16/16 | 0 | 474.58 | 20 | 100 |
+| Losing plan | `lose` | 0/16 | 16 | 339.97 | 0 | 75 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 471.55 | 20 | 100 |
+| Shortcut | `shortcut` | 0/16 | 16 | 497.74 | 0 | 50 |
 <!-- /results -->
 
-A winning round takes 367 to 423 s and a losing one 257 to 302 s. Every losing round ends because a table that has its first dish waits in vain for the second. Nothing was thrown, and no plan stopped. What the plans did on the seeds for building is in [NOTES.md](NOTES.md#done).
+A winning round takes 440 to 495 s and a losing one 299 to 363 s. Every losing round ends because a table that has its first dish waits in vain for the second. Nothing was thrown, and no plan stopped. What the plans did on the seeds for building is in [NOTES.md](NOTES.md#done).
 
 - Videos: TODO links to one trial that wins and one that loses
 - Recordings of one trial for every seed: TODO link
