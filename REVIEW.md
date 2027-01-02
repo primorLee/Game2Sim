@@ -32,7 +32,7 @@ The AI decides nothing, and there is no pass mark. Check its answers, and come t
 
 **GitHub does most of this by itself.** Once a pull request is ready, the job **Replay** sets up the simulator on a new computer and plays every trial again. The first pull request of a new contributor waits until a maintainer clicks **Approve workflows to run**. Read the changed files before you click, and the page of the job afterwards.
 
-If `on_github` in `task.json` is `null`, a reviewer plays the trials:
+If `on_github` in `task.json` is `null`, or if the page of the job says **Not checked here**, a reviewer plays the trials:
 
 - Record the commit, simulator build, machine, dependencies, access to assets, and commands.
 - Start from a clean checkout and repeat the winning plan with only the documented commands. The command that downloads the assets has to work without an account and to name a fixed version.
