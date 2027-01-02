@@ -116,14 +116,16 @@ class World:
 
     def _touching(self):
         """What the robot touches, what is held up by anything else, which steaks lie on which hob, and which buttons the robot touches."""
-        robot, support, hot, pressed, leaning = set(), set(), [set() for _ in range(self.hobs)], set(), set()
+        robot, support, hot, pressed, leaning, self._on_brush = set(), set(), [set() for _ in range(self.hobs)], set(), set(), []
         geoms = self.d.contact.geom
-        for (a, b), (p, q) in zip(geoms.tolist(), self.m.geom_bodyid[geoms].tolist()):
-            for geom, body, other in ((b, p, q), (a, q, p)):
+        for i, ((a, b), (p, q)) in enumerate(zip(geoms.tolist(), self.m.geom_bodyid[geoms].tolist())):
+            for geom, body, other, sign in ((b, p, q, -1), (a, q, p, 1)):
                 if body in self._name:
                     name = self._name[body]
                     if other in self._mine:
                         robot.add(name)
+                        if name == "brush":
+                            self._on_brush.append((self.m.body(other).name, sign * self.d.contact.frame[i, :3]))
                     elif other in self._name:
                         leaning.add((name, self._name[other]))
                     else:
@@ -171,7 +173,7 @@ class World:
             served = dish.step(CONTROL_S, table, math.hypot(*speed) < 0.05, held, steaks, thrown)
             if served:
                 game.happen("served", table=served[0], steak=served[1], dish=i)
-        self._watch_brush("brush" in robot)
+        self._watch_brush(self._brush_held())
         paint(self.m, self._stages(), self._dirt())
 
     def _stages(self):
@@ -182,6 +184,10 @@ class World:
         game = self.game
         return [1.0 - game.scrubbed.get(i, 0.0) / game.number["washing"] if i in game.dirty else 0.0 for i in range(len(self.level.dishes))]
 
+    def _brush_held(self):
+        """Whether the two fingers press on the brush from opposite sides. A fist that pushes it does not hold it."""
+        return any(one.startswith("left") and other.startswith("right") and way @ back < -0.5 for one, way in self._on_brush for other, back in self._on_brush)
+
     def _watch_brush(self, held):
         under, geoms = None, self.d.contact.geom
         if held:
@@ -189,8 +195,8 @@ class World:
                 under = self._floor.get(a, self._floor.get(b, under))
         off = (0.0, 0.0)
         if under is not None:
-            at, x, y = self.place(f"dish{under}"), sum(SINK_X) / 2, self.level.brush[1]
-            if over(at[:2], (x, y), ((SINK_X[1] - SINK_X[0]) / 2, SINK_LONG)) and not self._lying_in(under):
+            at, up = self.place(f"dish{under}"), self.d.xmat[self._body[f"dish{under}"]][[2, 5, 8]]
+            if up[2] > 0.99 and self.in_sink(under) and not self._lying_in(under):
                 off = (self.place("brush") - at)[:2]
             else:
                 under = None
@@ -201,6 +207,12 @@ class World:
     def dirty(self):
         """The dishes that are still dirty. A player sees them."""
         return sorted(self.game.dirty)
+
+    def in_sink(self, dish):
+        return over(self.place(f"dish{dish}")[:2], (sum(SINK_X) / 2, self.level.brush[1]), ((SINK_X[1] - SINK_X[0]) / 2, SINK_LONG))
+
+    def empty(self, dish):
+        return not self._lying_in(dish)
 
     # skills
     def wait(self, seconds):
@@ -261,14 +273,20 @@ class World:
             else:
                 raise Stuck("the brush could not be lifted")
             at = self.place(f"dish{dish}")[:2]
-            self._face(at)
             height = TOP + FLOOR + BRUSH_GRIP - PRESS
-            self._hand((at[0] + SCRUB_R, at[1]), height)
-            self._circles(at, height, dish)
+            fault = None
+            try:
+                self._face(at)
+                self._hand((at[0] + SCRUB_R, at[1]), height)
+                self._circles(at, height, dish)
+            except Stuck as stuck:  # the brush goes back all the same
+                fault = stuck
             self._up()
             self._face(home)
             self._hand(home, TOP + BRUSH_GRIP + DROP)
             self._release()
+            if fault:
+                raise fault
             if dish in self.dirty:
                 raise Stuck(f"dish {dish} is still dirty")
 
@@ -333,7 +351,7 @@ class World:
 
     def clean_dish(self):
         """The dish that plate() takes: an empty one on the counter, the last one that became empty first."""
-        return next((i for i in self._dishes if self.place(f"dish{i}")[0] > 0 and abs(self.place(f"dish{i}")[2] - TOP) < 0.01 and i not in self.game.dirty and not self._lying_in(i)), None)
+        return next((i for i in self._dishes if self.place(f"dish{i}")[0] > 0 and abs(self.place(f"dish{i}")[2] - TOP) < 0.01 and i not in self.game.dirty | self.game.used and not self._lying_in(i)), None)
 
     def free_seat(self, table, dish):
         """The next guest of a table without another dish in front, or None."""
@@ -421,12 +439,37 @@ class World:
         self._lead([self.robot.local(*CARRY)], 0.9)
 
     def draw_in(self):
-        """Brings the hand back from wherever it is: first up, if it can, then in."""
+        """Brings the hand back from wherever it is: it sets down what it still holds, goes up, if it can, and then in."""
+        if self.robot.grip:
+            self._lower()
+            self.robot.grip = 0.0
+            self.robot.wait(0.5)
         try:
             self._up()
         except Stuck:
             pass  # too far out to go straight up
         self._tuck()
+
+    def _lower(self):
+        """Lowers what the hand holds until something holds it up. Without a counter or a table below, it stays where it is."""
+        robot, x, y = self.robot, *self.d.site_xpos[self.robot.site][:2]
+        if not self._touching()[0] or not self._above_a_top(x, y):
+            return
+        z = self.d.site_xpos[robot.site][2]
+        while z > TOP + STEAK_Z:
+            touched, support, _, _ = self._touching()
+            if touched <= support:
+                return
+            z -= 0.002
+            there = robot.reach(np.array([x, y, z]), downward(robot.goal[2], LEAN), robot.target)
+            if there is None:
+                return
+            robot.target = there
+            robot.wait(0.02)
+
+    def _above_a_top(self, x, y):
+        counter = over((x, y), (WORK_X, 0.0), (DEEP / 2, math.inf))
+        return counter or any(over((x, y), (TABLE_X, at), (DEEP / 2, TABLE_LONG / 2)) for at in self.level.tables)
 
     def _lead(self, points, seconds):
         if not self.robot.move_hand(points, downward(self.robot.goal[2], LEAN), seconds):

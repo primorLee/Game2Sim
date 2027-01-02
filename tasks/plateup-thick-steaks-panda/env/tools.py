@@ -142,6 +142,10 @@ class Tools:
     def _wash(self, dish):
         if one_of(dish, len(self.world.level.dishes), "dish") not in self.world.dirty:
             raise Refused(f"dish {dish} is clean")
+        if not self.world.in_sink(dish):
+            raise Refused(f"dish {dish} is not in the sink")
+        if not self.world.empty(dish):
+            raise Refused(f"a steak lies in dish {dish}")
         self._skill("wash", dish)
 
     def _serve(self, steak, table):
@@ -184,7 +188,10 @@ class Tools:
             raise ValueError(f"{open} is neither true nor false")
         self._by_hand("grip")
         self.world.robot.grip = 0.0 if open else 255.0
-        self.world.robot.wait(0.6)
+        self.world.robot.wait(0.3)
+        while self.world.robot.gripping:
+            self.world.robot.tick()
+        self.world.robot.wait(0.3)
 
     def _by_hand(self, doing):
         self.world.doing, self._astray = doing, True

@@ -1,5 +1,6 @@
 """The detectors on their own, fed with motions whose result is known."""
 
+import math
 import unittest
 
 from env.detect import Dish, Flight, Held, Hob, lies_in, over, Scrub
@@ -134,6 +135,15 @@ class Scrubbing(unittest.TestCase):
 
     def test_a_brush_that_rests_does_not(self):
         self.assertEqual(self.told(2, speed=0.0) + self.told(2, speed=0.02), [])
+
+    def test_a_brush_that_trembles_or_hops_now_and_then_does_not(self):
+        for places in ([0.0003 * (k % 2) for k in range(300)], [0.0005 * (k // 19) for k in range(300)]):
+            scrub = Scrub()
+            self.assertEqual([event for at in places for event in scrub.step(0.01, 2, (at, 0.0))], [])
+
+    def test_a_brush_that_goes_to_and_fro_scrubs_without_a_break(self):
+        scrub = Scrub()
+        self.assertEqual([event for k in range(300) for event in scrub.step(0.01, 2, (0.03 * math.sin(k * 0.05), 0.0))], [("scrubbing", 2)])
 
     def test_a_short_touch_does_not(self):
         self.assertEqual(self.told(0.08), [])

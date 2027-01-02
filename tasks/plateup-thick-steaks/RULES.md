@@ -47,7 +47,7 @@ Raw meat of the plain kind turned rare after 6.67 s and 6.66 s on a starter hob,
 | Guests order rare steaks too | Left out | After a rare steak the partner can still be cooked in time, so the decision would not matter |
 | Groups come one after the other during a day | Changed: two groups of two come at once | own choice: the decision is there from the first steak |
 | A hob within two tiles of a table cuts its patience for the first dish by 20 % | Left out | The hobs stand farther away |
-| Washing up | Kept, changed: the player holds a button, and the robot moves a brush over the dish with its hand | The plates of the guests before are still dirty. Those of this round are not needed again |
+| Washing up | Kept, changed: the player holds a button, and the robot moves a brush over the dish with its hand | The plates of the guests before are still dirty. Those of this round stay dirty: once a guest has eaten from a dish, no guest takes another steak from it, and it cannot be washed for this round |
 | Mess on the floor, buying, cards | Left out | Not needed in one short service |
 | Eating time | Left out | The round ends with the last dish |
 
@@ -69,7 +69,8 @@ The guests sit and do not move.
 - Throw. A dish, a steak, or the brush that leaves the robot and touches nothing for 0.07 s, a fall of 2.4 cm, is reported as `thrown`. It is not served and does not cook until the robot has lifted it again. Lifting a dish counts for the steak in it.
 - Push a dish to a table. The counter and the tables do not touch, and neither do the two tables.
 - Serve two steaks in one dish, or a dish that the robot still holds, or one that leans on something.
-- Wash a dish by holding the brush still, outside the sink, or with a steak in the dish. The brush has to be in the hand and to move at 3 cm/s or faster.
+- Wash a dish by holding the brush still, outside the sink, upside down, or with a steak in the dish. The two fingers have to hold the brush from opposite sides, and it has to come 3 mm or more from where it was 0.1 s ago, which is 3 cm/s. A stop under 0.2 s ends nothing.
+- Use a dish twice. A dish from which a guest has eaten goes to no other guest.
 - Serve before the order is taken. Such a dish is not taken, and it has to be put down again. This is an own choice: how the game treats it was not checked.
 
 Own choices of this version: a steak also cooks while the robot still holds it on the hob, a steak may be laid into a dish that already stands on a table, and a dish may hang over the edge of a table as long as its middle is above it.

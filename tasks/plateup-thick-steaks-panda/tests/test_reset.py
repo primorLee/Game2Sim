@@ -141,11 +141,49 @@ class Kitchen(unittest.TestCase):
     def test_a_brush_that_rests_in_a_dish_cleans_nothing(self):
         import types
 
+        from env.world import Stuck
+
         world = self.world()
         world._circles = types.MethodType(lambda self, at, *_: self.robot.wait(20), world)
-        with self.assertRaises(Exception):
+        with self.assertRaises(Stuck):
             world.wash(2)
-        self.assertEqual((world.dirty, self.names(world, "washed")), ([2, 3], []))
+        self.assertEqual((world.dirty, self.names(world, "washed", "thrown")), ([2, 3], []))
+        self.assertLess(math.dist(world.place("brush")[:2], world.level.brush), 0.02)  # it is back in its place, although the skill failed
+
+    def test_a_dish_from_which_a_guest_has_eaten_takes_nothing_more(self):
+        world = self.world(off=(*OFF, "right dish"))
+        world.wait(11)
+        world.take_order(0)
+        world.plate(0)
+        used = world.plated[0]
+        world.serve(0, 0)
+        world.wait(1)
+        world.cook(0)  # takes the dish back to the counter, and the steak out of it
+        self.assertTrue(world.empty(used) and world.place(f"dish{used}")[0] > 0)
+        self.assertNotIn(world.clean_dish(), (used, None))
+
+    def test_a_fist_that_pushes_the_brush_does_not_wash(self):
+        import mujoco
+        from env.scene import BRUSH_GRIP, FLOOR, TOP
+
+        world, touched, held = self.world(), [], []
+        at, brush = world.place("dish2"), world.m.joint(int(world.m.body("brush").jntadr[0])).qposadr[0]
+        world.d.qpos[brush:brush + 3] = at[0], at[1], TOP + FLOOR
+        mujoco.mj_forward(world.m, world.d)
+        watch = world._watch_brush
+
+        def look(holds):
+            touched.append(bool(world._on_brush))
+            held.append(holds)
+            watch(holds)
+
+        world._watch_brush = look
+        world.robot.grip = 255.0
+        world._face(at[:2])
+        world._hand((at[0] - 0.09, at[1]), TOP + FLOOR + BRUSH_GRIP)
+        world._lead([(at[0] + 0.04, at[1], TOP + FLOOR + BRUSH_GRIP)], 3.0)
+        self.assertGreater(sum(touched), 30)
+        self.assertEqual((sum(held), self.names(world, "scrubbing")), (0, []))
 
     def test_a_steak_goes_from_its_dish_back_on_the_hob(self):
         world = self.world()
@@ -441,8 +479,13 @@ class Model(unittest.TestCase):
         for tool, more in (("serve", {"table": 0}), ("take_back", {})):
             tools = self.tools()
             tools.call("plate", steak=0)
-            tools.call("hand", forward=0.62, height=0.78)
-            tools.call("grip", open=False)
+            world, joint = self.world, self.world.m.joint(int(self.world.m.body("steak0").jntadr[0])).qposadr[0]
+
+            def drop():
+                world.d.qpos[joint:joint + 7] = (1.12, world.level.hobs[0], 0.7855, 1, 0, 0, 0)
+                world.wait(0.1)
+
+            world.draw_in, tools._astray = drop, True
             self.assertEqual(tools.call(tool, steak=0, **more), "it did not work, look at the picture")
 
     def test_a_steak_on_the_rim_can_be_plated_again(self):
@@ -490,6 +533,19 @@ class Model(unittest.TestCase):
             self.assertEqual(tools.call(tool, **given), "done", tool)
         self.assertEqual(tools.call("hand", forward=3, height=1), "out of reach")
         self.assertIn("outside", tools.call("drive", x=5, y=0, yaw=0))
+
+    def test_what_the_hand_still_holds_is_set_down_before_the_next_skill(self):
+        tools = self.tools()
+        world = tools.world
+        for name, height in (("brush", "BRUSH_GRIP"), ("steak0", None)):
+            from env import scene, world as skills
+
+            world._grab(world.place(name)[:2], scene.TOP + (getattr(scene, height) if height else skills.STEAK_Z))
+            self.assertGreater(world.place(name)[2], scene.TOP + 0.05)
+            tools._astray = True
+            tools.call("take_order", table=0) if world.seen(0)["phase"] == "order" else tools._skill("wait", 1)
+            self.assertLess(world.place(name)[2], scene.TOP + 0.05)
+        self.assertNotIn("thrown", [event["event"] for event in world.game.events])
 
     def test_a_model_washes_a_dish(self):
         tools = self.tools()

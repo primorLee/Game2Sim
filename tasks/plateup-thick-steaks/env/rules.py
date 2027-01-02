@@ -50,6 +50,7 @@ class Game:
         self.cooked, self.hot = {}, set()  # steak: seconds on a hob so far, and the steaks on a hob now
         self.eaten = set()  # steaks that a guest has taken
         self.dirty, self.scrubbed, self.scrubbing = set(dirty), {}, set()  # dishes, the seconds that each was scrubbed, and those under the brush now
+        self.used = set()  # dishes from which a guest has eaten. Nobody eats from them again in this round
         self.washed = 0
         self.seconds, self.score, self.orders_taken, self.dishes = 0.0, 0, 0, 0
         self.over = self.completed = self.timed_out = False
@@ -108,11 +109,13 @@ class Game:
         if steak in self.eaten:
             return
         done, wanted = self.done(steak), self.waiting[table]
-        if self.phase[table] not in ("food", "delivery") or not wanted or done not in wanted and "right dish" not in self.off or dish in self.dirty and "clean dish" not in self.off:
-            self.tell("not taken", table=table, steak=steak, done=done, dish=dish, dirty=dish in self.dirty)
+        if self.phase[table] not in ("food", "delivery") or not wanted or done not in wanted and "right dish" not in self.off or dish in self.dirty | self.used and "clean dish" not in self.off:
+            self.tell("not taken", table=table, steak=steak, done=done, dish=dish, dirty=dish in self.dirty | self.used)
             return
         wanted.remove(done if done in wanted else wanted[0])
         self.eaten.add(steak)
+        if dish is not None:
+            self.used.add(dish)
         self.dishes += 1
         if wanted:
             self.phase[table], self.left[table] = "delivery", self.number["delivery_patience"]

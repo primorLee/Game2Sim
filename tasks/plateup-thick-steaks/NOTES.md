@@ -71,10 +71,18 @@ The Stanford TidyBot of MuJoCo Menagerie: a base that drives sideways and a Kino
 | A steak from a hob into a dish | 9 to 15 s |
 | A dish to a table | 15 to 17 s |
 
+The gripper closes at 15 cm/s and presses twice as hard as the published model. In one serve the dish leaned by at most 3.4 degrees.
+
+## Washing
+
+- Two of the four dishes start dirty, and the winning plan washes them while the first steaks cook. One wash takes about 26 s, of which 10.64 s are scrubbing. By the rules alone the same plans win and lose as without it, on seeds 0 to 63.
+- A steak was knocked out of its dish when the fingers closed without a limit of speed, and the palm shoved a dish away when the hand was too low on its handle. Both were real, not faults of the detector. Now the command of the gripper moves as fast as the real fingers, the hand takes the handle higher, and a thing that was not lifted is set down before the hand opens.
+- A seventh review, by a fresh AI assistant, read the code of the washing and of the other two robots. Repaired after it: a dish could be used for a second guest without washing, a brush that the robot only pushed would have washed, and so would one that moved 0.5 mm now and then, a dish lying upside down could be washed from below, and a skill that failed left the brush in the hand for the next one to drop. Each has a test, except the dish upside down.
+
 ## Open
 
 - The times of the thick steak rest on the wiki alone.
-- The handle turns a little in the fingers: the dish leans up to 12 degrees on the way. A faster lift or a heavier steak would need another handle.
+- A faster lift or a heavier steak would need another handle.
 
 ## The factor for all times
 

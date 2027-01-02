@@ -96,17 +96,22 @@ class Dish:
 
 
 class Scrub:
-    """Which dish is being scrubbed: the brush in the hand of the robot touches its floor and moves over it. A short stop ends nothing."""
+    """Which dish is being scrubbed: the brush in the hand of the robot touches its floor and moves over it. A short stop ends nothing.
 
-    LEAST_M_S = 0.03
+    The brush moves when it has come far enough from where it was OVER_S ago, so trembling on the spot is no scrubbing."""
+
+    LEAST_M_S, OVER_S = 0.03, 0.1
 
     def __init__(self):
-        self.dish, self._there, self._was = None, Held(start_s=0.1, end_s=0.2), None
+        self.dish, self._there, self._way = None, Held(start_s=0.1, end_s=0.2), []
 
     def step(self, dt, dish, off):
         """`dish`: the one in the sink whose floor the held brush touches, or None. `off`: from this dish to the brush. Returns events as (name, dish)."""
-        moves = dish is not None and self._was is not None and self._was[0] == dish and math.dist(off, self._was[1]) / dt > self.LEAST_M_S
-        self._was = None if dish is None else (dish, tuple(off))
+        if self._way and self._way[0][0] != dish:
+            self._way = []
+        if dish is not None:
+            self._way = self._way[-round(self.OVER_S / dt):] + [(dish, tuple(off))]
+        moves = len(self._way) > 1 and math.dist(off, self._way[0][1]) > self.LEAST_M_S * dt * round(self.OVER_S / dt)
         if self.dish is None or not self._there.on:
             if dish != self.dish:
                 self.dish, self._there = dish, Held(start_s=0.1, end_s=0.2)

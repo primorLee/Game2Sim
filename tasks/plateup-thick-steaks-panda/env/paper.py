@@ -53,7 +53,7 @@ class Paper:
         if steak in self.on_hob:
             self.on_hob.remove(steak)
             self.game.happen("off hob", steak=steak)
-        clean = [dish for dish in self.unused if dish not in self.game.dirty]
+        clean = [dish for dish in self.unused if dish not in self.game.dirty | self.game.used]
         if not clean:
             raise RuntimeError("no clean dish is left")
         self.unused.remove(clean[0])

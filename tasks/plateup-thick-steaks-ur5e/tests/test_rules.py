@@ -168,6 +168,14 @@ class Rules(unittest.TestCase):
             game.happen("served", table=0, steak=0, dish=1)
             self.assertEqual(game.dishes, 1)
 
+    def test_nobody_eats_from_a_dish_that_a_guest_has_used(self):
+        for off, taken in (((), 1), (("clean dish",), 2)):
+            game = seated(off=off, order=("medium", "medium"))
+            for steak in (0, 1):
+                cooked(game, steak, HERE["medium"])
+                game.happen("served", table=0, steak=steak, dish=0)
+            self.assertEqual((game.dishes, game.completed), (taken, taken == 2))
+
     def test_the_same_dish_is_not_taken_twice(self):
         game = seated()
         for steak in (0, 1):

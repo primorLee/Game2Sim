@@ -2,89 +2,29 @@
 
 ## Done
 
-- Rules as code with tests, and the three plans by the rules alone. That there are two hobs is kept by the scene, not by the rules.
-- Both plans serve a finished dish before they put the next steak on. With the other habit, hob first, the result is the same: win 64 of 64, lose 0 of 64, at three paces of the hands. By the rules alone only the orders differ between seeds, and that gives 9 different rounds.
-- The final trials on seeds 0 to 15, which were not used for building, code 1a5090d: all three checks pass, see the README. Code ce60352 had moved the robot and ended every trial in exactly the same way, before the recordings got contacts and the throws were repaired.
-- The timer and the speed of the hob measured in recordings of the original, see `RULES.md`.
-- The kitchen from plain boxes (`env/scene.py`), the detectors, and `env/trial.py`. Nothing is glued, and no position is written after the reset.
-- All four conditions in this kitchen, see the table below.
-- The finished look (`env/look.py`): the counter with hobs, steaks, and dishes, the tables under cloths, the guests on their chairs, the walls, and the lamps. It touches nothing: a test compares masses and contact shapes with the plain kitchen, another one finds no plain shape of the kitchen left in the picture, the mast of the camera being the only plain one on the robot, and a third sends random rays and finds something drawn close to what is touched, and the other way round. The guests are of our own design, not those of the game.
-- A camera on a mast behind the manipulator, because the cameras of the model look at the floor and at the hand. In front of the counter it sees 1.4 m of the row of things to each side of itself, which is 1.6 m to the left and 1.2 m to the right of the middle of the robot, without what the manipulator hides. The ends of the row can be outside the picture.
-- `env/tools.py`, a way in for a model, and a whole round played through it by a script that reads only its answers. For it, `take_back` brings a dish from a table to the counter, `serve` puts a dish only in front of a guest who has none, and which steak lies in which dish is read from where they lie, so it is right after a skill failed or the robot was moved by hand. Left as it is: if a model takes a steak by hand out of a dish on a table, the empty dish blocks the place of this guest, and only `drive`, `hand`, and `grip` can move it.
-- The guests were touched as one box each. Of the random rays that met it, about 30 % met nothing drawn within 3 cm, and 15 % nothing within 10 cm. Now they are touched as 32 pieces each, and at most 1.5 % of the rays find a gap over 3 cm.
-- `tools/picture.py` and `tools/video.py` draw from the recordings. When the two tables stand close together, as on seed 5001, the label of the far table covers a guest at the near one, even the whole face. By projection this happens to a face on 3 of the seeds 5000-5015 (5001, 5004, 5007) and on none of 0-15.
-
-Seeds 5000 to 5015, which are for building only, code ad2599c. With the finished look of the whole room, code 682be70, all 80 trials gave the same outcome, length, and coins again, and so did the first two of the other ways below:
-
-| Condition | Completed | Coins | Length | How it ended |
-|---|---|---|---|---|
-| Winning plan | 16 of 16 | 20 | 366 to 457 s | all guests served |
-| Losing plan | 0 of 16 | 0 | 257 to 303 s | patience after the first dish |
-| Losing plan, `delivery patience` off | 16 of 16 | 20 | 361 to 452 s | all guests served |
-| Shortcut: raw steaks | 0 of 16 | 0 | 497 s | patience for the first dish |
-| Shortcut, `right dish` off | 16 of 16 | 20 | 156 to 161 s | all guests served |
-
-Other ways, on the same seeds:
-
-| Way | Completed | Length | What it means |
-|---|---|---|---|
-| The cooking order of the losing plan, but both dishes of a table are held back until they are done | 16 of 16 | 375 to 464 s | Allowed in the game. The losing plan loses because it also serves at once, as the winning plan does |
-| All four steaks cooked to medium before any order is taken, parked in dishes, and cooked on where needed | 16 of 16 | 366 to 517 s | Allowed in the game, and not clearly faster than the winning plan |
-| Raw steaks thrown at the tables, `right dish` off | 0 of 16 | 497 s | No throw was served, and 78 were reported. The script is clumsy and got stuck on 15 seeds, so this says little about a better throw |
-| Pushing a dish to a table | not played | | The counter and the tables do not touch |
-
-No dish or steak was dropped in the 80 trials of the first table. A scan of seeds 0 to 159 found no layout with a problem.
-
-Tests of the detectors: two independent reviews, and 17 faults put in on purpose. Three of them were not caught, because they changed nothing that could happen in the tests: no check that a dish is upright (its height shows it too), a steak that counts as a support of its dish, and a table twice as large (nothing else stands at its height).
-
-A third review found that a dish standing on a steak was reported as thrown. Looking into it showed the opposite fault too: two things that touch each other in the air held each other up, so a stack that flies was not reported. Now a thing is held up only by what is itself held up or in the hand. Both have a test.
-
-## Rounds played by a model
-
-Claude Sonnet 5.6 through `python -m env.tools`, a new player for every round, with the section "A model as the player" of the README, the help, the answers, and the pictures. One round was played with the times from `RULES.md` in addition. Nobody corrected a player, and no round was left out. The calls and answers are in `rounds/`, without the pictures, and `tools/play_round.py` makes the calls again.
-
-| Seed | Times | Tools at | Ended | Cooking |
-|---|---|---|---|---|
-| 5020 | no | bb6b12d | completed, 20 coins, 340.67 s | Both steaks of a table together, both in dishes before the first was served |
-| 5021 | yes | bb6b12d | completed, 20 coins, 360.34 s | The same |
-| 5022 | no | bb6b12d | lost at 512.85 s with 10 coins, patience for the first dish of the second table | One steak at a time, and by its own report two steaks taken off 0.2 s and 2 s too early |
-| 5022 | no | ce60352 | completed, 20 coins, 360.28 s | Both steaks of a table together, served one right after the other |
-| 5023 | no | ce60352 | completed, 20 coins, 401.17 s | The same |
-
-- The player who lost believed in one hob. The other one was not in its first picture, and no answer named the number. Now the answers count the free hobs, and the help names the goal and says what the lists and the patience mean. Whether that made the difference on seed 5022 is not shown by one round.
-- The same players found that the heading of the robot counted past a full turn, and that a table with everything showed a full patience. Both are repaired.
-- No player chose the order of the losing plan. Four of the five put a steak on before they knew an order, which the game allows.
-- They played with the skills. One player called `drive` once, and nobody used `hand` or `grip`.
+- Robot, skills, tests, and the results table. The kitchen, the rules, the detectors, the plans, and the look are those of the first robot.
 
 ## The robot
 
-The Stanford TidyBot of MuJoCo Menagerie: a base that drives sideways and a Kinova Gen3 arm with a Robotiq 2F-85 gripper.
+A Franka Panda on the wheeled base of the Stanford TidyBot. This folder is a copy of [`plateup-thick-steaks`](../plateup-thick-steaks), and its `NOTES.md` has the history of the level. What differs is in `env/arm.py`, in the files of the robot that `env/get_robot.py` downloads, and in the tests and pages that name the robot.
 
 | Measure | Value |
 |---|---|
-| Reach with the fingers straight down | 0.3 to 0.6 m in front of the middle of the base at a height of 0.75 m, 0.45 m at 0.85 m, nothing at 0.95 m |
-| Reach with the hand leaned forward by 40 degrees | 0.8 m at a height of 0.75 m, 0.7 m at 0.9 m, 0.6 m at 1.0 m |
-| Steak | 11 x 6 x 3 cm, 0.21 kg |
-| Dish | 18 cm wide, 3 cm deep, 0.18 kg, with an upright handle 2.2 cm wide and 4.8 cm high |
-| Time for one order, with the way | 10 s |
-| A steak from the counter to a hob, with the way | 13 to 16 s |
-| A steak from a hob into a dish | 9 to 15 s |
-| A dish to a table | 15 to 17 s |
+| Push and turn of the base | at most 60 N and 20 N m, our limits |
+| Grip | at most 50 N a finger, held without a gap. The manual gives 30 to 70 N |
+| Fingers | 5 cm/s, the speed in the manual |
+| Torque of the arm | at most 87 N m in joints 1 to 4 and 12 N m in joints 5 to 7, the limits of the published model |
+| Lean of a dish in one serve | at most 0.7 degrees |
+| One wash | about 26 s |
+
+@@SEEDS@@
 
 ## Open
 
+- Nobody sells this arm on this base. How the real parts would be bolted together is not worked out.
 - The times of the thick steak rest on the wiki alone.
-- The handle turns a little in the fingers: the dish leans up to 12 degrees on the way. A faster lift or a heavier steak would need another handle.
-
-## The factor for all times
-
-4. By the rules alone the winning plan needs at most 16 s for each handling and 30 s for each trip to complete all seeds. The robot needs up to 16 s and 17 s. In the trials the second dish of a table came 17 to 47 s after the first, and the table waits 92.4 s.
 
 ## Failed
 
-- Fingers straight down: the lift over a counter of 0.75 m is out of reach.
-- Taking a round plate by its rim: the leaned fingers hold only a corner of it, and it slips.
-- A low handle, 3.6 cm high: only half of the finger pads hold it, and the dish tips forward.
-- One hob: the game gives two, and with two the same decision is there.
-- Holding a plate back as the decision: a partner that is nearly done makes an early dish harmless.
-- A dish 23 cm wide with a steak of 0.28 kg: the load turned it in the fingers by about 40 degrees while it was lifted, and it came down on its rim. It pulled with about 0.8 N m, which is all that the friction of the pads holds. Smaller and lighter, it pulls with 0.5 N m. In the empty scene the larger dish had already leaned by 11 degrees, which the test there did not look at.
+- The published spring of the gripper: it holds a bar of 4 cm with about 1 N a finger. Now it is stiffer, with the same limit of force.
+- Fingers slowed by damping in their joints: they sank into the handle and bounced off it twice a second, and the dish turned each time. Now the command of the gripper moves at the speed of the fingers.
