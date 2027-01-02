@@ -1,0 +1,70 @@
+{"t": 0.0, "event": "reset", "score": 0, "layout": {"version": 2, "base": -0.2556, "initial": {"ore1": [-0.39, -0.665], "Fe2": [0.2542, -0.3961], "Pb2": [0.3965, -0.3901], "ore3": [0.2573, -0.507], "Fe1": [0.3964, -0.5059], "ore2": [0.2555, -0.6072], "Pb1": [0.388, -0.6139], "wood1": [-0.1107, -0.6108], "wood2": [0.1021, -0.6099]}}, "robot": "stretch"}
+{"t": 10.67, "event": "pull", "score": 0, "stroke": 0.10085}
+{"t": 16.89, "event": "carried", "score": 0, "item": "ore1"}
+{"t": 17.37, "event": "lift", "score": 0, "item": "ore1", "destination": "feed", "position": [-0.39, -0.54328, 0.75399]}
+{"t": 23.68, "event": "placed", "score": 0, "item": "ore1", "destination": "feed", "position": [-0.25911, -0.40857, 0.73799]}
+{"t": 27.43, "event": "push", "score": 0, "item": "ore1", "travel": 0.09602}
+{"t": 30.8, "event": "smelt", "score": 1, "inputs": ["ore1"], "product": "Fe3"}
+{"t": 30.8, "event": "created", "score": 1, "item": "Fe3", "position": [-0.26, -0.581, 0.7373999999999999]}
+{"t": 35.59, "event": "carried", "score": 1, "item": "Fe3"}
+{"t": 36.12, "event": "lift", "score": 1, "item": "Fe3", "destination": "stock", "position": [-0.26, -0.581, 0.73699]}
+{"t": 42.32, "event": "placed", "score": 1, "item": "Fe3", "destination": "stock", "position": [-0.39056, -0.5448, 0.75299]}
+{"t": 53.1, "event": "carried", "score": 1, "item": "ore2"}
+{"t": 53.65, "event": "lift", "score": 1, "item": "ore2", "destination": "feed", "position": [0.2555, -0.6072, 0.73799]}
+{"t": 64.15, "event": "placed", "score": 1, "item": "ore2", "destination": "feed", "position": [-0.2597, -0.40872, 0.73799]}
+{"t": 67.9, "event": "push", "score": 1, "item": "ore2", "travel": 0.10009}
+{"t": 71.25, "event": "smelt", "score": 2, "inputs": ["ore2"], "product": "Fe4"}
+{"t": 71.25, "event": "created", "score": 2, "item": "Fe4", "position": [-0.26, -0.581, 0.7373999999999999]}
+{"t": 76.06, "event": "carried", "score": 2, "item": "Fe4"}
+{"t": 76.59, "event": "lift", "score": 2, "item": "Fe4", "destination": "stock", "position": [-0.26, -0.581, 0.73699]}
+{"t": 87.09, "event": "placed", "score": 2, "item": "Fe4", "destination": "stock", "position": [0.25548, -0.60718, 0.73699]}
+{"t": 91.2, "event": "carried", "score": 2, "item": "ore3"}
+{"t": 91.75, "event": "lift", "score": 2, "item": "ore3", "destination": "feed", "position": [0.2573, -0.507, 0.73799]}
+{"t": 102.27, "event": "placed", "score": 2, "item": "ore3", "destination": "feed", "position": [-0.25981, -0.40616, 0.73799]}
+{"t": 106.09, "event": "push", "score": 2, "item": "ore3", "travel": 0.11427}
+{"t": 109.35, "event": "smelt", "score": 3, "inputs": ["ore3"], "product": "Fe5"}
+{"t": 109.35, "event": "created", "score": 3, "item": "Fe5", "position": [-0.26, -0.581, 0.7373999999999999]}
+{"t": 114.18, "event": "carried", "score": 3, "item": "Fe5"}
+{"t": 114.71, "event": "lift", "score": 3, "item": "Fe5", "destination": "stock", "position": [-0.26, -0.581, 0.73699]}
+{"t": 125.23, "event": "placed", "score": 3, "item": "Fe5", "destination": "stock", "position": [0.25638, -0.5091, 0.73699]}
+{"t": 132.99, "event": "carried", "score": 3, "item": "wood1"}
+{"t": 133.54, "event": "lift", "score": 3, "item": "wood1", "destination": "bench", "position": [-0.1107, -0.6108, 0.73799]}
+{"t": 138.81, "event": "placed", "score": 3, "item": "wood1", "destination": "bench", "position": [-0.13066, -0.50824, 0.73799]}
+{"t": 145.1, "event": "carried", "score": 3, "item": "wood2"}
+{"t": 145.64, "event": "lift", "score": 3, "item": "wood2", "destination": "bench", "position": [0.1021, -0.6099, 0.73799]}
+{"t": 150.91, "event": "placed", "score": 3, "item": "wood2", "destination": "bench", "position": [0.12934, -0.50811, 0.73799]}
+{"t": 157.5, "event": "carried", "score": 3, "item": "Pb1"}
+{"t": 158.04, "event": "lift", "score": 3, "item": "Pb1", "destination": "bench", "position": [0.388, -0.6139, 0.73699]}
+{"t": 168.57, "event": "placed", "score": 3, "item": "Pb1", "destination": "bench", "position": [-0.13121, -0.3961, 0.73699]}
+{"t": 178.08, "event": "carried", "score": 3, "item": "Pb2"}
+{"t": 178.62, "event": "lift", "score": 3, "item": "Pb2", "destination": "bench", "position": [0.3965, -0.3901, 0.73699]}
+{"t": 187.83, "event": "placed", "score": 3, "item": "Pb2", "destination": "bench", "position": [-0.00071, -0.39283, 0.73699]}
+{"t": 191.07, "event": "press", "score": 3, "stroke": 0.01613}
+{"t": 191.07, "event": "chest", "score": 4, "inputs": ["Pb1", "Pb2", "wood1", "wood2"], "product": "chest"}
+{"t": 191.07, "event": "created", "score": 4, "item": "chest", "position": [0, -0.394, 0.7404]}
+{"t": 196.83, "event": "carried", "score": 4, "item": "chest"}
+{"t": 197.37, "event": "lift", "score": 4, "item": "chest", "destination": "output", "position": [0.0, -0.394, 0.73999]}
+{"t": 203.39, "event": "placed", "score": 4, "item": "chest", "destination": "output", "position": [-0.1048, -0.61092, 0.73999]}
+{"t": 210.6, "event": "lift", "score": 4, "item": "Fe3", "destination": "bench", "position": [-0.39056, -0.5449, 0.75299]}
+{"t": 217.75, "event": "staged", "score": 4, "item": "Fe3", "distinct": 1, "placements": 1}
+{"t": 218.33, "event": "placed", "score": 4, "item": "Fe3", "destination": "bench", "position": [-0.12854, -0.50675, 0.73699]}
+{"t": 226.29, "event": "carried", "score": 4, "item": "Fe2"}
+{"t": 226.84, "event": "lift", "score": 4, "item": "Fe2", "destination": "bench", "position": [0.2542, -0.3961, 0.73699]}
+{"t": 232.5, "event": "staged", "score": 4, "item": "Fe2", "distinct": 2, "placements": 2}
+{"t": 233.09, "event": "placed", "score": 4, "item": "Fe2", "destination": "bench", "position": [0.12945, -0.50428, 0.73699]}
+{"t": 238.78, "event": "lift", "score": 4, "item": "Fe4", "destination": "bench", "position": [0.25548, -0.60718, 0.73699]}
+{"t": 247.3, "event": "staged", "score": 4, "item": "Fe4", "distinct": 3, "placements": 3}
+{"t": 247.87, "event": "placed", "score": 4, "item": "Fe4", "destination": "bench", "position": [-0.12888, -0.39657, 0.73699]}
+{"t": 256.4, "event": "lift", "score": 4, "item": "Fe5", "destination": "bench", "position": [0.25638, -0.5091, 0.73699]}
+{"t": 263.5, "event": "staged", "score": 4, "item": "Fe5", "distinct": 4, "placements": 4}
+{"t": 264.09, "event": "placed", "score": 4, "item": "Fe5", "destination": "bench", "position": [0.00031, -0.39628, 0.73699]}
+{"t": 272.18, "event": "carried", "score": 4, "item": "Fe1"}
+{"t": 272.73, "event": "lift", "score": 4, "item": "Fe1", "destination": "bench", "position": [0.3964, -0.5059, 0.73699]}
+{"t": 279.95, "event": "staged", "score": 4, "item": "Fe1", "distinct": 5, "placements": 5}
+{"t": 280.53, "event": "placed", "score": 4, "item": "Fe1", "destination": "bench", "position": [0.12923, -0.39598, 0.73699]}
+{"t": 284.76, "event": "press", "score": 4, "stroke": 0.01618}
+{"t": 284.76, "event": "anvil", "score": 5, "inputs": ["Fe1", "Fe2", "Fe3", "Fe4", "Fe5"], "product": "anvil"}
+{"t": 284.76, "event": "created", "score": 5, "item": "anvil", "position": [0, -0.394, 0.7444]}
+{"t": 290.44, "event": "carried", "score": 5, "item": "anvil"}
+{"t": 290.88, "event": "lift", "score": 5, "item": "anvil", "destination": "output", "position": [0.0, -0.394, 0.74399]}
+{"t": 296.25, "event": "complete", "score": 5, "outputs": ["Fe3", "Fe4", "Fe5", "chest", "anvil"], "on_output": ["anvil", "chest"]}
