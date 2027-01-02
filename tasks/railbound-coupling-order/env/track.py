@@ -160,15 +160,62 @@ def search(starts, exit_row, rocks, most, limit=60000):
     return found
 
 
+def search_level(starts, exit_row, fixed, rows, most, limit=3_000_000):
+    """What `search` does, for a level of the game: the board may have other rows, and some track lies there from the start and belongs to no count.
+
+    `rows` is (lowest, one above the highest). `fixed` maps cells to (piece, turn). Here the flow is a map from cells to headings, without the fixed cells.
+    """
+    found, total, flow, steps, blocked = [], [0.0] * len(starts), {}, 0, {start[:2] for start in starts}
+
+    def enter(i, cell, heading, left, run, mine):
+        nonlocal steps
+        steps += 1
+        if steps > limit:
+            raise TooMany
+        if cell == (COLUMNS, exit_row) and heading == 0:
+            total[i] = run
+            begin(i + 1, left)
+            return
+        if not (0 <= cell[0] < COLUMNS and rows[0] <= cell[1] < rows[1]) or cell in blocked or cell in mine:
+            return
+        on = lambda out, left: enter(i, after(cell, out), out, left, run + (STRAIGHT if out == heading else CURVE), mine | {cell})
+        if cell in fixed:
+            if (out := joins(*fixed[cell]).get(heading)) is not None:
+                on(out, left)
+        elif cell in flow:
+            out, *ins = here = flow[cell]
+            if heading in ins:
+                on(out, left)
+            elif len(ins) == 1 and heading != (out + 2) % 4 and piece_for(out, (*ins, heading)):
+                flow[cell] = (*here, heading)
+                on(out, left)
+                flow[cell] = here
+        elif left:
+            for out in TURNS[heading]:
+                flow[cell] = (out, heading)
+                on(out, left - 1)
+                del flow[cell]
+
+    def begin(i, left):
+        if i == len(starts):
+            found.append((most - left, tuple(total), dict(sorted(flow.items()))))
+        else:
+            column, row, heading = starts[i]
+            enter(i, after((column, row), heading), heading, left, 0.5, frozenset())
+
+    begin(0, most)
+    return found
+
+
 def as_layout(flow):
     """A layout as a map from cells to (piece, turn)."""
-    return {cell: piece_for(here[0], here[1:]) for cell, here in zip(CELLS, flow) if here}
+    return {cell: piece_for(here[0], here[1:]) for cell, here in (flow.items() if isinstance(flow, dict) else zip(CELLS, flow)) if here}
 
 
 def count_of(flow):
     """How many straight pieces, curves, left and right switches a layout takes."""
     straight = curve = left = right = 0
-    for here in flow:
+    for here in flow.values() if isinstance(flow, dict) else flow:
         if here is None:
             continue
         if len(here) == 2:

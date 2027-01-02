@@ -7,12 +7,12 @@ from env import layout as lay
 
 try:
     from by_tools import pixel, play
-    from env import scene
+    from env import arms, scene
     from env.rules import Game
     from env.world import World
     from interface import TOOLS, Session, briefing
 
-    READY = scene.ROBOT.is_file()
+    READY = arms.downloaded(arms.this_robot())
 except ImportError:
     READY = False
 
@@ -73,7 +73,7 @@ class Interface(unittest.TestCase):
         plan, track = play.level.plan, lay.cell_at(0, play.level.plan["exit_row"])[0]
         taken = {tuple(s[:2]) for s in plan["starts"]} | {tuple(r) for r in plan["rocks"]}
         empty = next((c, r) for c in range(5) for r in range(4) if (c, r) not in taken)
-        for x, y, z in ((*lay.cell_at(*empty), lay.BED), (*lay.cell_at(*plan["rocks"][0]), lay.TOP), (0.30, -0.45, lay.BED), (0.75, -0.60, 0.0), (track, lay.CORNER[1] - 5 * lay.PITCH - lay.ENGINE_FRONT - 0.03, 0.05)):
+        for x, y, z in ((*lay.cell_at(*empty), lay.BED), (*lay.cell_at(*plan["rocks"][0]), lay.TOP), (0.30, -0.45, lay.BED), (0.85, -0.45, 0.0), (track, lay.CORNER[1] - 5 * lay.PITCH - lay.ENGINE_FRONT - 0.03, 0.05)):
             place = play.point("above", *pixel(play, (x, y, z)))
             self.assertIsNotNone(place, (x, y, z))
             self.assertLess(math.dist(place[:2], (x, y)), 0.010, (x, y, z))
@@ -83,7 +83,7 @@ class Interface(unittest.TestCase):
         """What a model gets without a picture holds no kind of a piece, no number of a car, and no way."""
         play = Session(seed=3)
         self.assertEqual(set(play.look(pictures=False)), {"seconds_left", "over", "completed", "ended_by", "robot"})
-        self.assertIn("car 1 first", briefing())
+        self.assertIn("car 1 first", briefing(play.level.plan))
         self.assertEqual(set(TOOLS), {"lay", "put_back", "rest", "pull_lever"})
 
 

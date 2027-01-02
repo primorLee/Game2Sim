@@ -1,42 +1,41 @@
 """The skills that every plan shares: take a piece of track, lay it into a cell, pull the lever, and lift a car.
 
-A skill is a generator. It yields once per control step, 50 times a second. A Robot takes where the fingertips should be and turns it
-into targets for the seven motors of the arm. The hand always points down. The solver comes from our other table tasks with this robot.
+A skill is a generator. It yields once per control step, 50 times a second. It says where the fingertips should be, how the hand is turned, and how far the
+fingers stand apart. env/arms.py turns that into targets for the motors, and is the only file that knows which robot it is. The hand always points down.
+Every time here is for the Panda. A slower robot takes all of them times PACE.
 """
 
 import math
 
-import mujoco
 import numpy as np
 
 from env import layout as lay
 from env import scene
+from env.arms import CLOSED, CONTROL_S, this_robot
 
-CONTROL_S = 0.02
-FAST, SLOW, SWIFT = 0.60, 0.12, 2.4  # m/s, m/s, and m/s2
+KIND = this_robot()
+PACE = KIND.pace
+FAST, SLOW, SWIFT = 0.55, 0.12, 2.4  # m/s, m/s, and m/s2
 SETTLE = 0.16  # s. The arm lags behind its targets by a few millimeters while it moves, and the cells leave 1 mm
-TURN = 1.8  # rad/s, the hand about the vertical
+DRIVE, SPIN = 0.45, 0.8  # m/s and rad/s, the most that the skills ask of a base on wheels
+TURN = 1.5  # rad/s, the last joint
 REST = (0.28, 0.02, 0.42)  # from here the arm hides neither the board nor the tray from the camera above
-READY = [0.0, -0.35, 0.0, -2.35, 0.0, 2.0, 0.785]  # a bent arm over the table, from which every pose is found
-TOOL = 0.1034  # m from the hand to the point between the pads of the fingers
-SAFE = 0.105  # height at which a piece in the hand passes over everything on the board
-OPEN, CLOSED = 255.0, 0.0
-FINGERS_FAST = 0.10  # m/s, each finger
+WIDE = 0.016  # m, how far each finger is from the middle when the hand is open
+KEEP = 0.33  # m from the axis of the robot. Closer than this, the hand does not pass through in a straight line
+SAFE = 0.095  # height at which a piece in the hand passes over everything on the board
 HOLD = lay.TOP + 0.0125  # height of the fingertips at a house while the piece lies on the board
 HOLD_CAR = lay.TOP + 0.018
 CAR_SIDES = (0.0, math.pi)  # headings of the hand against a car, at which the fingers find its two long sides
-JOINT_FAST = np.array([2.17, 2.17, 2.17, 2.17, 2.61, 2.61, 2.61])  # rad/s, the limits of the data sheet
 
 
-def opening(half):
-    """The command that puts each finger `half` meters from the middle."""
-    return 255.0 * half / 0.04
+def toward(x, y):
+    """The direction of a place, seen from the foot of the robot."""
+    return math.atan2(y - scene.STAND[KIND.name][1], x - scene.STAND[KIND.name][0])
 
 
 def reachable(x, y, turn):
-    """Whether joint 7 can hold this heading there. Joint 1 turns the whole arm toward the place. The limits of joint 7 are 2.9 rad to both sides, but
-    near the tray the other joints take 0.3 rad of that. We tried every cell and every place in the tray in steps of 0.1 rad."""
-    return -2.6 < 0.785 + math.atan2(y, x) - turn < 2.4
+    """Whether the last joint can hold this heading there."""
+    return KIND.low < toward(x, y) - turn < KIND.high
 
 
 def grasp_for(at, goal, across, now):
@@ -56,100 +55,125 @@ def grasp_for(at, goal, across, now):
     return min(options, default=None)
 
 
-class Arm:
-    """Turns a place of the fingertips and a heading of the hand into angles of the seven joints."""
-
-    def __init__(self):
-        self.model = scene.robot_spec(False).compile()
-        self.data = mujoco.MjData(self.model)
-        self.hand = self.model.body("hand").id
-        self.low, self.high = self.model.jnt_range[:7].T
-        self.jac = np.zeros((6, self.model.nv))
-
-    def solve(self, q, place, turn, rounds=4):
-        q, c, s = np.array(q, float), math.cos(turn), math.sin(turn)
-        goal = np.array([[c, s, 0.0], [s, -c, 0.0], [0.0, 0.0, -1.0]])  # columns: the axes of the hand. Its camera sits on the x side, and the fingers open along y
-        for _ in range(rounds):
-            self.data.qpos[:7] = q
-            mujoco.mj_kinematics(self.model, self.data)
-            mujoco.mj_comPos(self.model, self.data)
-            turned = self.data.xmat[self.hand].reshape(3, 3)
-            at = self.data.xpos[self.hand] + TOOL * turned[:, 2]
-            twist = 0.5 * sum(np.cross(turned[:, i], goal[:, i]) for i in range(3))
-            off = np.concatenate([np.subtract(place, at), twist])
-            mujoco.mj_jac(self.model, self.data, self.jac[:3], self.jac[3:], at, self.hand)
-            j = self.jac[:, :7]
-            inverse = j.T @ np.linalg.inv(j @ j.T + 1e-5 * np.eye(6))
-            calm = 0.05 * (np.array(READY) - q)
-            calm[6] = 0.0
-            q = np.clip(q + inverse @ off + (np.eye(7) - inverse @ j) @ calm, self.low, self.high)
-        return q, float(np.linalg.norm(off))
-
-
 class Robot:
     def __init__(self, world):
-        self.world, self.arm = world, Arm()
-        self.place, self.turn = np.array(REST), 0.0
-        self.fingers = self.grip = OPEN
+        self.world = world
+        self.place, self.turn, self.fingers = np.array(REST), 0.0, WIDE
+        self.goal = None  # where the base should be while it drives
         self.doing = "waiting"
-        self.joints, _ = self.arm.solve(READY, self.place, self.turn, rounds=80)
-        self.missed = 0.0  # the largest error of the solver in m and rad, for the tests
+        self.away = bool(KIND.wheels)  # a robot on wheels starts at some distance from the table
 
     def advance(self):
         """One control step: hands the targets to the motors."""
-        wanted, off = self.arm.solve(self.joints, self.place, self.turn)
-        self.missed = max(self.missed, off)
-        most = JOINT_FAST * CONTROL_S
-        self.joints = self.joints + np.clip(wanted - self.joints, -most, most)
-        most = FINGERS_FAST * CONTROL_S * 255 / 0.04
-        self.grip += max(-most, min(most, self.fingers - self.grip))
-        self.world.command(self.joints, self.grip)
+        if self.away:
+            self.world.drive.drive(self.world.data, *(scene.AWAY if self.goal is None else self.goal))
+            return
+        self.world.drive.step(self.world.data, self.place, self.turn, self.fingers)
 
     # the skills
 
     def wait(self, seconds):
-        for _ in range(round(seconds / CONTROL_S)):
+        for _ in range(round(seconds * PACE / CONTROL_S)):
             yield
 
     def until(self, true, most_s):
-        for _ in range(round(most_s / CONTROL_S)):
+        for _ in range(round(most_s * PACE / CONTROL_S)):
             if true():
                 return True
             yield
         return bool(true())
 
+    def arrive(self):
+        """Drives a robot on wheels to the table, and parks it with its front below the top. The arm rides along. Every other robot stands there already."""
+        if not self.away:
+            return
+        self.doing, drive, (x, y, _) = "driving", self.world.drive, scene.STAND[KIND.name]
+        for goal, near in (((x - 0.45, y, 0.0), 0.02), ((x, y, 0.0), 0.0005)):  # first in front of its place and straight, and then ahead
+            begin, steps = drive.base.copy(), 0
+            far = max(math.dist(begin[:2], goal[:2]) / DRIVE, abs(begin[2] - goal[2]) / SPIN)
+            steps = math.ceil(1.875 * far / CONTROL_S)
+            for i in range(1, steps + 1):
+                k = i / steps
+                self.goal = tuple(begin + k**3 * (10 - 15 * k + 6 * k * k) * (np.array(goal) - begin))
+                yield
+            yield from self.until(lambda: drive.strays(self.world.data)[0] < near, 3.0)
+        self.away = False
+        yield from self.wait(SETTLE)
+
     def still(self, name):
         """Waits for SETTLE, and then until the thing in the hand stands still, for 2 s at most. Close to its own foot, the arm needs longer to catch up."""
         now = self.world.pose_of(name)
-        for k in range(round(2.0 / CONTROL_S)):
+        for k in range(round(2.0 * PACE / CONTROL_S)):
             last, now = now, self.world.pose_of(name)
-            if k >= round(SETTLE / CONTROL_S) and math.dist(last[:3], now[:3]) < 2e-4:  # slower than 1 cm/s
+            if k >= round(SETTLE * PACE / CONTROL_S) and math.dist(last[:3], now[:3]) < 2e-4:  # slower than 1 cm/s
                 return
             yield
 
-    def move(self, x, y, z, turn=None, fast=FAST):
-        """Moves the fingertips in a straight line, and starts and stops gently."""
-        begin, goal, first = self.place.copy(), np.array([x, y, z]), self.turn
-        last = first if turn is None else turn
-        far = float(np.linalg.norm(goal - begin))
-        seconds = max(1.875 * far / fast, math.sqrt(5.78 * far / SWIFT), 1.875 * abs(last - first) / TURN, CONTROL_S)
-        steps = math.ceil(seconds / CONTROL_S)
-        for i in range(1, steps + 1):
-            k = i / steps
-            k = k**3 * (10 - 15 * k + 6 * k * k)
-            self.place, self.turn = begin + k * (goal - begin), first + k * (last - first)
+    def swing(self, path, turn0, turn1):
+        """How many radians in all the last joint turns on a path, if it went on all the time as at its fastest. The path is a function from 0 to 1.
+
+        This joint also has to undo what the first joint turns, and that is a lot where the hand passes close to the foot of the robot.
+        """
+        k = np.linspace(0, 1, 26)
+        k = k**3 * (10 - 15 * k + 6 * k * k)
+        way = np.array([path(s) for s in k])
+        to = np.unwrap(np.arctan2(way[:, 1] - scene.STAND[KIND.name][1], way[:, 0] - scene.STAND[KIND.name][0]))
+        turn = turn0 + k * (turn1 - turn0)
+        return 25 * max(np.abs(np.diff(turn - to)).max(), np.abs(np.diff(turn)).max() * 0.6, np.abs(np.diff(to)).max())
+
+    def follow(self, path, long, turn, fast):
+        """Leads the hand along a path, and starts and stops gently."""
+        first, last = self.turn, self.turn if turn is None else turn
+        seconds = max(1.875 * long / fast, math.sqrt(5.78 * long / SWIFT), self.swing(path, first, last) / TURN) * PACE
+        steps, i, rate = max(1, math.ceil(seconds / CONTROL_S)), 0.0, 1.0
+        world = self.world
+        while i < steps:
+            while True:  # where a joint would have to turn too fast, the hand goes slower
+                k = min(steps, i + rate) / steps
+                k = k**3 * (10 - 15 * k + 6 * k * k)
+                place, angle = path(k), first + k * (last - first)
+                need = world.drive.needs(world.data, place, angle)
+                if need <= 0.95 or rate < 0.05:
+                    break
+                rate *= min(0.8, 0.9 / need)
+            i = min(steps, i + rate)
+            self.place, self.turn = place, angle
             yield
+            rate = min(1.0, 0.9 * rate / max(need, 1e-6))
+
+    def move(self, x, y, z, turn=None, fast=FAST):
+        """Moves the fingertips in a straight line."""
+        begin, goal = self.place.copy(), np.array([x, y, z])
+        yield from self.follow(lambda k: begin + k * (goal - begin), float(np.linalg.norm(goal - begin)), turn, fast)
+
+    def round_about(self, x, y, z, turn=None, fast=FAST):
+        """Like `move`, but where the straight line would pass close to the robot itself, where an arm folds up and has to turn fast, the hand keeps the distance that it has."""
+        begin, foot = self.place.copy(), np.array(scene.STAND[KIND.name][:2])
+        a, b = begin[:2] - foot, np.array([x, y]) - foot
+        near, far, along = math.hypot(*a), math.hypot(*b), b - a
+        k = float(np.clip(-a @ along / max(along @ along, 1e-9), 0, 1))
+        if math.hypot(*(a + k * along)) > min(near - 0.005, far - 0.005, KEEP):
+            yield from self.move(x, y, z, turn, fast)
+            return
+        first, last = math.atan2(a[1], a[0]), math.atan2(b[1], b[0])
+
+        def path(k):
+            r, angle = near + k * (far - near), first + k * (last - first)
+            return np.array([foot[0] + r * math.cos(angle), foot[1] + r * math.sin(angle), begin[2] + k * (z - begin[2])])
+
+        yield from self.follow(path, math.hypot(abs(last - first) * max(near, far), far - near, z - begin[2]), turn, fast)
 
     def over(self, x, y, turn=None):
         """Goes to a place above everything on the table."""
+        yield from self.arrive()
         yield from self.move(self.place[0], self.place[1], max(SAFE, self.place[2]), fast=0.4)
-        yield from self.move(x, y, SAFE, turn)
+        yield from self.round_about(x, y, SAFE, turn)
 
     def take(self, x, y, z, turn, wide):
         self.doing = "grasping"
-        self.fingers = opening(wide)
+        self.fingers = wide
         yield from self.over(x, y, turn)
-        yield from self.move(x, y, z + 0.030, fast=0.30)
+        yield from self.move(x, y, z + 0.030, fast=0.20)
         yield from self.wait(SETTLE)  # the arm lags to the side too, and a finger must not come down on the house
         yield from self.move(x, y, z, fast=0.15)
         yield from self.wait(SETTLE)
@@ -159,21 +183,18 @@ class Robot:
     def put(self, name, goal, x, y, z, turn, wide):
         """Sets down the thing in the hand. `goal` is where it belongs, as (x, y, angle), and x, y, z and `turn` are where the hand goes for that.
 
-        A thing can slip by 2 or 3 mm in the fingers on the way. So the hand stops just above the place, looks at the thing, and moves over by what is missing.
+        The hand does not look where the thing really is. It trusts its grasp, and the strips between the cells guide the last millimeter. It only waits until nothing moves any more.
         """
         self.doing = "turning" if abs(turn - self.turn) > 0.3 else "carrying"
         yield from self.over(x, y, turn)
         self.doing = "inserting"
         yield from self.move(x, y, z + 0.012, fast=0.30)
         yield from self.still(name)
-        ax, ay, _, angle = self.world.pose_of(name)
-        twist = (goal[2] - angle + math.pi) % (2 * math.pi) - math.pi
-        x, y, turn = x + goal[0] - ax, y + goal[1] - ay, turn + twist
-        yield from self.move(x, y, z + 0.0095, turn, fast=SLOW)
+        yield from self.move(x, y, z + 0.0095, fast=SLOW)
         yield from self.still(name)
         yield from self.move(x, y, z + 0.0005, fast=SLOW)
-        self.fingers = opening(wide)
-        yield from self.wait(0.20)
+        self.fingers = wide
+        yield from self.wait(0.25)
         yield from self.move(x, y, SAFE, fast=0.4)
 
     def lay_piece(self, number, cell, turn):
@@ -197,6 +218,7 @@ class Robot:
 
     def rest(self):
         """Lifts the hand and moves it out of the picture of the camera above."""
+        yield from self.arrive()
         self.doing = "resting"
         yield from self.move(self.place[0], self.place[1], max(SAFE, self.place[2]), fast=0.4)
         yield from self.move(*REST, 0.0)
@@ -239,18 +261,19 @@ class Robot:
         """Takes the grip of the lever and pulls it along its circle toward the robot."""
         self.doing, (x, y) = "pulling", lay.LEVER
         high = scene.LEVER_LONG - 0.012
-        self.fingers = opening(0.016)
+        self.fingers = 0.016
         yield from self.over(x, y, 0.0)
         yield from self.move(x, y, scene.LEVER_UP + high, fast=0.25)
         self.fingers = CLOSED
         yield from self.wait(0.3)
         last = scene.LEVER_END - 0.03
-        for i in range(1, 41):
-            k = i / 40
+        steps = round(0.8 * PACE / CONTROL_S)
+        for i in range(1, steps + 1):
+            k = i / steps
             angle = last * k**3 * (10 - 15 * k + 6 * k * k)
             self.place = np.array([x - high * math.sin(angle), y, scene.LEVER_UP + high * math.cos(angle)])
             yield
-        self.fingers = opening(0.016)
+        self.fingers = 0.016
         yield from self.wait(0.15)
         self.doing = "waiting"
         yield from self.move(self.place[0], y, 0.20, fast=0.4)

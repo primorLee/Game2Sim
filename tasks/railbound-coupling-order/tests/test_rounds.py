@@ -8,11 +8,11 @@ from importlib.util import find_spec
 from pathlib import Path
 
 from env import layout as lay
-from env.track import order_of, ways
+from env.track import order_of
 
 HERE = Path(__file__).resolve().parent.parent
 RESULTS = HERE / "results"
-SEEDS = range(300, 380)
+SEEDS = [113, *range(300, 379)]
 
 
 def rows():
@@ -42,7 +42,7 @@ class Rounds(unittest.TestCase):
                     kind, turn = track[tuple(e["cell"])]
                     self.assertEqual((e["piece"], e["turn"] % (2 if kind == "straight" else 4)), (kind, turn % (2 if kind == "straight" else 4)), said)
             self.assertEqual(names.count("car_linked"), lay.CARS, said)
-            order = [k + 1 for k in order_of(ways(track, plan["starts"], plan["exit_row"]))]
+            order = [k + 1 for k in order_of(lay.ways_of(plan, track))]
             arrived = [e["car"] for e in events if e["event"] in ("coupled", "wrong_coupling_order")]
             won = condition != "lose" and condition != "shortcut"
             if condition == "shortcut":

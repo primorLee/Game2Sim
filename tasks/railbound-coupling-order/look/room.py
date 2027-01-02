@@ -21,10 +21,9 @@ from look.shapes import Shape
 LIGHT = os.environ.get("G2S_LIGHT") == "1"  # a quick look with little memory: the robot in its contact shapes, and only the small things
 MOST = int(os.environ.get("G2S_PICTURE", "1024"))  # pixels along the side of the picture of a surface. Smaller needs less memory
 SUN, SKY, FILL = (float(v) for v in os.environ.get("G2S_SUN", "1,1,1").split(","))  # how strong each light is, compared with the numbers below
-FLOOR = -0.78  # the table is 78 cm high
+FLOOR, TABLE = scene.FLOOR, scene.TABLE
 ROOM = (-1.75, 2.3, -2.1, 1.80, 1.75)  # the walls, and the ceiling
 WINDOW = (-0.45, 1.05, 0.12, 1.42)  # x and z of the hole in the wall on the left of the robot
-TABLE = (-0.36, 1.00, -0.95, 0.96, 0.036)
 EXPOSURE = 9.5
 # color, metallic, roughness
 PLAIN = {"steel": ((0.55, 0.54, 0.52, 1), 1.0, 0.30), "dull steel": ((0.36, 0.36, 0.37, 1), 1.0, 0.48), "brass": ((0.66, 0.47, 0.19, 1), 1.0, 0.34), "black": ((0.020, 0.020, 0.022, 1), 0.0, 0.45),
@@ -344,17 +343,17 @@ def station_shapes(shapes, plan, dice):
 def board_shapes(shapes, plan, dice):
     (x0, y0), p = lay.CORNER, lay.PITCH
     a, b, c, d = scene.BOARD
-    wide, long = lay.ROWS * p, lay.COLUMNS * p
+    x0, wide, long = x0 + plan["rows"][0] * p, (plan["rows"][1] - plan["rows"][0]) * p, lay.COLUMNS * p
     soft = 0.0015
     shapes["dark oak"].block(((a + b) / 2, (c + d) / 2, lay.BED / 2 - 0.0005), ((b - a) / 2, (d - c) / 2, lay.BED / 2 - 0.0005), soft=soft)
     for lo, hi in (((a + 0.004, c + 0.004), (b - 0.004, y0 - long - 0.002)), ((a + 0.004, y0 - long - 0.002), (x0 - 0.002, d - 0.004)), ((x0 + wide + 0.002, y0 - long - 0.002), (b - 0.004, d - 0.004)), ((x0 - 0.002, y0 + 0.002), (x0 + wide + 0.002, d - 0.004))):
         shapes["grass"].block(((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lay.BED - 0.0006), ((hi[0] - lo[0]) / 2, (hi[1] - lo[1]) / 2, 0.0006), soft=0.0002)
     shapes["oak"].block((x0 + wide / 2, y0 - long / 2, lay.BED - 0.0006), (wide / 2 + 0.002, long / 2 + 0.002, 0.00055), soft=0.0002)
     half, high = scene.BEAD
-    for k in range(lay.ROWS + 1):
+    for k in range(plan["rows"][1] - plan["rows"][0] + 1):
         shapes["dark oak"].block((x0 + k * p, y0 - long / 2, lay.BED + high), (half, long / 2 + half, high), soft=0.0003)
     for k in range(lay.COLUMNS + 1):
-        for r in range(lay.ROWS):
+        for r in range(plan["rows"][1] - plan["rows"][0]):
             shapes["dark oak"].block((x0 + (r + 0.5) * p, y0 - k * p, lay.BED + high), (p / 2 - half, half, high), soft=0.0003)
     for _ in range(60):  # low bushes around the cells. The hand passes above them
         u, v = dice.uniform(a + 0.012, b - 0.012), dice.uniform(y0 - long - 0.03, d - 0.010)
@@ -396,20 +395,16 @@ def lever_shapes(shapes):
 
 
 def room_shapes(shapes):
-    """The table, the plate under the robot, the walls with the window, and the floor."""
+    """The table, the walls with the window, and the floor."""
     a, b, c, d, thick = TABLE
     shapes["table"].across = True
     shapes["table"].block(((a + b) / 2, (c + d) / 2, -thick / 2), ((b - a) / 2, (d - c) / 2, thick / 2), soft=0.004)
     for x in (a + 0.07, b - 0.07):
         for y in (c + 0.07, d - 0.07):
             shapes["table"].block((x, y, (FLOOR - thick) / 2), (0.032, 0.032, (-thick - FLOOR) / 2), soft=0.004)
-        shapes["table"].block((x, (c + d) / 2, -thick - 0.045), (0.011, (d - c) / 2 - 0.10, 0.045), soft=0.003)
+    shapes["table"].block((b - 0.07, (c + d) / 2, -thick - 0.045), (0.011, (d - c) / 2 - 0.10, 0.045), soft=0.003)  # none in front, where a robot on wheels drives under the top
     for y in (c + 0.07, d - 0.07):
         shapes["table"].block(((a + b) / 2, y, -thick - 0.045), ((b - a) / 2 - 0.10, 0.011, 0.045), soft=0.003)
-    shapes["dull steel"].block((-0.04, 0, 0.003), (0.125, 0.115, 0.003), soft=0.001)
-    for x in (-0.145, 0.065):
-        for y in (-0.095, 0.095):
-            shapes["steel"].turned((x, y, 0.006), [(0.0085, 0), (0.0085, 0.005), (0.006, 0.007), (0, 0.007)], sides=6)
     a, b, c, d, top = ROOM
     shapes["parquet"].face([(a, c, FLOOR), (b, c, FLOOR), (b, d, FLOOR), (a, d, FLOOR)])
     shapes["ceiling"].face([(a, c, top), (a, d, top), (b, d, top), (b, c, top)])
@@ -439,7 +434,7 @@ def room_shapes(shapes):
 
 # things from Poly Haven: x, y, z, heading, in meters and degrees. Those in NEAR stand on the table
 SHELF = (ROOM[0] + 0.20, 0.42)
-NEAR = {"potted_plant_04": (-0.235, 0.80, 0.0, 20), "alarm_clock_01": (0.17, 0.84, 0.0, 22), "desk_lamp_arm_01": (0.84, 0.80, 0.0, 215), "spray_paint_bottles": (0.36, 0.84, 0.0, 12), "pliers": (0.87, -0.66, 0.0, 64), "screwdrivers_02": (0.84, 0.10, 0.0, 8)}
+NEAR = {"potted_plant_04": (0.56, 0.87, 0.0, 20), "alarm_clock_01": (0.17, 0.84, 0.0, 22), "desk_lamp_arm_01": (0.84, 0.80, 0.0, 215), "spray_paint_bottles": (0.36, 0.84, 0.0, 12), "pliers": (0.87, -0.66, 0.0, 64), "screwdrivers_02": (0.84, 0.10, 0.0, 8)}
 AROUND = {"wooden_display_shelves_01": (*SHELF, FLOOR, 0), "book_encyclopedia_set_01": (ROOM[0] + 0.17, 0.12, FLOOR + 1.557, 90), "potted_plant_02": (ROOM[0] + 0.45, 1.36, FLOOR, 40), "rubber_duck_toy": (ROOM[0] + 0.22, 0.84, FLOOR + 1.557, 130),
           "standing_picture_frame_01": (ROOM[0] + 0.20, 0.07, FLOOR + 1.166, 0), "GreenChair_01": (-0.80, 1.20, FLOOR, 200)}
 LYING = {"pliers": 0.009}  # the file has them upright
@@ -452,7 +447,7 @@ def dress(plan):
     spec.stat.extent, spec.stat.center = 3.0, [0.3, 0, 0.2]
     spec.visual.map.zfar, spec.visual.map.znear = 12, 0.003
     for geom in list(spec.geoms):  # also the contact shapes of the robot
-        if geom.classname and "visual" in geom.classname.name or geom.name == "robot/wrist camera" or LIGHT and geom.parent.name.startswith("robot/") and geom.type == mujoco.mjtGeom.mjGEOM_MESH:
+        if geom.classname and "visual" in geom.classname.name or geom.name in ("robot/wrist camera", "robot/stand") or LIGHT and geom.parent.name.startswith("robot/") and geom.type == mujoco.mjtGeom.mjGEOM_MESH:
             geom.contype = geom.conaffinity = 0
         else:
             spec.delete(geom)
@@ -489,6 +484,8 @@ def dress(plan):
     for start in plan["starts"]:
         x, y, turn = lay.start_at(start)
         hang(world, "fixed track", lambda s: track_shapes(s, "straight", "dark oak"), pos=[x, y, lay.BED], quat=scene.quat(turn))
+    for column, row, piece, turn in plan["fixed"]:
+        hang(world, f"fixed {piece}", lambda s: track_shapes(s, piece, "dark oak"), pos=[*lay.cell_at(column, row), lay.BED], quat=scene.quat(lay.heading_of(turn)))
     for k, (piece, *_) in enumerate(plan["tray"]):
         hang(spec.body(f"piece {k}"), piece, lambda s: (track_shapes(s, piece), house_shapes(s, piece)))
     hang(spec.body("lever"), "lever", lever_shapes)

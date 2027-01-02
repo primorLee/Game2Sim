@@ -1,6 +1,6 @@
 """Every grasp and every place where a thing is set down, for all plans and many seeds, without letting any time pass.
 
-The plans and the skills are the real ones. Only the two movements `take` and `put` are replaced: each one asks whether joint 7 can hold the heading, and the
+The plans and the skills are the real ones. Only the two movements `take` and `put` are replaced: each one asks whether the last joint can hold the heading, and the
 thing is where it belongs at once. This takes about 20 s for 300 seeds. It needs MuJoCo installed, because env/robot.py does, but not the model of the robot.
 """
 
@@ -49,7 +49,7 @@ class Hand(robot.Robot if robot else object):
         self.world, self.turn, self.doing = world, 0.0, ""
 
     def check(self, what, x, y, turn):
-        assert robot.reachable(x, y, turn), f"{what} at {x:.3f}, {y:.3f}: joint 7 does not reach {turn:.2f}"
+        assert robot.reachable(x, y, turn), f"{what} at {x:.3f}, {y:.3f}: the last joint does not reach {turn:.2f}"
         self.turn = turn
 
     def take(self, x, y, z, turn, wide):
@@ -86,7 +86,7 @@ class Grasps(unittest.TestCase):
 
     def test_every_plan_gets_to_the_lever(self):
         """The five conditions of the tables use these three plans. Switching a rule off changes no movement."""
-        seeds, twice = sorted(map(int, lay.known())), []
+        seeds, twice = [*lay.LEVELS, *sorted(map(int, lay.known()))], []
         self.assertLessEqual(set(range(300, 380)), set(seeds))
         for seed in seeds:
             for plan in ("win", "lose", "swap_cars"):
@@ -97,7 +97,7 @@ class Grasps(unittest.TestCase):
                     if plan == "swap_cars":  # the cars stand on the three starts again, one in each, and the one with the shortest way is car 1
                         on = {k: min(range(lay.CARS), key=lambda p: math.dist(level.at[f"car {k}"][:2], lay.start_at(level.plan["starts"][p])[:2])) for k in level.cars}
                         layout = lay.solve(level.plan, False)
-                        far = lay.ways(layout, level.plan["starts"], level.plan["exit_row"])
+                        far = lay.ways_of(level.plan, layout)
                         self.assertEqual([on[k] for k in level.cars], sorted(range(lay.CARS), key=far.__getitem__), seed)
                         for k, place in on.items():
                             x, y, angle = lay.start_at(level.plan["starts"][place])
@@ -105,11 +105,12 @@ class Grasps(unittest.TestCase):
                             self.assertGreater(math.cos(level.at[f"car {k}"][3] - angle), 0.99)
                         if shaky is None and any(a[0] == b[0] for a, b in zip(cars, cars[1:])):
                             twice.append(seed)
-        self.assertLessEqual({319, 353, 375}, set(twice), "here one turn of the hand is not enough, and the car stops over in the tray")
+        if robot.KIND.name == "panda":  # the last joint of the others turns far enough
+            self.assertLessEqual({319, 353, 375}, set(twice), "here one turn of the hand is not enough, and the car stops over in the tray")
 
     def test_a_tool_that_refuses_a_turn_leaves_a_way_in_two_steps(self):
-        """`lay` refuses a turn that joint 7 cannot do in one go, and says to do a part of it first. That has to work from every cell and from every place of the tray."""
-        cells, every = [lay.cell_at(c, r) for c in range(lay.COLUMNS) for r in range(lay.ROWS)], range(4)
+        """`lay` refuses a turn that the last joint cannot do in one go, and says to do a part of it first. That has to work from every cell and from every place of the tray."""
+        cells, every = [lay.cell_at(c, r) for c in range(lay.COLUMNS) for r in range(-1, lay.ROWS + 1)], range(4)
         for kind, (hx, hy) in lay.HOUSES.items():
             house = lambda x, y, a: (x + hx * math.cos(a) - hy * math.sin(a), y + hx * math.sin(a) + hy * math.cos(a), a)
             sides = (-QUARTER, QUARTER) if kind != "curve" else (-QUARTER, 0.0, QUARTER, math.pi)

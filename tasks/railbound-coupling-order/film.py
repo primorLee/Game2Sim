@@ -2,8 +2,8 @@
 
     # with Python 3.12 or later
     pip install -r env/requirements.txt pillow imageio imageio-ffmpeg && python look/get_assets.py
-    python film.py results/rounds/win-300.npz --out downloads/win.mp4 --seconds 5   # try five seconds first
-    python film.py results/rounds/win-300.npz --out downloads/win.mp4
+    python film.py results/rounds/win-113.npz --out downloads/win.mp4 --seconds 5   # try five seconds first
+    python film.py results/rounds/win-113.npz --out downloads/win.mp4
 
 The big picture is the view of a player who stands at the end of the station. While the robot builds, it shows the board, the tray, and the hand. Before
 the lever is pulled, it comes nearer, until the board and the station fill the height, and then it follows the last car to the engine. So all three
@@ -23,7 +23,8 @@ from pathlib import Path
 import numpy as np
 
 from env import layout as lay
-from env.track import COLUMNS, after, joins, order_of, ways
+from env.rules import NUMBERS
+from env.track import COLUMNS, after, joins, order_of
 
 WIDE, HIGH, RATE = 1920, 1080, 30
 SMALL = (720, 405)  # the picture of the robot's camera
@@ -60,7 +61,7 @@ def track_at(film, now):
 
 def lengths_at(film, plan, now):
     """The way of each car on this track in cm, up to the end of the board. None for a car that is not linked yet."""
-    return [None if way is None else 100 * lay.PITCH * way for way in ways(track_at(film, now), plan["starts"], plan["exit_row"])]
+    return [None if way is None else 100 * lay.PITCH * way for way in lay.ways_of(plan, track_at(film, now))]
 
 
 def line_of(layout, start, exit_row, aside=0.0):
@@ -99,7 +100,8 @@ def stops_of(film, plan):
     """Where the film stands still: (when, the lines to read meanwhile, whether the ways are drawn, whether it is a loss)."""
     about, out = film["about"], []
     asks = {"win": ["This plan compares the ways. It looks for the", "smallest track on which car 1 has the shortest", "way, then car 2, then car 3."],
-            "lose": ["This plan looks for the smallest track that", "links every car. It does not ask who will", "be first."]}.get(about["plan"])
+            "lose": ["This plan looks for the smallest track that", "links every car. It does not ask who will", "be first."],
+            "swap_cars": ["This plan lays the smallest track, and then", "wants to carry the cars to other places, so", "that car 1 has the shortest way."]}.get(about["plan"])
     if asks:
         out.append((0.0, ["Cars 1, 2, 3 have to couple in this order.", "All start together and run equally fast.", *asks], False, False))
     go = next((e["t"] for e in film["events"] if e["event"] == "dispatched"), None)
@@ -155,11 +157,11 @@ def on_screen(eye, places):
 
 
 def boxes(lines):
-    """What is painted over the big picture, as (left, top, right, bottom) in pixels: the bar, the ways, the words, and the small picture."""
+    """What is painted over the big picture, as (left, top, right, bottom) in pixels: the bar, the display of the game, the ways, the words, and the small picture."""
     top = BAR + GAP
     words = top + 54 + 40 * lay.CARS + GAP
     low = HIGH - SMALL[1] - GAP
-    return [(0, 0, WIDE, BAR), (SIDE, top, SIDE + SMALL[0], words - GAP), *([(SIDE, words, SIDE + SMALL[0], words + 22 + 46 * len(lines))] if lines else []), (SIDE - 2, low - 2, SIDE + SMALL[0] + 1, low + SMALL[1] + 1)]
+    return [(0, 0, WIDE, BAR), (GAP, HIGH - 190 - GAP, GAP + 470, HIGH - GAP), (SIDE, top, SIDE + SMALL[0], words - GAP), *([(SIDE, words, SIDE + SMALL[0], words + 22 + 46 * len(lines))] if lines else []), (SIDE - 2, low - 2, SIDE + SMALL[0] + 1, low + SMALL[1] + 1)]
 
 
 def pixel(view, camera, place):
@@ -181,9 +183,22 @@ def caption(image, film, plan, now, row, speed, stop=None, above=False):
     goals, score = (past[-1]["sub_goals"], past[-1]["score"]) if past else (0, 0)
     off = f", rule off: {', '.join(about['rules_off'])}" if about["rules_off"] else ""
     lines = stop[1] if stop else ["The train is complete: round won"] if past and past[-1]["event"] == "train_complete" else []
-    bar, table, *words, small_one = boxes(lines)
+    bar, sign, table, *words, small_one = boxes(lines)
     draw.rectangle(bar, fill=(0, 0, 0, 175))
     draw.text((18, 9), f"plan {about['plan']}{off}    seed {about['seed']}    {now:5.1f} s    score {score}    sub-goals {goals}/{GOALS}    {'stopped' if stop else f'speed {speed:g}x'}", font=big, fill="white")
+    # what the game itself shows, drawn by us: the name of the level, the pieces that are left, and the order
+    left = plan["most"] - len(track_at(film, shown))
+    draw.rounded_rectangle(sign, 16, fill=(24, 40, 92, 255), outline=(235, 235, 235), width=3)
+    x, y = sign[:2]
+    draw.text((x + 20, y + 12), f"LEVEL {plan['level']}" if plan["level"] else f"BOARD {about['seed']}", font=big, fill="white")
+    draw.text((x + 20, y + 56), str(left), font=ImageFont.load_default(84), fill="white" if left >= 0 else COLORS[1])
+    draw.text((x + 124, y + 74), "pieces of track left", font=small, fill="white")
+    draw.text((x + 124, y + 108), f"{max(0, math.ceil(NUMBERS['longest_round'][1] - shown))} s left", font=small, fill=(200, 210, 240))
+    draw.text((x + 20, y + 150), "Couple", font=small, fill="white")
+    for car in COLORS:
+        draw.rectangle((x + 76 + 52 * car, y + 148, x + 116 + 52 * car, y + 182), fill=COLORS[car])
+        draw.text((x + 96 + 52 * car, y + 165), str(car), font=small, fill=DARK, anchor="mm")
+    draw.text((x + 292, y + 150), "in order", font=small, fill="white")
     # the way of each car on the track that lies there
     there = [e["car"] for e in past if e["event"] in ("coupled", "wrong_coupling_order")]
     draw.rectangle(table, fill=(0, 0, 0, 190))
@@ -260,7 +275,7 @@ def main():
         return view.picture(film["qpos"][row], camera)
 
     def lines_of(now):
-        layout = track_at(film, now)
+        layout = lay.whole(plan, track_at(film, now))
         return [(car, [pixel(view, "above", (x, y, lay.TOP + 0.02)) for x, y in line_of(layout, start, plan["exit_row"], 0.007 * (car - 2))]) for car, start in enumerate(plan["starts"], 1)]
 
     asked.out.parent.mkdir(parents=True, exist_ok=True)

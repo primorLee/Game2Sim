@@ -16,6 +16,29 @@ One fixed arm lays track on a small board so that three numbered cars reach the 
 - **The hand looks once more before it sets a piece down.** A piece slips by 2 or 3 mm in the fingers on the way, and the cells leave 1 mm. So the skill stops 12 mm above the cell, reads where the piece is, and moves over by what is missing. **It reads the true pose from the simulator, and not from a camera.** All plans and the tools of a model use this skill.
 - **Switches lie across in the tray.** In half of the other headings, joint 7 could not turn a switch into every cell. Straight pieces and curves lie in any of four headings.
 
+- **A level of the game, and not only boards like it.** Seed 113 is level 1-13A, see [RULES.md](RULES.md#kept-changed-left-out). We looked at level 1-15 first, the last one of its world without a letter. With its 8 pieces only one complete layout exists, and it is right, so a plan that takes the smallest track wins there. 1-13A has short tracks that are wrong.
+- **The hand no longer looks before it sets a piece down.** Until commit `4b54e49`, the skill read the true pose of the piece 12 mm above the cell and moved over by what was missing. Now it trusts its grasp, and the strips between the cells guide the last millimeter. It works because the fingers close at the speed of the data sheet, which is half of what we asked for before, and the hand waits until the piece hangs still.
+- **The table is low, 40 cm.** The front of a robot on wheels goes below its top. The two arms that are bolted down stand on a pillar of steel beside it.
+
+## The robots
+
+`env/arms.py` holds all that differs between them, and `env/which_robot.txt` says which one stands here. The skills, the scene, the rules, and the detectors name no joint. All limits below are from the makers, and the code never asks a joint for more speed.
+
+| | Speed of the joints | Torque of the joints | Load and reach | Source |
+|---|---|---|---|---|
+| Franka Panda | 2.17 rad/s (1 to 4), 2.61 rad/s (5 to 7) | 87 Nm (1 to 4), 12 Nm (5 to 7) | 3 kg, 855 mm | [Page of the control interface](https://frankarobotics.github.io/docs/robot_specifications.html). Load and reach are from the [data sheet](https://www.generationrobots.com/media/panda-franka-emika-datasheet.pdf), which allows more speed |
+| Hand of the Panda | 50 mm/s for each finger | 70 N, and 140 N for a moment | opens 80 mm | the same data sheet |
+| UR5e | 180 degrees/s | 150 Nm (1 to 3), 28 Nm (4 to 6) | 5 kg, 850 mm | [Data sheet](https://a.storyblok.com/f/169662/x/b160692353/ur5e_techsheet_en.pdf), [table of torques](https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/) |
+| Kinova Gen3, 7 joints | 1.39 rad/s (1 to 4), 1.22 rad/s (5 to 7) | 39 Nm (1 to 4), 9 Nm (5 to 7) | 2 kg with the hand | [User guide r9.1](https://uploads.unchainedrobotics.de/media/file_upload/EN-UG-014-Gen3-Ultra-lightweight-user-guide-r9.1_18fd91ee.pdf), from a dealer. We did not find the reach of 902 mm in a paper of the maker |
+| Robotiq 2F-85 | 20 to 150 mm/s. We use 50 mm/s for each finger | 20 to 235 N | opens 85 mm, weighs 925 g | [Manual](https://blog.robotiq.com/hubfs/support-files/2F-85_2F-140_General_PDF_20210623.pdf) |
+| Base of the TidyBot++ | at most 1 m/s. We drive at up to 0.5 m/s and 1 rad/s | The paper gives no force of the wheels. We allow 400 N and 150 Nm in all | weighs 34 kg, carries 60 kg, and stands on 50 x 54 cm | [Paper](https://arxiv.org/html/2412.10447v1). The model in MuJoCo Menagerie has a base of 60 kg |
+
+400 N is what tires with a friction of 0.9 can pass on to the floor under 46 kg, which is the base with its arm in the paper. Each finger presses with 20 N. A piece of track weighs less than 0.1 kg.
+
+- **The ends of the 2F-85 move 13.4 mm away from the hand while it closes.** We measured this in the model, the manual gives no number. `Drive` lifts the arm by as much, so the fingertips stay at their height.
+- **Softer wrists.** With the stiffness that we had before, the torque of the last three joints of the Panda jumped between both limits. It is 500 Nm/rad now, and 250 Nm/rad for the Gen3.
+- **The controller of an arm holds up its weight.** The model does this for nothing, so the code adds the weight again when it compares torques with the limits.
+
 ## Habits
 
 Luck alone never won more than 8 % on any board, because the draw asks for that. But at first a player with a fixed habit did much better: "car 1 as far ahead of car 3 as it gets" solved 8 boards of 10. So `env/habits.py` lists 26 things that one can count on a layout, and 98 sums of the three ways. A habit takes the layouts with the least or the most of one thing, and among these the ones with the least or the most of another. That makes 8003 habits. We counted how often each one wins, put the best one on the list of habits that no board may give in to, drew new boards, and counted again, until 22 were on the list.
@@ -48,6 +71,9 @@ Not tried: pieces that lie as badly as the rules still allow, to slow down one c
 
 ## Failed, and why
 
+- **The arm of the TidyBot shook the track loose.** Its targets jumped every 20 ms, and the Gen3 is light enough to follow each jump. A straight piece hung level at first and 32 degrees askew after one way across the board, so 3 pieces of 20 missed their cell. Now every target runs to its new value within about 30 ms, as in the controller of a real arm, for all three robots. On the same way, the piece turns by 2.7 degrees. It still turns by about 0.2 degrees in each second, also in a hand that stands still, because the contacts of the simulation are soft.
+- **Joints were asked for too much speed.** Near its own foot, joint 7 of the Gen3 would have needed twice its limit, came late, and the piece landed beside its cell. Now the hand goes slower wherever a joint comes near its limit.
+- **Level 1-15 was our first choice** for a level of the game, and it has no plan that loses. See above.
 - A piece that went back into the tray landed 12 mm beside its place. Close to its own foot the arm needs longer to catch up, and the skill corrected the hand while the piece was still swinging. It now waits until the piece stands still.
 - A car that bounced off the train for more than 0.1 s and met it again was counted twice, and even the engine could count as a car. Gemini found this in the code. In no round that we looked at did a car bounce that far.
 - The camera above could not point at the table, the board, the ponds, or the engine, only at things that move. Gemini found this too.
@@ -62,11 +88,13 @@ Not tried: pieces that lie as badly as the rules still allow, to slow down one c
 
 ## The tables
 
-The Mac got the task as a package without git, so its tables named no commit: the column `commit` said `no-git`. We put `ada1e99` there, the commit that the package was made from, and changed nothing else. The column `code` is the fingerprint that the Mac worked out itself, `d992ab9643`. It covers `env/`, `policies/`, and the rules in `task.json`. Later commits changed the pictures, one test, and the pages, and not the fingerprint.
+**Earlier tables.** An earlier version of this task, with the Panda alone, without level 1-13A, and with a hand that looked at the true pose, played 400 rounds on seeds 300 to 379. They are in the history of this repository at commit `6cef686`, with the fingerprint `d992ab9643`, and nobody should compare them with the ones of today. That version won 80 of 80 with the winning plan and lost 80 of 80 with the losing one. We have not deleted that commit.
+
+TODO: the tables of today.
 
 ## Pictures and videos
 
-The Mac drew the four pictures with commit `ada1e99`, and the two videos later with `d5fb9d6`. In between, we turned the alarm clock around and moved it by 15 cm, so the pictures show its back and the videos its face. Nothing else in the room changed. The films had 26 and 17 MB, and GitHub plays a video in the browser only below 10 MB. So the published ones are smaller copies of 9.5 and 9.6 MB, made on the same Mac, with the same length and the same number of pixels.
+TODO
 
 ## Open
 

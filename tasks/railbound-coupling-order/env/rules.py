@@ -6,25 +6,26 @@ Nothing here knows about a robot, a scene, or a simulator. RULES.md says where e
 # name: (number in the game, number here, unit, where it comes from)
 NUMBERS = {
     "cars": ("1 to 4", 3, "numbered cars", "source for the range, own choice for 3: see RULES.md"),
-    "pieces": ("a number for each level", 12, "pieces of track on the board", "source for the limit, own choice for 12: see RULES.md"),
+    "pieces": ("a number for each level, 14 in 1-13A", 12, "pieces of track on the board", "14 on the board of 1-13A, as there. Own choice for 12 on the others: see RULES.md"),
     "car_speed": ("one cell per tick", 0.10, "m/s", "own choice. All cars start together and run equally fast, as in the game"),
     "longest_round": (None, 240.0, "s", "own choice: it only stops a round that never ends"),
 }
 # rules that can be switched off for the second check, each with one line on what it does
 RULES = {
     "coupling_order": "the cars have to reach the engine in the order of their numbers. Off: any order will do",
-    "piece_limit": "no more than 12 pieces of track may lie on the board when the cars start. Off: as many as the tray holds",
+    "piece_limit": "no more than 12 pieces of track, or 14 on the board of level 1-13A, may lie on the board when the cars start. Off: as many as the tray holds",
     "hands_off": "the robot may not touch or push a car at any time, also not with a thing in its hand, nor touch a piece of track once the cars run. Off: it may",
 }
 
 
 class Game:
-    def __init__(self, off=()):
+    def __init__(self, off=(), pieces=None):
         unknown = set(off) - set(RULES)
         if unknown:
             raise ValueError(f"no such rule: {', '.join(sorted(unknown))}")
         self.off = set(off)
         self.number = {name: here for name, (_, here, _, _) in NUMBERS.items()}
+        self.number["pieces"] = pieces or self.number["pieces"]  # the board says how many
         self._ms = 0
         self.seconds = 0.0
         self.over = self.completed = self.timed_out = self.running = False

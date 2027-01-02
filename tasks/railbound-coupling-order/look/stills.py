@@ -1,6 +1,6 @@
 """Draws the four pictures that show the task, from a recorded round.
 
-    python look/stills.py recordings/win-300.npz --out downloads/stills
+    python look/stills.py recordings/win-113.npz --out downloads/stills
 
 1_scene.jpg, 2_close.jpg, 3_work.jpg, and 4_eyes.jpg, where the camera above the board is on the left and the one beside the hand on the right.
 Each one stays below 600 KB. --only draws some of them, and --size draws all of them smaller. --tone chooses another tone curve.

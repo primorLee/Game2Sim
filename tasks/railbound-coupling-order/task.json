@@ -1,7 +1,7 @@
 {
   "id": "railbound-coupling-order",
   "game": "Railbound",
-  "part": "one board on which three numbered cars have to reach the engine in order, with straight pieces, curves, and switches",
+  "part": "level 1-13A, and boards after its rules, on which three numbered cars have to reach the engine in order, with straight pieces, curves, and switches",
   "ability": "Thinking ahead",
   "robot": {
     "base": "fixed",
@@ -11,6 +11,7 @@
   "simulator": "MuJoCo 4.2.0",
   "trial": "env.trial:run",
   "seeds": [
+    113,
     300,
     301,
     302,
@@ -25,8 +26,7 @@
     311,
     312,
     313,
-    314,
-    315
+    314
   ],
   "plans": {
     "win": "win",

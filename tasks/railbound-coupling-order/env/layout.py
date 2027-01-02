@@ -11,7 +11,7 @@ from itertools import count
 from pathlib import Path
 
 from env.habits import look, loses
-from env.track import CELLS, COLUMNS, PIECES, ROWS, TooMany, after, as_layout, count_of, far_from, order_of, search, spacing, ways
+from env.track import CELLS, COLUMNS, PIECES, ROWS, TooMany, after, as_layout, count_of, far_from, order_of, search, search_level, spacing, ways
 
 VERSION = 3
 DRAWS = Path(__file__).resolve().parent / "draws.json"
@@ -32,13 +32,17 @@ SPEED = 0.10  # m/s of a car
 GAP = 0.90  # cells from the middle of one car to the next that a plan asks for. Two cars touch at CAR_LONG
 STATION = 0.300  # the length of the track in the station
 ENGINE_FRONT = 0.275  # where the rear of the engine stands, from the edge of the board
-TRAY = [(0.193 + 0.092 * i, 0.262 + 0.092 * j) for i in range(4) for j in range(4)]
+TRAY = [(0.193 + 0.092 * i, 0.247 + 0.092 * j) for i in range(4) for j in range(4)]
 LEVER = (0.235, -0.330)  # the axis of the lever
 CARS, MOST = 3, 12  # MOST is the largest number of pieces that may lie on the board when the cars start
 STOCKS = [(s, len(TRAY) - s - l - r, l, r) for s in range(3, 10) for l in (1, 2) for r in (1, 2)]  # straight, curve, left, right
 MASK = 2**64 - 1
 WRONG = {(0, 2, 1): 1, (1, 0, 2): 1, (1, 2, 0): 1, (2, 0, 1): 1}  # how often the smallest track brings the cars in each wrong order, of 4 seeds. For 3, 2, 1 hardly any board passes the tests
 ORDERS = 2**32  # a number that no draw of a puzzle reaches, for the dice that share out WRONG
+LEVELS = {  # boards of the game itself, by seed. RULES.md says where we read them. Row -1 is one row nearer to the robot than row 0
+    113: {"level": "1-13A", "rows": (-1, 5), "exit_row": -1, "starts": [(0, 3, 0), (4, 3, 2), (0, -1, 0)], "rocks": [], "fixed": [(4, -1, "straight", 0)], "most": 14,
+          "stock": {"straight": 5, "curve": 7, "left": 2, "right": 2}},  # the level gives 14 pieces of any shape. This tray holds what its solution needs, and two switches more
+}
 LUCK = 0.08  # the largest share of right layouts among all that connect every car
 
 
@@ -165,7 +169,13 @@ def known():
 
 def layout_of(seed):
     """Everything that the seed chooses, as plain numbers."""
-    _, puzzle = first_good(seed, known().get(str(seed), 0))
+    if seed in LEVELS:
+        puzzle = {**LEVELS[seed], "stock": dict(LEVELS[seed]["stock"])}
+        rows = [found[:1] + found[1] for found in layouts_for(puzzle)]
+        puzzle.update(right=round(lucky(rows) * len(rows)), connected=len(rows))
+    else:
+        _, puzzle = first_good(seed, known().get(str(seed), 0))
+        puzzle.update(level=None, rows=(0, ROWS), fixed=[], most=MOST)
     rng = random.Random(f"railbound-coupling-order {VERSION} tray {seed}")
     kinds = [piece for piece in PIECES for _ in range(puzzle["stock"][piece])]
     rng.shuffle(kinds)
@@ -175,10 +185,24 @@ def layout_of(seed):
     return puzzle
 
 
+def whole(plan, layout):
+    """A layout together with the track that lies on the board from the start."""
+    return {**layout, **{(column, row): (piece, turn) for column, row, piece, turn in plan["fixed"]}}
+
+
+def ways_of(plan, layout):
+    """The length of the way of each car on this layout, or None."""
+    return ways(whole(plan, layout), plan["starts"], plan["exit_row"])
+
+
 def layouts_for(plan):
     """Every layout that connects all cars with the pieces in the tray, as (pieces, ways, flow)."""
     stock = [plan["stock"][piece] for piece in PIECES]
-    return [found for found in search(plan["starts"], plan["exit_row"], plan["rocks"], MOST, 10**7) if all(a <= b for a, b in zip(count_of(found[2]), stock))]
+    if plan["level"]:
+        every = search_level(plan["starts"], plan["exit_row"], whole(plan, {}), plan["rows"], plan["most"])
+    else:
+        every = search(plan["starts"], plan["exit_row"], plan["rocks"], MOST, 10**7)
+    return [found for found in every if all(a <= b for a, b in zip(count_of(found[2]), stock))]
 
 
 def solve(plan, in_order):
@@ -193,15 +217,19 @@ def faults(plan):
     rows = [(n, *far) for n, far, _ in found]
     if sum(plan["stock"].values()) != len(TRAY):
         out.append("the tray is not full")
-    if not honest(rows):
+    if plan["level"]:  # its shortest tracks come in two orders, and both are wrong. The fixed habits are about the boards that we draw ourselves
+        fewest = min(row[0] for row in rows)
+        if any(right_order(row[1:], CAR_LONG) for row in rows if row[0] == fewest):
+            out.append("the shortest track is right")
+    elif not honest(rows):
         out.append("the shortest track is not clearly wrong, or there is no longer one that is right")
     if not few(rows):
         out.append("luck goes too far")
-    if not hard(rows, [look(flow, far, n, plan["starts"], plan["exit_row"]) for n, far, flow in found], order_of(min(rows)[1:])):
+    if not plan["level"] and not hard(rows, [look(flow, far, n, plan["starts"], plan["exit_row"]) for n, far, flow in found], order_of(min(rows)[1:])):
         out.append("a fixed habit wins that should lose")
     for in_order in (True, False):
         layout = solve(plan, in_order)
-        far = ways(layout, plan["starts"], plan["exit_row"])
+        far = ways_of(plan, layout)
         if right_order(far, GAP) != in_order or spacing(far) < GAP:
             out.append("the search and the track disagree")
     return out

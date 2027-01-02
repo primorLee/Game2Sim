@@ -7,8 +7,13 @@ from collections import defaultdict
 from importlib.util import find_spec
 from pathlib import Path
 
+try:
+    from env import arms
+except ImportError:
+    arms = None
+
 HERE = Path(__file__).resolve().parent.parent
-READY = find_spec("mujoco") and find_spec("PIL") and all((HERE / "downloads" / name).is_dir() for name in ("franka_emika_panda", "props", "surfaces"))
+READY = find_spec("mujoco") and find_spec("PIL") and all((HERE / "downloads" / name).is_dir() for name in ("props", "surfaces")) and arms and arms.downloaded(arms.this_robot())
 
 
 @unittest.skipUnless(READY, "needs MuJoCo, Pillow, the robot, and the files from look/get_assets.py")

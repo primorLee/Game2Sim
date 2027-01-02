@@ -6,7 +6,7 @@ The plans take the places of the cars, the pieces and the pond from the true sta
 import math
 
 from env import layout as lay
-from env.track import order_of, ways
+from env.track import order_of
 
 
 def build(level, layout):
@@ -52,7 +52,7 @@ def swap_cars(level):
     layout = lay.solve(plan, in_order=False)
     yield from build(level, layout)
     places = [lay.start_at(start) for start in plan["starts"]]
-    wanted = order_of(ways(layout, plan["starts"], plan["exit_row"]))  # wanted[k] is the place where car k + 1 belongs
+    wanted = order_of(lay.ways_of(plan, layout))  # wanted[k] is the place where car k + 1 belongs
     at = {k: k for k in range(lay.CARS)}  # car: place
     while any(at[k] != wanted[k] for k in at):
         free = set(range(lay.CARS)) - {p for p in at.values() if p is not None}

@@ -1,4 +1,4 @@
-"""What somebody who watches the two films can see. Draws nothing: it works out where the camera sees the things of the recorded rounds of seed 300.
+"""What somebody who watches the two films can see. Draws nothing: it works out where the camera sees the things of the recorded rounds of seed 113.
 
 At every stop, and every quarter of a second from the start of the cars on, the engine and the numbers on all three cars have to be in the picture, under no box
 that is painted over it, and with nothing in front of them. While the robot builds, this holds for the board, the tray, and the hand. Needs MuJoCo, the robot, and the recordings.
@@ -15,12 +15,12 @@ try:
     import numpy as np
 
     import film as video
-    from env import scene
+    from env import arms, scene
     from env.recording import load
 
     HERE = Path(__file__).resolve().parent.parent
-    ROUNDS = {plan: next((path for path in (HERE / "results" / "rounds" / f"{plan}-300.npz", HERE / "recordings" / f"{plan}-300.npz") if path.is_file()), None) for plan in ("win", "lose")}
-    READY = scene.ROBOT.is_file() and all(ROUNDS.values())
+    ROUNDS = {plan: next((path for path in (HERE / "results" / "rounds" / f"{plan}-113.npz", HERE / "recordings" / f"{plan}-113.npz") if path.is_file()), None) for plan in ("win", "lose")}
+    READY = arms.downloaded(arms.this_robot()) and all(ROUNDS.values())
 except ImportError:
     READY = False
 
@@ -32,10 +32,10 @@ def corners(middle, half, turned=None):
     return np.add(middle, at if turned is None else at @ np.reshape(turned, (3, 3)).T)
 
 
-@unittest.skipUnless(READY, "needs MuJoCo, the robot, and recordings of seed 300")
+@unittest.skipUnless(READY, "needs MuJoCo, the robot, and recordings of seed 113")
 class Sight(unittest.TestCase):
     def setUp(self):
-        self.plan = lay.layout_of(300)
+        self.plan = lay.layout_of(113)
         self.model = scene.build(self.plan).compile()
         self.data = mujoco.MjData(self.model)
         self.assertEqual(self.model.vis.global_.fovy, video.FIELD)
@@ -43,7 +43,8 @@ class Sight(unittest.TestCase):
         self.board, self.tray = box(*scene.BOARD, 0, lay.TOP + 0.02), box(*scene.TRAY, 0, lay.TOP + 0.02)
         engine = self.model.geom("engine").id
         self.engine = corners(self.model.geom_pos[engine], self.model.geom_size[engine])
-        self.hand = [g for g in range(self.model.ngeom) if self.model.body(self.model.geom_bodyid[g]).name in ("robot/hand", "robot/left_finger", "robot/right_finger")]
+        drive = arms.Drive(arms.this_robot(), self.model)
+        self.hand = [g for g in range(self.model.ngeom) if self.model.geom_bodyid[g] in {drive.wrist, *drive.fingers}]
 
     def film(self, plan):
         film = load(ROUNDS[plan])

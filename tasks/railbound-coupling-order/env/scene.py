@@ -1,63 +1,32 @@
-"""Builds the MuJoCo model of the table: a board with cells, loose pieces of track, three cars with motors, a lever, and a Franka Emika Panda."""
+"""Builds the MuJoCo model of the table: a board with cells, loose pieces of track, three cars with motors, a lever, and the robot of env/arms.py."""
 
 import math
-from pathlib import Path
 
 import mujoco
 
+from env import arms
 from env import layout as lay
 from env.shape import rails
 
-ROBOT = Path(__file__).resolve().parent.parent / "downloads" / "franka_emika_panda" / "panda.xml"
 STEP_S = 0.002
-GRIP_FORCE = 40.0  # N on both fingers together. The data sheet of the hand allows 70 N for as long as one likes
-GRIP_STIFF = 6000.0
+GRIP_FORCE = 40.0  # N of both fingers together. The Panda may press with 70 N for as long as it likes, and the 2F-85 with up to 235 N
 PIECE_MASS, CAR_MASS = 0.030, 0.056  # kg. Four balls of steel add 4 g to a car
 BALL_R = 0.0032
 ROLLERS = ((0.015, 0.0036), (0.015, -0.0036), (-0.015, 0.0036), (-0.015, -0.0036))  # where the balls sit under a car
 PULL, EAGER = 0.15, 3.0  # N, the most a car pulls, and N per m/s, how hard its motor corrects its speed
-BOARD = (0.215, 0.675, -0.625, 0.175)  # the edges of the board on the table
-TRAY = (0.140, 0.525, 0.206, 0.594)
+BOARD = (0.215, 0.755, -0.625, 0.175)  # the edges of the board on the table
+TRAY = (0.140, 0.525, 0.191, 0.579)
 BEAD = (0.001, 0.0038)  # half the width and half the height of the strips between the cells. They end 0.4 mm below the track, so that a car rolls over the gap
 LEVER_UP, LEVER_LONG, LEVER_ON, LEVER_END = 0.030, 0.085, math.radians(28), math.radians(36)  # the axis, the handle, and where it switches and stops
 ENGINE = (0.040, 0.0115, 0.014)
+FLOOR, TABLE = -0.40, (0.12, 1.00, -0.95, 0.96, 0.03)  # a low table, as children play trains on. The edges of its top, and how thick it is
+STAND = {"panda": (0.0, 0.0, 0.08), "ur5e": (0.0, 0.0, 0.08), "gen3": (0.0, 0.03, 0.08), "tidybot": (0.03, 0.03, 0.0)}  # where the foot of each arm is, or where the wheels park: with the front of the base below the table
+AWAY = (-0.85, 0.30, -0.35)  # where a robot on wheels starts: x, y, and its heading. Its front is 0.7 m from the table
 BOX, BALL, ROD = mujoco.mjtGeom.mjGEOM_BOX, mujoco.mjtGeom.mjGEOM_SPHERE, mujoco.mjtGeom.mjGEOM_CYLINDER
 WOOD, DARK, BRASS = (0.72, 0.54, 0.33, 1), (0.36, 0.25, 0.15, 1), (0.80, 0.62, 0.28, 1)
 PAINT = {1: (0.70, 0.13, 0.10, 1), 2: (0.12, 0.30, 0.55, 1), 3: (0.85, 0.62, 0.10, 1)}
 # who touches whom: rails are only for bogies and for the robot, so that the wheels of a car never catch on them
-RAILS, BOGIES, HAND = {"contype": 2, "conaffinity": 0}, {"contype": 0, "conaffinity": 2}, {"contype": 1, "conaffinity": 3}
-
-
-def robot_spec(seen):
-    """The Panda. A trial needs only its contact shapes, so the 33 MB that are only seen are left out unless somebody looks."""
-    robot = mujoco.MjSpec.from_file(str(ROBOT))
-    for geom in list(robot.geoms):
-        if not seen and geom.classname.name == "visual":
-            robot.delete(geom)
-            continue
-        if geom.classname.name != "visual":
-            geom.contype, geom.conaffinity = HAND["contype"], HAND["conaffinity"]
-        if geom.type == BOX:  # the pads of the fingers
-            geom.friction, geom.solref, geom.priority = [1.2, 0.01, 0.0005], [0.004, 1], 1
-    if not seen:
-        used = {geom.meshname for geom in robot.geoms if geom.meshname}
-        for mesh in list(robot.meshes):
-            if mesh.name not in used:
-                robot.delete(mesh)
-    for light in list(robot.lights):
-        robot.delete(light)
-    for body in robot.bodies:  # the controller of the real arm holds up its weight too
-        if body.name != "world":
-            body.gravcomp = 1.0
-    grip = robot.actuator("actuator8")  # the model closes the hand with about 1 N on a thin thing, and the real hand with up to 70 N
-    grip.gainprm[0], grip.biasprm[1], grip.biasprm[2] = GRIP_STIFF * 0.04 / 255, -GRIP_STIFF, -60.0
-    grip.forcerange = [-GRIP_FORCE, GRIP_FORCE]
-    hand = robot.body("hand")
-    hand.add_geom(name="wrist camera", type=BOX, pos=[0.058, 0, 0.030], size=[0.012, 0.045, 0.012], mass=0.07, rgba=[0.2, 0.2, 0.22, 1])
-    hand.add_camera(name="wrist", pos=[0.058, 0, 0.044], xyaxes=[0, -1, 0, -1, 0, 0], fovy=58)
-    for key in list(robot.keys):
-        robot.delete(key)
-    return robot
+RAILS, BOGIES, HAND = {"contype": 2, "conaffinity": 0}, {"contype": 0, "conaffinity": 2}, (1, 3)
 
 
 def quat(angle):
@@ -90,15 +59,18 @@ def build(plan, seen=False):
         middle, half = [(a + b) / 2 for a, b in zip(low, high)], [(b - a) / 2 for a, b in zip(low, high)]
         return body.add_geom(name=name, type=BOX, pos=middle, size=half, rgba=rgba, **more)
 
-    box("table", (-0.35, -0.95, -0.04), (1.00, 0.80, 0.0), (0.45, 0.31, 0.19, 1))
+    a, b, c, d, thick = TABLE
+    box("table", (a, c, -thick), (b, d, 0.0), (0.45, 0.31, 0.19, 1))
+    for k, (x, y) in enumerate((x, y) for x in (a + 0.07, b - 0.07) for y in (c + 0.07, d - 0.07)):
+        box(f"table leg {k}", (x - 0.032, y - 0.032, FLOOR), (x + 0.032, y + 0.032, -thick), (0.45, 0.31, 0.19, 1))
     box("board", (BOARD[0], BOARD[2], 0), (BOARD[1], BOARD[3], lay.BED), DARK, friction=[0.5, 0.005, 0.0001])
     box("tray", (TRAY[0], TRAY[2], 0), (TRAY[1], TRAY[3], lay.BED), DARK, friction=[0.5, 0.005, 0.0001])
     (x0, y0), p = lay.CORNER, lay.PITCH
-    wide, long = lay.ROWS * p, lay.COLUMNS * p
-    for k in range(lay.ROWS + 1):
+    long, rows = lay.COLUMNS * p, range(*plan["rows"])
+    for k in range(rows.start, rows.stop + 1):
         box(f"strip row {k}", (x0 + k * p - BEAD[0], y0 - long - BEAD[0], lay.BED), (x0 + k * p + BEAD[0], y0 + BEAD[0], lay.BED + 2 * BEAD[1]), DARK)
     for k in range(lay.COLUMNS + 1):
-        for r in range(lay.ROWS):
+        for r in rows:
             box(f"strip column {k} {r}", (x0 + r * p + BEAD[0], y0 - k * p - BEAD[0], lay.BED), (x0 + (r + 1) * p - BEAD[0], y0 - k * p + BEAD[0], lay.BED + 2 * BEAD[1]), DARK)
 
     # what is fixed: a pond or a grove, the track below each car, and the station
@@ -110,6 +82,8 @@ def build(plan, seen=False):
         add_track(world, "straight", f"start {k}", x, y, lay.BED, turn)
         back = lay.TILE[0] - 0.003
         world.add_geom(name=f"buffer {k}", type=BOX, pos=[x - back * math.cos(turn), y - back * math.sin(turn), lay.TOP + 0.007], quat=quat(turn), size=[0.002, 0.010, 0.007], rgba=(0.55, 0.12, 0.10, 1))
+    for column, row, piece, turn in plan["fixed"]:
+        add_track(world, piece, f"fixed {column} {row}", *lay.cell_at(column, row), lay.BED, lay.heading_of(turn))
     row_x, edge = lay.cell_at(0, plan["exit_row"])[0], y0 - long
     begin, end = edge - 0.002, edge - lay.ENGINE_FRONT - 2 * ENGINE[0] - 0.012
     box("station", (row_x - 0.038, end, lay.BED), (row_x + 0.038, begin, lay.TOP), WOOD)
@@ -156,5 +130,5 @@ def build(plan, seen=False):
     spec.add_exclude(bodyname1="world", bodyname2="lever")
 
     world.add_camera(name="above", pos=[0.44, -0.06, 1.35], xyaxes=[0, -1, 0, 1, 0, 0], fovy=46)  # under the ceiling. It looks straight down, as the player does
-    spec.attach(robot_spec(seen), prefix="robot/", frame=world.add_frame())
+    spec.attach(arms.robot_spec(arms.this_robot(), seen, grip=GRIP_FORCE, contact=HAND, stand=STAND[arms.this_robot().name], floor=FLOOR), prefix="robot/", frame=world.add_frame())
     return spec

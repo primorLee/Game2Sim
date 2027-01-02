@@ -42,7 +42,7 @@ def write(path, rows):
 
 def main():
     asked = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    asked.add_argument("--seeds", default="300-379", help="the first and the last one")
+    asked.add_argument("--seeds", default="113,300-378", help="single seeds, and the first and the last one of a row")
     asked.add_argument("--only", nargs="+", choices=CONDITIONS, default=list(CONDITIONS))
     asked.add_argument("--part", default="1/1")
     asked.add_argument("--merge", action="store_true")
@@ -62,10 +62,11 @@ def main():
 
     version = {"commit": trials.commit_of(HERE) or "no-git", "code": trials.code_of(HERE, trials.load_task(HERE))}
     version["commit"] += "-changed" if trials.not_committed(HERE) else ""
-    (first, _, last), (share, _, shares) = asked.seeds.partition("-"), asked.part.partition("/")
+    spans = [[int(seed) for seed in span.split("-")] for span in asked.seeds.split(",")]
+    seeds, (share, _, shares) = [seed for span in spans for seed in range(span[0], span[-1] + 1)], asked.part.partition("/")
     table = whole if shares == "1" else RESULTS / f"trials.part-extra-{share}-of-{shares}.csv"
     there = {(row["condition"], row["seed"]) for path in (whole, table) for row in read(path) if row["code"] == version["code"]}
-    jobs = [(name, seed) for seed in range(int(first), int(last or first) + 1) for name in CONDITIONS if name in asked.only]
+    jobs = [(name, seed) for seed in seeds for name in CONDITIONS if name in asked.only]
     for name, seed in jobs[int(share) - 1 :: int(shares)]:
         if (name, str(seed)) in there:
             continue

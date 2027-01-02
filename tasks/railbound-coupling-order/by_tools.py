@@ -41,7 +41,7 @@ def play(level):
         x, y, _, angle = level.pose_of(f"piece {number}")
         place = session.point("above", *pixel(session, (x, y, lay.TOP)))
         quarter_turns = round((lay.heading_of(turn) - angle) / (math.pi / 2)) % (2 if kind == "straight" else 4)
-        do("lay", x=place[0], y=place[1], column=column, row=row, quarter_turns=quarter_turns)
+        do("lay", x=place[0], y=place[1], column=column, row=row - level.plan["rows"][0], quarter_turns=quarter_turns)
     do("pull_lever")
     while not game.over:
         session.wait(1)

@@ -7,7 +7,7 @@ from unittest import mock
 
 from env import layout as lay
 from env.rules import Game
-from env.track import order_of, ways
+from env.track import order_of
 
 SEEDS = (0, 1, 2, 3, 300, 301, 302, 303)
 
@@ -28,11 +28,11 @@ def played(seed, in_order):
         now += 2.0
         laid[cell] = piece, turn
         happen(now, "piece_laid", piece=piece, cell=list(cell), turn=turn)
-        for car, far in enumerate(ways(laid, plan["starts"], plan["exit_row"]), 1):
+        for car, far in enumerate(lay.ways_of(plan, laid), 1):
             if far is not None and car not in linked:
                 linked.add(car)
                 happen(now, "car_linked", car=car)
-    far = ways(layout, plan["starts"], plan["exit_row"])
+    far = lay.ways_of(plan, layout)
     go = now + 3.0
     happen(go, "dispatched")
     for k in order_of(far):
@@ -68,7 +68,7 @@ class Explained(unittest.TestCase):
 
         for seed in SEEDS:
             plan, layout, _ = played(seed, True)
-            for start, far in zip(plan["starts"], ways(layout, plan["starts"], plan["exit_row"])):
+            for start, far in zip(plan["starts"], lay.ways_of(plan, layout)):
                 line = film.line_of(layout, start, plan["exit_row"])
                 steps = [math.dist(a, b) for a, b in zip(line, line[1:])]
                 self.assertAlmostEqual(sum(steps) / lay.PITCH, far, delta=0.03)
@@ -124,7 +124,9 @@ class Explained(unittest.TestCase):
             goals, score = (past[-1]["sub_goals"], past[-1]["score"]) if past else (0, 0)
             self.assertIn(f"score {score}    sub-goals {goals}/8", lines[0])
             linked = {e["car"] for e in past if e["event"] == "car_linked"}
-            self.assertEqual({k for k in (1, 2, 3) if "not linked" not in lines[1 + k]}, linked)
+            ways = [next(line for line in lines if line.startswith(f"car {k}  ")) for k in (1, 2, 3)]
+            self.assertEqual({k for k, line in enumerate(ways, 1) if "not linked" not in line}, linked)
+            self.assertIn(str(plan["most"] - len(film.track_at(record, shown))), lines)  # the pieces that are left, as the game shows them
         self.assertIn("sub-goals 8/8", rows[-1][2][0])
 
 

@@ -10,12 +10,12 @@ try:
     import mujoco  # noqa: F401
     import numpy as np
 
-    from env import scene
+    from env import arms, scene
     from env.robot import grasp_for
     from env.world import World
     from policies import plans
 
-    READY = scene.ROBOT.is_file()
+    READY = arms.downloaded(arms.this_robot())
 except ImportError:
     READY = False
 
@@ -38,7 +38,7 @@ class Level(unittest.TestCase):
     def test_the_hand_can_lay_every_piece_that_the_plans_need(self):
         """On every board, any piece of the right kind in the tray can be turned into the cell where a plan wants it, in one go."""
         quarter = math.pi / 2
-        for seed in range(300, 500):
+        for seed in (113, *range(300, 500)):
             plan = lay.layout_of(seed)
             for in_order in (True, False):
                 for cell, (kind, turn) in lay.solve(plan, in_order).items():
@@ -51,8 +51,14 @@ class Level(unittest.TestCase):
                             self.assertTrue(any(grasp_for((*house(x, y, angle), angle), (*house(*at, goal), goal), sides, 0.0) for goal in goals), (seed, kind, cell, turn))
 
     def test_the_arm_bumps_into_nothing(self):
-        """Through a whole winning round, no part of the robot but the two fingers touches anything, and the fingers touch only pieces and the lever."""
-        level = World(lay.layout_of(5), Game())
+        """Through a whole winning round, no part of the robot but its two fingers touches anything, and the fingers touch only pieces and the lever."""
+        for seed in (5, 113):
+            with self.subTest(seed=seed):
+                self.a_round_touches_nothing_else(seed)
+
+    def a_round_touches_nothing_else(self, seed):
+        plan = lay.layout_of(seed)
+        level = World(plan, Game(pieces=plan["most"]))
         moves, name = plans.win(level), lambda geom: level.model.body(level.model.geom_bodyid[geom]).name
         pairs = set()
         while not level.game.over:
@@ -60,10 +66,10 @@ class Level(unittest.TestCase):
             level.step()
             pairs |= {tuple(sorted(map(name, pair))) for pair, far in zip(level.data.contact.geom, level.data.contact.dist) if far < 0.0005}
         self.assertTrue(level.game.completed)
-        fingers = {"robot/left_finger", "robot/right_finger"}
+        fingers = {level.model.body(k).name for k in level.drive.fingers}
         for pair in pairs:
             ours, others = {part for part in pair if part.startswith("robot/")}, {part for part in pair if not part.startswith("robot/")}
-            if ours:
+            if others and ours:
                 self.assertLessEqual(ours, fingers, pair)
                 self.assertTrue(all(part == "lever" or part.startswith("piece ") for part in others), pair)
 

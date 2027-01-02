@@ -19,7 +19,7 @@ import numpy as np
 from env import layout as lay
 from env.robot import CONTROL_S
 from env.rules import NUMBERS, Game
-from env.track import COLUMNS, ROWS
+from env.track import COLUMNS
 from env.world import World
 
 WIDE, HIGH = 1280, 720
@@ -34,13 +34,15 @@ TOOLS = {
 }
 
 
-def briefing():
+def briefing(plan):
+    low, high = plan["rows"]
     return "\n".join([
         f"A model railway has {NUMBERS['cars'][1]} cars with numbers, and an engine that waits in the station. Lay track so that every car reaches the engine, in the order of the numbers: car 1 first, then car 2, then car 3.",
         "All cars start at the same moment when the lever is pulled, and run equally fast. So the order depends on how long the way of each car is. A straight piece is 80 mm long, and a curve 63 mm.",
         "A car stands on a fixed straight piece and leaves it on the side away from the red buffer.",
-        f"The board has {COLUMNS} columns and {ROWS} rows of cells. Column 0 is the farthest from the station, and row 0 the nearest to the robot. Ponds and the cells of the cars are taken.",
-        f"The tray holds straight pieces, curves, and switches. In a switch, a curve joins a straight piece, and cars may come from both. No more than {NUMBERS['pieces'][1]} pieces may lie on the board, each of them in a cell.",
+        f"The board has {COLUMNS} columns and {high - low} rows of cells. Column 0 is the farthest from the station, and row 0 the nearest to the robot. Ponds and the cells of the cars are taken"
+        + (". So are the cells where dark track lies from the start. That track stays, and does not count." if plan["fixed"] else "."),
+        f"The tray holds straight pieces, curves, and switches. In a switch, a curve joins a straight piece, and cars may come from both. No more than {plan['most']} pieces may lie on the board, each of them in a cell.",
         "The round is lost when a car arrives out of order, when two cars run into each other, when a car leaves the track or stops, or when the robot touches or pushes a car, or a piece of track while the cars run.",
         f"You have {NUMBERS['longest_round'][1]:.0f} s. Time stands still while you think.",
     ])
@@ -49,9 +51,12 @@ def briefing():
 class Session:
     def __init__(self, seed=None, rules_off=(), level=None):
         """Starts a level of its own, or takes the running level that run() hands to a policy."""
-        self.level = level or World(lay.layout_of(seed), Game(rules_off))
+        if level is None:
+            plan = lay.layout_of(seed)
+            level = World(plan, Game(rules_off, plan["most"]))
+        self.level = level
         self.game, self.task, self.said, self._view = self.level.game, None, "ready", None
-        self.briefing = briefing()
+        self.briefing = briefing(self.level.plan)
 
     def look(self, pictures=True):
         out = {"seconds_left": math.ceil(self.game.number["longest_round"] - self.game.seconds), "over": self.game.over, "completed": self.game.completed,
@@ -105,10 +110,12 @@ class Session:
             square = round(angle / (math.pi / 2)) * math.pi / 2
             if tool == "lay":
                 column, row = int(words["column"]), int(words["row"])
-                if not (0 <= column < COLUMNS and 0 <= row < ROWS):
-                    return f"refused: there are columns 0 to {COLUMNS - 1} and rows 0 to {ROWS - 1}"
+                low, high = self.level.plan["rows"]
+                row += low  # row 0 is the one nearest to the robot, on every board
+                if not (0 <= column < COLUMNS and low <= row < high):
+                    return f"refused: there are columns 0 to {COLUMNS - 1} and rows 0 to {high - low - 1}"
                 goal, to = square + int(words["quarter_turns"]) % 4 * math.pi / 2, lay.cell_at(column, row)
-                taken = {tuple(start[:2]) for start in self.level.plan["starts"]} | {tuple(rock) for rock in self.level.plan["rocks"]}
+                taken = {tuple(start[:2]) for start in self.level.plan["starts"]} | {tuple(rock) for rock in self.level.plan["rocks"]} | {tuple(track[:2]) for track in self.level.plan["fixed"]}
                 if (column, row) in taken or any(k != number and math.dist(self.level.pose_of(f"piece {k}")[:2], to) < 0.06 for k in self.level.pieces):
                     return "refused: this cell is taken"
             else:

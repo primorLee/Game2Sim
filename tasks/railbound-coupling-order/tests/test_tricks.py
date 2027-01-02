@@ -14,12 +14,13 @@ from env.track import after, joins, order_of, ways
 try:
     import mujoco
 
-    from env import scene
+    from env import arms, scene
     from env.detect import Held
-    from env.robot import CLOSED
+    from env.arms import CLOSED
+    from env.robot import WIDE
     from env.world import World
 
-    READY = scene.ROBOT.is_file()
+    READY = arms.downloaded(arms.this_robot())
 except ImportError:
     READY = False
 
@@ -210,7 +211,7 @@ class Hands(Board):
                 angle = begin + (end - begin) * i / 30
                 robot.place = robot.place * 0 + (x - high * math.sin(angle), y, scene.LEVER_UP + high * math.cos(angle))
                 yield
-        robot.fingers = 255.0
+        robot.fingers = WIDE
         yield from robot.wait(0.3)
 
     def test_the_hand_pushes_a_car_ahead(self):
@@ -246,7 +247,7 @@ class Hands(Board):
         """The arm taps the first car 8 times a second. With the old detector it did so 18 times, 0.26 s in all, and no event came."""
         for off, wanted in (((), "car_touched"), (("hands_off",), "wrong_coupling_order")):
             level = self.table(0, off=off)
-            first = order_of(ways(self.layout, level.plan["starts"], level.plan["exit_row"]))[0] + 1
+            first = order_of(lay.ways_of(level.plan, self.layout))[0] + 1
 
             def drum():
                 robot, roof = level.robot, lay.TOP + lay.CAR_UP + 2 * lay.CAR[2]
@@ -255,7 +256,7 @@ class Hands(Board):
                 yield from robot.move(lay.cell_at(0, level.plan["exit_row"])[0], lay.cell_at(4, 0)[1] - 0.02, lay.TOP + 0.066, 0.0, fast=1.0)
                 for k in range(1, 400):
                     x, y, *_ = level.pose_of(f"car {first}")
-                    robot.place[:] = x, y, roof + 0.0105 + 0.010 * math.sin(2 * math.pi * 8.0 * k * 0.02)
+                    robot.place[:] = x, y, roof + 0.009 + 0.035 * math.sin(2 * math.pi * 8.0 * k * 0.02)
                     yield
 
             old, seen, detect = Held(0.03, 0.10), [], level.detect

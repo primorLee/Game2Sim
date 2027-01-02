@@ -5,11 +5,12 @@ import math
 import mujoco
 import numpy as np
 
+from env import arms
 from env import layout as lay
 from env import scene
 from env.detect import Held, off_track, quarter
 from env.robot import CONTROL_S, Robot
-from env.track import COLUMNS, ROWS, ways
+from env.track import COLUMNS
 
 LOOK_S = 0.010  # the detectors look this often
 SEATED = 0.0025  # m, how far a piece may lie from the middle of its cell. The strips between the cells leave it 1 mm
@@ -27,9 +28,7 @@ class World:
         self.model = scene.build(plan).compile()
         self.data = mujoco.MjData(self.model)
         m = self.model
-        self.arm_q = [m.joint(f"robot/joint{i}").qposadr[0] for i in range(1, 8)]
-        self.finger_q = [m.joint(f"robot/finger_joint{i}").qposadr[0] for i in (1, 2)]
-        self.motors = [m.actuator(f"robot/actuator{i}").id for i in range(1, 9)]
+        self.drive = arms.Drive(arms.this_robot(), m, stand=scene.STAND[arms.this_robot().name], floor=scene.FLOOR)
         self.cars = list(range(1, lay.CARS + 1))
         self.pieces = list(range(len(plan["tray"])))
         names = [f"car {k}" for k in self.cars] + [f"piece {k}" for k in self.pieces]
@@ -50,10 +49,9 @@ class World:
             elif m.geom(g).name == "engine":
                 self.owner[g] = 0
         self.robot = Robot(self)
-        for at, value in zip(self.arm_q, self.robot.joints):
-            self.data.qpos[at] = value
-        self.data.qpos[self.finger_q] = 0.04
-        self.command(self.robot.joints, self.robot.fingers)
+        self.drive.reset(self.data, self.robot.place, self.robot.turn, self.robot.fingers)
+        if self.robot.away:
+            self.drive.set_base(self.data, *scene.AWAY)
         self.seated = {k: Held(0.10, 0.10) for k in self.pieces}
         self.cell_of = {}
         self.lever = Held(0.02, 0.0)
@@ -74,9 +72,6 @@ class World:
 
     # what the skills and the plans read
 
-    def command(self, joints, fingers):
-        self.data.ctrl[self.motors] = [*joints, fingers]
-
     def pose_of(self, name):
         """The true place of a piece or a car: x, y, z of its origin, and its heading."""
         at = self.q[name]
@@ -95,7 +90,7 @@ class World:
 
     def start(self):
         """The start as plain numbers, rounded to 1 mm."""
-        out = {key: self.plan[key] for key in ("exit_row", "starts", "rocks", "stock")}
+        out = {key: self.plan[key] for key in ("level", "rows", "exit_row", "starts", "rocks", "fixed", "stock", "most")}
         out["tray"] = [[kind, round(x, 3), round(y, 3), round(angle, 2)] for kind, x, y, angle in self.plan["tray"]]
         return out
 
@@ -229,7 +224,7 @@ class World:
             row, column = (x - lay.CORNER[0]) / lay.PITCH - 0.5, (lay.CORNER[1] - y) / lay.PITCH - 0.5
             cell = (round(column), round(row))
             turn = quarter(angle - lay.heading_of(0), SQUARE)
-            lies = (k not in held and 0 <= cell[0] < COLUMNS and 0 <= cell[1] < ROWS and turn is not None and abs(z - lay.BED) < 0.0012
+            lies = (k not in held and 0 <= cell[0] < COLUMNS and self.plan["rows"][0] <= cell[1] < self.plan["rows"][1] and turn is not None and abs(z - lay.BED) < 0.0012
                     and max(abs(row - cell[1]), abs(column - cell[0])) * lay.PITCH < SEATED)
             change = self.seated[k].step(dt, lies)
             if change == "began":
@@ -240,7 +235,7 @@ class World:
                 self.game.happen("piece_lifted", piece=self.plan["tray"][k][0], cell=list(cell))
         if self.cell_of != before:
             layout = {cell: (self.plan["tray"][k][0], turn) for k, (cell, turn) in self.cell_of.items()}
-            for car, length in enumerate(ways(layout, self.plan["starts"], self.plan["exit_row"]), 1):
+            for car, length in enumerate(lay.ways_of(self.plan, layout), 1):
                 if length is not None:
                     self.game.happen("car_linked", car=car)
 
