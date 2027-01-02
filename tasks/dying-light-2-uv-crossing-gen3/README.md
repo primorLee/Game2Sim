@@ -60,6 +60,8 @@ The separate capacity experiment asks whether a direct sprint can get home soone
 
 **Limits.** The route adapts the night rule of *Dying Light 2 Stay Human* to an original roof. Odometry and the marker map are ideal. Fixtures are rigid and cannot fracture. The skyline and lamp housings are scenery. UV uses a geometric disk independent of lamp brightness. The rolling contacts approximate Mecanum rollers. Tire compliance and individual roller impacts are omitted. We have no original-game run, independent hardware reproduction, learned high-level policy or real-robot test.
 
+[Seven-item self-check for all three robots](../dying-light-2-uv-crossing/results/self-check.md). The treads, hinges and moving panels carry loads. Lamp housings, painted markings and some rail detail have no separate collision geometry. Two independent models have yet to play this task. The experiment isolates one game decision in a custom round. See items 4, 5 and 6 for the remaining gaps.
+
 ## Work record
 
 @Diffire selected the route question and asked for a moving arm, physical resistance and a comparison across embodiments. An OpenAI Codex assistant implemented the simulator, controls, original visuals, tests and write-up, and ran the trials. The project owner requested 6.3 Astra. The client setting is self-reported, without an independently recorded build ID. The owner estimated about two human hours for the initial two tasks combined. Later revision time was not tracked. No project-team implementation assistance was used.

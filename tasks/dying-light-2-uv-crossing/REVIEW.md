@@ -44,7 +44,7 @@ In a separate [hand comparison](../dying-light-2-uv-crossing-gen3/HAND.md), the 
 
 ## Ten-question self-review
 
-This is an author-side check, with no independent recognition test. References to seconds use the [G1 win](results/media/win.mp4) unless specified. The reference pages are [immunity and UV](https://www.gamepressure.com/dying-light-2/immunity-how-does-it-work/z9f487) and [health after depletion](https://progameguides.com/dying-light-2/how-to-increase-and-manage-immunity-in-dying-light-2/). They document the mechanic, without establishing a mission match.
+This is an author-side check, with no independent recognition test. References to seconds use the [G1 win](results/media/win.mp4) unless specified. The reference pages are [immunity and UV](https://www.gamepressure.com/dying-light-2/immunity-how-does-it-work/z9f487) and [health after depletion](https://www.asoundeffect.com/dying-light-2-gameaudio/). They document the mechanic, without establishing a mission match.
 
 | Question | Answer | Observation or remaining gap |
 |---|---|---|

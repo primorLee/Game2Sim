@@ -2,13 +2,13 @@
 
 ## Rules
 
-The reference is the decision to spend limited time outside UV at night. [Gamepressure's immunity guide](https://www.gamepressure.com/dying-light-2/immunity-how-does-it-work/z9f487) describes the darkness timer, changes to its capacity and recovery in UV light. [Pro Game Guides](https://progameguides.com/dying-light-2/how-to-increase-and-manage-immunity-in-dying-light-2/) describes rapid health loss on depletion. Both are secondary sources. Neither specifies a fixed cap and refill rate for this course.
+The reference is the decision to spend limited time outside UV at night. [Gamepressure's immunity guide](https://www.gamepressure.com/dying-light-2/immunity-how-does-it-work/z9f487) describes the darkness timer, changes to its capacity and recovery in UV light. In [an interview with A Sound Effect](https://www.asoundeffect.com/dying-light-2-gameaudio/), Techland's sound team explains that health starts to drop at zero immunity. The time limits, refill rate and damage rate here are benchmark choices.
 
 | Mechanic | In the game | Here | Reason |
 |---|---|---|---|
 | Night exposure | Time outside UV drains a variable immunity reserve | Start full at 13.4 s. Subtract one second per second of darkness | A single charge is too short for this crossing at the tested speeds |
 | UV | Being in UV restores immunity | The horizontal projection of the floating base must be inside the marked disk, including the boundary. Restore 7 s per second up to 13.4 s | A lateral detour has a measurable travel cost and a bounded benefit |
-| Depletion | The character rapidly loses health after the timer runs out | Health starts at 1. Each second of darkness beyond the reserve costs 1 health, including the fraction of a tick after depletion. UV halts this loss without healing | Preserve the recovery window and separate the two meters |
+| Depletion | Health starts to fall after the timer runs out | Health starts at 1. Each second of darkness beyond the reserve costs 1 health, including the fraction of a tick after depletion. UV halts this loss without healing | Preserve the recovery window and separate the two meters |
 | Traversal | Routes and hazards depend on the location | Two tread plates, two hinged booms and a stable stop | The physical checkpoints make a path around the fixtures distinguishable from a valid crossing |
 
 ## Kept, changed, left out
