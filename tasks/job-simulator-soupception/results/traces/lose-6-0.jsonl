@@ -1,25 +1,27 @@
 {"t": 0.0, "event": "reset", "score": 0}
 {"t": 3.75, "event": "pot_selected", "score": 0}
 {"t": 9.47, "event": "heat_on", "score": 0}
-{"t": 14.1, "event": "dispense", "score": 0, "already_full": false}
-{"t": 14.1, "event": "initial_fill", "score": 1}
-{"t": 18.75, "event": "dispense", "score": 1, "already_full": true}
-{"t": 22.28, "event": "grip_change", "score": 1, "object": "tomato"}
-{"t": 26.56, "event": "grip_change", "score": 1, "object": ""}
-{"t": 26.7, "event": "pot_tomato", "score": 2}
-{"t": 29.58, "event": "grip_change", "score": 2, "object": "mushroom"}
-{"t": 33.86, "event": "grip_change", "score": 2, "object": ""}
-{"t": 33.99, "event": "pot_mushroom", "score": 3}
-{"t": 33.99, "event": "heating", "score": 3, "foods": ["tomato", "mushroom"]}
-{"t": 35.19, "event": "soup_made", "score": 4}
-{"t": 38.52, "event": "grip_change", "score": 4, "object": "soup"}
-{"t": 40.68, "event": "can_removed", "score": 5}
-{"t": 43.09, "event": "can_staged", "score": 6}
-{"t": 43.1, "event": "grip_change", "score": 6, "object": ""}
-{"t": 46.32, "event": "grip_change", "score": 6, "object": "corn"}
-{"t": 50.59, "event": "grip_change", "score": 6, "object": ""}
-{"t": 50.73, "event": "pot_corn", "score": 7}
-{"t": 53.96, "event": "grip_change", "score": 7, "object": "soup"}
-{"t": 58.24, "event": "grip_change", "score": 7, "object": ""}
-{"t": 58.37, "event": "pot_soup", "score": 8}
-{"t": 61.562, "event": "failure", "score": 8, "reason": "pot dry at handoff"}
+{"t": 14.1, "event": "pitcher_filled", "score": 0}
+{"t": 20.48, "event": "dispense", "score": 0, "already_full": false}
+{"t": 20.48, "event": "initial_fill", "score": 1}
+{"t": 27.31, "event": "pitcher_filled", "score": 1}
+{"t": 33.67, "event": "dispense", "score": 1, "already_full": true}
+{"t": 39.83, "event": "grip_change", "score": 1, "object": "tomato"}
+{"t": 44.11, "event": "grip_change", "score": 1, "object": ""}
+{"t": 44.25, "event": "pot_tomato", "score": 2}
+{"t": 47.13, "event": "grip_change", "score": 2, "object": "mushroom"}
+{"t": 51.41, "event": "grip_change", "score": 2, "object": ""}
+{"t": 51.54, "event": "pot_mushroom", "score": 3}
+{"t": 51.54, "event": "heating", "score": 3, "foods": ["tomato", "mushroom"]}
+{"t": 52.74, "event": "soup_made", "score": 4}
+{"t": 56.08, "event": "grip_change", "score": 4, "object": "soup"}
+{"t": 58.24, "event": "can_removed", "score": 5}
+{"t": 60.65, "event": "grip_change", "score": 5, "object": ""}
+{"t": 60.65, "event": "can_staged", "score": 6}
+{"t": 63.87, "event": "grip_change", "score": 6, "object": "corn"}
+{"t": 68.14, "event": "grip_change", "score": 6, "object": ""}
+{"t": 68.28, "event": "pot_corn", "score": 7}
+{"t": 71.51, "event": "grip_change", "score": 7, "object": "soup"}
+{"t": 75.79, "event": "grip_change", "score": 7, "object": ""}
+{"t": 75.93, "event": "pot_soup", "score": 8}
+{"t": 79.114, "event": "failure", "score": 8, "reason": "pot dry at handoff"}
