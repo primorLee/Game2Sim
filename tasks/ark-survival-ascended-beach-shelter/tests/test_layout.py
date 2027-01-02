@@ -30,6 +30,8 @@ class TestLayout(unittest.TestCase):
         self.assertEqual(sum(1 for m in mats if m["kind"] == "door_panel"), 1)
         self.assertEqual(sum(1 for s in slots if s["kind"] == "wall_beam"), 4)
         self.assertEqual(sum(1 for s in slots if s["kind"] == "door_panel"), 1)
+        self.assertIn("campfire", lay)
+        self.assertGreater(lay["campfire"]["travel_m"], 0.20)
 
     def test_dino_patrol_stays_within_declared_bounds(self):
         lay = make_layout(105)

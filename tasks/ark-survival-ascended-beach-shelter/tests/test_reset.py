@@ -39,12 +39,14 @@ class TestReset(unittest.TestCase):
         try:
             init_mats = {name: env.material_pos(name).copy() for name in env.material_info}
             init_latch = env.latch_angle()
+            init_striker = env.campfire_striker_pos()
             env.wait_seconds(60.0)
             for name, p0 in init_mats.items():
                 p1 = env.material_pos(name)
                 drift = float(((p1 - p0) ** 2).sum() ** 0.5)
                 self.assertLess(drift, 0.005, f"{name} drifted {drift:.4f} m while idle")
             self.assertLess(abs(env.latch_angle() - init_latch), 0.01)
+            self.assertLess(abs(env.campfire_striker_pos() - init_striker), 0.005)
             self.assertEqual(game.score, 0.0)
             self.assertEqual(game.trace, [])
         finally:

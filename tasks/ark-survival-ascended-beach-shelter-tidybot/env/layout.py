@@ -41,6 +41,17 @@ LATCH_GRIP_LEN = 0.280
 LATCH_BAR_VIS_LEN = 0.500
 LATCH_STAND_DIST = 0.560
 
+# Physical Beach Campfire Stone Hearth & Sliding Flint-Striker Rail (South camp apron, bypass side)
+CAMPFIRE_OFFSET_X = 2.30
+CAMPFIRE_Y = -2.94
+CAMPFIRE_HALF_X = 0.34
+CAMPFIRE_HALF_Y = 0.24
+CAMPFIRE_RAIL_Y_OFFSET = 0.10
+CAMPFIRE_RAIL_X_START = -0.13
+CAMPFIRE_RAIL_TRAVEL = 0.26
+CAMPFIRE_STRIKER_Z = 0.390
+CAMPFIRE_STAND_DIST = 0.58
+
 # North Coastal Driftwood & Timber Material Rack geometry
 SUPPLY_Y = 2.92
 MATERIAL_STAND_DIST = 0.58
@@ -112,6 +123,12 @@ def static_obstacles(
     # 2. South Beach-Camp Shelter Foundation structural wall footprint (posts span y in [sy-0.18, sy+0.10])
     sx, sy = layout["shelter"]["pos"]
     obs.append(((sx - SHELTER_HALF_X, sy - 0.34), (sx + SHELTER_HALF_X, sy + 0.10)))
+
+    # 2b. South Beach Campfire Stone Hearth & Flint-Striker Rail footprint
+    cf = layout["campfire"]
+    cx, cy = cf["pos"]
+    chx, _ = cf["half"]
+    obs.append(((cx - chx, cy - 0.28), (cx + chx, cy + CAMPFIRE_RAIL_Y_OFFSET)))
 
     # 3. Outer decorative coastal basalt boulders
     for bd in layout["boulders"]:
@@ -343,6 +360,21 @@ def make_layout(seed: int) -> dict:
         "latch": latch,
     }
 
+    # 3b. South Beach Campfire Stone Hearth & Sliding Flint-Striker Carriage (bypass-side flank of camp)
+    cf_x = round(shelter_cx + bypass_side * CAMPFIRE_OFFSET_X, 3)
+    cf_y = round(CAMPFIRE_Y, 3)
+    campfire = {
+        "pos": [cf_x, cf_y],
+        "half": [CAMPFIRE_HALF_X, CAMPFIRE_HALF_Y],
+        "rail_y": round(cf_y + CAMPFIRE_RAIL_Y_OFFSET, 3),
+        "striker_x0": round(cf_x + CAMPFIRE_RAIL_X_START, 3),
+        "striker_z": CAMPFIRE_STRIKER_Z,
+        "travel_m": CAMPFIRE_RAIL_TRAVEL,
+        "pre_stand": [cf_x, round(SHELTER_PRE_STAND_Y, 3)],
+        "stand": [cf_x, round(cf_y + CAMPFIRE_STAND_DIST, 3)],
+        "stand_yaw": round(-math.pi / 2.0, 4),
+    }
+
     # 4. North Driftwood & Timber Material Rack holding 4 wall beams + 1 woven thatch door panel
     supply_cx = round(bypass_side * rng.uniform(0.06, 0.24), 3)
     supply_rack = {"pos": [supply_cx, round(SUPPLY_Y, 3)]}
@@ -410,9 +442,9 @@ def make_layout(seed: int) -> dict:
         },
     ]
 
-    # 7. Robot start pose on the South Beach-Camp Apron (clearly south of central corridor & ridge)
-    rx = round(ridge_x + bypass_side * rng.uniform(0.78, 1.32), 3)
-    ry = round(rng.uniform(-2.32, -1.98), 3)
+    # 7. Robot start pose on the South Beach-Camp Apron (clearly clear of campfire, shelter, ridge, & dino corridor)
+    rx = round(ridge_x + bypass_side * rng.uniform(0.85, 1.38), 3)
+    ry = round(rng.uniform(-2.06, -1.82), 3)
     ryaw = round(math.pi / 2.0 + rng.uniform(-0.20, 0.20), 4)
     robot_start = {"pos": [rx, ry], "yaw": ryaw}
 
@@ -428,6 +460,7 @@ def make_layout(seed: int) -> dict:
         "bypass_side": int(bypass_side),
         "ridge": ridge,
         "shelter": shelter,
+        "campfire": campfire,
         "supply_rack": supply_rack,
         "materials": materials,
         "dino_patrol": dino_patrol,
@@ -480,11 +513,21 @@ def describe_layout(seed: int) -> dict:
     if not point_clear(lstand, obs_safe, ROBOT_CLEARANCE_FREE):
         problems.append("shelter doorway latch stand pose blocked")
 
-    # Verify obstacle non-overlap between basalt ridge, shelter foundation, and outer boulders
+    cf = layout["campfire"]
+    cf_pre = tuple(cf["pre_stand"])
+    cf_stand = tuple(cf["stand"])
+    if not point_clear(cf_pre, obs_safe, ROBOT_CLEARANCE_LOADED):
+        problems.append("beach campfire pre_stand pose blocked")
+    if not point_clear(cf_stand, obs_safe, ROBOT_CLEARANCE_FREE):
+        problems.append("beach campfire stand pose blocked")
+
+    # Verify obstacle non-overlap between basalt ridge, shelter foundation, campfire hearth, and outer boulders
     sx, sy = layout["shelter"]["pos"]
+    cx, cy = cf["pos"]
     named_boxes = [
         ("ridge", ((rg["pos"][0] - rg["half"][0], rg["pos"][1] - rg["half"][1]), (rg["pos"][0] + rg["half"][0], rg["pos"][1] + rg["half"][1]))),
         ("shelter", ((sx - SHELTER_HALF_X, sy - 0.34), (sx + SHELTER_HALF_X, sy + 0.16))),
+        ("campfire", ((cx - cf["half"][0], cy - 0.28), (cx + cf["half"][0], cy + CAMPFIRE_RAIL_Y_OFFSET))),
     ]
     for bd in layout["boulders"]:
         named_boxes.append(
@@ -549,6 +592,8 @@ def describe_layout(seed: int) -> dict:
 
     if shortest_path_2d(rstart, lpre, obs_safe, clearance=ROBOT_CLEARANCE_FREE) is None:
         problems.append("no safe path from robot start to shelter doorway latch")
+    if shortest_path_2d(rstart, cf_pre, obs_safe, clearance=ROBOT_CLEARANCE_FREE) is None:
+        problems.append("no safe path from robot start to beach campfire hearth")
 
     if min_passive_dino_clearance < (ROBOT_RADIUS + DINO_RADIUS + 0.22):
         problems.append(

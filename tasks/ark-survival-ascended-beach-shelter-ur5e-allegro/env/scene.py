@@ -24,6 +24,10 @@ from PIL import Image, ImageDraw
 from env.layout import (
     ARENA_HALF_X,
     ARENA_HALF_Y,
+    CAMPFIRE_RAIL_TRAVEL,
+    CAMPFIRE_RAIL_X_START,
+    CAMPFIRE_RAIL_Y_OFFSET,
+    CAMPFIRE_STRIKER_Z,
     DINO_CORRIDOR_Y_HALF,
     LATCH_BAR_VIS_LEN,
     LATCH_GRIP_LEN,
@@ -365,6 +369,13 @@ def _make_beach_floor_png(layout: dict) -> bytes:
         ocol = (228, 188, 76) if sl["kind"] == "door_panel" else (112, 82, 48)
         draw.rectangle([p0x, p0y, p1x, p1y], fill=scol, outline=ocol, width=6)
 
+    # 5b. South Beach Campfire Stone Hearth Clearing Pad
+    cf = layout["campfire"]
+    cfx, cfy = cf["pos"]
+    cf_px, cf_py = wx_to_px(cfx), wy_to_py(cfy - 0.04)
+    draw.ellipse([cf_px - 96, cf_py - 84, cf_px + 96, cf_py + 84], fill=(136, 118, 92), outline=(88, 76, 62), width=8)
+    draw.ellipse([cf_px - 58, cf_py - 48, cf_px + 58, cf_py + 48], fill=(92, 82, 72))
+
     # Coastal beach clearing grass/dune outer trim border
     draw.rectangle([10, 10, W - 10, H - 10], outline=(112, 128, 84), width=10)
     return _png_bytes(im)
@@ -606,6 +617,120 @@ def _build_shelter_xml(layout: dict) -> str:
     return "\n    ".join(parts)
 
 
+def _build_campfire_xml(layout: dict) -> str:
+    """South Beach Campfire stone hearth ring + physical sliding flint-striker carriage (non-prehensile push)."""
+    cf = layout["campfire"]
+    cx, cy = cf["pos"]
+    rail_y = float(cf["rail_y"])
+    sx0 = float(cf["striker_x0"])
+    sz = float(cf["striker_z"])
+    travel = float(cf["travel_m"])
+    fy = cy - 0.10
+    parts: list[str] = []
+
+    # Solid hearth pedestal collision box kept strictly south of the slide rail (clear of robot arm)
+    parts.append(
+        f'<geom name="campfire_hearth_c" type="box" size="0.30 0.14 0.14" '
+        f'pos="{cx:.3f} {fy:.3f} 0.14" group="3"/>'
+    )
+    # Stone fire-ring visual cobbles arranged around charred kindling pit
+    parts.append(
+        f'<geom name="campfire_ash_pit" type="cylinder" size="0.23 0.032" '
+        f'pos="{cx:.3f} {fy:.3f} 0.032" material="basalt_dark" contype="0" conaffinity="0"/>'
+    )
+    for ci in range(8):
+        ang = ci * (2.0 * math.pi / 8.0) + 0.22
+        rx = cx + (0.238 + 0.014 * math.sin(ci * 2.1)) * math.cos(ang)
+        ry = fy + (0.192 + 0.012 * math.cos(ci * 1.7)) * math.sin(ang)
+        sx_s = 0.076 + 0.018 * ((ci * 3) % 4) / 3.0
+        sy_s = 0.064 + 0.016 * ((ci * 5 + 1) % 4) / 3.0
+        sz_s = 0.062 + 0.022 * ((ci * 7 + 2) % 4) / 3.0
+        yaw_s = ang + 0.35 * math.sin(ci * 1.9)
+        parts.append(
+            f'<geom name="campfire_stone_{ci}" type="ellipsoid" size="{sx_s:.3f} {sy_s:.3f} {sz_s:.3f}" '
+            f'pos="{rx:.3f} {ry:.3f} {sz_s*0.92:.3f}" euler="0.08 -0.06 {yaw_s:.2f}" material="basalt_rock" contype="0" conaffinity="0"/>'
+        )
+    # Leaning driftwood kindling logs forming an authentic ARK campfire teepee
+    for li in range(5):
+        ang = li * (2.0 * math.pi / 5.0) + 0.15
+        x0 = cx + 0.17 * math.cos(ang)
+        y0 = fy + 0.14 * math.sin(ang)
+        x1 = cx - 0.03 * math.cos(ang)
+        y1 = fy - 0.03 * math.sin(ang)
+        parts.append(
+            f'<geom name="campfire_log_{li}" type="capsule" '
+            f'fromto="{x0:.3f} {y0:.3f} 0.055 {x1:.3f} {y1:.3f} 0.255" '
+            f'size="0.026" material="driftwood_teak" contype="0" conaffinity="0"/>'
+        )
+    # Glowing embers & multi-tongue stylized flames (invisible when unlit -> roaring camp flames once ignited!)
+    parts.append(
+        f'<geom name="campfire_embers_v" type="ellipsoid" size="0.14 0.115 0.042" '
+        f'pos="{cx:.3f} {fy:.3f} 0.072" material="embers_off" contype="0" conaffinity="0"/>'
+    )
+    parts.append(
+        f'<geom name="campfire_flame_outer" type="capsule" '
+        f'fromto="{cx-0.025:.3f} {fy-0.015:.3f} 0.140 {cx-0.060:.3f} {fy-0.030:.3f} 0.375" '
+        f'size="0.046" material="flame_off" contype="0" conaffinity="0"/>'
+    )
+    parts.append(
+        f'<geom name="campfire_flame_outer_b" type="capsule" '
+        f'fromto="{cx+0.032:.3f} {fy+0.018:.3f} 0.135 {cx+0.068:.3f} {fy+0.024:.3f} 0.340" '
+        f'size="0.042" material="flame_off" contype="0" conaffinity="0"/>'
+    )
+    parts.append(
+        f'<geom name="campfire_flame_mid" type="capsule" '
+        f'fromto="{cx+0.008:.3f} {fy-0.008:.3f} 0.155 {cx+0.020:.3f} {fy-0.018:.3f} 0.435" '
+        f'size="0.038" material="flame_off" contype="0" conaffinity="0"/>'
+    )
+    parts.append(
+        f'<geom name="campfire_flame_mid_b" type="capsule" '
+        f'fromto="{cx-0.036:.3f} {fy+0.026:.3f} 0.130 {cx-0.018:.3f} {fy+0.044:.3f} 0.320" '
+        f'size="0.034" material="flame_off" contype="0" conaffinity="0"/>'
+    )
+    parts.append(
+        f'<geom name="campfire_flame_core" type="capsule" '
+        f'fromto="{cx:.3f} {fy:.3f} 0.125 {cx-0.006:.3f} {fy+0.006:.3f} 0.305" '
+        f'size="0.032" material="flame_off" contype="0" conaffinity="0"/>'
+    )
+
+    # Guided flint-striker slide rail along the north rim of the hearth (visual stanchions + twin guide rods + spark anvil)
+    for si, dx in enumerate((-0.21, 0.21)):
+        parts.append(
+            f'<geom name="campfire_rail_post_{si}" type="cylinder" size="0.026 0.165" '
+            f'pos="{cx+dx:.3f} {rail_y:.3f} 0.165" material="driftwood_cedar" contype="0" conaffinity="0"/>'
+        )
+    parts.append(
+        f'<geom name="campfire_rail_rod_a" type="capsule" '
+        f'fromto="{cx-0.21:.3f} {rail_y-0.026:.3f} 0.330 {cx+0.21:.3f} {rail_y-0.026:.3f} 0.330" '
+        f'size="0.011" material="basalt_dark" contype="0" conaffinity="0"/>'
+    )
+    parts.append(
+        f'<geom name="campfire_rail_rod_b" type="capsule" '
+        f'fromto="{cx-0.21:.3f} {rail_y+0.026:.3f} 0.330 {cx+0.21:.3f} {rail_y+0.026:.3f} 0.330" '
+        f'size="0.011" material="basalt_dark" contype="0" conaffinity="0"/>'
+    )
+    # Pyrite spark-strike anvil at the +X end of the slide rail
+    parts.append(
+        f'<geom name="campfire_spark_anvil" type="box" size="0.026 0.044 0.052" '
+        f'pos="{cx+0.195:.3f} {rail_y:.3f} {sz:.3f}" material="brass_accent" contype="0" conaffinity="0"/>'
+    )
+    parts.append(f"""
+    <body name="campfire_striker" pos="{sx0:.3f} {rail_y:.3f} {sz:.3f}">
+      <joint name="campfire_striker_slide" type="slide" axis="1 0 0" range="0.0 {travel:.3f}" damping="4.5" frictionloss="1.2"/>
+      <inertial pos="0 0 0" mass="1.15" diaginertia="0.004 0.004 0.004"/>
+      <!-- Real contact collision striker sled (64 mm along X push axis, 84 mm wide along Y, 96 mm tall) -->
+      <geom name="striker_block_c" type="box" size="0.032 0.042 0.048" pos="0 0 0" group="3" friction="1.4 0.01 0.001" solref="0.004 1"/>
+      <!-- Visual flint-striker carriage with bright amber push face & volcanic flint striker nose -->
+      <geom name="striker_sled_v" type="box" size="0.032 0.042 0.044" pos="0 0 0" material="driftwood_teak" contype="0" conaffinity="0"/>
+      <geom name="striker_paddle_v" type="box" size="0.011 0.046 0.050" pos="-0.028 0 0.004" material="amber_grip" contype="0" conaffinity="0"/>
+      <geom name="striker_flint_v" type="box" size="0.020 0.024 0.030" pos="0.030 0 -0.004" material="basalt_rock" contype="0" conaffinity="0"/>
+      <geom name="striker_band_v" type="box" size="0.010 0.045 0.048" pos="0.002 0 0" material="brass_accent" contype="0" conaffinity="0"/>
+      <site name="campfire_striker_site" pos="0 0 0" size="0.009" rgba="1 0.5 0.1 0"/>
+    </body>""")
+
+    return "\n    ".join(parts)
+
+
 def _build_palm_tree_xml(idx: int, x: float, y: float, height: float, lean_x: float = 0.14) -> str:
     """Original procedural tropical coastal coconut palm tree (strictly visual-only outside playable bounds)."""
     top_x = x + lean_x * height
@@ -797,9 +922,11 @@ def build_model(layout: dict) -> mujoco.MjModel:
     sun_diff = f"{0.48 + 0.04*wt:.3f} {0.44 + 0.03*wt:.3f} {0.38 - 0.02*wt:.3f}"
 
     shelter_xml = _build_shelter_xml(layout)
+    campfire_xml = _build_campfire_xml(layout)
     terrain_xml = _build_island_terrain_xml(layout)
     materials_xml = "\n".join(_build_material_xml(m) for m in layout["materials"])
     raptor_xml = _build_raptor_xml()
+    cfx, cfy = layout["campfire"]["pos"]
 
     hx, hy = ARENA_HALF_X, ARENA_HALF_Y
 
@@ -862,6 +989,12 @@ def build_model(layout: dict) -> mujoco.MjModel:
 
     <material name="led_unlatched" rgba="0.98 0.28 0.14 1" emission="0.88"/>
     <material name="led_secured" rgba="0.12 0.94 0.42 1" emission="0.95"/>
+    <material name="embers_off" rgba="0.18 0.16 0.15 1" specular="0.04" shininess="0.06"/>
+    <material name="embers_lit" rgba="0.96 0.30 0.06 1" emission="0.92"/>
+    <material name="flame_off" rgba="1.00 0.45 0.05 0.0" specular="0.0" shininess="0.0"/>
+    <material name="flame_outer" rgba="1.00 0.34 0.05 0.88" emission="0.95"/>
+    <material name="flame_mid" rgba="1.00 0.64 0.08 0.92" emission="1.00"/>
+    <material name="flame_core" rgba="1.00 0.92 0.42 0.96" emission="1.00"/>
 
     <!-- Territorial Raptor accents -->
     <material name="dino_belly" rgba="0.76 0.72 0.52 1" specular="0.10" shininess="0.14"/>
@@ -884,6 +1017,7 @@ def build_model(layout: dict) -> mujoco.MjModel:
     <light name="tropical_sun" directional="true" pos="-2.5 -4.2 9.8" dir="{sun_dir}" diffuse="{sun_diff}" specular="0.14 0.13 0.11" castshadow="true"/>
     <light name="coastal_fill_n" directional="false" pos="0.0 2.8 4.4" dir="0 -0.15 -1" cutoff="125" exponent="0.8" diffuse="0.14 0.16 0.18" specular="0.03 0.04 0.04" attenuation="0.01 0.008 0.002" castshadow="false"/>
     <light name="camp_fill_s" directional="false" pos="0.0 -2.8 4.2" dir="0 0.15 -1" cutoff="125" exponent="0.8" diffuse="0.16 0.14 0.12" specular="0.04 0.03 0.03" attenuation="0.01 0.008 0.002" castshadow="false"/>
+    <light name="campfire_glow" directional="false" pos="{cfx:.3f} {cfy-0.10:.3f} 0.42" dir="0 0 -1" cutoff="120" exponent="1.2" diffuse="0 0 0" specular="0 0 0" attenuation="0.02 0.28 0.42" castshadow="false"/>
 
     <!-- Cameras -->
     <camera name="main_cam" pos="{main_cam_pos[0]:.3f} {main_cam_pos[1]:.3f} {main_cam_pos[2]:.3f}" xyaxes="{main_xyaxes}" fovy="46"/>
@@ -894,6 +1028,7 @@ def build_model(layout: dict) -> mujoco.MjModel:
     <geom name="beach_floor_v" type="box" size="{hx:.3f} {hy:.3f} 0.05" pos="0 0 -0.05" material="beach_floor" contype="0" conaffinity="0"/>
 
     {shelter_xml}
+    {campfire_xml}
     {terrain_xml}
     {materials_xml}
     {raptor_xml}

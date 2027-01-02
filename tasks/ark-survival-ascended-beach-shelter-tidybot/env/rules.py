@@ -33,27 +33,33 @@ NUMBERS = {
         "XP",
         "source+own choice: scaled building XP for seating the woven thatch doorway panel",
     ),
-    "shelter_secured_bonus_xp": (
-        250.0,
-        250.0,
+    "campfire_ignited_xp": (
+        100.0,
+        100.0,
         "XP",
-        "own choice: shelter-completion XP awarded once all 5 components are seated and the physical wooden door-bar latch is thrown",
+        "source+own choice: scaled survival XP for igniting the beach campfire before nightfall (ARK Campfire)",
+    ),
+    "shelter_secured_bonus_xp": (
+        150.0,
+        150.0,
+        "XP",
+        "own choice: camp-secured completion XP awarded once all 5 panels are seated, the beach campfire is ignited, and the physical wooden door-bar latch is thrown",
     ),
     "max_source_score_xp": (
         800.0,
         800.0,
         "XP",
-        "derived: 4 * 100 + 150 + 250 XP",
+        "derived: 4 * 100 + 150 + 100 + 150 XP = 800 XP",
     ),
     "dusk_time_limit_s": (
-        180.0,
-        180.0,
+        210.0,
+        210.0,
         "s",
-        "source+measured: ~3 in-game dusk hours (18:00 to 21:00 at ARK 1x ~60 min day cycle = 180 s, lambda=1.00) calibrated on dev seeds 0-7",
+        "source+measured: 3.5 in-game dusk hours (17:30 sunset to 21:00 nightfall at ARK 1x ~60 min day cycle = 210 s, lambda=1.00) calibrated on dev seeds 0-7",
     ),
     "safety_timeout_s": (
-        260.0,
-        260.0,
+        280.0,
+        280.0,
         "s",
         "own choice: fallback ceiling when dusk_time_limit is disabled",
     ),
@@ -68,6 +74,24 @@ NUMBERS = {
         0.12,
         "s",
         "own choice: continuous hold past 45 deg to engage the wooden doorway security bar latch",
+    ),
+    "campfire_strike_dist_m": (
+        0.20,
+        0.20,
+        "m",
+        "own choice: horizontal push distance along the 0.26 m stone hearth rail to strike flint sparks and ignite the beach campfire",
+    ),
+    "campfire_strike_hold_s": (
+        0.12,
+        0.12,
+        "s",
+        "own choice: continuous hold at the flint strike anvil to confirm beach campfire ignition",
+    ),
+    "campfire_striker_mass_kg": (
+        1.15,
+        1.15,
+        "kg",
+        "own choice: sliding flint-striker carriage pushed non-prehensilely along the beach campfire hearth rail",
     ),
     "slot_settle_hold_s": (
         0.15,
@@ -109,13 +133,13 @@ NUMBERS = {
         0.58,
         0.58,
         "kg",
-        "own choice: scaled driftwood timber wall beam mass inside shared 3.0 kg robot arm payload (Kinova Gen3 rated 4.0 kg)",
+        "own choice: scaled driftwood timber wall beam mass inside shared 3.0 kg robot arm payload",
     ),
     "door_panel_mass_kg": (
         0.68,
         0.68,
         "kg",
-        "own choice: scaled woven thatch door panel mass inside shared 3.0 kg robot arm payload (Kinova Gen3 rated 4.0 kg)",
+        "own choice: scaled woven thatch door panel mass inside shared 3.0 kg robot arm payload",
     ),
 }
 
@@ -135,7 +159,7 @@ RULES = {
         "along the beach sand."
     ),
     "dusk_time_limit": (
-        "The island dusk timer (18:00 to 21:00) ends the trial at nightfall if the shelter is not secured."
+        "The island dusk timer (17:30 sunset to 21:00 nightfall) ends the trial at nightfall if camp is not secured."
     ),
 }
 
@@ -163,9 +187,10 @@ class Game:
         self.over = False
         self.end_reason = ""
 
-        # Shelter build, doorway latch, and dinosaur aggro state
+        # Shelter build, beach campfire, doorway latch, and dinosaur aggro state
         self.seated_slots: dict[str, str] = {}
         self.seated_materials: set[str] = set()
+        self.campfire_ignited = False
         self.shelter_latched = False
         self.dinosaur_aggroed = False
         self.disqualified_materials: set[str] = set()
@@ -186,9 +211,9 @@ class Game:
 
     @property
     def clock_str(self) -> str:
-        """Map elapsed seconds onto ARK island dusk clock 18:00 -> 21:00."""
+        """Map elapsed seconds onto ARK island dusk clock 17:30 -> 21:00 (3.5 in-game hours)."""
         frac = min(1.0, self.seconds / max(self.dusk_time_limit_s, 1e-6))
-        total_min = 18 * 60 + frac * 180.0
+        total_min = 17 * 60 + 30 + frac * 210.0
         hh = int(total_min // 60)
         mm = int(total_min % 60)
         return f"Day 1 {hh:02d}:{mm:02d}"
@@ -205,7 +230,7 @@ class Game:
         self.trace.append(entry)
 
     def _check_shelter_secured(self) -> None:
-        if self.over or not self.all_panels_seated:
+        if self.over or not (self.all_panels_seated and self.campfire_ignited):
             return
         if self.shelter_latched or "shelter_latch_enforcement" in self.off:
             self.score += float(self.number["shelter_secured_bonus_xp"])
@@ -215,15 +240,16 @@ class Game:
             if self.shelter_latched:
                 self.end_reason = (
                     f"Beach shelter framed ({self.wall_beams_total} timber wall beams + "
-                    f"1 woven thatch door) and doorway security bar latched before nightfall."
+                    f"1 woven thatch door), beach campfire ignited, and doorway security bar latched before nightfall."
                 )
             else:
                 self.end_reason = (
-                    "All 5 beach shelter panels seated with shelter_latch_enforcement disabled."
+                    "All 5 beach shelter panels seated and beach campfire ignited with shelter_latch_enforcement disabled."
                 )
             self._record(
                 "shelter_secured",
                 slots_seated=len(self.seated_slots),
+                campfire_ignited=bool(self.campfire_ignited),
                 latched=bool(self.shelter_latched),
                 reason=self.end_reason,
             )
@@ -296,6 +322,15 @@ class Game:
             self._check_shelter_secured()
             return
 
+        if event == "campfire_ignited":
+            if not self.campfire_ignited:
+                self.campfire_ignited = True
+                pts = float(self.number["campfire_ignited_xp"])
+                self.score += pts
+                self._record("campfire_ignited", xp=pts, **info)
+                self._check_shelter_secured()
+            return
+
         if event == "shelter_latch_thrown":
             if not self.shelter_latched:
                 self.shelter_latched = True
@@ -344,14 +379,16 @@ class Game:
                 self.over = True
                 self.completed = False
                 missing = self.slots_total - len(self.seated_slots)
+                fire_note = "lit" if self.campfire_ignited else "unlit"
                 latch_note = "latched" if self.shelter_latched else "unlatched"
                 self.end_reason = (
                     f"Island dusk timer ({self.dusk_time_limit_s:.0f} s) expired at nightfall with "
-                    f"{len(self.seated_slots)}/{self.slots_total} panels seated ({missing} missing, doorway {latch_note})."
+                    f"{len(self.seated_slots)}/{self.slots_total} panels seated ({missing} missing, campfire {fire_note}, doorway {latch_note})."
                 )
                 self._record(
                     "nightfall_timeout",
                     slots_seated=len(self.seated_slots),
+                    campfire_ignited=bool(self.campfire_ignited),
                     latched=bool(self.shelter_latched),
                     reason=self.end_reason,
                 )

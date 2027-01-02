@@ -94,8 +94,8 @@ Q_AL_CLOSE = np.array(
 )
 
 # Identical physical mobile-base motion limits shared by every plan
-BASE_MAX_SPEED_FREE = 2.34
-BASE_MAX_SPEED_LOADED = 1.90
+BASE_MAX_SPEED_FREE = 2.45
+BASE_MAX_SPEED_LOADED = 1.98
 BASE_MAX_YAW_FREE = 2.60
 BASE_MAX_YAW_LOADED = 1.75
 BASE_MAX_ACCEL = 4.6
@@ -156,6 +156,8 @@ class BeachShelterEnv:
             for m in materials
         }
         self._latch_held = Held(start_s=float(game.number["latch_hold_s"]), end_s=0.10)
+        self._campfire_held = Held(start_s=float(game.number["campfire_strike_hold_s"]), end_s=0.10)
+        self._striker_touched = False
         self._attack_held = Held(start_s=float(game.number["dinosaur_attack_hold_s"]), end_s=0.08)
         self._unlatched_depart_held = Held(start_s=0.15, end_s=0.10)
 
@@ -258,8 +260,28 @@ class BeachShelterEnv:
         self.latch_tip_sid = self._site("shelter_latch_tip")
         self.signal_lamp_gid = self._geom("shelter_signal_lamp")
 
+        # Beach campfire sliding flint-striker carriage & flame indicators
+        self.campfire_jid = self._jnt("campfire_striker_slide")
+        self.campfire_qadr = int(m.jnt_qposadr[self.campfire_jid])
+        self.campfire_striker_sid = self._site("campfire_striker_site")
+        cf_bid = self._body("campfire_striker")
+        self.striker_gids = {g for g in range(m.ngeom) if m.geom_bodyid[g] == cf_bid and m.geom_contype[g] > 0}
+        self.campfire_embers_gid = self._geom("campfire_embers_v")
+        self.campfire_flame_outer_gid = self._geom("campfire_flame_outer")
+        self.campfire_flame_outer_b_gid = self._geom("campfire_flame_outer_b")
+        self.campfire_flame_mid_gid = self._geom("campfire_flame_mid")
+        self.campfire_flame_mid_b_gid = self._geom("campfire_flame_mid_b")
+        self.campfire_flame_core_gid = self._geom("campfire_flame_core")
+        self.campfire_light_id = mujoco.mj_name2id(m, obj.mjOBJ_LIGHT, "campfire_glow")
+
         self._mat_led_unlatched = self._mat("led_unlatched")
         self._mat_led_secured = self._mat("led_secured")
+        self._mat_embers_off = self._mat("embers_off")
+        self._mat_embers_lit = self._mat("embers_lit")
+        self._mat_flame_off = self._mat("flame_off")
+        self._mat_flame_outer = self._mat("flame_outer")
+        self._mat_flame_mid = self._mat("flame_mid")
+        self._mat_flame_core = self._mat("flame_core")
         self._mat_dino_beacon_patrol = self._mat("dino_beacon_patrol")
         self._mat_dino_beacon_aggro = self._mat("dino_beacon_aggro")
         self._mat_dino_ring_patrol = self._mat("dino_ring_patrol")
@@ -319,12 +341,16 @@ class BeachShelterEnv:
         d.qvel[:] = 0.0
         mujoco.mj_forward(m, d)
 
+        self._striker_touched = False
+        self.model.light_diffuse[self.campfire_light_id] = [0.0, 0.0, 0.0]
+
         self.start_state = {
             "bypass_side": int(self.layout["bypass_side"]),
             "robot": [round(float(d.qpos[a]), 3) for a in self.base_qadr],
             "dino": [round(float(d.qpos[a]), 3) for a in self.dino_qadr],
             "ridge": [round(v, 3) for v in self.layout["ridge"]["pos"]],
             "shelter": [round(v, 3) for v in self.layout["shelter"]["pos"]],
+            "campfire": [round(v, 3) for v in self.layout["campfire"]["pos"]],
             "latch": [round(v, 3) for v in self.layout["shelter"]["latch"]["pos"]],
             "materials": {
                 name: [round(float(v), 3) for v in d.xpos[info["bid"]]]
@@ -374,6 +400,9 @@ class BeachShelterEnv:
 
     def latch_angle(self) -> float:
         return float(self.data.qpos[self.latch_qadr])
+
+    def campfire_striker_pos(self) -> float:
+        return float(self.data.qpos[self.campfire_qadr])
 
     def set_action_label(self, label: str, speed_hint: int = 1) -> None:
         self._current_action = str(label)
@@ -504,6 +533,8 @@ class BeachShelterEnv:
             g1, g2 = int(con.geom1), int(con.geom2)
             if (g1 in self.dino_gids and g2 in self.robot_gids) or (g2 in self.dino_gids and g1 in self.robot_gids):
                 dino_robot_contact = True
+            if (g1 in self.striker_gids and g2 in self.robot_gids) or (g2 in self.striker_gids and g1 in self.robot_gids):
+                self._striker_touched = True
             for name, info in self.material_info.items():
                 gids = info["gids"]
                 if g1 in gids or g2 in gids:
@@ -612,6 +643,12 @@ class BeachShelterEnv:
         if self._latch_held.step(DT_CTRL, ang >= float(self.game.number["latch_lock_angle_rad"])) == "began":
             self.game.happen("shelter_latch_thrown", angle_rad=round(ang, 3))
 
+        # 3b. Physical sliding beach campfire flint-striker detector (>= 0.20 m after robot push contact)
+        slide_m = self.campfire_striker_pos()
+        struck = self._striker_touched and (slide_m >= float(self.game.number["campfire_strike_dist_m"]))
+        if self._campfire_held.step(DT_CTRL, struck) == "began":
+            self.game.happen("campfire_ignited", slide_m=round(slide_m, 3))
+
         # 4. Unlatched-shelter departure detector (flags shortcut leaving all 5 seated panels unlatched)
         rx, ry = self.robot_xy()
         lstand = self.layout["shelter"]["latch"]["stand"]
@@ -646,6 +683,14 @@ class BeachShelterEnv:
         self.model.geom_matid[self.signal_lamp_gid] = (
             self._mat_led_secured if self.game.shelter_latched else self._mat_led_unlatched
         )
+        lit = bool(self.game.campfire_ignited)
+        self.model.geom_matid[self.campfire_embers_gid] = self._mat_embers_lit if lit else self._mat_embers_off
+        self.model.geom_matid[self.campfire_flame_outer_gid] = self._mat_flame_outer if lit else self._mat_flame_off
+        self.model.geom_matid[self.campfire_flame_outer_b_gid] = self._mat_flame_outer if lit else self._mat_flame_off
+        self.model.geom_matid[self.campfire_flame_mid_gid] = self._mat_flame_mid if lit else self._mat_flame_off
+        self.model.geom_matid[self.campfire_flame_mid_b_gid] = self._mat_flame_mid if lit else self._mat_flame_off
+        self.model.geom_matid[self.campfire_flame_core_gid] = self._mat_flame_core if lit else self._mat_flame_off
+        self.model.light_diffuse[self.campfire_light_id] = [0.22, 0.10, 0.03] if lit else [0.0, 0.0, 0.0]
         alert = self.dino_aggro and ("dinosaur_aggro_enforcement" not in self.game.off)
         self.model.geom_matid[self.dino_beacon_gid] = (
             self._mat_dino_beacon_aggro if alert else self._mat_dino_beacon_patrol
@@ -669,6 +714,7 @@ class BeachShelterEnv:
             "qvel": [round(float(v), 3) for v in d.qvel],
             "held_material": self.held_material,
             "slots_seated": len(self.game.seated_slots),
+            "campfire_ignited": bool(self.game.campfire_ignited),
             "shelter_latched": bool(self.game.shelter_latched),
             "dino_aggro": bool(self.dino_aggro),
             "score": round(float(self.game.score), 2),
@@ -1047,6 +1093,75 @@ class BeachShelterEnv:
                 direct=True,
             )
         return slot_name in self.game.seated_slots
+
+    def ignite_campfire(self, avoid_dinosaur_corridor: bool = True) -> bool:
+        """Drive to the South beach campfire hearth and push the sliding flint-striker carriage with a closed Allegro fist."""
+        if self.game.over:
+            return False
+        cf = self.layout["campfire"]
+        face_yaw = float(cf["stand_yaw"])
+        self.move_arm_smooth(Q_HOME, Q_AL_CLOSE, 0.16)
+        ok_pre = self.drive_to(
+            tuple(cf["pre_stand"]),
+            target_yaw=face_yaw,
+            dest_name="",
+            avoid_dinosaur_corridor=avoid_dinosaur_corridor,
+            tol_m=0.05,
+            speed_hint=2,
+        )
+        if not ok_pre or self.game.over:
+            return False
+        ok = self.drive_to(
+            tuple(cf["stand"]),
+            target_yaw=face_yaw,
+            dest_name="beach_campfire_hearth",
+            avoid_dinosaur_corridor=avoid_dinosaur_corridor,
+            tol_m=0.03,
+            speed_hint=1,
+            direct=True,
+        )
+        if not ok or self.game.over:
+            return False
+
+        self.set_action_label("push:campfire_flint_striker", speed_hint=1)
+        striker_p = self.data.site_xpos[self.campfire_striker_sid].copy()
+        rail_y = float(cf["rail_y"])
+        sz = float(cf["striker_z"]) + 0.015
+        x_behind = float(striker_p[0]) - 0.125
+        x_end = float(cf["striker_x0"]) + float(cf["travel_m"]) - 0.045
+        R_push = _hand_down_mat(face_yaw)
+
+        # Approach cleanly above-left of the striker with closed 4-finger Allegro fist (pure non-prehensile push!)
+        q_pre = self.solve_ik(np.array([x_behind, rail_y, sz + 0.18]), R_push, Q_HOME, Q_HOME, steps=65)
+        self.move_arm_smooth(q_pre, Q_AL_CLOSE, 0.24)
+        q_start = self.solve_ik(np.array([x_behind, rail_y, sz]), R_push, q_pre, Q_HOME, steps=70)
+        self.move_arm_smooth(q_start, Q_AL_CLOSE, 0.24)
+
+        # Smooth horizontal +X push sweeping the 1.15 kg flint-striker carriage along the rail into the pyrite anvil
+        q_cur = q_start.copy()
+        for x_wp in np.linspace(x_behind, x_end, 11)[1:]:
+            if self.game.over:
+                break
+            q_cur = self.solve_ik(np.array([float(x_wp), rail_y, sz]), R_push, q_cur, q_cur, steps=45)
+            self.move_arm_smooth(q_cur, Q_AL_CLOSE, 0.08)
+
+        # Hold briefly at the strike anvil so Held(0.12 s) confirms ignition, then retract straight upward
+        self.move_arm_smooth(q_cur, Q_AL_CLOSE, 0.18)
+        q_up = self.solve_ik(np.array([x_end, rail_y, sz + 0.18]), R_push, q_cur, q_cur, steps=55)
+        self.move_arm_smooth(q_up, Q_AL_OPEN, 0.22)
+        self.move_arm_smooth(Q_HOME, Q_AL_OPEN, 0.18)
+
+        if not self.game.over:
+            self.drive_to(
+                tuple(cf["pre_stand"]),
+                target_yaw=face_yaw,
+                dest_name="",
+                avoid_dinosaur_corridor=avoid_dinosaur_corridor,
+                tol_m=0.06,
+                speed_hint=1,
+                direct=True,
+            )
+        return bool(self.game.campfire_ignited)
 
     def throw_shelter_latch(self, avoid_dinosaur_corridor: bool = True) -> bool:
         """Drive to the shelter doorway post, grasp the physical hinged wooden security bar, and swing past 45 deg."""

@@ -14,10 +14,12 @@ class TestRules(unittest.TestCase):
             "door_panels_total",
             "wall_beam_seated_xp",
             "door_panel_seated_xp",
+            "campfire_ignited_xp",
             "shelter_secured_bonus_xp",
             "max_source_score_xp",
             "dusk_time_limit_s",
             "latch_lock_angle_rad",
+            "campfire_strike_dist_m",
             "dinosaur_aggro_radius_m",
             "dinosaur_attack_radius_m",
         ):
@@ -41,8 +43,12 @@ class TestRules(unittest.TestCase):
             g.happen("panel_seated", slot=f"wall_slot_{i}", material=f"beam_{i}", kind="wall_beam")
         self.assertEqual(g.score, 400.0)
         self.assertFalse(g.completed)
+        g.happen("campfire_ignited", slide_m=0.24)
+        self.assertTrue(g.campfire_ignited)
+        self.assertEqual(g.score, 500.0)
+        self.assertFalse(g.completed)
         g.happen("panel_seated", slot="door_slot", material="door_panel_0", kind="door_panel")
-        self.assertEqual(g.score, 550.0)
+        self.assertEqual(g.score, 650.0)
         self.assertTrue(g.all_panels_seated)
         self.assertFalse(g.completed)
         g.happen("shelter_latch_thrown", angle_rad=1.05)
@@ -53,6 +59,18 @@ class TestRules(unittest.TestCase):
         self.assertFalse(g.timed_out)
         self.assertTrue(g.over)
         self.assertEqual(g.trace[-1]["event"], "shelter_secured")
+
+    def test_unignited_campfire_blocks_completion_even_if_latched(self):
+        g = Game()
+        for i in range(4):
+            g.happen("panel_seated", slot=f"wall_slot_{i}", material=f"beam_{i}", kind="wall_beam")
+        g.happen("panel_seated", slot="door_slot", material="door_panel_0", kind="door_panel")
+        g.happen("shelter_latch_thrown", angle_rad=1.05)
+        self.assertFalse(g.completed)
+        self.assertEqual(g.score, 550.0)
+        g.happen("campfire_ignited", slide_m=0.23)
+        self.assertTrue(g.completed)
+        self.assertEqual(g.score, 800.0)
 
     def test_duplicate_slot_or_material_seating_is_ignored(self):
         g = Game()
@@ -65,7 +83,9 @@ class TestRules(unittest.TestCase):
     def test_latch_thrown_before_final_panel_completes_when_last_panel_seats(self):
         g = Game()
         g.happen("shelter_latch_thrown", angle_rad=0.95)
+        g.happen("campfire_ignited", slide_m=0.22)
         self.assertTrue(g.shelter_latched)
+        self.assertTrue(g.campfire_ignited)
         self.assertFalse(g.completed)
         for i in range(4):
             g.happen("panel_seated", slot=f"wall_slot_{i}", material=f"beam_{i}", kind="wall_beam")
@@ -97,17 +117,19 @@ class TestRules(unittest.TestCase):
         g = Game()
         for i in range(4):
             g.happen("panel_seated", slot=f"wall_slot_{i}", material=f"beam_{i}", kind="wall_beam")
+        g.happen("campfire_ignited", slide_m=0.23)
         g.happen("panel_seated", slot="door_slot", material="door_panel_0", kind="door_panel")
         g.happen("shelter_left_unlatched")
         g.happen("shelter_left_unlatched")
         self.assertFalse(g.completed)
-        self.assertEqual(g.score, 550.0)
+        self.assertEqual(g.score, 650.0)
         self.assertEqual(g.prohibited_events, ["shelter_left_unlatched"])
 
     def test_shelter_latch_enforcement_off_completes_on_fifth_panel(self):
         g = Game(off=("shelter_latch_enforcement",))
         for i in range(4):
             g.happen("panel_seated", slot=f"wall_slot_{i}", material=f"beam_{i}", kind="wall_beam")
+        g.happen("campfire_ignited", slide_m=0.23)
         g.happen("panel_seated", slot="door_slot", material="door_panel_0", kind="door_panel")
         self.assertTrue(g.completed)
         self.assertEqual(g.score, 800.0)
@@ -165,8 +187,8 @@ class TestRules(unittest.TestCase):
 
     def test_clock_str_format(self):
         g = Game()
-        self.assertEqual(g.clock_str, "Day 1 18:00")
-        g.tick(g.dusk_time_limit_s / 3.0)
+        self.assertEqual(g.clock_str, "Day 1 17:30")
+        g.tick(90.0)
         self.assertEqual(g.clock_str, "Day 1 19:00")
 
 

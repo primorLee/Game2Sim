@@ -13,7 +13,7 @@ class TestAgentInterface(unittest.TestCase):
         names = {t["name"] for t in TOOL_SCHEMAS}
         self.assertEqual(
             names,
-            {"observe", "drive_to", "grasp_material", "seat_panel", "throw_shelter_latch", "wait_seconds"},
+            {"observe", "drive_to", "grasp_material", "seat_panel", "ignite_campfire", "throw_shelter_latch", "wait_seconds"},
         )
 
     def test_public_observation_contains_hud_and_proprioception_only(self):
@@ -33,6 +33,7 @@ class TestAgentInterface(unittest.TestCase):
         self.assertIn("instruction", obs)
         self.assertEqual(obs["hud"]["max_score_xp"], 800.0)
         self.assertEqual(obs["hud"]["slots_total"], 5)
+        self.assertFalse(obs["hud"]["campfire_ignited"])
         self.assertFalse(obs["hud"]["shelter_latched"])
         self.assertEqual(obs["main_cam_png_base64"], "AAAA")
         self.assertEqual(obs["wrist_cam_png_base64"], "BBBB")

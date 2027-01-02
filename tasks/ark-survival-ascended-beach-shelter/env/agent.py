@@ -51,6 +51,13 @@ TOOL_SCHEMAS = [
         },
     },
     {
+        "name": "ignite_campfire",
+        "description": "Drive to the South beach campfire stone hearth and push the sliding flint-striker carriage along the hearth rail (>= 0.20 m) with a closed hand to strike sparks and light the campfire.",
+        "parameters": {
+            "avoid_dinosaur_corridor": "optional bool (default true)",
+        },
+    },
+    {
         "name": "throw_shelter_latch",
         "description": "Drive to the shelter doorway post, grasp the physical hinged wooden security crossbar, and swing it past 45 deg across the doorway.",
         "parameters": {
@@ -88,6 +95,7 @@ def format_public_observation(
             "benchmark_score": float(game.benchmark_score),
             "slots_seated": len(game.seated_slots),
             "slots_total": int(game.slots_total),
+            "campfire_ignited": bool(game.campfire_ignited),
             "shelter_latched": bool(game.shelter_latched),
             "dinosaur_aggro_warning": bool(game.dinosaur_aggroed),
             "over": bool(game.over),
@@ -105,9 +113,10 @@ def format_public_observation(
             f"Build and secure the beach-camp shelter before nightfall ({game.max_score:.0f} XP target): "
             f"gather all {game.wall_beams_total} driftwood timber wall beams (+100 XP each) and the woven "
             "thatch door panel (+150 XP) from the North coastal rack, seat each upright into its matching "
-            "recessed foundation slot, then swing the physical hinged wooden doorway security bar past "
-            "45 deg (+250 XP) to lock the shelter. Respect the roaming Territorial Raptor patrolling the "
-            "central sandy corridor by routing along the screened Coastal Boulder Ridge Bypass Trail."
+            "recessed foundation slot, push the sliding flint-striker carriage along the stone beach campfire "
+            "hearth rail to ignite the campfire (+100 XP), then swing the physical hinged wooden doorway "
+            "security bar past 45 deg (+150 XP) to lock camp. Respect the roaming Territorial Raptor "
+            "patrolling the central sandy corridor by routing along the screened Coastal Boulder Ridge Bypass Trail."
         ),
     }
     if main_b64 is not None:
@@ -146,7 +155,7 @@ class BeachShelterAgentInterface:
     def observe(self) -> dict:
         env = self.env
         arm_q = [float(env.data.qpos[a]) for a in env.arm_qadr]
-        gap = float(env.data.qpos[env.f1_qadr] + env.data.qpos[env.f2_qadr])
+        gap = env.finger_aperture_m()
         main_b64 = _rgb_to_base64_png(env.render_camera("main_cam", 640, 360)) if self.render_images else None
         wrist_b64 = _rgb_to_base64_png(env.render_camera("wrist_cam", 320, 240)) if self.render_images else None
         return format_public_observation(
@@ -180,6 +189,11 @@ class BeachShelterAgentInterface:
             ok = self.env.seat_panel(
                 str(kwargs["slot_name"]),
                 avoid_dinosaur_corridor=bool(kwargs.get("avoid_dinosaur_corridor", True)),
+            )
+            return {"ok": bool(ok), "observation": self.observe()}
+        if name == "ignite_campfire":
+            ok = self.env.ignite_campfire(
+                avoid_dinosaur_corridor=bool(kwargs.get("avoid_dinosaur_corridor", True))
             )
             return {"ok": bool(ok), "observation": self.observe()}
         if name == "throw_shelter_latch":
