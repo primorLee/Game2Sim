@@ -31,3 +31,11 @@ Engineering log of design choices, layout invariants, pure-physics calibration, 
 7. **Early EGL renders overexposed floor tiles and mis-aimed `wrist_cam` & signal lamp**
    - *Cause*: Combined light intensities summed to `1.89` over bright pastel tiles (clipping to `#FFFFFF`), the signal lamp sat on the north side of its housing facing away from `main_cam`, and `wrist_cam` aimed outward along `+Y`.
    - *Fix*: Balanced skylight + fill lighting, deepened warm caramel floor tiles & cool slate skybox, mounted a 360-degree glowing signal orb on top of the lever post, and mounted `wrist_cam` on the robot-facing side of the hand looking forward-down across the jaws onto the Giant Lollipop.
+
+## Self-audit (the ten questions from `references/review.md`)
+
+Shared with Robot 2 (`tasks/party-animals-lollipop-factory-ur5e-allegro/NOTES.md`):
+
+- **Summary**: Level **4 of 5**. Pictures **3 of 5**. Close to the game: **63%** (3 kept, 3 changed, 2 missing on an 8-line Lollipop Factory breakdown).
+- **Robots**: Robot 1 (`party-animals-lollipop-factory`, Wheeled Franka Emika Panda 7-DOF + 2-finger gripper — 80/80 trials pass strictly) and Robot 2 (`party-animals-lollipop-factory-ur5e-allegro`, Wheeled Universal Robots UR5e 6-DOF + Wonik Allegro 16-DOF 4-finger dexterous hand — 80/80 trials pass strictly); a 3rd distinct robot model is queued as the next commit to this PR.
+- **Full 10-question table, faults found, and priority improvements**: See [`../party-animals-lollipop-factory-ur5e-allegro/NOTES.md`](../party-animals-lollipop-factory-ur5e-allegro/NOTES.md#self-audit-the-ten-questions-from-referencesreviewmd) (`Q1: no`, `Q2: yes`, `Q3: yes`, `Q4: yes`, `Q5: yes`, `Q6: no`, `Q7: yes`, `Q8: no`, `Q9: yes`, `Q10: yes`).

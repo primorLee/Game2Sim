@@ -10,11 +10,15 @@ A mobile Franka Emika Panda manipulator must open the Blue Team's physical hinge
 
 - Task ID: `party-animals-lollipop-factory`
 - Proposal: [#147](https://github.com/primorLee/Game2Sim/issues/147)
+- Companion robot folder: [`tasks/party-animals-lollipop-factory-ur5e-allegro/`](../party-animals-lollipop-factory-ur5e-allegro/README.md) (Robot 2: Wheeled Universal Robots UR5e 6-DOF arm + Wonik Allegro 16-DOF 4-finger dexterous hand on the identical scene, layout, rules, and seeds)
 - Authors, three at most, and what each one did:
   - Junhao Chen — game rule extraction, MuJoCo 4.2.0 candy-factory scene & pure-physics robot controller, procedural layout generator & invariant scanner, plans, unit tests, trial verification, and video rendering
 - Others who helped: None
 - Ability: Awareness of others
 - Decision being tested: Respecting the patrolling Red-Team Rival Brawler by routing through the occluded Safe Side Bypass Aisle behind the Factory Divider Vat (`win`) instead of driving greedily down the shortest central factory lane (`lose`).
+- Scored sub-goals and kinds of action in one winning trial (excluding grasping and placing):
+  - **6 physical sub-goals**: (1) pull the hinged trapdoor lever past `45 deg` to latch the double floor hatch open (`trapdoor_opened`), (2) haul and deposit `lollipop_0` (`+3 pts`), and (3–6) haul and deposit `candy_0`..`candy_3` (`+1 pt` each) to reach `7/7 pts`.
+  - **Kinds of action (without grasping/placing)**: long-horizon **wheeled driving & rival-corridor avoidance** (`~82 m` round-trip navigation along the bypass aisle), **swinging/pulling a hinged lever** along a circular arc past `45 deg`, **opening a motorized dual-leaf floor trapdoor**, and **carrying/hauling heavy (`0.72 kg`) and light (`0.38 kg`) payloads** around corners under parallel-jaw friction without tripping floor-shove or ballistic-throw guards.
 - Changes to the rules of the game: Keeps the *Party Animals: Lollipop Factory* small-candy vs. Giant Lollipop scoring structure (scaled to `1 pt` wrapped + `3 pts` Giant Lollipop = `7 pts` target), lever-operated floor trapdoor chute, patrolling rival knockout threat, and 3-minute round clock (scaled by $\lambda = 0.889$ to `160.0 s`); replaces player button grabs with real contact manipulation (`throw_chute_lever`, `grasp_candy`, `deposit_candy`, `drive_to`); leaves out 4v4 ragdoll combat, stamina bars, and moving conveyor belts. See [RULES.md](RULES.md).
 
 ## Environment
@@ -68,7 +72,9 @@ python skills/game2sim/scripts/check_task.py tasks/party-animals-lollipop-factor
 | Winning plan, new seeds | `win` | 16/16 | 0 | 139.21 | 7 | 100 |
 <!-- /results -->
 
-- Videos: [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/party-animals-lollipop-factory-v1/win.mp4) · [Losing trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/party-animals-lollipop-factory-v1/lose.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/party-animals-lollipop-factory-v1/recordings.zip)
+- Videos & review media (live MuJoCo 4.2.0 `MUJOCO_GL=egl`):
+  - Robot 1 (Franka Panda): [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/party-animals-lollipop-factory-v1/win.mp4) · [Losing trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/party-animals-lollipop-factory-v1/lose.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/party-animals-lollipop-factory-v1/recordings.zip)
+  - Robot 2 (UR5e + Allegro): [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v2-party-animals-lollipop-factory/win_ur5e_allegro.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/v2-party-animals-lollipop-factory/recordings_ur5e_allegro.zip) · [v2 review stills (`scene`, `closeup`, `robot1_work`, `robot2_work`, `model_view`)](https://github.com/yisuanwang/Game2Sim/releases/tag/v2-party-animals-lollipop-factory)
 - What was checked in the original game, and what only in simulation:
   - Checked in simulation only: all 80 trials (64 declared across seeds `100..115` + 16 unseen `win` trials across seeds `200..215`), deterministic replay, shortcut rule-off ablation (`trapdoor_lever_enforcement`), 160-seed layout invariant scan, and 60 s idle physical stability test.
   - Not tested: playing the winning/losing plans inside the commercial *Party Animals* client, training or evaluating a learned/VLM policy, or deploying onto a physical Franka Panda rover.
