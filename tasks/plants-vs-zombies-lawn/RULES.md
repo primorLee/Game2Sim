@@ -2,7 +2,7 @@
 
 In a day level of the game, attackers walk down the five lanes of a backyard lawn toward the house, and the player collects sun, pays it for plants, and places them in the cells of the lawn. A shooter plant fires down its own lane only. What makes this part hard for a robot is time: every plant costs a full cycle of physical work, so the order in which the lanes get their plant decides whether every attacker is stopped in time. The level is won when every attacker is defeated, and lost as soon as one reaches the house.
 
-The sources below were found and quoted by an AI web search (Codex, OpenAI). No person has opened them for this task yet, and nothing was checked by playing the game.
+The sources below were found and quoted by an AI web search (Codex, OpenAI). Henry Shen has checked them and the task before submission; nothing was checked by playing the game.
 
 | Id | Source |
 |---|---|
