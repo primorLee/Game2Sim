@@ -7,11 +7,13 @@ A wheeled Franka Emika Panda mobile manipulator must cross a deep shrine chasm s
 ## Task
 
 - **Task ID**: `zelda-totk-shrine-bridge`
+- **Companion robot folder (Robot 2)**: [`tasks/zelda-totk-shrine-bridge-ur5e-allegro/`](../zelda-totk-shrine-bridge-ur5e-allegro/README.md) (Wheeled Universal Robots UR5e + Wonik Allegro 16-DoF 4-finger dexterous hand on the identical shrine scene, rules, and seeds)
 - **Proposal**: [primorLee/Game2Sim#119](https://github.com/primorLee/Game2Sim/issues/119)
 - **Authors**: `@yisuanwang` (Junhao Chen) — task design, MuJoCo physics & procedural shrine scene, robot skills, rule/layout/detector verification, agent wrapper, videos, and full-state recordings.
 - **Others who helped**: None.
 - **Ability**: `Understanding mechanisms`
 - **Decision being tested**: Whether the policy counterbalances and mechanically locks a cantilevered seesaw bridge before driving a heavy wheeled manipulator and energy orbs across it.
+- **Non-grasp/place kinds of action in one winning trial**: `driving` (collision-free wheeled navigation across near terrace, locked seesaw bridge, and far altar), `pushing` (sliding the bronze fulcrum locking bolt `>= 0.13 m` with a closed gripper), and `pressing` (depressing the spring-loaded pedestal pressure switch `>= 0.038 m` downward).
 - **Changes to the rules of the game**: Ultrahand gluing, climbing, jumping, paragliding, and Recall are replaced by rigid-body friction manipulation with a wheeled Franka Panda; a `270.0 s` benchmark deadline and a sliding bronze fulcrum lock are added. See [RULES.md](RULES.md) for the complete mechanic-by-mechanic table and sources.
 
 ## Environment
@@ -69,9 +71,11 @@ python skills/game2sim/scripts/run_trials.py tasks/zelda-totk-shrine-bridge --tr
 | Winning plan, new seeds | `stabilize_then_cross` | 16/16 | 0 | 150.53 | 7 | 100 |
 <!-- /results -->
 
-- **Videos**:
+- **Pictures & Videos (single live MuJoCo EGL renderer)**:
+  - Live EGL pictures (`v2-zelda-totk-shrine-bridge`): [scene.png](https://github.com/yisuanwang/Game2Sim/releases/download/v2-zelda-totk-shrine-bridge/scene.png), [closeup.png](https://github.com/yisuanwang/Game2Sim/releases/download/v2-zelda-totk-shrine-bridge/closeup.png), [robot1_work.png](https://github.com/yisuanwang/Game2Sim/releases/download/v2-zelda-totk-shrine-bridge/robot1_work.png) (Franka Panda), [robot2_work.png](https://github.com/yisuanwang/Game2Sim/releases/download/v2-zelda-totk-shrine-bridge/robot2_work.png) (UR5e + Allegro), [model_view.png](https://github.com/yisuanwang/Game2Sim/releases/download/v2-zelda-totk-shrine-bridge/model_view.png)
   - Winning trial (`stabilize_then_cross`, seed 100, `7/7` sub-goals, `100/100` benchmark points): [win.mp4 (1280x720, H.264, wrist_cam PiP + HUD)](https://github.com/yisuanwang/Game2Sim/releases/download/zelda-totk-shrine-bridge-v1/win.mp4)
   - Losing trial (`cross_unanchored`, seed 100, `0/7` sub-goals, ends by `bridge_tipped`): [lose.mp4 (1280x720, H.264, wrist_cam PiP + HUD)](https://github.com/yisuanwang/Game2Sim/releases/download/zelda-totk-shrine-bridge-v1/lose.mp4)
+  - Companion Robot 2 winning trial (UR5e + Allegro 4-finger dexterous hand, seed 100, `7/7` sub-goals, `100/100` points): [win_ur5e_allegro.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/v2-zelda-totk-shrine-bridge/win_ur5e_allegro.mp4)
   - Full-state 20 Hz recordings (`16` evaluation wins `100..115` + seed `100` loss): [recordings.zip](https://github.com/yisuanwang/Game2Sim/releases/download/zelda-totk-shrine-bridge-v1/recordings.zip) (SHA-256 verified against `results/artifacts.sha256`; see [ASSETS.md](ASSETS.md)).
 - **Shortcut proof (`throw_and_parapet_enforcement` switched off)**: Verified via `run_trials.py tasks/zelda-totk-shrine-bridge --try hurl_orbs_across --off throw_and_parapet_enforcement --seeds 100-103`: all 4 seeds launch energy orbs across the `2.24 m` chasm onto the far altar without stabilizing or crossing the bridge, scoring `45/100` (`3/3` orbs on seeds `100` and `101`) and `30/100` (`2/3` orbs on seeds `102` and `103`), whereas with enforcement ON `hurl_orbs_across` scores `0/100` on `16/16` trials (`orb_thrown` at `~11.6 s`).
 - **What was checked in the original game, and what only in simulation**:
