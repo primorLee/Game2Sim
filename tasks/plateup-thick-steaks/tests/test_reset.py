@@ -1,5 +1,6 @@
 """The kitchen itself. The check on GitHub has no simulator, so these tests skip themselves there."""
 
+import math
 import unittest
 from importlib.util import find_spec
 
@@ -326,11 +327,19 @@ class Model(unittest.TestCase):
         self.assertEqual(tools.call("take_order", table=0), "done")
         self.assertEqual(tools.state()["tables"][0]["waiting_for"], list(self.world.level.orders[0]))
         self.assertEqual(tools.call("cook", steak=0), "done")
-        self.assertEqual(tools.state()["on_hobs"], [0])
+        self.assertEqual((tools.state()["on_hobs"], tools.state()["free_hobs"]), ([0], 1))
         self.assertEqual(tools.call("plate", steak=0), "done")
         self.assertEqual(tools.state()["in_dishes"], [0])
         self.assertEqual(tools.call("serve", steak=0, table=0), "done")
         self.assertEqual((tools.state()["eaten"], tools.state()["in_dishes"]), ([0], []))
+        self.assertIsNotNone(tools.state()["tables"][0]["patience"])
+        self.world.game.phase[0] = "done"
+        self.assertIsNone(tools.state()["tables"][0]["patience"])
+        self.world.game.phase[0] = "delivery"
+        before = tools.state()["base"]
+        self.world.robot.base()[2] += 4 * math.pi
+        self.assertEqual(tools.state()["base"], before)
+        self.world.robot.base()[2] -= 4 * math.pi
         self.assertIn("a guest has", tools.call("cook", steak=0))
 
     def test_a_dish_that_nobody_wanted_comes_back(self):
