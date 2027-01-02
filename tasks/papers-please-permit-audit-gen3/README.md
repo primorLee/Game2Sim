@@ -17,7 +17,7 @@ The passport hides the second paper completely, and every other second paper is 
 ## Task
 
 - Task ID: `papers-please-permit-audit-gen3`
-- Proposal: not posted yet
+- Proposal: [issue #259](https://github.com/primorLee/Game2Sim/issues/259)
 - Close to: [issue #179](https://github.com/primorLee/Game2Sim/issues/179) and its [pull request #191](https://github.com/primorLee/Game2Sim/pull/191), which was ready for review before ours. Both are about the same game, with the same booth and a stamp for each passport. We have read both texts. We have not looked at the code of #191 and have not run it. There, all that decides is in plain view on the passport and the bulletin: a banned nationality and the expiry date. Here it is day 4, on which a second paper is needed for the first time, and the passport hides it. The pull request asks the maintainers whether this counts as another part of the game
 - Authors, three at most, and what each one did: [@ChenYX24](https://github.com/ChenYX24) is responsible for this task. What the author decided and checked by hand stands in the pull request
 - Others who helped: no other person. The assistants stand in the [work record](#work-record)
@@ -173,6 +173,7 @@ With the times of the TidyBot, every one of these numbers stays within one point
 
 ### Videos, recordings, and checks
 
+- Pictures, all of the ninth traveller on seed 310, drawn from the recordings of the winning plan: [the whole booth](https://raw.githubusercontent.com/ChenYX24/game2sim-gate-media/f1b37c745adff86a261a031aec1a11d60432a55d/papers/1_scene_panda.jpg), [the two papers](https://raw.githubusercontent.com/ChenYX24/game2sim-gate-media/f1b37c745adff86a261a031aec1a11d60432a55d/papers/2_papers_panda.jpg), [the lift](https://raw.githubusercontent.com/ChenYX24/game2sim-gate-media/f1b37c745adff86a261a031aec1a11d60432a55d/papers/3_lift_panda.jpg), and [what a model sees](https://raw.githubusercontent.com/ChenYX24/game2sim-gate-media/f1b37c745adff86a261a031aec1a11d60432a55d/papers/4_cameras_panda.jpg) with the Panda, and [the whole booth](https://raw.githubusercontent.com/ChenYX24/game2sim-gate-media/f1b37c745adff86a261a031aec1a11d60432a55d/papers/5_scene_tidybot.jpg) with the TidyBot
 - Videos: four are drawn from the recordings of the three tables, all of seed 310: a win and a loss with the Panda, and a win each with the UR5e and the TidyBot. They are not public yet
 - Recordings: every winning day in the tables of the three robots was recorded, one for each seed, and the recordings are not public yet. [env/recording.py](env/recording.py) says what is in them. The seed and the version of the layout give back the day, and the joint positions of a row give back every pose in it. Of the contacts, a recording keeps which things touch, and no points or forces
 - What was checked in the original game, and what only in simulation: @ChenYX24 has played the game. For this task, the rules were taken from a recording of the game and from pages, not from memory: an AI assistant watched day 4 in the recording, picture by picture, and read the pages, see [RULES.md](RULES.md#sources). Everything else was seen in simulation only
