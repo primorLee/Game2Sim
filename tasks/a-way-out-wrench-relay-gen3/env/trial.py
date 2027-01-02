@@ -1,7 +1,7 @@
 """Paired control loop and Game2Sim adapter."""
 
-from env.layout import describe as describe
 from env.layout import PITCH, free_cell, layout
+from env.layout import describe as describe
 from env.rules import Game
 
 

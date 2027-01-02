@@ -39,7 +39,7 @@ class Environment:
         a = np.asarray(action, dtype=float)
         if a.shape != (2, 9) or not np.isfinite(a).all():
             raise ValueError(
-                "Need two rows of seven joint angles , one aperture and a rail target in metres"
+                "Need two rows of seven joint angles, one aperture and a rail target in metres"
             )
         r = self._robot
         limits = r.m.jnt_range[1:8]
