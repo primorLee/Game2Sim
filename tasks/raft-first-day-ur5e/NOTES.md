@@ -107,7 +107,6 @@ With a robot that only takes time (`env/flat.py`), the winning plan still comple
 
 ## Open
 
-- The uploads of the recordings and videos
 - The hand cannot take a hammer, a hook, or a cup that lies on the deck, because its fingers do not get under it. It leaves them there. No plan needed it on seeds 0 to 15
 - At the last blow on a nail, the backs of the fingers touch the deck for about 0.02 s on some seeds. In the plan `loose`, the fingers brushed the table for about half a second in all, and a joint of the arm reached 3.5 rad/s for a moment
 - The second half of the day repeats itself: the winning plan drinks seven or eight cups

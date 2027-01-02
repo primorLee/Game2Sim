@@ -84,8 +84,6 @@ With a robot that only takes time (`env/flat.py`), the winning plan still comple
 
 ## Open
 
-- Two more robots of other models
-- The proposal, and the uploads of the recordings and videos
 - The second half of the day repeats itself: the winning plan drinks seven or eight cups
 
 ## For another arm

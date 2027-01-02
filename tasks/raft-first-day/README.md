@@ -96,7 +96,8 @@ Pictures need a graphics card. The first one in a trial takes about 20 s, becaus
 <!-- /results -->
 
 - How they ended: the losing plan died of thirst 8 times and of hunger 8 times, after 359 s on average, because the shark took the purifier or the grill. With a loose plate, the shortcut survived the days in which the shark first took a foundation that is not needed, always with fewer points than the winning plan
-- Videos: [a win](https://github.com/user-attachments/assets/8cc47b63-b2dd-418e-a61b-d1b311befbfe) and [a loss](https://github.com/user-attachments/assets/6c645285-ba3d-421f-b96d-80547c36f0c8), both with seed 0. The main picture is what somebody sees who stands beside the raft, and the small one what the robot sees. The quiet parts run faster, and the speed is on the screen
+- Videos: [a win](https://github.com/user-attachments/assets/77dca695-9f12-4032-8295-4f4d3cdeb296) and [a loss](https://github.com/user-attachments/assets/3a45ed5b-e64f-4899-9ea9-7ec4b9036d05), both with seed 0. The main picture is what somebody sees who stands beside the raft, and the small one what the robot sees. The quiet parts run faster, and the speed is on the screen
+- Recordings: [one trial for every seed from 0 to 15](https://huggingface.co/datasets/liangqiy/game2sim-raft-first-day/tree/128fb8c61aa18adfaf37b30084a041de2c4c6447), the files `tidybot-seed-00.npz` to `15`. The page says what they hold
 - What was checked in the original game, and what only in simulation: nothing was played in the original game for this task. All results come from the simulation, with plans that we wrote. No learned policy and no real robot was tested
 - Checks that do not pass or do not apply, and why: none
 
