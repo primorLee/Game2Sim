@@ -2,7 +2,7 @@
 
 ## Task
 
-At the facility exit a mobile **Franka Emika Panda** must take five pieces of scrap aboard and leave before the clock runs out. One of two matching yellow mechanisms rattles when lifted, drawing a blind patrol into the short lane. The robot has time for one long trip around the cooling plant, so it has to choose its load.
+At the facility exit a mobile **Franka Emika Panda** must take five pieces of scrap aboard and leave before the clock runs out. One of two matching yellow mechanisms rattles when lifted, drawing a blind patrol into the short lane. The reference controller has time for one long trip around the cooling plant, so it has to choose its load.
 
 - This is the return leg proposed in [#69](https://github.com/primorLee/Game2Sim/issues/69) for *Awareness of others*. [RULES.md](RULES.md#kept-changed-left-out) compares it with solo play in *Lethal Company*.
 - Every winning trial has **five scored deliveries** of distinct pieces and **three kinds of action** beyond grasping and placing. The robot drives, presses the spring-loaded shutter button and pushes the departure lever forward. Both entrances have to close. The patrol can wipe out the whole haul on contact, even after four deliveries.
@@ -10,7 +10,7 @@ At the facility exit a mobile **Franka Emika Panda** must take five pieces of sc
 
 ## Environment
 
-MuJoCo 3.5.0 runs at 500 Hz, with 50 Hz controller targets. Distances are metres, angles radians and time simulated seconds. A fixed 0.41 m pedestal supports the 7-joint arm and a parallel Panda hand. There is no lift joint. The arm uses Jacobian IK and joint servos for the 130 mm pickup. Cargo moves under gravity, friction and contact.
+MuJoCo 3.5.0 runs at 500 Hz, with 50 Hz controller targets. Distances are metres, angles radians and time simulated seconds. A fixed 0.41 m pedestal supports the 7-joint arm and a parallel Panda hand. There is no lift joint. The arm uses Jacobian IK and joint servos for the 130 mm pickup. The joint effort limits include gravity compensation. Cargo moves under gravity, friction and contact.
 
 The simplified mobile base translates along X then Y at fixed heading. It cannot tip or turn, and its wheel covers are visual. Targets advance at up to 0.8 m/s with a 210 N force limit per axis. With servo transients, a 500 Hz development run reached 0.854 m/s. The exterior, driver views, video and policy cameras use the native MuJoCo renderer. The sky, decorative surface details, static instrument labels and video captions have no separate dynamics. [Measurements and limitations](NOTES.md) · [Origins and licenses](ASSETS.md).
 
@@ -57,12 +57,13 @@ The game score is the **retained value of the haul**, a proxy for the return. Th
 
 The [supplementary controls](results/controls.csv) use eight matched pairs. Each pair swaps the noisy load without moving any object. The wrist-guided script using the sound after pickup four finished **16/16**. Choosing load four regardless of sound finished 8/16, and choosing five finished 8/16. Detouring with both using the reference controller finished 0/16. These are scripted results with known nominal stations. Run `python "$T/tests/replay_controls.py"` to compare every supplementary row.
 
+At the 134 s deadline, the smallest wrist-guided margin was **0.164 s**. Even the fastest double detour needed 143.256 s with the cutoff disabled. See [per-seed times](results/deadline.csv) and [sensitivity to the deadline](NOTES.md#deadline-sensitivity).
+
 ## Watch and inspect
 
-Private candidate. The local links below require its matching evidence bundle. The task runs from a clean clone without it.
+Videos and a public state archive are pending for this revision. Earlier media use different mechanics and scoring.
 
-- Videos: [Seed 0 win](downloads/panda-win-0.mp4) · [Seed 0 loss](downloads/panda-lose-0.mp4)
-- [64 state streams, poses and traces](downloads/panda-data.zip) · [Checksums](downloads/SHA256SUMS) · [How to inspect the bundle](ASSETS.md#inspect-the-evidence)
+The [trial table](results/trials.csv), [event traces](results/traces/) and [controls](results/controls.csv) are included. See [how to inspect a local recording](ASSETS.md#inspect-the-evidence).
 
 ## Work record
 

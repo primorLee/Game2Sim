@@ -48,7 +48,7 @@ The panel and policy distinguish the number of physical pieces (`cargo`) from th
 
 The value is a proxy for scrap brought home. Sales, cash fines and quota days are outside this return. We scale it to 80 points and add 20 for a successful manual departure. For example, the first four parts total 183 credits and give 61 benchmark points before capture. On capture, the manifest still contains four pieces while both scores fall to zero. All five parts and a successful departure give 240 credits and 100 benchmark points.
 
-After every 2 ms integration step, contact geometry is recomputed at the integrated pose. For each dwell threshold the first matching sample starts the clock at zero. A reversal cancels a pending transition. The base is aboard only if −0.65 < x < 0.40 and 2.95 < y < 4.75, in metres.
+After every 2 ms integration step, contact geometry is recomputed at the integrated pose. For each dwell threshold the first matching sample starts the clock at zero. A reversal cancels a pending transition. For the button, depth below 8 mm or a gap in finger contact resets both the timer and the load check. The next uninterrupted 30 ms determines eligibility. A completed press, even an early one, requires release below 2 mm before another attempt. The base is aboard only if −0.65 < x < 0.40 and 2.95 < y < 4.75, in metres.
 
 1. Contact takes priority, even at the cutoff. The terminal event is `captured`.
 2. At 134 s or later, `departure_timeout` wins over a simultaneous push. With `departure` disabled, a separate 300 s watchdog yields `watchdog_timeout`. Both record a timeout.
