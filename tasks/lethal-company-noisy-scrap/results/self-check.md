@@ -4,7 +4,7 @@ Paths are relative to the Panda task unless stated. In shell commands from the r
 
 ## 1. Everything is there
 
-Merged the upstream checklist at `85b98c5` with `git fetch upstream main` and `git merge --no-ff upstream/main`. Ran `python "$S/check_task.py" "$T" --strict` with Python 3.12.16, MuJoCo 3.5.0 and NumPy 2.2.6. Each folder passed 50/50 tests. The contact revision is `973e9b3` and the formal result revision is `7f5167a`. A separate session counted the arms in the XML, compiled the models, checked the rows and read the sources. We opened every link above the self-check including the [game page](https://store.steampowered.com/app/1966720/Lethal_Company/) and [developer notes](https://steamcommunity.com/app/1966720/announcements/?l=english) via a browser source when the command-line connection failed. The OpenReview field is explicitly pending personal entry.
+Merged the upstream checklist at `85b98c5` with `git fetch upstream main` and `git merge --no-ff upstream/main`. Ran `python "$S/check_task.py" "$T" --strict` with Python 3.12.16, MuJoCo 3.5.0 and NumPy 2.2.6. Each folder passed 50/50 tests. The contact revision is `973e9b3` and the formal result revision is `7f5167a`. A separate session counted the arms in the XML, compiled the models, checked the rows and read the sources. We opened every link above the self-check including the [game page](https://store.steampowered.com/app/1966720/Lethal_Company/) and [developer notes](https://steamcommunity.com/app/1966720/announcements/?l=english) via a browser source when the command-line connection failed. The author supplied the OpenReview ID for the PR form.
 
 | Requirement | Evidence |
 |---|---|
@@ -19,7 +19,7 @@ Merged the upstream checklist at `85b98c5` with `git fetch upstream main` and `g
 | Videos | [v3](https://github.com/MichaelCao0/Game2Sim/releases/tag/issue69-data-v3) has six distinct 720p videos. Each win starts at the rack with HOLD 0/5 and ends at manual departure with 240 credits. The loss shows capture. HUD, timer, speed, seed, plan and two camera insets are visible. |
 | Recordings | Checked `sha256sum -c SHA256SUMS`, ZIP CRCs, matching traces, 192 pose files and 192 compressed state streams. For example `unzip -p panda-data.zip recordings/win-0.jsonl.gz \| gzip -dc \| head -1` shows joints, controls, contacts, action, scores and events. The disabled-hearing files use `lose-hearing`. |
 | Model entry | [README](../README.md#connect-a-policy) and `env/sim.py` expose the tools and cameras. See item 5 for isolated runs. |
-| Self-check | This file records the steps and the PR contains the table. Personal review is separate. |
+| Self-check | This file records the steps and the PR contains the table. The visual review is recorded in item 7. |
 | Extra credit | No claim for different hand types. |
 
 ## 2. The trials repeat
@@ -150,4 +150,4 @@ For all eight videos I sampled the decoded frames at 10-second intervals, at eve
 
 ## 7. A person has looked at it
 
-**Not checked.** The current picture set is in [views](../views/). The [release](https://github.com/MichaelCao0/Game2Sim/releases/tag/issue69-data-v3) contains six formal movies and two player movies. A person still needs to watch all eight from start to finish, inspect the six stills, name any visible or gameplay problems and review any fixes. No human observation or attribution has been entered on their behalf.
+**Yes.** I watched the eight [gameplay videos](https://github.com/MichaelCao0/Game2Sim/releases/tag/issue69-data-v3) from start to finish and went through all [six screenshots](../views/). Nothing looked off to me. — MichaelCao0
