@@ -1,0 +1,211 @@
+[
+  {
+    "case": "carry",
+    "seed": 100,
+    "item": "berries",
+    "end": "stopped",
+    "max_height_mm": 165.947,
+    "terminal_height_mm": 165.044,
+    "final_lid_mm": -0.0,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "lift",
+      "stopped"
+    ]
+  },
+  {
+    "case": "weak",
+    "seed": 100,
+    "item": "berries",
+    "end": "stopped",
+    "max_height_mm": 34.009,
+    "terminal_height_mm": 34.0,
+    "final_lid_mm": -0.0,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "stopped"
+    ]
+  },
+  {
+    "case": "slip",
+    "seed": 100,
+    "item": "berries",
+    "end": "stopped",
+    "max_height_mm": 165.947,
+    "terminal_height_mm": 34.0,
+    "final_lid_mm": -0.0,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "lift",
+      "stopped"
+    ]
+  },
+  {
+    "case": "center",
+    "seed": 100,
+    "item": "berries",
+    "end": "open_box",
+    "max_height_mm": 34.0,
+    "terminal_height_mm": 34.0,
+    "final_lid_mm": -0.0,
+    "peak_button_mm": 9.043,
+    "peak_normal_N": 3.422,
+    "events": [
+      "reset",
+      "press",
+      "release",
+      "open_box"
+    ]
+  },
+  {
+    "case": "offset",
+    "seed": 100,
+    "item": "berries",
+    "end": "stopped",
+    "max_height_mm": 34.0,
+    "terminal_height_mm": 34.0,
+    "final_lid_mm": -0.0,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "stopped"
+    ]
+  },
+  {
+    "case": "unsealed",
+    "seed": 100,
+    "item": "berries",
+    "end": "open_box",
+    "max_height_mm": 34.0,
+    "terminal_height_mm": 34.0,
+    "final_lid_mm": 272.047,
+    "peak_button_mm": 9.04,
+    "peak_normal_N": 3.418,
+    "events": [
+      "reset",
+      "opened",
+      "press",
+      "release",
+      "open_box"
+    ]
+  },
+  {
+    "case": "carry",
+    "seed": 101,
+    "item": "carrot",
+    "end": "stopped",
+    "max_height_mm": 165.947,
+    "terminal_height_mm": 165.044,
+    "final_lid_mm": -0.0,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "lift",
+      "stopped"
+    ]
+  },
+  {
+    "case": "weak",
+    "seed": 101,
+    "item": "carrot",
+    "end": "stopped",
+    "max_height_mm": 34.009,
+    "terminal_height_mm": 34.0,
+    "final_lid_mm": -0.0,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "stopped"
+    ]
+  },
+  {
+    "case": "slip",
+    "seed": 101,
+    "item": "carrot",
+    "end": "stopped",
+    "max_height_mm": 165.947,
+    "terminal_height_mm": 34.0,
+    "final_lid_mm": -0.0,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "lift",
+      "stopped"
+    ]
+  },
+  {
+    "case": "center",
+    "seed": 101,
+    "item": "carrot",
+    "end": "open_box",
+    "max_height_mm": 34.0,
+    "terminal_height_mm": 34.0,
+    "final_lid_mm": -0.0,
+    "peak_button_mm": 9.043,
+    "peak_normal_N": 3.422,
+    "events": [
+      "reset",
+      "press",
+      "release",
+      "open_box"
+    ]
+  },
+  {
+    "case": "offset",
+    "seed": 101,
+    "item": "carrot",
+    "end": "stopped",
+    "max_height_mm": 34.0,
+    "terminal_height_mm": 34.0,
+    "final_lid_mm": -0.0,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "stopped"
+    ]
+  },
+  {
+    "case": "unsealed",
+    "seed": 101,
+    "item": "carrot",
+    "end": "open_box",
+    "max_height_mm": 34.0,
+    "terminal_height_mm": 34.0,
+    "final_lid_mm": 272.047,
+    "peak_button_mm": 9.04,
+    "peak_normal_N": 3.418,
+    "events": [
+      "reset",
+      "opened",
+      "press",
+      "release",
+      "open_box"
+    ]
+  },
+  {
+    "case": "timeout",
+    "seed": 100,
+    "item": "berries",
+    "end": "safety_timeout",
+    "max_height_mm": 34.0,
+    "terminal_height_mm": 34.0,
+    "final_lid_mm": -0.0,
+    "peak_button_mm": 0.633,
+    "peak_normal_N": 0.0,
+    "events": [
+      "reset",
+      "safety_timeout"
+    ]
+  }
+]
