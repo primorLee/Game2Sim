@@ -1,0 +1,509 @@
+<mujoco model="moon_sweepers_render">
+  <compiler angle="radian" autolimits="true"/>
+  <visual>
+    <headlight diffuse="0.78 0.78 0.8" ambient="0.56 0.56 0.6" specular="0.12 0.12 0.12"/>
+    <global offwidth="1920" offheight="1080"/>
+    <quality shadowsize="2048" offsamples="2"/>
+  </visual>
+  <asset>
+    <texture name="tx_lunar_regolith_00" type="2d" file="assets/textures/lunar_regolith_00.png"/>
+    <material name="t_lunar_regolith_00" texture="tx_lunar_regolith_00" texrepeat="3 3" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_lunar_regolith_01" type="2d" file="assets/textures/lunar_regolith_01.png"/>
+    <material name="t_lunar_regolith_01" texture="tx_lunar_regolith_01" texrepeat="3 3" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_lunar_regolith_02" type="2d" file="assets/textures/lunar_regolith_02.png"/>
+    <material name="t_lunar_regolith_02" texture="tx_lunar_regolith_02" texrepeat="3 3" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_lunar_regolith_03" type="2d" file="assets/textures/lunar_regolith_03.png"/>
+    <material name="t_lunar_regolith_03" texture="tx_lunar_regolith_03" texrepeat="3 3" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_brushed_steel_00" type="2d" file="assets/textures/brushed_steel_00.png"/>
+    <material name="t_brushed_steel_00" texture="tx_brushed_steel_00" texrepeat="3 3" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_brushed_steel_01" type="2d" file="assets/textures/brushed_steel_01.png"/>
+    <material name="t_brushed_steel_01" texture="tx_brushed_steel_01" texrepeat="3 3" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_brushed_steel_02" type="2d" file="assets/textures/brushed_steel_02.png"/>
+    <material name="t_brushed_steel_02" texture="tx_brushed_steel_02" texrepeat="3 3" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_brushed_steel_03" type="2d" file="assets/textures/brushed_steel_03.png"/>
+    <material name="t_brushed_steel_03" texture="tx_brushed_steel_03" texrepeat="3 3" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_anodized_plate_00" type="2d" file="assets/textures/anodized_plate_00.png"/>
+    <material name="t_anodized_plate_00" texture="tx_anodized_plate_00" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_anodized_plate_01" type="2d" file="assets/textures/anodized_plate_01.png"/>
+    <material name="t_anodized_plate_01" texture="tx_anodized_plate_01" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_anodized_plate_02" type="2d" file="assets/textures/anodized_plate_02.png"/>
+    <material name="t_anodized_plate_02" texture="tx_anodized_plate_02" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_anodized_plate_03" type="2d" file="assets/textures/anodized_plate_03.png"/>
+    <material name="t_anodized_plate_03" texture="tx_anodized_plate_03" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_thermal_foil_00" type="2d" file="assets/textures/thermal_foil_00.png"/>
+    <material name="t_thermal_foil_00" texture="tx_thermal_foil_00" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_thermal_foil_01" type="2d" file="assets/textures/thermal_foil_01.png"/>
+    <material name="t_thermal_foil_01" texture="tx_thermal_foil_01" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_thermal_foil_02" type="2d" file="assets/textures/thermal_foil_02.png"/>
+    <material name="t_thermal_foil_02" texture="tx_thermal_foil_02" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_thermal_foil_03" type="2d" file="assets/textures/thermal_foil_03.png"/>
+    <material name="t_thermal_foil_03" texture="tx_thermal_foil_03" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_hazard_stripe_00" type="2d" file="assets/textures/hazard_stripe_00.png"/>
+    <material name="t_hazard_stripe_00" texture="tx_hazard_stripe_00" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_hazard_stripe_01" type="2d" file="assets/textures/hazard_stripe_01.png"/>
+    <material name="t_hazard_stripe_01" texture="tx_hazard_stripe_01" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_hazard_stripe_02" type="2d" file="assets/textures/hazard_stripe_02.png"/>
+    <material name="t_hazard_stripe_02" texture="tx_hazard_stripe_02" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_hazard_stripe_03" type="2d" file="assets/textures/hazard_stripe_03.png"/>
+    <material name="t_hazard_stripe_03" texture="tx_hazard_stripe_03" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_rubber_gasket_00" type="2d" file="assets/textures/rubber_gasket_00.png"/>
+    <material name="t_rubber_gasket_00" texture="tx_rubber_gasket_00" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_rubber_gasket_01" type="2d" file="assets/textures/rubber_gasket_01.png"/>
+    <material name="t_rubber_gasket_01" texture="tx_rubber_gasket_01" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_rubber_gasket_02" type="2d" file="assets/textures/rubber_gasket_02.png"/>
+    <material name="t_rubber_gasket_02" texture="tx_rubber_gasket_02" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_rubber_gasket_03" type="2d" file="assets/textures/rubber_gasket_03.png"/>
+    <material name="t_rubber_gasket_03" texture="tx_rubber_gasket_03" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_console_screen_00" type="2d" file="assets/textures/console_screen_00.png"/>
+    <material name="t_console_screen_00" texture="tx_console_screen_00" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_console_screen_01" type="2d" file="assets/textures/console_screen_01.png"/>
+    <material name="t_console_screen_01" texture="tx_console_screen_01" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_console_screen_02" type="2d" file="assets/textures/console_screen_02.png"/>
+    <material name="t_console_screen_02" texture="tx_console_screen_02" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_console_screen_03" type="2d" file="assets/textures/console_screen_03.png"/>
+    <material name="t_console_screen_03" texture="tx_console_screen_03" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_glass_frost_00" type="2d" file="assets/textures/glass_frost_00.png"/>
+    <material name="t_glass_frost_00" texture="tx_glass_frost_00" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_glass_frost_01" type="2d" file="assets/textures/glass_frost_01.png"/>
+    <material name="t_glass_frost_01" texture="tx_glass_frost_01" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_glass_frost_02" type="2d" file="assets/textures/glass_frost_02.png"/>
+    <material name="t_glass_frost_02" texture="tx_glass_frost_02" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_glass_frost_03" type="2d" file="assets/textures/glass_frost_03.png"/>
+    <material name="t_glass_frost_03" texture="tx_glass_frost_03" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_weld_seam_00" type="2d" file="assets/textures/weld_seam_00.png"/>
+    <material name="t_weld_seam_00" texture="tx_weld_seam_00" texrepeat="3 3" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_weld_seam_01" type="2d" file="assets/textures/weld_seam_01.png"/>
+    <material name="t_weld_seam_01" texture="tx_weld_seam_01" texrepeat="3 3" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_weld_seam_02" type="2d" file="assets/textures/weld_seam_02.png"/>
+    <material name="t_weld_seam_02" texture="tx_weld_seam_02" texrepeat="3 3" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_weld_seam_03" type="2d" file="assets/textures/weld_seam_03.png"/>
+    <material name="t_weld_seam_03" texture="tx_weld_seam_03" texrepeat="3 3" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_grille_mesh_00" type="2d" file="assets/textures/grille_mesh_00.png"/>
+    <material name="t_grille_mesh_00" texture="tx_grille_mesh_00" texrepeat="3 3" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_grille_mesh_01" type="2d" file="assets/textures/grille_mesh_01.png"/>
+    <material name="t_grille_mesh_01" texture="tx_grille_mesh_01" texrepeat="3 3" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_grille_mesh_02" type="2d" file="assets/textures/grille_mesh_02.png"/>
+    <material name="t_grille_mesh_02" texture="tx_grille_mesh_02" texrepeat="3 3" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_grille_mesh_03" type="2d" file="assets/textures/grille_mesh_03.png"/>
+    <material name="t_grille_mesh_03" texture="tx_grille_mesh_03" texrepeat="3 3" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_white_ceramic_00" type="2d" file="assets/textures/white_ceramic_00.png"/>
+    <material name="t_white_ceramic_00" texture="tx_white_ceramic_00" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_white_ceramic_01" type="2d" file="assets/textures/white_ceramic_01.png"/>
+    <material name="t_white_ceramic_01" texture="tx_white_ceramic_01" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_white_ceramic_02" type="2d" file="assets/textures/white_ceramic_02.png"/>
+    <material name="t_white_ceramic_02" texture="tx_white_ceramic_02" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_white_ceramic_03" type="2d" file="assets/textures/white_ceramic_03.png"/>
+    <material name="t_white_ceramic_03" texture="tx_white_ceramic_03" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_copper_pipe_00" type="2d" file="assets/textures/copper_pipe_00.png"/>
+    <material name="t_copper_pipe_00" texture="tx_copper_pipe_00" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_copper_pipe_01" type="2d" file="assets/textures/copper_pipe_01.png"/>
+    <material name="t_copper_pipe_01" texture="tx_copper_pipe_01" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_copper_pipe_02" type="2d" file="assets/textures/copper_pipe_02.png"/>
+    <material name="t_copper_pipe_02" texture="tx_copper_pipe_02" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_copper_pipe_03" type="2d" file="assets/textures/copper_pipe_03.png"/>
+    <material name="t_copper_pipe_03" texture="tx_copper_pipe_03" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_paint_blue_00" type="2d" file="assets/textures/paint_blue_00.png"/>
+    <material name="t_paint_blue_00" texture="tx_paint_blue_00" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_paint_blue_01" type="2d" file="assets/textures/paint_blue_01.png"/>
+    <material name="t_paint_blue_01" texture="tx_paint_blue_01" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_paint_blue_02" type="2d" file="assets/textures/paint_blue_02.png"/>
+    <material name="t_paint_blue_02" texture="tx_paint_blue_02" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_paint_blue_03" type="2d" file="assets/textures/paint_blue_03.png"/>
+    <material name="t_paint_blue_03" texture="tx_paint_blue_03" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_paint_orange_00" type="2d" file="assets/textures/paint_orange_00.png"/>
+    <material name="t_paint_orange_00" texture="tx_paint_orange_00" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_paint_orange_01" type="2d" file="assets/textures/paint_orange_01.png"/>
+    <material name="t_paint_orange_01" texture="tx_paint_orange_01" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_paint_orange_02" type="2d" file="assets/textures/paint_orange_02.png"/>
+    <material name="t_paint_orange_02" texture="tx_paint_orange_02" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_paint_orange_03" type="2d" file="assets/textures/paint_orange_03.png"/>
+    <material name="t_paint_orange_03" texture="tx_paint_orange_03" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_cable_sheath_00" type="2d" file="assets/textures/cable_sheath_00.png"/>
+    <material name="t_cable_sheath_00" texture="tx_cable_sheath_00" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_cable_sheath_01" type="2d" file="assets/textures/cable_sheath_01.png"/>
+    <material name="t_cable_sheath_01" texture="tx_cable_sheath_01" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_cable_sheath_02" type="2d" file="assets/textures/cable_sheath_02.png"/>
+    <material name="t_cable_sheath_02" texture="tx_cable_sheath_02" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_cable_sheath_03" type="2d" file="assets/textures/cable_sheath_03.png"/>
+    <material name="t_cable_sheath_03" texture="tx_cable_sheath_03" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_vacuum_blanket_00" type="2d" file="assets/textures/vacuum_blanket_00.png"/>
+    <material name="t_vacuum_blanket_00" texture="tx_vacuum_blanket_00" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_vacuum_blanket_01" type="2d" file="assets/textures/vacuum_blanket_01.png"/>
+    <material name="t_vacuum_blanket_01" texture="tx_vacuum_blanket_01" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_vacuum_blanket_02" type="2d" file="assets/textures/vacuum_blanket_02.png"/>
+    <material name="t_vacuum_blanket_02" texture="tx_vacuum_blanket_02" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="tx_vacuum_blanket_03" type="2d" file="assets/textures/vacuum_blanket_03.png"/>
+    <material name="t_vacuum_blanket_03" texture="tx_vacuum_blanket_03" texrepeat="1 1" texuniform="true" specular="0.25" shininess="0.2" reflectance="0.03"/>
+    <texture name="lb_airlock-a2" type="2d" file="assets/labels/airlock-a2.png"/>
+    <material name="lm_airlock-a2" texture="lb_airlock-a2" specular="0.1" shininess="0.1"/>
+    <texture name="lb_canister-seal" type="2d" file="assets/labels/canister-seal.png"/>
+    <material name="lm_canister-seal" texture="lb_canister-seal" specular="0.1" shininess="0.1"/>
+    <texture name="lb_gate-1" type="2d" file="assets/labels/gate-1.png"/>
+    <material name="lm_gate-1" texture="lb_gate-1" specular="0.1" shininess="0.1"/>
+    <texture name="lb_gate-2" type="2d" file="assets/labels/gate-2.png"/>
+    <material name="lm_gate-2" texture="lb_gate-2" specular="0.1" shininess="0.1"/>
+    <texture name="lb_gate-3" type="2d" file="assets/labels/gate-3.png"/>
+    <material name="lm_gate-3" texture="lb_gate-3" specular="0.1" shininess="0.1"/>
+    <texture name="lb_gate-4" type="2d" file="assets/labels/gate-4.png"/>
+    <material name="lm_gate-4" texture="lb_gate-4" specular="0.1" shininess="0.1"/>
+    <texture name="lb_gate-5" type="2d" file="assets/labels/gate-5.png"/>
+    <material name="lm_gate-5" texture="lb_gate-5" specular="0.1" shininess="0.1"/>
+    <texture name="lb_low-gravity" type="2d" file="assets/labels/low-gravity.png"/>
+    <material name="lm_low-gravity" texture="lb_low-gravity" specular="0.1" shininess="0.1"/>
+    <texture name="lb_dust-recovery-bay" type="2d" file="assets/labels/dust-recovery-bay.png"/>
+    <material name="lm_dust-recovery-bay" texture="lb_dust-recovery-bay" specular="0.1" shininess="0.1"/>
+    <texture name="lb_brush-dock" type="2d" file="assets/labels/brush-dock.png"/>
+    <material name="lm_brush-dock" texture="lb_brush-dock" specular="0.1" shininess="0.1"/>
+    <texture name="lb_latch-press" type="2d" file="assets/labels/latch-press.png"/>
+    <material name="lm_latch-press" texture="lb_latch-press" specular="0.1" shininess="0.1"/>
+    <texture name="lb_caution-regolith" type="2d" file="assets/labels/caution-regolith.png"/>
+    <material name="lm_caution-regolith" texture="lb_caution-regolith" specular="0.1" shininess="0.1"/>
+    <texture name="lb_pressure" type="2d" file="assets/labels/pressure.png"/>
+    <material name="lm_pressure" texture="lb_pressure" specular="0.1" shininess="0.1"/>
+    <texture name="lb_o2" type="2d" file="assets/labels/o2.png"/>
+    <material name="lm_o2" texture="lb_o2" specular="0.1" shininess="0.1"/>
+    <texture name="lb_temp" type="2d" file="assets/labels/temp.png"/>
+    <material name="lm_temp" texture="lb_temp" specular="0.1" shininess="0.1"/>
+    <texture name="lb_battery" type="2d" file="assets/labels/battery.png"/>
+    <material name="lm_battery" texture="lb_battery" specular="0.1" shininess="0.1"/>
+    <texture name="lb_lunar-surface" type="2d" file="assets/labels/lunar-surface.png"/>
+    <material name="lm_lunar-surface" texture="lb_lunar-surface" specular="0.1" shininess="0.1"/>
+    <texture name="lb_sample-bay-01" type="2d" file="assets/labels/sample-bay-01.png"/>
+    <material name="lm_sample-bay-01" texture="lb_sample-bay-01" specular="0.1" shininess="0.1"/>
+    <texture name="lb_sample-bay-02" type="2d" file="assets/labels/sample-bay-02.png"/>
+    <material name="lm_sample-bay-02" texture="lb_sample-bay-02" specular="0.1" shininess="0.1"/>
+    <texture name="lb_sample-bay-03" type="2d" file="assets/labels/sample-bay-03.png"/>
+    <material name="lm_sample-bay-03" texture="lb_sample-bay-03" specular="0.1" shininess="0.1"/>
+    <texture name="lb_sample-bay-04" type="2d" file="assets/labels/sample-bay-04.png"/>
+    <material name="lm_sample-bay-04" texture="lb_sample-bay-04" specular="0.1" shininess="0.1"/>
+    <texture name="lb_sample-bay-05" type="2d" file="assets/labels/sample-bay-05.png"/>
+    <material name="lm_sample-bay-05" texture="lb_sample-bay-05" specular="0.1" shininess="0.1"/>
+    <texture name="lb_storage-tank-a" type="2d" file="assets/labels/storage-tank-a.png"/>
+    <material name="lm_storage-tank-a" texture="lb_storage-tank-a" specular="0.1" shininess="0.1"/>
+    <texture name="lb_storage-tank-b" type="2d" file="assets/labels/storage-tank-b.png"/>
+    <material name="lm_storage-tank-b" texture="lb_storage-tank-b" specular="0.1" shininess="0.1"/>
+    <texture name="lb_coolant-loop" type="2d" file="assets/labels/coolant-loop.png"/>
+    <material name="lm_coolant-loop" texture="lb_coolant-loop" specular="0.1" shininess="0.1"/>
+    <texture name="lb_power-bus" type="2d" file="assets/labels/power-bus.png"/>
+    <material name="lm_power-bus" texture="lb_power-bus" specular="0.1" shininess="0.1"/>
+    <texture name="lb_work-light-1" type="2d" file="assets/labels/work-light-1.png"/>
+    <material name="lm_work-light-1" texture="lb_work-light-1" specular="0.1" shininess="0.1"/>
+    <texture name="lb_work-light-2" type="2d" file="assets/labels/work-light-2.png"/>
+    <material name="lm_work-light-2" texture="lb_work-light-2" specular="0.1" shininess="0.1"/>
+    <texture name="lb_control-console" type="2d" file="assets/labels/control-console.png"/>
+    <material name="lm_control-console" texture="lb_control-console" specular="0.1" shininess="0.1"/>
+    <texture name="lb_calibration" type="2d" file="assets/labels/calibration.png"/>
+    <material name="lm_calibration" texture="lb_calibration" specular="0.1" shininess="0.1"/>
+    <texture name="lb_manipulator-ready" type="2d" file="assets/labels/manipulator-ready.png"/>
+    <material name="lm_manipulator-ready" texture="lb_manipulator-ready" specular="0.1" shininess="0.1"/>
+    <texture name="lb_dust-intake" type="2d" file="assets/labels/dust-intake.png"/>
+    <material name="lm_dust-intake" texture="lb_dust-intake" specular="0.1" shininess="0.1"/>
+    <texture name="lb_sealed-container" type="2d" file="assets/labels/sealed-container.png"/>
+    <material name="lm_sealed-container" texture="lb_sealed-container" specular="0.1" shininess="0.1"/>
+    <texture name="lb_waste-heat" type="2d" file="assets/labels/waste-heat.png"/>
+    <material name="lm_waste-heat" texture="lb_waste-heat" specular="0.1" shininess="0.1"/>
+    <texture name="lb_handrail" type="2d" file="assets/labels/handrail.png"/>
+    <material name="lm_handrail" texture="lb_handrail" specular="0.1" shininess="0.1"/>
+    <texture name="lb_emergency-vent" type="2d" file="assets/labels/emergency-vent.png"/>
+    <material name="lm_emergency-vent" texture="lb_emergency-vent" specular="0.1" shininess="0.1"/>
+    <material name="mat_glass" rgba="0.55 0.72 0.82 0.22" specular="0.9" shininess="0.9" reflectance="0.4"/>
+    <material name="mat_floor_dark" rgba="0.13 0.14 0.16 1" specular="0.2" shininess="0.2"/>
+    <material name="mat_sky" rgba="0.015 0.018 0.03 1" specular="0"/>
+    <material name="mat_moon_dust" rgba="0.56 0.54 0.5 1" specular="0.02" shininess="0.02"/>
+    <material name="mat_brush_handle" rgba="0.24 0.38 0.55 1" specular="0.3" shininess="0.25"/>
+    <material name="mat_bristle" rgba="0.84 0.76 0.58 1" specular="0.05" shininess="0.05"/>
+    <material name="mat_latch" rgba="0.9 0.36 0.12 1" specular="0.5" shininess="0.5"/>
+    <material name="mat_canister" rgba="0.33 0.37 0.42 1" specular="0.5" shininess="0.45"/>
+    <material name="mat_steel_dark" rgba="0.2 0.22 0.25 1" specular="0.35" shininess="0.35"/>
+    <mesh name="m_bench_chassis" file="assets/meshes/bench_chassis.obj"/>
+    <mesh name="m_bench_top_plate" file="assets/meshes/bench_top_plate.obj"/>
+    <mesh name="m_chute_manifold" file="assets/meshes/chute_manifold.obj"/>
+    <mesh name="m_canister_drum" file="assets/meshes/canister_drum.obj"/>
+    <mesh name="m_canister_cap" file="assets/meshes/canister_cap.obj"/>
+    <mesh name="m_bench_leg_a" file="assets/meshes/bench_leg_a.obj"/>
+    <mesh name="m_bench_leg_b" file="assets/meshes/bench_leg_b.obj"/>
+    <mesh name="m_tool_dock_shelf" file="assets/meshes/tool_dock_shelf.obj"/>
+    <mesh name="m_dock_bracket" file="assets/meshes/dock_bracket.obj"/>
+    <mesh name="m_cable_tray_bench" file="assets/meshes/cable_tray_bench.obj"/>
+    <mesh name="m_drain_pipe" file="assets/meshes/drain_pipe.obj"/>
+    <mesh name="m_sample_tray_rail" file="assets/meshes/sample_tray_rail.obj"/>
+    <mesh name="m_dust_hopper" file="assets/meshes/dust_hopper.obj"/>
+    <mesh name="m_airlock_frame" file="assets/meshes/airlock_frame.obj"/>
+    <mesh name="m_airlock_door" file="assets/meshes/airlock_door.obj"/>
+    <mesh name="m_storage_tank_a" file="assets/meshes/storage_tank_a.obj"/>
+    <mesh name="m_storage_tank_b" file="assets/meshes/storage_tank_b.obj"/>
+    <mesh name="m_pump_unit" file="assets/meshes/pump_unit.obj"/>
+    <mesh name="m_valve_wheel_a" file="assets/meshes/valve_wheel_a.obj"/>
+    <mesh name="m_valve_wheel_b" file="assets/meshes/valve_wheel_b.obj"/>
+    <mesh name="m_pressure_gauge_a" file="assets/meshes/pressure_gauge_a.obj"/>
+    <mesh name="m_pressure_gauge_b" file="assets/meshes/pressure_gauge_b.obj"/>
+    <mesh name="m_filter_canister" file="assets/meshes/filter_canister.obj"/>
+    <mesh name="m_condenser_coil" file="assets/meshes/condenser_coil.obj"/>
+    <mesh name="m_heat_exchanger" file="assets/meshes/heat_exchanger.obj"/>
+    <mesh name="m_coolant_manifold" file="assets/meshes/coolant_manifold.obj"/>
+    <mesh name="m_pipe_run_a" file="assets/meshes/pipe_run_a.obj"/>
+    <mesh name="m_pipe_run_b" file="assets/meshes/pipe_run_b.obj"/>
+    <mesh name="m_pipe_run_c" file="assets/meshes/pipe_run_c.obj"/>
+    <mesh name="m_pipe_run_d" file="assets/meshes/pipe_run_d.obj"/>
+    <mesh name="m_pipe_run_e" file="assets/meshes/pipe_run_e.obj"/>
+    <mesh name="m_pipe_run_f" file="assets/meshes/pipe_run_f.obj"/>
+    <mesh name="m_cable_bundle_a" file="assets/meshes/cable_bundle_a.obj"/>
+    <mesh name="m_cable_bundle_b" file="assets/meshes/cable_bundle_b.obj"/>
+    <mesh name="m_cable_bundle_c" file="assets/meshes/cable_bundle_c.obj"/>
+    <mesh name="m_conduit_clamp_a" file="assets/meshes/conduit_clamp_a.obj"/>
+    <mesh name="m_conduit_clamp_b" file="assets/meshes/conduit_clamp_b.obj"/>
+    <mesh name="m_conduit_clamp_c" file="assets/meshes/conduit_clamp_c.obj"/>
+    <mesh name="m_vent_duct_a" file="assets/meshes/vent_duct_a.obj"/>
+    <mesh name="m_vent_duct_b" file="assets/meshes/vent_duct_b.obj"/>
+    <mesh name="m_wall_panel_a" file="assets/meshes/wall_panel_a.obj"/>
+    <mesh name="m_wall_panel_b" file="assets/meshes/wall_panel_b.obj"/>
+    <mesh name="m_wall_panel_c" file="assets/meshes/wall_panel_c.obj"/>
+    <mesh name="m_wall_panel_d" file="assets/meshes/wall_panel_d.obj"/>
+    <mesh name="m_ceiling_rib_a" file="assets/meshes/ceiling_rib_a.obj"/>
+    <mesh name="m_ceiling_rib_b" file="assets/meshes/ceiling_rib_b.obj"/>
+    <mesh name="m_ceiling_rib_c" file="assets/meshes/ceiling_rib_c.obj"/>
+    <mesh name="m_ceiling_rib_d" file="assets/meshes/ceiling_rib_d.obj"/>
+    <mesh name="m_floor_plate_a" file="assets/meshes/floor_plate_a.obj"/>
+    <mesh name="m_floor_plate_b" file="assets/meshes/floor_plate_b.obj"/>
+    <mesh name="m_floor_plate_c" file="assets/meshes/floor_plate_c.obj"/>
+    <mesh name="m_floor_plate_d" file="assets/meshes/floor_plate_d.obj"/>
+    <mesh name="m_window_frame" file="assets/meshes/window_frame.obj"/>
+    <mesh name="m_window_mullion" file="assets/meshes/window_mullion.obj"/>
+    <mesh name="m_work_lamp_a" file="assets/meshes/work_lamp_a.obj"/>
+    <mesh name="m_work_lamp_b" file="assets/meshes/work_lamp_b.obj"/>
+    <mesh name="m_work_lamp_c" file="assets/meshes/work_lamp_c.obj"/>
+    <mesh name="m_control_console" file="assets/meshes/control_console.obj"/>
+    <mesh name="m_console_screen_a" file="assets/meshes/console_screen_a.obj"/>
+    <mesh name="m_button_pad" file="assets/meshes/button_pad.obj"/>
+    <mesh name="m_status_beacon" file="assets/meshes/status_beacon.obj"/>
+    <mesh name="m_rack_unit_a" file="assets/meshes/rack_unit_a.obj"/>
+    <mesh name="m_rack_unit_b" file="assets/meshes/rack_unit_b.obj"/>
+    <mesh name="m_overhead_arm" file="assets/meshes/overhead_arm.obj"/>
+    <mesh name="m_crate_a" file="assets/meshes/crate_a.obj"/>
+    <mesh name="m_crate_b" file="assets/meshes/crate_b.obj"/>
+    <mesh name="m_crate_c" file="assets/meshes/crate_c.obj"/>
+    <mesh name="m_toolkit_box" file="assets/meshes/toolkit_box.obj"/>
+    <mesh name="m_oxygen_tank_a" file="assets/meshes/oxygen_tank_a.obj"/>
+    <mesh name="m_oxygen_tank_b" file="assets/meshes/oxygen_tank_b.obj"/>
+    <mesh name="m_helmet_shell" file="assets/meshes/helmet_shell.obj"/>
+    <mesh name="m_seat_frame" file="assets/meshes/seat_frame.obj"/>
+    <mesh name="m_handrail_a" file="assets/meshes/handrail_a.obj"/>
+    <mesh name="m_handrail_b" file="assets/meshes/handrail_b.obj"/>
+    <mesh name="m_warning_post" file="assets/meshes/warning_post.obj"/>
+    <mesh name="m_vacuum_blanket_roll" file="assets/meshes/vacuum_blanket_roll.obj"/>
+    <mesh name="m_lunar_terrain" file="assets/meshes/lunar_terrain.obj"/>
+    <mesh name="m_lunar_ridge" file="assets/meshes/lunar_ridge.obj"/>
+    <mesh name="m_lunar_boulder_a" file="assets/meshes/lunar_boulder_a.obj"/>
+    <mesh name="m_lunar_boulder_b" file="assets/meshes/lunar_boulder_b.obj"/>
+    <mesh name="m_sign_plate_a" file="assets/meshes/sign_plate_a.obj"/>
+    <mesh name="m_sign_plate_b" file="assets/meshes/sign_plate_b.obj"/>
+    <mesh name="m_sign_plate_c" file="assets/meshes/sign_plate_c.obj"/>
+    <mesh name="m_sign_plate_d" file="assets/meshes/sign_plate_d.obj"/>
+    <mesh name="m_sign_plate_e" file="assets/meshes/sign_plate_e.obj"/>
+    <mesh name="m_sign_plate_f" file="assets/meshes/sign_plate_f.obj"/>
+  </asset>
+  <include file="assets/panda_visual.xml"/>
+  <worldbody>
+    <camera name="player" mode="fixed" pos="1.06 -0.56 1.47" xyaxes="0.683941 0.729537 -0.000000 -0.416487 0.390456 0.821025" fovy="52"/>
+    <camera name="whole_room" mode="fixed" pos="-0.05 -1.72 1.52" xyaxes="0.992348 -0.123472 0.000000 0.031144 0.250305 0.967666" fovy="70"/>
+    <camera name="handles_closeup" mode="fixed" pos="0.66 -0.46 0.99" xyaxes="0.911371 0.411587 -0.000000 -0.184004 0.407436 0.894505" fovy="42"/>
+    <camera name="robot_at_work" mode="fixed" pos="0.92 -0.5 1.06" xyaxes="0.795829 0.605522 -0.000000 -0.232201 0.305179 0.923552" fovy="48"/>
+    <camera name="lunar_window" mode="fixed" pos="0.02 0.58 1.2" xyaxes="1.000000 -0.000000 0.000000 0.000000 0.128692 0.991685" fovy="58"/>
+    <camera name="canister_latch" mode="fixed" pos="0.8 0.02 1.04" xyaxes="0.734803 0.678280 -0.000000 -0.380743 0.412472 0.827588" fovy="42"/>
+    <light name="sun_lunar" type="directional" pos="0.4 2.5 2.6" dir="-0.25 -1.0 -0.55" diffuse="1.45 1.36 1.22" specular="0.6 0.55 0.48" ambient="0.16 0.16 0.17"/>
+    <light name="key_overhead" type="point" pos="0.48 -0.15 1.58" dir="0 0 -1" diffuse="1.35 1.28 1.15" specular="0.4 0.35 0.3" attenuation="0.45 0.04 0.0" ambient="0.12 0.12 0.13"/>
+    <light name="fill_console" type="point" pos="1.0 0.62 1.25" dir="-0.3 -0.2 -1" diffuse="0.85 1.05 1.3" specular="0.3 0.35 0.4" attenuation="0.45 0.04 0.0" ambient="0.08 0.09 0.1"/>
+    <light name="rim_window" type="directional" pos="0.1 1.6 1.8" dir="0.2 -1.0 -0.7" diffuse="0.85 1.0 1.2" specular="0.25 0.28 0.32" ambient="0.08 0.09 0.1"/>
+    <light name="work_lamp_a" type="spot" pos="0.18 0.8 1.5" dir="0.52 -0.12 0.78" diffuse="1.45 1.24 0.9" specular="0.35 0.26 0.15" cutoff="42" exponent="4" attenuation="0.35 0.02 0.0"/>
+    <light name="work_lamp_b" type="spot" pos="0.92 0.68 1.46" dir="0.6 0.1 0.78" diffuse="1.4 1.26 1.0" specular="0.35 0.28 0.19" cutoff="42" exponent="4" attenuation="0.35 0.02 0.0"/>
+    <light name="work_lamp_c" type="spot" pos="0.5 -0.7 1.36" dir="0.52 -0.15 0.8" diffuse="1.35 1.28 1.1" specular="0.33 0.3 0.22" cutoff="42" exponent="4" attenuation="0.35 0.02 0.0"/>
+    <light name="tank_accent" type="point" pos="-0.55 0.35 1.2" dir="0 -1 -0.2" diffuse="0.75 0.95 1.25" specular="0.22 0.26 0.34" attenuation="0.45 0.04 0.0"/>
+    <light name="airlock_accent" type="point" pos="0.25 0.68 1.25" dir="0 -1 -0.2" diffuse="1.2 1.05 0.78" specular="0.26 0.22 0.16" attenuation="0.45 0.04 0.0"/>
+    <light name="console_glow" type="point" pos="1.02 0.54 0.98" dir="-0.46 -0.26 -0.18" diffuse="0.85 1.35 1.65" specular="0.2 0.3 0.38" attenuation="0.45 0.04 0.0"/>
+    <light name="underbench" type="point" pos="0.68 0.18 0.64" dir="0.0 0.6 0.3" diffuse="0.9 0.96 1.05" specular="0.16 0.18 0.2" attenuation="0.45 0.04 0.0"/>
+    <light name="lunar_bounce" type="directional" pos="0.2 2.2 0.7" dir="0.0 -1.0 0.15" diffuse="0.6 0.66 0.78" specular="0.18 0.2 0.26"/>
+    <light name="latch_worklight" type="point" pos="0.72 0.44 1.06" dir="-0.3 -0.3 -0.6" diffuse="1.15 1.0 0.8" specular="0.25 0.22 0.18" attenuation="0.28 0.02 0.0"/>
+    <geom name="room_floor" type="plane" size="3.2 3.2 0.05" pos="0 0 0" material="mat_floor_dark" contype="0" conaffinity="0" group="1"/>
+    <geom name="room_ceiling" type="box" size="1.75 1.75 0.04" pos="0.05 0.25 1.78" material="t_anodized_plate_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="room_wall_back_low" type="box" size="1.75 0.05 0.34" pos="0.05 1.16 0.34" material="t_anodized_plate_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="room_wall_back_side_l" type="box" size="0.28 0.05 0.65" pos="-1.42 1.16 1.32" material="t_anodized_plate_03" contype="0" conaffinity="0" group="1"/>
+    <geom name="room_wall_back_side_r" type="box" size="0.48 0.05 0.65" pos="1.25 1.16 1.32" material="t_anodized_plate_03" contype="0" conaffinity="0" group="1"/>
+    <geom name="room_wall_left" type="box" size="0.05 1.75 0.9" pos="-1.68 0.25 0.9" material="t_anodized_plate_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="room_wall_right" type="box" size="0.05 1.75 0.9" pos="1.78 0.25 0.9" material="t_anodized_plate_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="lunar_sky" type="box" size="8.0 8.0 0.05" pos="0.0 5.5 -0.3" material="mat_sky" contype="0" conaffinity="0" group="1"/>
+    <geom name="lunar_far_plane" type="box" size="7.0 0.05 2.8" pos="0.0 9.5 2.2" material="mat_sky" contype="0" conaffinity="0" group="1"/>
+    <geom name="pedestal_render" type="box" size="0.10 0.10 0.20" pos="0 0 0.20" material="t_anodized_plate_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="pedestal_plate_render" type="box" size="0.14 0.14 0.012" pos="0 0 0.012" material="mat_steel_dark" contype="0" conaffinity="0" group="1"/>
+    <geom name="table_top_render" type="box" size="0.12 0.24 0.008" pos="0.54 0 0.732" material="t_brushed_steel_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="gate_rail_render_0" type="box" size="0.023 0.024 0.008" pos="0.6825 -0.216 0.732" material="t_brushed_steel_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="rail_cover_0" type="box" size="0.023 0.003 0.001" pos="0.6825 -0.216 0.7405" material="t_hazard_stripe_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="gate_rail_render_1" type="box" size="0.023 0.008 0.008" pos="0.6825 -0.12 0.732" material="t_brushed_steel_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="rail_cover_1" type="box" size="0.023 0.003 0.001" pos="0.6825 -0.12 0.7405" material="t_hazard_stripe_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="gate_rail_render_2" type="box" size="0.023 0.008 0.008" pos="0.6825 -0.04 0.732" material="t_brushed_steel_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="rail_cover_2" type="box" size="0.023 0.003 0.001" pos="0.6825 -0.04 0.7405" material="t_hazard_stripe_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="gate_rail_render_3" type="box" size="0.023 0.008 0.008" pos="0.6825 0.04 0.732" material="t_brushed_steel_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="rail_cover_3" type="box" size="0.023 0.003 0.001" pos="0.6825 0.04 0.7405" material="t_hazard_stripe_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="gate_rail_render_4" type="box" size="0.023 0.008 0.008" pos="0.6825 0.12 0.732" material="t_brushed_steel_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="rail_cover_4" type="box" size="0.023 0.003 0.001" pos="0.6825 0.12 0.7405" material="t_hazard_stripe_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="gate_rail_render_5" type="box" size="0.023 0.024 0.008" pos="0.6825 0.216 0.732" material="t_brushed_steel_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="rail_cover_5" type="box" size="0.023 0.003 0.001" pos="0.6825 0.216 0.7405" material="t_hazard_stripe_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="canister_floor_render" type="box" size="0.0565 0.24 0.010" pos="0.6935 0 0.590" material="mat_canister" contype="0" conaffinity="0" group="1"/>
+    <geom name="canister_front_render" type="box" size="0.003 0.24 0.025" pos="0.642 0 0.625" material="mat_canister" contype="0" conaffinity="0" group="1"/>
+    <geom name="chute_back_render" type="box" size="0.004 0.24 0.090" pos="0.744 0 0.660" material="mat_canister" contype="0" conaffinity="0" group="1"/>
+    <geom name="dock_shelf_render" type="box" size="0.06 0.04 0.008" pos="0.50 -0.28 0.732" material="mat_steel_dark" contype="0" conaffinity="0" group="1"/>
+    <geom name="dock_xp_render" type="box" size="0.002 0.03 0.021" pos="0.521 -0.28 0.761" material="mat_steel_dark" contype="0" conaffinity="0" group="1"/>
+    <geom name="dock_xm_render" type="box" size="0.002 0.03 0.021" pos="0.479 -0.28 0.761" material="mat_steel_dark" contype="0" conaffinity="0" group="1"/>
+    <geom name="dock_yp_render" type="box" size="0.019 0.002 0.021" pos="0.5 -0.252 0.761" material="mat_steel_dark" contype="0" conaffinity="0" group="1"/>
+    <geom name="dock_ym_render" type="box" size="0.019 0.002 0.021" pos="0.5 -0.308 0.761" material="mat_steel_dark" contype="0" conaffinity="0" group="1"/>
+    <geom name="latch_console_render" type="box" size="0.030 0.020 0.045" pos="0.56 0.305 0.755" material="t_anodized_plate_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="latch_guide_render" type="box" size="0.040 0.004 0.018" pos="0.5475 0.294 0.80" material="mat_steel_dark" contype="0" conaffinity="0" group="1"/>
+    <body name="latch" pos="0.54 0.28 0.80">
+      <joint name="latch_joint" type="slide" axis="1 0 0" range="0 0.015"/>
+      <geom name="latch_geom" type="box" size="0.012 0.010 0.012" material="mat_latch" contype="0" conaffinity="0" group="1"/>
+    </body>
+    <body name="dust_0" pos="0.55 -0.16 0.755">
+      <freejoint name="dust_joint_0"/>
+      <geom name="dust_geom_0" type="cylinder" size="0.018 0.015" material="mat_moon_dust" contype="0" conaffinity="0" group="1"/>
+    </body>
+    <body name="dust_1" pos="0.55 -0.08 0.755">
+      <freejoint name="dust_joint_1"/>
+      <geom name="dust_geom_1" type="cylinder" size="0.018 0.015" material="mat_moon_dust" contype="0" conaffinity="0" group="1"/>
+    </body>
+    <body name="dust_2" pos="0.55 0.0 0.755">
+      <freejoint name="dust_joint_2"/>
+      <geom name="dust_geom_2" type="cylinder" size="0.018 0.015" material="mat_moon_dust" contype="0" conaffinity="0" group="1"/>
+    </body>
+    <body name="dust_3" pos="0.55 0.08 0.755">
+      <freejoint name="dust_joint_3"/>
+      <geom name="dust_geom_3" type="cylinder" size="0.018 0.015" material="mat_moon_dust" contype="0" conaffinity="0" group="1"/>
+    </body>
+    <body name="dust_4" pos="0.55 0.16 0.755">
+      <freejoint name="dust_joint_4"/>
+      <geom name="dust_geom_4" type="cylinder" size="0.018 0.015" material="mat_moon_dust" contype="0" conaffinity="0" group="1"/>
+    </body>
+    <body name="brush" pos="0.50 -0.28 0.86">
+      <freejoint name="brush_joint"/>
+      <geom name="brush_handle" type="box" size="0.012 0.007 0.055" pos="0 0 -0.045" material="mat_brush_handle" contype="0" conaffinity="0" group="1"/>
+      <geom name="brush_head" type="box" size="0.012 0.020 0.010" pos="0 0 -0.110" material="mat_bristle" contype="0" conaffinity="0" group="1"/>
+    </body>
+    <geom name="prop_bench_chassis" type="mesh" mesh="m_bench_chassis" pos="0.55 0.0 0.4" euler="0 0 0" material="t_anodized_plate_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_bench_top_plate" type="mesh" mesh="m_bench_top_plate" pos="0.54 0.0 0.726" euler="0 0 0" material="t_brushed_steel_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_chute_manifold" type="mesh" mesh="m_chute_manifold" pos="0.6935 0.0 0.552" euler="0 0 0" material="t_anodized_plate_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_canister_drum" type="mesh" mesh="m_canister_drum" pos="0.6935 0.0 0.25" euler="0 0 0" material="t_copper_pipe_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_canister_cap" type="mesh" mesh="m_canister_cap" pos="0.6935 0.0 0.58" euler="0 0 0" material="t_brushed_steel_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_bench_leg_a" type="mesh" mesh="m_bench_leg_a" pos="0.44 -0.22 0.36" euler="0 0 0" material="t_paint_blue_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_bench_leg_b" type="mesh" mesh="m_bench_leg_b" pos="0.44 0.22 0.36" euler="0 0 0" material="t_paint_blue_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_tool_dock_shelf" type="mesh" mesh="m_tool_dock_shelf" pos="0.5 -0.28 0.732" euler="0 0 0" material="t_anodized_plate_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_dock_bracket" type="mesh" mesh="m_dock_bracket" pos="0.5 -0.31 0.5" euler="0 0 0" material="t_brushed_steel_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_cable_tray_bench" type="mesh" mesh="m_cable_tray_bench" pos="0.5 0.0 0.66" euler="0 0 0" material="t_rubber_gasket_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_drain_pipe" type="mesh" mesh="m_drain_pipe" pos="0.72 0.0 0.45" euler="0 0 0" material="t_copper_pipe_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_sample_tray_rail" type="mesh" mesh="m_sample_tray_rail" pos="0.648 0.0 0.7435" euler="0 0 0" material="t_hazard_stripe_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_dust_hopper" type="mesh" mesh="m_dust_hopper" pos="0.85 -0.4 0.0" euler="0 0 0" material="t_hazard_stripe_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_airlock_frame" type="mesh" mesh="m_airlock_frame" pos="-1.2 1.08 1.2" euler="90 0 0" material="t_brushed_steel_03" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_airlock_door" type="mesh" mesh="m_airlock_door" pos="-1.2 1.12 1.2" euler="90 0 0" material="t_white_ceramic_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_storage_tank_a" type="mesh" mesh="m_storage_tank_a" pos="-0.55 0.6 0.0" euler="0 0 0" material="t_paint_blue_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_storage_tank_b" type="mesh" mesh="m_storage_tank_b" pos="-0.55 0.05 0.0" euler="0 0 0" material="t_paint_blue_03" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_pump_unit" type="mesh" mesh="m_pump_unit" pos="-0.35 -0.55 0.17" euler="0 0 0" material="t_anodized_plate_03" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_valve_wheel_a" type="mesh" mesh="m_valve_wheel_a" pos="-0.25 0.45 1.12" euler="0 90 0" material="t_copper_pipe_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_valve_wheel_b" type="mesh" mesh="m_valve_wheel_b" pos="0.55 0.62 0.95" euler="90 0 0" material="t_copper_pipe_03" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_pressure_gauge_a" type="mesh" mesh="m_pressure_gauge_a" pos="-1.61 0.9 1.35" euler="0 90 0" material="t_brushed_steel_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_pressure_gauge_b" type="mesh" mesh="m_pressure_gauge_b" pos="1.71 0.1 1.2" euler="0 90 0" material="t_brushed_steel_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_filter_canister" type="mesh" mesh="m_filter_canister" pos="0.95 0.25 0.0" euler="0 0 0" material="t_grille_mesh_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_condenser_coil" type="mesh" mesh="m_condenser_coil" pos="1.68 -0.2 0.9" euler="0 90 0" material="t_copper_pipe_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_heat_exchanger" type="mesh" mesh="m_heat_exchanger" pos="0.4 -0.82 0.21" euler="0 0 0" material="t_thermal_foil_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_coolant_manifold" type="mesh" mesh="m_coolant_manifold" pos="0.95 0.05 0.35" euler="0 0 0" material="t_brushed_steel_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_pipe_run_a" type="mesh" mesh="m_pipe_run_a" pos="0 0 0" euler="0 0 0" material="t_copper_pipe_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_pipe_run_b" type="mesh" mesh="m_pipe_run_b" pos="0 0 0" euler="0 0 0" material="t_brushed_steel_03" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_pipe_run_c" type="mesh" mesh="m_pipe_run_c" pos="0 0 0" euler="0 0 0" material="t_copper_pipe_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_pipe_run_d" type="mesh" mesh="m_pipe_run_d" pos="0 0 0" euler="0 0 0" material="t_paint_orange_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_pipe_run_e" type="mesh" mesh="m_pipe_run_e" pos="0 0 0" euler="0 0 0" material="t_brushed_steel_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_pipe_run_f" type="mesh" mesh="m_pipe_run_f" pos="0 0 0" euler="0 0 0" material="t_copper_pipe_03" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_cable_bundle_a" type="mesh" mesh="m_cable_bundle_a" pos="0 0 0" euler="0 0 0" material="t_cable_sheath_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_cable_bundle_b" type="mesh" mesh="m_cable_bundle_b" pos="0 0 0" euler="0 0 0" material="t_cable_sheath_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_cable_bundle_c" type="mesh" mesh="m_cable_bundle_c" pos="0 0 0" euler="0 0 0" material="t_cable_sheath_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_conduit_clamp_a" type="mesh" mesh="m_conduit_clamp_a" pos="0.1 0.78 1.54" euler="0 0 0" material="t_anodized_plate_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_conduit_clamp_b" type="mesh" mesh="m_conduit_clamp_b" pos="0.44999999999999996 0.78 1.54" euler="0 0 0" material="t_anodized_plate_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_conduit_clamp_c" type="mesh" mesh="m_conduit_clamp_c" pos="0.7999999999999999 0.78 1.54" euler="0 0 0" material="t_anodized_plate_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_vent_duct_a" type="mesh" mesh="m_vent_duct_a" pos="-0.62 0.95 1.58" euler="0 0 0" material="t_grille_mesh_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_vent_duct_b" type="mesh" mesh="m_vent_duct_b" pos="0.86 0.95 1.58" euler="0 0 0" material="t_grille_mesh_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_wall_panel_a" type="mesh" mesh="m_wall_panel_a" pos="-1.18 1.15 0.95" euler="0 0 0" material="t_anodized_plate_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_wall_panel_b" type="mesh" mesh="m_wall_panel_b" pos="-1.62 0.3 0.95" euler="0 0 90" material="t_anodized_plate_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_wall_panel_c" type="mesh" mesh="m_wall_panel_c" pos="1.72 0.3 0.95" euler="0 0 90" material="t_anodized_plate_03" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_ceiling_rib_a" type="mesh" mesh="m_ceiling_rib_a" pos="-0.9 0.25 1.72" euler="90 0 0" material="t_brushed_steel_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_ceiling_rib_b" type="mesh" mesh="m_ceiling_rib_b" pos="-0.30000000000000004 0.25 1.72" euler="90 0 0" material="t_brushed_steel_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_ceiling_rib_c" type="mesh" mesh="m_ceiling_rib_c" pos="0.29999999999999993 0.25 1.72" euler="90 0 0" material="t_brushed_steel_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_ceiling_rib_d" type="mesh" mesh="m_ceiling_rib_d" pos="0.8999999999999998 0.25 1.72" euler="90 0 0" material="t_brushed_steel_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_floor_plate_a" type="mesh" mesh="m_floor_plate_a" pos="-0.75 -0.25 0.01" euler="90 0 0" material="t_weld_seam_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_floor_plate_b" type="mesh" mesh="m_floor_plate_b" pos="-0.19999999999999996 -0.25 0.01" euler="90 0 0" material="t_weld_seam_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_floor_plate_c" type="mesh" mesh="m_floor_plate_c" pos="0.3500000000000001 -0.25 0.01" euler="90 0 0" material="t_weld_seam_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_floor_plate_d" type="mesh" mesh="m_floor_plate_d" pos="0.9000000000000001 -0.25 0.01" euler="90 0 0" material="t_weld_seam_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_window_frame" type="mesh" mesh="m_window_frame" pos="0.02 1.15 1.18" euler="0 0 0" material="t_anodized_plate_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_window_mullion" type="mesh" mesh="m_window_mullion" pos="0.02 1.13 1.18" euler="0 0 0" material="t_brushed_steel_03" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_work_lamp_a" type="mesh" mesh="m_work_lamp_a" pos="0.18 0.58 1.6" euler="65 0 15" material="t_anodized_plate_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_work_lamp_b" type="mesh" mesh="m_work_lamp_b" pos="0.92 0.7 1.48" euler="65 0 -25" material="t_anodized_plate_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_work_lamp_c" type="mesh" mesh="m_work_lamp_c" pos="0.5 -0.72 1.38" euler="50 0 0" material="t_anodized_plate_03" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_control_console" type="mesh" mesh="m_control_console" pos="1.02 0.62 0.0" euler="0 0 -35" material="t_console_screen_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_console_screen_a" type="mesh" mesh="m_console_screen_a" pos="1.02 0.6 0.95" euler="80 0 -35" material="t_console_screen_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_button_pad" type="mesh" mesh="m_button_pad" pos="0.94 0.54 0.83" euler="0 0 -35" material="t_hazard_stripe_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_status_beacon" type="mesh" mesh="m_status_beacon" pos="1.55 0.38 0.72" euler="0 0 0" material="t_paint_orange_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_rack_unit_a" type="mesh" mesh="m_rack_unit_a" pos="1.55 -0.1 0.36" euler="0 0 0" material="t_anodized_plate_03" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_rack_unit_b" type="mesh" mesh="m_rack_unit_b" pos="1.55 0.38 0.36" euler="0 0 0" material="t_anodized_plate_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_overhead_arm" type="mesh" mesh="m_overhead_arm" pos="0.5 -0.6 1.6" euler="0 0 0" material="t_brushed_steel_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_crate_a" type="mesh" mesh="m_crate_a" pos="-0.78 -0.62 0.0" euler="0 0 0" material="t_thermal_foil_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_crate_b" type="mesh" mesh="m_crate_b" pos="-0.3 -0.95 0.0" euler="0 0 0" material="t_paint_blue_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_crate_c" type="mesh" mesh="m_crate_c" pos="-0.8 -0.2 0.0" euler="0 0 0" material="t_hazard_stripe_03" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_toolkit_box" type="mesh" mesh="m_toolkit_box" pos="0.16 -0.86 0.0" euler="0 0 0" material="t_paint_orange_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_oxygen_tank_a" type="mesh" mesh="m_oxygen_tank_a" pos="-0.86 0.78 0.0" euler="0 0 0" material="t_white_ceramic_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_oxygen_tank_b" type="mesh" mesh="m_oxygen_tank_b" pos="-0.7 0.78 0.0" euler="0 0 0" material="t_white_ceramic_03" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_helmet_shell" type="mesh" mesh="m_helmet_shell" pos="-0.78 -0.62 0.48" euler="0 0 0" material="t_glass_frost_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_seat_frame" type="mesh" mesh="m_seat_frame" pos="1.05 -0.5 0.24" euler="0 0 0" material="t_rubber_gasket_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_handrail_a" type="mesh" mesh="m_handrail_a" pos="-0.6 0.88 0.95" euler="0 0 0" material="t_brushed_steel_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_handrail_b" type="mesh" mesh="m_handrail_b" pos="0.86 1.02 0.95" euler="0 0 0" material="t_brushed_steel_02" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_warning_post" type="mesh" mesh="m_warning_post" pos="0.66 -0.48 0.0" euler="0 0 0" material="t_hazard_stripe_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_vacuum_blanket_roll" type="mesh" mesh="m_vacuum_blanket_roll" pos="-0.92 0.42 0.0" euler="0 0 0" material="t_vacuum_blanket_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_lunar_terrain" type="mesh" mesh="m_lunar_terrain" pos="0.0 0.0 0.0" euler="0 0 0" material="t_lunar_regolith_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_lunar_ridge" type="mesh" mesh="m_lunar_ridge" pos="0.02 7.9 0.0" euler="0 0 0" material="t_lunar_regolith_01" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_sign_plate_a" type="mesh" mesh="m_sign_plate_a" pos="0 0 0" euler="0 0 0" material="t_brushed_steel_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_sign_plate_b" type="mesh" mesh="m_sign_plate_b" pos="0 0 0" euler="0 0 0" material="t_brushed_steel_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_sign_plate_c" type="mesh" mesh="m_sign_plate_c" pos="0 0 0" euler="0 0 0" material="t_brushed_steel_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_sign_plate_d" type="mesh" mesh="m_sign_plate_d" pos="0 0 0" euler="0 0 0" material="t_brushed_steel_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_sign_plate_e" type="mesh" mesh="m_sign_plate_e" pos="0 0 0" euler="0 0 0" material="t_brushed_steel_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="prop_sign_plate_f" type="mesh" mesh="m_sign_plate_f" pos="0 0 0" euler="0 0 0" material="t_brushed_steel_00" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_airlock-a2" type="plane" size="0.14 0.048 0.002" pos="-1.2 1.04 1.66" quat="0.707107 0.707107 0.000000 0.000000" material="lm_airlock-a2" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_canister-seal" type="plane" size="0.12 0.042 0.002" pos="0.6 -0.242 0.56" quat="0.707107 0.707107 0.000000 0.000000" material="lm_canister-seal" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_gate-1" type="plane" size="0.11 0.038 0.002" pos="-0.5 1.105 0.55" quat="0.707107 0.707107 0.000000 0.000000" material="lm_gate-1" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_gate-2" type="plane" size="0.11 0.038 0.002" pos="-0.25 1.105 0.55" quat="0.707107 0.707107 0.000000 0.000000" material="lm_gate-2" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_gate-3" type="plane" size="0.11 0.038 0.002" pos="0.0 1.105 0.55" quat="0.707107 0.707107 0.000000 0.000000" material="lm_gate-3" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_gate-4" type="plane" size="0.11 0.038 0.002" pos="0.25 1.105 0.55" quat="0.707107 0.707107 0.000000 0.000000" material="lm_gate-4" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_gate-5" type="plane" size="0.11 0.038 0.002" pos="0.5 1.105 0.55" quat="0.707107 0.707107 0.000000 0.000000" material="lm_gate-5" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_low-gravity" type="plane" size="0.18 0.058 0.002" pos="1.7 -0.62 1.42" quat="-0.500000 -0.500000 0.500000 0.500000" material="lm_low-gravity" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_dust-recovery-bay" type="plane" size="0.2 0.062 0.002" pos="0.95 1.105 1.15" quat="0.707107 0.707107 0.000000 0.000000" material="lm_dust-recovery-bay" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_brush-dock" type="plane" size="0.075 0.026 0.002" pos="0.5 -0.323 0.775" quat="0.707107 0.707107 0.000000 0.000000" material="lm_brush-dock" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_latch-press" type="plane" size="0.07 0.025 0.002" pos="0.56 0.283 0.725" quat="0.707107 0.707107 0.000000 0.000000" material="lm_latch-press" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_caution-regolith" type="plane" size="0.16 0.05 0.002" pos="0.5 -0.242 0.52" quat="0.707107 0.707107 0.000000 0.000000" material="lm_caution-regolith" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_pressure" type="plane" size="0.14 0.05 0.002" pos="-1.61 0.55 1.45" quat="0.500000 0.500000 0.500000 0.500000" material="lm_pressure" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_o2" type="plane" size="0.1 0.04 0.002" pos="-1.61 0.25 1.25" quat="0.500000 0.500000 0.500000 0.500000" material="lm_o2" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_temp" type="plane" size="0.1 0.04 0.002" pos="-1.61 -0.1 1.25" quat="0.500000 0.500000 0.500000 0.500000" material="lm_temp" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_battery" type="plane" size="0.1 0.038 0.002" pos="1.455 -0.1 0.82" quat="-0.500000 -0.500000 0.500000 0.500000" material="lm_battery" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_lunar-surface" type="plane" size="0.16 0.045 0.002" pos="0.02 1.108 1.585" quat="0.707107 0.707107 0.000000 0.000000" material="lm_lunar-surface" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_sample-bay-01" type="plane" size="0.11 0.038 0.002" pos="-0.55 1.105 0.4" quat="0.707107 0.707107 0.000000 0.000000" material="lm_sample-bay-01" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_sample-bay-02" type="plane" size="0.11 0.038 0.002" pos="-0.27 1.105 0.4" quat="0.707107 0.707107 0.000000 0.000000" material="lm_sample-bay-02" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_sample-bay-03" type="plane" size="0.11 0.038 0.002" pos="0.01 1.105 0.4" quat="0.707107 0.707107 0.000000 0.000000" material="lm_sample-bay-03" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_sample-bay-04" type="plane" size="0.11 0.038 0.002" pos="0.29 1.105 0.4" quat="0.707107 0.707107 0.000000 0.000000" material="lm_sample-bay-04" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_sample-bay-05" type="plane" size="0.11 0.038 0.002" pos="0.57 1.105 0.4" quat="0.707107 0.707107 0.000000 0.000000" material="lm_sample-bay-05" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_storage-tank-a" type="plane" size="0.12 0.044 0.002" pos="-0.55 0.312 0.75" quat="0.707107 0.707107 0.000000 0.000000" material="lm_storage-tank-a" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_storage-tank-b" type="plane" size="0.12 0.044 0.002" pos="-0.55 -0.238 0.75" quat="0.707107 0.707107 0.000000 0.000000" material="lm_storage-tank-b" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_coolant-loop" type="plane" size="0.14 0.048 0.002" pos="1.7 -0.28 0.76" quat="-0.500000 -0.500000 0.500000 0.500000" material="lm_coolant-loop" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_power-bus" type="plane" size="0.12 0.04 0.002" pos="1.455 0.4 0.55" quat="-0.500000 -0.500000 0.500000 0.500000" material="lm_power-bus" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_work-light-1" type="plane" size="0.1 0.034 0.002" pos="0.95 1.105 1.58" quat="0.707107 0.707107 0.000000 0.000000" material="lm_work-light-1" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_work-light-2" type="plane" size="0.1 0.034 0.002" pos="1.24 1.105 1.58" quat="0.707107 0.707107 0.000000 0.000000" material="lm_work-light-2" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_control-console" type="plane" size="0.16 0.052 0.002" pos="1.7 0.55 1.15" quat="-0.500000 -0.500000 0.500000 0.500000" material="lm_control-console" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_calibration" type="plane" size="0.12 0.042 0.002" pos="0.95 1.105 1.32" quat="0.707107 0.707107 0.000000 0.000000" material="lm_calibration" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_manipulator-ready" type="plane" size="0.16 0.05 0.002" pos="1.7 -0.15 1.3" quat="-0.500000 -0.500000 0.500000 0.500000" material="lm_manipulator-ready" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_dust-intake" type="plane" size="0.09 0.032 0.002" pos="0.647 0.0 0.625" quat="0.500000 0.500000 0.500000 0.500000" material="lm_dust-intake" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_sealed-container" type="plane" size="0.1 0.035 0.002" pos="0.957 0.0 0.35" quat="0.500000 0.500000 0.500000 0.500000" material="lm_sealed-container" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_waste-heat" type="plane" size="0.11 0.038 0.002" pos="0.4 -0.686 0.34" quat="0.000000 0.000000 0.707107 0.707107" material="lm_waste-heat" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_handrail" type="plane" size="0.11 0.04 0.002" pos="-0.78 1.105 1.02" quat="0.707107 0.707107 0.000000 0.000000" material="lm_handrail" contype="0" conaffinity="0" group="1"/>
+    <geom name="label_emergency-vent" type="plane" size="0.12 0.04 0.002" pos="1.7 0.85 1.45" quat="-0.500000 -0.500000 0.500000 0.500000" material="lm_emergency-vent" contype="0" conaffinity="0" group="1"/>
+  </worldbody>
+</mujoco>
