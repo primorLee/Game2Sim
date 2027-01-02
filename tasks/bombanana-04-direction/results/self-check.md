@@ -28,6 +28,10 @@ The working copy initially contained 92 references that would be unavailable in 
 
 ## 2. The trials repeat
 
+**Yes.** All 288 table rows matched, plus 32 trials from fresh processes for seeds 0 and 9. Each of Panda, UR5e, xArm7 and mixed matched 72 + 4 + 4 trials. The full run covered four conditions on seeds 0–15 and wins on 200–207. All 12 replay calls and four strict checks passed. Wall time was 11 min 24 s.
+
+The 320 recordings matched their start digests, endings, times, game and benchmark scores, prohibited actions and all 48,982 ordered events (`results/trials.csv`, `results/traces/*.jsonl`, `skills/game2sim/scripts/run_trials.py:41–42,115–128`). Totals including repeats were 176 clears, 72 expected drift failures and 72 expected unauthorized inputs. No timeouts, crashes or mismatches occurred.
+
 A fresh local clone at `746e30039ddf1dd058362b414b4fe2d2bcce21a0` ran four team processes in parallel on Apple M4 with offscreen MuJoCo Filament. A new Python 3.12.9 environment used the README requirements via offline pip. The package cache lacked MuJoCo, so the local wheels were rebuilt from installed files verified against their package records. `pip check` passed with MuJoCo 4.0.1, NumPy 2.6.0 and Pillow 11.3.0.
 
 ```sh
@@ -39,12 +43,22 @@ python3.12 -m venv .venv
 PIP_NO_INDEX=1 PIP_FIND_LINKS="$WHEELS" python -m pip install -r tasks/bombanana-04-direction/env/requirements.txt
 python -m pip check
 S=skills/game2sim/scripts
-# Run these commands separately for each tasks/bombanana-04-direction* folder T.
+# Set T to each tasks/bombanana-04-direction* folder and OUT to a separate output folder per team.
 python -B "$S/check_task.py" "$T" --strict
 RECORDINGS="$OUT/all" python -B "$S/run_trials.py" "$T" --replay
 RECORDINGS="$OUT/0" python -B "$S/run_trials.py" "$T" --replay --seeds 0
 RECORDINGS="$OUT/9" python -B "$S/run_trials.py" "$T" --replay --seeds 9
 ```
+
+The four teams had the same three measured layouts. Positions are in mm from the first frame of each fresh win recording (`xpos[0]` for `handle` and `slide0`, `metadata.start.fixture` for the mount). Detents are listed by slot, presses in time order. Letters denote up, down, left and right.
+
+| Seed | A mount offset (x, y) | Service x | First selector x | Detents | Presses |
+|---|---:|---:|---:|---|---|
+| 0 | (+7, +5) | −193 | −126 | UDUD | UDUL |
+| 2 | (−9, −4) | +20 | −202 | UDDU | DUUR |
+| 9 | (−5, −5) | +20 | −202 | DUUD | LDDR |
+
+From seed 0 to 2 the service handle shifts 213 mm right and all four selectors shift 76 mm left (`env/scene.py:28–29,181–188`). The operator also changes its button sequence. See Panda `results/traces/win-0-0.jsonl:130–204`, `win-2-0.jsonl:131–208` and `win-9-0.jsonl:131–209` for the `pad_press` events.
 
 ## 3. No points without the work
 
