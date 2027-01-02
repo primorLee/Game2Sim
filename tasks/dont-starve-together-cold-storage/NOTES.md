@@ -55,14 +55,25 @@ python "$T/tests/contact_probe.py" newton "$OUT/newton.json"
 
 Both solvers repeat each condition twice at 2 ms and 1 ms. Newton's high-friction creep falls to 0.893 mm at 1 ms. The low-friction analytical result is 188.943 mm. The discrepancy in static contact is a reason to retain separate reports. Only PhysX runs a scored episode.
 
+## Floor and mounting plate
+
+The Panda root is fixed to the world. Its flange plane is at z = 0 and the floor is at −775 mm. The 300 mm square foot, 224 mm square column and 300 mm square top plate touch face to face. [One set of dimensions](env/mount.py) drives both the static PhysX boxes and [the RTX support](dressing.py). The pedestal is independent of the table. Bolts, door, trim and vents are visual details. Neither anchor pull-out nor pedestal flex is modelled.
+
+The [mesh check](results/mount.json) transforms the lowest 2 mm of the actual base mesh at the measured pose, compares the three rendered boxes with their collider dimensions and checks the floor under the centre. The shortest horizontal clearance to an edge is **35.91 mm**. It also checks the root throughout the 19 included recordings. Run in a Python environment with NumPy and USD Python bindings. `python -S -m unittest` exercises the saved bounds and rejects a 205 mm plate and a 1 mm gap.
+
+```bash
+python "$T/tests/mount_probe.py" > "$OUT/mount.json"
+diff -u "$T/results/mount.json" "$OUT/mount.json"
+```
+
 ## Cameras and film
 
-Both [live interaction](demo.py) and [replay](capture.py) use the same Isaac RTX cameras, materials and poses in a separate display stage. Live observation was tested on seed 12000 with a 0.10 s extra wait. The run completed in 45.966 simulated seconds. The online callback is ordinary Python without process isolation. The main films use the elevated inventory view and wrist inset at 20 fps, 1280×720. The encoder holds the last state three seconds. Use Pillow in the simulator and NumPy, Pillow, system DejaVu fonts and FFmpeg with libx264 for the encoder.
+Both [live interaction](demo.py) and [replay](capture.py) use the same Isaac RTX cameras, materials and poses in a separate display stage. Live observation was tested on seed 12000 with a 0.10 s extra wait. The run completed in 45.966 simulated seconds. The online callback is ordinary Python without process isolation. The main films open on the floor mount and cut between a bench view and an inventory view with wrist inset at 20 fps, 1280×720. Each cut uses the same recorded clock. The encoder holds the last state three seconds. Use Pillow in the simulator and NumPy, Pillow, system DejaVu fonts and FFmpeg with libx264 for the encoder.
 
 ```bash
 for TAKE in win-12000 lose-12000 slip-100; do
   LOG="$PWD/$T/results/states/$TAKE.npz"
-  "$I" "$PWD/$T/capture.py" "$LOG" --out "$OUT/frames" --movie --samples 4
+  "$I" "$PWD/$T/capture.py" "$LOG" --out "$OUT/frames" --movie --samples 3 --cameras wide bench player wrist
   python "$T/movie.py" "$LOG" "$OUT/frames/$TAKE" "$OUT/$TAKE.mp4" --crf 23
 done
 ```

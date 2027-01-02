@@ -33,10 +33,15 @@ def font(size, bold=False, mono=False):
 
 
 class Frame:
-    def __init__(self, folder, index):
+    def __init__(self, folder, index, plan):
         self.index = index
         self.folder = folder
-        self.image = self.view("player")
+        # Cut between the same simulated instant on all cameras.
+        t = index / FPS
+        broad = t < (0.65 if plan == "slip" else 2.2)
+        bench = plan != "slip" and (t < 5.0 or 19.5 <= t < 23.2 or 38 <= t < 41.0)
+        self.camera = "wide" if broad else "bench" if bench else "player"
+        self.image = self.view(self.camera)
         if self.image.size != (WIDTH, HEIGHT):
             raise ValueError("Expected 1280 by 720 player image")
         self.d = ImageDraw.Draw(self.image, "RGBA")
@@ -116,6 +121,15 @@ def draw(frame, d, r, plan, seed, k):
         if stress
         else "Rank by " + ("remaining days" if plan == "win" else "freshness percent")
     )
+    if frame.camera == "wide":
+        frame.panel(20, 17, 353, 80)
+        frame.text(39, 43, "COLD STORAGE", 21, PAPER, True)
+        frame.text(39, 74, subtitle, 16, GOLD, True)
+        frame.panel(985, 17, 275, 80)
+        frame.text(1004, 43, "IIWA 14   /   " + plan.upper(), 17, PAPER, True)
+        frame.text(1004, 74, f"Seed {seed}    {t:05.2f} s", 15, MUTED, False, True)
+        frame.bar(0, HEIGHT - 5, WIDTH, 5, t / r["seconds"], GOLD)
+        return
     frame.head("COLD STORAGE", subtitle, plan, seed, score, t, r["seconds"], GOLD)
     frame.pip("wrist", 926, 17, 320, "IIWA 14   /   WRIST")
     frame.panel(20, 114, 280, 104)
@@ -232,7 +246,7 @@ def produce(source, folder, dest, limit=None, crf=20):
     ]
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as video:
         for j, k in enumerate(rows[:limit]):
-            frame = Frame(folder, j)
+            frame = Frame(folder, j, plan)
             draw(frame, data, report, plan, seed, k)
             encoded = frame.image.tobytes()
             video.stdin.write(encoded)

@@ -63,23 +63,81 @@ def counter(stage):
 
 
 def pedestal(s):
-    metal = S.Material.Define(s, "/Stand/Alloy")
-    shader = S.Shader.Define(s, "/Stand/Alloy/surface")
-    shader.CreateIdAttr("UsdPreviewSurface")
-    from pxr import Sdf
+    """The same foundation, upright and flange used by the static colliders."""
+    from pxr import Sdf, UsdLux as L
+    from env.mount import PLINTH_X as cx, solids
 
-    shader.CreateInput("diffuseColor", Sdf.ValueTypeNames.Color3f).Set(Gf.Vec3f(0.14, 0.17, 0.19))
-    shader.CreateInput("metallic", Sdf.ValueTypeNames.Float).Set(0.72)
-    shader.CreateInput("roughness", Sdf.ValueTypeNames.Float).Set(0.32)
-    metal.CreateSurfaceOutput().ConnectToSource(shader.ConnectableAPI(), "surface")
-    for i, (z, r, h) in enumerate(
-        [(-0.3875, 0.085, 0.775), (-0.025, 0.1025, 0.05), (-0.755, 0.1025, 0.04)]
-    ):
-        a = G.Cylinder.Define(s, "/Stand/p" + str(i))
+    G.Xform.Define(s, "/Stand")
+
+    def finish(name, color, metallic, rough):
+        root = "/Stand/Finishes/" + name
+        mat = S.Material.Define(s, root)
+        node = S.Shader.Define(s, root + "/surface")
+        node.CreateIdAttr("UsdPreviewSurface")
+        node.CreateInput("diffuseColor", Sdf.ValueTypeNames.Color3f).Set(Gf.Vec3f(*color))
+        node.CreateInput("metallic", Sdf.ValueTypeNames.Float).Set(metallic)
+        node.CreateInput("roughness", Sdf.ValueTypeNames.Float).Set(rough)
+        mat.CreateSurfaceOutput().ConnectToSource(node.ConnectableAPI(), "surface")
+        return mat
+
+    shell = finish("Enamel", (0.74, 0.77, 0.71), 0.075, 0.33)
+    rim = finish("Steel", (0.44, 0.50, 0.52), 0.36, 0.31)
+    graphite = finish("Graphite", (0.055, 0.079, 0.091), 0.25, 0.43)
+    brass = finish("Cuff", (0.76, 0.40, 0.10), 0.46, 0.36)
+    hatch = finish("Access", (0.52, 0.59, 0.57), 0.11, 0.37)
+
+    def block(name, xyz, size, paint):
+        b = G.Cube.Define(s, "/Stand/" + name)
+        b.CreateSizeAttr(1)
+        b.AddTranslateOp().Set(Gf.Vec3d(*xyz))
+        b.AddScaleOp().Set(Gf.Vec3f(*size))
+        S.MaterialBindingAPI.Apply(b.GetPrim()).Bind(paint)
+
+    def bolt(name, xyz, r, h, paint, axis="Z"):
+        a = G.Cylinder.Define(s, "/Stand/" + name)
+        a.CreateAxisAttr(axis)
         a.CreateRadiusAttr(r)
         a.CreateHeightAttr(h)
-        a.AddTranslateOp().Set(Gf.Vec3d(-0.09, 0, z))
-        S.MaterialBindingAPI.Apply(a.GetPrim()).Bind(metal)
+        a.AddTranslateOp().Set(Gf.Vec3d(*xyz))
+        S.MaterialBindingAPI.Apply(a.GetPrim()).Bind(paint)
+
+    for name, xyz, size in solids():
+        block(name, xyz, size, shell if name == "column" else rim)
+    # A continuous reveal around both plates and a contrasting upper register.
+    for i, (z, h, d, paint) in enumerate(
+        (
+            (-0.026, 0.005, 0.3005, graphite),
+            (-0.004, 0.005, 0.3006, shell),
+            (-0.047, 0.026, 0.233, graphite),
+            (-0.0645, 0.009, 0.231, brass),
+            (-0.718, 0.042, 0.242, graphite),
+            (-0.752, 0.013, 0.3005, graphite),
+        )
+    ):
+        block("band" + str(i), (cx, 0, z), (d, d, h), paint)
+    for i, x in enumerate((cx - 0.129, cx + 0.129)):
+        for j, y in enumerate((-0.129, 0.129)):
+            for level, z in enumerate((0.0, -0.739)):
+                tag = f"{i}{j}{level}"
+                bolt("washer" + tag, (x, y, z + 0.0015), 0.012, 0.003, graphite)
+                bolt("head" + tag, (x, y, z + 0.006), 0.0085, 0.006, rim)
+                bolt("socket" + tag, (x, y, z + 0.0091), 0.004, 0.0003, graphite)
+    block("doorEdge", (cx, -0.1125, -0.396), (0.168, 0.003, 0.419), graphite)
+    block("door", (cx, -0.114, -0.396), (0.162, 0.004, 0.411), hatch)
+    for i in range(4):
+        block(f"hole{i}", (cx, -0.1162, -0.548 + 0.014 * i), (0.089, 0.001, 0.005), graphite)
+        block(f"lip{i}", (cx, -0.1168, -0.545 + 0.014 * i), (0.090, 0.002, 0.002), rim)
+    for i, x in enumerate((cx - 0.066, cx + 0.066)):
+        for j, z in enumerate((-0.209, -0.583)):
+            bolt(f"rivet{i}{j}", (x, -0.117, z), 0.005, 0.003, graphite, "Y")
+    block("clasp", (cx + 0.046, -0.119, -0.264), (0.024, 0.007, 0.054), graphite)
+    block("catch", (cx + 0.046, -0.123, -0.259), (0.013, 0.004, 0.030), rim)
+    # A broad, warm floor bounce lets the front and right faces read in shadow.
+    bounce = L.SphereLight.Define(s, "/Lamps/BenchFill")
+    bounce.CreateRadiusAttr(0.30)
+    bounce.CreateColorAttr(Gf.Vec3f(1.0, 0.886, 0.742))
+    bounce.CreateIntensityAttr(1150.0)
+    bounce.AddTranslateOp().Set(Gf.Vec3d(0.23, -1.03, -0.235))
 
 
 def lid(s):

@@ -4,6 +4,8 @@
 
 ## Task
 
+[Compare both hands](results/media/hand.mp4) · [Dex3-1 setup, controls and limits](HAND.md) · [64 paired results](results/dexterity.csv)
+
 Five portions must remain edible for four days in *Don’t Starve Together*. The robot must open the Salt Box, distribute the cases between two stores, shut the lid and press the departure switch. With only two salt slots, should a 23% pumpkin get priority over 27% meat?
 
 [Win](results/media/win.mp4) · [Panda loss](../dont-starve-together-cold-storage/results/media/lose.mp4) · [Grip failure](../dont-starve-together-cold-storage/results/media/slip.mp4) · [Why the allocation changes](RULES.md#which-two-portions-need-salt)

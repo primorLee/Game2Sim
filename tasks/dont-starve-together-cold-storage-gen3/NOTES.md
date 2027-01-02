@@ -57,12 +57,14 @@ Both solvers repeat each condition twice at 2 ms and 1 ms. Newton's high-frictio
 
 ## Cameras and film
 
+For matched two-finger and three-finger excerpts with time-aligned load histories, see [the hand comparison](HAND.md). The main trial keeps the two-finger gripper.
+
 Both [live interaction](demo.py) and [replay](capture.py) use the same Isaac RTX cameras, materials and poses in a separate display stage. Live observation was tested on seed 12000 with a 0.10 s extra wait. The run completed in 49.634 simulated seconds. The online callback is ordinary Python without process isolation. The main films use the elevated inventory view and wrist inset at 20 fps, 1280×720. The encoder holds the last state three seconds. Use Pillow in the simulator and NumPy, Pillow, system DejaVu fonts and FFmpeg with libx264 for the encoder.
 
 ```bash
 for TAKE in win-12000; do
   LOG="$PWD/$T/results/states/$TAKE.npz"
-  "$I" "$PWD/$T/capture.py" "$LOG" --out "$OUT/frames" --movie --samples 4
+  "$I" "$PWD/$T/capture.py" "$LOG" --out "$OUT/frames" --movie --samples 5 --cameras player detail wrist
   python "$T/movie.py" "$LOG" "$OUT/frames/$TAKE" "$OUT/$TAKE.mp4" --crf 23
 done
 ```

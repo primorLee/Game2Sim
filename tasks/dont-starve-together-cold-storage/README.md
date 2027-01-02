@@ -8,7 +8,9 @@ Five portions must remain edible for four days in *Don’t Starve Together*. The
 
 [Win](results/media/win.mp4) · [Panda loss](results/media/lose.mp4) · [Grip failure](results/media/slip.mp4) · [Why the allocation changes](RULES.md#which-two-portions-need-salt)
 
-![Packing in a sunlit cabin](results/media/overview.jpg)
+![The full station and floor-mounted arm](results/media/overview.jpg)
+
+[Flange close-up](results/media/mount.jpg) · [Switch contact](results/media/switch.jpg) · [Mounting check](NOTES.md#floor-and-mounting-plate)
 
 ## Environment
 
