@@ -1,0 +1,12 @@
+{"t": 24.09, "event": "wire_pulled", "module": 4, "wire": 1, "color": "yellow", "score": 0, "strikes": 0}
+{"t": 24.09, "event": "module_disarmed", "module": 4, "score": 1, "strikes": 0}
+{"t": 33.31, "event": "wire_pulled", "module": 5, "wire": 4, "color": "red", "score": 1, "strikes": 0}
+{"t": 33.31, "event": "wrong_wire_cut", "module": 5, "wire": 4, "right_wire": 3, "score": 1, "strikes": 1}
+{"t": 33.31, "event": "strike", "module": 5, "score": 1, "strikes": 1}
+{"t": 60.59, "event": "wire_pulled", "module": 1, "wire": 1, "color": "yellow", "score": 1, "strikes": 1}
+{"t": 60.59, "event": "wrong_wire_cut", "module": 1, "wire": 1, "right_wire": 4, "score": 1, "strikes": 2}
+{"t": 60.59, "event": "strike", "module": 1, "score": 1, "strikes": 2}
+{"t": 69.42, "event": "wire_pulled", "module": 2, "wire": 1, "color": "blue", "score": 1, "strikes": 2}
+{"t": 69.42, "event": "wrong_wire_cut", "module": 2, "wire": 1, "right_wire": 4, "score": 1, "strikes": 3}
+{"t": 69.42, "event": "strike", "module": 2, "score": 1, "strikes": 3}
+{"t": 69.42, "event": "exploded", "why": "strike 3 of 3", "score": 1, "strikes": 3}
