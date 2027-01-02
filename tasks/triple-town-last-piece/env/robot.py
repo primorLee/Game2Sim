@@ -15,6 +15,7 @@ ARM_FILE = ("franka_emika_panda", "panda.xml")
 ARM_ROOT = "link0"                         # the body of the arm file that is fixed to the base
 MOUNT_QUAT = "1 0 0 0"                     # how the root sits on the column of the base
 MOUNT_X = 0.22                             # m: how far ahead of the middle of the base the column carries the arm (own choice)
+COLUMN = 0.30                              # m: how high the column on the base is, which carries the arm (own choice)
 
 ARM_JOINTS = [f"arm/joint{i}" for i in range(1, 8)]
 ARM_ACTUATORS = [f"arm/actuator{i}" for i in range(1, 8)]

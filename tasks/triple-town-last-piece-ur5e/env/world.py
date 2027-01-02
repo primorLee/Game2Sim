@@ -18,7 +18,7 @@ ARM = MENAGERIE / R.ARM_FILE[0] / R.ARM_FILE[1]      # the arm of env/robot.py
 
 BASE = (0.48, 0.395, 0.148)     # half sizes of the Clearpath Ridgeback body, 0.96 x 0.79 x 0.296 m (data sheet)
 BASE_Z = 0.15                   # centre height of the body. It floats 2 mm above the floor: see NOTES.md
-PEDESTAL = 0.30                 # a column of 0.30 m on the base carries the arm, so that it works at counter height
+PEDESTAL = R.COLUMN              # a column on the base carries the arm, so that it works at counter height: how high, env/robot.py says
 ARM_MOUNT = (R.MOUNT_X, 0.0, 0.30 + PEDESTAL)   # where the root of the arm sits on the base: how far forward, env/robot.py says
 
 

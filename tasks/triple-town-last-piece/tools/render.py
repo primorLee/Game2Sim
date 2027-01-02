@@ -29,6 +29,7 @@ TASK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(TASK))
 
 from env import layout as L  # noqa: E402
+from env import robot as R  # noqa: E402
 from env import world as W  # noqa: E402
 from env.rules import NUMBERS  # noqa: E402
 
@@ -193,7 +194,7 @@ def main(src, dst, view="track", stills=()):
              f"  |  seed {meta['seed']}  |  speed x{speed:.3g}", big, (255, 255, 255)),
             (f"score {int(rec['score'][i])}   goal: one hut   merges {int(rec['merges'][i])} / 3   clock {float(rec['clock'][i]):5.1f} / {round_s:.0f} s", big, (255, 235, 120)),
             (f"dealt now:  {deal[0] if deal else '-'}      then:  {', '.join(deal[1:]) or '-'}", small, (170, 255, 170)),
-            (f"robot: {rec['action'][i]}", small, (255, 255, 255)),
+            (f"robot: {R.NAME}  |  {rec['action'][i]}", small, (255, 255, 255)),
         ]
         y = 8
         for text, f, colour in lines:

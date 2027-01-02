@@ -16,6 +16,7 @@ GRIPPER_FILE = ("robotiq_2f85", "2f85.xml")
 ARM_ROOT = "base"                          # the body of the arm file that is fixed to the base
 MOUNT_QUAT = "0 0 0 1"                     # turned by half a turn against Menagerie, so that the arm works forward
 MOUNT_X = 0.22                             # m: how far ahead of the middle of the base the column carries the arm (own choice)
+COLUMN = 0.30                              # m: how high the column on the base is, which carries the arm (own choice)
 
 ARM_JOINTS = [f"arm/{n}_joint" for n in ("shoulder_pan", "shoulder_lift", "elbow", "wrist_1", "wrist_2", "wrist_3")]
 ARM_ACTUATORS = [f"arm/{n}" for n in ("shoulder_pan", "shoulder_lift", "elbow", "wrist_1", "wrist_2", "wrist_3")]
