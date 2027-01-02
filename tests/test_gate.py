@@ -307,6 +307,7 @@ class Steps(unittest.TestCase):
         self.assertTrue(changed(lastEditedAt=later))
         self.assertTrue(changed(commits={"nodes": [{"commit": {"committedDate": later, "checkSuites": {"nodes": []}}}]}))
         self.assertTrue(changed(commits={"nodes": [{"commit": {"committedDate": before, "checkSuites": {"nodes": [{"createdAt": later}]}}}]}))  # an old commit, pushed today
+        self.assertFalse(changed(commits={"nodes": [{"commit": {"committedDate": later, "checkSuites": {"nodes": [{"createdAt": before}]}}}]}))  # the clock of its author is fast
         self.assertTrue(changed(timelineItems={"nodes": [{"createdAt": later}]}))  # no draft any more
         self.assertFalse(changed(more=[said("somebody", later)]))  # a word under a pull request changes nothing in it
         self.assertTrue(changed(False, more=[said("somebody", later)]))  # under a proposal, it may be the picture that was missing

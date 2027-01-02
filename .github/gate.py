@@ -444,7 +444,8 @@ def times(x, is_pull):
     said = [c["at"] for c in x["comments"] if c["by"] == x["by"]]
     ours = last(c["at"] for c in x["comments"] if c["ours"] and c["by"] != x["by"])
     rules = last(c["at"] for c in x["comments"] if c["ours"] and c["by"] != x["by"] and re.search(r"(?i)self-check|what-a-task-needs|CONTRIBUTING", c["body"]))  # a welcome tells nobody the rules
-    changed = last([x["createdAt"], x.get("lastEditedAt"), commit.get("committedDate"), suites[0].get("createdAt"), *moves, *([] if is_pull else said)])
+    pushed = suites[0].get("createdAt") or commit.get("committedDate")  # the clock of GitHub, if it knows the commit, and not that of the author's computer
+    changed = last([x["createdAt"], x.get("lastEditedAt"), pushed, *moves, *([] if is_pull else said)])
     asked = last([ours, *(mark["createdAt"] for mark in (x.get("marks") or {}).get("nodes") or [] if mark["label"]["name"] == REVISE)])  # the label alone is a word of ours too
     return {"waits": REVISE in x["labels"] and asked > last([changed, *said]), "done": changed > asked, "told": rules > SINCE and rules > changed}
 
