@@ -232,11 +232,13 @@ def mobile():
             box(cx+a, cy+side*.082,(.284+MOUNT-.035)/2,.009,.006,MOUNT-.323,"black",.001)
             box(cx+side*.082,cy+a,(.284+MOUNT-.035)/2,.006,.009,MOUNT-.323,"black",.001)
         box(cx+side*.082,cy,(.284+MOUNT-.035)/2,.004,.054,.084,"gold",.001)
-    box(cx,cy,MOUNT-.022,.195,.195,.024,"gun",.005)
-    post(cx,cy,MOUNT-.010,.095,.010,"nail",40)
-    for sx in (-1,1):
-        for sy in (-1,1):
-            post(cx+.079*sx,cy+.079*sy,MOUNT-.011,.009,.008,"steel",6)
+    # The chassis is drawn with a -90 degree yaw. Offset along its local Y.
+    box(cx, cy, MOUNT - .0295, .195, .195, .011, "gun", .002)
+    box(cx, cy - .040, MOUNT - .012, .250, .280, .024, "nail", .003)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            post(cx + .109*sx, cy - .040 + .123*sy, MOUNT, .010, .002, "black", 24)
+            post(cx + .109*sx, cy - .040 + .123*sy, MOUNT + .002, .0075, .005, "steel", 6)
     box(-0.148, -0.074, 0.256, 0.159, 0.212, 0.007, "nail", 0.003)
     box(-0.148, -0.074, 0.26, 0.141, 0.191, 0.002, "black")
     label("FIELD", (-0.148, -0.11, 0.2614), 0.031, "cream")

@@ -189,8 +189,15 @@ def chassis(stage):
     box(
         stage,
         path + "/pedestal",
-        (PX, 0.0, (0.2535 + MOUNT) / 2),
-        (0.195, 0.195, MOUNT - 0.2535),
+        (PX, 0.0, (0.2535 + MOUNT - 0.024) / 2),
+        (0.195, 0.195, MOUNT - 0.024 - 0.2535),
+    )
+    # The Panda foot projects farther behind joint one.
+    box(
+        stage,
+        path + "/flange",
+        (PX - 0.040, 0.0, MOUNT - 0.012),
+        (0.280, 0.250, 0.024),
     )
     rubber = material(stage, "Tread", 1.05)
     # Effective contact at each hub. A free ball supplies passive roller
