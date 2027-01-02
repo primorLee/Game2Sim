@@ -65,6 +65,8 @@ Use `--replay --only lose`, `--replay --only lose_rule_off` or `--replay --only 
 
 ## Results
 
+[Seven-item review](results/self-check.md) · [Independent attempts and per-mark results](results/models/README.md)
+
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
