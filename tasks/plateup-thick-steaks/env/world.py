@@ -348,7 +348,7 @@ class World:
 
         rows: the time and all joints, those of steaks and dishes are their poses. names: what stands in which column. control: what the motors
         get. touching: what the robot touches, in the order of `things`. resting: which steaks and dishes, in the same order, touch anything
-        else, without a dish and the steak in it. stages: how far each steak is cooked, a number of `cooked`. score: that of the game. doing: a
+        else. A steak in a dish counts for the steak, not for the dish. stages: how far each steak is cooked, a number of `cooked`. score: that of the game. doing: a
         number of `actions`. events: the trace, as JSON."""
         if self.rows:
             RECORDINGS.mkdir(exist_ok=True)
