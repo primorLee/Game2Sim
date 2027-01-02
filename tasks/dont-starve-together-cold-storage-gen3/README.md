@@ -56,6 +56,8 @@ The 16 inventories form eight pairs. The five percentages and positions are iden
 
 **Limits.** The handled objects are rigid cases with food illustrations and relief. They can slip, fall, tip and collide. Their contents cannot deform, split or spill. The rails are ideal joints. The cover detector resolves the rigid assembly. The room, decorative hardware and view outside are scenery. The straight docking lane uses cylindrical drive contacts, with no lateral Mecanum manoeuvres. No original-game playthrough, blind recognition study, learned policy, real robot or independent hardware reproduction is claimed.
 
+[Seven-item self-check for all three robots](../dont-starve-together-cold-storage/results/self-check.md). The towel, plants, food relief and shelf props are visual details. They have no soft-body model. Two independent models have yet to play this task. The experiment isolates one game decision in a custom round. See items 4, 5 and 6 for the remaining gaps.
+
 ## Work record
 
 @Diffire selected the allocation question and asked for physical slip, switch travel and a comparison across embodiments. An OpenAI Codex assistant implemented the simulator, controls, original visuals, tests and write-up, and ran the trials. The project owner requested 6.3 Astra. The client setting is self-reported, without an independently recorded build ID. The owner estimated about two human hours for the initial two tasks combined. Later revision time was not tracked. No project-team implementation assistance was used.
