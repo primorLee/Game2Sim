@@ -1,0 +1,15 @@
+{
+  "id": "rob-run-street-dropoff",
+  "game": "ROB RUN",
+  "part": "Carry five crates of goods from a shop rack to a drop-off table past a patrolling police officer",
+  "ability": "Awareness of others",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "MuJoCo 3.8.0 with the MuJoCo Menagerie Franka Emika Panda on a wheeled base",
+  "trial": "env.trial:run",
+  "seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115],
+  "plans": {"win": "win", "lose": "lose", "shortcut": "shortcut"},
+  "tested_rule": "noticed",
+  "why_no_rule_off": "",
+  "prohibited_events": ["pushed_good", "dropped_good"],
+  "on_github": {"python": "3.12", "setup": ["pip install -r env/requirements.txt"]}
+}
