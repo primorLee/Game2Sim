@@ -65,3 +65,7 @@ None.
 - The manual says the bomb explodes at the first strike when it has no strike indicator. Our bomb has one (the strike lamps next to the timer).
 - How long the countdown of a given mission is: not looked up. 300 s is our own choice.
 - Whether a disarmed module ignores later cuts: assumed, not found.
+
+## Robots
+
+The three folders of this level, for the Panda, the UR5e, and the Gen3, play the same rules, with the same numbers and the same seeds. No time is scaled for any robot. In the scene, only the column under the arm changes: 0.30 m high and 0.15 m ahead of the middle of the base for the Panda and the UR5e, 0.50 m and 0.37 m for the Gen3 (see `env/robot.py`).

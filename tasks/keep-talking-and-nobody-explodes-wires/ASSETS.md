@@ -13,7 +13,7 @@ The base of the robot is drawn as a box of the size of a Clearpath Ridgeback, 0.
 **How to get them.**
 
 ```bash
-python env/fetch_assets.py     # run in the task folder. Downloads the Panda at the fixed commit and checks every file against its SHA-256 in env/assets.json
+python env/fetch_assets.py     # run in the task folder. Downloads the Panda at the fixed commit (the robot of env/robot.py) and checks every file against its SHA-256 in env/assets.json
 ```
 
 The textures need no download. Rendering makes them. The videos and the recordings of every seed are in a Hugging Face dataset, see the README.

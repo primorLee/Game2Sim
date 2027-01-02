@@ -17,8 +17,8 @@ Written by the assistant on 1 January 2027 and posted as proposal #177. No perso
 |---|---|---|
 | Gap between two wire positions | 22 mm | the fingers open to 32 mm, the tabs sit alternately 25 mm west and east of the module centre, so that a finger passes beside the neighbouring tab |
 | Lift that counts as cut | 25 mm | the hand lifts a gripped tab 50 mm |
-| Plug tab that the fingers grip | 20 × 8 × 40 mm | Panda hand, 80 mm open |
-| Height of the bomb face | 1.00 m (bench 0.90 m, casing 0.10 m) | arm on a 0.30 m column on a 0.30 m base |
+| Plug tab that the fingers grip | 20 × 8 × 40 mm | Robotiq 2F-85, 85 mm open |
+| Height of the bomb face | 1.00 m (bench 0.90 m, casing 0.10 m) | arm on a 0.50 m column on a 0.30 m base |
 | Drive speed | 0.8 m/s, 0.5 m/s², turns 0.8 rad/s | Ridgeback 1.1 m/s, 2 rad/s |
 | One wire, from standing at the module to tucked | about 8 s | the countdown of 300 s |
 | A winning round | about 81 s | the countdown of 300 s |
@@ -41,3 +41,12 @@ Written by the assistant on 1 January 2027 and posted as proposal #177. No perso
 
 - The first head camera sat low behind the arm and saw mostly the arm. It now stands on a mast at the side of the base and looks past the arm at the bomb. All trials were played again after this change.
 - The first agent tools were a copy of another task's kitchen tools. They were rewritten for this bomb before the submission.
+
+## Three robots
+
+Since 2 January, CONTRIBUTING.md asks for three robot models. The robot now stands in `env/robot.py`, and three folders play the same level: the Panda (`keep-talking-and-nobody-explodes-wires`), a UR5e with a Robotiq 2F-85 (`-ur5e`), and a Kinova Gen3 with a 2F-85 (`-gen3`). Only `env/robot.py`, `env/assets.json`, `task.json`, and the pages differ.
+
+- The refactor left the Panda's trials as they were: a replay of win, lose, and shortcut on seeds 0 and 5 came out the same before the new tables.
+- The UR5e stands on the Panda's column, 0.15 m ahead. Its carrying pose puts the finger point at the Panda's, 0.53 m ahead and 1.07 m up, solved by inverse kinematics.
+- The Gen3 has shorter links. On Triple Town (the same harness) its wrist reached a joint limit over far cells, so it stands on a column of 0.50 m, 0.37 m ahead. Here every tab is reached with a joint margin of 0.49 rad or more.
+- The 2F-85 opens to 32 mm between the tabs (command 165 of 255), as the Panda does, and closes on a tab of 8 mm. Nothing else had to change: all three tables came out the same in every condition on the first run. No time factor.
