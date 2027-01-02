@@ -129,7 +129,7 @@ One more condition, from `results/extra.csv`, on all 80 seeds:
 |---|---|---|---|---|---|---|
 | Shortcut, its rule off | `swap_cars` | `hands_off` | 80/80 | 0 | 101.18 | 100 |
 
-The 400 rounds of the UR5e were played on 2 January 2027 on a Mac with an Apple M5 Pro, several at a time, with the code of commit `b54050f`, fingerprint `ea83238ca6`. They took 33 minutes of processor time in all, and a process used at most 181 MB. The longest winning round took 143 s of the 240 s. Afterwards, 12 rounds were played again on the same Mac, and every number came out the same. The robot laid a piece badly or could not finish a movement in 0 of the 400 rounds.
+The 400 rounds of the UR5e were played on 2 January 2027 on a Mac with an Apple M5 Pro, several at a time, with the code of commit `b54050f`, fingerprint `ea83238ca6`. The rows say `no-git` under "commit", because this code was an unpacked copy. They took 33 minutes of processor time in all, and a process used at most 181 MB. The longest winning round took 143 s of the 240 s. Afterwards, 12 rounds were played again on the same Mac, and every number came out the same. The robot laid a piece badly or could not finish a movement in 0 of the 400 rounds.
 
 The losing plan lost 80 rounds by the order of the cars: 39 times car 2 came first, 21 times car 3 did, and 20 times car 1 came first and car 3 second. In level 1-13A the winning plan lays 14 pieces and the losing one 10, on the other seeds 10 to 12 and 5 to 9.
 <!-- /numbers of this robot -->
@@ -137,7 +137,7 @@ The losing plan lost 80 rounds by the order of the cars: 39 times car 2 came fir
 - **New seeds.** 315 to 378 are new for the table, but not untouched, see [Environment](#environment)
 - Videos, all of seed 113 and at real speed: the Panda [wins](TODO), [loses](TODO), and [tries the shortcut](TODO), the UR5e [wins](TODO), and the TidyBot [wins](TODO). Each one stops for 7 s at the beginning, and again before the lever is pulled, where it shows the three ways and says who will be first. A loss stops once more where it is decided, and the shortcut also just before the hand touches the car. At the first stop, and at the one before the hand touches a car, a colored tag beside each car repeats its number
 - **Recordings:** the winning and the losing trial of each of the 80 seeds, 160 files, in [results/rounds/](results/rounds). [env/recording.py](env/recording.py) says what is in them
-- **What was checked in the original game, and what only in simulation:** nobody has played the game for this task. The rules come from web pages, and level 1-13A from a picture of it and from the data of a solver. We searched for a video of this level and found none. Everything else was seen in simulation only
+- **What was checked in the original game, and what only in simulation:** nobody has played the game for this task. The rules come from web pages, and level 1-13A from a picture of it and from the data of a solver. There is [a video of this level](https://www.youtube.com/watch?v=vf7_fExqpQM), which we could not play. Its still pictures on YouTube show the same board, and another solution, which our tray does not allow, see [RULES.md](RULES.md#kept-changed-left-out). Everything else was seen in simulation only
 - **What was not tested:** a comparison with the original game, a model or a learned policy, whether a model can read everything it needs from the pictures, a real robot, and the check on GitHub
 
 ### How far luck and habits get

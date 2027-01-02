@@ -94,7 +94,7 @@ Not tried: pieces that lie as badly as the rules still allow, to slow down one c
 
 **Earlier tables.** An earlier version of this task, with the Panda alone, without level 1-13A, and with a hand that looked at the true pose, played 400 rounds on seeds 300 to 379. They are in the history of this repository at commit `6cef686`, with the fingerprint `d992ab9643`, and nobody should compare them with the ones of today. That version won 80 of 80 with the winning plan and lost 80 of 80 with the losing one. We have not deleted that commit.
 
-**The tables of this version** were played on 2 January 2027 on one Mac, 400 rounds for each robot. Those of the Panda and the UR5e are from commit `b54050f`. Every winning round was won, every losing one was lost, and no piece lay badly.
+**The tables of this version** were played on 2 January 2027 on one Mac, 400 rounds for each robot. Those of the Panda and the UR5e were played from an unpacked copy of commit `b54050f`, without git. So their rows say `no-git` under "commit", and the fingerprint under "code" tells the version. Every winning round was won, every losing one was lost, and no piece lay badly.
 
 **The TidyBot has played its table twice.** The first time, with commit `b54050f` and the fingerprint `9d1ad6e269`:
 

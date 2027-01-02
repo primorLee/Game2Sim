@@ -1,6 +1,6 @@
 # Rules
 
-We read these pages on 1 and 2 January 2027, and looked at pictures of the game, but at no video. Nobody on our team has played the game for this task yet.
+We read these pages on 1 and 2 January 2027, and looked at pictures of the game. We found a video of the level (I), but YouTube asked us to sign in, so we could not play it, and saw only the still pictures that YouTube shows of it. Nobody on our team has played the game for this task yet.
 
 | Letter | Source | What it says about the rules |
 |---|---|---|
@@ -12,6 +12,7 @@ We read these pages on 1 and 2 January 2027, and looked at pictures of the game,
 | F | [gameplay.tips, a guide to all levels](https://gameplay.tips/guides/railbound-full-walkthrough.html), and its [picture of level 1-13A](https://gameplay.tips/wp-content/uploads/2022/09/1-13A.jpg) | The solved level with everything on the screen: the grid, the three cars, the track, the name of the level, the number of pieces that are left, and the keys |
 | G | [The data of level 1-13A](https://github.com/Th1nhNg0/railbound_cp) for the solver of E | The size of the grid, the cells and headings of the cars, the way out, and 14 pieces at most |
 | H | [steamah.com, a guide to all levels](https://steamah.com/railbound-complete-walkthrough-guide-for-all-level/) | The same solution of level 1-13A |
+| I | [A video of level 1-13A](https://www.youtube.com/watch?v=vf7_fExqpQM), by Random Puzzles. We saw still pictures of it, and not the video itself | The same board and 14 pieces at most, another solution, and the train that drives off in the order 1, 2, 3 |
 
 The page of the makers, afterburn.games, did not let us read it (error 429). So nothing here rests on it. No picture of the game is in this folder.
 
@@ -44,7 +45,7 @@ The page of the makers, afterburn.games, did not let us read it (error 429). So 
 
 ## Kept, changed, left out
 
-The level is **1-13A** of the game. It is seed 113 here, the first one of every table. We read it from a picture of the solved level in two guides (F, H) and from the data of a solver (G), and compared both cell by cell. We searched for a video of this level on 2 January 2027 and found none, so no line names a second of one.
+The level is **1-13A** of the game. It is seed 113 here, the first one of every table. We read it from a picture of the solved level in two guides (F, H) and from the data of a solver (G), and compared both cell by cell. There is [a video of this level](https://www.youtube.com/watch?v=vf7_fExqpQM) (I). We could not play it, so no line names a second of it. Its still pictures show the same grid, the same cells and headings of the cars, the same way out, and 11 pieces left after the third one was laid, which makes 14. Two other videos with this name show the demo of the game, where 1-13A was another board.
 
 | | In level 1-13A | Here | Source |
 |---|---|---|---|
@@ -53,12 +54,12 @@ The level is **1-13A** of the game. It is seed 113 here, the first one of every 
 | **Kept** | The engine waits outside the grid, at the right end of the sixth row, behind one piece of track that lies there from the start | the same, in darker wood | F, G |
 | **Kept** | At most 14 pieces | the same (`piece_limit`) | G. The picture shows that 0 are left |
 | **Kept** | Nothing else stands in the way on the grid | the same | F, G |
-| **Kept** | The solution in the guides: 14 pieces, and two of them are switches in which the ways of the cars join | our winning plan finds the same 14 pieces by itself, cell by cell | F, H |
+| **Kept** | The solution in the guides: 14 pieces, and two of them are switches in which the ways of the cars join | our winning plan finds the same 14 pieces by itself, cell by cell. The video solves the level with another 14 pieces, see the line about the tray | F, H, I |
 | **Kept** | The screen shows the name of the level and how many pieces are left | both are on our videos, and also the order that is asked for | F |
 | **Kept** | The track is laid first, then everything starts at once, and nobody steers any more | the same | E, F |
 | **Kept** | The cars have to arrive as 1, 2, 3, and a crash or a wrong order loses the level | the same | A, B, C |
 | **Changed** | Each piece of track takes one tick, straight or curved | the length counts: a curve is 63 mm, a straight piece 80 mm, as on a real track | E |
-| **Changed** | The player has 14 pieces of any shape, and the shape follows from where they are drawn | a tray with 16 wooden pieces: 5 straight ones, 7 curves, and 4 switches. The solution needs 5, 7, and 2 | F |
+| **Changed** | The player has 14 pieces of any shape, and the shape follows from where they are drawn | a tray with 16 wooden pieces: 5 straight ones, 7 curves, and 4 switches. The solution of the guides needs 5, 7, and 2. The one in the video needs 7, 5, and 2, so it cannot be laid here. Of the four right layouts with 14 pieces, our tray allows three | F |
 | **Changed** | A click lays a piece, and another one rubs it out | the robot takes a piece out of the tray, turns it, and lays it into the cell | F |
 | **Changed** | The space bar starts the cars | a lever does | F |
 | **Changed** | A solved train drives off | the engine stands still, and the round is won when all three cars rest behind it | F shows the way out. The rest is our choice |
