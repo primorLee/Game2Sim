@@ -65,14 +65,14 @@ From the root of the repository:
 ```bash
 pip install -r tasks/railbound-coupling-order/env/requirements.txt
 python tasks/railbound-coupling-order/env/get_robot.py  # 34 MB, no account
-python skills/game2sim/scripts/run_trials.py tasks/railbound-coupling-order --replay --only win --seeds 300
-python skills/game2sim/scripts/run_trials.py tasks/railbound-coupling-order --replay
+python skills/game2sim/scripts/run_trials.py tasks/railbound-coupling-order --replay --endings --only win --seeds 300
+python skills/game2sim/scripts/run_trials.py tasks/railbound-coupling-order --replay --endings
 python skills/game2sim/scripts/run_trials.py tasks/railbound-coupling-order --try swap_cars --off hands_off --seeds 300
 python tasks/railbound-coupling-order/luck.py
 python skills/game2sim/scripts/check_task.py tasks/railbound-coupling-order
 ```
 
-The third command repeats one row of the table, and the fifth one the first row of `extra.csv`. On one core of our server, which had other work to do, a winning round of seeds 1 to 3 took 17 to 31 s. Every round leaves a recording in `recordings/`, which git ignores.
+The third command repeats one row of the table, and the fifth one the first row of `extra.csv`. With `--endings`, a round has to end as it did in the table, and may take a little more or less time. On our server, seed 300 took 89.12 s in place of 88.95 s. Without `--endings`, every number has to be the same, and that holds only on a processor of the same kind as in [results/machine.json](results/machine.json). On one core of our server, which had other work to do, a winning round of seeds 1 to 3 took 17 to 31 s. Every round leaves a recording in `recordings/`, which git ignores.
 
 | Plan | What it does |
 |---|---|
