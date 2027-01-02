@@ -64,7 +64,7 @@ Look for each of them, one by one. When a person finds a new kind of fault, add 
 | Fault | Where it shows |
 |---|---|
 | Only the title names the game, or a sign in the scene. Without it, nobody would know which one it is | Question 1 |
-| An arm on a table picks up a few blocks and puts them down, although the game is about something else. This is what an assistant tends to build when nobody guides it | Question 4, and the kinds of action in the README |
+| An arm on a table picks up a few blocks and puts them down, although the game is about something else. This is what an assistant tends to build when it gets only the name of the level | Question 4, and the kinds of action in the README |
 | The robot does not exist: a gantry, a hand that floats, or arms without a model name. A named arm on a plain wheeled base is fine if the README says so | The pictures, and the robot file in `env/` |
 | Fewer than [three robots of different models](robot.md#three-robots) play the level. The same arm on another base or with another hand is still one model | The README and the results table of each folder |
 | The gripper does not touch what it carries, or the thing is fastened to it | The video at each grasp. In the code, a weld, an attachment, or a position that is set during a trial |
