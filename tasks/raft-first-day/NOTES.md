@@ -20,7 +20,7 @@ For the next person or assistant who works on this folder.
 
 **The robot's work.** Drive, scoop sea water with a cup, pour it into the purifier, pour the fresh water into the canteen, hammer nails, pull a barrel in with a hook, and grill a potato. Kinds of action without grasping and placing: driving, scooping, pouring, hammering, pulling.
 
-**Scored sub-goals of the winning plan.** Two foundations armored, three cups drunk, one barrel in, one potato cooked, one meal eaten, the sunset: 9.
+**Scored sub-goals of the winning plan.** Two foundations armored, seven or eight cups drunk, one barrel in, one potato cooked, one meal eaten, the sunset.
 
 **Robots.** Stanford TidyBot with Kinova Gen3 and 2F-85 first. Then two other arms of other models on a wheeled base, one of them with a dexterous hand.
 
@@ -52,11 +52,52 @@ Skills of `Robot`, in the words of the plans:
 
 ## Measurements of the robot
 
+Measured in the simulator with the model of TidyBot, unless the row says otherwise.
+
 | Measure | Value | Compared with |
 |---|---|---|
+| Grip | About 97 N for each finger | The real gripper goes up to 235 N. The heaviest thing is the hammer with 0.67 kg |
+| Torque that the grip holds on the hammer | 6 Nm. It slips at 8 Nm | |
+| Reach | The hand works 0.5 to 0.85 m in front of the middle of the base | The sea is 0.12 m below the deck, and the cup is filled over the edge |
+| Blows for one nail | 3 to 7, at about 1.5 m/s | A nail needs 45 N to move. With 10 N, the arm could push it in without a blow |
+| Distance of the base from open water | At least 0.35 m while it works | It falls in at 0.20 m |
+
+Seconds for each skill, from tests of the single skills on seeds 0 to 15. The way there is part of it.
+
+| Skill | Mean | Slowest |
+|---|---|---|
+| `take_cup`, `scoop` | 3.7, 8.9 | 5.6, 9.2 |
+| `pour` into the purifier, into the canteen | 8.3, 7.7 | 8.3, 7.7 |
+| `set_cup` | 4.1 | 4.1 |
+| `take_plate`, `lay_plate` | 4.6, 5.8 | 7.2, 7.6 |
+| `take_hammer`, `nail`, `put_hammer` | 6.0, 12.7, 5.7 | 7.3, 14.9, 6.3 |
+| `take_hook`, `put_hook` | 4.4, 2.9 | 5.1, 2.9 |
+| `take_potato`, `grill_potato`, `lift_potato`, `serve_potato` | 3.8, 4.0, 2.0, 4.4 | 4.4 |
+
+`catch_barrel` takes 6 s when the barrel is there, and waits for it otherwise.
+
+With a robot that only takes time (`env/flat.py`), the winning plan still completes 100 of 100 days when every skill takes 1.2 times as long, 97 at 1.3 times, and 66 at 1.4 times.
 
 ## Done
 
+- The rules with their sources and tests, the raft, the skills, the plans, the look, the recorder, and the way in for a model, with TidyBot
+
 ## Open
 
+- Two more robots of other models
+- The proposal, and the uploads of the recordings and videos
+- The second half of the day repeats itself: the winning plan drinks seven or eight cups
+
+## For another arm
+
+Only `env/tidybot.py` and `env/arm.py` know this arm. Change the start postures and the small corrections there (`READY`, `LIKED`, `AHEAD`, `TILT`, `LIFT`, `BLOW`, `FALL`). `env/robot.py` asks for a place and a direction of the hand, and needs a site `tip` between the fingers.
+
 ## Failed, and why
+
+- **Three days without the shark were lost.** When the shark bit, the robot let go of everything and drove away. Over the canteen, the cup fell into the sea. Now the cup stays in the hand.
+- **The grill never sank.** Two legs of the table stood on the foundation beside it and held it up. They pass through each other now.
+- **The hammer slipped out of the hand** during the second nail. The targets of the joints have to go on from where they were last, without a jump.
+- **The hook landed on top of the barrel** and pulled nothing in. It reaches over and behind it now.
+- **The robot drove into the sea** after the hammer, which had sunk, or because its base kept its last speed when a plan had ended.
+- **A cup gave 25 points of thirst,** and the losing plan could drink three before the first bite and survive. It gives 18 now.
+- **The nails sank by themselves,** because friction alone holds a light thing badly. They have no weight now.

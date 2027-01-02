@@ -11,11 +11,11 @@ A castaway lives through the first day on a raft of four foundations, and a robo
 - Ability: Thinking ahead
 - Decision being tested: whether the two plates go under what the castaway cannot live without, or where they are closest
 - Changes to the rules of the game: see [what is kept, changed, and left out](RULES.md#kept-changed-left-out)
-- Scored sub-goals of the winning plan: at least SUBGOALS, which are two armored foundations, CUPS cups, the barrel, the cooked potato, the meal, and the sunset. Kinds of action: 5, driving, scooping, pouring, hammering, and pulling with a hook
+- Scored sub-goals of the winning plan: at least 13, which are two armored foundations, seven or eight cups, the barrel, the cooked potato, the meal, and the sunset. Kinds of action: 5, driving, scooping, pouring, hammering, and pulling with a hook
 
 ## Environment
 
-- Simulator and version, hardware, dependencies: MuJoCo 4.2.0 with Python 3.12, see `env/requirements.txt`. Trials run on the CPU, and a whole day of 480 s takes about REALTIME s on one core. Only pictures need a graphics card
+- Simulator and version, hardware, dependencies: MuJoCo 4.2.0 with Python 3.12, see `env/requirements.txt`. Trials run on the CPU, and a whole day of 480 s takes about one minute on one core. Only pictures need a graphics card
 - Robot: wheeled base, gripper, 1 in total. Stanford [TidyBot](https://tidybot.cs.princeton.edu) from MuJoCo Menagerie, which is a Kinova Gen3 arm with a Robotiq 2F-85 gripper on a mobile base
 - The other robots that play this level: not built yet
 - What the policy sees: pictures from the wrist camera and from the camera at the front of the base, 640 by 480. Its own pose, and what is in its hand. What the game shows: thirst, hunger, the time until the sunset, which foundation the shark bites, and which ones are armored or lost. And where the things are. Our own plans also read the exact poses from the simulator and know when the next attack comes. No plan knows which foundation the shark takes next
@@ -87,7 +87,7 @@ Pictures need a graphics card. The first one in a trial takes about 20 s, becaus
 <!-- results -->
 <!-- /results -->
 
-- How they ended: ENDINGS
+- How they ended: the losing plan died of thirst 8 times and of hunger 8 times, after 366 s on average, because the shark took the purifier or the grill. With a loose plate, the shortcut survived the days in which the shark first took a foundation that is not needed, always with fewer points than the winning plan
 - Videos: not uploaded yet
 - What was checked in the original game, and what only in simulation: nothing was played in the original game for this task. All results come from the simulation, with plans that we wrote. No learned policy and no real robot was tested
 - Checks that do not pass or do not apply, and why: none
