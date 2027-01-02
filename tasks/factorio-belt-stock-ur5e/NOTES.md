@@ -35,3 +35,16 @@ The original tray touched the worktop. Static friction stopped it after about 9 
 10. Observation: [main](results/media/station.png) and [wrist](results/media/wrist.png) use the same MuJoCo cameras as the film. Text labels and the picture-in-picture layout belong only to the presentation layer.
 
 Human review, checking the new scene against the proposal and verifying the release on Linux remain open.
+
+## Stock audit across all layouts
+
+[Material balance for every trial](results/stock.csv) is reconstructed from the time-stamped feed, mill, stroke and issue events in the traces. Each of four distinct feeds must mature for 320 controller ticks before it can supply a plate. Each milling operation takes two available plates and blocks the machine for 50 ticks. The last column is the score after physical delivery, not a count of button strokes.
+
+| Plan | Milled gears | Ready plates before assembly | Assembly strokes | Plate cost | Delivered belts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Reserve | 1 | 2 | 1 | 1 | 2 |
+| All gears | 2 | 0 | 1 | 1 | 0 |
+| All gears, plate cost removed | 2 | 0 | 1 | 0 | 2 |
+| Miss assembly | 1 | 2 | 0 | 1 | 0 |
+
+All 16 layouts agree. The losing plan reaches and presses the key. It lacks a plate. The shortcut has a plate but misses the key. The two failures have the same output count for different reasons.
