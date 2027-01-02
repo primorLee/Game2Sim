@@ -24,7 +24,9 @@ def check(row, path):
         assert bool(meta["rules_off"]) == (row["condition"] == "lose_rule_off")
         assert meta["events"] == events and meta["reason"] == row["notes"]
         timestamps = f["time"]
-        assert np.all(np.diff(timestamps) > 0) and np.max(np.diff(timestamps)) <= 0.05001
+        assert (
+            np.all(np.diff(timestamps) > 0) and np.max(np.diff(timestamps)) <= 0.05001
+        )
         assert abs(timestamps[-1] - float(row["seconds"])) < 1e-5
         for name in ("qpos", "qvel", "ctrl", "view", "score"):
             assert np.isfinite(f[name]).all() and len(f[name]) == len(timestamps)
@@ -35,17 +37,25 @@ def check(row, path):
         assert f["qpos"][:, -3].max() >= 0.055 and f["qpos"][:, -2].max() >= 1.04
         labels = meta["geoms"]
         pairs = {
-            tuple(sorted((labels[a], labels[b]))) for _, a, b in f["contacts"][:, :3].astype(int)
+            tuple(sorted((labels[a], labels[b])))
+            for _, a, b in f["contacts"][:, :3].astype(int)
         }
         for knob in ("pull", "knob"):
             for finger in ("left_finger", "right_finger"):
                 assert tuple(sorted((finger, knob))) in pairs
         assert f["score"][-1] == events[-1]["score"]
-        assert events[-1]["score"] * 20 == int(row["benchmark_score"])
+        assert events[-1]["score"] * 10 == int(row["benchmark_score"])
         assert sum(e["event"] == "lamp_on" for e in events) == 5
         assert sum(e["event"] == "switch_closed" for e in events) == 1
         assert len({e["socket"] for e in events if e["event"] == "socket_seated"}) == 5
         names = [e["event"] for e in events]
+        assert f["qpos"][:, -5:-3].max(axis=0).min() >= 0.48
+        assert not np.any(f["score"][:-1] == 10)
+        assert len({e["score"] for e in events if e["event"] == "socket_seated"}) == 5
+        if success:
+            assert events[-1]["score"] == 10
+        else:
+            assert "blackout" in names and events[-1]["score"] == 0
         assert (
             names.index("lights_dimmed")
             < names.index("isolator_closed")
@@ -57,7 +67,7 @@ def check(row, path):
         assert not np.any(f["view"][:, 11])
         assert int(f["view"][-1, 12]) == (17 if row["condition"] == "win" else 100)
         dusk = next(e["t"] for e in events if e["event"] == "sunset")
-        assert abs(events[-1]["t"] - dusk - (5 if success else 0)) < 1e-5
+        assert abs(events[-1]["t"] - dusk - (5 if success else 16)) < 1e-5
         assert np.any(f["view"][:, 2:7].sum(axis=1) == 5)
         assert f["view"][-1, 2:7].sum() == (5 if success else 0)
         assert row["prohibited_action"] == (
@@ -94,6 +104,8 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, help="Check the 16 published winning records")
+    parser.add_argument(
+        "--archive", type=Path, help="Check the 16 published winning records"
+    )
     args = parser.parse_args()
     audit(args.archive or ROOT / "recordings", args.archive is None)

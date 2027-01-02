@@ -23,23 +23,34 @@ def turn(robot):
     from env.controls import PIVOT, RADIUS, TURN
 
     x, y = PIVOT
-    robot.move((x + RADIUS * cos(0.95), y + RADIUS * sin(0.95), 0.178), 1.15, "reach isolator", 230)
-    robot.move((x + RADIUS * cos(0.95), y + RADIUS * sin(0.95), 0.048), 0.95, "align isolator")
+    robot.move(
+        (x + RADIUS * cos(0.95), y + RADIUS * sin(0.95), 0.178),
+        1.15,
+        "reach isolator",
+        230,
+    )
+    robot.move(
+        (x + RADIUS * cos(0.95), y + RADIUS * sin(0.95), 0.048), 0.95, "align isolator"
+    )
     robot.wait(0.24)
     robot.move(None, 0.46, "hold isolator", 0)
     for j in range(1, 7):
         angle = 0.95 + TURN * j / 6
         robot.move(
-            (x + RADIUS * cos(angle), y + RADIUS * sin(angle), 0.048), 0.22, "shed auxiliary load"
+            (x + RADIUS * cos(angle), y + RADIUS * sin(angle), 0.048),
+            0.22,
+            "shed auxiliary load",
         )
     robot.wait(0.27)
     robot.move(None, 0.45, "release isolator", 230)
     robot.move(
-        (x + RADIUS * cos(0.95 + TURN), y + RADIUS * sin(0.95 + TURN), 0.178), 0.9, "retract"
+        (x + RADIUS * cos(0.95 + TURN), y + RADIUS * sin(0.95 + TURN), 0.178),
+        0.9,
+        "retract",
     )
 
 
-def service(robot, target):
+def service(robot, target, repair=False):
     pull(robot)
     robot.pick(robot.loose[0])
     robot.place(target, seconds=1.9)
@@ -48,7 +59,19 @@ def service(robot, target):
         robot.place(socket)
     robot.press(SWITCH)
     turn(robot)
-    robot.wait(18.0)
+    robot.move((0.302, -0.25, 0.239), 1.55, "clear the lamp rail", 230)
+    if repair:
+        while not robot.game.over and not robot.game.dark:
+            robot.wait(0.1)
+        if not robot.game.over and robot.game.outage is not None:
+            robot.pick(target)
+            robot.place(DOCKS[robot.bus], seconds=1.9)
+    robot.wait(34.0)
+
+
+def repair(robot):
+    """Actually re-seat the wrong pack in the dark. Same physical controls."""
+    service(robot, DOCKS[1 - robot.bus], repair=True)
 
 
 def win(robot):

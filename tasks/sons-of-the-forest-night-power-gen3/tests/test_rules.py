@@ -9,7 +9,7 @@ class PowerTests(unittest.TestCase):
     def exercise(self, bus=0, dock=0, off=(), near=None):
         g = Game(bus, off)
         g.tick(1, ALL, dock, near, True, True, True)
-        self.assertEqual(g.score, 5)
+        self.assertEqual(g.score, 8 + int(dock is not None))
         g.tick(12.99, ALL, dock, near, False, True, True)
         self.assertFalse(g.dark)
         g.tick(13, ALL, dock, near, False, True, True)
@@ -27,6 +27,8 @@ class PowerTests(unittest.TestCase):
 
     def test_wrong_grid_and_daylight_control(self):
         g = self.exercise(1, 0)
+        self.assertFalse(g.over)
+        g.tick(29, ALL, 0, None, False, True, True)
         self.assertTrue(g.over)
         self.assertEqual(g.score, 0)
         self.assertFalse(g.timed_out)
@@ -46,12 +48,34 @@ class PowerTests(unittest.TestCase):
         g = Game(0)
         g.tick(1, (True, True, False, True, True), 0, 0, True, True, True)
         self.assertTrue(g.over)
-        self.assertEqual(g.score, 4)
+        self.assertEqual(g.score, 0)
         g = self.exercise()
         g.tick(15, ALL, None, None, False, True, True)
-        g.tick(18, ALL, 0, 0, True, True, True)
+        g.tick(32, ALL, 0, 0, True, True, True)
         self.assertTrue(g.over)
         self.assertFalse(g.completed)
+
+    def test_repair_restarts_the_entire_watch(self):
+        g = self.exercise(1, 0)
+        g.tick(19, ALL, 1, None, False, True, True)
+        self.assertEqual(g.score, 9)
+        g.tick(23.99, ALL, 1, None, False, True, True)
+        self.assertFalse(g.completed)
+        g.tick(24, ALL, 1, None, False, True, True)
+        self.assertEqual(g.score, 10)
+        self.assertTrue(g.completed)
+
+    def test_build_points_and_loss_of_contact(self):
+        g = Game(0)
+        for n in range(6):
+            g.tick(n, tuple(i < n for i in range(5)), 0, 0, False, True, False)
+            self.assertEqual(g.score, 2 + n)
+        g.tick(6, ALL, None, None, False, True, False)
+        self.assertEqual(g.score, 6)
+        g.tick(7, ALL, 0, 0, True, True, False)
+        self.assertEqual(g.score, 8)
+        g.tick(8, ALL, 0, 0, False, True, True)
+        self.assertEqual(g.score, 9)
 
     def test_dimming_and_trip(self):
         g = Game(1)
@@ -88,7 +112,7 @@ class PowerTests(unittest.TestCase):
 
     def test_idle_and_timeout(self):
         g = Game(0)
-        g.tick(60, ALL, 0, 0, False, True, True)
+        g.tick(60, (False,) * 5, None, None, False, False, False)
         self.assertEqual(g.score, 0)
         self.assertFalse(g.over)
         g.tick(180, ALL, 0, 0, False, True, True)

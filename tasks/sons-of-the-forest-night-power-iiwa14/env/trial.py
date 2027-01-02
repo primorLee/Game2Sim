@@ -22,7 +22,9 @@ def build(seed, plan="interactive", rules_off=(), record=True):
             self.detector = Detector(self.m)
             self.frames = 0
             self.active = set(range(6))
-            self.free_joints = [self.m.jnt_qposadr[self.m.body(part).jntadr[0]] for part in PARTS]
+            self.free_joints = [
+                self.m.jnt_qposadr[self.m.body(part).jntadr[0]] for part in PARTS
+            ]
             self.blank_samples = 0
             self.held = ""
             self.start = dict(initial=self.d.qpos.round(6).tolist(), bus=self.bus)
@@ -48,7 +50,11 @@ def build(seed, plan="interactive", rules_off=(), record=True):
                     self.game.seconds = round(self.d.time, 6)
                     self.held = self.detector.held
                     self.game.happen("grip_change", object=self.held)
-                self.game.tick(self.d.time, *inputs, *self.detector.controls.engaged)
+                connected, isolated = self.detector.controls.engaged
+                deployed = (
+                    min(self.d.joint(j).qpos[0] for j in ("tilt0", "tilt1")) >= 0.48
+                )
+                self.game.tick(self.d.time, *inputs, connected and deployed, isolated)
             if self.rec and self.frames % 25 == 0:
                 self.rec.sample(self, action)
 
@@ -71,7 +77,7 @@ def run(plan, seed, rules_off=()):
         timed_out=game.timed_out,
         seconds=game.seconds,
         source_score=int(game.completed),
-        benchmark_score=game.score * 20,
+        benchmark_score=game.score * 10,
         start=robot.start,
         events=game.events,
         notes=game.reason,

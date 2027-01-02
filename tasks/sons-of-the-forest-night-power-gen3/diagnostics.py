@@ -27,6 +27,7 @@ if __name__ == "__main__":
     jobs = [("win", seed, ()) for seed in range(1000, 1016)]
     jobs.extend(("shortcut", seed, (RELAX,)) for seed in range(16))
     jobs.extend(("overload", seed, ()) for seed in range(16))
+    jobs.extend(("repair", seed, ()) for seed in range(16))
     jobs.append(("nothing", 0, ()))
     with ProcessPoolExecutor(max_workers=3) as pool:
         rows = list(pool.map(play, jobs))
