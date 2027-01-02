@@ -65,6 +65,17 @@ class ValueAndLoss(TestCase):
             (game.events[-1]["event"], game.score), ("watchdog_timeout", 36)
         )
 
+    def test_departure_requires_a_push_strictly_before_deadline(self):
+        for offset, expected in ((-0.002, True), (0.0, False), (0.002, False)):
+            game = Game()
+            for item in range(5):
+                game.cargo(item, True)
+            game.sealed = True
+            game.step(DEADLINE + offset, pushed=True, robot_aboard=True)
+            self.assertEqual(game.completed, expected)
+            self.assertEqual(game.timed_out, not expected)
+            self.assertEqual(game.benchmark, 100 if expected else 80)
+
     def test_completion_bonus_only_after_push(self):
         game = Game()
         for i in range(5):

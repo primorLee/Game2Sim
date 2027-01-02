@@ -262,6 +262,7 @@ def compile_model(spec):
         guard,
         "geom",
         name="patrol",
+        conaffinity="3",
         type="cylinder",
         size=".24 .48",
         pos="0 0 .50",
@@ -332,7 +333,7 @@ def compile_model(spec):
             conaffinity="0",
             rgba="0 0 0 0",
         )
-    # Only the robot and cargo use bit 2. The panels can slide inside their rails.
+    # Robot, cargo and patrol see bit 2. The panels slide inside their rails.
     for node in world.findall("body"):
         if node is not base and not node.get("name", "").startswith("piece"):
             continue

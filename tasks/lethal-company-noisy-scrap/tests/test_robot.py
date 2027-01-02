@@ -15,6 +15,34 @@ class Robot(unittest.TestCase):
         self.sim = Simulation(layout(100), Game())
         self.addCleanup(self.sim.close)
 
+    def test_drive_budget_includes_gravity_at_every_pick_step(self):
+        import numpy as np
+
+        sim = self.sim
+        m, d = sim.m, sim.d
+        budget = np.array((87, 87, 87, 87, 12, 12, 12))
+        arm = slice(2, 2 + sim.n)
+        observe = sim._observe
+        torques = []
+
+        def sample():
+            # Compensation in the passive channel also consumes motor torque.
+            passive = np.where(m.jnt_actgravcomp[arm], 0, d.qfrc_gravcomp[arm])
+            torques.append(d.qfrc_actuator[arm] + passive)
+            observe()
+
+        sim._observe = sample
+        sim.pick()
+        self.assertTrue(sim.lifted[0].on)
+        self.assertGreater(sim.physics_steps, 0)
+        self.assertEqual(len(torques), sim.physics_steps)
+        peaks = np.max(np.abs(torques), axis=0)
+        self.assertTrue(np.all(peaks <= budget + 1e-8), peaks)
+        self.assertTrue(m.jnt_actgravcomp[arm].all())
+        self.assertTrue(m.jnt_actfrclimited[arm].all())
+        np.testing.assert_array_equal(m.jnt_actfrcrange[arm, 0], -budget)
+        np.testing.assert_array_equal(m.jnt_actfrcrange[arm, 1], budget)
+
     def test_vertical_path_and_dynamic_pick(self):
         import mujoco as mj
         import numpy as np

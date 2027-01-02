@@ -35,6 +35,16 @@ class Stroke(TestCase):
             self.assertIsNone(self.pad.sample(t, 0.008, finger, True))
         self.assertEqual(self.pad.sample(0.06, 0.008, True, True), "pressed")
 
+    def test_interrupted_dwell_starts_a_new_eligibility_window(self):
+        for depth, finger in ((0.005, True), (0.010, False)):
+            with self.subTest(depth=depth, finger=finger):
+                sample = PushButton().sample
+                self.assertIsNone(sample(0.000, 0.010, True, False))
+                self.assertIsNone(sample(0.010, depth, finger, False))
+                self.assertIsNone(sample(0.020, 0.010, True, True))
+                self.assertIsNone(sample(0.049, 0.010, True, True))
+                self.assertEqual(sample(0.050, 0.010, True, True), "pressed")
+
     def test_depth_alone_does_not_press(self):
         for finger, depth in [(False, 0.012), (True, 0.00799)]:
             for t in (0, 0.04):
@@ -97,6 +107,25 @@ class GatePhysics(TestCase):
                 for i in ("guard", "piece0", "handle", "shutter")
             )
         )
+
+    def test_patrol_collides_with_the_rail_and_scenery(self):
+        import mujoco as mj
+
+        s = self.sim()
+        m = s.m
+        scratch = mj.MjData(m)
+        scratch.qpos[:] = s.d.qpos
+        guard, rail = m.geom("patrol").id, m.geom("direct_rail").id
+        scratch.joint("guard_y").qpos[0] = 0
+        # The guard radius is 240 mm and the rail starts at x = 920 mm.
+        for x, expected in ((0.670, False), (0.685, True)):
+            scratch.joint("guard_x").qpos[0] = x
+            mj.mj_forward(m, scratch)
+            hit = any(set(pair) == {guard, rail} for pair in scratch.contact.geom)
+            self.assertEqual(hit, expected)
+        for i in range(m.ngeom):
+            if m.geom_contype[i] == 2 and m.geom_conaffinity[i] == 0:
+                self.assertTrue(m.geom_conaffinity[guard] & 2, m.geom(i).name)
 
     def test_closure_is_measured_and_can_be_lost(self):
         # Sensor unit test, no running trial is changed.

@@ -27,7 +27,7 @@ def resting(supported, touching_hand, speed, spin):
 
 
 class PushButton:
-    """One event per stroke. Require full load throughout finger contact."""
+    """Require full load for one continuous dwell. Latch events until release."""
 
     def __init__(self):
         self.touch = Held(0.030)
@@ -43,6 +43,8 @@ class PushButton:
         hit = depth >= 0.008 and finger
         if hit:
             self.eligible = ready if self.eligible is None else self.eligible and ready
+        else:
+            self.eligible = None
         if self.touch.step(seconds, hit) == "began":
             self.armed = False
             return "pressed" if self.eligible else "early_press"
