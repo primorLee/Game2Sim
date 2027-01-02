@@ -13,3 +13,12 @@
 The demonstration uses a locally installed font. No font files are distributed. All required simulator assets are included.
 
 The base is original procedural geometry in env/mobile.py. The nominal wheel radius, track and wheelbase follow [Husky description](https://github.com/husky/husky/blob/noetic-devel/husky_description/urdf/husky.urdf.xacro). The offset mount, masses, tire contact approximation and motors are simulation assumptions. No base CAD or commercial game graphics, characters or audio are bundled.
+
+## Optional evidence
+
+[Full win recordings](https://github.com/AetherNoah/Game2Sim/tree/6c0250576e8c4c302bde145574e4bc03a163367b/evidence/terraria-pine-homestead-iiwa) and [films](https://github.com/AetherNoah/Game2Sim/tree/13cbb3d5e037282ec75d9ea05dc71090be1ef426/media/terraria-pine-homestead-iiwa) are hosted separately on the author's GitHub fork. They are not needed to run the simulator. Download a seed by replacing 0 with the wanted seed in the following commands.
+
+```sh
+python -c "from pathlib import Path; Path('recordings').mkdir(exist_ok=True)"
+curl -fL https://raw.githubusercontent.com/AetherNoah/Game2Sim/6c0250576e8c4c302bde145574e4bc03a163367b/evidence/terraria-pine-homestead-iiwa/win-0.npz -o recordings/win-0.npz
+```
