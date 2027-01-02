@@ -1,0 +1,44 @@
+{"t": 2.45, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "pickup_block_1"}
+{"t": 3.56, "event": "object_picked_up", "score": 0.0, "benchmark_score": 0.0, "object": "block_1", "kind": "cinderblock"}
+{"t": 9.17, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "seesaw_bay_1"}
+{"t": 9.86, "event": "object_dropped", "score": 0.0, "benchmark_score": 0.0, "object": "block_1"}
+{"t": 9.86, "event": "cinderblock_loaded", "score": 0.0, "benchmark_score": 0.0, "block": "block_1", "blocks_in_cradle": 1}
+{"t": 14.85, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "pickup_block_2"}
+{"t": 15.96, "event": "object_picked_up", "score": 0.0, "benchmark_score": 0.0, "object": "block_2", "kind": "cinderblock"}
+{"t": 21.48, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "seesaw_bay_0"}
+{"t": 22.17, "event": "object_dropped", "score": 0.0, "benchmark_score": 0.0, "object": "block_2"}
+{"t": 22.17, "event": "cinderblock_loaded", "score": 0.0, "benchmark_score": 0.0, "block": "block_2", "blocks_in_cradle": 1}
+{"t": 26.13, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "pickup_block_3"}
+{"t": 27.24, "event": "object_picked_up", "score": 0.0, "benchmark_score": 0.0, "object": "block_3", "kind": "cinderblock"}
+{"t": 36.14, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "seesaw_bay_2"}
+{"t": 36.83, "event": "object_dropped", "score": 0.0, "benchmark_score": 0.0, "object": "block_3"}
+{"t": 36.83, "event": "cinderblock_loaded", "score": 0.0, "benchmark_score": 0.0, "block": "block_3", "blocks_in_cradle": 1}
+{"t": 37.97, "event": "seesaw_tipped", "score": 1.0, "benchmark_score": 20.0, "blocks": 3, "angle_deg": 0.0}
+{"t": 42.0, "event": "drive_arrived", "score": 1.0, "benchmark_score": 20.0, "destination": "pickup_battery_1"}
+{"t": 42.68, "event": "object_picked_up", "score": 1.0, "benchmark_score": 20.0, "object": "battery_1", "kind": "battery"}
+{"t": 46.86, "event": "drive_arrived", "score": 1.0, "benchmark_score": 20.0, "destination": "insert_socket_1"}
+{"t": 47.65, "event": "object_dropped", "score": 1.0, "benchmark_score": 20.0, "object": "battery_1"}
+{"t": 47.84, "event": "battery_1_seated", "score": 2.0, "benchmark_score": 35.0, "battery": "battery_1", "socket": "socket_1"}
+{"t": 50.93, "event": "drive_arrived", "score": 2.0, "benchmark_score": 35.0, "destination": "pickup_battery_2"}
+{"t": 51.61, "event": "object_picked_up", "score": 2.0, "benchmark_score": 35.0, "object": "battery_2", "kind": "battery"}
+{"t": 55.73, "event": "drive_arrived", "score": 2.0, "benchmark_score": 35.0, "destination": "insert_socket_2"}
+{"t": 56.52, "event": "object_dropped", "score": 2.0, "benchmark_score": 35.0, "object": "battery_2"}
+{"t": 56.71, "event": "battery_2_seated", "score": 3.0, "benchmark_score": 50.0, "battery": "battery_2", "socket": "socket_2"}
+{"t": 57.14, "event": "forcefield_deactivated", "score": 4.0, "benchmark_score": 65.0, "slide_m": 0.84}
+{"t": 61.27, "event": "drive_arrived", "score": 4.0, "benchmark_score": 65.0, "destination": "stage_east"}
+{"t": 63.51, "event": "drive_arrived", "score": 4.0, "benchmark_score": 65.0, "destination": "cross_east"}
+{"t": 63.51, "event": "manhack_transit_cleared", "score": 4.0, "benchmark_score": 65.0, "direction": "east"}
+{"t": 66.03, "event": "drive_arrived", "score": 4.0, "benchmark_score": 65.0, "destination": "sluice_lever"}
+{"t": 67.5, "event": "sluice_lever_pulled", "score": 4.0, "benchmark_score": 65.0, "angle_deg": 57.7}
+{"t": 67.98, "event": "sluice_gate_opened", "score": 5.0, "benchmark_score": 80.0, "slide_m": 0.845}
+{"t": 70.92, "event": "drive_arrived", "score": 5.0, "benchmark_score": 80.0, "destination": "stage_west"}
+{"t": 73.18, "event": "drive_arrived", "score": 5.0, "benchmark_score": 80.0, "destination": "cross_west"}
+{"t": 73.18, "event": "manhack_transit_cleared", "score": 5.0, "benchmark_score": 80.0, "direction": "west"}
+{"t": 77.29, "event": "drive_arrived", "score": 5.0, "benchmark_score": 80.0, "destination": "pickup_supply_crate"}
+{"t": 78.39, "event": "object_picked_up", "score": 5.0, "benchmark_score": 80.0, "object": "supply_crate", "kind": "supply_crate"}
+{"t": 83.33, "event": "drive_arrived", "score": 5.0, "benchmark_score": 80.0, "destination": "stage_east"}
+{"t": 85.7, "event": "drive_arrived", "score": 5.0, "benchmark_score": 80.0, "destination": "cross_east"}
+{"t": 85.7, "event": "manhack_transit_cleared", "score": 5.0, "benchmark_score": 80.0, "direction": "east"}
+{"t": 88.4, "event": "drive_arrived", "score": 5.0, "benchmark_score": 80.0, "destination": "extraction_dock"}
+{"t": 89.21, "event": "object_dropped", "score": 5.0, "benchmark_score": 80.0, "object": "supply_crate"}
+{"t": 89.4, "event": "supply_crate_extracted", "score": 6.0, "benchmark_score": 100.0, "reason": "Lambda HEV Supply Crate delivered onto the Extraction Dock after tipping the Route Kanal counterweight seesaw, seating both Combine batteries, and opening the sluice gate.", "object": "supply_crate", "dock_xy": [4.355, 0.174]}

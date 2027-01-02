@@ -1,0 +1,29 @@
+{"t": 2.43, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "pickup_block_1"}
+{"t": 3.54, "event": "object_picked_up", "score": 0.0, "benchmark_score": 0.0, "object": "block_1", "kind": "cinderblock"}
+{"t": 9.18, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "seesaw_bay_1"}
+{"t": 9.87, "event": "object_dropped", "score": 0.0, "benchmark_score": 0.0, "object": "block_1"}
+{"t": 9.87, "event": "cinderblock_loaded", "score": 0.0, "benchmark_score": 0.0, "block": "block_1", "blocks_in_cradle": 1}
+{"t": 14.48, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "pickup_block_2"}
+{"t": 15.59, "event": "object_picked_up", "score": 0.0, "benchmark_score": 0.0, "object": "block_2", "kind": "cinderblock"}
+{"t": 25.28, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "seesaw_bay_0"}
+{"t": 25.97, "event": "object_dropped", "score": 0.0, "benchmark_score": 0.0, "object": "block_2"}
+{"t": 25.97, "event": "cinderblock_loaded", "score": 0.0, "benchmark_score": 0.0, "block": "block_2", "blocks_in_cradle": 1}
+{"t": 32.96, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "pickup_block_3"}
+{"t": 34.07, "event": "object_picked_up", "score": 0.0, "benchmark_score": 0.0, "object": "block_3", "kind": "cinderblock"}
+{"t": 39.71, "event": "drive_arrived", "score": 0.0, "benchmark_score": 0.0, "destination": "seesaw_bay_2"}
+{"t": 40.4, "event": "object_dropped", "score": 0.0, "benchmark_score": 0.0, "object": "block_3"}
+{"t": 40.4, "event": "cinderblock_loaded", "score": 0.0, "benchmark_score": 0.0, "block": "block_3", "blocks_in_cradle": 2}
+{"t": 41.54, "event": "seesaw_tipped", "score": 1.0, "benchmark_score": 20.0, "blocks": 3, "angle_deg": 0.0}
+{"t": 45.59, "event": "drive_arrived", "score": 1.0, "benchmark_score": 20.0, "destination": "pickup_battery_1"}
+{"t": 46.27, "event": "object_picked_up", "score": 1.0, "benchmark_score": 20.0, "object": "battery_1", "kind": "battery"}
+{"t": 50.57, "event": "drive_arrived", "score": 1.0, "benchmark_score": 20.0, "destination": "insert_socket_1"}
+{"t": 51.36, "event": "object_dropped", "score": 1.0, "benchmark_score": 20.0, "object": "battery_1"}
+{"t": 51.55, "event": "battery_1_seated", "score": 2.0, "benchmark_score": 35.0, "battery": "battery_1", "socket": "socket_1"}
+{"t": 54.64, "event": "drive_arrived", "score": 2.0, "benchmark_score": 35.0, "destination": "pickup_battery_2"}
+{"t": 55.32, "event": "object_picked_up", "score": 2.0, "benchmark_score": 35.0, "object": "battery_2", "kind": "battery"}
+{"t": 59.65, "event": "drive_arrived", "score": 2.0, "benchmark_score": 35.0, "destination": "insert_socket_2"}
+{"t": 60.44, "event": "object_dropped", "score": 2.0, "benchmark_score": 35.0, "object": "battery_2"}
+{"t": 60.63, "event": "battery_2_seated", "score": 3.0, "benchmark_score": 50.0, "battery": "battery_2", "socket": "socket_2"}
+{"t": 61.06, "event": "forcefield_deactivated", "score": 4.0, "benchmark_score": 65.0, "slide_m": 0.84}
+{"t": 65.1, "event": "drive_arrived", "score": 4.0, "benchmark_score": 65.0, "destination": "stage_east"}
+{"t": 65.52, "event": "manhack_blade_strike", "score": 4.0, "benchmark_score": 40.0, "reason": "Struck by the patrolling Combine Manhack drone blades in the central canal walkway.", "robot_xy": [0.432, -0.124], "manhack_y": -0.173}

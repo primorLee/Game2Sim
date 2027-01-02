@@ -13,6 +13,15 @@
 - Wrote 38 unit tests (`tests/test_rules.py`, `tests/test_detect.py`, `tests/test_layout.py`, `tests/test_agent.py`, `tests/test_reset.py`): `38/38` pass with MuJoCo 4.2.0 and `31/31` pure-stdlib tests pass (`7` MuJoCo tests cleanly skipped) under `python3 -S`.
 - Calibrated `lockdown_time_limit_s = 150.0 s` strictly from dev seeds `0..7` (`94.73–99.68 s`, `~1.50x` slowest dev win) without tuning on declared seeds `100..115` or unseen seeds `200..215`.
 - Audited 216 procedural layouts (`seeds 0-215`): **0 problems** (`results/layouts.csv`).
+- Verified all **80 benchmark trials** in `results/trials.csv` against clean core commit `39d7dc6` (code hash `260d7cddc3`):
+  - `win` (`100..115`): **16/16** (`94.36–101.19 s`, mean `98.24 s`, `6/6` source, `100/100` benchmark).
+  - `lose` (`100..115`): **0/16** (`61.22–66.35 s`, mean `63.80 s`, `4/6` source, `40/100` benchmark, all `manhack_blade_strike`).
+  - `lose_rule_off` (`100..115`, `manhack_hazard_enforcement` OFF): **16/16** (`87.51–94.24 s`, mean `90.95 s`, faster than `win`, `6/6` source, `100/100` benchmark).
+  - `shortcut` (`100..115`): **0/16** (`150.0 s` timeout, `0/6` source, `0/100` benchmark, `16/16` flagged `forcefield_bypass_attempt`; completes in `18.46 s`, `>5.3x` faster than `win`, when `combine_interlock_enforcement` is OFF).
+  - `win` unseen held-out (`200..215`): **16/16** (`94.39–100.59 s`, mean `97.07 s`, `6/6` source, `100/100` benchmark).
+  - Idle baseline (`--try nothing --seeds 100`): `0/6 (0/100)`, `lockdown_time_expired` at `150.0 s`.
+  - Exact replay (`--replay --seeds 100-102`): **12/12 bit-for-bit identical**.
+  - Strict verification (`check_task.py --strict`): **3/3 PASS ("The folder is ready for a review.")**.
 
 ## Attempts that failed, and what fixed them
 

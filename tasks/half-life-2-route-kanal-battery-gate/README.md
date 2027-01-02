@@ -4,16 +4,16 @@ A wheeled **Franka Emika Panda** clears a *Half-Life 2* Route Kanal storm-drain 
 
 ![Half-Life 2 Route Kanal Combine checkpoint mid-trial preview](results/preview.png)
 
-*Main observation view (`main_cam`, seed 100): all 3 weathered concrete cinderblocks weigh down the Hinged Counterweight Seesaw (green stop LED), both glowing Combine Energy Plugs energize the recessed Forcefield Sockets to retract the Combine Energy Barrier, the Combine Manhack patrols its hazard-striped walkway under the Overwatch monitor, and the wheeled Franka Panda advances toward the Canal Sluice Lever and East Extraction Dock.*
+*Main observation view (`main_cam`, seed 100): all 3 weathered concrete cinderblocks weigh down the Hinged Counterweight Seesaw (green stop LED), both glowing Combine Energy Plugs energize the recessed Forcefield Sockets to retract the Combine Energy Barrier (green header LED), the Combine Manhack patrols its hazard-striped walkway under the Overwatch CRT monitor, the wheeled Franka Panda grips the Hinged Canal Sluice Valve Lever beside the Rusted Bulkhead Gate, and the East Extraction Dock is clearly visible beyond the bulkhead.*
 
 ![Franka Panda wrist camera grasping glowing Combine Energy Plug](results/wrist.png)
 
-*Robot wrist camera (`wrist_cam`, seed 100): close-up alignment of the two Franka Panda fingertip pads gripping Combine Energy Plug #1 on the lowered seesaw dispenser tray with the 3 seated hollow-core concrete cinderblocks visible behind it.*
+*Robot wrist camera (`wrist_cam`, seed 100): close-up alignment of the two Franka Panda fingertip pads clamping Combine Energy Plug #1 on the lowered seesaw dispenser tray with the seated hollow-core concrete cinderblock cradle visible to the right.*
 
 ## Task
 
 - **Task ID:** `half-life-2-route-kanal-battery-gate`
-- **Proposal:** [primorLee/Game2Sim](https://github.com/primorLee/Game2Sim/issues)
+- **Proposal:** [#202](https://github.com/primorLee/Game2Sim/issues/202)
 - **Authors, three at most, and what each one did:** `@yisuanwang` — task design, Route Kanal MJCF & procedural textures, pure-gravity seesaw / recessed battery sockets / Combine forcefield / patrolling Manhack / hinged sluice lever physics, rule & detector suite, reference policies, 38 unit tests, 216-layout audit, 80-trial verification, and media/recordings.
 - **Others who helped:** None.
 - **Ability:** `Understanding mechanisms`
@@ -50,14 +50,18 @@ python skills/game2sim/scripts/check_task.py tasks/half-life-2-route-kanal-batte
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `win` | 0/0 | 0 | 0 | 0 | 0 |
+| Winning plan | `win` | 16/16 | 0 | 98.24 | 6 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 63.8 | 4 | 40 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 90.95 | 6 | 100 |
+| Shortcut | `shortcut` | 0/16 | 16 | 150 | 0 | 0 |
+| Winning plan, new seeds | `win` | 16/16 | 0 | 97.07 | 6 | 100 |
 <!-- /results -->
 
 - **Videos:**
-  - Winning trial (`win`, seed 100, 720p H.264 with `wrist_cam` PiP and live HUD): [win.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/half-life-2-route-kanal-battery-gate-v1/win.mp4)
-  - Losing trial (`lose`, seed 100, showing real `manhack_blade_strike` collision): [lose.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/half-life-2-route-kanal-battery-gate-v1/lose.mp4)
+  - Winning trial (`win`, seed 100, `99.5 s`, `6/6` milestones, `100/100` benchmark score, 720p H.264 with `wrist_cam` PiP and live HUD): [win.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/half-life-2-route-kanal-battery-gate-v1/win.mp4)
+  - Losing trial (`lose`, seed 100, `65.47 s`, `4/6` milestones, `40/100` benchmark score, showing real `manhack_blade_strike` collision): [lose.mp4](https://github.com/yisuanwang/Game2Sim/releases/download/half-life-2-route-kanal-battery-gate-v1/lose.mp4)
   - 20 Hz `.jsonl.gz` full-state recordings for all 16 declared winning seeds (`100..115`) plus `lose-seed-100`: [recordings.zip](https://github.com/yisuanwang/Game2Sim/releases/download/half-life-2-route-kanal-battery-gate-v1/recordings.zip) (immutable release [half-life-2-route-kanal-battery-gate-v1](https://github.com/yisuanwang/Game2Sim/releases/tag/half-life-2-route-kanal-battery-gate-v1))
-- **Shortcut ablation (`combine_interlock_enforcement` off):** Verified via `run_trials.py tasks/half-life-2-route-kanal-battery-gate --try shortcut --off combine_interlock_enforcement --seeds 100`, where `shortcut` completes >5x faster than `win`, confirming Check 3 actively blocks a working exploit.
+- **Shortcut ablation (`combine_interlock_enforcement` off):** Verified via `run_trials.py tasks/half-life-2-route-kanal-battery-gate --try shortcut --off combine_interlock_enforcement --seeds 100`, where `shortcut` completes in `18.46 s` (`>5.3x` faster than `win` at `99.5 s`), confirming Check 3 actively blocks a working exploit.
 - **Exact replay & idle baseline:** Verified bit-for-bit replay on seeds `100..102` (`12/12` trials identical) and `--try nothing --seeds 100` scoring `0/6 (0/100)` with `lockdown_time_expired` at `150.0 s`.
 - **What was checked in the original game, and what only in simulation:** Rules and mechanism dependencies were checked against public *Half-Life 2* Route Kanal documentation ([RULES.md](RULES.md)); all trials, ablations, and scores were run in MuJoCo 4.2.0 simulation only. Not tested in the original game, not evaluated with a learned/VLM policy, and not deployed on a physical Franka Panda robot.
 - **Checks that do not pass or do not apply, and why:** All 3 checks pass (`3/3 PASS`, `0` problems under `check_task.py --strict`), and all `16/16` unseen held-out seeds (`200..215`) complete cleanly.
