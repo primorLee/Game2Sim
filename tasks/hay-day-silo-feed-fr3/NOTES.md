@@ -35,3 +35,7 @@
 At the first take, the closed hand pushes the scale cover away and pulls the switch guard toward the base. Both have 144 mm of travel. The receiver and order key require at least 110 mm of clearance on their respective slides. The handle and its top trim transmit force through contact. The rails and guides are fixed. The FR3 uses its own published inertias, joint limits, collision meshes and position actuators. The wrist axes have 12 N m force limits. The parallel gripper comes from the Panda model. A fixed flange mount approximates the interface. Hardware integration has not been tested.
 
 The first switch placement left only 123 mm between stations. Moving the switch 10 mm toward the arm restored the 125 mm minimum. The layout check covers 160 seeds. The archive audit checks contact on each handle or its raised trim during the corresponding stroke. No extra human time has been estimated for this automated pass.
+
+## Seven-item review
+
+The former camera-only fittings and workshop racks now have contact. Fixed reserve drums replace spool scenery. The shaft can enter its own socket without losing contact against the hand. The film names each plan. Ordered feed still ends at queue entry. See the first robot’s results/self-check.md for extra trials and open issues.

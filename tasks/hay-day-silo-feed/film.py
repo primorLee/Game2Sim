@@ -49,7 +49,9 @@ def annotate(im, inset, sample, end, plan, seed):
     draw.rectangle((0, 0, 1280, 58), ink)
     label(24, 29, "HAY DAY", 24, cream)
     label(166, 29, "Queue four orders", 20)
-    title = {"win": "Corn at lot 4", "lose": "Wheat at lot 4"}.get(plan, plan)
+    title = {"win": "Corn at lot 4", "lose": "Wheat at lot 4"}.get(
+        plan, {"astra": "GPT-6.3 Astra", "sol": "GPT-6.2 Sol"}.get(plan, plan)
+    )
     label(387, 29, title, 18, green)
     label(589, 29, f"SEED  {seed}        1x       {tick / HZ:05.2f} s", 18)
     for i in range(4):
@@ -117,6 +119,9 @@ def annotate(im, inset, sample, end, plan, seed):
 
 
 def render(plan, seed, preview, source="dataset"):
+    player = plan in ("astra", "sol")
+    if player:
+        source = "results/models"
     src = Path(source) / f"{plan}-{seed}.npz"
     with np.load(src, allow_pickle=False) as data:
         cfg = json.loads(str(data["layout"]))
@@ -129,6 +134,8 @@ def render(plan, seed, preview, source="dataset"):
     dest = Path("recordings" if preview else "media")
     Path("recordings").mkdir(exist_ok=True)
     dest.mkdir(exist_ok=True)
+    if player and not preview:
+        dest = Path(source)
     label = plan if seed == 1000 else f"{plan}-{seed}"
     name = dest / (f"{label}-sample" if preview else label)
     # Never replace a complete film with a partially encoded stream.
@@ -155,7 +162,7 @@ def encode(output, m, d, plan, seed, preview, ticks, poses, actions, w, c, n, ev
         quality=None,
         output_params=[
             "-crf",
-            "21",
+            "26" if plan in ("astra", "sol") else "21",
             "-threads",
             "3",
             "-preset",
@@ -201,7 +208,7 @@ def encode(output, m, d, plan, seed, preview, ticks, poses, actions, w, c, n, ev
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("plan", choices=["win", "lose"])
+    p.add_argument("plan", choices=["win", "lose", "astra", "sol"])
     p.add_argument("--seed", type=int, default=1000)
     p.add_argument("--preview", action="store_true")
     p.add_argument("--source", choices=("dataset", "recordings"), default="dataset")

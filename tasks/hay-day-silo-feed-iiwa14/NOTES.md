@@ -35,3 +35,7 @@
 At the first take, the closed hand pushes the scale cover away and pulls the switch guard toward the base. Both have 144 mm of travel. The receiver and order key require at least 110 mm of clearance on their respective slides. The handle and its top trim transmit force through contact. The rails and guides are fixed. The iiwa servo uses position gains of 4500, 4500, 3500, 3500, 2000, 2000 and 2000 N m/rad. Torque caps are 176, 176, 110, 110, 100, 40 and 40 N m. Damping and armature are simulation parameters. A 160 mm rear mounting offset keeps the near guard inside the elbow range. The parallel gripper comes from the Panda model. A fixed flange mount approximates the interface. Hardware integration has not been tested.
 
 The first switch placement left only 123 mm between stations. Moving the switch 10 mm toward the arm restored the 125 mm minimum. The layout check covers 160 seeds. The archive audit checks contact on each handle or its raised trim during the corresponding stroke. No extra human time has been estimated for this automated pass.
+
+## Seven-item review
+
+The former camera-only fittings and workshop racks now have contact. Fixed reserve drums replace spool scenery. The shaft can enter its own socket without losing contact against the hand. The film names each plan. Ordered feed still ends at queue entry. See the first robot’s results/self-check.md for extra trials and open issues.

@@ -83,6 +83,10 @@ The rule-only test enumerates every distinct crop order with immediate processin
 
 The [work log](NOTES.md) distinguishes development runs from the comparison. No game client or trained agent was run. Source mechanics are documented from published references. The arm handles sealed rigid tins. Opening the lids, grain spillage and production after queue admission are outside the simulation.
 
+## Reproducing the new checks
+
+`tools.labels()` gives the five printed crop codes in slot order. The two model players used these labels and the silo display on seed 1000. Each model finished with all four arm and hand configurations. See [independent scripts and outcomes](../hay-day-silo-feed/results/self-check.md) for the methods, films and limits of this single-seed test.
+
 ## Work record
 
 ymping666 selected the task, directed development and reviewed the preview and results. Estimated human effort was about one hour, separate from simulation and rendering. Codex assisted with research, physics, scripts, tests and documentation. The contributor reviewed the earlier gripper submission and agreed to Apache 2.0. The new two-hand evidence was checked programmatically. Maintainer review remains open.
