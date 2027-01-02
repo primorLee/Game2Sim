@@ -38,8 +38,9 @@ Written by an assistant on 1 January 2027 and posted as proposal #183. No person
 ## Failed, and why
 
 - In the first table the winning plan completed only 8 of 16 seeds. On the way to the first connector, the base pushed the second connector over, because routes kept clear only of stone. Routes now keep a box of 0.24 m half size clear around every connector that stands on the floor (`layout.item_boxes`), and all 16 seeds complete.
+- Found in a review on 2 January 2027: the barrier only opened the hand, and the dropped connector could land upright beyond it, where a plan could pick it up again. A connector held below the 3 cm of `picked_up`, or pushed, passed without any event. Now every connector that passes the plane goes back to its start, and the shortcut tries twice. The sigil also counts only while the gate is open.
 - The first shortcut asked the router for a way "through the doorway", which only allowed it. On three seeds the router took the way round and the shortcut completed without touching the barrier. The shortcut now drives straight north through the doorway, where the barrier always makes it drop the connector.
-- With `purple_drops_items` off, the shortcut completed on 12 of 16 seeds with the Panda (played with `--try`, not in the table; not played with the Gen3), each with `carried_through_barrier` in its trace. On the other four, the router finds no way from the doorway to the good spot while carrying, or back.
+- With `purple_drops_items` off, the shortcut completed on 12 of 16 seeds with the Panda (played with `--try`, not in the table, before the barrier fix of 2 January 2027, which changes nothing while the rule is off; not played with the Gen3), each with `carried_through_barrier` in its trace. On the other four, the router finds no way from the doorway to the good spot while carrying, or back.
 
 ## Three robots
 

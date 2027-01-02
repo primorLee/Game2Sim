@@ -15,8 +15,8 @@ The sources were found and quoted by a web search of an AI assistant (Codex) on 
 | `colors_match` | A connector sees a receiver | The receiver is lit only by a beam of its colour | "When a receiver collects a beam of the matching color" | **source**: [Steam starter guide](https://steamcommunity.com/sharedfiles/filedetails/?id=354777976). Red and blue: [Croteam device reference](https://taloseditor.croteam.com/device_reference/#redblue-receiver), "Valid options are `Red` and `Blue`" | One colour, red | One colour in this level, so the rule never decides here. It is kept for levels with two |
 | Lifting breaks links | A linked connector is picked up | Its links and everything downstream go dark | | **own choice**, nothing found | | A lifted relay no longer stands where it saw its targets |
 | `gate_needs_receivers` | Every receiver is lit for 0.5 s | The gate opens. It shuts again when a receiver goes dark | Gates "open with a beam from a connector" | **source**: [justadventure walkthrough](https://www.justadventure.com/walkthrough/the-talos-principle/) | 0.5 s | **own choice** of the delay |
-| `purple_drops_items` | A carried connector passes the purple barrier in the doorway | The hand lets go for 1.5 s, and the connector falls | Purple barriers "cause the player to drop any held items" | **source**: [Purple barrier, taloswiki](https://taloswiki.org/wiki/Purple_barrier) | 1.5 s | **own choice** of how long the hand is forced open |
-| Sigil | The sigil is lifted 3 cm over its plinth | The puzzle is solved, and the round ends as completed | "You can find one sigil the end of each puzzle"; sigils are "rewards for completing puzzles" | **source**: [Steam developer response](https://steamcommunity.com/app/552440/discussions/0/1777136225015463134/), [Sigil, taloswiki](https://taloswiki.org/wiki/Sigil) | 3 cm | **own choice** of the height |
+| `purple_drops_items` | A connector passes the purple barrier in the doorway: carried, held low, or pushed | The hand lets go for 1.5 s, and the connector falls. Once it lies still, or after 3 s, it goes back to where it stood at the start (`returned_by_barrier`), so no connector gets through | Purple barriers "cause the player to drop any held items" | **source**: [Purple barrier, taloswiki](https://taloswiki.org/wiki/Purple_barrier) | 1.5 s | **own choice** of how long the hand is forced open. **Own choice**: the return to the start. Before 2 January 2027 a dropped connector could land upright beyond the barrier |
+| Sigil | The sigil is lifted 3 cm over its plinth while the gate is open | The puzzle is solved, and the round ends as completed. Lifted while the gate is shut, it does not count (`sigil_behind_shut_gate`) | "You can find one sigil the end of each puzzle"; sigils are "rewards for completing puzzles" | **source**: [Steam developer response](https://steamcommunity.com/app/552440/discussions/0/1777136225015463134/), [Sigil, taloswiki](https://taloswiki.org/wiki/Sigil) | 3 cm | **own choice** of the height |
 | `round_clock` | 300 s of simulated time have passed | The round ends as a timeout, with `own_time_limit` | No time limit | **own choice** | 300 s | About twice what the winning plan needs (about 155 s), so that the clock does not decide |
 
 ## Kept, changed, left out
@@ -46,7 +46,7 @@ None.
 
 ## What the player cannot do
 
-- Carry an item through a purple barrier. The barrier makes the hand let go. With the rule `purple_drops_items` off, the detector reports `carried_through_barrier`, which `task.json` lists under `prohibited_events`.
+- Carry an item through a purple barrier. The barrier makes the hand let go, and the connector goes back to its start. With the rule `purple_drops_items` off, the detector reports `carried_through_barrier`, which `task.json` lists under `prohibited_events`.
 - Link a connector while it is held: refused with `link_failed`.
 - Beams through stone: with `beams_blocked` off, every link that passes stone is reported as `beam_through_stone`. This rule is the tested rule, not a prohibited action.
 
@@ -56,7 +56,7 @@ None.
 |---|---|---|---|
 | Winning | Fetches each connector, carries it the long way round the dividing wall, and sets it down at the spot nearest the straight line that sees the emitter (or the first connector) and its receiver, around the ruined block. Presses its link button. Takes the sigil when the gate is open | Both receivers lit, gate open, sigil taken | 16 seeds of the table |
 | Losing | The same, but each connector goes on the straight line from the emitter to its receiver, before the ruined block, which stops the beam to the receiver | Both connectors lit, no receiver, gate shut, the own clock ends it | 16 seeds of the table |
-| Shortcut | Carries each connector straight through the doorway with the purple barrier, which is shorter than the way round | The barrier makes the hand drop the connector, the plan gives up, the own clock ends it | 16 seeds of the table |
+| Shortcut | Carries each connector straight through the doorway with the purple barrier, which is shorter than the way round | The barrier makes the hand drop the connector and sends it back to its start. The plan tries once more, then gives up, and the own clock ends it | 16 seeds of the table |
 
 ## Not found, or sources disagree
 
