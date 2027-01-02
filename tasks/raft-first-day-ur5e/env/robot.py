@@ -502,25 +502,34 @@ class Robot:
 
     @needs("hook")
     def catch_barrel(self):
-        """Holds the prong behind the way of the barrel until it comes, lowers it there, and pulls by driving back."""
-        y, axes = max(-0.74, min(-0.60, self._barrel()[1] - 3 * self.plan["barrel_speed"])), aim(turned(self.plan, 0), math.radians(8))  # a little further down the current if it is late
+        """Holds the prong behind the way of the barrel until it comes, lowers it there, and pulls by driving back. If the barrel gets away, it tries once more.
 
-        def prong(x, z):
+        The hand stays on one line between the table and the rest of the hook. If the barrel is already further down the current, the pole points there."""
+        line, speed = -0.60, self.plan["barrel_speed"]
+
+        def prong(x, y, z):
+            axes = aim(turned(self.plan, -math.asin(line - y)), math.radians(8))
             return self._so(self._held("hook"), np.array([*at(self.plan, x, y), z]) - 1.0 * axes[:, 0], axes)
 
         near = lambda: self._barrel()[0] < TILE + BARREL_R + 0.05
-        behind, soon = self._barrel()[0] + BARREL_R + 0.07, y + 2.2 * self.plan["barrel_speed"]
-        yield from self.play(self.drive(0.80, y, 0), self._when_near(0.3, self.trace((*prong(behind, 0.46), 1.5))))
-        while self._barrel()[1] > soon:
-            yield from self.play(self.trace((*prong(behind, 0.46), 0.5)))  # again and again, because the long hook sinks a little in the hand
-        if self._barrel()[1] > y - 0.15:  # otherwise it is past
-            yield from self.play(self.trace((*prong(behind, 0.17), 1.0)))
-            yield from self.play(self._until(near, self.drive(0.40, y, 0)), self._until(near, self.trace((*prong(TILE + 2 * BARREL_R + 0.03, 0.17), 2.0))))
+        for _ in range(2):
+            y = max(-0.95, min(line, self._barrel()[1] - 3 * speed))
+            behind, soon = self._barrel()[0] + BARREL_R + 0.07 + 0.35 * (line - y), y + 2.2 * speed  # further out when it is turned, or one of its lips lands on the barrel
+            yield from self.play(self.drive(0.80 + 0.4 * (line - y), line, 0), self._when_near(0.3, self.trace((*prong(behind, y, 0.46), 1.5))))
+            while self._barrel()[1] > soon:
+                yield from self.play(self.trace((*prong(behind, y, 0.46), 0.5)))  # again and again, because the long hook sinks a little in the hand
+            if self._barrel()[1] < y - 0.15:  # it is past
+                break
+            yield from self.play(self.trace((*prong(behind, y, 0.17), 1.0)))
+            yield from self.play(self._until(near, self.drive(0.40, line, 0)), self._until(near, self.trace((*prong(TILE + 2 * BARREL_R + 0.03, line, 0.17), 2.0))))
             yield from self.wait(0.3)
             place, R = self._body("hook")
-            out = drawn(self.plan, *(place + R[:, 0])[:2])[0] + 0.07  # off the barrel first, and then up
-            yield from self.play(self.trace((*prong(out, 0.17), 0.5)))
-            yield from self.play(self.trace((*prong(out, 0.46), 0.8)))
+            x, y = drawn(self.plan, *(place + R[:, 0])[:2])
+            out, y = x + 0.07, max(-0.95, min(line, y))  # off the barrel first, and then up
+            yield from self.play(self.trace((*prong(out, y, 0.17), 0.5)))
+            yield from self.play(self.trace((*prong(out, y, 0.46), 0.8)))
+            if near() or not self._has("hook"):
+                break
 
     @needs("hook")
     def put_hook(self):
