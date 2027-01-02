@@ -38,8 +38,8 @@ def annotate(im, inset, sample, end, plan, seed):
     cream = "#fec775"
     green = "#99edcc"
     draw.rectangle((0, 0, 1280, 58), ink)
-    label(24, 29, "THE FEED MILL", 24, cream)
-    label(248, 29, "SILO PRIORITY    /    " + plan.upper(), 18)
+    label(24, 29, "HAY DAY", 24, cream)
+    label(187, 29, "FEED MILL     /     Queue four orders", 20)
     label(660, 29, f"SEED  {seed}        1x       {tick / HZ:05.2f} s", 18)
     label(1065, 29, f"{n} / 4  queued", 23, green)
     draw.rectangle((16, 458, 344, 678), ink)
@@ -72,6 +72,32 @@ def annotate(im, inset, sample, end, plan, seed):
     elif n == 2 and w == 2 and c == 2:
         msg = "Full, but the recipe is ready"
     label(901, 676, msg, 17, cream if n != 4 else green)
+    if tick < 7 * HZ:
+        draw.rounded_rectangle((370, 588, 855, 681), radius=12, fill=ink)
+        label(392, 617, "OPEN THE STATION", 17, green)
+        label(392, 652, "Push the scale cover. Pull the key guard.", 19)
+    if end:
+        won = end == "success"
+        draw.rounded_rectangle((133, 87, 1147, 207), radius=12, fill=ink)
+        draw.rectangle((133, 96, 141, 198), fill=green if won else cream)
+        label(
+            169,
+            121,
+            "ORDER COMPLETE" if won else "MILL STOPPED",
+            27,
+            green if won else cream,
+        )
+        label(831, 121, f"{n} / 4 orders    {25 * n} / 100", 22)
+        why = (
+            "Corn kept the mill running. All four batches are queued."
+            if won
+            else (
+                "Four wheat filled the silo. No space remains for corn."
+                if w == 4
+                else "No recipe can run with the remaining stock."
+            )
+        )
+        label(169, 168, why, 23)
     return im
 
 

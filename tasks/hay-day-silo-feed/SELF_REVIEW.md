@@ -7,7 +7,7 @@ Both hands use the same station. The author knew the task in advance, so there i
 | 1. Recognizable without a title | Not shown. The [front](media/preview/front.jpg) shows a farm mill, but the specific game was known beforehand. |
 | 2. Complete | No. This experiment starts with harvested lots and ends at admission. It omits the production wait and collection that finish the wider cycle. |
 | 3. Essential mechanics | Yes for the intake decision. [Rules](RULES.md) retain crop storage, capacity, recipe and queue. The subset excludes recovery through other activities. |
-| 4. Physical work | Yes. The [wrist view](media/preview/wrist.jpg) shows opposed contacts. The traces show lifts, releases and mechanical button presses. |
+| 4. Physical work | Yes. The [wrist view](media/preview/wrist.jpg) shows opposed contacts. See [the cover push](media/preview/push.jpg), [guard pull](media/preview/pull.jpg) and [order key](media/preview/press.jpg) on seed 1000. The audit checks both slide strokes and the key sensor. |
 | 5. Scoring | No for the full game. The [comparison](media/preview/choice.jpg) and film show orders queued. A four-order success and isolated deadlock are experiment-specific. |
 | 6. Materials | Yes. The [detail](media/preview/detail.jpg) shows printed steel tins and scanned timber. |
 | 7. Lighting | Yes. The [front](media/preview/front.jpg) has daylight and soft contact shadows. The underside of the hand is darker at grasp. |

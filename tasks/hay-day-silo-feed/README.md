@@ -14,6 +14,14 @@ The work views show the same recorded sample during the first lift on seed 22. O
 
 [Bench detail](media/preview/detail.jpg) · [Front view](media/preview/front.jpg) · [Wrist at the same instant](media/preview/wrist.jpg) · [Policy station view](media/preview/station.jpg)
 
+## Inside the station
+
+The [seed 1000 recording](dataset/win-1000.npz) contains all three actions. These views use actual contacts. Run `python inspect_controls.py` from this folder to reproduce them.
+
+| Push the scale cover · 2.25 s | Pull the guard · 5.65 s | Press the key · 25.35 s |
+| --- | --- | --- |
+| ![Push](media/preview/push.jpg) | ![Pull](media/preview/pull.jpg) | ![Press](media/preview/press.jpg) |
+
 ## Three arm models
 
 [Franka Emika Panda](media/win.mp4) · [Panda with Allegro V3](../hay-day-silo-feed-allegro/README.md) · [KUKA LBR iiwa 14](../hay-day-silo-feed-iiwa14/README.md) · [Franka Research 3 (FR3)](../hay-day-silo-feed-fr3/README.md)
