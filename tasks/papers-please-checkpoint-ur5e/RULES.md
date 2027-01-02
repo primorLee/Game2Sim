@@ -20,7 +20,7 @@ Sources were found by a web search of an AI assistant (Codex), which returned th
 | `penalty_fails_shift` | the first citation that costs credits (the third) | the shift ends as failed | the game goes on | **own choice** | ends the shift | a clear failure for the benchmark |
 | `one_stamp` | a passport handed back with both stamps | a citation | not found | **own choice** | citation | blocks the shortcut of stamping both |
 | `needs_stamp` | a passport handed back without a stamp | a citation | not found | **own choice** | citation | a decision has to be made |
-| `booth_closes` | 480 s of simulated time have passed | the shift ends, timed out | the day has a clock | **own choice** | 480 s | about 1.5 times the time of the winning plan |
+| `booth_closes` | 480 s of simulated time have passed | the shift ends, timed out | the day has a clock | **own choice** | 480 s | about 1.4 times the time of the winning plan |
 | `day_costs` | all passports of the shift went back | the wages of the shift must cover the day's costs, or the shift fails (`costs_not_covered`) | rent 20, food 5, heat 5 at the end of a day; unpaid bills make the family ill or cold, the game goes on | **own reading**: from the game as we know it, not checked in a source (the AI web search was not available) | 30 credits; the shift fails | without it, denying everybody completed the shift, because the 1 or 2 valid entrants cost only warnings. With six entrants at 5 credits, only a shift without a citation covers 30 |
 | next entrant | the last passport went back | the next entrant slides a passport in 1 s later | | **own choice** | 1 s | |
 

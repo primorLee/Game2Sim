@@ -20,7 +20,7 @@ Written by the assistant on 1 January 2027 and posted as proposal #179. No perso
 | Height of the passport | 10 mm | the tips of the fingers stop 2.5 mm over the desk and hold 7.5 mm of its edge |
 | Drive speed along the desk | 0.8 m/s at most, 0.5 m/s^2 (own, below the Ridgeback's 1.1 m/s) | 1.13 m from the inbound to the return tray |
 | One entrant from tray to tray, winning plan | about 50 s of simulated time | the shift clock of 480 s |
-| Whole winning shift | about 300 to 330 s of simulated time | 480 s |
+| Whole winning shift | about 330 to 340 s of simulated time | 480 s |
 
 ## Done
 
