@@ -51,6 +51,8 @@ class Game:
         self.waiting = 0                   # sun that has fallen onto the collector and waits to be picked up
         self._drops = 0
         self.shooter = {}                  # lane: time from which its shooter fires
+        self.plant_of = {}          # pot: the lane in which it is a plant
+        self.scored = set()           # lanes whose planting has scored once
         self.hits = {lane: 0 for lane in self.entry}
         self.defeated = {}                 # lane: time
         self.breached = set()
@@ -91,6 +93,10 @@ class Game:
             return
         if event == "picked_up":
             self.holding.add(pot)
+            if pot in self.plant_of:     # a plant lifted out of its cell stops shooting, until it is set into a cell again
+                lane = self.plant_of.pop(pot)
+                self.shooter.pop(lane, None)
+                self.tell("plant_lifted", lane=lane, pot=pot)
         elif event in ("set_in_cell", "placed_off_grid", "put_back", "dropped"):
             self.holding.discard(pot)
         if event == "set_in_cell":
@@ -113,7 +119,10 @@ class Game:
         else:
             self.sun -= cost
         self.shooter[lane] = self.seconds
-        self.score += 1
+        self.plant_of[pot] = lane
+        if lane not in self.scored:      # planting a lane again after its plant was lifted scores no second time
+            self.scored.add(lane)
+            self.score += 1
         self.tell("planted", lane=lane, pot=pot, bank=self.sun)
 
     def tick(self, dt):

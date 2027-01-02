@@ -41,6 +41,17 @@ class Planting(unittest.TestCase):
         self.assertIn(3, g.shooter)
         self.assertEqual(names(g), ["planted"])
 
+    def test_a_lifted_plant_stops_and_scores_once_when_set_again(self):
+        g = Game(ENTRY)
+        g.sun = 300
+        g.happen("set_in_cell", pot="pot0", lane=3)
+        g.happen("picked_up", pot="pot0")
+        self.assertNotIn(3, g.shooter)
+        self.assertIn("plant_lifted", names(g))
+        g.happen("set_in_cell", pot="pot0", lane=3)
+        self.assertIn(3, g.shooter)
+        self.assertEqual(g.score, 1)
+
     def test_without_sun_the_plant_does_not_count(self):
         g = Game(ENTRY)
         g.happen("set_in_cell", pot="pot0", lane=2)

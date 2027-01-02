@@ -96,6 +96,7 @@ class Task:
             lifted = foot[2] > L.WORK_Z + 0.03
             if grip.step(dt, held and lifted) == "began":
                 self.moved.add(n)
+                self.planted.pop(n, None)        # a pot lifted out of a cell can be set into it again
                 g.happen("picked_up", pot=n)
             still = (not held) and (not grip.on) and sim.pot_speed(n) < 0.05
             if self.rest[n].step(dt, still) == "began" and n in self.moved:
