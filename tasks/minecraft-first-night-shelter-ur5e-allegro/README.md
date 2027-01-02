@@ -8,7 +8,7 @@ A mobile **Universal Robots UR5e 6-DOF arm** equipped with a **Wonik Allegro 16-
 
 ## Task
 
-- Task ID: `minecraft-first-night-shelter-ur5e-allegro` (Robot 2 companion folder to [`minecraft-first-night-shelter`](../minecraft-first-night-shelter/README.md))
+- Task ID: `minecraft-first-night-shelter-ur5e-allegro` (Robot 2 companion folder to [`minecraft-first-night-shelter`](../minecraft-first-night-shelter/README.md) and [`minecraft-first-night-shelter-tidybot`](../minecraft-first-night-shelter-tidybot/README.md))
 - Proposal: [#149](https://github.com/primorLee/Game2Sim/issues/149)
 - Authors, three at most, and what each one did:
   - Junhao Chen — game rule extraction, MuJoCo 4.2.0 scene & pure-physics mobile UR5e + Allegro 16-DOF dexterous controller, procedural layout generator & invariant scanner, plans, unit tests, trial verification, and live MuJoCo media rendering
@@ -65,7 +65,7 @@ python skills/game2sim/scripts/check_task.py tasks/minecraft-first-night-shelter
 | Winning plan, new seeds | `win` | 16/16 | 0 | 141.45 | 1000 | 100 |
 <!-- /results -->
 
-- Videos: [Winning trial — UR5e + Allegro, seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v2-minecraft-first-night-shelter/win_ur5e_allegro.mp4) · [Robot 1 Franka Panda winning trial — seed 100](https://github.com/yisuanwang/Game2Sim/releases/download/minecraft-first-night-shelter-v1/win.mp4) · [Robot 1 Franka Panda losing trial — seed 100](https://github.com/yisuanwang/Game2Sim/releases/download/minecraft-first-night-shelter-v1/lose.mp4) · [20 Hz state recordings for UR5e + Allegro, seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/v2-minecraft-first-night-shelter/recordings_ur5e_allegro.zip)
+- Videos: [Winning trial — UR5e + Allegro, seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/v2-minecraft-first-night-shelter/win_ur5e_allegro.mp4) · [Robot 1 Franka Panda winning trial — seed 100](https://github.com/yisuanwang/Game2Sim/releases/download/minecraft-first-night-shelter-v1/win.mp4) · [Robot 1 Franka Panda losing trial — seed 100](https://github.com/yisuanwang/Game2Sim/releases/download/minecraft-first-night-shelter-v1/lose.mp4) · [Robot 3 Stanford TidyBot winning trial — seed 100](https://github.com/yisuanwang/Game2Sim/releases/download/v3-minecraft-first-night-shelter/win_tidybot.mp4) · [20 Hz state recordings for UR5e + Allegro, seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/v2-minecraft-first-night-shelter/recordings_ur5e_allegro.zip) · [20 Hz state recordings for Stanford TidyBot, seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/v3-minecraft-first-night-shelter/recordings_tidybot.zip)
 - What was checked in the original game, and what only in simulation:
   - Checked in simulation only: all 80 UR5e + Allegro trials (64 declared across seeds `100..115` + 16 unseen `win` trials across seeds `200..215`), deterministic replay, shortcut rule-off ablation (`door_craft_enforcement`), 160-seed layout invariant scan, and 60 s idle stability test.
   - Not tested: playing the winning/losing plans inside the commercial *Minecraft* client, training or evaluating a learned/VLM policy, or deploying onto a physical UR5e + Allegro mobile manipulator.

@@ -26,24 +26,24 @@
 ## Self-Audit (Ten Questions per `skills/game2sim/references/review.md`)
 
 Level 4 of 5. Pictures 4 of 5. Close to the game: 54% (5 lines kept, 3 changed, 4 missing across 12 Day-1 shelter essentials).
-Robots:
+Robots (3/3 complete — three distinct manufacturers and two differing hand types: parallel gripper vs 16-DOF 4-finger dexterous hand):
 - Robot 1 (`tasks/minecraft-first-night-shelter/`): Wheeled base + Franka Emika Panda 7-DOF arm + 2-finger parallel-jaw gripper (`{"base": "wheeled", "hand": "gripper", "robots": 1}`), played all 80 trials (64 declared `100..115` + 16 unseen `200..215`), 3/3 PASS.
 - Robot 2 (`tasks/minecraft-first-night-shelter-ur5e-allegro/`): Wheeled base + Universal Robots UR5e 6-DOF arm + Wonik Allegro 16-DOF 4-finger dexterous right hand (`{"base": "wheeled", "hand": "dexterous", "robots": 1}`), played all 80 trials (64 declared `100..115` + 16 unseen `200..215`), 3/3 PASS.
-- Robot 3: Queued as the next commit to PR #150 to satisfy the three-robot requirement in `references/robot.md#three-robots`.
+- Robot 3 (`tasks/minecraft-first-night-shelter-tidybot/`): Stanford TidyBot (native holonomic mobile base + Kinova Gen3 7-DOF arm + Robotiq 2F-85 2-finger parallel gripper, `{"base": "wheeled", "hand": "gripper", "robots": 1}`), played all 80 trials (64 declared `100..115` + 16 unseen `200..215`), 3/3 PASS.
 
-What is good: The survival clearing, voxel oak trees, pitched oak-plank cabin with cobblestone base, wall torch, cobblestone walkway, and 3×3 Crafting Bench with hinged redstone lever read unmistakably as *Minecraft* without text signs. Robot 2 swaps in a genuinely different arm and 16-DOF 4-finger dexterous hand on the exact same scene, rules, and seeds, completing all 80 trials via real bilateral multi-finger contact friction (`thumb_con >= 1 and finger_con >= 1`, zero welds) and a single live MuJoCo 4.2.0 EGL renderer across model cameras, stills, and video.
+What is good: The survival clearing, voxel oak trees, pitched oak-plank cabin with cobblestone base, wall torch, cobblestone walkway, and 3×3 Crafting Bench with hinged redstone lever read unmistakably as *Minecraft* without text signs. All three distinct robot models (Franka Panda, UR5e + Allegro 16-DOF dexterous hand, and Stanford TidyBot) complete all 80 trials on the exact same scene, rules, and seeds via real bilateral contact friction (zero welds) and a single live MuJoCo 4.2.0 EGL renderer across model cameras, stills, and videos.
 
 What to change first:
-1. Add Robot 3 (a third distinct robot model) so the PR covers at least three different robot models across all trials (`references/robot.md#three-robots`).
-2. Align scoring or clarify survival pass/fail vs milestone points (`RULES.md` / Q5): *Minecraft* Survival Mode is un-scored during Day-1 shelter building, whereas this task adds milestone scores (`0..1000`) and `+25 pt` optional bolsters to evaluate long-horizon planning.
-3. Refine prop silhouettes (`closeup.png` / Q8): oak timber logs and the Wooden Door carry synthetic brass grasp handle bars and status-LED spheres for robot manipulability and legibility rather than purely natural timber blocks.
+1. Align scoring or clarify survival pass/fail vs milestone points (`RULES.md` / Q5): *Minecraft* Survival Mode is un-scored during Day-1 shelter building, whereas this task adds milestone scores (`0..1000`) and `+25 pt` optional bolsters to evaluate long-horizon planning.
+2. Refine prop silhouettes (`closeup.png` / Q8): oak timber logs and the Wooden Door carry synthetic amber/brass grasp handle bars and status-LED spheres for robot manipulability and legibility rather than purely natural timber blocks.
+3. Itemize omitted Day-1 survival mechanics (bed, torches, tools, hostile mobs, health) individually in `RULES.md`.
 
 | Question | Yes or no | What shows it |
 |---|---|---|
 | 1. Would a player recognize it? | Yes | `results/preview.png`, `v2/scene.png` — voxel oak trees, oak-plank shelter with cobblestone foundation & chimney, wall torch, cobblestone walkway, 3×3 Crafting Bench with mallet/lantern/lever, wooden chest; zero text signs needed. |
-| 2. Is it complete? | Yes | `win_ur5e_allegro.mp4` (`0:00..0:54`) — plays the full Day-1 opening from empty hands to crafted & closed Wooden Door + 4 sealed wall bays before first nightfall. |
+| 2. Is it complete? | Yes | `win.mp4`, `win_ur5e_allegro.mp4`, `win_tidybot.mp4` — all 3 robots play the full Day-1 opening from empty hands to crafted & closed Wooden Door + 4 sealed wall bays before first nightfall. |
 | 3. Is everything there that matters? | Yes | 54% of the 12-item Day-1 checklist is kept/changed (Wooden Door 2-log crafting cost, Crafting Bench prerequisite, hinged door closing, 4 walls, finite timber budget, dusk cutoff); every win/loss condition is present. |
-| 4. Does the robot do the real work? | Yes | `v2/closeup.png`, `v2/robot2_work.png`, `win_ur5e_allegro.mp4` — UR5e + Allegro drives 45–50 m, pinches logs & door between thumb and 3 fingers, pulls the hinged craft lever past `50°`, hangs the door, and swings it shut past `75°`. |
+| 4. Does the robot do the real work? | Yes | `v2/closeup.png`, `v2/robot1_work.png`, `v2/robot2_work.png`, `v3/robot3_work.png`, and all 3 winning videos — each robot drives 45–50 m, pinches logs & door via bilateral contact friction, pulls the hinged craft lever past `50°`, hangs the door, and swings it shut past `75°`. |
 | 5. Does it count like the game? | No | `RULES.md` — *Minecraft* Survival Mode has no numeric points; this task introduces milestone points (`0..1000`) and `+25 pt` optional bolsters to measure long-horizon planning progress and induce the greedy losing plan. |
 | 6. Are the materials real? | Yes | `v2/scene.png`, `v2/closeup.png` — 7 Poly Haven CC0 1K textures + 3 procedural textures; no large flat-color surfaces. |
 | 7. Is the light real? | Yes | `v2/scene.png`, `v2/robot2_work.png` — directional late-afternoon sun + localized torch/lantern point lights (`attenuation="1.0 0.18 0.06"`), grounded shadows, clear visibility of all shelter bays and hand contacts. |
@@ -52,7 +52,6 @@ What to change first:
 | 10. Does the model see the same? | Yes | `v2/model_view.png`, `results/wrist.png` — both `main_cam` and palm-mounted `wrist_cam` render from the exact same live MuJoCo 4.2.0 EGL renderer used for stills and videos, clearly framing the fingers and brass handle bar. |
 
 Faults found:
-- Fewer than three robot models currently committed (2 of 3 complete: Franka Emika Panda and UR5e + Allegro 16-DOF; Robot 3 is queued as the next commit to PR #150).
 - Three rule-driven object appearance/vanishing transitions (`door_crafted`, `door_hung`, `reserve_timber_replenished`) exist by design and are transparently disclosed in `RULES.md`; all manipulation uses real MuJoCo bilateral contact with zero welds or carry teleportation.
 
 Missing in the table of `RULES.md`:

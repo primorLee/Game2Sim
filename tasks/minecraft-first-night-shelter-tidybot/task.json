@@ -1,0 +1,15 @@
+{
+  "id": "minecraft-first-night-shelter-tidybot",
+  "game": "Minecraft",
+  "part": "Craft a Wooden Door from two oak logs at the Crafting Bench, hang and close it on the shelter doorway, and seal all four wall breach bays from a finite six-log woodpile before first nightfall",
+  "ability": "Long-horizon planning",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115],
+  "plans": {"win": "win", "lose": "lose", "shortcut": "shortcut"},
+  "tested_rule": "finite_timber_budget",
+  "why_no_rule_off": "",
+  "prohibited_events": ["uncrafted_doorway_plug", "timber_thrown", "timber_shoved_on_floor"],
+  "on_github": {"python": "3.12", "setup": ["pip install --no-cache-dir -r env/requirements.txt"]}
+}
