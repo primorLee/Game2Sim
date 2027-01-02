@@ -1,0 +1,54 @@
+{"t": 4.34, "event": "drive_arrived", "score": 0.0, "destination": "log_0_pick"}
+{"t": 5.65, "event": "timber_picked_up", "score": 0.0, "item": "log_0", "kind": "log"}
+{"t": 15.71, "event": "drive_arrived", "score": 0.0, "destination": "wall_0_slot"}
+{"t": 16.9, "event": "timber_dropped", "score": 0.0, "item": "log_0", "kind": "log"}
+{"t": 17.4, "event": "wall_bay_sealed", "score": 100.0, "bay": "wall_0", "item": "log_0", "walls_sealed": 1}
+{"t": 24.52, "event": "drive_arrived", "score": 100.0, "destination": "log_5_pick"}
+{"t": 25.84, "event": "timber_picked_up", "score": 100.0, "item": "log_5", "kind": "log"}
+{"t": 36.12, "event": "drive_arrived", "score": 100.0, "destination": "wall_1_slot"}
+{"t": 37.26, "event": "timber_dropped", "score": 100.0, "item": "log_5", "kind": "log"}
+{"t": 37.79, "event": "wall_bay_sealed", "score": 200.0, "bay": "wall_1", "item": "log_5", "walls_sealed": 2}
+{"t": 44.92, "event": "drive_arrived", "score": 200.0, "destination": "log_4_pick"}
+{"t": 46.25, "event": "timber_picked_up", "score": 200.0, "item": "log_4", "kind": "log"}
+{"t": 57.06, "event": "drive_arrived", "score": 200.0, "destination": "wall_2_slot"}
+{"t": 58.19, "event": "timber_dropped", "score": 200.0, "item": "log_4", "kind": "log"}
+{"t": 58.73, "event": "wall_bay_sealed", "score": 300.0, "bay": "wall_2", "item": "log_4", "walls_sealed": 3}
+{"t": 66.01, "event": "drive_arrived", "score": 300.0, "destination": "log_3_pick"}
+{"t": 67.27, "event": "timber_picked_up", "score": 300.0, "item": "log_3", "kind": "log"}
+{"t": 76.41, "event": "drive_arrived", "score": 300.0, "destination": "wall_3_slot"}
+{"t": 77.54, "event": "timber_dropped", "score": 300.0, "item": "log_3", "kind": "log"}
+{"t": 78.06, "event": "wall_bay_sealed", "score": 400.0, "bay": "wall_3", "item": "log_3", "walls_sealed": 4}
+{"t": 85.07, "event": "drive_arrived", "score": 400.0, "destination": "log_2_pick"}
+{"t": 86.37, "event": "timber_picked_up", "score": 400.0, "item": "log_2", "kind": "log"}
+{"t": 95.03, "event": "drive_arrived", "score": 400.0, "destination": "bolster_0_slot"}
+{"t": 96.16, "event": "timber_dropped", "score": 400.0, "item": "log_2", "kind": "log"}
+{"t": 96.44, "event": "bolster_placed", "score": 425.0, "slot": "bolster_0", "item": "log_2", "bolsters_filled": 1}
+{"t": 103.77, "event": "drive_arrived", "score": 425.0, "destination": "log_1_pick"}
+{"t": 105.09, "event": "timber_picked_up", "score": 425.0, "item": "log_1", "kind": "log"}
+{"t": 118.73, "event": "drive_arrived", "score": 425.0, "destination": "bolster_1_slot"}
+{"t": 119.91, "event": "timber_dropped", "score": 425.0, "item": "log_1", "kind": "log"}
+{"t": 120.14, "event": "bolster_placed", "score": 450.0, "slot": "bolster_1", "item": "log_1", "bolsters_filled": 2}
+{"t": 120.14, "event": "reserve_timber_replenished", "score": 450.0, "count": 2}
+{"t": 128.04, "event": "drive_arrived", "score": 450.0, "destination": "reserve_0_pick"}
+{"t": 129.37, "event": "timber_picked_up", "score": 450.0, "item": "reserve_0", "kind": "log"}
+{"t": 138.66, "event": "drive_arrived", "score": 450.0, "destination": "jig_0_slot"}
+{"t": 139.79, "event": "timber_dropped", "score": 450.0, "item": "reserve_0", "kind": "log"}
+{"t": 140.26, "event": "jig_log_seated", "score": 500.0, "slot": "jig_0", "item": "reserve_0", "jig_count": 1}
+{"t": 146.75, "event": "drive_arrived", "score": 500.0, "destination": "reserve_1_pick"}
+{"t": 148.06, "event": "timber_picked_up", "score": 500.0, "item": "reserve_1", "kind": "log"}
+{"t": 157.27, "event": "drive_arrived", "score": 500.0, "destination": "jig_1_slot"}
+{"t": 158.46, "event": "timber_dropped", "score": 500.0, "item": "reserve_1", "kind": "log"}
+{"t": 158.79, "event": "jig_log_seated", "score": 550.0, "slot": "jig_1", "item": "reserve_1", "jig_count": 2}
+{"t": 161.86, "event": "drive_arrived", "score": 550.0, "destination": "craft_lever"}
+{"t": 164.22, "event": "craft_lever_pulled", "score": 550.0, "angle_rad": 1.057, "jig_count": 2}
+{"t": 164.22, "event": "door_crafted", "score": 650.0, "consumed_logs": ["reserve_0", "reserve_1"], "output": "wooden_door"}
+{"t": 167.75, "event": "drive_arrived", "score": 650.0, "destination": "wooden_door_pick"}
+{"t": 169.06, "event": "timber_picked_up", "score": 650.0, "item": "wooden_door", "kind": "door"}
+{"t": 179.9, "event": "drive_arrived", "score": 650.0, "destination": "doorway_hinge"}
+{"t": 180.0, "event": "timber_dropped", "score": 650.0, "item": "wooden_door", "kind": "door"}
+{"t": 180.09, "event": "timber_picked_up", "score": 650.0, "item": "wooden_door", "kind": "door"}
+{"t": 181.4, "event": "timber_dropped", "score": 650.0, "item": "wooden_door", "kind": "door"}
+{"t": 181.94, "event": "door_hung", "score": 750.0, "item": "wooden_door"}
+{"t": 183.54, "event": "drive_arrived", "score": 750.0, "destination": "doorway_close"}
+{"t": 186.42, "event": "door_closed", "score": 900.0, "angle_rad": 1.405}
+{"t": 186.42, "event": "shelter_sealed", "score": 1050.0, "walls_sealed": 4, "door_closed": true, "reason": "Small shelter sealed before first nightfall: crafted Wooden Door closed and all 4 wall bays filled."}
