@@ -1,0 +1,313 @@
+[
+  {
+    "case": "collision",
+    "seed": 20,
+    "dt": 0.005,
+    "minimum_centre_distance_m": 0.49962181193879035,
+    "end_separation_m": 0.4996218477708916,
+    "seconds": 4.5,
+    "passed": true
+  },
+  {
+    "case": "gem_on_button",
+    "seed": 20,
+    "dt": 0.005,
+    "gem_weight_N": 3.4335,
+    "final_stroke_mm": 2.746795304119587,
+    "spring_N": 3.4334941301494837,
+    "centre_error_m": 0.18660262119009408,
+    "gem_bottom_m": 0.027253028005361557,
+    "final_contact_N": 3.433481216430664,
+    "triggered": false,
+    "seconds": 22.82,
+    "passed": true
+  },
+  {
+    "case": "grip",
+    "seed": 20,
+    "dt": 0.005,
+    "slip_mm": [
+      0.034438175133132534,
+      0.1564100082998229
+    ],
+    "min_lift_m": [
+      0.22847945213317866,
+      0.22845239162445063
+    ],
+    "min_pad_N": [
+      29.24855613708496,
+      29.058460235595703
+    ],
+    "peak_pad_N": [
+      29.886423110961914,
+      30.066495895385742
+    ],
+    "peak_speed_m_s": [
+      0.7296766829361979,
+      0.7292225391468811
+    ],
+    "peak_braking_m_s2": [
+      1.529119131103318,
+      1.5332524787463164
+    ],
+    "turns": 6,
+    "opening_m": 0.08,
+    "working_reach_m": 0.552,
+    "seconds": 19.24,
+    "passed": true
+  },
+  {
+    "case": "idle",
+    "seed": 20,
+    "dt": 0.005,
+    "max_drift_mm": 0.0005882833376627119,
+    "score": 0,
+    "events": 1,
+    "seconds": 60.0,
+    "passed": true
+  },
+  {
+    "case": "mechanisms",
+    "seed": 20,
+    "dt": 0.005,
+    "carry_slip_mm": {
+      "blue_gem_1": 0.07858409322354346,
+      "red_gem_1": 0.009625119136414588,
+      "red_gem_2": 0.020355263452633922,
+      "blue_gem_2": 0.01708404549163873,
+      "red_gem_3": 0.014392848325930829,
+      "blue_gem_3": 0.08093366885031879
+    },
+    "carry_m": {
+      "blue_gem_1": 11.89635880873545,
+      "red_gem_1": 10.86994163711945,
+      "red_gem_2": 7.164902373110919,
+      "blue_gem_2": 7.2636878094655835,
+      "red_gem_3": 19.467725963365087,
+      "blue_gem_3": 19.12757125008249
+    },
+    "placement_mm": {
+      "blue_gem_1": 0.345,
+      "red_gem_1": 0.376,
+      "red_gem_2": 0.468,
+      "blue_gem_2": 0.462,
+      "red_gem_3": 0.138,
+      "blue_gem_3": 0.065
+    },
+    "support_N": {
+      "blue_gem_1": 3.4346,
+      "red_gem_1": 3.4335,
+      "red_gem_2": 3.4335,
+      "blue_gem_2": 3.4335,
+      "red_gem_3": 3.4334,
+      "blue_gem_3": 3.4334
+    },
+    "peak_handle_pad_N": 17.79305076599121,
+    "peak_crate_bumper_N": 75.69984436035156,
+    "peak_at_s": 110.62,
+    "min_button_distance_m": 3.046196973276679,
+    "stroke_mm": [
+      29.797,
+      29.648,
+      29.956
+    ],
+    "start_deg": -45.0,
+    "peak_deg": 49.0314,
+    "push_m": 1.1209430695894491,
+    "crate_mass_kg": 7.0,
+    "plate_error_m": 0.006942770838866963,
+    "crate_support_N": 68.66996765136719,
+    "push_limit_N": 150.0,
+    "completed": true,
+    "seconds": 198.77,
+    "passed": true
+  },
+  {
+    "case": "overheat",
+    "seed": 20,
+    "dt": 0.005,
+    "robot": "panda_water",
+    "reason": "overheat",
+    "contact": "lava_pool",
+    "seconds": 5.685,
+    "passed": true
+  },
+  {
+    "case": "reset",
+    "seed": 20,
+    "dt": 0.005,
+    "clock": 0.01,
+    "seconds": 0.01,
+    "passed": true,
+    "equal_fresh_starts": true
+  },
+  {
+    "case": "short_circuit",
+    "seed": 20,
+    "dt": 0.005,
+    "robot": "panda_fire",
+    "reason": "short_circuit",
+    "contact": "water_pool",
+    "seconds": 5.705,
+    "passed": true
+  },
+  {
+    "case": "solo_latched",
+    "seed": 20,
+    "dt": 0.005,
+    "crossings": [
+      "panda_fire"
+    ],
+    "stopped_at_m": 7.4438581466674805,
+    "seconds": 13.14,
+    "passed": true
+  },
+  {
+    "case": "solo_rush",
+    "seed": 20,
+    "dt": 0.005,
+    "distance_m": 3.046196973276679,
+    "closure_s": 0.6950000000000003,
+    "peak_m_s": 0.7479986363623934,
+    "max_x_m": 5.984343,
+    "gate_x_m": 6.641,
+    "crossed": false,
+    "other_base_m": 4.55198453719881e-08,
+    "seconds": 16.01,
+    "passed": true
+  },
+  {
+    "case": "wedge_gate_a",
+    "seed": 20,
+    "dt": 0.005,
+    "reason": "gate_wedged",
+    "seconds": 15.56,
+    "passed": true
+  },
+  {
+    "case": "wrong_element_gem",
+    "seed": 20,
+    "dt": 0.005,
+    "reason": "wrong_element_gem",
+    "seconds": 12.615,
+    "passed": true
+  },
+  {
+    "case": "gem_on_button",
+    "seed": 20,
+    "dt": 0.0025,
+    "gem_weight_N": 3.4335,
+    "final_stroke_mm": 2.74679996073246,
+    "spring_N": 3.433499950915575,
+    "centre_error_m": 0.18663430309874074,
+    "gem_bottom_m": 0.027253184467554092,
+    "final_contact_N": 3.43247127532959,
+    "triggered": false,
+    "seconds": 22.82,
+    "passed": true
+  },
+  {
+    "case": "grip",
+    "seed": 20,
+    "dt": 0.0025,
+    "slip_mm": [
+      0.07306647701690021,
+      0.041403388651695856
+    ],
+    "min_lift_m": [
+      0.2284910154342651,
+      0.22846657752990718
+    ],
+    "min_pad_N": [
+      29.829185485839844,
+      29.524677276611328
+    ],
+    "peak_pad_N": [
+      30.160411834716797,
+      30.445640563964844
+    ],
+    "peak_speed_m_s": [
+      0.731563708205118,
+      0.7313784265788493
+    ],
+    "peak_braking_m_s2": [
+      1.5376117019637536,
+      1.5414594414095761
+    ],
+    "turns": 6,
+    "opening_m": 0.08,
+    "working_reach_m": 0.552,
+    "seconds": 19.24,
+    "passed": true
+  },
+  {
+    "case": "mechanisms",
+    "seed": 20,
+    "dt": 0.0025,
+    "carry_slip_mm": {
+      "blue_gem_1": 0.16968858105832624,
+      "red_gem_1": 0.042203427635958066,
+      "red_gem_2": 0.022794451108513893,
+      "blue_gem_2": 0.09612254445073525,
+      "red_gem_3": 0.1863654038776044,
+      "blue_gem_3": 0.3194353947192595
+    },
+    "carry_m": {
+      "blue_gem_1": 11.894841326533989,
+      "red_gem_1": 10.868521206723862,
+      "red_gem_2": 7.1651978957614055,
+      "blue_gem_2": 7.263963784452402,
+      "red_gem_3": 19.466502942437238,
+      "blue_gem_3": 19.1263306376335
+    },
+    "placement_mm": {
+      "blue_gem_1": 0.279,
+      "red_gem_1": 0.236,
+      "red_gem_2": 0.726,
+      "blue_gem_2": 0.793,
+      "red_gem_3": 0.215,
+      "blue_gem_3": 0.437
+    },
+    "support_N": {
+      "blue_gem_1": 3.4359,
+      "red_gem_1": 3.4336,
+      "red_gem_2": 3.4418,
+      "blue_gem_2": 3.4273,
+      "red_gem_3": 3.4447,
+      "blue_gem_3": 3.4151
+    },
+    "peak_handle_pad_N": 44.25408172607422,
+    "peak_crate_bumper_N": 143.18682861328125,
+    "peak_at_s": 110.61500000000001,
+    "min_button_distance_m": 3.046196973276679,
+    "stroke_mm": [
+      29.707,
+      29.65,
+      29.973
+    ],
+    "start_deg": -45.0,
+    "peak_deg": 49.0117,
+    "push_m": 1.1210155577120366,
+    "crate_mass_kg": 7.0,
+    "plate_error_m": 0.007016667256818419,
+    "crate_support_N": 68.66876220703125,
+    "push_limit_N": 150.0,
+    "completed": true,
+    "seconds": 198.7725,
+    "passed": true
+  },
+  {
+    "case": "solo_rush",
+    "seed": 20,
+    "dt": 0.0025,
+    "distance_m": 3.046196973276679,
+    "closure_s": 0.7299999999999995,
+    "peak_m_s": 0.7479986363623934,
+    "max_x_m": 5.983333,
+    "gate_x_m": 6.641,
+    "crossed": false,
+    "other_base_m": 4.55198453719881e-08,
+    "seconds": 16.01,
+    "passed": true
+  }
+]

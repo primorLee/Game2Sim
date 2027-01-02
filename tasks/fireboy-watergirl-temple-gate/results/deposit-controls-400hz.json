@@ -1,0 +1,245 @@
+{
+  "seed": 20,
+  "dt": 0.0025,
+  "revision": "8c6ec6d5242cd21cffb4d5b5173b93549704390c",
+  "checks": [
+    {
+      "case": "back_on_plinth",
+      "seconds": 9.51,
+      "gems": [],
+      "measured": [
+        {
+          "gem": "red_gem_1",
+          "target": "red_gem_1",
+          "max_offset_mm": 0.511
+        },
+        {
+          "gem": "blue_gem_1",
+          "target": "blue_gem_1",
+          "max_offset_mm": 0.526
+        }
+      ]
+    },
+    {
+      "case": "suspended",
+      "seconds": 54.03,
+      "gems": [],
+      "measured": [
+        {
+          "gem": "red_gem_1",
+          "target": "red_basin_1",
+          "max_offset_mm": 0.751,
+          "min_gap_mm": 0.699,
+          "min_pad_N": 29.842
+        },
+        {
+          "gem": "blue_gem_1",
+          "target": "blue_basin_1",
+          "max_offset_mm": 0.746,
+          "min_gap_mm": 77.694,
+          "min_pad_N": 29.878
+        }
+      ]
+    },
+    {
+      "case": "lowered_ruby_dropped_sapphire",
+      "seconds": 55.1,
+      "gems": [
+        "red_gem_1"
+      ],
+      "measured": [
+        {
+          "gem": "red_gem_1",
+          "target": "red_basin_1",
+          "max_offset_mm": 0.753,
+          "min_support_N": 3.433,
+          "max_pad_N": 0.0
+        },
+        {
+          "gem": "blue_gem_1",
+          "target": "blue_basin_1",
+          "max_offset_mm": 0.133,
+          "min_support_N": 3.434,
+          "max_pad_N": 0.0
+        }
+      ]
+    },
+    {
+      "case": "removed_after_credit",
+      "seconds": 58.58,
+      "gems": [],
+      "measured": [
+        {
+          "gem": "red_gem_1",
+          "target": "red_basin_1",
+          "max_offset_mm": 0.818,
+          "min_gap_mm": 308.257,
+          "min_pad_N": 29.991
+        },
+        {
+          "gem": "blue_gem_1",
+          "target": "blue_basin_1",
+          "max_offset_mm": 0.274,
+          "min_gap_mm": 308.234,
+          "min_pad_N": 29.998
+        }
+      ]
+    },
+    {
+      "case": "swapped_trays",
+      "seconds": 83.6,
+      "gems": [],
+      "measured": [
+        {
+          "gem": "red_gem_1",
+          "target": "blue_basin_1",
+          "max_offset_mm": 0.863,
+          "min_support_N": 3.425,
+          "max_pad_N": 0.0
+        },
+        {
+          "gem": "blue_gem_1",
+          "target": "red_basin_1",
+          "max_offset_mm": 0.206,
+          "min_support_N": 3.433,
+          "max_pad_N": 0.0
+        }
+      ]
+    },
+    {
+      "case": "recovered_to_own_trays",
+      "seconds": 112.62,
+      "gems": [
+        "blue_gem_1",
+        "red_gem_1"
+      ],
+      "measured": [
+        {
+          "gem": "red_gem_1",
+          "target": "red_basin_1",
+          "max_offset_mm": 0.959,
+          "min_support_N": 3.433,
+          "max_pad_N": 0.0
+        },
+        {
+          "gem": "blue_gem_1",
+          "target": "blue_basin_1",
+          "max_offset_mm": 0.931,
+          "min_support_N": 3.433,
+          "max_pad_N": 0.0
+        }
+      ]
+    }
+  ],
+  "first_free_sample_mm": {
+    "red_gem_1": 0.206,
+    "blue_gem_1": 77.195
+  },
+  "events": [
+    {
+      "t": 5.61,
+      "event": "gem_lifted",
+      "gem": "blue_gem_1",
+      "robot": "panda_water",
+      "height": 0.206606,
+      "dwell": 0.3,
+      "fingers_N": [
+        29.572,
+        30.412
+      ],
+      "score": 0,
+      "milestones": 0
+    },
+    {
+      "t": 5.68,
+      "event": "gem_lifted",
+      "gem": "red_gem_1",
+      "robot": "panda_fire",
+      "height": 0.206606,
+      "dwell": 0.3,
+      "fingers_N": [
+        29.926,
+        30.067
+      ],
+      "score": 0,
+      "milestones": 0
+    },
+    {
+      "t": 54.1625,
+      "event": "gem_released",
+      "gem": "red_gem_1",
+      "robot": "panda_fire",
+      "basin": "red_basin_1",
+      "gap_mm": 0.668,
+      "score": 0,
+      "milestones": 4
+    },
+    {
+      "t": 54.4525,
+      "event": "gem_deposited",
+      "gem": "red_gem_1",
+      "basin": "red_basin_1",
+      "dwell": 0.25,
+      "error_mm": 0.753,
+      "bed_N": 3.4337,
+      "pad_N": 0.0,
+      "speed_mm_s": 0.4335,
+      "score": 1,
+      "milestones": 5
+    },
+    {
+      "t": 55.7375,
+      "event": "gem_removed",
+      "gem": "red_gem_1",
+      "basin": "red_basin_1",
+      "score": 0,
+      "milestones": 4
+    },
+    {
+      "t": 107.9225,
+      "event": "gem_released",
+      "gem": "blue_gem_1",
+      "robot": "panda_water",
+      "basin": "blue_basin_1",
+      "gap_mm": 0.0,
+      "score": 0,
+      "milestones": 4
+    },
+    {
+      "t": 108.17,
+      "event": "gem_deposited",
+      "gem": "blue_gem_1",
+      "basin": "blue_basin_1",
+      "dwell": 0.25,
+      "error_mm": 0.931,
+      "bed_N": 3.4326,
+      "pad_N": 0.0,
+      "speed_mm_s": 0.4194,
+      "score": 1,
+      "milestones": 5
+    },
+    {
+      "t": 109.9925,
+      "event": "gem_released",
+      "gem": "red_gem_1",
+      "robot": "panda_fire",
+      "basin": "red_basin_1",
+      "gap_mm": 0.0,
+      "score": 1,
+      "milestones": 5
+    },
+    {
+      "t": 110.24,
+      "event": "gem_deposited",
+      "gem": "red_gem_1",
+      "basin": "red_basin_1",
+      "dwell": 0.25,
+      "error_mm": 0.959,
+      "bed_N": 3.4335,
+      "pad_N": 0.0,
+      "speed_mm_s": 0.1996,
+      "score": 2,
+      "milestones": 6
+    }
+  ]
+}

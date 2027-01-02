@@ -1,0 +1,70 @@
+{
+  "relay": {
+    "holder": "jaco_fire",
+    "transit_steps": 1912,
+    "spring_N": 37.061798,
+    "reaction_N": 37.059464,
+    "grip_N": 3.984036,
+    "clearance_m": 0.744562,
+    "overlap_steps": 1052,
+    "single_contact_steps": 4,
+    "min_stronger_contact_N": 37.059174
+  },
+  "revision": "17ea26eb74f413b130f5e1601f23cdf748cd2d2e",
+  "seed": 20,
+  "physics_dt": 0.0025,
+  "seconds": 218.3125,
+  "steps": 87325,
+  "carries": {
+    "red_gem_1": {
+      "from_s": 7.2775,
+      "until_s": 50.8225,
+      "three_finger_steps": 17418,
+      "min_pad_N": 0.64791,
+      "max_slip_mm": 0.029806,
+      "peak_at_s": 50.775
+    },
+    "blue_gem_1": {
+      "from_s": 7.2075,
+      "until_s": 50.5825,
+      "three_finger_steps": 17350,
+      "min_pad_N": 0.6923,
+      "max_slip_mm": 0.023421,
+      "peak_at_s": 25.4125
+    },
+    "red_gem_2": {
+      "from_s": 87.4575,
+      "until_s": 108.6825,
+      "three_finger_steps": 8490,
+      "min_pad_N": 0.7395,
+      "max_slip_mm": 0.022791,
+      "peak_at_s": 105.9525
+    },
+    "blue_gem_2": {
+      "from_s": 88.1075,
+      "until_s": 109.5325,
+      "three_finger_steps": 8570,
+      "min_pad_N": 0.31674,
+      "max_slip_mm": 0.046808,
+      "peak_at_s": 106.1175
+    },
+    "red_gem_3": {
+      "from_s": 135.68,
+      "until_s": 208.9825,
+      "three_finger_steps": 29321,
+      "min_pad_N": 0.66152,
+      "max_slip_mm": 0.117734,
+      "peak_at_s": 208.9175
+    },
+    "blue_gem_3": {
+      "from_s": 163.2175,
+      "until_s": 209.1325,
+      "three_finger_steps": 18366,
+      "min_pad_N": 0.65062,
+      "max_slip_mm": 0.045272,
+      "peak_at_s": 209.13
+    }
+  },
+  "shared_motor_samples": 25759,
+  "max_hand_frame_disagreement_m": 1.8116410829013344e-15
+}

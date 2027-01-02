@@ -1,0 +1,231 @@
+{
+  "win.mp4": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "faststart": true,
+    "constant_frame_timestamps": true,
+    "audio_streams": 0,
+    "bytes": 171620033,
+    "frames": 3715,
+    "seconds": 154.791667,
+    "checks": 3715,
+    "individually_verified_marks": 92875,
+    "shots": 41,
+    "camera_pairs": {
+      "hh": 2542,
+      "wh": 163,
+      "ww": 662,
+      "hw": 348
+    },
+    "realtime_wrist_windows": [
+      {
+        "event": "gem_lifted",
+        "gem": "red_gem_1",
+        "camera": "fire_wrist",
+        "time_s": 7.26,
+        "event_frame": 174,
+        "first_frame": 135,
+        "last_frame": 182
+      },
+      {
+        "event": "gem_lifted",
+        "gem": "blue_gem_1",
+        "camera": "water_wrist",
+        "time_s": 7.34,
+        "event_frame": 176,
+        "first_frame": 137,
+        "last_frame": 184
+      },
+      {
+        "event": "gem_released",
+        "gem": "blue_gem_1",
+        "camera": "water_wrist",
+        "time_s": 50.665,
+        "event_frame": 977,
+        "first_frame": 973,
+        "last_frame": 985
+      },
+      {
+        "event": "gem_released",
+        "gem": "red_gem_1",
+        "camera": "fire_wrist",
+        "time_s": 51.015,
+        "event_frame": 985,
+        "first_frame": 981,
+        "last_frame": 993
+      },
+      {
+        "event": "gem_lifted",
+        "gem": "red_gem_2",
+        "camera": "fire_wrist",
+        "time_s": 87.41,
+        "event_frame": 1615,
+        "first_frame": 1576,
+        "last_frame": 1623
+      },
+      {
+        "event": "gem_lifted",
+        "gem": "blue_gem_2",
+        "camera": "water_wrist",
+        "time_s": 87.85,
+        "event_frame": 1625,
+        "first_frame": 1586,
+        "last_frame": 1633
+      },
+      {
+        "event": "gem_released",
+        "gem": "blue_gem_2",
+        "camera": "water_wrist",
+        "time_s": 109.005,
+        "event_frame": 1930,
+        "first_frame": 1926,
+        "last_frame": 1938
+      },
+      {
+        "event": "gem_released",
+        "gem": "red_gem_2",
+        "camera": "fire_wrist",
+        "time_s": 109.035,
+        "event_frame": 1931,
+        "first_frame": 1927,
+        "last_frame": 1939
+      },
+      {
+        "event": "gem_lifted",
+        "gem": "blue_gem_3",
+        "camera": "water_wrist",
+        "time_s": 133.95,
+        "event_frame": 2400,
+        "first_frame": 2361,
+        "last_frame": 2408
+      },
+      {
+        "event": "gem_lifted",
+        "gem": "red_gem_3",
+        "camera": "fire_wrist",
+        "time_s": 162.65,
+        "event_frame": 2778,
+        "first_frame": 2739,
+        "last_frame": 2786
+      },
+      {
+        "event": "gem_released",
+        "gem": "blue_gem_3",
+        "camera": "water_wrist",
+        "time_s": 208.465,
+        "event_frame": 3417,
+        "first_frame": 3413,
+        "last_frame": 3425
+      },
+      {
+        "event": "gem_released",
+        "gem": "red_gem_3",
+        "camera": "fire_wrist",
+        "time_s": 209.295,
+        "event_frame": 3437,
+        "first_frame": 3433,
+        "last_frame": 3445
+      }
+    ],
+    "min_main_std": 35.175,
+    "max_hud_mae": 2.311,
+    "max_ticker_mae": 3.428,
+    "max_lens_label_mae": 2.643,
+    "max_map_mae": 1.628,
+    "max_pose_mae": 6.416,
+    "max_inset_mae": 1.806,
+    "min_inset_std": 40.188,
+    "lens_grid_sha256": "ae89cf514f7b4e30b6a5edaa3fd47ed7bc4158de062202b650c2347555a3d304",
+    "sha256": "0a4c9761e428b3e2c0f2dfcddc632fda3397ccee8e07acb5c141b814764a77ec"
+  },
+  "lose.mp4": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "faststart": true,
+    "constant_frame_timestamps": true,
+    "audio_streams": 0,
+    "bytes": 34286164,
+    "frames": 766,
+    "seconds": 31.916667,
+    "checks": 766,
+    "individually_verified_marks": 19150,
+    "shots": 9,
+    "camera_pairs": {
+      "hh": 645,
+      "wh": 3,
+      "ww": 117,
+      "hw": 1
+    },
+    "realtime_wrist_windows": [
+      {
+        "event": "gem_lifted",
+        "gem": "red_gem_1",
+        "camera": "fire_wrist",
+        "time_s": 7.26,
+        "event_frame": 174,
+        "first_frame": 135,
+        "last_frame": 182
+      },
+      {
+        "event": "gem_lifted",
+        "gem": "blue_gem_1",
+        "camera": "water_wrist",
+        "time_s": 7.34,
+        "event_frame": 176,
+        "first_frame": 137,
+        "last_frame": 184
+      }
+    ],
+    "min_main_std": 35.172,
+    "max_hud_mae": 2.635,
+    "max_ticker_mae": 3.156,
+    "max_lens_label_mae": 2.426,
+    "max_map_mae": 1.62,
+    "max_pose_mae": 6.055,
+    "max_inset_mae": 1.639,
+    "min_inset_std": 45.093,
+    "lens_grid_sha256": "1d02ad55a81d77840795881a493dcd57081df44b3c393aa5bfd99abde2d9f2d2",
+    "sha256": "c30cd9fd7bb2bca9a92b223314e3bd41bf9b4d3da65fa9960f75cedb5ba9e64b"
+  },
+  "issue_01_whole_scene.png": {
+    "width": 1280,
+    "height": 720,
+    "bytes": 1698685,
+    "sha256": "2836324f326c3573605ee7e813d40b85a46f55e0ff6951e20b11aae670c0e496"
+  },
+  "issue_02_objects_closeup.png": {
+    "width": 1280,
+    "height": 720,
+    "bytes": 1748351,
+    "sha256": "31d90563e62da0d3d5545569fd87e495fdae3925214078175803da93b867d79a"
+  },
+  "issue_03_robot_at_work.png": {
+    "width": 1280,
+    "height": 720,
+    "bytes": 1668784,
+    "sha256": "db73c721531882e3ed547350125b407ab82a1e5e22e2cd5bdc8eeb52c48fedc6"
+  },
+  "issue_04_robot_camera.png": {
+    "width": 1280,
+    "height": 720,
+    "bytes": 1522093,
+    "sha256": "d0622e5e5f360d1ac08edd6632b7ab12699665f82de7f6955a28d27c8ef51775",
+    "native_pixel_hashes_verified": 4,
+    "time_s": 51.35,
+    "live_checkpoints": 15
+  },
+  "win.webp": {
+    "max_excerpt_mae": 3.991,
+    "width": 736,
+    "height": 414,
+    "frames": 102,
+    "bytes": 3868620,
+    "sha256": "2e55e9bb6ee8cd3b19591b247bc1e7268c7d4215554ca8161cbd7c977baee5e9"
+  }
+}

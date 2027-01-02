@@ -1,0 +1,89 @@
+{
+  "revision": "dc2da439644c2d2d6bcd81d48dd051a7cc628fd8",
+  "seed": 20,
+  "physics_dt": 0.0025,
+  "seconds": 198.8025,
+  "steps": 79521,
+  "carries": {
+    "red_gem_1": {
+      "from_s": 5.6775,
+      "until_s": 47.5225,
+      "bilateral_steps": 16738,
+      "min_pad_N": 0.17267,
+      "min_index_N": 0.21478,
+      "min_middle_N": 0.17267,
+      "min_ring_N": 0.27529,
+      "min_thumb_N": 0.8734,
+      "min_opposed_N": 0.66268,
+      "max_slip_mm": 0.979404,
+      "peak_at_s": 47.52
+    },
+    "blue_gem_1": {
+      "from_s": 5.6075,
+      "until_s": 47.2825,
+      "bilateral_steps": 16670,
+      "min_pad_N": 0.22763,
+      "min_index_N": 0.22806,
+      "min_middle_N": 0.22763,
+      "min_ring_N": 0.29598,
+      "min_thumb_N": 0.85744,
+      "min_opposed_N": 0.75576,
+      "max_slip_mm": 0.970818,
+      "peak_at_s": 47.28
+    },
+    "red_gem_2": {
+      "from_s": 76.2275,
+      "until_s": 95.7525,
+      "bilateral_steps": 7810,
+      "min_pad_N": 0.21698,
+      "min_index_N": 0.2709,
+      "min_middle_N": 0.21698,
+      "min_ring_N": 0.36056,
+      "min_thumb_N": 0.8769,
+      "min_opposed_N": 0.84822,
+      "max_slip_mm": 1.195192,
+      "peak_at_s": 95.75
+    },
+    "blue_gem_2": {
+      "from_s": 76.8775,
+      "until_s": 96.6025,
+      "bilateral_steps": 7890,
+      "min_pad_N": 0.24924,
+      "min_index_N": 0.27861,
+      "min_middle_N": 0.24924,
+      "min_ring_N": 0.39121,
+      "min_thumb_N": 0.88013,
+      "min_opposed_N": 0.87977,
+      "max_slip_mm": 1.187942,
+      "peak_at_s": 96.6
+    },
+    "red_gem_3": {
+      "from_s": 119.5075,
+      "until_s": 191.1125,
+      "bilateral_steps": 28642,
+      "min_pad_N": 0.25447,
+      "min_index_N": 0.28002,
+      "min_middle_N": 0.25447,
+      "min_ring_N": 0.39503,
+      "min_thumb_N": 0.88117,
+      "min_opposed_N": 0.8808,
+      "max_slip_mm": 1.185869,
+      "peak_at_s": 191.11
+    },
+    "blue_gem_3": {
+      "from_s": 147.0475,
+      "until_s": 191.2625,
+      "bilateral_steps": 17686,
+      "min_pad_N": 0.27786,
+      "min_index_N": 0.29088,
+      "min_middle_N": 0.27786,
+      "min_ring_N": 0.38401,
+      "min_thumb_N": 0.88571,
+      "min_opposed_N": 0.88532,
+      "max_slip_mm": 1.21084,
+      "peak_at_s": 191.26
+    }
+  },
+  "shared_motor_samples": 24429,
+  "max_hand_frame_disagreement_m": 1.842001179963073e-15
+}

@@ -1,0 +1,2574 @@
+{
+  "reference": "games/win-0.json.gz",
+  "reference_sha256": "5c623a04480b5c3517cd279e36bf2830df731a04e752555eaa7aabb51bd60868",
+  "mode": "act",
+  "checked_pngs": 356,
+  "distinct_images": {
+    "fire_head": 89,
+    "fire_wrist": 89,
+    "water_head": 89,
+    "water_wrist": 89
+  },
+  "calls": [
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 1.814,
+            "left": 0.02200000000000024,
+            "turn": -0.0
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": 1.862,
+            "left": 0.10200000000000031,
+            "turn": -0.0
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 3.56,
+        "deadline": 329.22,
+        "gems": [],
+        "score": 0,
+        "milestones": 0,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "tool",
+            "z": 0.863,
+            "reach": 0.552
+          },
+          "jaco_water": {
+            "action": "tool",
+            "z": 0.863,
+            "reach": 0.552
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 5.45,
+        "deadline": 329.22,
+        "gems": [],
+        "score": 0,
+        "milestones": 0,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "grip",
+            "gap": 0.0484
+          },
+          "jaco_water": {
+            "action": "grip",
+            "gap": 0.0484
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 6.27,
+        "deadline": 329.22,
+        "gems": [],
+        "score": 0,
+        "milestones": 0,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "tool",
+            "z": 1.04,
+            "reach": 0.552
+          },
+          "jaco_water": {
+            "action": "tool",
+            "z": 1.04,
+            "reach": 0.552
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 8.16,
+        "deadline": 329.22,
+        "gems": [],
+        "score": 0,
+        "milestones": 0,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "hold",
+            "seconds": 0.4
+          },
+          "jaco_water": {
+            "action": "hold",
+            "seconds": 0.4
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 8.56,
+        "deadline": 329.22,
+        "gems": [],
+        "score": 0,
+        "milestones": 0,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": -0.0009549989489146253,
+            "left": 1.0419340817561051,
+            "turn": 4.325028930907138e-05
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": -0.0016835050473554577,
+            "left": -1.1451050351058554,
+            "turn": 7.689492485951632e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 11.05,
+        "deadline": 329.22,
+        "gems": [],
+        "score": 0,
+        "milestones": 0,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 1.5919103927833391,
+            "left": 0.8606210545882107,
+            "turn": 1.8366323274676688e-05
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": 2.4059238211719625,
+            "left": 0.1469730521752267,
+            "turn": 7.314816321013495e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 15.43,
+        "deadline": 329.22,
+        "gems": [],
+        "score": 0,
+        "milestones": 1,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_water": {
+            "action": "drive",
+            "ahead": 3.4581770465054382,
+            "left": 1.779816994661255e-05,
+            "turn": 3.6343040846986696e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 21.37,
+        "deadline": 329.22,
+        "gems": [],
+        "score": 0,
+        "milestones": 2,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_water": {
+            "action": "drive",
+            "ahead": 0.5282287829808932,
+            "left": -2.4760192985600207,
+            "turn": 4.1324616177007556e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 25.93,
+        "deadline": 329.22,
+        "gems": [],
+        "score": 0,
+        "milestones": 3,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.8847866407002629,
+            "left": 0.1289633809835066,
+            "turn": -3.109967792624957e-06
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 28.04,
+        "deadline": 329.22,
+        "gems": [],
+        "score": 0,
+        "milestones": 3,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.33814468874267056,
+            "left": 1.5147502127835843,
+            "turn": 2.993772977788467e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 31.13,
+        "deadline": 329.22,
+        "gems": [],
+        "score": 0,
+        "milestones": 3,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 2.949627431590526,
+            "left": -0.0019499903763049097,
+            "turn": -6.279109220486134e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 36.31,
+        "deadline": 329.22,
+        "gems": [],
+        "score": 0,
+        "milestones": 4,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.8430292729664985,
+            "left": 2.3310005387318644,
+            "turn": 4.136835559620522e-05
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": 0.25469953563551173,
+            "left": -2.2889243113335005,
+            "turn": -2.6995758162229322e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 40.79,
+        "deadline": 329.22,
+        "gems": [],
+        "score": 0,
+        "milestones": 4,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "tool",
+            "z": 0.786,
+            "reach": 0.552
+          },
+          "jaco_water": {
+            "action": "tool",
+            "z": 0.786,
+            "reach": 0.552
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 43.44,
+        "deadline": 329.22,
+        "gems": [],
+        "score": 0,
+        "milestones": 4,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "grip",
+            "gap": 0.08
+          },
+          "jaco_water": {
+            "action": "grip",
+            "gap": 0.08
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 44.26,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "hold",
+            "seconds": 0.35
+          },
+          "jaco_water": {
+            "action": "hold",
+            "seconds": 0.35
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 44.61,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "tool",
+            "z": 1.04,
+            "reach": 0.552
+          },
+          "jaco_water": {
+            "action": "tool",
+            "z": 1.04,
+            "reach": 0.552
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 47.26,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": -0.0006085601051976086,
+            "left": -1.5556449140970339,
+            "turn": -5.486566078616306e-05
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": -0.0002077188106754758,
+            "left": 1.3381267097842833,
+            "turn": -1.2527756553026848e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 50.36,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_water": {
+            "action": "tool",
+            "z": 1.073,
+            "reach": 0.552
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 51.22,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_water": {
+            "action": "grip",
+            "gap": 0.03
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 52.23,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_water": {
+            "action": "drive",
+            "ahead": 1.155775518193736,
+            "left": -6.395030433672793e-05,
+            "turn": 1.0432422641315497e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 54.73,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_water": {
+            "action": "tool",
+            "z": 1.0624091629284897,
+            "reach": 0.5815908370715103
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 55.5,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_water": {
+            "action": "tool",
+            "z": 1.0357899524559488,
+            "reach": 0.5612034306723979
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 56.82,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_water": {
+            "action": "tool",
+            "z": 1.0051750623423636,
+            "reach": 0.5472819743647905
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 57.37,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_water": {
+            "action": "tool",
+            "z": 0.9721573532928591,
+            "reach": 0.5405716502526761
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 57.92,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_water": {
+            "action": "tool",
+            "z": 0.938458303136415,
+            "reach": 0.5414316458613981
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 58.47,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_water": {
+            "action": "tool",
+            "z": 0.9058358602542577,
+            "reach": 0.5498159276925231
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 59.02,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_water": {
+            "action": "tool",
+            "z": 0.8759903448272228,
+            "reach": 0.5652757052863968
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 59.57,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 6,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_water": {
+            "action": "tool",
+            "z": 0.8504734347822102,
+            "reach": 0.5869834538970422
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 60.21,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_water": {
+            "action": "hold",
+            "seconds": 0.35
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 60.56,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_water": {
+            "action": "tool",
+            "z": 1.04,
+            "reach": 0.552
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 62.61,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_water": {
+            "action": "grip",
+            "gap": 0.08
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 63.62,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.9676589739224872,
+            "left": -1.5009512989188472,
+            "turn": 2.0484486995542284e-08
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": -0.17530471262440314,
+            "left": 1.5026273862642237,
+            "turn": 0.0006601947243325412
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 67.06,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 2.7209643925998424,
+            "left": 0.010720684927774251,
+            "turn": 7.699378329562023e-05
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": 2.8892202924715757,
+            "left": -0.011028255036438903,
+            "turn": 4.528517365542939e-06
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 72.15,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": -0.00017617293781285617,
+            "left": 2.5899783326807113,
+            "turn": -6.058381131879287e-06
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": -0.0017478595860372559,
+            "left": -2.6369793866836555,
+            "turn": 4.095059193787165e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 76.86,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 1.243808133186411,
+            "left": -0.0009568497610020444,
+            "turn": -2.9317702683329117e-06
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": 1.3376613293210637,
+            "left": 0.0018913212105826699,
+            "turn": 6.552932609338313e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 79.63,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "tool",
+            "z": 0.863,
+            "reach": 0.552
+          },
+          "jaco_water": {
+            "action": "tool",
+            "z": 0.863,
+            "reach": 0.552
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 81.52,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "grip",
+            "gap": 0.0484
+          },
+          "jaco_water": {
+            "action": "grip",
+            "gap": 0.0484
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 82.34,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "tool",
+            "z": 1.04,
+            "reach": 0.552
+          },
+          "jaco_water": {
+            "action": "tool",
+            "z": 1.04,
+            "reach": 0.552
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 84.23,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "hold",
+            "seconds": 0.4
+          },
+          "jaco_water": {
+            "action": "hold",
+            "seconds": 0.4
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 84.63,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": -1.2444297603144379,
+            "left": -0.0001204910161303754,
+            "turn": 3.531973561621271e-05
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": -1.3395519204195485,
+            "left": 7.712718580205856e-05,
+            "turn": -6.474137535406044e-06
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 87.41,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.0005415645047536154,
+            "left": -2.5900765357075097,
+            "turn": 4.43888848167262e-06
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": 0.0019709066127121854,
+            "left": 2.637068375970824,
+            "turn": -4.1097115172306076e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 92.12,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 2.351343148373794,
+            "left": 0.000950458078510651,
+            "turn": -1.1514493962749839e-06
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": 2.01133746699905,
+            "left": -0.0019570808004201936,
+            "turn": -7.353579712798819e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 96.41,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.7180958352787186,
+            "left": 0.8710449510234958,
+            "turn": 4.1226019675377756e-05
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": 0.7198082250264944,
+            "left": -0.8270016056896864,
+            "turn": -4.977486582902202e-07
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 98.87,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "tool",
+            "z": 0.786,
+            "reach": 0.552
+          },
+          "jaco_water": {
+            "action": "tool",
+            "z": 0.786,
+            "reach": 0.552
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 101.52,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "red_gem_1"
+        ],
+        "score": 2,
+        "milestones": 7,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "grip",
+            "gap": 0.08
+          },
+          "jaco_water": {
+            "action": "grip",
+            "gap": 0.08
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 102.34,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "hold",
+            "seconds": 0.35
+          },
+          "jaco_water": {
+            "action": "hold",
+            "seconds": 0.35
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 102.69,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "tool",
+            "z": 1.04,
+            "reach": 0.552
+          },
+          "jaco_water": {
+            "action": "tool",
+            "z": 1.04,
+            "reach": 0.552
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 105.34,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": -0.0009491571760419338,
+            "left": -0.8723703060054045,
+            "turn": -3.058271613554098e-05
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": -0.0006156481107599571,
+            "left": 0.8278416924743898,
+            "turn": 1.7988300896831788e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 107.42,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 2.6296667708379347,
+            "left": 0.0019616198795926144,
+            "turn": 6.512137042591348e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 112.12,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": -0.001948807148365298,
+            "left": 2.1950045402101823,
+            "turn": 4.043414446641691e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 116.17,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.24331856887728923,
+            "left": -0.0018191126691299829,
+            "turn": -6.546214717673138e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 117.28,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.008235830772830507,
+            "left": 3.323611572203777e-05,
+            "turn": 4.360790262580849e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 117.64,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.07980659545203024,
+            "left": 3.403747052737578e-05,
+            "turn": 1.4541431482939515e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 118.36,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.07867685750950835,
+            "left": 3.6645340671384886e-05,
+            "turn": 4.789683225681074e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 119.07,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.07866101231154954,
+            "left": 3.6720594014613553e-05,
+            "turn": 4.8863159463508055e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 119.78,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.07866042594013702,
+            "left": 3.671617301654374e-05,
+            "turn": 4.8807320126798004e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 120.49,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.07865983956648825,
+            "left": 3.6716535009488235e-05,
+            "turn": 4.8812285967869684e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 121.2,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.07866116054812919,
+            "left": 3.6702728657869674e-05,
+            "turn": 4.863594949711114e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 121.91,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.07869490733487076,
+            "left": 1.691434971845408e-05,
+            "turn": 5.4679021559422836e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 122.62,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.08004853733767088,
+            "left": 2.174575409847484e-05,
+            "turn": 0.00011411032755859196
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 123.34,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.07974658979832043,
+            "left": 2.5221210694762853e-05,
+            "turn": 9.533989214105532e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 124.06,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.07978033376835875,
+            "left": 3.565866653675506e-05,
+            "turn": 0.00013049697736278176
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 124.78,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.07866967318322192,
+            "left": 2.8966474888913878e-05,
+            "turn": 4.727235864265822e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 125.49,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.07868053085168136,
+            "left": 2.910209855489067e-05,
+            "turn": 4.8989561037160456e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 126.2,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.07868757387818359,
+            "left": 2.9087723049811696e-05,
+            "turn": 4.880248525296338e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 126.91,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.0786831728345133,
+            "left": 2.9014224844063676e-05,
+            "turn": 4.78711117466446e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 127.62,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 9,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "hold",
+            "seconds": 0.65
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 128.27,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": -0.3909352806130969,
+            "left": 6.149837507847902e-06,
+            "turn": 4.8851401516003534e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 129.63,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.0017343258150515485,
+            "left": -2.1949748251485848,
+            "turn": -4.08740270358976e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 133.68,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": -6.6813147472494805,
+            "left": 0.0013616314639039511,
+            "turn": 6.542801565956324e-05
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": -2.731337542533601,
+            "left": -1.2216222818208858e-05,
+            "turn": 2.2394456067331703e-08
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 144.43,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.0020057865305633557,
+            "left": 3.577018068921157,
+            "turn": -4.06325634685345e-05
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": 0.00019165002902611303,
+            "left": -3.5940121550583073,
+            "turn": -1.2041401653561934e-08
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 150.57,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 3.088341177901059,
+            "left": -0.001619941542089285,
+            "turn": -3.9800332160666585e-05
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": 2.6281915705871652,
+            "left": 0.001965057099984346,
+            "turn": 6.530222890432924e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 155.96,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "tool",
+            "z": 0.863,
+            "reach": 0.552
+          },
+          "jaco_water": {
+            "action": "tool",
+            "z": 0.863,
+            "reach": 0.552
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 157.85,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "grip",
+            "gap": 0.0484
+          },
+          "jaco_water": {
+            "action": "grip",
+            "gap": 0.0484
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 158.67,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "tool",
+            "z": 1.04,
+            "reach": 0.552
+          },
+          "jaco_water": {
+            "action": "tool",
+            "z": 1.04,
+            "reach": 0.552
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 160.56,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "hold",
+            "seconds": 0.4
+          },
+          "jaco_water": {
+            "action": "hold",
+            "seconds": 0.4
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 160.96,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": -3.089544446403807,
+            "left": -0.0004297088176283794,
+            "turn": 8.483654528390616e-05
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": -2.6281919264549116,
+            "left": 0.0003390162000026229,
+            "turn": -6.638084596488625e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 166.35,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.0017243902740097297,
+            "left": -3.5771676771806793,
+            "turn": -4.149948290432803e-05
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": 0.0001915341650843958,
+            "left": 3.594164554604432,
+            "turn": 4.427757360758733e-08
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 172.49,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 6.9583392624147935,
+            "left": 0.0018024973728107368,
+            "turn": 4.2396415665280074e-05
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": 6.791191541976481,
+            "left": -0.0023078005829596368,
+            "turn": -7.35276480554603e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 183.65,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 2.5781261121598216,
+            "left": -0.07987672470274282,
+            "turn": 4.130860907025635e-05
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": 2.579612088735758,
+            "left": -0.08002769075658181,
+            "turn": -4.474389243114274e-06
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 188.28,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 0.5889964480900283,
+            "left": 3.174081986164724,
+            "turn": 4.344034459791146e-05
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": 0.7412563172828837,
+            "left": -2.891911263935295,
+            "turn": 4.350181552581489e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 193.88,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "tool",
+            "z": 0.786,
+            "reach": 0.552
+          },
+          "jaco_water": {
+            "action": "tool",
+            "z": 0.786,
+            "reach": 0.552
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 196.53,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "red_gem_1",
+          "red_gem_2"
+        ],
+        "score": 4,
+        "milestones": 10,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "grip",
+            "gap": 0.08
+          },
+          "jaco_water": {
+            "action": "grip",
+            "gap": 0.08
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 197.35,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "blue_gem_3",
+          "red_gem_1",
+          "red_gem_2",
+          "red_gem_3"
+        ],
+        "score": 6,
+        "milestones": 12,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "hold",
+            "seconds": 0.35
+          },
+          "jaco_water": {
+            "action": "hold",
+            "seconds": 0.35
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 197.7,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "blue_gem_3",
+          "red_gem_1",
+          "red_gem_2",
+          "red_gem_3"
+        ],
+        "score": 6,
+        "milestones": 12,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "tool",
+            "z": 1.04,
+            "reach": 0.552
+          },
+          "jaco_water": {
+            "action": "tool",
+            "z": 1.04,
+            "reach": 0.552
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 200.35,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "blue_gem_3",
+          "red_gem_1",
+          "red_gem_2",
+          "red_gem_3"
+        ],
+        "score": 6,
+        "milestones": 12,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": -0.0006224144286066127,
+            "left": -2.0147232081071182,
+            "turn": -6.379316619131714e-05
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": -0.00041491180836497425,
+            "left": 2.09704870668835,
+            "turn": -6.0322640820231754e-06
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 204.26,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "blue_gem_3",
+          "red_gem_1",
+          "red_gem_2",
+          "red_gem_3"
+        ],
+        "score": 6,
+        "milestones": 12,
+        "ended": false,
+        "result": ""
+      }
+    },
+    {
+      "command": {
+        "name": "act",
+        "arguments": {
+          "jaco_fire": {
+            "action": "drive",
+            "ahead": 1.1065061176414484,
+            "left": 0.0005301422101469577,
+            "turn": -1.210129903483903e-05
+          },
+          "jaco_water": {
+            "action": "drive",
+            "ahead": 0.9545723194860103,
+            "left": -0.0018544192446345335,
+            "turn": -6.513018161058426e-05
+          },
+          "budget_s": 20
+        }
+      },
+      "hud": {
+        "clock": 206.35,
+        "deadline": 329.22,
+        "gems": [
+          "blue_gem_1",
+          "blue_gem_2",
+          "blue_gem_3",
+          "red_gem_1",
+          "red_gem_2",
+          "red_gem_3"
+        ],
+        "score": 8,
+        "milestones": 13,
+        "ended": true,
+        "result": "completed"
+      }
+    }
+  ],
+  "summary": {
+    "outcome": "completed",
+    "calls": 88,
+    "hud": {
+      "clock": 206.35,
+      "deadline": 329.22,
+      "gems": [
+        "blue_gem_1",
+        "blue_gem_2",
+        "blue_gem_3",
+        "red_gem_1",
+        "red_gem_2",
+        "red_gem_3"
+      ],
+      "score": 8,
+      "milestones": 13,
+      "ended": true,
+      "result": "completed"
+    }
+  }
+}

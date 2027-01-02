@@ -1,0 +1,89 @@
+{"t": 0.0, "event": "round_started", "revision": "dc2da439644c2d2d6bcd81d48dd051a7cc628fd8", "off": [], "score": 0, "milestones": 0}
+{"t": 0.0, "event": "skill", "robot": "kuka_fire", "action": "drive", "score": 0, "milestones": 0}
+{"t": 0.0, "event": "skill", "robot": "kuka_water", "action": "drive", "score": 0, "milestones": 0}
+{"t": 0.685, "event": "pool_entered", "robot": "kuka_water", "pool": "water_pool", "score": 0, "milestones": 0}
+{"t": 0.725, "event": "pool_entered", "robot": "kuka_fire", "pool": "lava_pool", "score": 0, "milestones": 0}
+{"t": 3.38, "event": "skill", "robot": "kuka_water", "action": "grasp blue_gem_1", "score": 0, "milestones": 0}
+{"t": 3.47, "event": "skill", "robot": "kuka_fire", "action": "grasp red_gem_1", "score": 0, "milestones": 0}
+{"t": 5.615, "event": "gem_lifted", "gem": "blue_gem_1", "robot": "kuka_water", "height": 0.206883, "dwell": 0.3, "fingers_N": [1.633, 1.744, 1.775, 5.017], "score": 0, "milestones": 0}
+{"t": 5.705, "event": "gem_lifted", "gem": "red_gem_1", "robot": "kuka_fire", "height": 0.20688, "dwell": 0.3, "fingers_N": [1.639, 1.738, 1.779, 5.018], "score": 0, "milestones": 0}
+{"t": 6.34, "event": "skill", "robot": "kuka_water", "action": "drive", "score": 0, "milestones": 0}
+{"t": 6.43, "event": "skill", "robot": "kuka_fire", "action": "drive", "score": 0, "milestones": 0}
+{"t": 9.44, "event": "skill", "robot": "kuka_water", "action": "drive", "score": 0, "milestones": 0}
+{"t": 11.555, "event": "button_pressed", "plate": "hold_button_a", "force": 35.48012115061283, "stroke_mm": 28.384, "dwell": 0.0, "crate": false, "contact_N": [0.0, 44.27, 0.0], "score": 0, "milestones": 1}
+{"t": 11.555, "event": "gate_command", "gate": "gate_a", "direction": "raise", "score": 0, "milestones": 1}
+{"t": 12.25, "event": "gate_open", "gate": "gate_a", "height": 1.81598, "score": 0, "milestones": 1}
+{"t": 12.86, "event": "skill", "robot": "kuka_water", "action": "press hold_button_a", "score": 0, "milestones": 1}
+{"t": 14.91, "event": "skill", "robot": "kuka_water", "action": "hold hold_button_a", "score": 0, "milestones": 1}
+{"t": 19.6, "event": "gate_a_crossed", "held_by": ["hold_button_a"], "robot": "kuka_fire", "score": 0, "milestones": 2}
+{"t": 25.76, "event": "button_pressed", "plate": "hold_button_b", "force": 35.79598851501942, "stroke_mm": 28.637, "dwell": 0.0, "crate": false, "contact_N": [45.25, 0.0, 0.0], "score": 0, "milestones": 3}
+{"t": 27.02, "event": "skill", "robot": "kuka_fire", "action": "press hold_button_b", "score": 0, "milestones": 3}
+{"t": 27.1, "event": "skill", "robot": "kuka_fire", "action": "hold hold_button_b", "score": 0, "milestones": 3}
+{"t": 27.1, "event": "skill", "robot": "kuka_water", "action": "drive", "score": 0, "milestones": 3}
+{"t": 28.4, "event": "button_released", "plate": "hold_button_a", "force": 34.63779576122761, "stroke_mm": 27.71, "dwell": 0.0, "crate": false, "contact_N": [0.0, 28.98, 0.0], "score": 0, "milestones": 3}
+{"t": 37.29, "event": "gate_a_crossed", "held_by": ["hold_button_b"], "robot": "kuka_water", "score": 0, "milestones": 4}
+{"t": 40.2, "event": "skill", "robot": "kuka_fire", "action": "drive", "score": 0, "milestones": 4}
+{"t": 41.54, "event": "button_released", "plate": "hold_button_b", "force": 34.67780537903309, "stroke_mm": 27.742, "dwell": 0.0, "crate": false, "contact_N": [28.87, 0.0, 0.0], "score": 0, "milestones": 4}
+{"t": 41.54, "event": "gate_command", "gate": "gate_a", "direction": "lower", "score": 0, "milestones": 4}
+{"t": 42.235, "event": "gate_closed", "gate": "gate_a", "height": 0.00402, "score": 0, "milestones": 4}
+{"t": 45.66, "event": "skill", "robot": "kuka_fire", "action": "deposit red_basin_1", "score": 0, "milestones": 4}
+{"t": 45.7, "event": "skill", "robot": "kuka_water", "action": "deposit blue_basin_1", "score": 0, "milestones": 4}
+{"t": 47.115, "event": "gem_released", "gem": "red_gem_1", "robot": "kuka_fire", "basin": "red_basin_1", "gap_mm": 1.613, "score": 0, "milestones": 4}
+{"t": 47.155, "event": "gem_released", "gem": "blue_gem_1", "robot": "kuka_water", "basin": "blue_basin_1", "gap_mm": 1.617, "score": 0, "milestones": 4}
+{"t": 47.45, "event": "gem_deposited", "gem": "red_gem_1", "basin": "red_basin_1", "dwell": 0.25, "error_mm": 0.994, "bed_N": 3.4336, "pad_N": 0.0, "speed_mm_s": 0.3933, "score": 1, "milestones": 5}
+{"t": 47.49, "event": "gem_deposited", "gem": "blue_gem_1", "basin": "blue_basin_1", "dwell": 0.25, "error_mm": 0.959, "bed_N": 3.4335, "pad_N": 0.0, "speed_mm_s": 0.5418, "score": 2, "milestones": 6}
+{"t": 49.25, "event": "skill", "robot": "kuka_fire", "action": "drive", "score": 2, "milestones": 6}
+{"t": 49.25, "event": "skill", "robot": "kuka_water", "action": "drive", "score": 2, "milestones": 6}
+{"t": 54.46, "event": "skill", "robot": "kuka_water", "action": "pull temple_lever", "score": 2, "milestones": 6}
+{"t": 56.3, "event": "lever_flipped", "angle": 45.14263, "score": 2, "milestones": 7}
+{"t": 56.3, "event": "gate_command", "gate": "gate_b", "direction": "raise", "score": 2, "milestones": 7}
+{"t": 56.995, "event": "gate_open", "gate": "gate_b", "height": 1.81598, "score": 2, "milestones": 7}
+{"t": 58.51, "event": "skill", "robot": "kuka_water", "action": "drive", "score": 2, "milestones": 7}
+{"t": 61.33, "event": "skill", "robot": "kuka_fire", "action": "drive", "score": 2, "milestones": 7}
+{"t": 67.685, "event": "pool_entered", "robot": "kuka_fire", "pool": "lava_wing", "score": 2, "milestones": 7}
+{"t": 67.895, "event": "pool_entered", "robot": "kuka_water", "pool": "water_wing", "score": 2, "milestones": 7}
+{"t": 73.12, "event": "skill", "robot": "kuka_fire", "action": "grasp red_gem_2", "score": 2, "milestones": 7}
+{"t": 73.69, "event": "skill", "robot": "kuka_water", "action": "grasp blue_gem_2", "score": 2, "milestones": 7}
+{"t": 75.355, "event": "gem_lifted", "gem": "red_gem_2", "robot": "kuka_fire", "height": 0.206843, "dwell": 0.3, "fingers_N": [1.575, 2.006, 1.588, 5.025], "score": 2, "milestones": 7}
+{"t": 75.925, "event": "gem_lifted", "gem": "blue_gem_2", "robot": "kuka_water", "height": 0.206844, "dwell": 0.3, "fingers_N": [1.589, 2.0, 1.584, 5.026], "score": 2, "milestones": 7}
+{"t": 76.08, "event": "skill", "robot": "kuka_fire", "action": "drive", "score": 2, "milestones": 7}
+{"t": 76.65, "event": "skill", "robot": "kuka_water", "action": "drive", "score": 2, "milestones": 7}
+{"t": 80.095, "event": "pool_entered", "robot": "kuka_fire", "pool": "lava_wing", "score": 2, "milestones": 7}
+{"t": 81.16, "event": "pool_entered", "robot": "kuka_water", "pool": "water_wing", "score": 2, "milestones": 7}
+{"t": 93.35, "event": "skill", "robot": "kuka_fire", "action": "deposit red_basin_2", "score": 2, "milestones": 7}
+{"t": 94.59, "event": "skill", "robot": "kuka_water", "action": "deposit blue_basin_2", "score": 2, "milestones": 7}
+{"t": 94.805, "event": "gem_released", "gem": "red_gem_2", "robot": "kuka_fire", "basin": "red_basin_2", "gap_mm": 1.538, "score": 2, "milestones": 7}
+{"t": 95.135, "event": "gem_deposited", "gem": "red_gem_2", "basin": "red_basin_2", "dwell": 0.25, "error_mm": 1.153, "bed_N": 3.433, "pad_N": 0.0, "speed_mm_s": 0.7254, "score": 3, "milestones": 8}
+{"t": 96.045, "event": "gem_released", "gem": "blue_gem_2", "robot": "kuka_water", "basin": "blue_basin_2", "gap_mm": 1.533, "score": 3, "milestones": 8}
+{"t": 96.38, "event": "gem_deposited", "gem": "blue_gem_2", "basin": "blue_basin_2", "dwell": 0.25, "error_mm": 1.105, "bed_N": 3.4331, "pad_N": 0.0, "speed_mm_s": 0.7707, "score": 4, "milestones": 9}
+{"t": 98.14, "event": "skill", "robot": "kuka_fire", "action": "drive", "score": 4, "milestones": 9}
+{"t": 98.14, "event": "skill", "robot": "kuka_water", "action": "drive", "score": 4, "milestones": 9}
+{"t": 106.915, "event": "pool_entered", "robot": "kuka_water", "pool": "water_wing", "score": 4, "milestones": 9}
+{"t": 109.94, "event": "skill", "robot": "kuka_fire", "action": "push stone_crate", "score": 4, "milestones": 9}
+{"t": 114.375, "event": "button_pressed", "plate": "plate_c", "force": 65.5840890482068, "stroke_mm": 26.769, "dwell": 0.0, "crate": false, "contact_N": [0.0, 0.0, 69.21], "score": 4, "milestones": 9}
+{"t": 116.1, "event": "skill", "robot": "kuka_water", "action": "grasp blue_gem_3", "score": 4, "milestones": 9}
+{"t": 116.885, "event": "plate_latched", "plate": "plate_c", "force": 72.62935927137733, "stroke_mm": 29.645, "dwell": 0.25, "crate": true, "contact_N": [3.86, 0.0, 68.76], "score": 4, "milestones": 10}
+{"t": 116.885, "event": "gate_command", "gate": "gate_c", "direction": "raise", "score": 4, "milestones": 10}
+{"t": 117.36, "event": "skill", "robot": "kuka_fire", "action": "drive", "score": 4, "milestones": 10}
+{"t": 117.58, "event": "gate_open", "gate": "gate_c", "height": 1.81598, "score": 4, "milestones": 10}
+{"t": 118.335, "event": "gem_lifted", "gem": "blue_gem_3", "robot": "kuka_water", "height": 0.206844, "dwell": 0.3, "fingers_N": [1.586, 2.005, 1.585, 5.024], "score": 4, "milestones": 10}
+{"t": 119.06, "event": "skill", "robot": "kuka_water", "action": "drive", "score": 4, "milestones": 10}
+{"t": 128.235, "event": "pool_entered", "robot": "kuka_water", "pool": "water_wing", "score": 4, "milestones": 10}
+{"t": 134.885, "event": "pool_entered", "robot": "kuka_fire", "pool": "lava_wing", "score": 4, "milestones": 10}
+{"t": 144.7, "event": "skill", "robot": "kuka_fire", "action": "grasp red_gem_3", "score": 4, "milestones": 10}
+{"t": 146.935, "event": "gem_lifted", "gem": "red_gem_3", "robot": "kuka_fire", "height": 0.206845, "dwell": 0.3, "fingers_N": [1.601, 2.009, 1.57, 5.026], "score": 4, "milestones": 10}
+{"t": 147.66, "event": "skill", "robot": "kuka_fire", "action": "drive", "score": 4, "milestones": 10}
+{"t": 157.715, "event": "pool_entered", "robot": "kuka_fire", "pool": "lava_wing", "score": 4, "milestones": 10}
+{"t": 162.77, "event": "skill", "robot": "kuka_water", "action": "drive", "score": 4, "milestones": 10}
+{"t": 190.05, "event": "skill", "robot": "kuka_water", "action": "deposit blue_basin_3", "score": 4, "milestones": 10}
+{"t": 190.76, "event": "skill", "robot": "kuka_fire", "action": "deposit red_basin_3", "score": 4, "milestones": 10}
+{"t": 191.505, "event": "gem_released", "gem": "blue_gem_3", "robot": "kuka_water", "basin": "blue_basin_3", "gap_mm": 1.544, "score": 4, "milestones": 10}
+{"t": 191.835, "event": "gem_deposited", "gem": "blue_gem_3", "basin": "blue_basin_3", "dwell": 0.25, "error_mm": 0.928, "bed_N": 3.4339, "pad_N": 0.0, "speed_mm_s": 0.8159, "score": 5, "milestones": 11}
+{"t": 192.215, "event": "gem_released", "gem": "red_gem_3", "robot": "kuka_fire", "basin": "red_basin_3", "gap_mm": 1.547, "score": 5, "milestones": 11}
+{"t": 192.545, "event": "gem_deposited", "gem": "red_gem_3", "basin": "red_basin_3", "dwell": 0.25, "error_mm": 0.833, "bed_N": 3.4335, "pad_N": 0.0, "speed_mm_s": 0.3882, "score": 6, "milestones": 12}
+{"t": 193.6, "event": "skill", "robot": "kuka_water", "action": "drive", "score": 6, "milestones": 12}
+{"t": 194.31, "event": "skill", "robot": "kuka_fire", "action": "drive", "score": 6, "milestones": 12}
+{"t": 198.525, "event": "exit_entered", "robot": "kuka_water", "score": 6, "milestones": 12}
+{"t": 199.36, "event": "skill", "robot": "kuka_water", "action": "hold water_exit", "score": 6, "milestones": 12}
+{"t": 199.765, "event": "exit_entered", "robot": "kuka_fire", "score": 6, "milestones": 12}
+{"t": 200.26, "event": "completed", "dwell": 0.5, "score": 8, "milestones": 13}
