@@ -20,7 +20,7 @@ The newest `main` (`85b98c5`) is merged into the branch. One line for each point
 | A way in for a model | `agent/tools.py`, and item 5 below |
 | Large files | in the dataset `HanyueShen/papers-please-checkpoint`, tag `v4`, listed in `ASSETS.md` |
 
-Counted by this assistant from the folders, the traces, and the dataset. The trials name two commits. Between them only `env/robot.py` of the UR5e changed, and all trials of the UR5e are from the second one. The column `code` has one value for each robot, that of the code at the head. `check_task.py` says "The folder is ready for a review" for each folder, also with `--strict`. Every link of the form answered with 200. The recording `win-0` of the Panda was downloaded from the dataset and opened: 6698 frames over 334.86 s with poses, joints, contacts, score, and actions, and 30 credits at its end.
+Counted by this assistant from the folders, the traces, and the dataset. The trials name two commits. Between them only `env/robot.py` of the UR5e changed, and all trials of the UR5e are from the second one. The column `code` has one value for each robot, that of the code at the head. `check_task.py` says "The folder is ready for a review" for each folder, also with `--strict`. Every link of the form answered with 200, except the page of StrategyWiki, which refuses programs (403). A person has to open that one. The recording `win-0` of the Panda was downloaded from the dataset and opened: 6698 frames over 334.86 s with poses, joints, contacts, score, and actions, and 30 credits at its end.
 
 ## 2. The trials repeat
 
