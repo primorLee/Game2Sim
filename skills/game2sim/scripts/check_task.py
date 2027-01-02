@@ -61,7 +61,7 @@ def look_at_files(folder, known, problems):
         problems.append(f"the files add up to {total:.0f} MB. Keep recordings in recordings/, which git ignores, and put large assets into a public dataset")
     for path in files:
         name, size = path.relative_to(folder).as_posix(), path.stat().st_size / 1e6
-        if path.suffix.lower() in MEDIA and not any(f"/{entry}/" in f"/{name}/" for entry in listed):
+        if path.suffix.lower() in MEDIA and not name.startswith("results/self-check/") and not any(f"/{entry}/" in f"/{name}/" for entry in listed):
             problems.append(f"{name} is not listed in ASSETS.md. Name it or its folder in the first column of the table")
         if path in ignored:  # it never gets into a pull request
             continue

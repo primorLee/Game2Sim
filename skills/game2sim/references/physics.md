@@ -70,11 +70,22 @@ Halve the step once and run the same trials. If the results change, the step was
 
 ## Soft things
 
-Cloth, rope, dough, and cushions bend, fold, and stretch. Compute them with the part of the simulator that is made for this: [deformables](https://isaac-sim.github.io/IsaacLab/main/source/concepts/deformables.html) in Isaac Lab, or [flex](https://mujoco.readthedocs.io/en/stable/XMLreference.html#body-flexcomp) in MuJoCo. A stiff body that only looks soft is no soft thing, and neither is one that the script swaps for another shape.
+Cloth, rope, dough, and cushions bend, fold, and stretch, and an orange gives way between two fingers. Compute them with the part of the simulator that is made for this: [deformables](https://isaac-sim.github.io/IsaacLab/main/source/concepts/deformables.html) in Isaac Lab, or [flex](https://mujoco.readthedocs.io/en/stable/XMLreference.html#body-flexcomp) in MuJoCo. A stiff body that only looks soft is no soft thing, and neither is one that the script swaps for another shape.
 
 - Test the grip on the soft thing alone first, in an empty scene: lift it, carry it, and let go.
-- Measure how long one second of the simulation takes with it. Soft things are slow, so use few of them, where they change the outcome.
+- Measure how long one second of the simulation takes with it. Soft things are slow, so give those that nobody touches only a few points.
 - Let the detector look at the thing itself, such as the share of a towel that hangs over the rail.
+
+This is an orange in MuJoCo 4.2. Two fingers that press with 8 N squeeze it by almost 5 mm and can lift it, and it takes its shape again when they let go:
+
+```xml
+<option timestep=".002" integrator="discrete" cone="elliptic" impratio="10"/>
+
+<flexcomp name="orange" type="ellipsoid" count="7 7 7" spacing=".011 .011 .011" dim="3" radius=".004" mass=".18" dof="trilinear">
+  <contact selfcollide="none" condim="4" friction="1 .05 .001"/>
+  <elasticity young="5e4" poisson=".3" damping=".002"/>
+</flexcomp>
+```
 
 ## Characters, machines, and dangers
 

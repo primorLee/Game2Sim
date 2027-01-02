@@ -551,7 +551,7 @@ class Scripts(unittest.TestCase):
     def test_every_file_that_somebody_made_has_to_be_listed(self):
         self.play()
         self.check("--write")
-        for name in ("env/robot/meshes/arm.stl", "env/robot/skin.webp", "env/song.mp3"):
+        for name in ("env/robot/meshes/arm.stl", "env/robot/skin.webp", "env/song.mp3", "results/self-check/gap.png"):
             (self.toy / name).parent.mkdir(parents=True, exist_ok=True)
             (self.toy / name).write_bytes(b"\0")
         with (self.toy / "ASSETS.md").open("a", encoding="utf-8") as page:
@@ -560,6 +560,7 @@ class Scripts(unittest.TestCase):
         self.assertIn("env/song.mp3 is not listed", said)
         self.assertNotIn("arm.stl", said)
         self.assertNotIn("skin.webp", said)
+        self.assertNotIn("gap.png", said, "a picture of the self-check is made by the authors")
 
     def test_downloads_that_git_ignores_are_listed_and_do_not_count(self):
         self.git("init", "-q")
