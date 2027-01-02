@@ -32,7 +32,7 @@ The picture opens the film of the winning plan. The [film of the losing plan](ht
 - Authors: the Game2Sim core team, contact [@primorLee](https://github.com/primorLee)
 - Ability: understanding mechanisms. The robot has to understand that an open dock blocks the other one
 - Decision being tested: when to press the button of the second dock. The losing plan presses both buttons at the start and acts as if both docks were open
-- Length: in every one of the 16 trials, the winning plan completes at least 9 scored sub-goals (a thing that a press takes, a dock that is done, and the round itself). It uses five kinds of action: driving, pushing the cart, grasping, placing, and pressing a button
+- Length: in every one of the 16 trials, the winning plan completes at least 9 scored sub-goals (a thing that a press takes, a dock that is done, and the round itself). Besides grasping and placing, it uses three kinds of action: driving, pushing the cart, and pressing a button
 - Changes to the rules of the game: in the game, what a dock gets beyond its goal comes back as a bag of money for the next one. Here it is lost. There are no monsters and no shop, and the lamps stay on. The goods are 23 kinds of its mansion, with models of our own. The number of rooms and docks, the prices, the damage, and the goals follow level 3 of the game. The docks stand farther from the truck, see [RULES.md](RULES.md)
 
 ## Environment
