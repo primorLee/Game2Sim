@@ -56,7 +56,7 @@ That is 11 kept, 4 changed, and 3 left out. The handles on the crates are an add
 - Start of a level: one crate in the hall, one in each aisle of the storeroom, the robot in the hall, every place empty, and the door shut
 - The level is completed when: every crate is stored
 - The level is lost when: the game does not say so. The player sees that no move helps and starts again. Here the trial stops after a forbidden move or a tipped crate
-- Time limit, and whether the game has it or you added it: none in single play (H, p. 23; T). We stop a trial after 600 s. The winning plan took at most 185 s on seeds 6100-6139 and the losing plan with pulling at most 209 s on seeds 6100-6119, which are not in the table
+- Time limit, and whether the game has it or you added it: none in single play (H, p. 23; T). We stop a trial after 600 s. In the table the winning plan took at most 178 s, and the losing plan with pulling at most 206 s
 
 ## Other characters
 

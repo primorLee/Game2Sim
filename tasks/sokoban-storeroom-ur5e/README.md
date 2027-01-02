@@ -77,6 +77,12 @@ This starts a trial and reads one call per line, such as `{"tool": "open_door"}`
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `farthest_first` | 32/32 | 0 | 152.02 | 5393.75 |  |
+| Losing plan | `nearest_first` | 0/32 | 32 | 600.01 | 100 |  |
+| Losing plan, tested rule off | `nearest_first` | 32/32 | 0 | 189.46 | 5393.75 |  |
+| Shortcut | `pull_it_back` | 0/32 | 0 | 86.17 | 100 |  |
 <!-- /results -->
 
 - The timeouts of the losing plan are dead ends and not a slow robot: the crate in the doorway shuts the storeroom, no push helps any more, and nothing happens until our own limit of 600 s. The game does not declare a loss
