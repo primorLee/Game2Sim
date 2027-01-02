@@ -6,9 +6,10 @@
   "robot": {
     "base": "fixed",
     "hand": "gripper",
-    "robots": 1
+    "robots": 1,
+    "model": "Franka Panda"
   },
-  "simulator": "PyBullet DIRECT (conda-forge 3.25 Windows, PyPI 3.2.7 Linux), Franka Panda",
+  "simulator": "MuJoCo 3.4.0 CPU / Franka Panda",
   "trial": "env.trial:run",
   "seeds": [
     4201,
@@ -43,5 +44,7 @@
     "setup": [
       "python -m pip install -r env/requirements.txt"
     ]
-  }
+  },
+  "arm": "panda",
+  "scenario": "study"
 }
