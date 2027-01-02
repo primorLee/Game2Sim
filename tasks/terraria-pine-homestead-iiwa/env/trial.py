@@ -160,7 +160,11 @@ class Trial:
         self.drive(0.,k,True)
         # Slow long lateral sweeps from the inner rack. This limits yaw at
         # touchdown so the bench feet cross the center channel without catching.
-        swing=1.95 if k=='bench' and s[0]<.25 else 1.29
+        swing=1.29
+        if k=='bench' and s[0]<.25:
+            # A longer sweep from the far inner slot keeps both feet
+            # aligned with the floor board during the subsequent push.
+            swing=2.77 if s[1]>.35 else 1.95
         go(r,.236+h,duration=swing)
         go(duration=.25)
         go(r,b.goal[2]+h+.048,duration=.66)
