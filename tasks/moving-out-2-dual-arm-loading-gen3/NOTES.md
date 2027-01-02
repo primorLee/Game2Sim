@@ -52,6 +52,14 @@ The 58 runs in [controls.csv](results/controls.csv) include eight uncapped pairs
 | Hold that carton and accept entry alone | 4/4 complete with five invalid credits each. Entry alone counts loads in flight |
 | No action on 5400 | Zero points at 92 s |
 
+### Verify the no-push comparison
+
+The [review of 057baad](https://github.com/primorLee/Game2Sim/pull/18#discussion_r5121498470) identified a one-sided intervention. The old scheduler dropped the duplicate right-hand event **before** modifying the right trajectory. Those four development controls are withdrawn. Their score alone could not detect this error.
+
+In 46c5b5e the trajectory change precedes event filtering. Both sets of 12 action channels stay at their post-release commands during the entire 3,540-tick interval (7.08 s). [The regression test](tests/test_reset.py) checks the two command streams at every tick and verifies that the ordinary push still works after the control. [The tape audit](check_no_push.py) compares the sampled actions against the schedule, checks the 500 Hz contact transitions, cabinet position and missing item, and identifies each tape by SHA-256. The old right-arm trajectory fails this comparison.
+
+To repeat the check, run `python diagnostics.py --jobs 4` in this task and then `python check_no_push.py`. Alternatively, extract the [twelve corrected recordings](https://github.com/ZZongzheng0918/Game2Sim/releases/download/moving-out-2-loading-v2/no-push-controls.zip) and run `python check_no_push.py /path/to/gen3`. Compare with [no_push.csv](results/no_push.csv). The two grippers stay clear of the cabinet. All four cartons earn credit and only the cabinet stays short. All 58 controls and 72 trial rows were regenerated. The 72 scored trajectories and the filmed collision probe have the same file hashes as before.
+
 ## Camera policy
 
 In [policies/plans.py](policies/plans.py), a function may return a callback instead of a schedule request. For example, add the following stationary driver, or use the supplied `camera_idle`. For a headless Linux host install OSMesa and select `MUJOCO_GL=osmesa` before importing MuJoCo.
@@ -80,7 +88,7 @@ A direct callable passed to `run` or `simulate` can now be recorded using the de
 
 ## Reproduction
 
-Code version `3799a5e`, digest `e66abfedd5`. See the [README setup](README.md#run-it). Replaying win 6101 took about 18 wall seconds on an AMD EPYC 7742 CPU after setup. A second checkout with an isolated Python 3.12 environment reproduced all 72 rows under the full official comparison. The separate tape audit checked 128,956 samples in 72 recordings. Verification used a local wheelhouse and a hash-checked cache on the compute host. An empty-cache download on another machine verified the 69 shared files, 15 iiwa files and 10 Gen3 files. A task fetches only the sets it needs.
+Code version `46c5b5e`, digest `7a89760fe6`. See the [README setup](README.md#run-it). Replaying win 6101 took about 18 wall seconds on an AMD EPYC 7742 CPU after setup. A second checkout with an isolated Python 3.12 environment reproduced all 72 rows under the full official comparison. The separate tape audit checked 128,956 samples in 72 recordings. Verification used a local wheelhouse and a hash-checked cache on the compute host. An empty-cache download on another machine verified the 69 shared files, 15 iiwa files and 10 Gen3 files. A task fetches only the sets it needs.
 
 
 ```bash
@@ -101,4 +109,4 @@ python pictures.py recordings/win-6101-on.npz
 python film.py recordings/win-6101-on.npz win.mp4 --jobs 2
 ```
 
-The 22 tests per folder include an optional camera test (set BAY_CAMERA_TEST=1). Eleven skip without simulation packages. Both the policy and the films use MuJoCo's native renderer. A wrist or mast inset follows the active operation. The main picture has a movable spectator camera. Travel plays at up to 3× with the factor displayed. The tape contains 20 samples per second and the last simulation tick. Videos hold the final state for two seconds. Only the Panda loss adds the separately labelled collision excerpt. No external scene renderer supplies any frames.
+The 23 tests per folder include an optional camera test (set BAY_CAMERA_TEST=1). Twelve skip without simulation packages. Both the policy and the films use MuJoCo's native renderer. A wrist or mast inset follows the active operation. The main picture has a movable spectator camera. Travel plays at up to 3× with the factor displayed. The tape contains 20 samples per second and the last simulation tick. Videos hold the final state for two seconds. Only the Panda loss adds the separately labelled collision excerpt. No external scene renderer supplies any frames.

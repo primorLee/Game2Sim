@@ -1,7 +1,7 @@
 # Bay 04 state recordings v2 · Kinova Gen3 (7 DoF)
 
 [Download the archive](https://github.com/ZZongzheng0918/Game2Sim/releases/download/moving-out-2-loading-v2/recordings-gen3.zip) for `tasks/moving-out-2-dual-arm-loading-gen3`. Both mobile robots use Kinova Gen3 (7 DoF) and a parallel Panda Hand.
-Use the [recorded version 3799a5e](https://github.com/ZZongzheng0918/Game2Sim/tree/3799a5ebd9f9369dbacec65db3b2342bd4c117ab/tasks/moving-out-2-dual-arm-loading-gen3) with MuJoCo 3.4.0 and a 2 ms step. The reviewed task adds results and documentation to this code. Run `python fetch_models.py` in the task before playback.
+Use the [recorded version 3799a5e](https://github.com/ZZongzheng0918/Game2Sim/tree/3799a5ebd9f9369dbacec65db3b2342bd4c117ab/tasks/moving-out-2-dual-arm-loading-gen3) with MuJoCo 3.4.0 and a 2 ms step. The [corrected control version 46c5b5e](https://github.com/ZZongzheng0918/Game2Sim/tree/46c5b5ef172cc67fe42cf65b18991d7a251128d5/tasks/moving-out-2-dual-arm-loading-gen3) also reproduces all NPZ files in this archive byte for byte. Its only simulator change affects an unscored development control. Run `python fetch_models.py` in the task before playback.
 
 Produced by @ZZongzheng0918 from original simulations. Apache-2.0.
 No game content, robot meshes, camera pixels or executables are included.
@@ -12,6 +12,10 @@ Regenerating trials overwrites files of the same name in `recordings/`.
 
 - Full wins on all 16 declared seeds (6101–6116) and all 8 additional seeds (6201–6208).
 - All four conditions on 6101, including serial `lose-6101-on.npz`, serial without the deadline `lose-6101-deadline.npz` and `shortcut-6101-on.npz`.
+
+## Additional control evidence
+
+[Download the separate no-push supplement](https://github.com/ZZongzheng0918/Game2Sim/releases/download/moving-out-2-loading-v2/no-push-controls.zip). It contains four runs per model on seeds 5400–5403, generated with the corrected bilateral hold at `46c5b5e`. Use the `gen3/` subdirectory for this variant. The last release of robot contact precedes the omitted action window in every case. See [verification](NOTES.md#verify-the-no-push-comparison).
 
 ## File format
 
