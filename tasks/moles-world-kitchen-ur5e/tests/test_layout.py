@@ -1,10 +1,9 @@
-"""The layouts and the plans, by calculation. Needs no simulator."""
+"""The layouts and the plans, by calculation. Needs no simulator, except for the arm of two of the robots."""
 
 import json
 import unittest
 from pathlib import Path
 
-from env import arm
 from env.layout import BAR, BUTTON, CARRY, DOWN, FORWARD, STAND, TOP, TOUCH, TUCK, furniture, layout
 from env.quick import play
 from env.trial import describe
@@ -31,6 +30,10 @@ class Layouts(unittest.TestCase):
             self.assertGreater(min(half), 0, name)
 
     def test_the_arm_reaches_every_place_of_the_hand(self):
+        try:
+            from env import arm
+        except ModuleNotFoundError as missing:
+            self.skipTest(f"needs {missing.name}")
         for far, high, pitch in ((TUCK, CARRY, FORWARD), (TUCK, TOP + BAR, FORWARD), (STAND - .04, TOP + BAR, FORWARD), (STAND - .04, CARRY, FORWARD),
                                  (STAND + BUTTON[0], TOP + BUTTON[1] + TOUCH, DOWN), (STAND + BUTTON[0], TOP + BUTTON[1] + .07, DOWN)):
             self.assertEqual(len(arm.Follow()(far, high, pitch)), len(arm.MOTORS))
