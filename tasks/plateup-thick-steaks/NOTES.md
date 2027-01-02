@@ -7,8 +7,11 @@
 - The timer and the speed of the hob measured in recordings of the original, see `RULES.md`.
 - The kitchen from plain boxes (`env/scene.py`), the detectors, and `env/trial.py`. Nothing is glued, and no position is written after the reset.
 - All four conditions in this kitchen, see the table below.
+- The finished look of one spot, the counter with hobs, steaks, and dishes, with the walls and the lamps (`env/look.py`). It touches nothing: a test compares masses and contact shapes with the plain kitchen.
+- A camera on a mast behind the manipulator, because the cameras of the model look at the floor and at the hand. In front of the counter it sees all but the piece that the hand works on.
+- `tools/picture.py` and `tools/video.py` draw from the recordings.
 
-Seeds 5000 to 5015, which are for building only, code ad2599c:
+Seeds 5000 to 5015, which are for building only, code ad2599c. With the finished look, code 0f0353d, all 80 trials gave the same outcome, length, and coins again:
 
 | Condition | Completed | Coins | Length | How it ended |
 |---|---|---|---|---|
@@ -48,7 +51,7 @@ The Stanford TidyBot of MuJoCo Menagerie: a base that drives sideways and a Kino
 
 ## Open
 
-- README, the look, the videos, and the final trials with seeds that were not used for building.
+- The look of the tables and the guests, then the final videos, and the final trials with seeds that were not used for building.
 - The times of the thick steak rest on the wiki alone.
 - The handle turns a little in the fingers: the dish leans up to 12 degrees on the way. A faster lift or a heavier steak would need another handle.
 

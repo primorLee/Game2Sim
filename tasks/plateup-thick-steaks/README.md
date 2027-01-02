@@ -27,6 +27,7 @@ A wheeled robot with one manipulator runs a small restaurant alone. It takes the
   - A dish has an upright handle for the gripper, which the plate of the game does not have. It can slip, tip, and fall, and so can a steak. Nothing breaks or spills
   - The guests, the counter, and the tables cannot move. The guests only sit there, and a button on each table takes the order
   - The mast of the camera is only drawn and touches nothing
+  - The finished look is only drawn: the counter, the steaks, and the dishes are touched as plain shapes of the same size, and nothing touches the walls, the shelf, and the lamps. The ribs of the hob leave their marks on all sides of a steak. The tables and the guests are still plain boxes
 
 ## Run it
 
