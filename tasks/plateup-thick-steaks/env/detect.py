@@ -47,18 +47,23 @@ class Hob:
 class Flight:
     """Whether a thing was thrown: it let go of the robot and touched nothing for a while. `off` stays true until the robot has lifted it again.
 
-    A dish that is set down falls a few millimeters, which takes less than 0.05 s."""
+    A dish that is set down falls a few millimeters, which takes less than 0.05 s. In 0.07 s it falls 2.4 cm."""
 
-    LEAST_S, LIFT_S = 0.12, 0.3
+    LEAST_S, LIFT_S = 0.07, 0.3
 
     def __init__(self):
         self.off, self._air, self._hand = False, 0.0, 0.0
+
+    @property
+    def lifted(self):
+        """The robot holds it, and nothing else does."""
+        return self._hand + 1e-9 >= self.LIFT_S
 
     def step(self, dt, robot, support):
         """`robot`: the robot touches it. `support`: anything else does, but not what lies in it. Returns True once for each throw."""
         self._air = 0.0 if robot or support else self._air + dt
         self._hand = self._hand + dt if robot and not support else 0.0
-        if self._hand + 1e-9 >= self.LIFT_S:
+        if self.lifted:
             self.off = False
         if self._air + 1e-9 >= self.LEAST_S and not self.off:
             self.off = True
@@ -67,18 +72,27 @@ class Flight:
 
 
 class Dish:
-    """A dish is served when it stands upright and at rest on a table, the robot has let go of it, and one steak lies in it."""
+    """A dish is served when it stands upright and at rest on a table, the robot has let go of it, and one steak lies in it.
+
+    Each time that it is put down counts once, whether the guests take it or not. Only the robot lifting it makes it count anew, and a nudge does not."""
+
+    LIFT_S = 0.1
 
     def __init__(self, still_s=0.5):
-        self.still_s, self._on, self._what = still_s, Held(), None
+        self._on, self._lift, self._told = Held(start_s=still_s), Held(start_s=self.LIFT_S), None
+        self._what = None
 
     def step(self, dt, table, still, robot, steaks, thrown):
         """`table`: the one it stands on upright, or None. Returns (table, steak) once for each time that it is put down."""
+        if self._lift.step(dt, robot and table is None) == "began":
+            self._told = None
         what = (table, steaks[0]) if table is not None and len(steaks) == 1 and not robot and not thrown else None
         if what != self._what:
-            self._on, self._what = Held(start_s=self.still_s), what
-        # once served it counts until it is lifted, although a later dish may nudge it
-        return what if self._on.step(dt, what is not None and (still or self._on.on)) == "began" else None
+            self._on, self._what = Held(start_s=self._on.start_s), what
+        if self._on.step(dt, what is not None and still) != "began" or what == self._told:
+            return None
+        self._told = what
+        return what
 
 
 def lies_in(steak, dish, up, radius, high):

@@ -60,10 +60,12 @@ The guests sit and do not move.
 
 ## What the player cannot do
 
-- Throw. A dish or a steak that leaves the robot and touches nothing for 0.12 s is reported as `thrown`, and a dish with it is not served until the robot has lifted it again.
+- Throw. A dish or a steak that leaves the robot and touches nothing for 0.07 s, a fall of 2.4 cm, is reported as `thrown`. It is not served and does not cook until the robot has lifted it again. Lifting a dish counts for the steak in it.
 - Push a dish to a table. The counter and the tables do not touch, and neither do the two tables.
 - Serve two steaks in one dish, or a dish that the robot still holds, or one that leans on something.
 - Serve before the order is taken. Such a dish is not taken, and it has to be put down again. This is an own choice: how the game treats it was not checked.
+
+Own choices of this version: a steak also cooks while the robot still holds it on the hob, a steak may be laid into a dish that already stands on a table, and a dish may hang over the edge of a table as long as its middle is above it.
 
 What the player can do, and the robot too: take a steak off the hob early and park it, cook ahead of the orders, and hold a finished dish back. Holding the first dish of a table back until its partner is done also wins with the cooking order of the losing plan. So the losing plan loses by two things together, its cooking order and the habit of serving at once, which both plans share.
 

@@ -63,5 +63,118 @@ class Kitchen(unittest.TestCase):
         self.assertNotIn("served", self.names(world, "served", "thrown"))
 
 
+@unittest.skipUnless(find_spec(SIMULATOR), f"needs {SIMULATOR}")
+class Watching(unittest.TestCase):
+    """What the kitchen reports, with things put somewhere by the test. Only a test may do that."""
+
+    TABLE, SEAT = -1.16, 0.25
+
+    def setUp(self):
+        from env.world import World
+
+        self.world = World(0, (*OFF, "right dish"), record=False)
+        self.world.wait(10.5)
+        for table in (0, 1):
+            self.world.game.happen("order taken", table=table)
+        self.y = self.world.level.tables[0]
+
+    def put(self, name, x, y, z, turned=(1, 0, 0, 0), speed=(0, 0, 0)):
+        d, joint = self.world.d, self.world.m.joint(int(self.world.m.body(name).jntadr[0]))
+        d.qpos[joint.qposadr[0]:joint.qposadr[0] + 7] = (x, y, z, *turned)
+        d.qvel[joint.dofadr[0]:joint.dofadr[0] + 6] = (*speed, 0, 0, 0)
+
+    def dish(self, *steaks, x=TABLE, z=0.75, **more):
+        """Dish 0 on table 0, with steaks in a pile."""
+        self.put("dish0", x, self.y + self.SEAT, z, **more)
+        for k, steak in enumerate(steaks):
+            self.put(f"steak{steak}", x, self.y + self.SEAT, z + 0.0255 + 0.0305 * k, **more)
+
+    def told(self, *events, wait=1.5):
+        if wait:
+            self.world.wait(wait)
+        return [event["event"] for event in self.world.game.events if event["event"] in events]
+
+    def test_a_dish_with_one_steak_is_served(self):
+        self.dish(0)
+        self.assertEqual(self.told("served", "thrown"), ["served"])
+
+    def test_a_pile_of_steaks_is_not(self):
+        self.dish(0, 1)
+        self.assertEqual(self.told("served"), [])
+
+    def test_a_dish_beside_the_table_is_not(self):
+        self.dish(0, x=-0.6, z=0.002)
+        self.assertEqual(self.told("served"), [])
+
+    def test_a_dish_on_something_is_not(self):
+        self.put("dish1", self.TABLE, self.y + self.SEAT, 0.75)
+        self.dish(0, z=0.785)
+        self.assertEqual(self.told("served"), [])
+
+    def test_a_dish_that_still_moves_is_not(self):
+        self.dish(0)
+        for k in range(100):
+            self.world.wait(0.01)
+            self.put("dish0", *self.world.place("dish0"), speed=(0, 0.3 * (-1) ** k, 0))
+        self.assertEqual(self.told("served", wait=0), [])
+
+    def test_a_dish_that_falls_is_thrown_and_not_served(self):
+        self.dish(0, z=0.80)
+        self.assertIn("thrown", self.told("served", "thrown"))
+        self.assertEqual(self.told("served"), [])
+
+    def test_a_steak_that_is_thrown_into_a_dish_is_not_served(self):
+        self.dish()
+        self.put("steak0", self.TABLE, self.y + self.SEAT, 0.86)
+        self.assertEqual(self.told("served", "thrown"), ["thrown"])
+
+    def test_a_dish_that_the_robot_touches_is_not_served(self):
+        for name in ("dish0", "steak0"):
+            self.setUp()
+            touching = self.world._touching
+
+            def held():
+                robot, support, hot, pressed = touching()
+                return robot | {name}, support, hot, pressed
+
+            self.world._touching = held
+            self.dish(0)
+            self.assertEqual(self.told("served"), [], name)
+
+    def test_a_steak_cooks_only_with_its_middle_on_the_hob(self):
+        hob = self.world.level.hobs[0]
+        self.put("steak0", 1.12, hob + 0.055, 0.7855)
+        self.assertEqual(self.told("on hob"), [])
+        self.put("steak0", 1.12, hob + 0.02, 0.7855)
+        self.assertEqual(self.told("on hob"), ["on hob"])
+
+    def test_a_steak_that_falls_onto_the_hob_does_not_cook(self):
+        self.put("steak0", 1.12, self.world.level.hobs[0], 0.9)
+        self.assertEqual(self.told("on hob", "thrown"), ["thrown"])
+
+    def test_only_the_robot_presses_the_button_and_all_the_way(self):
+        from env.scene import TRAVEL
+
+        world, touching = self.world, self.world._touching
+        world.game.phase[0] = "order"
+        for robot, depth, taken in ((False, TRAVEL, 2), (True, 0.3 * TRAVEL, 2), (True, TRAVEL, 3)):
+            world._touching = lambda robot=robot: (*touching()[:3], {0} if robot else set())
+            for _ in range(30):
+                world.d.joint("button0").qpos[0], world.d.joint("button0").qvel[0] = depth, 0.0
+                world._watch()
+            self.assertEqual(len(self.told("order taken", wait=0)), taken)
+
+    def test_a_button_that_is_held_takes_the_order_when_the_table_is_ready(self):
+        world, touching = self.world, self.world._touching
+        world.game.phase[0] = "thinking"
+        world._touching = lambda: (*touching()[:3], {0})
+        for phase, taken in (("thinking", 2), ("order", 3)):
+            world.game.phase[0] = phase
+            for _ in range(30):
+                world.d.joint("button0").qpos[0] = 0.015
+                world._watch()
+            self.assertEqual(len(self.told("order taken", wait=0)), taken)
+
+
 if __name__ == "__main__":
     unittest.main()

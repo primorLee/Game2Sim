@@ -59,7 +59,7 @@ class FlightTest(unittest.TestCase):
     def test_setting_it_down_is_no_throw(self):
         flight = Flight()
         feed(flight, 1, True, False)
-        self.assertEqual(feed(flight, 0.05, False, False) + feed(flight, 1, False, True), [])
+        self.assertEqual(feed(flight, 0.06, False, False) + feed(flight, 1, False, True), [])
         self.assertFalse(flight.off)
 
     def test_a_touch_does_not_forgive_a_throw_but_lifting_it_does(self):
@@ -67,7 +67,9 @@ class FlightTest(unittest.TestCase):
         feed(flight, 0.3, False, False)
         feed(flight, 2, True, True)  # pushed along the table
         self.assertTrue(flight.off)
-        feed(flight, 0.4, True, False)
+        feed(flight, 0.2, True, False)
+        self.assertTrue(flight.off)
+        feed(flight, 0.2, True, False)
         self.assertFalse(flight.off)
 
 
@@ -88,6 +90,14 @@ class DishTest(unittest.TestCase):
         dish = Dish()
         self.assertEqual(feed(dish, 1, 0, True, False, [1], False), [(0, 1)])
         self.assertEqual(feed(dish, 0.2, 0, False, False, [1], False) + feed(dish, 1, 0, True, False, [1], False), [])
+
+    def test_a_refused_dish_has_to_be_lifted(self):
+        dish = Dish()
+        self.assertEqual(feed(dish, 1, 0, True, False, [1], False), [(0, 1)])
+        self.assertEqual(feed(dish, 1, 0, True, True, [1], False) + feed(dish, 1, 0, True, False, [1], False), [])  # touched
+        self.assertEqual(feed(dish, 0.05, None, True, False, [1], False) + feed(dish, 1, 0, True, False, [1], False), [])  # hopped
+        feed(dish, 0.3, None, True, True, [1], False)
+        self.assertEqual(feed(dish, 1, 0, True, False, [1], False), [(0, 1)])
 
     def test_the_other_table_counts_anew(self):
         dish = Dish()

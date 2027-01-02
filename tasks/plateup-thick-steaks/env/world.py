@@ -23,6 +23,7 @@ SEAT_X = -1.02  # where the hand lets go of the handle over a table. The dish is
 STEAK_Z, HANDLE_Z = 0.02, 0.042  # height of the fingers over what the steak or the dish stands on
 DROP = 0.005  # the hand opens this much above the place
 TRIES = 3
+PILE = 0.15  # a steak up to this high over the floor of a dish belongs to it, so a pile of steaks is seen as one
 DOING = ("nothing", "take_order", "cook", "plate", "serve")
 RECORDINGS = Path(__file__).resolve().parents[1] / "recordings"
 
@@ -113,14 +114,15 @@ class World:
         game, d, level = self.game, self.d, self.level
         robot, support, hot, pressed = self._touching()
         for i, held in enumerate(self._pressed):
-            if held.step(CONTROL_S, i in pressed and d.joint(f"button{i}").qpos[0] > 0.7 * TRAVEL) == "began":
+            held.step(CONTROL_S, i in pressed and d.joint(f"button{i}").qpos[0] > 0.7 * TRAVEL)
+            if held.on and game.phase[i] == "order":
                 game.happen("order taken", table=i)
         for name, flight in self._flight.items():
             if flight.step(CONTROL_S, name in robot, name in support):
                 game.happen("thrown", thing=name)
         at = {name: d.xpos[body] for name, body in self._body.items()}
         for i, hob in enumerate(self._hob):
-            lying = {s for s in hot[i] if over(at[f"steak{s}"][:2], (WORK_X, level.hobs[i]), GRIDDLE[:2])}
+            lying = {s for s in hot[i] if over(at[f"steak{s}"][:2], (WORK_X, level.hobs[i]), GRIDDLE[:2]) and not self._flight[f"steak{s}"].off}
             for event, steak in hob.step(CONTROL_S, lying):
                 game.happen(event, steak=steak, hob=i)
                 (self.on_hob.append if event == "on hob" else self.on_hob.remove)(steak)
@@ -128,7 +130,12 @@ class World:
             name, up = f"dish{i}", d.xmat[self._body[f"dish{i}"]][[2, 5, 8]]
             stands = name in support and abs(at[name][2] - TOP) < 0.01 and up[2] > 0.99
             table = next((t for t, y in enumerate(level.tables) if stands and over(at[name][:2], (TABLE_X, y), (DEEP / 2, TABLE_LONG / 2))), None)
-            steaks = [] if table is None else [s for s in range(len(level.steaks)) if lies_in(at[f"steak{s}"], at[name], up, DISH_R, RIM + STEAK[2])]
+            steaks = [s for s in range(len(level.steaks)) if lies_in(at[f"steak{s}"], at[name], up, DISH_R, PILE)]
+            if len(steaks) == 1 and not lies_in(at[f"steak{steaks[0]}"], at[name], up, DISH_R, RIM + STEAK[2]):
+                steaks = []  # it lies on the rim
+            if self._flight[name].lifted:  # whoever lifts a dish lifts what lies in it
+                for s in steaks:
+                    self._flight[f"steak{s}"].off = False
             speed = d.qvel[self._speed[name]:self._speed[name] + 3]
             thrown = self._flight[name].off or any(self._flight[f"steak{s}"].off for s in steaks)
             held = name in robot or any(f"steak{s}" in robot for s in steaks)
