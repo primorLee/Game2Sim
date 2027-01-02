@@ -48,7 +48,8 @@ class Kitchen(unittest.TestCase):
         self.assertEqual(left, ["floor"])
 
     def test_what_is_touched_is_drawn_at_the_same_place(self):
-        """Random rays. Of those that meet a touched shape, nearly all meet a drawn one close by, so nothing solid is invisible."""
+        """Random rays. Behind nearly every touched point a drawn one is close, so nothing solid is invisible, and behind nearly every drawn
+        point a touched one is, so the robot does not pass through what it sees."""
         import mujoco
         import numpy as np
         from env.level import make
@@ -64,21 +65,35 @@ class Kitchen(unittest.TestCase):
             groups[group] = 1
             return mujoco.mj_ray(model, data, start, way, groups, 1, -1, hit, None), hit[0]
 
-        kinds = {"steak": (0.01, 0.8), "dish": (0.01, 0.9), "hob": (0.01, 0.9), "button": (0.01, 0.9), "counter": (0.04, 0.9), "table": (0.04, 0.9), "handle": (0.01, 0.9), "guest": (0.04, 0.95)}
-        for kind, (near, share) in kinds.items():
-            mine = [i for i in range(model.ngeom) if model.geom_group[i] == 3 and (model.geom(i).name.startswith(kind) or model.body(model.geom_bodyid[i]).name.startswith(kind))]
-            gaps = []
-            while len(gaps) < 500:
-                i, way = draw.choice(mine), draw.normal(size=3)
-                way /= np.linalg.norm(way)
-                way[2] = -abs(way[2])  # from above, as the cameras and the hand come
-                aim = data.geom_xpos[i] + data.geom_xmat[i].reshape(3, 3) @ (draw.uniform(-1, 1, 3) * model.geom_aabb[i, 3:])
-                start = aim - 0.6 * way
-                touched, hit = first(3, start, way)
-                if hit in mine:
-                    drawn, _ = first(2, start, way)
-                    gaps.append(drawn - touched if drawn >= 0 else np.inf)
-            self.assertGreater(np.mean(np.array(gaps) < near), share, kind)
+        def called(group, prefixes):
+            for i in range(model.ngeom):
+                mesh = model.mesh(model.geom_dataid[i]).name if model.geom_type[i] == mujoco.mjtGeom.mjGEOM_MESH else ""
+                if model.geom_group[i] == group and (model.geom(i).name or mesh).startswith(prefixes):
+                    yield i
+
+        TOUCHED, DRAWN = 3, 2
+        kinds = {  # the touched shapes, the drawn ones, how near in m, and for which share of the rays, each way
+            "steak": ("steak", ("look_steak",), 0.01, 0.8, 0.95), "dish": (("dish", "rim"), ("look_dish",), 0.01, 0.9, 0.95), "handle": ("handle", ("look_handle",), 0.01, 0.9, 0.95),
+            "hob": ("hob", ("look_griddles",), 0.01, 0.9, 0.95), "button": ("button", ("look_button",), 0.01, 0.9, 0.95), "counter": ("counter", ("look_worktop", "look_cabinets"), 0.04, 0.9, 0.95),
+            "table": ("table", ("look_cloth",), 0.04, 0.9, 0.95), "guest": ("guest", ("look_wool", "look_skin", "look_legs", "look_chair"), 0.04, 0.95, 0.95),
+        }
+        for kind, (touched, drawn, near, *shares) in kinds.items():
+            aims = list(called(TOUCHED, touched))
+            for front, back, mine, share in ((TOUCHED, DRAWN, aims, shares[0]), (DRAWN, TOUCHED, list(called(DRAWN, drawn)), shares[1])):
+                gaps = []
+                while len(gaps) < 400:
+                    i, way = draw.choice(aims), draw.normal(size=3)
+                    way /= np.linalg.norm(way)
+                    way[2] = -abs(way[2])  # from above, as the cameras and the hand come
+                    turn, half = data.geom_xmat[i].reshape(3, 3), model.geom_aabb[i, 3:]
+                    start = data.geom_xpos[i] + turn @ (draw.uniform(-1, 1, 3) * half) - 0.6 * way
+                    if (abs(turn.T @ (start - data.geom_xpos[i])) < half).all():
+                        continue  # it would start inside
+                    far, hit = first(front, start, way)
+                    if hit in mine:
+                        other, _ = first(back, start, way)
+                        gaps.append(other - far if other >= 0 else np.inf)
+                self.assertGreater(np.mean(np.array(gaps) < near), share, f"{kind}, {'touched' if front == TOUCHED else 'drawn'} first")
 
     def test_nothing_happens_by_itself(self):
         for seed in (0, 1):
@@ -115,7 +130,7 @@ class Kitchen(unittest.TestCase):
         world.cook(0)
         self.assertEqual((world.on_hob, world.plated), ([0], {}))
         world.plate(1)
-        self.assertEqual(world.plated, {1: dish})
+        self.assertEqual(world.plated, {1: dish})  # the dish that became empty is the next one
 
     def test_a_dish_is_clean_only_once_its_steak_is_out(self):
         from env.world import Stuck
@@ -126,7 +141,32 @@ class Kitchen(unittest.TestCase):
         with self.assertRaises(Stuck):
             world.cook(0)
         self.assertEqual(world.plated, {0: dish})
-        self.assertNotIn(dish, world._clean)
+        self.assertNotEqual(world.clean_dish(), dish)
+
+    def test_a_plate_that_fails_uses_up_no_dish(self):
+        from env.world import Stuck
+
+        world = self.world()
+        dish, world._grab = world.clean_dish(), lambda *_: None
+        with self.assertRaises(Stuck):
+            world.plate(0)
+        self.assertEqual((world.plated, world.clean_dish()), ({}, dish))
+
+    def test_a_dish_goes_only_to_a_guest_without_one(self):
+        world = self.world(off=(*OFF, "right dish"))
+        world.wait(11)
+        world.take_order(0)
+        world.plate(0)
+        world.serve(0, 0)
+        world.plate(1)
+        for table in (0, 1, 0):  # the first guest of table 0 has a dish all the time
+            world.serve(1, table)
+        self.assertEqual(sorted(event["steak"] for event in world.game.events if event["event"] == "served"), [0, 1])
+        for name in ("dish0", "dish1", "dish2", "dish3"):
+            self.assertLess(abs(world.place(name)[2] - 0.75), 0.01, name)
+        world.plate(2)
+        self.assertIsNone(world.free_seat(0, world.plated[2]))
+        self.assertIsNotNone(world.free_seat(1, world.plated[2]))
 
     def test_dropping_a_dish_from_a_height_is_a_throw(self):
         world = self.world(off=(*OFF, "right dish"))
@@ -301,8 +341,24 @@ class Model(unittest.TestCase):
         for table in (0, 1, 0):
             self.assertEqual(tools.call("serve", steak=0, table=table), "done")
             self.assertEqual([(e["event"], e["table"]) for e in tools.state()["happened"] if "steak" in e], [("not taken", table)])
+        self.assertEqual(tools.call("take_back", steak=0), "done")
+        self.assertGreater(self.world.place(f"dish{self.world.plated[0]}")[0], 1)
+        tools.call("serve", steak=0, table=0)
         self.assertEqual(tools.call("cook", steak=0), "done")
         self.assertEqual(tools.state()["on_hobs"], [0])
+        for name in ("dish0", "dish1", "dish2", "dish3"):
+            self.assertGreater(self.world.place(name)[0], 1, name)
+
+    def test_a_steak_that_was_moved_by_hand_is_where_it_lies(self):
+        tools = self.tools()
+        tools.call("plate", steak=0)
+        world, joint = self.world, self.world.m.joint(int(self.world.m.body("steak0").jntadr[0]))
+        world.d.qpos[joint.qposadr[0]:joint.qposadr[0] + 7] = (1.12, world.level.hobs[0], 0.7855, 1, 0, 0, 0)
+        world.wait(1)
+        state = tools.state()
+        self.assertEqual((state["on_hobs"], state["in_dishes"]), ([0], []))
+        self.assertIn("in no dish", tools.call("serve", steak=0, table=0))
+        self.assertEqual(tools.call("plate", steak=0), "done")
 
     def test_no_answer_tells_what_a_player_cannot_know(self):
         """Neither an order that nobody has taken nor where a thing lies. Two kitchens that differ only in these give the same answers."""
@@ -311,8 +367,11 @@ class Model(unittest.TestCase):
 
         tools, told = self.tools(), []
         level = self.world.level
-        for orders in (("medium", "medium"), ("well done", "well done")):
+        for orders, shift in ((("medium", "medium"), 0.0), (("well done", "well done"), 0.006)):
             tools = self.tools()
+            used = {"steak0", f"dish{self.world.clean_dish()}"}  # the robot goes there, so its own pose shows where they are
+            for name in set(self.world.things) - used:
+                self.world.d.qpos[self.world.m.joint(int(self.world.m.body(name).jntadr[0])).qposadr[0]] += shift
             self.world.level = replace(level, orders=(orders, orders))
             self.world.game.orders = [list(orders), list(orders)]
             self.world.game.waiting = [list(orders), list(orders)]
@@ -356,10 +415,10 @@ class Model(unittest.TestCase):
         import numpy as np
         from env import tools
 
-        calls = ["no json", "[]", '{"steak": 0}', '{"tool": ["cook"]}', '{"tool": "help"}', '{"tool": "wait", "seconds": 1e999}', '{"tool": "wait", "seconds": 0.2}']
+        calls = [b"no json", b"[]", b"[" * 200_000, b"\xff\xfe\xfa", b'{"steak": 0}', b'{"tool": ["cook"]}', b'{"tool": "help"}', b'{"tool": "wait", "seconds": 1e999}', b'{"tool": "wait", "seconds": 0.2}']
         with tempfile.TemporaryDirectory() as folder, mock.patch("env.world.RECORDINGS", Path(folder)), mock.patch("env.tools.RECORDINGS", Path(folder)), \
                 mock.patch.object(tools.Tools, "eye", lambda self: np.zeros((2, 2, 3), np.uint8)), redirect_stdout(io.StringIO()) as told:
-            with mock.patch("sys.stdin", io.StringIO("\n".join(calls))):
+            with mock.patch("sys.stdin", io.TextIOWrapper(io.BytesIO(b"\n".join(calls)))):
                 tools.main("0")
             self.assertEqual(len([json.loads(line) for line in told.getvalue().splitlines()]), len(calls) + 1)
             self.assertEqual(len(np.load(Path(folder) / "model-0.npz")["rows"]), 4)

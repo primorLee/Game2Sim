@@ -24,7 +24,7 @@ STEAK_Z, HANDLE_Z = 0.02, 0.042  # height of the fingers over what the steak or 
 DROP = 0.005  # the hand opens this much above the place
 TRIES = 3
 PILE = 0.15  # a steak up to this high over the floor of a dish belongs to it, so a pile of steaks is seen as one
-DOING = ("nothing", "take_order", "cook", "plate", "serve", "drive", "hand", "grip")
+DOING = ("nothing", "take_order", "cook", "plate", "serve", "drive", "hand", "grip", "take_back")
 RECORDINGS = Path(__file__).resolve().parents[1] / "recordings"
 
 
@@ -67,8 +67,8 @@ class World:
         self.on_hob = []
         self.rows, self._ticks, self.doing = [] if record else None, 0, "nothing"
         self._finger = self.m.joint("right_driver_joint").dofadr[0]
-        self._clean = sorted(range(len(self.level.dishes)), key=lambda i: abs(self.level.dishes[i][1] - sum(self.level.hobs) / self.hobs))
-        self.plated, self._seats = {}, [0] * self.tables  # plated: steak and its dish
+        self._dishes = sorted(range(len(self.level.dishes)), key=lambda i: abs(self.level.dishes[i][1] - sum(self.level.hobs) / self.hobs))
+        self._seats = [0] * self.tables
         paint(self.m, self._stages())
 
     @property
@@ -138,7 +138,7 @@ class World:
             name, up = f"dish{i}", d.xmat[self._body[f"dish{i}"]][[2, 5, 8]]
             stands = name in support and abs(at[name][2] - TOP) < 0.01 and up[2] > 0.99
             table = next((t for t, y in enumerate(level.tables) if stands and over(at[name][:2], (TABLE_X, y), (DEEP / 2, TABLE_LONG / 2))), None)
-            steaks = [s for s in range(len(level.steaks)) if lies_in(at[f"steak{s}"], at[name], up, DISH_R, PILE)]
+            steaks = self._lying_in(i)
             if len(steaks) == 1 and not lies_in(at[f"steak{steaks[0]}"], at[name], up, DISH_R, RIM + STEAK[2]):
                 steaks = []  # it lies on the rim
             if self._flight[name].lifted:  # whoever lifts a dish lifts what lies in it
@@ -176,45 +176,92 @@ class World:
             raise Stuck(f"the button of table {table} did not go in")
 
     def cook(self, steak):
-        """Takes a steak from the counter, or from its dish, and lays it on a free hob."""
+        """Takes a steak from the counter, or from its dish, and lays it on a free hob. A dish on a table comes back to the counter first."""
+        dish = self.plated.get(steak)
+        if dish is not None and self.place(f"dish{dish}")[0] < 0:
+            self.take_back(steak)
         with self._busy("cook"):
             used = {hob.steak for hob in self._hob} - {None}
-            free = next(i for i, hob in enumerate(self._hob) if hob.steak not in used)
+            free = next((i for i, hob in enumerate(self._hob) if hob.steak not in used), None)
+            if free is None:
+                raise Stuck("no hob is free")
             self._carry(steak, (WORK_X, self.level.hobs[free]), TOP + 2 * GRIDDLE[2])
             if steak not in self.on_hob:
                 raise Stuck(f"steak {steak} does not lie on the hob")
-            if steak in self.plated:
-                dish = self.plated.pop(steak)
-                self._clean.insert(0 if self.place(f"dish{dish}")[0] > 0 else len(self._clean), dish)  # one on a table is taken last
+            if dish is not None:
+                self._dishes.remove(dish)
+                self._dishes.insert(0, dish)
 
     def plate(self, steak):
         """Lays a steak into a clean dish."""
         with self._busy("plate"):
-            dish = self._clean[0]
+            dish = self.clean_dish()
+            if dish is None:
+                raise Stuck("no clean dish is on the counter")
             self._carry(steak, self.place(f"dish{dish}")[:2], TOP + FLOOR)
             if math.dist(self.place(f"steak{steak}")[:2], self.place(f"dish{dish}")[:2]) > 0.05:
                 raise Stuck(f"steak {steak} does not lie in the dish")
-            self.plated[steak] = self._clean.pop(0)
 
     def serve(self, steak, table):
         """Takes the dish of a steak by its handle and puts it down in front of a guest."""
         with self._busy("serve"):
-            name, robot = f"dish{self.plated[steak]}", self.robot
-            for _ in range(TRIES):
-                turned = self.d.xmat[self._body[name]].reshape(3, 3)
-                self._grab((self.place(name) + turned @ (-HANDLE, 0, 0))[:2], TOP + HANDLE_Z)
-                if self.place(name)[2] > TOP + 0.08:
-                    break
-            else:
-                raise Stuck(f"{name} could not be lifted")
-            self._tuck()
-            seat = self._seats[table] % GUESTS
+            dish = self.plated[steak]
+            seat = self.free_seat(table, dish)
+            if seat is None:
+                raise Stuck(f"no place is free at table {table}")
+            self._lift(dish)
             self._seats[table] += 1
-            at = (SEAT_X, self.level.tables[table] + (2 * seat - 1) * SEAT)
+            at = (SEAT_X, self._seat_y(table, seat))
             self._stand(*at, math.pi)
             self._hand(at, TOP + HANDLE_Z + DROP)
             self._release()
             self._tuck()
+
+    def take_back(self, steak):
+        """Carries the dish of a steak to the place on the counter where the dish stood at the start."""
+        with self._busy("take_back"):
+            dish = self.plated[steak]
+            x, y = self.level.dishes[dish]
+            self._lift(dish)
+            self._stand(x - HANDLE, y, 0.0)
+            self._hand((x - HANDLE, y), TOP + HANDLE_Z + DROP)
+            self._release()
+
+    @property
+    def plated(self):
+        """Each steak that lies in a dish, and this dish."""
+        return {s: i for i in range(len(self._dish)) for s in self._lying_in(i)}
+
+    def _lying_in(self, dish):
+        name = f"dish{dish}"
+        at, up = self.place(name), self.d.xmat[self._body[name]][[2, 5, 8]]
+        return [s for s in range(len(self.level.steaks)) if lies_in(self.place(f"steak{s}"), at, up, DISH_R, PILE)]
+
+    def clean_dish(self):
+        """The dish that plate() takes: an empty one on the counter, the last one that became empty first."""
+        return next((i for i in self._dishes if self.place(f"dish{i}")[0] > 0 and abs(self.place(f"dish{i}")[2] - TOP) < 0.01 and not self._lying_in(i)), None)
+
+    def free_seat(self, table, dish):
+        """The next guest of a table without another dish in front, or None."""
+        others = [self.place(f"dish{i}") for i in range(len(self._dish)) if i != dish]
+        for turn in range(GUESTS):
+            seat = (self._seats[table] + turn) % GUESTS
+            if not any(at[0] < 0 and at[2] > TOP - 0.05 and abs(at[1] - self._seat_y(table, seat)) < 2 * DISH_R for at in others):
+                return seat
+        return None
+
+    def _seat_y(self, table, seat):
+        return self.level.tables[table] + (2 * seat - 1) * SEAT
+
+    def _lift(self, dish):
+        """Takes a dish by its handle and draws it in."""
+        name = f"dish{dish}"
+        for _ in range(TRIES):
+            turned = self.d.xmat[self._body[name]].reshape(3, 3)
+            self._grab((self.place(name) + turned @ (-HANDLE, 0, 0))[:2], TOP + HANDLE_Z)
+            if self.place(name)[2] > TOP + 0.08:
+                return self._tuck()
+        raise Stuck(f"{name} could not be lifted")
 
     def _carry(self, steak, to, height):
         name = f"steak{steak}"

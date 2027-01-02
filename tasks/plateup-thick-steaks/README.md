@@ -79,7 +79,7 @@ cd tasks/plateup-thick-steaks
 python -m env.tools 5000
 ```
 
-This starts a round and reads one call per line, such as `{"tool": "take_order", "table": 0}`, `{"tool": "cook", "steak": 0}`, or `{"tool": "wait", "seconds": 5}`. After every call it answers with one line of JSON: what happened in words, the time, the score, what the game shows over each table, how far each steak is cooked, which steaks are on a hob, in a dish, or eaten, where the robot itself is, the new events, and the path of a picture from the camera of the robot. It does not tell an order that nobody has taken, where a thing lies, or why a skill failed. `{"tool": "help"}` lists the tools. With `drive`, `hand`, and `grip` a model can also move the robot itself. The skills `cook`, `plate`, and `serve` find the steaks and dishes by their exact positions.
+This starts a round and reads one call per line, such as `{"tool": "take_order", "table": 0}`, `{"tool": "cook", "steak": 0}`, or `{"tool": "wait", "seconds": 5}`. After every call it answers with one line of JSON: what happened in words, the time, the score, what the game shows over each table, how far each steak is cooked, which steaks are on a hob, in a dish, or eaten, where the robot itself is, the new events, and the path of a picture from the camera of the robot. It does not tell an order that nobody has taken or why a skill failed, and it gives no list of places. But a skill ends with the robot right in front of the thing it handled, so the pose of the robot, rounded to 1 cm, shows where that was. Neither the answers nor the help tell how long a steak cooks or that a table waits a shorter time after its first dish: say it to the model from [RULES.md](RULES.md), or let it find out, and report which. `{"tool": "help"}` lists the tools. With `drive`, `hand`, and `grip` a model can also move the robot itself. The skills `cook`, `plate`, `serve`, and `take_back` find the steaks and dishes by their exact positions.
 
 The clock runs only while a tool works, so time to think is not counted. Steaks count from 0 and start raw on the counter. The picture needs OpenGL. When the round or the input ends, the recording is in `recordings/model-5000.npz`, and `python tools/video.py model-5000 out.mp4` makes a video of it.
 
@@ -111,7 +111,7 @@ The trials of the table are not played yet. What the plans did on the seeds for 
 ## Work record
 
 - Human hours: not recorded
-- What an AI assistant did, and who verified it: an AI assistant wrote the code, the tests, and the texts, measured in the recordings, and played the trials. Other AI assistants reviewed the rules, the detectors, and the tests in two rounds, and the finished look and the videos in a third. No person has verified it yet
+- What an AI assistant did, and who verified it: an AI assistant wrote the code, the tests, and the texts, measured in the recordings, and played the trials. Other AI assistants reviewed the rules, the detectors, and the tests in two rounds, the finished look and the videos in two more, and the tools for a model in a fifth. No person has verified it yet
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed)
 - Help from the core team: none
 - Known limits: the right cooking order is the same on every seed. Seeds change the orders, the tables, and the places on the counter, and by the rules alone that gives 9 different rounds

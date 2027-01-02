@@ -19,9 +19,10 @@ LONGEST_WAIT_S = 600.0
 HELP = {
     "look": "does nothing but answer",
     "take_order": "table: goes to a table and presses its button. It works once the phase of the table is order",
-    "cook": "steak: takes a steak from the counter, or out of its dish, and lays it on a free hob",
+    "cook": "steak: takes a steak from the counter, or out of its dish, and lays it on a free hob. If the dish stands on a table, it first comes back to the counter",
     "plate": "steak: takes a steak from a hob or from the counter and lays it into a clean dish",
-    "serve": "steak, table: carries the dish with this steak to the next guest of a table. It also takes back a dish that no guest wanted",
+    "serve": "steak, table: carries the dish with this steak to the next guest of a table. It can also take a dish that no guest wanted to another guest",
+    "take_back": "steak: carries the dish with this steak from a table back to its place on the counter",
     "wait": f"seconds: stands still, {LONGEST_WAIT_S:.0f} at most",
     "drive": "x, y, yaw: the base goes to a pose, in meters and radians. It starts at 0, 0, 0 and looks along x to the counter. The tables are on the other side, at yaw 3.14. y leads to the left of a robot at yaw 0",
     "hand": "forward, height, lean: the fingertips go to a point in front of the middle of the base, in meters, leaning forward by so many degrees, 40 if not given. The counter and the tables are 0.75 high",
@@ -64,8 +65,8 @@ class Tools:
             "tables": [{**seen, "patience": round(seen["patience"], 3)} for seen in tables],
             "steaks": [world.done(steak) for steak in range(len(world.level.steaks))], "on_hobs": list(world.on_hob),
             "in_dishes": sorted(set(world.plated) - game.eaten), "eaten": sorted(game.eaten),
-            "base": [round(float(n), 3) for n in (x, y, yaw)],
-            "hand": [round(float((tip[0] - x) * math.cos(yaw) + (tip[1] - y) * math.sin(yaw)), 3), round(float(tip[2]), 3)],
+            "base": [round(float(n), 2) for n in (x, y, yaw)],
+            "hand": [round(float((tip[0] - x) * math.cos(yaw) + (tip[1] - y) * math.sin(yaw)), 2), round(float(tip[2]), 2)],
             "happened": happened,
         }
 
@@ -127,13 +128,22 @@ class Tools:
     def _plate(self, steak):
         if self._steak(steak) in self.world.plated:
             raise Refused(f"steak {steak} is in a dish already")
+        if self.world.clean_dish() is None:
+            raise Refused("no clean dish is on the counter")
         self._skill("plate", steak)
 
     def _serve(self, steak, table):
         one_of(table, self.world.tables, "table")
         if self._steak(steak) not in self.world.plated:
             raise Refused(f"steak {steak} is in no dish")
+        if self.world.free_seat(table, self.world.plated[steak]) is None:
+            raise Refused(f"a dish stands in front of each guest of table {table}")
         self._skill("serve", steak, table)
+
+    def _take_back(self, steak):
+        if self._steak(steak) not in self.world.plated:
+            raise Refused(f"steak {steak} is in no dish")
+        self._skill("take_back", steak)
 
     def _wait(self, seconds):
         self.world.wait(min(number(seconds), LONGEST_WAIT_S))
@@ -190,13 +200,13 @@ def main(seed):
 
     try:
         answer("two tables of two guests sit down")
-        for line in sys.stdin:
+        for line in sys.stdin.buffer:  # bytes, so that a broken character is a bad call and not the end
             if not line.strip():
                 continue
             try:
                 call = json.loads(line)
                 tool = call.pop("tool")
-            except (ValueError, KeyError, AttributeError, TypeError):
+            except (ValueError, KeyError, AttributeError, TypeError, RecursionError):
                 answer('a call looks like {"tool": "cook", "steak": 0}')
                 continue
             if tool == "help":
