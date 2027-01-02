@@ -586,9 +586,13 @@ class Run:
                 station,
                 0.93 if sign > 0 and self.current_pose == "signal" else 1.78 if sign > 0 else 2.18,
             )
-            self.look(station, 0.63, lift=0.849)
-            self.look((0.305 if sign > 0 else -0.352, station[1], -0.80), 1.16, lift=0.849)
-            self.look((0.305 if sign > 0 else -0.352, station[1], -0.80), 0.72, lift=0.92)
+            # Returning across the bench brings the opposite finger housing
+            # into play. Raise its strike 3 mm and allow a longer follow-through.
+            strike = 0.849 if sign > 0 else 0.852
+            follow = (0.305 if sign > 0 else -0.410, station[1], -0.80)
+            self.look(station, 0.63, lift=strike)
+            self.look(follow, 1.16, lift=strike)
+            self.look(follow, 0.72, lift=0.92)
         else:
             if self.current_pose in ("lamp", "radio"):
                 self.move("B", (0.333, 0.02, 0.27), 0.65)
