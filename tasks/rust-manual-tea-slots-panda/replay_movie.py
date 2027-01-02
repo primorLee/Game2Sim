@@ -7,12 +7,11 @@ from functools import lru_cache
 from pathlib import Path
 
 import mujoco as mj
-from PIL import Image, ImageDraw, ImageFont
-
 from env.arm import NAME
 from env.layout import RECIPE, layout
 from env.rules import NUMBERS
 from env.scene import build
+from PIL import Image, ImageDraw, ImageFont
 from replay_view import reader
 
 

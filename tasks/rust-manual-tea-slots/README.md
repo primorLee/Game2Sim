@@ -4,10 +4,10 @@
 
 The ARX R5a must prepare one Basic Ore Tea or Basic Wood Tea. It opens the tray, turns the selector, loads four of six portions and presses MIX. Having the right quantities only works if the colours occupy the right positions. The pickup sequence itself is free.
 
-- Videos: [Complete win](https://raw.githubusercontent.com/zijianzhang30/Game2Sim/d7659600fb415b295f71630dc04419b5762a02bd/r5/win.mp4) · [Wrong order](https://raw.githubusercontent.com/zijianzhang30/Game2Sim/d7659600fb415b295f71630dc04419b5762a02bd/r5/lose.mp4) · [Both on seed 400](https://github.com/zijianzhang30/Game2Sim/tree/d7659600fb415b295f71630dc04419b5762a02bd/r5)
-- [19 recordings](https://github.com/zijianzhang30/Game2Sim/tree/d7659600fb415b295f71630dc04419b5762a02bd/r5/recordings) · [Wrist image](https://raw.githubusercontent.com/zijianzhang30/Game2Sim/d7659600fb415b295f71630dc04419b5762a02bd/r5/wrist.png) · [Proposal #99](https://github.com/primorLee/Game2Sim/issues/99) · [Rules](RULES.md) · [Assets](ASSETS.md) · [Measurements](NOTES.md)
+- Videos: [Complete win](https://raw.githubusercontent.com/zijianzhang30/Game2Sim/7dca95c1b54ced12f2f0cbc6593eed2d4e2e97c6/r5/win.mp4) · [Wrong order](https://raw.githubusercontent.com/zijianzhang30/Game2Sim/7dca95c1b54ced12f2f0cbc6593eed2d4e2e97c6/r5/lose.mp4) · [Both on seed 400](https://github.com/zijianzhang30/Game2Sim/tree/7dca95c1b54ced12f2f0cbc6593eed2d4e2e97c6/r5)
+- [19 recordings](https://github.com/zijianzhang30/Game2Sim/tree/7dca95c1b54ced12f2f0cbc6593eed2d4e2e97c6/r5/recordings) · [Wrist image](https://raw.githubusercontent.com/zijianzhang30/Game2Sim/7dca95c1b54ced12f2f0cbc6593eed2d4e2e97c6/r5/wrist.png) · [Proposal #99](https://github.com/primorLee/Game2Sim/issues/99) · [Rules](RULES.md) · [Assets](ASSETS.md) · [Measurements](NOTES.md)
 
-![ARX R5a at the manual mixing station](https://raw.githubusercontent.com/zijianzhang30/Game2Sim/d7659600fb415b295f71630dc04419b5762a02bd/r5/main.png)
+![ARX R5a at the manual mixing station](https://raw.githubusercontent.com/zijianzhang30/Game2Sim/7dca95c1b54ced12f2f0cbc6593eed2d4e2e97c6/r5/main.png)
 
 **Understanding mechanisms.** Every win has five scored sub-goals, one per distinct correctly seated portion plus a finished batch. A removed cup loses its credit. The three kinds of action beyond grasp and place are sliding open a cover, turning a recipe selector and pressing a switch. Each requires physical contact and measured joint travel.
 
@@ -17,7 +17,7 @@ In the [example win](results/traces/win-400-0.jsonl), the cover clears at 4.8 s 
 
 Python 3.12 with CPU MuJoCo 3.8.0, NumPy 2.3.1 and Pillow 12.2.0. The three versions use identical fixture geometry, seeds, physical interlocks, scoring and clock. Each runs one fixed arm with a parallel gripper. [LLM4Robot-Bench](ASSETS.md) supplies the shared lift and release diagnostics and the R5a profile. The [arm adapter](env/arm.py) supplies the model, wrist camera, control limits and inverse kinematics. Scored runs need no graphics, game installation, private data or learned policy.
 
-Six free rigid cups with fixed berry portions can slip, tilt and lose support. The cover, lever and switch are articulated. The tank and tray stay fixed. Trim, hoses, labels and background props are visual. The native renderer draws both policy views and films. The overlay adds the order, positions, time, plan, seed, speed, points and batch count. Mixing is a five-second processing interval with no liquid simulation.
+Six sealed 45 g tins with colour-coded lids can slip, tilt and lose support. Each represents one portion of the indicated ingredient. The cover, lever and switch are articulated. The tank and tray stay fixed. The worktop, guide hardware, metal pipes, room and fitted jars have collision shapes. Flat printing uses the surface underneath. The native renderer draws both policy views and films. The overlay adds the order, positions, time, plan, seed, speed, points and batch count. Mixing is a five-second processing interval with no liquid simulation.
 
 ## Run it
 
@@ -48,7 +48,7 @@ Define `def my_plan(tools):` in [policies/plans.py](policies/plans.py), call the
 | `open_lid()`, `select(product)` | Slide the cover or turn the selector to `"ore"` or `"wood"`. Either action can fail or be reversed through contact. |
 | `press()`, `wait(seconds)` | Approach, close and push the fixed switch, or hold position for 0.01–180 s. Inspect the next observation to see the outcome. |
 
-An OpenGL context is needed for pictures. With one available, try `python "$S/run_trials.py" . --try rgb --seeds 0-1` and `R5_RENDER_TESTS=1 python -m unittest discover -s tests -t .`. The RGB example estimates cup centres from a single calibrated overhead image. Control runs at 100 Hz, physics at 500 Hz. Cubic references limit commanded motion to 0.49 rad/s and 0.029 m/s per jaw. The clock pauses for computation between tools.
+An OpenGL context is needed for pictures. With one available, try `python "$S/run_trials.py" . --try rgb --seeds 0-1` and `R5_RENDER_TESTS=1 python -m unittest discover -s tests -t .`. The RGB example estimates tin centres from a single calibrated overhead image. Control runs at 100 Hz, physics at 500 Hz. Cubic references limit commanded motion to 0.49 rad/s and 0.029 m/s per jaw. The clock pauses for computation between tools.
 
 ## Results
 
@@ -61,8 +61,10 @@ An OpenGL context is needed for pictures. With one available, try `python "$S/ru
 | Shortcut | `shortcut` | 0/16 | 0 | 68.29 | 0 | 40 |
 <!-- /results -->
 
-The four evaluation plans read simulation state. The simulation clock pauses during policy computation. A bad first press ends a trial. Source output is 0 or 1, separate from benchmark progress of 0–100. Seeds 0–399 are development, 400–415 are evaluation and 1000–9999 are reserved for training. No training, real hardware or live game evaluation was used.
+The four evaluation plans read simulation state. The simulation clock pauses during policy computation. A bad first press ends a trial. Source output is 0 or 1, separate from benchmark progress of 0–100. Seeds 0–399 are development, 400–415 are the fixed regression set and 1000–9999 are reserved for training. We kept all evaluation seeds through the revision, so the revised runs are not a fresh holdout. No training, real hardware or live game evaluation was used.
+
+See the [seven-item audit](../rust-manual-tea-slots/results/self-check.md) and [independent player scripts](../rust-manual-tea-slots/results/models/README.md). Each player solved seed 400 on all three arms using the supplied positions and initial camera images. This single layout does not measure generalization.
 
 ## Work record
 
-[@zijianzhang30](https://github.com/zijianzhang30) chose the task, requested the Bench integration and selected Franka and AgileX for the extension. OpenAI Codex (GPT-6) assisted with research, implementation, simulation, tests, media and documentation. [NOTES.md](NOTES.md) records verification, failures and open questions. The contributor is responsible for human review.
+[@zijianzhang30](https://github.com/zijianzhang30) chose the task, requested the Bench integration and selected Franka and AgileX for the extension. OpenAI Codex (GPT-6) assisted with research, implementation, simulation, tests, media and documentation. [NOTES.md](NOTES.md) records verification, failures and open questions. Zijian Zhang reviewed all eight films and 24 stills and reported no problems. GPT-6.3 Astra and GPT-6.2 Astra each wrote a player script from a blind brief.

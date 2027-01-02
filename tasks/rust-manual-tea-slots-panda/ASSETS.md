@@ -15,11 +15,11 @@ The dependency versions in [requirements.txt](env/requirements.txt) cover CPU si
 
 ## Versioned evidence
 
-The fixed [evidence tree](https://github.com/zijianzhang30/Game2Sim/tree/d7659600fb415b295f71630dc04419b5762a02bd) lives on an independent branch in the contributor's fork. Use a fresh destination from this task folder.
+The fixed [evidence tree](https://github.com/zijianzhang30/Game2Sim/tree/7dca95c1b54ced12f2f0cbc6593eed2d4e2e97c6) lives on an independent branch in the contributor's fork. Use a fresh destination from this task folder.
 
 ```sh
 git init -q downloads/evidence
-git -C downloads/evidence fetch --depth=1 https://github.com/zijianzhang30/Game2Sim.git d7659600fb415b295f71630dc04419b5762a02bd
+git -C downloads/evidence fetch --depth=1 https://github.com/zijianzhang30/Game2Sim.git 7dca95c1b54ced12f2f0cbc6593eed2d4e2e97c6
 git -C downloads/evidence checkout --detach FETCH_HEAD
 (cd downloads/evidence && shasum -a 256 -c SHA256SUMS)
 python verify_logs.py downloads/evidence/panda/recordings

@@ -1,0 +1,18 @@
+r5
+env/agent.py:34:        state.qpos[:] = robot.d.qpos
+env/arm.py:64:            body.set("gravcomp", "1")
+env/physics.py:24:        self.d.qpos[:N] = ik(0.28, -0.238, UP)
+env/physics.py:25:        self.d.qpos[N : N + 2] = OPEN
+
+panda
+env/agent.py:34:        state.qpos[:] = robot.d.qpos
+env/arm.py:40:            body.set("gravcomp", "1")
+env/arm.py:103:        d.qpos[:7] = q
+env/physics.py:24:        self.d.qpos[:N] = ik(0.28, -0.238, UP)
+env/physics.py:25:        self.d.qpos[N : N + 2] = OPEN
+
+piper
+env/agent.py:34:        state.qpos[:] = robot.d.qpos
+env/arm.py:106:        d.qpos[:N] = q
+env/physics.py:24:        self.d.qpos[:N] = ik(0.28, -0.238, UP)
+env/physics.py:25:        self.d.qpos[N : N + 2] = OPEN
