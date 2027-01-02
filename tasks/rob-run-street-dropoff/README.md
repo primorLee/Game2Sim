@@ -55,7 +55,7 @@ The same commands work for `tasks/rob-run-street-dropoff-ur5e` and `tasks/rob-ru
 |---|---|---|---|---|---|---|
 | Winning plan | `win` | 16/16 | 0 | 381.26 | 5 |  |
 | Losing plan | `lose` | 0/16 | 0 | 33.27 | 0 |  |
-| Losing plan, tested rule off | `lose` | 16/16 | 0 | 380.28 | 5 |  |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 380.19 | 5 |  |
 | Shortcut | `shortcut` | 0/16 | 16 | 1200 | 0 |  |
 <!-- /results -->
 
