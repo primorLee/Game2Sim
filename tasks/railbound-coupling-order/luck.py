@@ -10,7 +10,7 @@ env/habits.py says what a habit is. We picked the habits that no board may give 
 import sys
 
 from env import layout as lay
-from env.habits import FEATURES, FIRST, SECOND, WEIGHED, least, look, most, value
+from env.habits import FEATURES, FIRST, SECOND, WEIGHED, least, look, measures, most, value
 from env.track import spacing
 
 NAMED = {
@@ -52,11 +52,26 @@ def chances(rows, right):
     return out
 
 
+PART = {  # a part of the rule, or a rule that sounds like it. `low` holds the fewest pieces, and the shortest way of each car on this board
+    "any layout that connects all cars": lambda row, low: True,
+    "any of those in which no cars run into each other": lambda row, low: spacing(row[1:4]) >= lay.CAR_LONG,
+    "any in which car 1 arrives first": lambda row, low: row[1] < min(row[2:4]),
+    "any in which car 3 arrives last": lambda row, low: row[3] > max(row[1:3]),
+    "any but the ones with the fewest pieces": lambda row, low: row[0] > low[0],
+    "any with one piece more than the fewest": lambda row, low: row[0] == low[0] + 1,
+    "any with two pieces more than the fewest": lambda row, low: row[0] == low[0] + 2,
+    "any in which at least one car makes a detour": lambda row, low: any(a > b + 1e-4 for a, b in zip(row[1:4], low[1:])),
+    "any in which car 1 makes no detour, and another car does": lambda row, low: row[1] < low[1] + 1e-4 and any(a > b + 1e-4 for a, b in zip(row[2:4], low[2:])),
+    "any in which car 3 makes a detour": lambda row, low: row[3] > low[3] + 1e-4,
+}
+
+
 def given(boards, fits):
-    """The share of right layouts among those that fit a part of the rule, as a mean over the boards."""
+    """The share of right layouts among those that fit, as a mean over the boards."""
     out = []
     for rows, right in boards:
-        able = [r for row, r in zip(rows, right) if fits(*row[1:4])]
+        low = [min(column) for column in list(zip(*rows))[:4]]
+        able = [r for row, r in zip(rows, right) if fits(row, low)]
         out.append(sum(able) / len(able) if able else 0.0)
     return sum(out) / len(out)
 
@@ -77,11 +92,12 @@ def count(seeds):
     habits = [(a, b) for a in FIRST for b in SECOND]
     mean = lambda some: [sum(column) / len(some) for column in zip(*some)]
     every, half = mean(table), len(table) // 2
-    best = lambda values: max(range(len(values)), key=values.__getitem__)
+    kinds = {"blind": [k for k, habit in enumerate(habits) if not measures(habit)], "measuring": [k for k, habit in enumerate(habits) if measures(habit)]}
     one, two = mean(table[:half]), mean(table[half:])
-    return {"boards": len(boards), "layouts": [len(rows) for rows, _ in boards], "random": given(boards, lambda *w: True), "no crash": given(boards, lambda *w: spacing(w) >= lay.CAR_LONG),
-            "car 1 first": given(boards, lambda a, b, c: a < b and a < c), "car 3 last": given(boards, lambda a, b, c: c > a and c > b), "habits": habits, "every": every, "best": best(every),
-            "halves": [(habits[best(x)], x[best(x)], y[best(x)]) for x, y in ((one, two), (two, one))], "named": {name: every[habits.index(habit)] for name, habit in NAMED.items()}}
+    return {"boards": len(boards), "layouts": [len(rows) for rows, _ in boards], "part": {name: given(boards, fits) for name, fits in PART.items()}, "habits": habits, "every": every,
+            "best": {kind: max(every[k] for k in some) for kind, some in kinds.items()}, "kinds": kinds,
+            "halves": {kind: [(habits[k], here[k], there[k]) for here, there in ((one, two), (two, one)) for k in [max(some, key=here.__getitem__)]] for kind, some in kinds.items()},
+            "named": {name: every[habits.index(habit)] for name, habit in NAMED.items()}}
 
 
 def main():
@@ -89,18 +105,15 @@ def main():
     got = count(range(first, last))
     per = lambda x: f"{100 * x:5.1f} %"
     print(f"{got['boards']} boards, {min(got['layouts'])} to {max(got['layouts'])} layouts each, {sum(got['layouts']) / got['boards']:.0f} on average. Chance to win:")
-    print(per(got["random"]), " any layout that connects all cars")
-    print(per(got["no crash"]), " any of those in which no cars run into each other")
-    print(per(got["car 1 first"]), " any in which car 1 arrives first")
-    print(per(got["car 3 last"]), " any in which car 3 arrives last")
-    for name, share in got["named"].items():
+    for name, share in [*got["part"].items(), *got["named"].items()]:
         print(per(share), "", name)
-    order = sorted(range(len(got["every"])), key=lambda i: -got["every"][i])
-    print(f"the best of {len(order)} habits ({len(FEATURES)} features, {len(WEIGHED)} sums of ways):")
-    for i in order[:5]:
-        print(per(got["every"][i]), "", told(got["habits"][i]))
-    for habit, here, there in got["halves"]:
-        print(f"{per(there)}  on the other half of the boards, for the best habit of one half ({100 * here:.1f} % there): {told(habit)}")
+    print(f"All {len(got['habits'])} habits ({len(FEATURES)} features, {len(WEIGHED)} sums of ways):")
+    for kind, some in got["kinds"].items():
+        print(f"the best of {len(some)} {kind} habits:")
+        for i in sorted(some, key=lambda i: -got["every"][i])[:4]:
+            print(per(got["every"][i]), "", told(got["habits"][i]))
+        for habit, here, there in got["halves"][kind]:
+            print(f"{per(there)}  on the other half of the boards, for the best one of one half ({100 * here:.1f} % there): {told(habit)}")
 
 
 if __name__ == "__main__":

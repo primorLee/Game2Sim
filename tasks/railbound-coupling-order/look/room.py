@@ -336,7 +336,8 @@ def station_shapes(shapes, plan, dice):
         u, v = dice.uniform(scene.BOARD[0] + 0.02, scene.BOARD[1] - 0.02), dice.uniform(scene.BOARD[2] + 0.02, edge - 0.07)
         near_lever = abs(u - lay.LEVER[0]) < 0.075 and v > lay.LEVER[1] - 0.12
         if abs(u - x) > 0.052 and not (abs(u - hx) < 0.050 and abs(v - hy) < 0.080) and not (abs(u - px) < 0.03 and abs(v - py) < 0.13) and not near_lever:
-            tree(shapes, u, v, lay.BED + 0.001, dice.uniform(0.030, 0.055) if u < x else dice.uniform(0.018, 0.030), dice)  # low ones in front of the train
+            high = dice.uniform(0.030, 0.055) if u < x else dice.uniform(0.018, 0.030)  # low ones in front of the train
+            tree(shapes, u, v, lay.BED + 0.001, min(high, 0.038) if v > edge - 0.17 else high, dice)  # and beside the cells, where the hand works
     return hx - side * (a + 0.0012), hy, z + 0.0325, side
 
 

@@ -7,13 +7,13 @@ and the rows run away from it. A puzzle is drawn until it passes every test in `
 import json
 import math
 import random
-from itertools import count, permutations
+from itertools import count
 from pathlib import Path
 
 from env.habits import look, loses
 from env.track import CELLS, COLUMNS, PIECES, ROWS, TooMany, after, as_layout, count_of, far_from, order_of, search, spacing, ways
 
-VERSION = 2
+VERSION = 3
 DRAWS = Path(__file__).resolve().parent / "draws.json"
 PITCH = 0.080  # from cell to cell
 TILE = (0.038, 0.038, 0.004)  # half sizes of a piece of track
@@ -36,6 +36,9 @@ TRAY = [(0.193 + 0.092 * i, 0.262 + 0.092 * j) for i in range(4) for j in range(
 LEVER = (0.235, -0.330)  # the axis of the lever
 CARS, MOST = 3, 12  # MOST is the largest number of pieces that may lie on the board when the cars start
 STOCKS = [(s, len(TRAY) - s - l - r, l, r) for s in range(3, 10) for l in (1, 2) for r in (1, 2)]  # straight, curve, left, right
+MASK = 2**64 - 1
+WRONG = {(0, 2, 1): 1, (1, 0, 2): 1, (1, 2, 0): 1, (2, 0, 1): 1}  # how often the smallest track brings the cars in each wrong order, of 4 seeds. For 3, 2, 1 hardly any board passes the tests
+ORDERS = 2**32  # a number that no draw of a puzzle reaches, for the dice that share out WRONG
 LUCK = 0.08  # the largest share of right layouts among all that connect every car
 
 
@@ -67,9 +70,9 @@ def few(rows):
     return len(rows) >= 20 and 0 < lucky(rows) <= LUCK
 
 
-def hard(rows, seen):
-    """Whether no fixed habit in the list of env/habits.py can win. `seen` holds what look() gives for each layout."""
-    return loses(seen, {i for i, row in enumerate(rows) if right_order(row[1:], CAR_LONG)})
+def hard(rows, seen, wrong):
+    """Whether no fixed habit can win that env/habits.py lists for boards with this wrong order. `seen` holds what look() gives for each layout."""
+    return loses(seen, {i for i, row in enumerate(rows) if right_order(row[1:], CAR_LONG)}, wrong)
 
 
 def honest(rows):
@@ -81,12 +84,43 @@ def honest(rows):
     return len(orders) == 1 and min(map(spacing, short)) >= GAP and tuple(range(CARS)) not in orders and bool(right) and min(right) >= max(fewest + 2, 9)
 
 
-def draw(rng):
-    """One puzzle, or None if the draw is no good. About one draw in ten thousand is good, and each takes a fraction of a millisecond."""
-    exit_row = rng.randrange(ROWS)
+class Dice:
+    """Random numbers that come out the same in every version of Python, and in fast_draw.c (splitmix64)."""
+
+    def __init__(self, seed, number):
+        self.state = self.mix(self.mix(VERSION * 1000003 + seed) + number & MASK)
+
+    @staticmethod
+    def mix(z):
+        z = (z ^ z >> 30) * 0xBF58476D1CE4E5B9 & MASK
+        z = (z ^ z >> 27) * 0x94D049BB133111EB & MASK
+        return z ^ z >> 31
+
+    def below(self, n):
+        self.state = self.state + 0x9E3779B97F4A7C15 & MASK
+        return self.mix(self.state) % n
+
+    def mixed(self, things, many=None):
+        """`many` of these things, in a random order."""
+        things = list(things)
+        for i in range(len(things) if many is None else many):
+            j = i + self.below(len(things) - i)
+            things[i], things[j] = things[j], things[i]
+        return things[:many]
+
+
+def wrong_order(seed):
+    """The order in which the smallest track brings the cars, as indices. Four seeds in a row share out WRONG in a mixed order."""
+    line = [order for order, many in WRONG.items() for _ in range(many)]
+    return Dice(seed // len(line), ORDERS).mixed(line)[seed % len(line)]
+
+
+def draw(dice, wrong):
+    """One puzzle whose smallest track brings the cars in the order `wrong`, or None if the draw is no good."""
+    exit_row = dice.below(ROWS)
     cells = [cell for cell in CELLS if cell != (COLUMNS - 1, exit_row)]
-    taken = rng.sample(cells, CARS + rng.choice((1, 1, 2)))
-    places, rocks = [(c, r, rng.randrange(4)) for c, r in taken[:CARS]], sorted(taken[CARS:])
+    taken = dice.mixed(cells, CARS + (2 if dice.below(3) == 2 else 1))
+    places, rocks = [(c, r, dice.below(4)) for c, r in taken[:CARS]], sorted(taken[CARS:])
     first = [after(p[:2], p[2]) for p in places]
     if len({*first, *taken}) < CARS + len(taken):  # two cars start into the same cell, or one into something
         return None
@@ -100,28 +134,26 @@ def draw(rng):
     if len(every) < 20:
         return None
     counts = [count_of(flow) for _, _, flow in every]
-    for numbers in permutations(range(CARS)):  # numbers[k] is the place of car k + 1
-        ways_of, starts = [tuple(far[i] for i in numbers) for _, far, _ in every], [places[i] for i in numbers]
-        rows, seen = [(n, *far) for (n, _, _), far in zip(every, ways_of)], {}
-        if not honest(rows):
+    for stock in dice.mixed(STOCKS):  # the tray takes layouts away
+        able = [i for i, count in enumerate(counts) if all(a <= b for a, b in zip(count, stock))]
+        if len(able) < 20:
             continue
-        for stock in rng.sample(STOCKS, len(STOCKS)):  # the tray takes layouts away
-            able = [i for i, count in enumerate(counts) if all(a <= b for a, b in zip(count, stock))]
-            mine = [rows[i] for i in able]
-            if not few(mine) or not honest(mine):
-                continue
-            for i in able:
-                if i not in seen:
-                    seen[i] = look(every[i][2], ways_of[i], every[i][0], starts, exit_row)
-            if hard(mine, [seen[i] for i in able]):
-                return {"exit_row": exit_row, "starts": starts, "rocks": rocks, "stock": dict(zip(PIECES, stock)), "right": round(lucky(mine) * len(mine)), "connected": len(mine)}
+        arrive = order_of(min(every[i][:2] for i in able)[1])  # the places of the cars, as the smallest track empties them
+        numbers = [arrive[wrong.index(k)] for k in range(CARS)]  # numbers[k] is the place of car k + 1
+        mine = [(every[i][0], *(every[i][1][place] for place in numbers)) for i in able]
+        if not few(mine) or not honest(mine):
+            continue
+        starts = [places[place] for place in numbers]
+        if hard(mine, [look(every[i][2], row[1:], row[0], starts, exit_row) for i, row in zip(able, mine)], wrong):
+            return {"exit_row": exit_row, "starts": starts, "rocks": rocks, "stock": dict(zip(PIECES, stock)), "right": round(lucky(mine) * len(mine)), "connected": len(mine)}
     return None
 
 
 def first_good(seed, begin=0):
     """The number of the first draw of this seed that is good, and its puzzle."""
+    wrong = wrong_order(seed)
     for number in count(begin):
-        puzzle = draw(random.Random(f"railbound-coupling-order {VERSION} {seed} {number}"))
+        puzzle = draw(Dice(seed, number), wrong)
         if puzzle:
             return number, puzzle
 
@@ -165,7 +197,7 @@ def faults(plan):
         out.append("the shortest track is not clearly wrong, or there is no longer one that is right")
     if not few(rows):
         out.append("luck goes too far")
-    if not hard(rows, [look(flow, far, n, plan["starts"], plan["exit_row"]) for n, far, flow in found]):
+    if not hard(rows, [look(flow, far, n, plan["starts"], plan["exit_row"]) for n, far, flow in found], order_of(min(rows)[1:])):
         out.append("a fixed habit wins that should lose")
     for in_order in (True, False):
         layout = solve(plan, in_order)

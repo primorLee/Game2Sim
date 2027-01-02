@@ -14,7 +14,8 @@ def after(*events, off=()):
 
 
 def coupled(*cars):
-    return [("coupled", {"car": car}) for car in cars]
+    """These cars arrive, one after the other, and then the train stands still."""
+    return [*(("coupled", {"car": car}) for car in cars), ("train_at_rest", {})]
 
 
 GO = ("dispatched", {})
@@ -36,11 +37,23 @@ class Rules(unittest.TestCase):
     def test_the_first_wrong_car_ends_the_round(self):
         game = after(GO, *coupled(1, 3, 2))
         self.assertEqual(game.events[-1]["wanted"], 2)
-        self.assertEqual(game.benchmark(), 33.3)
+        self.assertEqual(game.benchmark(), 25.0)  # the start, and car 1
         before = len(game.events)
         game.happen("coupled", car=2)
         game.tick(1.0)
         self.assertEqual(len(game.events), before)
+
+    def test_eight_sub_goals_make_100_points(self):
+        links = [("car_linked", {"car": car}) for car in (2, 1, 3)]
+        game = after(*links, links[0], GO, *coupled(1, 2, 3))  # a link counts once
+        self.assertEqual([e["sub_goals"] for e in game.events], list(range(1, 9)))
+        self.assertEqual((game.benchmark(), game.score()), (100.0, 1))
+        self.assertEqual(after(*links, GO, *coupled(2, 1, 3)).benchmark(), 50.0)
+
+    def test_a_train_is_complete_only_when_it_stands(self):
+        game = after(GO, *coupled(1, 2, 3)[:-1])
+        self.assertFalse(game.over or game.completed)
+        self.assertFalse(after(GO, *coupled(1, 2)).over)
 
     def test_no_more_than_twelve_pieces(self):
         most = NUMBERS["pieces"][1]

@@ -117,6 +117,15 @@ class Robot:
             yield
         return bool(true())
 
+    def still(self, name):
+        """Waits for SETTLE, and then until the thing in the hand stands still, for 2 s at most. Close to its own foot, the arm needs longer to catch up."""
+        now = self.world.pose_of(name)
+        for k in range(round(2.0 / CONTROL_S)):
+            last, now = now, self.world.pose_of(name)
+            if k >= round(SETTLE / CONTROL_S) and math.dist(last[:3], now[:3]) < 2e-4:  # slower than 1 cm/s
+                return
+            yield
+
     def move(self, x, y, z, turn=None, fast=FAST):
         """Moves the fingertips in a straight line, and starts and stops gently."""
         begin, goal, first = self.place.copy(), np.array([x, y, z]), self.turn
@@ -155,12 +164,12 @@ class Robot:
         yield from self.over(x, y, turn)
         self.doing = "inserting"
         yield from self.move(x, y, z + 0.012, fast=0.30)
-        yield from self.wait(SETTLE)
+        yield from self.still(name)
         ax, ay, _, angle = self.world.pose_of(name)
         twist = (goal[2] - angle + math.pi) % (2 * math.pi) - math.pi
         x, y, turn = x + goal[0] - ax, y + goal[1] - ay, turn + twist
         yield from self.move(x, y, z + 0.0095, turn, fast=SLOW)
-        yield from self.wait(SETTLE)
+        yield from self.still(name)
         yield from self.move(x, y, z + 0.0005, fast=SLOW)
         self.fingers = opening(wide)
         yield from self.wait(0.20)

@@ -28,7 +28,7 @@ class Game:
         self._ms = 0
         self.seconds = 0.0
         self.over = self.completed = self.timed_out = self.running = False
-        self.events, self.train, self.laid = [], [], set()
+        self.events, self.train, self.laid, self.linked = [], [], set(), set()
 
     def on(self, rule):
         return rule not in self.off
@@ -38,16 +38,20 @@ class Game:
         return int(self.completed)
 
     def benchmark(self):
-        """The share of the cars that stand behind the engine where they belong. Our own addition."""
+        """100 points in equal parts for the sub-goals. Our own addition."""
+        return 100.0 * self.sub_goals() / (2 * self.number["cars"] + 2)
+
+    def sub_goals(self):
+        """Each car that the track has linked to the engine, the start, each car that stands behind the engine where it belongs, and the train at rest."""
         right = 0
         for k, car in enumerate(self.train, 1):
-            if car != k:
+            if car != k and self.on("coupling_order"):
                 break
             right += 1
-        return round(100.0 * right / self.number["cars"], 1)
+        return len(self.linked) + self.running + right + self.completed
 
     def tell(self, event, **facts):
-        self.events.append({"t": round(self.seconds, 3), "event": event, **facts, "score": self.score()})
+        self.events.append({"t": round(self.seconds, 3), "event": event, **facts, "sub_goals": self.sub_goals(), "score": self.score()})
 
     def end(self, event, **facts):
         self.over = True
@@ -63,6 +67,10 @@ class Game:
         elif event == "piece_lifted":
             self.laid.discard(tuple(facts["cell"]))
             self.tell(event, **facts)
+        elif event == "car_linked":
+            if facts["car"] not in self.linked:  # a link counts once, also if somebody takes a piece away and lays it again
+                self.linked.add(facts["car"])
+                self.tell(event, **facts)
         elif event == "dispatched":
             if not self.running:
                 self.running = True
@@ -71,6 +79,10 @@ class Game:
                     self.end("too_many_pieces", pieces=len(self.laid), allowed=self.number["pieces"])
         elif event == "coupled":
             self.couple(facts["car"])
+        elif event == "train_at_rest":
+            if len(self.train) == self.number["cars"]:
+                self.completed = True
+                self.end("train_complete", train=list(self.train))
         elif event in ("cars_collided", "car_derailed", "car_stranded", "loose_piece"):
             self.end(event, **facts)
         elif event in ("car_touched", "car_pushed", "track_touched_while_running"):
@@ -88,9 +100,6 @@ class Game:
             self.end("wrong_coupling_order", car=car, wanted=wanted, reason=f"car {car} reached the engine where car {wanted} belongs")
             return
         self.tell("coupled", car=car, place=wanted)
-        if len(self.train) == self.number["cars"]:
-            self.completed = True
-            self.end("train_complete", train=list(self.train))
 
     def tick(self, dt):
         if self.over:

@@ -4,8 +4,10 @@ A habit sees every layout that connects all cars with the pieces in the tray. It
 and among these the ones that have the least (or the most) of something else. If several are left, it takes any of them, and its chance is the
 share of right layouts among those. FEATURES says what it can look at, and FIRST and SECOND list all habits that we tried, some 8000.
 
-At first the best habit won 8 puzzles of 10: "car 1 as far ahead of car 3 as it gets". So env/layout.py draws only puzzles on which the habits in
-DROPPED have no chance. We found them one after the other: the habit that won most often was added, and the count was made again.
+There are two kinds. Some habits measure at least one way, and so do a part of what the winning plan does. The others are blind: they count pieces, curves,
+or cells. env/layout.py draws only puzzles on which the habits in DROPPED have no chance. There is one list for each wrong order of the smallest track, because
+one list for all left boards that looked alike. We found the habits one after the other: the best one was added, and the count was made again on new puzzles.
+On seeds 300 to 499, the best of all habits still wins 16 %. luck.py counts it.
 """
 
 from itertools import product
@@ -50,33 +52,58 @@ def most(name):
     return name, -1
 
 
+LENGTHS = {"way of car 1", "way of car 2", "way of car 3", "longest way minus shortest", "all ways together", "smallest gap between two cars"}
+
+
+def measures(habit):
+    """Whether a habit looks at the length of a way."""
+    return any(step is not None and (len(step) == 3 or step[0] in LENGTHS) for step in habit)
+
+
 ONE = [None] + [(name, sign) for sign in (1, -1) for name in FEATURES]
 FIRST, SECOND = ONE + WEIGHED, ONE  # a habit is a pair of these. None stands for "any"
 WAY = [f"way of car {k}" for k in CARS]
-DROPPED = [
-    ((1, 0, -1), least("longest way minus shortest")),
-    ((2, -1, -1), least("cells for car 2 alone")),
-    ((1, 2, -2), least("way of car 1")),
-    ((2, -2, -1), least("way of car 1")),
-    ((2, 0, -1), least("longest way minus shortest")),
-    ((1, -1, -2), least("cells shared by cars 1 and 3")),
-    (most("switches entered from the side on the way of car 3"), least("longest way minus shortest")),
-    (least("switches entered from the side on the way of car 1"), most("way of car 3")),
-    (least("switches entered from the side on the way of car 3"), most("way of car 3")),
-    (least("straights on the way of car 1"), least("longest way minus shortest")),
-    (most("straights on the way of car 2"), most("cells for car 3 alone")),
-    (least("curves on the way of car 1"), most("all ways together")),
-    (least("curves on the way of car 1"), least("straights")),
-    (most("curves on the way of car 2"), most("cells for car 3 alone")),
-    (most("straights"), least("longest way minus shortest")),
-    (most("cells for car 2 alone"), most("cells for car 3 alone")),
-    (most("cells shared by cars 1 and 2"), most("cells for car 3 alone")),
-    (least("cells for car 1 alone"), least("cells shared by cars 1 and 2")),
-    (least("cells for car 2 alone"), most("way of car 2")),
-    (most("switches entered from the side on the way of car 3"), most("cells for car 3 alone")),
-    (least("left switches"), most("cells shared by cars 2 and 3")),
-    (least("right switches"), most("straights")),
-]
+DROPPED = {  # the order in which the smallest track brings the cars, as indices: the habits that have to lose on such a board
+    (0, 2, 1): [
+        ((1, 0, -1), least("longest way minus shortest")),
+        ((2, 1, -1), most("way of car 3")),
+        (most("way of car 3"), least("longest way minus shortest")),
+        (least("switches entered from the side on the way of car 3"), most("way of car 3")),
+        (least("switches entered from the side on the way of car 2"), most("way of car 3")),
+        (most("curves on the way of car 3"), most("smallest gap between two cars")),
+    ],
+    (1, 0, 2): [
+        ((2, 0, -1), least("longest way minus shortest")),
+        ((2, -2, -1), most("cells for car 3 alone")),
+        (most("straights on the way of car 3"), least("longest way minus shortest")),
+        (most("straights on the way of car 2"), most("cells for car 3 alone")),
+        (most("switches entered from the side on the way of car 2"), most("way of car 3")),
+        (least("switches entered from the side on the way of car 1"), most("smallest gap between two cars")),
+        (least("cells for car 1 alone"), least("longest way minus shortest")),
+        (most("pieces"), least("way of car 1")),
+        (least("switches entered from the side on the way of car 2"), most("cells shared by cars 2 and 3")),
+        (most("cells for car 2 alone"), most("cells for car 3 alone")),
+        (least("straights on the way of car 2"), most("way of car 2")),
+    ],
+    (1, 2, 0): [
+        ((2, 0, -1), most("smallest gap between two cars")),
+        (least("cells for car 1 alone"), least("longest way minus shortest")),
+        (least("cells for car 2 alone"), most("cells shared by cars 2 and 3")),
+        (most("switches entered from the side on the way of car 2"), most("way of car 3")),
+        (most("switches entered from the side on the way of car 3"), most("cells for car 3 alone")),
+        (most("straights on the way of car 2"), most("cells for car 3 alone")),
+        (least("curves on the way of car 1"), most("cells shared by cars 2 and 3")),
+    ],
+    (2, 0, 1): [
+        ((1, 0, -1), least("longest way minus shortest")),
+        ((2, -1, -1), most("smallest gap between two cars")),
+        (most("curves on the way of car 3"), most("smallest gap between two cars")),
+        (least("switches entered from the side on the way of car 1"), most("way of car 3")),
+        (most("switches entered from the side on the way of car 3"), most("cells for car 3 alone")),
+        (most("straights on the way of car 3"), least("longest way minus shortest")),
+        ((2, 2, -1), None),
+    ],
+}
 
 
 def value(step, seen):
@@ -105,6 +132,6 @@ def chance(habit, rows, right):
     return sum(i in right for i in taken) / len(taken)
 
 
-def loses(rows, right):
-    """Whether every habit in DROPPED is sure to take a wrong layout."""
-    return not any(i in right for habit in DROPPED for i in picks(habit, rows))
+def loses(rows, right, wrong):
+    """Whether every habit that DROPPED lists for this wrong order is sure to take a wrong layout."""
+    return not any(i in right for habit in DROPPED[wrong] for i in picks(habit, rows))

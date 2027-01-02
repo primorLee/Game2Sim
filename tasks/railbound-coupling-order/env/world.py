@@ -9,13 +9,13 @@ from env import layout as lay
 from env import scene
 from env.detect import Held, off_track, quarter
 from env.robot import CONTROL_S, Robot
-from env.track import COLUMNS, ROWS
+from env.track import COLUMNS, ROWS, ways
 
 LOOK_S = 0.010  # the detectors look this often
 SEATED = 0.0025  # m, how far a piece may lie from the middle of its cell. The strips between the cells leave it 1 mm
 SQUARE = math.radians(4)
 TOUCH = 0.0005  # m, closer than this counts as contact
-STILL, STRANDED_S = 0.01, 1.5  # m/s and s
+STILL, STRANDED_S, REST_S = 0.01, 1.5, 0.3  # m/s, s, and s
 PUSHED = 0.004  # m. A car that is farther from its start before the lever is pulled was pushed
 
 
@@ -60,6 +60,7 @@ class World:
         self.off = {k: Held(0.05, 0.05) for k in self.cars}
         self.pushed = {k: Held(0.03, 0.10) for k in self.cars}
         self.gripped = Held(0.03, 0.10)  # the robot touches a piece while the cars run
+        self.train_rests = Held(REST_S, 0.0)
         self.arrival = {}
         self.touch = -1  # what the robot touches: -1 nothing, 1 to 3 a car, 100 and more a piece of track. For the recording
         self.rows, self.looks = [], 0
@@ -144,12 +145,14 @@ class World:
         if game.running:
             for k in self.cars:
                 name = f"car {k}"
-                if k in game.train or game.over:
-                    continue
+                if game.over:
+                    break
                 if self.off[k].step(dt, off_track(self.pose_of(name)[2], self.tilt_of(name), lay.TOP + lay.CAR_UP + lay.CAR[2])) == "began":
                     game.happen("car_derailed", car=k)
-                elif self.still[k].step(dt, self.speed_of(name) < STILL) == "began":
+                elif k not in game.train and self.still[k].step(dt, self.speed_of(name) < STILL) == "began":
                     game.happen("car_stranded", car=k)
+            if self.train_rests.step(dt, len(game.train) == lay.CARS and all(self.speed_of(f"car {k}") < STILL for k in self.cars)) == "began":
+                game.happen("train_at_rest")
 
     def loose(self):
         """The pieces that lie on or above the board, but not in a cell. They could hold up a car."""
@@ -177,6 +180,7 @@ class World:
 
     def look_at_pieces(self, dt, held):
         """A piece counts as laid once it lies in a cell, flat and square, and the robot has let go of it."""
+        before = dict(self.cell_of)
         for k in self.pieces:
             x, y, z, angle = self.pose_of(f"piece {k}")
             row, column = (x - lay.CORNER[0]) / lay.PITCH - 0.5, (lay.CORNER[1] - y) / lay.PITCH - 0.5
@@ -191,6 +195,11 @@ class World:
             elif change == "ended":
                 cell, _ = self.cell_of.pop(k)
                 self.game.happen("piece_lifted", piece=self.plan["tray"][k][0], cell=list(cell))
+        if self.cell_of != before:
+            layout = {cell: (self.plan["tray"][k][0], turn) for k, (cell, turn) in self.cell_of.items()}
+            for car, length in enumerate(ways(layout, self.plan["starts"], self.plan["exit_row"]), 1):
+                if length is not None:
+                    self.game.happen("car_linked", car=car)
 
     def row(self):
         """What the recording keeps, 20 times a second."""

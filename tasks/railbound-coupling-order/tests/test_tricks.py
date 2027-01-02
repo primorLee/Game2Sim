@@ -1,7 +1,7 @@
 """Ways to win without comparing the ways of the cars. Somebody thought of each of these, and none of them may work.
 
-Here the pieces are put where they belong at once, and no robot carries them, so a round takes a second. The tests skip themselves where MuJoCo or the
-robot is missing, as on GitHub. tests/test_luck.py has the tricks that need no physics.
+Here the pieces are put where they belong at once, so a round takes a few seconds. In the class Hands, the robot itself tries what it must not do. The
+tests skip themselves where MuJoCo or the robot is missing, as on GitHub. tests/test_luck.py has the tricks that need no physics.
 """
 
 import math
@@ -16,6 +16,7 @@ try:
 
     from env import scene
     from env.detect import Held
+    from env.robot import CLOSED
     from env.world import World
 
     READY = scene.ROBOT.is_file()
@@ -25,8 +26,7 @@ except ImportError:
 SEEDS = (0, 1)
 
 
-@unittest.skipUnless(READY, "needs MuJoCo and the model of the robot")
-class Tricks(unittest.TestCase):
+class Board(unittest.TestCase):
     def table(self, seed, in_order=False, off=()):
         """A board on which the small layout lies already, with the lever still up."""
         plan = lay.layout_of(seed)
@@ -63,6 +63,9 @@ class Tricks(unittest.TestCase):
     def last(self, game):
         return game.events[-1]["event"]
 
+
+@unittest.skipUnless(READY, "needs MuJoCo and the model of the robot")
+class Tricks(Board):
     def test_the_small_layout_loses_and_the_right_one_wins(self):
         for seed in SEEDS:
             self.assertEqual(self.last(self.pull(self.table(seed))), "wrong_coupling_order")
@@ -122,6 +125,83 @@ class Tricks(unittest.TestCase):
         game = self.pull(level)
         self.assertFalse(game.completed)
         self.assertIn(self.last(game), ("car_derailed", "car_stranded", "cars_collided", "wrong_coupling_order"))
+
+
+@unittest.skipUnless(READY, "needs MuJoCo and the model of the robot")
+class Hands(Board):
+    """The arm does it, on a board where the small layout lies."""
+
+    def act(self, level, move, more=0.0):
+        """Runs a movement of the arm to its end, and then the table for some seconds more."""
+        for _ in move:
+            level.step()
+            if level.game.over:
+                return level.game
+        for _ in range(round(more / 0.02)):
+            if level.game.over:
+                break
+            level.step()
+        return level.game
+
+    def lever(self, level, *angles):
+        """Takes the lever, moves it to one angle after the other, and lets go."""
+        robot, (x, y), high = level.robot, lay.LEVER, scene.LEVER_LONG - 0.012
+        yield from robot.over(x, y, 0.0)
+        yield from robot.move(x, y, scene.LEVER_UP + high, fast=0.25)
+        robot.fingers = CLOSED
+        yield from robot.wait(0.3)
+        for begin, end in zip((0.0, *angles), angles):
+            for i in range(1, 31):
+                angle = begin + (end - begin) * i / 30
+                robot.place = robot.place * 0 + (x - high * math.sin(angle), y, scene.LEVER_UP + high * math.cos(angle))
+                yield
+        robot.fingers = 255.0
+        yield from robot.wait(0.3)
+
+    def test_the_hand_pushes_a_car_ahead(self):
+        """A buffer stands behind each car, so the fingers press on its roof and drag it along."""
+        level = self.table(0)
+        x, y, z, angle = level.pose_of("car 1")
+        roof = z + lay.CAR[2]
+
+        def push():
+            level.robot.fingers = CLOSED
+            yield from level.robot.over(x, y, 0.0)
+            yield from level.robot.move(x, y, roof - 0.002, fast=0.2)
+            yield from level.robot.move(x + 0.03 * math.cos(angle), y + 0.03 * math.sin(angle), roof - 0.002, fast=0.1)
+
+        self.assertIn(self.last(self.act(level, push(), 0.5)), ("car_touched", "car_pushed"))
+
+    def test_the_hand_goes_for_the_track_while_the_cars_run(self):
+        level = self.table(0)
+        last = next(k for k, (cell, _) in level.cell_of.items() if cell == (4, level.plan["exit_row"]))
+
+        def grab():
+            yield from level.robot.pull_lever()
+            x, y, *_ = level.pose_of(f"piece {last}")
+            level.robot.fingers = CLOSED
+            yield from level.robot.over(x, y, 0.0)
+            yield from level.robot.move(x, y, lay.BED, fast=0.4)
+
+        game = self.act(level, grab(), 1.0)
+        self.assertTrue(game.over and not game.completed)
+        self.assertIn(self.last(game), ("track_touched_while_running", "car_touched"))
+
+    def test_half_a_pull_tells_nothing(self):
+        """The lever can be moved a little and let go. No car moves then, and the one real start comes later."""
+        level = self.table(0)
+        before = [level.pose_of(f"car {k}")[:2] for k in level.cars]
+        game = self.act(level, self.lever(level, scene.LEVER_ON - 0.15, 0.0), 0.5)
+        self.assertFalse(game.over or game.running)
+        self.assertLess(max(math.dist(a, level.pose_of(f"car {k}")[:2]) for k, a in zip(level.cars, before)), 0.001)
+        self.assertEqual(self.last(self.act(level, level.robot.pull_lever(), 12.0)), "wrong_coupling_order")
+
+    def test_a_pull_cannot_be_taken_back(self):
+        """Nobody can start the cars, look who leads, push the lever back, and build on."""
+        level = self.table(0)
+        game = self.act(level, self.lever(level, scene.LEVER_END - 0.03, 0.0), 12.0)
+        self.assertEqual([e["event"] for e in game.events].count("dispatched"), 1)
+        self.assertEqual(self.last(game), "wrong_coupling_order")
 
 
 if __name__ == "__main__":
