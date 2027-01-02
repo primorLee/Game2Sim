@@ -54,7 +54,7 @@ One of them is the impostor. From 10 s after the start, it follows the closest c
 
 ## What the player cannot do
 
-Nothing is listed under `prohibited_events`. The shortcut that we looked for is one robot doing all the work. It fails because one robot cannot hold two scanners that are 6 m apart. We did not try to wedge a scanner, because no loose object is in the scene.
+Nothing is listed under `prohibited_events`. The shortcut that we looked for is one robot doing all the work. It fails because one robot cannot hold two scanners that are 6 m apart. In most rounds the impostor catches one of the two before that. We did not try to wedge a scanner, because no loose object is in the scene.
 
 ## Plans
 

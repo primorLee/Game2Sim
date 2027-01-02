@@ -27,26 +27,24 @@ Grip and lifting were not measured, because nothing is grasped.
 - Recordings, and two videos of the finished scene
 - Setup on a new computer, tried in a fresh copy with the commands of `task.json`
 
-## Results before the table
+## Results outside the table
 
-Played on 1 January 2027 with a script outside this folder, and with the code of this version. `results/trials.csv` will replace them.
+The table is in the [README](README.md#results). These rounds were played on 1 January 2027 with a script outside this folder, to see whether the result holds on other seeds and for other plans.
 
-| Plan | Seeds 0 to 15 | Seeds 700 to 731 |
+| Plan | Seeds | Won |
 |---|---|---|
-| `together`, the winning plan | 16 of 16 | 32 of 32 |
-| `apart`, the losing plan | 0 of 16 | 0 of 32 |
-| `apart` with the rule `impostor` off | 16 of 16 | |
-| `always_together`, the extra test | 0 of 16, all by the meltdown | |
-| `alone`, the shortcut | 0 of 16 | |
-| `alone` with the rule `impostor` off | 0 of 16, all by the meltdown | |
-| `by_tools`, the example for a model | 16 of 16 | |
+| `together`, the winning plan | 700 to 731 | 32 of 32 |
+| `apart`, the losing plan | 700 to 731 | 0 of 32 |
+| `apart`, the losing plan | 600 to 639 | 1 of 40, by luck |
+| `always_together`, the extra test | 0 to 15 | 0 of 16, all by the meltdown |
+| `alone`, the shortcut, with the rule `impostor` off | 0 to 15 | 0 of 16, all by the meltdown |
+| `by_tools`, the example for a model | 0 to 15 | 16 of 16 |
 
-The winning plan took 158 s on average and 220 s at most. It saved the reactor within 57 s of the 75 s. Robots touched each other in 3 of its 48 rounds. On seeds 600 to 639, the losing plan won 1 of 40 rounds.
+In 48 rounds of the winning plan, the slowest took 220 s, the reactor was saved within 57 s of the 75 s, and robots touched each other in 3 rounds.
 
 ## Open
 
-- The results table: `run_trials.py`, then `check_task.py --write`
-- The recordings of all seeds, uploaded to a dataset
+- The recordings of the winning plan on seeds 0 to 15 exist, and still have to be uploaded to a dataset
 - A comparison with the original game
 - The factor of 2.5 between the times of the game and ours is a guess
 

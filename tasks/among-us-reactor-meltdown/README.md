@@ -84,11 +84,18 @@ Pictures need a graphics card. The first one in a trial takes about 20 s, becaus
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `together` | 16/16 | 0 | 155.06 | 5 |  |
+| Losing plan | `apart` | 0/16 | 0 | 37.73 | 1.25 |  |
+| Losing plan, tested rule off | `apart` | 16/16 | 0 | 126.08 | 5 |  |
+| Shortcut | `alone` | 0/16 | 1 | 57.92 | 1 |  |
 <!-- /results -->
 
+- How they ended: the losing plan always lost because a robot was alone with the impostor, after 38 s on average. The shortcut ended in the same way 15 times, and once by the meltdown
 - Videos: [a win](https://github.com/user-attachments/assets/e3016cb0-2c95-4e1d-986c-661a787398bd) and [a loss](https://github.com/user-attachments/assets/a991e7af-fbe7-444e-9e61-81e83607f698), both with seed 0. The ship is seen from above, as in the game, and below it is what red and blue see. The long drives run at 4 times the speed, and the speed is on the screen
 - What was checked in the original game, and what only in simulation: nothing was played in the original game. All results come from the simulation, with plans that we wrote. No learned policy and no real robot was tested
-- Checks that do not pass or do not apply, and why: none so far
+- Checks that do not pass or do not apply, and why: none
 
 ## Work record
 
@@ -97,6 +104,6 @@ Pictures need a graphics card. The first one in a trial takes about 20 s, becaus
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed-and-why)
 - Help from the core team: none so far
 - Known limits:
-  - The losing plan can win by luck, when the innocent robot happens to walk along and sees everything. On seeds outside the table, this happened in 1 of 72 rounds, see [NOTES.md](NOTES.md#results-before-the-table).
+  - The losing plan can win by luck, when the innocent robot happens to walk along and sees everything. On seeds outside the table, this happened in 1 of 72 rounds, see [NOTES.md](NOTES.md#results-outside-the-table).
   - The crew often walks the same way twice, when the alarm starts before the first room is finished. Such a round takes about 220 s instead of 150 s.
   - The impostor always sabotages the reactor, and only once.
