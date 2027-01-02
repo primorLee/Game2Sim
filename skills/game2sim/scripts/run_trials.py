@@ -118,7 +118,9 @@ def compare(folder, old, row, trace):
         return [f"crashed, {row['notes']}"]
     differ = [f"{name} was {old[name] or 'empty'}, is {row[name] or 'empty'}" for name in other(SAME, old, row)]
     path = folder / old["trace_ref"]
-    if path.is_file():
+    if not path.is_file():
+        differ.append("missing trace: " + (old["trace_ref"] or "empty trace_ref in trials.csv"))
+    else:
         before, now = path.read_text(encoding="utf-8").splitlines(), trace.splitlines()
         for at in range(max(len(before), len(now))):
             pair = [lines[at] if at < len(lines) else "nothing" for lines in (before, now)]
