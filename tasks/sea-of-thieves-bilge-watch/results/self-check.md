@@ -219,7 +219,7 @@ There were no two independent blind model players. Development was restricted to
 
 ## 6. It is like the game · no
 
-I used the [Xbox New Player Guide, page 14](https://news.xbox.com/en-us/wp-content/uploads/sites/2/2020/06/Sea_of_Thieves_Player_Guide-1.pdf#page=14) and [Xbox Wire](https://news.xbox.com/en-us/2018/03/16/sea-of-thieves-controls-feature-xbox-one-windows-10/) for bailing, patching and the risk of sinking. The [incident inventory](../RULES.md#kept-changed-left-out) is **from memory** for the rest. No timed source-game recording was measured. The comparison covers a damage-control incident within a voyage. The exercise starts and ends on its own, but does not reproduce a complete voyage or a named level.
+I used the *Xbox New Player Guide, page 14* and [Xbox Wire](https://news.xbox.com/en-us/2018/03/16/sea-of-thieves-controls-feature-xbox-one-windows-10/) for bailing, patching and the risk of sinking. The [incident inventory](../RULES.md#kept-changed-left-out) is **from memory** for the rest. No timed source-game recording was measured. The comparison covers a damage-control incident within a voyage. The exercise starts and ends on its own, but does not reproduce a complete voyage or a named level.
 
 Eight kept, five changed, three left out give (8 + 5/2) / 16 = 65.625% of that inventory. [Ten answers](../REVIEW.md) give 2/5 for the level and 4/5 for the pictures. Question 1 lacks a blind viewer. Questions 2, 5 and 8 remain negative because the incident has narrower scope, a local points scale and visible rigid water substitutes. The author knew the title. I did not ask a second assistant.
 

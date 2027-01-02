@@ -4,7 +4,7 @@ A solo sailor has to leave one leak open while working elsewhere. Bailing buys t
 
 ## Rules
 
-[Xbox Wire](https://news.xbox.com/en-us/2018/03/16/sea-of-thieves-controls-feature-xbox-one-windows-10/) describes repairing damage and bailing to avoid sinking. The [Xbox New Player Guide, version 1.0, page 14](https://news.xbox.com/en-us/wp-content/uploads/sites/2/2020/06/Sea_of_Thieves_Player_Guide-1.pdf#page=14) also identifies wooden planks as the repair tool. We have no timed captures from the original game. All dimensions, coefficients, rates, thresholds and the clock below are design choices for an original repair exercise.
+[Xbox Wire](https://news.xbox.com/en-us/2018/03/16/sea-of-thieves-controls-feature-xbox-one-windows-10/) describes repairing damage and bailing to avoid sinking. The *Xbox New Player Guide, version 1.0, page 14* also identifies wooden planks as the repair tool. We have no timed captures from the original game. All dimensions, coefficients, rates, thresholds and the clock below are design choices for an original repair exercise.
 
 | Rule | Trigger | Effect and reason for the adaptation |
 |---|---|---|
