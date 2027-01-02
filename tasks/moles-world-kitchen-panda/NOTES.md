@@ -37,7 +37,6 @@ From `python -m pilot.measure` in this folder, with one pot.
 - The seeds of the table were chosen with the first version of the kitchen. 45 of seeds 0 to 159 pass the same test now, and the 16 are among them. They were kept, so that all versions can be compared
 - The margins of both plans are in the known limits of [README.md](README.md#work-record). Nothing in the trials is random, so they repeat
 - After a `put`, the arm often hides the stove in `room`, and `press` then refuses the point without losing time. Another point on the same stove works, or a step aside
-- The videos and recordings of this version are not uploaded yet. The README links version `v2` of the dataset, which has to be there before the pull request is updated
 - The sixth joint of the Panda reaches its limit of 12 Nm for moments, and every pot arrives. A heavier pot would need another posture of the arm
 
 ## Failed, and why
