@@ -74,8 +74,9 @@ class Ways:
             self.go("hand_back", where, self.robot.hand_back())
         return self
 
-    def tools(self, headings=(-TURNED, 0.0, TURNED)):
+    def tools(self, headings=None):
         """What a model may ask for, at the corners of what interface.py takes."""
+        headings = headings or (-TURNED, 0.0, TURNED)  # not in the line above: without the simulator, there is no TURNED
         session = Session(level=self.level)
         for x, y in itertools.product(*REACH):
             self.go("look_at", f"{x} {y}", self.robot.look_at(x, y))
