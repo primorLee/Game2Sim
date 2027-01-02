@@ -128,6 +128,14 @@ class TestArms(unittest.TestCase):
             self.assertLess(bench.drive.hardest.max(), 1.0)
             self.assertLess(bench.drive.missed, 1e-3)
 
+    def test_motors_have_mass(self):
+        """Every joint of the robot of this folder carries the turning mass of its motor. Without it, the arm is so light that the fingers shake, and what they hold creeps away."""
+        kind = arms.this_robot()
+        if not arms.downloaded(kind):
+            self.skipTest("its files are not in downloads/")
+        robot = arms.robot_spec(kind).compile()
+        self.assertEqual([round(float(robot.dof_armature[robot.joint(name).dofadr[0]]), 6) for name in kind.joints], [0.1] * len(kind.joints))
+
     def test_shell(self):
         """A post stops the palm, and the camera beside it. Nothing passes through."""
         for kind in self.each():

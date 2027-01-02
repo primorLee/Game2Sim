@@ -158,6 +158,9 @@ def robot_spec(kind, seen=False, grip=40.0, contact=(1, 1), camera=None, stand=(
     hand = Hand(kind)
     robot = mujoco.MjSpec.from_file(str(downloads / kind.file))
     _clean(robot, seen)
+    if kind.wheels:  # only the TidyBot: its model leaves out the turning mass of the motors. 0.1 kg m2 is what MuJoCo Menagerie gives the Panda and the UR5e. NOTES.md says what goes wrong without it
+        for name in kind.joints:
+            robot.joint(name).armature = 0.1
     for i, name in enumerate(kind.motors):
         motor = robot.actuator(name)
         motor.forcerange = [-kind.strong[i], kind.strong[i]]
