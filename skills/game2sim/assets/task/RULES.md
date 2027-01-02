@@ -12,7 +12,9 @@ Write each rule as an event and what it changes. One row per rule. Mark where ea
 
 ## Kept, changed, left out
 
-| Mechanic of the game | Kept, changed, or left out | Reason |
+One line for every area, obstacle, thing, character, goal, and mechanic of this part of the game. Reviewers make the same list from the game and count how many lines are kept.
+
+| Area, thing, or mechanic of the game | Kept, changed, or left out | Reason |
 |---|---|---|
 | TODO | | |
 
