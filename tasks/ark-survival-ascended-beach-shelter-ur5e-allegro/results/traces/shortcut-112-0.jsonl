@@ -1,0 +1,30 @@
+{"t": 10.39, "event": "drive_arrived", "score": 0.0, "destination": "pickup_beam_2"}
+{"t": 11.74, "event": "material_picked_up", "score": 0.0, "material": "beam_2", "kind": "wall_beam"}
+{"t": 29.61, "event": "drive_arrived", "score": 0.0, "destination": "seat_wall_slot_0"}
+{"t": 30.8, "event": "material_dropped", "score": 0.0, "material": "beam_2"}
+{"t": 30.94, "event": "panel_seated", "score": 100.0, "slot": "wall_slot_0", "material": "beam_2", "kind": "wall_beam", "xp": 100.0}
+{"t": 45.88, "event": "drive_arrived", "score": 100.0, "destination": "pickup_beam_3"}
+{"t": 47.23, "event": "material_picked_up", "score": 100.0, "material": "beam_3", "kind": "wall_beam"}
+{"t": 64.35, "event": "drive_arrived", "score": 100.0, "destination": "seat_wall_slot_1"}
+{"t": 65.49, "event": "material_dropped", "score": 100.0, "material": "beam_3"}
+{"t": 65.63, "event": "panel_seated", "score": 200.0, "slot": "wall_slot_1", "material": "beam_3", "kind": "wall_beam", "xp": 100.0}
+{"t": 79.83, "event": "drive_arrived", "score": 200.0, "destination": "pickup_beam_0"}
+{"t": 81.17, "event": "material_picked_up", "score": 200.0, "material": "beam_0", "kind": "wall_beam"}
+{"t": 96.93, "event": "drive_arrived", "score": 200.0, "destination": "seat_wall_slot_2"}
+{"t": 98.07, "event": "material_dropped", "score": 200.0, "material": "beam_0"}
+{"t": 98.21, "event": "panel_seated", "score": 300.0, "slot": "wall_slot_2", "material": "beam_0", "kind": "wall_beam", "xp": 100.0}
+{"t": 111.52, "event": "drive_arrived", "score": 300.0, "destination": "pickup_beam_1"}
+{"t": 112.91, "event": "material_picked_up", "score": 300.0, "material": "beam_1", "kind": "wall_beam"}
+{"t": 127.91, "event": "drive_arrived", "score": 300.0, "destination": "seat_wall_slot_3"}
+{"t": 129.1, "event": "material_dropped", "score": 300.0, "material": "beam_1"}
+{"t": 129.24, "event": "panel_seated", "score": 400.0, "slot": "wall_slot_3", "material": "beam_1", "kind": "wall_beam", "xp": 100.0}
+{"t": 138.28, "event": "drive_arrived", "score": 400.0, "destination": "beach_campfire_hearth"}
+{"t": 139.71, "event": "campfire_ignited", "score": 500.0, "xp": 100.0, "slide_m": 0.233}
+{"t": 152.26, "event": "drive_arrived", "score": 500.0, "destination": "pickup_door_panel_0"}
+{"t": 153.62, "event": "material_picked_up", "score": 500.0, "material": "door_panel_0", "kind": "door_panel"}
+{"t": 170.09, "event": "drive_arrived", "score": 500.0, "destination": "seat_door_slot"}
+{"t": 171.23, "event": "material_dropped", "score": 500.0, "material": "door_panel_0"}
+{"t": 171.37, "event": "panel_seated", "score": 650.0, "slot": "door_slot", "material": "door_panel_0", "kind": "door_panel", "xp": 150.0}
+{"t": 175.18, "event": "shelter_left_unlatched", "score": 650.0, "slots_seated": 5, "reason": "Survivor departed the framed beach shelter without throwing the physical wooden doorway security bar latch."}
+{"t": 178.37, "event": "drive_arrived", "score": 650.0, "destination": "camp_staging_unlatched"}
+{"t": 210.0, "event": "nightfall_timeout", "score": 650.0, "slots_seated": 5, "campfire_ignited": true, "latched": false, "reason": "Island dusk timer (210 s) expired at nightfall with 5/5 panels seated (0 missing, campfire lit, doorway unlatched)."}
