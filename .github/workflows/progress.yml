@@ -1,0 +1,42 @@
+# Renews the saved copy of https://game2sim.com/progress/ about once an hour: GitHub's lists, new pictures, and faces. See .github/progress/update.mjs.
+# It runs no code of other people.
+name: Progress board
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: progress-board
+jobs:
+  renew:
+    if: github.repository == 'primorLee/Game2Sim'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/progress
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: site
+          sparse-checkout: progress
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install --quiet pillow==13.0.0
+      - name: Renew the copy
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node .github/progress/update.mjs site/progress
+      - name: Publish it if something is new
+        working-directory: site
+        run: |
+          git add progress
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet --message "Renew the progress board"
+          # the push publishes the site
+          git push --quiet || { git pull --quiet --rebase && git push --quiet; }
