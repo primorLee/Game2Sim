@@ -1,4 +1,4 @@
-"""Reduced Ridgeback running gear and a seven-axis Panda in its mount frame."""
+"""Reduced Ridgeback running gear and a seven-axis Gen3 in its mount frame."""
 
 import gzip
 import json
@@ -16,8 +16,8 @@ HUBS = tuple(f"drive{i}" for i in range(4))
 BERTH = -0.82
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
-PANDA = json.loads(gzip.decompress((ASSETS / "panda.json.gz").read_bytes()))
-ROOT = "/World/Panda"
+ARM = json.loads(gzip.decompress((ASSETS / "model.json.gz").read_bytes()))
+ROOT = "/World/Gen3"
 FINGERS = ("left_finger", "right_finger")
 NAMES = tuple("joint" + str(i) for i in range(1, 8)) + (
     "finger_joint1",
@@ -25,7 +25,7 @@ NAMES = tuple("joint" + str(i) for i in range(1, 8)) + (
 )
 KP = (4500.0, 4500.0, 3500.0, 3500.0, 2000.0, 2000.0, 2000.0)
 KD = tuple(k * 0.1 for k in KP)
-MAX = (87.0, 87.0, 87.0, 87.0, 12.0, 12.0, 12.0)
+MAX = (105.0, 105.0, 105.0, 105.0, 52.0, 52.0, 52.0)
 
 
 def pose(shape, xyz, quat=None):
@@ -102,7 +102,7 @@ def drive(joint, kind, kp, kd, limit, target):
     d.CreateTargetVelocityAttr(0.0)
 
 
-def panda(stage, pad):
+def arm(stage, pad):
     G.Xform.Define(stage, ROOT)
     chassis(stage, BERTH)
     root = stage.GetPrimAtPath(ROOT + "/chassis")
@@ -114,7 +114,7 @@ def panda(stage, pad):
     a.CreateSleepThresholdAttr(0.0)
     a.CreateStabilizationThresholdAttr(0.0)
     y = BERTH
-    for name, b in PANDA["links"].items():
+    for name, b in ARM["links"].items():
         path = ROOT + "/" + name
         x0, y0, z0 = b["xyz"]
         p = pose(G.Xform.Define(stage, path), (x0, y0 + y, z0 + 0.0001), b["quat"])
@@ -164,14 +164,14 @@ def panda(stage, pad):
         scale = 180 / pi if rotary else 1.0
         j.CreateLowerLimitAttr(b["limits"][0] * scale)
         j.CreateUpperLimitAttr(b["limits"][1] * scale)
-        home = PANDA["home"][i] * scale
+        home = ARM["home"][i] * scale
         kind = "angular" if rotary else "linear"
         if rotary:
             drive(j, kind, KP[i] / scale, KD[i] / scale, MAX[i], home)
         else:
             drive(j, kind, 260.0, 6.0, 10.0, home)
         api = P.PhysxJointAPI.Apply(j.GetPrim())
-        api.CreateMaxJointVelocityAttr(124.5 if rotary else 0.20)
+        api.CreateMaxJointVelocityAttr((1.395 if i < 4 else 1.74) * scale if rotary else 0.20)
         if hasattr(api, "CreateArmatureAttr"):
             api.CreateArmatureAttr(0.10 if rotary else 0.005)
         if hasattr(P, "JointStateAPI"):

@@ -16,7 +16,7 @@ FOOD = tuple(FRESH_DAYS)
 SLOTS = ((0.368, -0.025), (0.368, 0.090), (0.502, -0.083), (0.502, 0.032), (0.502, 0.147))
 BOARD = tuple((0.312 + 0.070 * i, -0.238) for i in range(5))
 RATES = dict(rack=1.0, ice=0.5, salt=0.25)
-TASK = "Store all five raw portions. Keep all five from turning to Rot by day 4. Press to depart."
+TASK = "Pull open the Salt Box by its handle, store all five, push its lid shut with closed fingers and press to depart. Keep all five edible through day 4."
 
 
 VERSION = 2

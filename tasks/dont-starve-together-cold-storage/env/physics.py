@@ -42,6 +42,9 @@ class World:
             self.arm = self.view.create_articulation_view(ROOT)
             self.food = self.view.create_rigid_body_view("/World/Food/*")
             self.button = self.view.create_rigid_body_view("/World/button")
+            self.lid = self.view.create_rigid_body_view("/World/lid")
+            if self.lid.count != 1:
+                raise RuntimeError("missing lid")
             if (self.arm.count, self.food.count, self.button.count) != (1, 5, 1):
                 raise RuntimeError("Missing rigid bodies or articulation")
             meta = self.arm.shared_metatype
@@ -58,6 +61,7 @@ class World:
             self.effort = None
             self.n = 0
             self.hits = {}
+            self.handle = np.zeros(2)
             self.touch = np.zeros((7, 2))
             self.support = np.zeros((5, 3))
             self._read()
@@ -70,6 +74,7 @@ class World:
     def _read(self):
         self.q = self.arm.get_dof_positions()[0, self.joints]
         self.pose = self.food.get_transforms()[self.indices]
+        self.slide = float(self.lid.get_transforms()[0, 1]) - 0.0325
         self.stroke = TOP - 0.006 - float(self.button.get_transforms()[0, 2])
 
     def sense(self):
@@ -101,6 +106,7 @@ class World:
 
     def _contacts(self):
         self.touch.fill(0.0)
+        self.handle.fill(0.0)
         self.support.fill(0.0)
         self.hits.clear()
         headers, points = self.sim.get_contact_report()
@@ -118,6 +124,8 @@ class World:
             if a in FINGERS:
                 a, b = b, a
             if b in FINGERS:
+                if a == "lid":
+                    self.handle[FINGERS.index(b)] += force
                 row = FOOD.index(a) if a in FOOD else (5 if a == "button" else 6)
                 self.touch[row, FINGERS.index(b)] += force
             elif a in FOOD or b in FOOD:
@@ -126,6 +134,6 @@ class World:
                     self.support[FOOD.index(item), ("rack", "salt", "ice").index(base)] += force
 
     def close(self):
-        self.button = self.arm = self.food = self.view = None
+        self.lid = self.button = self.arm = self.food = self.view = None
         self.sim.detach_stage()
         self.cache.Erase(self.stage)

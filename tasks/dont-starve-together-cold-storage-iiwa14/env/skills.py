@@ -9,32 +9,32 @@ from .rules import DT
 
 
 def ik(point):
-    """Vertical tool pose, opposing pads along world Y. Branch q3=q5=0."""
+    """Vertical wrist with joints three and five neutral. SI units.
+
+    Solve the shoulder-elbow triangle using the model's joint centres.
+    The tool target lies 103.4 mm past the nominal gripper flange.
+    """
     import numpy as np
 
     x, y, z = point
-    r, h = hypot(x, y) - 0.088, z + 0.1034 + 0.107 - 0.333
-    a, b = hypot(0.316, 0.0825), hypot(0.384, 0.0825)
+    x -= -0.09
+    a, b = 0.420, 0.400
+    side = 0.0
+    r2 = x * x + y * y - side * side
+    if r2 <= 0:
+        raise ValueError("inside shoulder")
+    r = sqrt(r2)
+    h = z + 0.1034 + 0.081 + 0.045 - 0.360
     cos_b = (r * r + h * h - a * a - b * b) / (2 * a * b)
     if abs(cos_b) > 1:
         raise ValueError("outside vertical workspace")
-    yaw = atan2(y, x)
+    yaw = atan2(y, x) + atan2(side, r)
     bend = acos(cos_b)
-    q2 = (
-        atan2(r, h)
-        - atan2(0.0825, 0.316)
-        - atan2(b * sqrt(max(0, 1 - cos_b * cos_b)), a + b * cos_b)
-    )
-    q4 = -bend - atan2(0.0825, 0.316) - atan2(0.0825, 0.384)
-    q = np.array([yaw, q2, 0.0, q4, 0.0, q2 - q4, yaw + pi / 4])
-    if (
-        not -1.7628 < q2 < 1.7628
-        or not -3.0718 < q4 < -0.0698
-        or not -0.0175 < q[5] < 3.7525
-        or max(abs(yaw), abs(q[6])) > 2.8973
-    ):
+    shoulder = atan2(r, h) - atan2(b * sqrt(max(0.0, 1 - cos_b * cos_b)), a + b * cos_b)
+    wrist = pi - bend - shoulder
+    if abs(shoulder) > 2.0944 or bend > 2.0944 or abs(wrist) > 2.0944 or abs(yaw) > 2.95:
         raise ValueError("joint limit")
-    return q
+    return np.array([yaw, shoulder, 0.0, -bend, 0.0, wrist, yaw])
 
 
 def blend(u):
@@ -42,10 +42,9 @@ def blend(u):
 
 
 class Motion:
-    """Four policy primitives. Fixed tool orientation, metres, seconds and newtons."""
+    """Three policy primitives. Fixed tool orientation, metres, seconds and newtons."""
 
-    def __init__(self, step, sense, mark, drive, dt=DT):
-        self._wheels = drive
+    def __init__(self, step, sense, mark, dt=DT):
         self.dt = dt
         self._step = step
         self.read = sense
@@ -113,7 +112,7 @@ class Motion:
         dist = float(np.linalg.norm(delta))
         samples = [ik(self._target + delta * blend(k / 20)) for k in range(21)]
         dq = 20 * np.max(np.abs(np.diff(samples, axis=0)))
-        duration = max(1.875 * dist / speed, sqrt(5.78 * dist / 3.5), dq / 2.05, 0.002)
+        duration = max(1.875 * dist / speed, sqrt(5.78 * dist / 3.5), dq / 1.27, 0.002)
         n = ceil(duration / self.dt)
         self._mark("move_to", xyz=target.tolist(), speed=speed, stop_n=stop_n)
         halted = False
@@ -130,26 +129,6 @@ class Motion:
         state["error_m"] = float(np.linalg.norm(state["tcp"] - target))
         return state
 
-    def drive_to(self, y, speed=0.42):
-        if not -0.95 <= y <= 0.15 or not 0.05 <= speed <= 0.60:
-            raise ValueError("Drive limit")
-        self._mark("drive_to", y=y, speed=speed)
-        v = 0.0
-        for _ in range(round(6 / self.dt)):
-            obs = self.read()
-            err = y - obs["y"]
-            if abs(err) < 0.00035 and abs(obs["velocity"]) < 0.004:
-                break
-            goal = min(speed, sqrt(max(0.0, 1.40 * abs(err))), 5.0 * abs(err)) * (
-                1.0 if err > 0 else -1.0
-            )
-            v += max(-0.94 * self.dt, min(0.94 * self.dt, goal - v))
-            self._wheels(v)
-            self._drive(self._prev)
-        self._wheels(0.0)
-        self._hold(0.12)
-        return self.read()
-
 
 class Skills:
     """Optional macros, implemented wholly in terms of the public motion calls."""
@@ -158,6 +137,29 @@ class Skills:
 
     def __init__(self, motion):
         self.m = motion
+
+    def open_lid(self):
+        """Capture the handle between the two pads and draw the cover along its rails."""
+        self.m.move_to((0.368, -0.045, 0.193))
+        self.m.move_to((0.368, -0.045, 0.129), speed=0.12)
+        self.m.grip(0.0, 8.0)
+        self.m.move_to((0.368, 0.227, 0.129), speed=0.18)
+        self.m.grip(0.08)
+        return self.m.move_to((0.368, 0.227, 0.192))
+
+    def seal_lid(self):
+        """Use the outside of the closed fingers on the far side of the handle."""
+        self.m.move_to((0.368, 0.300, 0.192))
+        self.m.grip(0.0, 8.0)
+        self.m.move_to((0.368, 0.300, 0.13), speed=0.16)
+        self.m.move_to((0.368, 0.276, 0.13), speed=0.13)
+        self.m.move_to((0.368, 0.248, 0.13), speed=0.035)
+        self.m.move_to((0.368, 0.023, 0.13), speed=0.17, stop_n=6.0)
+        self.m.move_to((0.368, -0.003, 0.13), speed=0.032, stop_n=3.0)
+        self.m.wait(0.12)
+        self.m.move_to((0.368, 0.045, 0.13), speed=0.14)
+        self.m.move_to((0.368, 0.045, 0.19))
+        return self.m.grip(0.08)
 
     def pick(self, xyz, force=6.0):
         top = (*xyz[:2], self.clear)

@@ -1,11 +1,11 @@
 {
-  "id": "dont-starve-together-cold-storage-ridgeback",
+  "id": "dont-starve-together-cold-storage-gen3",
   "game": "Don't Starve Together",
   "part": "Keep five portions from rotting by day four with just two Salt Box spaces",
   "ability": "Thinking ahead",
   "robot": {
     "base": "wheeled",
-    "model": "DFKI OmniPick (Clearpath Ridgeback and Franka Emika Panda)",
+    "model": "Kinova Gen3 (7 DoF) on Clearpath Ridgeback with Franka Hand",
     "hand": "gripper",
     "robots": 1
   },
@@ -39,7 +39,9 @@
   "prohibited_events": [
     "incomplete_storage",
     "invalid_storage",
-    "disturbed_storage"
+    "disturbed_storage",
+    "open_box",
+    "broken_seal"
   ],
   "on_github": null
 }

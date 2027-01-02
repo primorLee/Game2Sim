@@ -138,6 +138,29 @@ class Skills:
     def __init__(self, motion):
         self.m = motion
 
+    def open_lid(self):
+        """Capture the handle between the two pads and draw the cover along its rails."""
+        self.m.move_to((0.368, -0.045, 0.193))
+        self.m.move_to((0.368, -0.045, 0.129), speed=0.12)
+        self.m.grip(0.0, 8.0)
+        self.m.move_to((0.368, 0.227, 0.129), speed=0.18)
+        self.m.grip(0.08)
+        return self.m.move_to((0.368, 0.227, 0.192))
+
+    def seal_lid(self):
+        """Use the outside of the closed fingers on the far side of the handle."""
+        self.m.move_to((0.368, 0.300, 0.192))
+        self.m.grip(0.0, 8.0)
+        self.m.move_to((0.368, 0.300, 0.13), speed=0.16)
+        self.m.move_to((0.368, 0.276, 0.13), speed=0.13)
+        self.m.move_to((0.368, 0.248, 0.13), speed=0.035)
+        self.m.move_to((0.368, 0.023, 0.13), speed=0.17, stop_n=6.0)
+        self.m.move_to((0.368, -0.003, 0.13), speed=0.032, stop_n=3.0)
+        self.m.wait(0.12)
+        self.m.move_to((0.368, 0.045, 0.13), speed=0.14)
+        self.m.move_to((0.368, 0.045, 0.19))
+        return self.m.grip(0.08)
+
     def pick(self, xyz, force=6.0):
         top = (*xyz[:2], self.clear)
         if self.m.read()["width"] < 0.063:

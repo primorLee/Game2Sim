@@ -24,12 +24,14 @@ def pack(motion, panel, *, by_percent=False, omit=False, choice=None, aims=BOARD
     salts = iter([0, 1])
     ice = iter([2, 3, 4])
     tools = Skills(motion)
+    tools.open_lid()
     for i, (x, y) in enumerate(aims):
         cell = next(salts if i in selected else ice)
         if omit and i == keep:
             continue
         tools.pick((x, y, 0.034))
         tools.place((*SLOTS[cell], HEIGHT + HALF))
+    tools.seal_lid()
     tools.press(PRESS, TOP)
 
 

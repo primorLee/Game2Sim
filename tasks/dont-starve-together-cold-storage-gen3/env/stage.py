@@ -2,7 +2,7 @@
 
 from pxr import Gf, PhysxSchema as P, Usd, UsdGeom as G, UsdPhysics as U
 from .rules import PRESS, TOP, TRAVEL, FOOD, HEIGHT, SLOTS
-from .platform import material, panda, box, pose, dynamic, collision, connect, drive
+from .platform import material, arm, box, pose, dynamic, collision, connect, drive
 
 
 def make(start, friction=1.1, dt=0.002):
@@ -26,7 +26,7 @@ def make(start, friction=1.1, dt=0.002):
     pad = material(stage, "Pad", friction)
     portion = material(stage, "Metal", 1.0)
     support = material(stage, "Board", 0.64)
-    panda(stage, pad)
+    arm(stage, pad)
     box(stage, "/World/table", (0.565, 0.0, -0.025), (0.870, 1.36, 0.05), support)
     box(stage, "/World/floor", (0.4, -0.45, -0.825), (3.0, 3.6, 0.1), support)
     for x in (0.356, 0.944):
@@ -87,4 +87,20 @@ def make(start, friction=1.1, dt=0.002):
     guide.CreateLowerLimitAttr(-TRAVEL)
     guide.CreateUpperLimitAttr(0.0)
     drive(guide, "linear", 400, 2, 100, 0.0)
+    # Sliding Salt Box lid with a welded handle. The prismatic rail
+    # constrains five DOFs. Its damper can dissipate energy but never
+    # commands a position. All motion must come from external contact.
+    path = "/World/lid"
+    origin = (0.368, 0.0325, 0.100)
+    metal = material(stage, "Handle", 0.92)
+    lid = pose(G.Xform.Define(stage, path), origin)
+    dynamic(lid, 0.19, True)
+    box(stage, path + "/cover", (0.0, 0.0, 0.0), (0.114, 0.230, 0.010), metal)
+    box(stage, path + "/pull", (0.0, -0.0775, 0.026), (0.044, 0.032, 0.042), metal)
+    rail = U.PrismaticJoint.Define(stage, "/World/slide")
+    connect(rail, None, path, origin)
+    rail.CreateAxisAttr("Y")
+    rail.CreateLowerLimitAttr(0.0)
+    rail.CreateUpperLimitAttr(0.275)
+    drive(rail, "linear", 0.0, 9.0, 35.0, 0.0)
     return stage

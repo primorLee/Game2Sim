@@ -6,8 +6,7 @@ import numpy as np
 import omni.physics.tensors as tensors
 from omni.physx import get_physx_simulation_interface
 from pxr import UsdUtils, PhysicsSchemaTools
-from .stage import make
-from .platform import PANDA, ROOT, FINGERS, NAMES, KP, HUBS, WHEEL
+from .stage import ARM, ROOT, FINGERS, NAMES, KP, make
 from .rules import FOOD, TOP, DT
 
 
@@ -40,32 +39,33 @@ class World:
             self.sim.fetch_results()
             self.view = tensors.create_simulation_view("numpy", self.key)
             self.view.set_subspace_roots("/")
-            self.arm = self.view.create_articulation_view(ROOT + "/chassis")
+            self.arm = self.view.create_articulation_view(ROOT)
             self.food = self.view.create_rigid_body_view("/World/Food/*")
             self.button = self.view.create_rigid_body_view("/World/button")
+            self.lid = self.view.create_rigid_body_view("/World/lid")
+            if self.lid.count != 1:
+                raise RuntimeError("missing lid")
             if (self.arm.count, self.food.count, self.button.count) != (1, 5, 1):
                 raise RuntimeError("Missing rigid bodies or articulation")
             meta = self.arm.shared_metatype
             self.joints = np.array([list(meta.dof_names).index(x) for x in NAMES])
-            self.wheels = np.array([list(meta.dof_names).index(x) for x in HUBS])
-            self.speed = 0.0
             self.links = tuple(meta.link_names)
-            self.base = self.links.index("chassis")
             self.hand = self.links.index("hand")
             names = [p.split("/")[-1] for p in self.food.prim_paths]
             self.indices = np.array([names.index(x) for x in FOOD])
             self.index = np.array([0], dtype=np.int32)
-            self.target = np.zeros((1, 13), np.float32)
+            self.target = np.zeros((1, 9), np.float32)
             self.vel = np.zeros_like(self.target)
             self.kp = np.array(KP)
             self.limit = self.arm.get_dof_max_forces().copy()
             self.effort = None
             self.n = 0
             self.hits = {}
+            self.handle = np.zeros(2)
             self.touch = np.zeros((7, 2))
             self.support = np.zeros((5, 3))
             self._read()
-            if not np.allclose(self.q, PANDA["home"], atol=0.003):
+            if not np.allclose(self.q, ARM["home"], atol=0.003):
                 raise RuntimeError(f"Invalid home pose {self.q}")
         except BaseException:
             self.close()
@@ -74,13 +74,12 @@ class World:
     def _read(self):
         self.q = self.arm.get_dof_positions()[0, self.joints]
         self.pose = self.food.get_transforms()[self.indices]
+        self.slide = float(self.lid.get_transforms()[0, 1]) - 0.0325
         self.stroke = TOP - 0.006 - float(self.button.get_transforms()[0, 2])
 
     def sense(self):
         tcp = pad_center(self.arm.get_link_transforms()[0, self.hand])
         return dict(
-            y=float(self.arm.get_root_transforms()[0, 1]),
-            velocity=float(self.arm.get_root_velocities()[0, 1]),
             q=self.q.copy(),
             tcp=tcp,
             width=float(sum(self.q[7:])),
@@ -90,11 +89,7 @@ class World:
 
     def tick(self, q, vel, width, limit):
         a, idx = self.arm, self.joints
-        g = a.get_gravity_compensation_forces()[0]
-        if g.shape != (19,):
-            raise RuntimeError("Expected six floating-base and thirteen joint entries")
-        self.target[0, idx[:7]] = q + g[6:][idx[:7]] / self.kp
-        self.vel[0, self.wheels] = -self.speed / WHEEL
+        self.target[0, idx[:7]] = q + a.get_gravity_compensation_forces()[0, idx[:7]] / self.kp
         self.target[0, idx[7:]] = width / 2
         self.vel[0, idx[:7]] = vel
         if self.effort != limit:
@@ -111,6 +106,7 @@ class World:
 
     def _contacts(self):
         self.touch.fill(0.0)
+        self.handle.fill(0.0)
         self.support.fill(0.0)
         self.hits.clear()
         headers, points = self.sim.get_contact_report()
@@ -128,6 +124,8 @@ class World:
             if a in FINGERS:
                 a, b = b, a
             if b in FINGERS:
+                if a == "lid":
+                    self.handle[FINGERS.index(b)] += force
                 row = FOOD.index(a) if a in FOOD else (5 if a == "button" else 6)
                 self.touch[row, FINGERS.index(b)] += force
             elif a in FOOD or b in FOOD:
@@ -136,6 +134,6 @@ class World:
                     self.support[FOOD.index(item), ("rack", "salt", "ice").index(base)] += force
 
     def close(self):
-        self.button = self.arm = self.food = self.view = None
+        self.lid = self.button = self.arm = self.food = self.view = None
         self.sim.detach_stage()
         self.cache.Erase(self.stage)

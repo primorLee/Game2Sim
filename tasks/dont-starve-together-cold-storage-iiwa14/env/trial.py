@@ -26,12 +26,18 @@ class Episode:
         self.off = tuple(off)
         self.panel = tuple(self.start["percent"].items())
         self.world = World(self.start, friction, dt)
-        self.motion = Motion(self.step, self.world.sense, self.mark, self.drive, dt=dt)
+        self.motion = Motion(self.step, self.world.sense, self.mark, dt=dt)
         self.events = []
         self.record = record
         self.actions = []
         self.frames = []
         self.switch = []
+        self.rail = []
+        self.opened = False
+        self.sealed = False
+        self.at_seal = None
+        self.pull = self.push = 0.0
+        self.previous = self.world.slide
         self.samples = []
         self.lifts = set()
         self.credit = {}
@@ -44,9 +50,6 @@ class Episode:
         self.at_press = None
         self.note("reset", seed=seed, twin=twin, dt_s=dt)
         self.capture()
-
-    def drive(self, v):
-        self.world.speed = float(v)
 
     @property
     def t(self):
@@ -141,6 +144,32 @@ class Episode:
     def step(self, q, vel, width, force):
         w = self.world
         w.tick(q, vel, width, force)
+        # Credit travel under actual load, not the requested joint path.
+        dy = w.slide - self.previous
+        self.previous = w.slide
+        if self.record:
+            self.rail.append((w.slide, *w.handle, float(sum(w.q[7:]))))
+        if not self.opened:
+            if min(w.handle) > 0.10:
+                self.pull += dy
+            if w.slide >= 0.255 and self.pull >= 0.16:
+                self.opened = True
+                self.note(
+                    "opened", mm=round(w.slide * 1000, 3), loaded_mm=round(self.pull * 1000, 3)
+                )
+                self.capture()
+        elif not self.sealed:
+            if max(w.handle) > 0.05 and sum(w.q[7:]) < 0.012:
+                self.push -= dy
+            if w.slide < 0.008 and self.push >= 0.16:
+                self.sealed = True
+                self.at_seal = self.credit.copy()
+                self.note(
+                    "sealed", mm=round(w.slide * 1000, 3), loaded_mm=round(self.push * 1000, 3)
+                )
+                self.capture()
+        elif w.slide > 0.014:
+            self.end("broken_seal")
         if w.n % (5 * self.scale) == 0:
             for i, n in enumerate(FOOD):
                 if n not in self.lifts and w.pose[i, 2] > 0.115 and min(w.touch[i]) > 0.01:
@@ -177,7 +206,9 @@ class Episode:
             self.note(
                 "release", peak_mm=round(self.peak * 1000, 3), rest_mm=round(w.stroke * 1000, 3)
             )
-            if self.credit != self.at_press:
+            if not self.opened or not self.sealed or w.slide > 0.008:
+                self.end("open_box")
+            if self.credit != self.at_press or self.at_seal != self.at_press:
                 self.end("disturbed_storage")
             slots = {n: self.credit.get(n) for n in FOOD}
             status, self.remaining = conclude(self.start["percent"], slots, self.t, self.off)
@@ -215,6 +246,7 @@ class Episode:
         self.np.savez_compressed(
             path,
             **data,
+            rail=self.np.asarray(self.rail, dtype="f4"),
             button=self.np.asarray(self.switch, dtype="f4"),
             dof_names=self.world.arm.shared_metatype.dof_names,
             link_names=self.world.links,
