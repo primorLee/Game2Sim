@@ -17,4 +17,4 @@ The base of the robot is drawn as a box of the size of a Clearpath Ridgeback, 0.
 python env/fetch_assets.py     # run in the task folder. Downloads the UR5e and the 2F-85 at the fixed commit and checks every file against its SHA-256 in env/assets.json
 ```
 
-The textures need no download. Rendering makes them. The videos and the recordings of every seed are in a Hugging Face dataset, see the README.
+The textures need no download. Rendering makes them. The videos and the recordings of every seed are in the Hugging Face dataset [HanyueShen/keep-talking-and-nobody-explodes-wires](https://huggingface.co/datasets/HanyueShen/keep-talking-and-nobody-explodes-wires/tree/v3), tag `v3`, under Apache-2.0, made by `tools/record.py` and `tools/render.py` of the task folders. Local copies go into `downloads/`, which git ignores.

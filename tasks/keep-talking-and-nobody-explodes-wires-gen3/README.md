@@ -9,7 +9,7 @@ A wheeled robot with one arm defuses one bomb that lies face up on a workbench: 
 - Authors, three at most, and what each one did: Henry Shen, who asked for the task, set its limits, and is responsible for it. An AI assistant chose the game and built the task, see the work record
 - Others who helped: none
 - Ability: Understanding mechanisms
-- Length: in every trial of the winning plan, 5 scored sub-goals (each module disarmed) and 3 kinds of action: driving, looking at the serial plate from the rear side, and pulling a lead out of its sockets. Gripping the plug tab is done before every pull and is not counted, as CONTRIBUTING.md asks since 2 January
+- Length: in every trial of the winning plan, 5 scored sub-goals (each module disarmed) and 2 kinds of action that clearly count: driving and pulling a lead out of its sockets. The robot also drives round to the rear side and looks at the serial plate for at least 1 s, which we count as a third kind, but a reviewer may see it as looking rather than acting. It grips the plug tab before every pull, a simple grasp, which the list of 2 January 2027 no longer counts
 - Decision being tested: whether the robot drives round the bench to read the last digit of the serial number and applies the serial clause of the Wires rules, or applies the rules without it
 - Changes to the rules of the game: a wire is cut by pulling its lead out of its sockets, the robot has the manual's rules as code, and the bomb has only Wires modules. See [RULES.md](RULES.md)
 
@@ -25,6 +25,7 @@ A wheeled robot with one arm defuses one bomb that lies face up on a workbench: 
 - Your own policy: add a function `def my_plan(task)` to `policies/plans.py`. It gets the running task (`env/trial.py`, class `Task`) and returns nothing. A policy for a model should only use `agent.tools.Tools(task)`. `task.skills`, `task.sim`, and `task.layout` are for scripted plans. `agent/play.py` connects a function that gets an observation (instruction, picture, what the bomb shows) and returns a tool call. `run_trials.py tasks/keep-talking-and-nobody-explodes-wires-gen3 --try <its name>` plays a function of `policies/plans.py` and leaves the table alone
 - What is simplified:
   - The gripper is the Robotiq 2F-85 of Menagerie, a position servo on its tendon, unchanged. Its pads have friction 2.0 and stiffer contacts, as references/physics.md asks. The arm has gravity compensation within the torque limits of Menagerie, as for the Panda. Its mount, its column, its carrying pose, and how far the gripper opens are in `env/robot.py`
+  - The position servos of the Gen3 have less damping than in Menagerie (kv 20 and 10 in place of 100 and 50), with the same stiffness and torque limits, so that the joints follow their targets as the real arm does
   - A wire is "cut" when its lead is lifted 25 mm out of its two sockets. Each lead has a plug tab of 20 × 8 × 40 mm for the fingers, and the tabs sit alternately to the west and east of the module centre, so that a finger passes beside the neighbouring tab
   - The leads slide on a vertical joint with friction and touch only the fingers of the robot, not the casing
   - The bomb lies fixed on the bench. In the game the player turns it in the hands; here the robot drives round the bench to the rear side
@@ -58,16 +59,16 @@ MUJOCO_GL=egl python tools/render.py recordings/win-0.npz videos/win-0.mp4
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `win` | 16/16 | 0 | 80.86 | 5 | 100 |
-| Losing plan | `lose` | 0/16 | 0 | 71.19 | 1.25 | 25 |
-| Losing plan, tested rule off | `lose` | 16/16 | 0 | 77.67 | 5 | 100 |
-| Shortcut | `shortcut` | 0/16 | 0 | 47.38 | 0.69 | 13.75 |
-| Winning plan, new seeds | `win` | 16/16 | 0 | 81.06 | 5 | 100 |
+| Winning plan | `win` | 16/16 | 0 | 81.13 | 5 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 71.4 | 1.25 | 25 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 77.93 | 5 | 100 |
+| Shortcut | `shortcut` | 0/16 | 0 | 47.56 | 0.69 | 13.75 |
+| Winning plan, new seeds | `win` | 16/16 | 0 | 81.33 | 5 | 100 |
 <!-- /results -->
 
-- Videos: [a win of the Gen3, seed 0](https://huggingface.co/datasets/HanyueShen/keep-talking-and-nobody-explodes-wires/resolve/v2/gen3/win-0.mp4), 1280 × 720, on the same seed as the win of the Panda. The losing plan and the shortcut are shown with the Panda in [its folder](../keep-talking-and-nobody-explodes-wires). The main picture is the view of a player beside the robot, with the robot's head camera in a corner and the countdown, strikes, disarmed modules, serial number, action, plan, seed, and speed factor on the screen. The recordings of all 16 seeds of the winning plan and of seed 0 of the losing plan are in [the same dataset](https://huggingface.co/datasets/HanyueShen/keep-talking-and-nobody-explodes-wires/tree/v2/gen3/recordings), tag `v2`
+- Videos: [a win of the Gen3, seed 0](https://huggingface.co/datasets/HanyueShen/keep-talking-and-nobody-explodes-wires/resolve/v3/gen3/win-0.mp4), 1280 × 720, on the same seed as the win of the Panda. The losing plan and the shortcut are shown with the Panda in [its folder](../keep-talking-and-nobody-explodes-wires). The main picture is the view of a player beside the robot, with the robot's head camera in a corner and the countdown, strikes, disarmed modules, serial number, action, plan, seed, and speed factor on the screen. The recordings of all 16 seeds of the winning plan and of seed 0 of the losing plan are in [the same dataset](https://huggingface.co/datasets/HanyueShen/keep-talking-and-nobody-explodes-wires/tree/v3/gen3/recordings), tag `v3`
 - What was checked in the original game, and what only in simulation: nothing was checked by playing the game. The rules rest on the free Bomb Defusal Manual, which a second assistant (Codex) found and quoted, see RULES.md, and Henry Shen has checked it and the task before submission. Everything else was checked only in simulation
-- Checks that do not pass or do not apply, and why: all three pass. `check_task.py` notes `wrong_wire_cut` in the losing plan and the shortcut, which is how they lose: each wrong pull is a strike
+- Checks that do not pass or do not apply, and why: all three pass. One requirement may not be met: the winning plan has three kinds of action only if looking at the serial plate counts as one, see Length; without it there are two, driving and pulling. `check_task.py` notes `wrong_wire_cut` in the losing plan and the shortcut, which is how they lose: each wrong pull is a strike
 - How the trials ended: the winning plan by `bomb_defused` in all 16 and on all 16 new seeds (100 to 115, odd and even serial numbers), in about 81 s of the 300 s. The losing plan by `exploded` at the third strike in all 16, with 0 to 2 modules disarmed (1.25 on average). With `serial_clause` off it defused the bomb in all 16. The shortcut by `exploded` in all 16, with 0 to 2 modules disarmed. The plan `nothing` ends by `exploded_timer` after 300 s, a timeout
 - Shortcuts tried: pulling the wires of each module from the top until its light shows it disarmed, without the rules. It collects three strikes on every seed of the table (by construction of the seeds) and the bomb explodes. Every wrong pull is `wrong_wire_cut`, which `task.json` lists as prohibited, so with `strike_limit` off it would only finish through a prohibited event. Not tried: pulling two leads at once, or pushing the bomb
 - Does it matter how well the work is done: yes. The tabs of neighbouring leads are 22 mm apart and the fingers open to 32 mm; the tests check that one pull lifts exactly one lead. We did not measure how much aim error the plans bear
