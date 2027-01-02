@@ -28,17 +28,17 @@ class VisualPlans(unittest.TestCase):
         import numpy as np
 
         def actions(plan, audible):
-            robot = Mock(spec=["observe", "grasp", "drive", "place", "press"])
+            robot = Mock(spec=["observe", "grasp", "drive", "place", "press", "push"])
             observation = dict(wrist_rgb=self.frame, done=False)
             if audible is not None:
                 observation["audio"] = np.array([audible], dtype=float)
             robot.observe.return_value = observation
             plan(robot)
             self.assertEqual(robot.place.call_count, 5)
-            self.assertEqual(robot.grasp.call_count, 6)
+            self.assertEqual(robot.grasp.call_count, 5)
             self.assertEqual(
                 robot.method_calls[-4:],
-                [call.drive(0, 4.22), call.press(), call.drive(0, 4.40), call.grasp()],
+                [call.drive(0, 4.22), call.press(), call.drive(0, 4.40), call.push()],
             )
             return robot.drive.call_args_list
 

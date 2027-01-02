@@ -9,10 +9,10 @@ class Rules(unittest.TestCase):
         game = Game()
         for i in range(5):
             game.cargo(i, True)
-        game.step(1, contact=True, pulled=True, robot_aboard=True)
+        game.step(1, contact=True, pushed=True, robot_aboard=True)
         self.assertFalse(game.completed)
         self.assertEqual(game.events[-1]["event"], "captured")
-        game.step(2, pulled=True, robot_aboard=True)
+        game.step(2, pushed=True, robot_aboard=True)
         self.assertEqual(game.seconds, 1)
 
     def test_requires_robot_and_five_distinct_items(self):
@@ -23,9 +23,12 @@ class Rules(unittest.TestCase):
                     game.cargo(i, True)
                     game.cargo(i, True)
                 game.sealed = True
-                game.step(10, pulled=True, robot_aboard=aboard)
+                game.step(10, pushed=True, robot_aboard=aboard)
                 self.assertEqual(game.completed, aboard and count == 5)
-                self.assertEqual(game.score, count)
+                self.assertEqual(len(game.aboard), count)
+                self.assertEqual(
+                    game.score, (183 if count == 4 else 240) if aboard else 0
+                )
                 self.assertFalse(game.timed_out)
 
     def test_removal_no_duplicate_credit(self):
@@ -36,9 +39,10 @@ class Rules(unittest.TestCase):
                 game.cargo(0, False)
             game.cargo(0, True)
             game.sealed = True
-            game.step(5, pulled=True, robot_aboard=True)
+            game.step(5, pushed=True, robot_aboard=True)
             self.assertEqual(game.completed, bool(off))
-            self.assertEqual(game.score, 5 if off else 1)
+            self.assertEqual(game.score, 30)
+            self.assertEqual(game.benchmark, 30 if off else 10)
             self.assertEqual(
                 any(e["event"] == "duplicate_credit" for e in game.events), bool(off)
             )
@@ -47,7 +51,7 @@ class Rules(unittest.TestCase):
         game = Game()
         game.step(DEADLINE - 0.001)
         self.assertFalse(game.over)
-        game.step(DEADLINE, pulled=True, robot_aboard=True)
+        game.step(DEADLINE, pushed=True, robot_aboard=True)
         self.assertTrue(game.timed_out)
         self.assertEqual(game.events[-1]["event"], "departure_timeout")
         game = Game(["departure"])

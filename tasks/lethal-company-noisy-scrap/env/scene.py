@@ -219,28 +219,36 @@ def compile_model(spec):
                 min(i, 3)
             ],
         )
-    lever = ET.SubElement(world, "body", name="handle", pos=f"{REACH} {LEVER} {PINCH}")
-    ET.SubElement(
+    # The unpowered bar sweeps forward about a transverse axle.
+    lever = E(world, "body", name="handle", pos=f"{REACH} {LEVER} .660", gravcomp="1")
+    E(
         lever,
         "joint",
         name="lever",
-        type="slide",
-        axis="0 0 1",
-        range="0 .09",
-        stiffness="35",
-        damping="3",
+        type="hinge",
+        axis="0 1 0",
+        range="0 .52",
+        stiffness=".22",
+        damping=".045",
     )
-    ET.SubElement(
+    E(
         lever,
         "geom",
         name="knob",
         type="box",
-        size=".04 .025 .03",
+        pos="-.035 0 .141",
+        size=".017 .066 .023",
         mass=".09",
         rgba=".9 .18 .05 1",
     )
-    ET.SubElement(
-        lever, "geom", type="cylinder", pos="0 0 -.099", size=".012 .069", mass=".02"
+    E(
+        lever,
+        "geom",
+        type="capsule",
+        fromto="0 0 0 -.032 0 .126",
+        size=".011",
+        mass=".02",
+        material="steel",
     )
     guard = ET.SubElement(world, "body", name="guard")
     for axis, direction in zip("xy", ("1 0 0", "0 1 0")):

@@ -49,7 +49,7 @@ class Stroke(TestCase):
         game = Game()
         for item in range(5):
             game.cargo(item, True)
-        game.step(1, pulled=True, robot_aboard=True)
+        game.step(1, pushed=True, robot_aboard=True)
         self.assertFalse(game.completed)
         self.assertEqual(game.events[-1]["event"], "door_open")
 
@@ -63,7 +63,7 @@ class Stroke(TestCase):
                 game.cargo(item, True)
             game.sealed = True
             game.cargo(2, False)
-            game.step(t, pulled=True, robot_aboard=True)
+            game.step(t, pushed=True, robot_aboard=True)
             self.assertFalse(game.completed)
             self.assertEqual(game.events[-1]["event"], outcome)
 

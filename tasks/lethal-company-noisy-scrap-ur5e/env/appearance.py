@@ -10,6 +10,36 @@ def vec(v):
     return " ".join(f"{float(s):.7g}" for s in v)
 
 
+# Seven segments, ordered clockwise from the top, then the middle.
+SEGMENTS = (
+    "abcdef",
+    "bc",
+    "abdeg",
+    "abcdg",
+    "bcfg",
+    "acdfg",
+    "acdefg",
+    "abc",
+    "abcdefg",
+    "abcdfg",
+)
+
+
+def show_status(model, cargo, value, sealed):
+    """Set instrument lights from the same public numbers in live and saved views."""
+    dark = model.material("unlit").id
+    green = model.material("greenled").id
+    amber = model.material("amberled").id
+    for i, digit in enumerate(f"{value:03d}"):
+        for seg in "abcdefg":
+            g = model.geom(f"digit{i}_{seg}").id
+            model.geom_matid[g] = amber if seg in SEGMENTS[int(digit)] else dark
+    for i in range(5):
+        model.geom_matid[model.geom(f"load{i}").id] = green if i < cargo else dark
+    for i in range(3):
+        model.geom_matid[model.geom(f"latch{i}").id] = green if sealed else amber
+
+
 def dress(root):
     folder = Path(__file__).with_name("materials")
     world = root.find("worldbody")
@@ -72,13 +102,15 @@ def dress(root):
         ("electric", 0.1),
         ("service", 0.1),
         ("hold", 0.1),
-        ("pull", 0.1),
+        ("push", 0.1),
+        ("value", 0.0),
         ("outer", 0.1),
         ("lane", 0.1),
     ]:
         texture(name, shine)
     for name in ("depot", "freight", "lock", "safety", "cold", "motor", "cell", "tag"):
         texture(name)
+    material("unlit", (32, 44, 46), 0.06)
     material("rubber", (21, 28, 31), 0.15, 0.24)
     material("gunmetal", (46, 55, 61), 0.55, 0.34)
     material("brass", (198, 138, 57), 0.6, 0.35)
@@ -350,21 +382,19 @@ def dress(root):
     box((-1.1, -4.51, 1.65), (0.092, 0.11, 0.018), "gunmetal")
     box((-1.1, -4.51, 1.626), (0.077, 0.09, 0.01), "lamp")
 
-    # Sealed cargo hatch. Five recessed pads and the spring-loaded pull handle.
+    # Sealed cargo hatch. Five recessed pads and the spring-loaded departure lever.
     coat(world.find("geom[@name='bay']"), "steel")
     coat(world.find("geom[@name='switch']"), "gunmetal")
     lever = world.find("body[@name='handle']")
     coat(lever.find("geom[@name='knob']"), "redox")
-    box((0, 0, 0.0303), (0.032, 0.020, 0.0006), "warning", lever)
-    cyl((0, 0, -0.04), 0.018, 0.01, "brass", lever)
-    for z, r, h, mat in [
-        (0.64, 0.065, 0.012, "steel"),
-        (0.66, 0.043, 0.008, "rubber"),
-        (0.683, 0.031, 0.018, "brass"),
-    ]:
-        cyl((0.5545, 4.4, z), r, h, mat)
+    box((-0.035, 0, 0.1643), (0.015, 0.057, 0.0005), "warning", lever)
+    for side in (-1, 1):
+        cyl((-0.035, side * 0.066, 0.141), 0.014, 0.001, "steel", lever, axis="y")
+        cyl((-0.035, side * 0.067, 0.141), 0.006, 0.001, "brass", lever, axis="y")
+        box((0.5545, 4.4 + side * 0.047, 0.644), (0.038, 0.011, 0.035), "steel")
+    cyl((0.5545, 4.4, 0.660), 0.018, 0.063, "brass", axis="y")
     box((0.456, 4.4, 0.534), (0.004, 0.079, 0.074), "ochre")
-    plate("pull", (0.448, 4.4, 0.534), 0.144, 0.07)
+    plate("push", (0.448, 4.4, 0.534), 0.144, 0.07)
     box((0.548, 3.60, 0.333), (0.177, 0.581, 0.332), "paint")
     box((0.361, 3.6, 0.602), (0.015, 0.566, 0.047), "gunmetal")
     box((0.344, 3.6, 0.598), (0.003, 0.530, 0.008), "greenled")
@@ -855,14 +885,16 @@ def dress(root):
                 (0.004, 0.006, 0.038),
                 "chalk",
             )
-        box((0.773, y, 1.049), (0.004, 0.073, 0.006), "greenled")
+        box((0.773, y, 1.049), (0.004, 0.073, 0.006), "unlit", name=f"load{i}")
         box((0.746, y, 0.791), (0.008, 0.088, 0.024), "gunmetal")
         for dy in (-0.083, 0.083):
             box((0.553, y + dy, 0.77), (0.14, 0.003, 0.003), "steel")
     box((0.815, 4.391, 1.08), (0.055, 0.203, 0.15), "gunmetal")
     plate("lock", (0.756, 4.391, 1.08), 0.368, 0.145)
-    for y in (4.245, 4.28, 4.315):
-        cyl((0.751, y, 1.19), 0.008, 0.009, "amberled", axis="x")
+    for i, y in enumerate((4.245, 4.28, 4.315)):
+        cyl((0.751, y, 1.19), 0.008, 0.009, "amberled", axis="x").set(
+            "name", f"latch{i}"
+        )
     for y in (2.728, 4.65):
         for z in (0.49, 1.86):
             box((0.83, y, z), (0.06, 0.05, 0.171), "gunmetal")
@@ -873,8 +905,24 @@ def dress(root):
         box((0.829, 3.67, z), (0.028, 1.006, 0.016), "steel")
     for y in (3.818, 4.658):
         box((0.816, y, 1.5), (0.025, 0.012, 0.169), "gunmetal")
-    # A bank of physical dials over the cargo deck.
-    for y in (4.03, 4.26, 4.49):
+    # The ship's readout is visible in the scene, including through robot cameras.
+    box((0.816, 4.356, 1.50), (0.021, 0.272, 0.123), "gunmetal")
+    box((0.793, 4.356, 1.50), (0.003, 0.259, 0.109), "rubber")
+    plate("value", (0.787, 4.50, 1.50), 0.204, 0.166)
+    segments = [
+        (0, 0.071),
+        (-0.034, 0.036),
+        (-0.034, -0.036),
+        (0, -0.071),
+        (0.034, -0.036),
+        (0.034, 0.036),
+        (0, 0),
+    ]
+    for i, y in enumerate((4.336, 4.240, 4.144)):
+        for name, (dy, dz) in zip("abcdefg", segments):
+            size = (0.0018, 0.027, 0.005) if dy == 0 else (0.0018, 0.005, 0.028)
+            box((0.786, y + dy, 1.50 + dz), size, "unlit", name=f"digit{i}_{name}")
+    for y in (3.960,):
         for x, r, mat in (
             (0.817, 0.102, "gunmetal"),
             (0.804, 0.085, "steel"),

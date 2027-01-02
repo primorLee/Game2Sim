@@ -5,11 +5,11 @@ import gzip
 import json
 
 from env.detect import Held, resting, aboard, PushButton
-from env.rules import REQUIRED
 import numpy as np
 import mujoco as mj
 from env.scene import SLOTS, LEVER, REACH
-from env.arm import build, stroke
+from env.arm import build, stroke, lever_path
+from env.appearance import show_status
 
 DT = 0.02
 FAR = -4.6
@@ -24,6 +24,9 @@ class Simulation:
         self.lower = stroke(self.ik, 0, round(0.60 / DT))
         self.raise_load = stroke(self.ik, 0, round(0.70 / DT))[::-1]
         self.release = stroke(self.ik, 0.008, math.ceil(0.65 / DT))
+        # The button needs less stroke than a grasp. Avoid the plunger limit.
+        self.button_stroke = stroke(self.ik, 0.006, round(0.60 / DT))
+        self.approach, self.sweep = lever_path(self.ik)
         self.game = game
         self.start = dict(spec, qpos=self.d.qpos.round(6).tolist())
         self.rattle = False
@@ -42,6 +45,7 @@ class Simulation:
         self.button = PushButton()
         self.close_at = None
         self.pad = self.m.geom("pushpad").id
+        self.push_dwell = Held(0.030)
         self.lever_knob = self.m.geom("knob").id
         self.plunger = self.d.joint("plunger").qpos
         self.hatch = self.d.joint("hatch").qpos
@@ -64,7 +68,14 @@ class Simulation:
         d = self.d
         events = self.game.events[self.next_event :]
         for event in events:
-            if event["event"] in ("drive", "grasp", "place", "press_attempt", "wait"):
+            if event["event"] in (
+                "drive",
+                "grasp",
+                "place",
+                "press_attempt",
+                "push_attempt",
+                "wait",
+            ):
                 self.action = event["event"]
         row = dict(
             t=self.game.seconds,
@@ -74,6 +85,8 @@ class Simulation:
             u=d.ctrl.tolist(),
             contacts=d.contact.geom.tolist(),
             score=self.game.score,
+            cargo=len(self.game.aboard),
+            benchmark=self.game.benchmark,
             rattle=self.rattle,
             sealed=self.game.sealed,
             held=[i for i, state in enumerate(self.lifted) if state.on],
@@ -95,6 +108,7 @@ class Simulation:
             self.renderer = mj.Renderer(
                 self.m, height=360, width=640, max_geom=self.m.ngeom + 64
             )
+        show_status(self.m, len(self.game.aboard), self.game.score, self.game.sealed)
         self.renderer.update_scene(self.d, camera=camera)
         return self.renderer.render()
 
@@ -150,7 +164,7 @@ class Simulation:
                 game.seconds,
                 depth,
                 finger,
-                game.score >= len(REQUIRED) and aboard(self.d.qpos),
+                game.full and aboard(self.d.qpos),
             )
             if event:
                 game.tell(event, depth=round(depth, 5))
@@ -171,8 +185,17 @@ class Simulation:
         fingers = [set() for _ in self.cargo]
         on_deck = set()
         hit = None
+        pushing = False
         bodies = self.m.geom_bodyid
-        for a, b in d.contact.geom:
+        contacts = d.contact
+        for index, (a, b) in enumerate(contacts.geom):
+            if self.lever_knob in (a, b):
+                # MuJoCo's normal points from geom a to b. Require a finger
+                # against the back of the bar, not a tap on its top surface.
+                other = b if a == self.lever_knob else a
+                nx = contacts[index].frame[0] * (-1 if a == self.lever_knob else 1)
+                if bodies[other] in self.fingers and nx >= 0.70:
+                    pushing = True
             if a == self.patrol or b == self.patrol:
                 other = b if a == self.patrol else a
                 if hit is None and self.m.body_rootid[bodies[other]] == self.robot:
@@ -208,15 +231,16 @@ class Simulation:
         if hit is not None:
             game.tell("patrol_contact", geoms=[self.patrol, hit])
         self._door()
-        pulled = bool(
-            self.lever[0] >= 0.065 and self._touches(self.lever_knob) == self.fingers
+        pushed = (
+            self.push_dwell.step(game.seconds, pushing and self.lever[0] >= 0.425)
+            == "began"
         )
-        if pulled:
-            game.tell("pull", travel_m=round(float(d.joint("lever").qpos[0]), 4))
+        if pushed:
+            game.tell("push", angle_rad=round(float(self.lever[0]), 5))
         game.step(
             game.seconds,
             contact=hit is not None,
-            pulled=pulled,
+            pushed=pushed,
             robot_aboard=aboard(d.qpos),
         )
 
@@ -302,12 +326,23 @@ class Simulation:
         if self.game.over:
             return
         self.game.tell("press_attempt")
-        self.follow(self.lower, 0.18)
-        self.follow(self.lower[::-1], 0.2)
+        self.follow(self.button_stroke, 0.18)
+        self.follow(self.button_stroke[::-1], 0.2)
+
+    def push(self):
+        if self.game.over:
+            return
+        self.game.tell("push_attempt")
+        self.follow(self.approach, 0.08)
+        self.follow(self.sweep, 0.28)
+        # A miss leaves the robot free to align and try again.
+        if not self.game.over:
+            self.follow(self.sweep[::-1], 0.10)
+            self.follow(self.approach[::-1], 0.18)
 
     def depart(self):
         self.drive(0, LEVER)
-        self.pick()
+        self.push()
 
     def wait(self):
         while not self.game.over:
@@ -331,7 +366,8 @@ class Tools:
             wrist_rgb=sim.picture("wrist"),
             audio=sim.cue(),
             seconds_left=max(0.0, sim.game.time_limit - sim.game.seconds),
-            cargo=sim.game.score,
+            cargo=len(sim.game.aboard),
+            value=sim.game.score,
             door_closed=sim.game.sealed,
             xy=sim.d.qpos[:2].copy(),
             done=sim.game.over,
@@ -350,6 +386,9 @@ class Tools:
 
     def press(self):
         self._sim.press()
+
+    def push(self):
+        self._sim.push()
 
     def wait(self, seconds):
         if not 0 < seconds <= 300:

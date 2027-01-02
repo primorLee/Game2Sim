@@ -1,4 +1,4 @@
-"""Solve a vertical Jacobian IK stroke in scratch data, then use actuator control."""
+"""Solve Jacobian IK paths in scratch data, then use actuator control."""
 
 import numpy as np
 import mujoco as mj
@@ -49,6 +49,25 @@ def stroke(ik, height, steps):
             for t in np.linspace(0, 1, steps + 1)
         ]
     )
+
+
+def lever_path(ik):
+    """Retract before descending, then push the bar forward at constant height."""
+
+    def ease(u):
+        u = min(1, max(0, u))
+        return u * u * (3 - 2 * u)
+
+    ik.q[:] = ik.home
+    down = [
+        ik.solve(ik.top - [0.084 * ease(t / 0.80), 0, 0.130 * ease((t - 0.18) / 0.82)])
+        for t in np.linspace(0, 1, 45)
+    ]
+    forward = [
+        ik.solve(ik.top + [0.087 * ease(t) - 0.084, 0, -0.130])
+        for t in np.linspace(0, 1, 39)
+    ]
+    return np.array(down), np.array(forward)
 
 
 def build(spec):

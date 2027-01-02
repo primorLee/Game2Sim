@@ -88,7 +88,7 @@ def _visual_return(robot, detour_load=None):
     robot.drive(0, 4.22)
     robot.press()
     robot.drive(0, 4.40)
-    robot.grasp()
+    robot.push()
 
 
 def vision_baseline(robot):
