@@ -33,7 +33,7 @@ We invite researchers and developers to build tasks for Game2Sim. **If your task
 
 The [catalog](CATALOG.md) has 53 games to choose from. The [progress board](https://game2sim.com/progress/) shows which of them are still free, who is building what, how far each task is, and the points.
 
-1. **Claim.** Pick a game, or bring your own. Write down the rules of one part of it and choose two robots of different kinds that exist, which are the first two steps of the [Skill](skills/game2sim/SKILL.md). Then [propose this part](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md), so that others see what you build. Several teams may build the same part, and the first to finish it gets it.
+1. **Claim.** Pick a game, or bring your own. Write down the rules of one part of it and choose three robots of different models, which are the first two steps of the [Skill](skills/game2sim/SKILL.md). Then [propose this part](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md), so that others see what you build. Several teams may build the same part, and the first to finish it gets it.
 2. **Build.** The other steps of the Skill lead you and your AI assistant to a tested task. A laptop is enough for many simulators, and you do not have to train a policy.
 3. **Review.** Open a pull request and fill in its form. GitHub plays your trials again by itself, an AI answers [ten questions](skills/game2sim/references/review.md#the-ten-questions) about the level and its pictures, and a reviewer decides. We aim to give a first answer within three days. The [review criteria](REVIEW.md) say how.
 4. **Merge.** The task joins the repository with your names on it, and you join the authors of the next version of the paper.

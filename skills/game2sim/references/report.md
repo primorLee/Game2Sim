@@ -10,13 +10,13 @@ A task for the repository also hands in the recording of one trial for every see
 
 ## The videos
 
-A submission has two videos of the first robot, and one of [the second](robot.md#the-second-robot).
+A submission has two videos of the first robot, and one of [each other robot](robot.md#three-robots).
 
 | | What it shows |
 |---|---|
 | A win | One whole trial, from the kind of view that a player of the game has |
 | A loss | A trial that ends by the rule you test, with the moment at which it is decided. For basic manipulation, show the shortcut and what it scores |
-| A win with the second robot | The same seed as in the first video, so that people can compare the two |
+| A win with each of the other robots | The same seed as in the first video, so that people can compare them |
 
 - Make them 720p or larger, and at most five minutes long after you speed them up.
 - Put a small picture from a camera of the robot into a corner of the main picture.

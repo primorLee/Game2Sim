@@ -1,23 +1,39 @@
-"""Says under a pull request which lines of its form have no answer yet.
+"""Says under each open pull request which lines of its form have no answer yet.
 
     python .github/form.py          on GitHub, see workflows/form.yml
     python .github/form.py FILE     on your computer, where FILE holds the text of the pull request
 
 The questions come from pull_request_template.md, so a new line there is asked at once. A question with an "if"
-in it may stay open. The script reads the text of the pull request and none of its files, and its comment repeats
-nothing from that text. Needs Python 3.9 or later and nothing else.
+in it may stay open. A pull request is asked if it brings a new folder in tasks/. Drafts are left alone, and so are
+texts from before the form came in, until their authors change them. The script reads the text of a pull request and
+the names of its files, and its comment repeats nothing from them. Needs Python 3.9 or later and nothing else.
 """
 
 import json
 import os
 import re
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
-FORM = Path(__file__).resolve().parent / "pull_request_template.md"
+ROOT = Path(__file__).resolve().parent.parent
+FORM = ROOT / ".github" / "pull_request_template.md"
 LINK = "https://github.com/primorLee/Game2Sim/blob/main/.github/pull_request_template.md"
-MARK, BOT = "<!-- form -->", "github-actions[bot]"
+MARK, BOT = "<!-- form -->", "github-actions"
+SINCE = "2027-01-02T02:45:00Z"  # when the form came in
+PULLS = """query($owner: String!, $name: String!, $after: String) {
+  repository(owner: $owner, name: $name) {
+    pullRequests(states: OPEN, first: 50, after: $after) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        number body isDraft createdAt lastEditedAt
+        files(first: 100) { nodes { path } }
+        comments(first: 100) { nodes { databaseId body author { login } } }
+      }
+    }
+  }
+}"""
 
 
 def plain(text):
@@ -62,8 +78,10 @@ def unanswered(asked, text):
     return [(section, q) for section, q in asked if not re.search(r"\w", said.get(q, "")) and not re.search(r"\bif\b", q)]
 
 
-def is_task(asked, title, text):
-    return title.lower().lstrip().startswith("[task]") or sum(plain(q) in plain(text) for _, q in asked) >= 5
+def is_task(paths):
+    """Whether one of the files stands in a task folder that main does not have."""
+    folders = {path.split("/")[1] for path in paths if re.match("tasks/[^/]+/", path)}
+    return any(not (ROOT / "tasks" / folder).exists() for folder in folders)
 
 
 def comment(missing):
@@ -72,14 +90,39 @@ def comment(missing):
     lines = "\n".join(f"- {section}: {question}" for section, question in missing)
     return (f"{MARK}\nThese lines of the [form]({LINK}) have no answer yet:\n\n{lines}\n\n"
             "Please add them to the text at the top of this page. An AI reads the form first, together with your pictures, videos, and code, "
-            "and then a person decides. If this is a small fix and not a task, delete the form. This comment renews itself.")
+            "and then a person decides. This comment renews itself within a few hours.")
 
 
-def github(method, path, body=None):
-    request = urllib.request.Request(f"https://api.github.com/{path}", method=method, data=json.dumps(body).encode() if body else None,
+def to_say(asked, pulls):
+    """(number, id of our old comment, new words) for each pull request whose comment is missing or out of date."""
+    for pull in pulls:
+        if pull["isDraft"] or (pull["lastEditedAt"] or pull["createdAt"]) < SINCE or not is_task(f["path"] for f in pull["files"]["nodes"]):
+            continue
+        ours = next((c for c in pull["comments"]["nodes"] if c["author"] and c["author"]["login"] == BOT and c["body"].startswith(MARK)), None)
+        missing = unanswered(asked, pull["body"] or "")
+        words = comment(missing)
+        if ours["body"] != words if ours else missing:
+            yield pull["number"], ours and ours["databaseId"], words
+
+
+def github(method, path, body):
+    request = urllib.request.Request(f"https://api.github.com/{path}", method=method, data=json.dumps(body).encode(),
                                      headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "Accept": "application/vnd.github+json"})
     with urllib.request.urlopen(request, timeout=30) as answer:
         return json.load(answer)
+
+
+def open_pulls(owner, name):
+    after = None
+    while True:
+        answer = github("POST", "graphql", {"query": PULLS, "variables": {"owner": owner, "name": name, "after": after}})
+        if answer.get("errors"):
+            raise SystemExit(json.dumps(answer["errors"]))
+        page = answer["data"]["repository"]["pullRequests"]
+        yield from page["nodes"]
+        if not page["pageInfo"]["hasNextPage"]:
+            return
+        after = page["pageInfo"]["endCursor"]
 
 
 def main():
@@ -87,25 +130,14 @@ def main():
     if len(sys.argv) > 1:
         print(comment(unanswered(asked, Path(sys.argv[1]).read_text(encoding="utf-8"))))
         return
-    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
-    pull, home = event["pull_request"], f"repos/{event['repository']['full_name']}/issues"
-    title, text = pull["title"], pull["body"] or ""
-    if not is_task(asked, title, text):
-        print("This is not a task, so nothing is asked.")
-        return
-    missing, page, ours = unanswered(asked, text), 1, None
-    while not ours:
-        comments = github("GET", f"{home}/{pull['number']}/comments?per_page=100&page={page}")
-        ours = next((c for c in comments if c["user"]["login"] == BOT and c["body"].startswith(MARK)), None)
-        page += 1
-        if len(comments) < 100:
-            break
-    words = comment(missing)
-    if ours and ours["body"] != words:
-        github("PATCH", f"{home}/comments/{ours['id']}", {"body": words})
-    elif missing and not ours:
-        github("POST", f"{home}/{pull['number']}/comments", {"body": words})
-    print(f"{len(missing)} of {len(asked)} lines have no answer.")
+    home = os.environ["GITHUB_REPOSITORY"]
+    for number, old, words in to_say(asked, open_pulls(*home.split("/"))):
+        if old:
+            github("PATCH", f"repos/{home}/issues/comments/{old}", {"body": words})
+        else:
+            github("POST", f"repos/{home}/issues/{number}/comments", {"body": words})
+        print(f"Pull request {number}: {'renewed' if old else 'new'} comment.")
+        time.sleep(1)
 
 
 if __name__ == "__main__":

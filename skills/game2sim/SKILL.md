@@ -23,7 +23,7 @@ Find out the following. Look in the request, the repository, and the computer fi
 
 1. The game, and the **one part** of it to build. A part has its own goal and its own outcome, such as "load parcels before the time is up". A complete level is best.
 2. The simulator and its version. If nobody has a preference, we recommend Isaac Sim for its [pictures](references/scene.md#the-renderer). It needs an NVIDIA RTX graphics card. Without one, take what is installed.
-3. The robots, if they are given. Otherwise step 2 finds them. The Game2Sim repository asks for two of different kinds.
+3. The robots, if they are given. Otherwise step 2 finds them. The Game2Sim repository asks for three of different models.
 4. Where long jobs may run, and what must not run on this computer.
 5. Whether the task goes into the Game2Sim repository. If it does, post a proposal before you start step 3, so that others see what you build, see [CONTRIBUTING](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md).
 
@@ -39,7 +39,7 @@ python SKILL/scripts/new_task.py <game>-<part> --into tasks
 
 | When | What to show |
 |---|---|
-| After step 2 | A one-page brief: the part, its rules with sources, what makes it hard, both robots, the winning plan, the losing plan, the shortcut, and what you leave out |
+| After step 2 | A one-page brief: the part, its rules with sources, what makes it hard, the robots, the winning plan, the losing plan, the shortcut, and what you leave out |
 | After the first pass through step 7 | The task built from plain boxes, its results table, and a short video |
 | Before you finish the look | One finished spot, seen through the robot's own camera |
 
@@ -75,7 +75,7 @@ Read [references/rules.md](references/rules.md).
 Read [references/robot.md](references/robot.md).
 
 - Take the simplest base, hand, and number of robots that can do the work, and take a robot that exists.
-- Choose [a second robot](references/robot.md#the-second-robot) of another kind for the same level, so that the scene fits both. Build the level with the first one.
+- Choose [two more robots](references/robot.md#three-robots) of other models for the same level, so that the scene fits all three. Build the level with the first one.
 - Measure what they can do before you design around them: reach, payload, grip width, speed, turning space.
 - Decide what it sees and what it controls. It gets what a player could see, and nothing else.
 
@@ -150,9 +150,9 @@ When a check fails, read the trace of one failed trial before you change anythin
 
 Read [references/report.md](references/report.md).
 
-- Once the look is finished, add [the second robot](references/robot.md#the-second-robot): copy the task folder, exchange only the robot and its skills, and play all trials.
+- Once the look is finished, add [the other two robots](references/robot.md#three-robots): for each of them, copy the task folder, exchange only the robot and its skills, and play all trials.
 - Fill in `README.md`, `RULES.md`, and `ASSETS.md`. Say what is simplified and what was not tested.
-- Make two videos: one whole trial that wins, from the view the game has, and one trial that loses. Basic manipulation has no losing plan, so its second video shows the shortcut. The second robot needs only the video of a win.
+- Make two videos: one whole trial that wins, from the view the game has, and one trial that loses. Basic manipulation has no losing plan, so its second video shows the shortcut. Each of the other robots needs only the video of a win.
 - Run everything once more from a clean copy of the repository, with only the commands in the README.
 - Say in `task.json`, under `on_github`, how to set the simulator up on a new computer. GitHub plays every trial again there when the pull request is ready. Write `null` if the simulator needs a graphics card.
 - If no pull request is open yet, open a draft. It may open as soon as step 4 is done. Answer every line of its form.
@@ -194,7 +194,7 @@ python SKILL/scripts/scan_layouts.py tasks/<task-id> --seeds 0-159
 | | |
 |---|---|
 | [references/rules.md](references/rules.md) | Finding a part, sources, the form of a rule, the seven abilities |
-| [references/robot.md](references/robot.md) | Base, hand, number of robots, what to measure, what it sees, the second robot |
+| [references/robot.md](references/robot.md) | Base, hand, number of robots, what to measure, what it sees, three robots for one level |
 | [references/physics.md](references/physics.md) | Actions, events, gripping, tools, time steps, fitting the numbers |
 | [references/scene.md](references/scene.md) | Layout, seeds, assets, light, what is seen and what is touched |
 | [references/testing.md](references/testing.md) | Scores, plans, the three checks, tests on GitHub, seeds, many trials |

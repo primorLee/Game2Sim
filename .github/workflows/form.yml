@@ -1,18 +1,17 @@
-# Says under a pull request which lines of its form have no answer yet, see .github/form.py.
-# This kind of run may write a comment. So it takes the code of main and never that of the pull request, of which it reads only the text.
+# Says under each pull request which lines of its form have no answer yet, see .github/form.py. GitHub skips some of these times when it is busy.
+# It takes the code of main and never that of a pull request, of which it reads only the text.
 name: Form
 on:
-  pull_request_target:
-    types: [opened, edited, reopened, ready_for_review]
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
 permissions:
   contents: read
   pull-requests: write
-concurrency:
-  group: form-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+concurrency: form
 jobs:
   form:
-    if: ${{ !github.event.pull_request.draft }}
+    if: github.repository == 'primorLee/Game2Sim'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
