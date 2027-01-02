@@ -2,7 +2,7 @@
 
 ## The brief
 
-Five camp lamps must stay on across dusk. The pack can sit on either of two grids. Only the red lead feeds the sockets. The choice is invisible in the initial daylight result. [Proposal #160](https://github.com/primorLee/Game2Sim/issues/160) covers the scope. [RULES.md](RULES.md) separates the source mechanic from the benchmark choices.
+Fit a charged pack to the panel wired to five camp lamps. Switch on the rail, get an overloaded circuit back within capacity and keep all five lamps lit after the panels stop generating. [Proposal #160](https://github.com/primorLee/Game2Sim/issues/160) describes the scope. [RULES.md](RULES.md) maps the source to the simulation.
 
 ## Measurements of the robot
 
@@ -22,19 +22,19 @@ These measurements are from the working scene. They do not establish physical pa
 ```text
 Franka Emika Panda
 Task sons-of-the-forest-night-power
-Simulation commit 1bf065a31a96c93fd76aa99f7dd0b989625ecad0
-Runner fingerprint 773af78e73
+Simulation commit 9566f592c0028ad78d8cf12da782939afee4720e
+Runner fingerprint 4a648006e3
 
 Verified 64 recordings and matching traces.
 Peak joint speed (rad/s) 1.5899202379743822
-Least peak switch travel (mm) 8.323613666931127
-Deepest sampled contact (mm) -0.9826987516134977
+Least peak switch travel (mm) 8.321900118154625
+Deepest sampled contact (mm) -0.9888340719044209
 
-Passed 33 additional checks
+Passed 49 additional checks
 
 Omits one operation in the seed-zero plan. Each line gives the operation, remaining raw score and stop reason. All failed.
-pull 0 open circuit at the plug or isolator
-turn 0 open circuit at the plug or isolator
+pull 0 lamp lead disconnected
+turn 0 auxiliary load tripped the grid
 press 0 incomplete plan
 
 Seed 0 force probe at 500 Hz
@@ -49,16 +49,16 @@ bulb5 525 0.8304 2.1937 0.5886 0.6522 0.2931 1
 
 ## Done
 
-Simulator revision `1bf065a31a96c93fd76aa99f7dd0b989625ecad0`, fingerprint `773af78e73`. The replay compared every numeric result for all four conditions and all 16 seeds. It ran locally from a fresh export of the checked-in code and results on Linux x86-64, Python 3.13.7 and MuJoCo 3.3.7. The clock stops during policy computation. A seed-zero win took about 6.34 s wall time on a Ryzen 9 8945HX with other jobs running. Simulated time was 68.02 s.
+Simulator revision `9566f592c0028ad78d8cf12da782939afee4720e`, fingerprint `4a648006e3`. A clean checkout reproduced all numeric results for 16 seeds in four conditions on Linux x86-64 with Python 3.13.7 and MuJoCo 3.3.7. The clock pauses during policy computation. The first win ran in 8.13 s of wall time with other jobs on a Ryzen 9 8945HX. Simulated time was 71.28 s.
 
 [Seed-zero win](results/traces/win-0-0.jsonl) · [Matched loss](results/traces/lose-0-0.jsonl) · [Extra controls](results/diagnostics.csv) · [100 layouts](results/layouts.csv)
 
-`lead_connected` 3.76 s → `battery_connection` 12.53 s → `socket_seated` 20.65 s → `socket_seated` 28.11 s → `socket_seated` 35.51 s → `socket_seated` 42.86 s → `socket_seated` 50.16 s → `isolator_closed` 55.38 s → `switch_closed` 60.02 s → `sunset` 63.02 s → `success` 68.02 s.
+`lead_connected` 3.76 s → `battery_connection` 12.53 s → `socket_seated` 20.65 s → `socket_seated` 28.11 s → `socket_seated` 35.51 s → `socket_seated` 42.86 s → `socket_seated` 50.16 s → `switch_closed` 54.28 s → `lights_dimmed` 54.28 s → `isolator_closed` 60.13 s → `load_restored` 60.13 s → `sunset` 66.28 s → `success` 71.28 s.
 
 For an independent check of this model’s 16 published wins, run from the task directory in the README environment. The checksum file covers all models. The filter selects only this folder’s winning records.
 
 ```bash
-ROOT=https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/8ef3fb77f58dc753aeebf7e760aad9352df07bbb/v2/night-power
+ROOT=https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/870b2901372f8bc4091604e40f9461de1d586ac3/v3/night-power
 MODEL=panda
 SAMPLE=$(mktemp -d)
 mkdir -p "$SAMPLE/$MODEL/records"
@@ -72,14 +72,14 @@ python audit.py --archive "$SAMPLE/$MODEL/records"
 MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 python render.py "$SAMPLE/$MODEL/records/win-0.npz" "$SAMPLE/win.mp4"
 ```
 
-Rendering also needs Mesa EGL and FFmpeg with libx264 on PATH, or set `FFMPEG` to its absolute path. [Watch the complete recorded trial](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/8ef3fb77f58dc753aeebf7e760aad9352df07bbb/v2/night-power/panda/win.mp4). Playback switches to real time around key events. The final frame is held for 1.2 s. The model’s RGB views use the same MuJoCo scene. The player overlay is drawn separately.
+Rendering also needs Mesa EGL and FFmpeg with libx264 on PATH, or set `FFMPEG` to its absolute path. [Watch the complete recorded trial](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/870b2901372f8bc4091604e40f9461de1d586ac3/v3/night-power/panda/win.mp4). Playback switches to real time around key events. The final frame is held for 1.2 s. The model’s RGB views use the same MuJoCo scene. The player overlay is drawn separately.
 
 ## Failed, and why
 
-Dusk exposes a wiring error. Fitting storage to the spare circuit leaves five lit lamps before sunset and zero afterwards. Keeping solar output on makes that same plan win. A pack beside the pad fails until the terminal test is relaxed. `python omissions.py` removes one operation at a time from seed zero. The raw scores and stop reasons are above. `python diagnostics.py` repeats the extra controls. All official trials repeated locally.
+Fitting storage to the spare circuit leaves all five lamps lit before sunset and none after. Leaving the three work lights connected trips the breaker before dusk in 16/16 extra runs per model. Relaxing terminal contact alone allows a near miss to power the circuit. `python omissions.py` removes one operation at a time from the first layout. The raw counts and failure reasons are above. `python diagnostics.py` repeats all extra trials. The official runs repeated locally.
 
 An early control lost a finger on the curved crank path. Changing the start angle kept the final arc accessible. A lightly damped iiwa wrist let the battery tilt into the dock rim. Joint armature and damping fixed that instability. Earlier pilots exposed mesh seams, a cached bright sky after sunset and low grip margin with a 130 g battery. The current pack weighs 100 g.
 
 ## Open
 
-A compact terminal board stands in for a wired camp structure. The lamp bases sit in shallow rectangular collars. No flexible wire is grasped. Load limits, gradual discharge, panel placement and foraging remain outside this test. The measured pass rates are for privileged scripts. Original game playback, real hardware, a learned policy, human verification and independent review are outstanding.
+This tests a wired camp that is already built. The connectors are guided, the bulbs have rigid bases and the pack uses a discrete load model. Scavenging, mounting panels and routing flexible wire are outside the task. Results use privileged baseline scripts. Original game playback, hardware trials, a learned policy and independent review remain open.
