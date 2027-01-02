@@ -60,7 +60,7 @@ def rgb(tools):
     tools.open_lid()
     tools.select(obs["request"])
     im = obs["rgb"].astype(float)
-    # Project each nominal rack centre to a small ROI at the fruit surface.
+    # Project each nominal rack centre to a small ROI at the lid surface.
     scale = 180 / np.tan(np.deg2rad(18)) / (0.84 - 0.053)
     candidates = []
     for x, y in SOURCES:

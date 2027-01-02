@@ -63,7 +63,12 @@ def run(folder, plan, seed):
     )
     colors = {"Y": "#ffbb39", "R": "#f96556", "B": "#559ffd", "-": "#44525a"}
     t = 0.0
-    first = next(e["t"] for e in events if e["event"] == "grasp")
+    # Public policies lack the reference plan's lift diagnostic. Use the
+    # first bilateral contact for camera timing only, never for scoring.
+    first = next(
+        (e["t"] for e in events if e["event"] == "grasp"),
+        next((r["t"] for r in rows if r["held"]), float("inf")),
+    )
     key_times = [
         e["t"]
         for e in events
@@ -116,7 +121,7 @@ def run(folder, plan, seed):
             for j, c in enumerate(RECIPE[L["request"]]):
                 x = 740 + 30 * j
                 g.ellipse((x, 14, x + 18, 32), fill=colors[c])
-            line(938, 16, f"{plan.upper()}   Seed {seed}", 16, "#bad0cb")
+            line(938, 16, f"{plan.upper()}   Seed {seed}", 14, "#bad0cb")
             remaining = NUMBERS["limit_s"][1] - row["t"]
             line(1080, 14, f"LEFT   {remaining:06.2f} s", 18, "white", True)
             line(987, 250, "WRIST CAMERA", 14, "#b4d9cf", True)

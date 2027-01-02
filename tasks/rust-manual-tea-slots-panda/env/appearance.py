@@ -1,4 +1,4 @@
-"""Native visuals for RGB observations and replay. Decorative geometry has no mass."""
+"""Native visuals for RGB observations and replay. Flush paint uses its substrate for contact."""
 
 import io
 from functools import lru_cache
@@ -137,7 +137,7 @@ def dress(root, assets, L):
         "R": (0.78, 0.065, 0.032),
     }
 
-    def solid(p, sz, c, b=w, t="box", **kw):
+    def solid(p, sz, c, b=w, t="box", *, paint=False, **kw):
         return tag(
             b,
             "geom",
@@ -145,8 +145,8 @@ def dress(root, assets, L):
             pos=p,
             size=sz,
             rgba=(*c, 1),
-            contype=0,
-            conaffinity=0,
+            contype=int(not paint),
+            conaffinity=int(not paint),
             mass=0,
             **kw,
         )
@@ -155,7 +155,15 @@ def dress(root, assets, L):
         return solid(p, (r, h), c, b, "cylinder", **kw)
 
     def mark(p, s, txt, b=w):
-        solid(p, (s, s, 0.00012), (1, 1, 1), b, material=txt, euler=(0, 0, np.pi / 2))
+        solid(
+            p,
+            (s, s, 0.00012),
+            (1, 1, 1),
+            b,
+            paint=True,
+            material=txt,
+            euler=(0, 0, np.pi / 2),
+        )
 
     table = w.find('geom[@name="table"]')
     table.attrib.pop("rgba")
@@ -183,7 +191,7 @@ def dress(root, assets, L):
     solid(
         (0, 0, -0.69), (3, 3, 0.012), (0.74, 0.74, 0.74), material="concrete_floor_02"
     )
-    solid((0.12, 0, -0.36), (0.40, 0.575, 0.29), green)
+    solid((0.12, 0, -0.372), (0.40, 0.575, 0.306), green)
     for j in range(-6, 9):
         for k in range(13):
             shade = 0.76 + 0.035 * ((j * 11 + k * 3) % 5)
@@ -199,7 +207,7 @@ def dress(root, assets, L):
             (-0.665, 0, z), (0.011, 1.6, 0.011), (0.53, 0.26, 0.107), material="chrome"
         )
         for y in np.arange(-1.1, 1.4, 0.29):
-            solid((-0.668, y, z), (0.017, 0.009, 0.015), steel, material="chrome")
+            solid((-0.675, y, z), (0.023, 0.009, 0.015), steel, material="chrome")
     for y in (-0.34, 0.34):
         solid((-0.63, y, 0.788), (0.075, 0.184, 0.023), ink)
         solid(
@@ -207,17 +215,13 @@ def dress(root, assets, L):
         )
     for z in (0.399, 0.409):
         solid((-0.687, 0, z), (0.013, 1.95, 0.004), brass, material="chrome")
-    for j in range(-3, 6):
-        x = 0.205 * j
-        solid((x, 0.943, 0.08), (0.101, 0.025, 0.33), green)
-        solid((x, 0.917, 0.08), (0.084, 0.002, 0.309), (0.064, 0.192, 0.18))
-        for z in (0.232, 0.296):
-            solid(
-                (x + 0.062, 0.902, z), (0.005, 0.015, 0.005), brass, material="chrome"
-            )
-        solid(
-            (x + 0.062, 0.887, 0.264), (0.004, 0.004, 0.037), brass, material="chrome"
-        )
+    # Fixed backsplash panels under a wall-mounted counter.
+    solid((0.29, 0.964, -0.135), (0.85, 0.014, 0.544), ink)
+    for j in range(8):
+        x = -0.45375 + 0.2125 * j
+        solid((x, 0.935, -0.135), (0.105, 0.016, 0.544), green)
+        for z in (0.20, 0.27, 0.34):
+            solid((x, 0.917, z), (0.079, 0.003, 0.005), brass, material="chrome")
     solid(
         (0.29, 0.805, 0.43),
         (0.85, 0.177, 0.021),
@@ -236,6 +240,7 @@ def dress(root, assets, L):
             (*half, 0.0002),
             (1, 1, 1),
             parent,
+            paint=parent is not w,
             material=text,
             xyaxes=(0, 1, 0, 0, 0, 1),
         )
@@ -272,7 +277,7 @@ def dress(root, assets, L):
             (0.022, 0.015),
             ("MINT", "CHAI", "LEAF", "ROSE", "EARL", "HERB", "SAGE")[j],
         )
-    # Worktop brewing unit. Gauge, trim and feed lines are cosmetic.
+    # Worktop brewing unit. Rigid fittings are attached to the tank.
     for name in ("lid", "tank", "knob"):
         w.find(f'geom[@name="urn_{name}"]').set(
             "material", "chrome" if name == "lid" else "enamel"
@@ -317,7 +322,7 @@ def dress(root, assets, L):
         (0.73, 0.15, 0.06),
         euler=(-0.54, 0, 0),
     )
-    # A pair of low supply hoses runs beside the loading rail.
+    # A pair of bent metal supply pipes runs beside the loading rail.
     for j in range(2):
         x = 0.37 + 0.021 * j
         col = brass if j == 0 else ink
@@ -335,20 +340,28 @@ def dress(root, assets, L):
                 size=0.004,
                 rgba=(*col, 1),
                 mass=0,
-                contype=0,
-                conaffinity=0,
+                contype=1,
+                conaffinity=1,
             )
         for y in [0.223, 0.23, 0.291]:
             solid((x, y, -0.004), (0.005, 0.002, 0.005), steel, material="chrome")
-    # Ribbed rubber mat, stamped rails, guide edges and fasteners.
-    solid((0.239, 0.04, TABLE - 0.00011), (0.098, 0.204, 0.00038), (0.095, 0.14, 0.148))
+    # Screen-printed worktop, stamped rails, guide edges and fasteners.
+    solid(
+        (0.239, 0.04, TABLE - 0.00011),
+        (0.098, 0.204, 0.00038),
+        (0.095, 0.14, 0.148),
+        paint=True,
+    )
     for y in np.linspace(-0.16, 0.24, 56):
         solid(
-            (0.24, y, TABLE + 0.00031), (0.094, 0.00032, 0.00005), (0.16, 0.208, 0.22)
+            (0.24, y, TABLE + 0.00031),
+            (0.094, 0.00032, 0.00005),
+            (0.16, 0.208, 0.22),
+            paint=True,
         )
     for x, y in L["sources"]:
-        disk((x, y, TABLE + 0.0004), 0.034, 0.0001, (0.4, 0.54, 0.52))
-        disk((x, y, TABLE + 0.00062), 0.032, 0.0001, (0.115, 0.16, 0.174))
+        disk((x, y, TABLE + 0.0004), 0.034, 0.0001, (0.4, 0.54, 0.52), paint=True)
+        disk((x, y, TABLE + 0.00062), 0.032, 0.0001, (0.115, 0.16, 0.174), paint=True)
     for x in (0.342, 0.441):
         solid((x, 0, DECK - 0.007), (0.002, 0.218, 0.005), steel, material="chrome")
         for y in [-0.21, 0.21, -0.106, 0, 0.106]:
@@ -369,14 +382,25 @@ def dress(root, assets, L):
                 steel,
                 material="chrome",
             )
-        disk((x, y, DECK + 0.00008), 0.018, 0.00006, (0.35, 0.41, 0.43))
-        disk((x, y, DECK + 0.00023), 0.016, 0.00007, (0.47, 0.53, 0.54))
+        disk((x, y, DECK + 0.00008), 0.018, 0.00006, (0.35, 0.41, 0.43), paint=True)
+        disk((x, y, DECK + 0.00023), 0.016, 0.00007, (0.47, 0.53, 0.54), paint=True)
     for x in (BASE - 0.09, BASE + 0.09):
         for y in (-0.09, 0.09):
             disk((x, y, 0.001), 0.004, 0.002, steel, material="chrome")
             disk((x, y, 0.003), 0.0018, 0.0002, ink)
-    disk((*SWITCH, 0.011), 0.030, 0.002, brass, material="chrome")
-    disk((*SWITCH, 0.0134), 0.027, 0.00045, ink)
+    # Leave the full 8 mm switch stroke clear inside the bezel.
+    for angle in np.linspace(0, 2 * np.pi, 24, endpoint=False):
+        solid(
+            (
+                SWITCH[0] + 0.028 * np.cos(angle),
+                SWITCH[1] + 0.028 * np.sin(angle),
+                0.0115,
+            ),
+            (0.0018, 0.00375, 0.0015),
+            brass,
+            material="chrome",
+            euler=(0, 0, angle),
+        )
     button = w.find('.//body[@name="switch"]')
     mark((0, 0, 0.0042), 0.0165, "MIX", button)
     for j in (-1, 1):
@@ -396,7 +420,14 @@ def dress(root, assets, L):
         for y in (0.06, 0.075, 0.09, 0.105, 0.12, 0.135):
             solid((0, sign * y, 0.0036), (0.025, 0.001, 0.0005), steel, lid)
     mark((0.001, 0, 0.0033), 0.018, "OPEN", lid)
-    disk((0.175, -0.21, 0.018), 0.011, 0.003, steel, material="chrome")
+    disk(
+        (0, 0, 0.0015),
+        0.011,
+        0.0084,
+        steel,
+        w.find('body[@name="selector"]'),
+        material="chrome",
+    )
     mark((0.2, -0.25, 0.0043), 0.013, "ORE")
     mark((0.2, -0.17, 0.0043), 0.013, "WOOD")
     for a0 in np.linspace(-0.72, 0.72, 13):
@@ -419,15 +450,24 @@ def dress(root, assets, L):
         g.set("rgba", ".68 .68 .61 1")
         g.set("material", "chrome")
         band = berry[hue]
-        solid((0, 0, -0.006), (0.01912, 0.01912, 0.015), band, b, material="enamel")
+        # Enamel printing is flush on the rigid shell and uses its collider.
+        solid(
+            (0, 0, -0.006),
+            (0.01912, 0.01912, 0.015),
+            band,
+            b,
+            paint=True,
+            material="enamel",
+        )
         label(b, (0.0194, 0, -0.006), (0.009, 0.01), hue)
         for side in (-1, 1):
             for k in range(5):
                 solid(
-                    (0, side * 0.01926, -0.014 + k * 0.004),
-                    (0.014, 0.00016, 0.00042),
+                    (0, side * 0.01916, -0.014 + k * 0.004),
+                    (0.014, 0.00008, 0.00042),
                     tuple(0.71 * v for v in band),
                     b,
+                    paint=True,
                     material="enamel",
                 )
         for height, color in [
@@ -437,49 +477,22 @@ def dress(root, assets, L):
             (0.024, steel),
         ]:
             solid(
-                (0, 0, height), (0.01928, 0.01928, 0.00135), color, b, material="chrome"
+                (0, 0, height),
+                (0.01918, 0.01918, 0.00135),
+                color,
+                b,
+                paint=True,
+                material="chrome",
             )
-        solid((0, 0, 0.0286), (0.018, 0.018, 0.00014), ink, b)
+        # Pressed rim with a coloured centre and a printed batch mark.
         for side in (-1, 1):
-            solid(
-                (0, side * 0.018, 0.0294),
-                (0.019, 0.001, 0.0011),
-                steel,
-                b,
-                material="chrome",
-            )
-            solid(
-                (side * 0.018, 0, 0.0294),
-                (0.001, 0.017, 0.0011),
-                steel,
-                b,
-                material="chrome",
-            )
-        for k, (dx, dy) in enumerate(
-            ((-0.011, 0.009), (0.012, 0.010), (0.002, -0.002))
-        ):
-            phase = 2.7 * i + 3.4 * k
-            dx += 0.001 * np.sin(phase)
-            dy += 0.001 * np.cos(phase)
-            rad = 0.0062 + 0.0008 * np.cos(phase)
-            tone = tuple(v * (0.915 + 0.08 * np.sin(phase)) for v in band)
-            solid(
-                (dx, dy, 0.031),
-                (rad, rad * 0.96, rad * 1.04),
-                tone,
-                b,
-                "ellipsoid",
-                material="enamel",
-            )
-            disk(
-                (dx + 0.0008 * np.sin(phase), dy, 0.031 + rad),
-                0.0013,
-                0.00042,
-                (0.19, 0.27, 0.095),
-                b,
-            )
-        for g in b.findall('geom[@type="sphere"]'):
-            g.set("material", "enamel")
+            for axis in (0, 1):
+                pos = [0, 0, 0.0348]
+                pos[axis] = side * 0.018
+                half = [0.017, 0.017, 0.0005]
+                half[axis] = 0.001
+                solid(pos, half, steel, b, material="chrome")
+        mark((0, 0, 0.0347), 0.0068, hue, b)
     if BASE >= 0:
         look(w, "main", (1.16, -0.52, 0.77), (0.192, 0, 0.191), 46)
     else:

@@ -98,17 +98,16 @@ def build(L):
             colors[hue],
             mass=0.042,
         )
-        for k, (a, c) in enumerate([(-0.009, -0.008), (0.008, -0.008), (0.001, 0.008)]):
-            tag(
-                b,
-                "geom",
-                type="sphere",
-                name=f"fruit{i}_{k}",
-                pos=(a, c, 0.028),
-                size=0.0085,
-                rgba=(*colors[hue], 1),
-                mass=0.001,
-            )
+        # A sealed rigid ingredient tin. The enamel lid is part of its mass.
+        box(
+            b,
+            f"lid{i}",
+            (0, 0, HEIGHT / 2 + 0.003),
+            (0.019, 0.019, 0.003),
+            colors[hue],
+            mass=0.003,
+            material="enamel",
+        )
     # A retracting lid blocks insertion until the hand actually slides it.
     gate = tag(world, "body", name="shutter", pos=(0.391, 0, 0.014))
     tag(
