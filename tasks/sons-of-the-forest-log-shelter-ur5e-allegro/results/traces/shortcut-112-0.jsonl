@@ -1,0 +1,31 @@
+{"t": 7.81, "event": "drive_arrived", "score": 0.0, "destination": "fell_sapling_0"}
+{"t": 9.79, "event": "sapling_felled", "score": 1.0, "sapling": "sapling_0", "points": 1.0, "angle_rad": 1.317}
+{"t": 13.26, "event": "drive_arrived", "score": 1.0, "destination": "pickup_log_0"}
+{"t": 14.91, "event": "log_picked_up", "score": 1.0, "log": "log_0"}
+{"t": 31.74, "event": "drive_arrived", "score": 1.0, "destination": "shelter_bay_0"}
+{"t": 33.08, "event": "log_dropped", "score": 1.0, "log": "log_0"}
+{"t": 33.22, "event": "log_seated", "score": 2.0, "bay": "bay_0", "log": "log_0", "points": 1.0}
+{"t": 42.87, "event": "drive_arrived", "score": 2.0, "destination": "fell_sapling_1"}
+{"t": 44.84, "event": "sapling_felled", "score": 3.0, "sapling": "sapling_1", "points": 1.0, "angle_rad": 1.265}
+{"t": 48.35, "event": "drive_arrived", "score": 3.0, "destination": "pickup_log_1"}
+{"t": 50.0, "event": "log_picked_up", "score": 3.0, "log": "log_1"}
+{"t": 64.56, "event": "drive_arrived", "score": 3.0, "destination": "shelter_bay_1"}
+{"t": 65.61, "event": "log_dropped", "score": 3.0, "log": "log_1"}
+{"t": 65.75, "event": "log_seated", "score": 4.0, "bay": "bay_1", "log": "log_1", "points": 1.0}
+{"t": 76.43, "event": "drive_arrived", "score": 4.0, "destination": "pickup_log_2"}
+{"t": 78.07, "event": "log_picked_up", "score": 4.0, "log": "log_2"}
+{"t": 92.59, "event": "drive_arrived", "score": 4.0, "destination": "shelter_bay_2"}
+{"t": 93.65, "event": "log_dropped", "score": 4.0, "log": "log_2"}
+{"t": 93.79, "event": "log_seated", "score": 5.0, "bay": "bay_2", "log": "log_2", "points": 1.0}
+{"t": 104.85, "event": "drive_arrived", "score": 5.0, "destination": "pickup_log_3"}
+{"t": 106.49, "event": "log_picked_up", "score": 5.0, "log": "log_3"}
+{"t": 121.47, "event": "drive_arrived", "score": 5.0, "destination": "shelter_bay_3"}
+{"t": 122.54, "event": "log_dropped", "score": 5.0, "log": "log_3"}
+{"t": 122.68, "event": "log_seated", "score": 6.0, "bay": "bay_3", "log": "log_3", "points": 1.0}
+{"t": 132.84, "event": "drive_arrived", "score": 6.0, "destination": "pickup_log_4"}
+{"t": 134.49, "event": "log_picked_up", "score": 6.0, "log": "log_4"}
+{"t": 148.56, "event": "drive_arrived", "score": 6.0, "destination": "shelter_bay_4"}
+{"t": 149.63, "event": "log_dropped", "score": 6.0, "log": "log_4"}
+{"t": 149.77, "event": "log_seated", "score": 7.0, "bay": "bay_4", "log": "log_4", "points": 1.0}
+{"t": 155.89, "event": "gate_left_unlatched", "score": 7.0, "logs_seated": 5, "reason": "All five shelter logs were seated, but the defensive gate crossbar was left unlatched.", "gate_angle_rad": 0.0}
+{"t": 175.0, "event": "dusk_time_expired", "score": 7.0, "saplings_felled": 2, "logs_seated": 5, "gate_latched": false, "reason": "Forest daylight window (175 s) expired at 7/8 pts (2/2 saplings, 5/5 logs, gate_latched=False)."}

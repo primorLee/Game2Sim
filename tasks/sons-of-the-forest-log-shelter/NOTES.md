@@ -1,6 +1,15 @@
 # Notes — sons-of-the-forest-log-shelter
 
-Engineering log of design choices, layout invariants, pure-physics calibration, and issues encountered and fixed while building `sons-of-the-forest-log-shelter`.
+Engineering log of design choices, measured robot specs, layout invariants, pure-physics calibration, issues encountered and fixed, and 10-question self-audit for `sons-of-the-forest-log-shelter` (Robot 1: Wheeled Franka Emika Panda).
+
+## Measured Robot & Scene Specs
+
+- **Robot model**: Franka Emika Panda 7-DOF arm + parallel-jaw hand (`google-deepmind/mujoco_menagerie` commit `75baad4273c9baa79bbafd158a96098831a96b3a`, Apache-2.0) mounted on a `0.50 m × 0.50 m` planar wheeled forestry rover base.
+- **Model dimensions** (full clearing scene, seed 100): `nq = 53`, `nv = 48`, `nu = 14` (3 mobile base velocity actuators + 7 arm position actuators + 1 split-tendon gripper actuator + 3 Forest Raider patrol actuators).
+- **Measured kinematics & limits**: `r_max = 0.792 m`, gripper clear jaw aperture `80.0 mm` open / `0.0 mm` closed (`±100 N` split-tendon limit, fingertip friction `2.0`), arm joint torque limits `±87 Nm` (J1–4) / `±12 Nm` (J5–7).
+- **Companion robots on the exact same scene, rules, and seeds**:
+  - Robot 2: [`sons-of-the-forest-log-shelter-ur5e-allegro`](../sons-of-the-forest-log-shelter-ur5e-allegro/README.md) (Wheeled UR5e 6-DOF + Wonik Allegro 16-DOF 4-finger dexterous hand).
+  - Robot 3: [`sons-of-the-forest-log-shelter-tidybot`](../sons-of-the-forest-log-shelter-tidybot/README.md) (Stanford TidyBot: holonomic base + Kinova Gen3 7-DOF arm + Robotiq 2F-85 gripper).
 
 ## Design & Physics Architecture
 
@@ -22,4 +31,24 @@ Engineering log of design choices, layout invariants, pure-physics calibration, 
    - *Fix*: Updated `GateUnlatchedMonitor` to check BOTH mobile base speed (`<= 0.05 m/s`) AND Panda arm joint speed (`||qvel_arm|| <= 0.08 rad/s`) continuously for `4.0 s` (with a `25.0 s` unlatched backstop), eliminating any false triggers while still flagging `shortcut` reliably on 100% of seeds.
 4. **Early preview renders had cylinder-disc pine trees, overly bright red/white Raider colors, and specular bail glare**
    - *Cause*: Initial perimeter trees used stacked flat cylinders with open sky corners, the Forest Raider's red tunic + white belt/pauldrons read ambiguously from behind, and `forest_emerald` had high specular reflection under the overhead fill light.
-   - *Fix*: Rebuilt perimeter trees and saplings as dense double-ring Pacific-Northwest layered `ellipsoid` conifer canopies over an expanded dark forest floor, restyled the Forest Raider in dark weathered pelts, crimson war-paint mask, bone straps, antler hood, and iron-studded wooden club, added warm cedar `bark_brown` tinting on timber logs, and lowered specular on the forestry carry bails. Visual inspection of `results/preview.png` and `results/wrist.png` confirmed crisp readability and zero clipping.
+   - *Fix*: Rebuilt perimeter trees and saplings as dense double-ring Pacific-Northwest layered `ellipsoid` conifer canopies over an expanded dark forest floor, restyled the Forest Raider in dark weathered pelts, crimson war-paint mask, bone straps, antler hood, and iron-studded wooden club, added warm cedar `bark_brown` tinting on timber logs, and lowered specular on the forestry carry bails. Visual inspection of `results/preview.png`, `results/wrist.png`, and `robot1_work.png` confirmed crisp readability and zero clipping.
+
+## Ten-Question Self-Audit
+
+Evaluated against `skills/game2sim/references/review.md#the-ten-questions`:
+
+- **Score**: Level **5 of 5**, Pictures **4 of 5** (stylized geometric conifer ellipsoids & primitive Raider silhouette are the main visual limitation).
+- **Robots**: (1) Wheeled Franka Emika Panda + parallel-jaw gripper (`80/80` trials, `check_task.py --strict` 3/3 PASS), (2) Wheeled Universal Robots UR5e + Wonik Allegro 16-DOF 4-finger dexterous hand (`80/80` trials, 3/3 PASS), (3) Stanford TidyBot with Kinova Gen3 7-DOF arm + Robotiq 2F-85 gripper (`80/80` trials, 3/3 PASS).
+
+| # | Question | Answer | Evidence |
+|---|---|---|---|
+| 1 | Would a player recognize it? | Yes | `results/preview.png`, `scene.png`, `robot1_work.png` show the pine-forest clearing, notched saplings felled at stumps, sawn timber logs hauled into a 5-bay log-cabin wall frame beside a stone campfire, defensive gate post, and a patrolling antler-hooded woodland cannibal scout — without any text sign naming the game. |
+| 2 | Is it complete? | Yes | `win.mp4` (`0:00` to victory at `8/8 pts`) plays one complete daytime shelter-building round from start (`2:55` clock) through felling 2 saplings, hauling/seating all 5 logs, and latching the defensive gate crossbar, while `lose.mp4` shows the patrolling Forest Raider ambush termination. |
+| 3 | Is everything there that matters? | Yes | `RULES.md` retains the core *Sons of the Forest* daytime shelter-building loop (`4` kept mechanics vs. `1` grouped left-out row of combat/survival UI) with both win (`shelter_completed`) and loss (`raider_ambush`, `dusk_time_expired`) endings preserved. |
+| 4 | Does the robot do the real work? | Yes | `robot1_work.png`, `closeup.png`, and `win.mp4` show the robot physically driving through the boulder-screened treeline corridor, pulling hinged saplings past `65 deg`, pinching & lifting rigid timber logs by pure finger-pad friction (zero welds in `env/sim.py`), seating them into the 5 wall bays, and throwing the physical hinged gate crossbar past `45 deg`. |
+| 5 | Does it count like the game? | Yes | Both `win.mp4` (top HUD score stepping `0/8 -> 8/8` as each sapling, log bay, and gate lantern turns green) and `lose.mp4` (`0/8`, `raider_ambush`) show exact milestone scoring synchronized with visible in-scene bay/stump/gate indicators (`env/sim.py:_update_visual_indicators`). |
+| 6 | Are the materials real? | Yes | `scene.png`, `closeup.png`, `robot1_work.png`: mossy clearing floor uses procedural organic dirt/moss blend; logs, cabin posts, boulders, deadfall ridge, and iron straps use 5 CC0 Poly Haven 1K diffuse textures (`env/textures/`) plus procedural concentric sawn end-grain rings; no large flat-color surface. |
+| 7 | Is the light real? | Yes | `scene.png` and `robot1_work.png`: seeded late-afternoon directional sunlight casts coherent shadows across the clearing with warm campfire glow and soft ambient fill; every prop, sapling, log, and raider is clearly lit and readable. |
+| 8 | Are the shapes real? | No (flaw noted) | Timber logs (beveled bark cylinders with growth-ring ends, iron bands, timber skids), cabin bays, stone campfire ring, and boulder deadfall ridge read cleanly (`closeup.png`, `robot1_work.png`), but the perimeter conifer canopies use stacked textured ellipsoids and the patrolling Forest Raider uses stylized capsule/sphere primitives (`env/scene.py`) rather than articulated organic meshes. |
+| 9 | Is the place finished? | Yes | `scene.png`: dense double-ring pine treeline encloses the clearing over an expanded dark forest floor with mossy outcrop ridge, corner boulders, campfire ring, harvest crib, 5-bay cabin frame, and sky dome — nothing floats in an empty void. |
+| 10 | Does the model see the same? | Yes | `model_view.png`, `results/wrist.png`, and `env/agent.py:155-175`: both `main_cam` and `wrist_cam` use the exact same live MuJoCo 4.2.0 `mujoco.Renderer` as the videos, and `wrist_cam` clearly frames the timber log and forestry carry bail right before contact. |
