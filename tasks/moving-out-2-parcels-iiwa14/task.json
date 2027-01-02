@@ -1,0 +1,50 @@
+{
+  "id": "moving-out-2-parcels-iiwa14",
+  "game": "Moving Out 2",
+  "part": "Load five parcels before a deadline",
+  "ability": "Time pressure",
+  "robot": {
+    "base": "wheeled",
+    "hand": "gripper",
+    "robots": 1,
+    "model": "KUKA LBR iiwa 14"
+  },
+  "simulator": "MuJoCo 3.4.0 CPU / KUKA LBR iiwa 14",
+  "trial": "env.trial:run",
+  "seeds": [
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215
+  ],
+  "plans": {
+    "win": "short_route",
+    "lose": "detour_route",
+    "shortcut": "carry_without_releasing_last_box"
+  },
+  "tested_rule": "deadline",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "unreleased_credit"
+  ],
+  "on_github": {
+    "python": "3.11",
+    "setup": [
+      "python -m pip install -r env/requirements.txt"
+    ]
+  },
+  "arm": "iiwa14",
+  "scenario": "warehouse"
+}
