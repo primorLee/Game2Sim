@@ -80,4 +80,4 @@ An early crank alignment lost contact before heat came on. The first cook then f
 
 ## Open
 
-A sliding mode switch replaces appliance transformation. The pot stays visible. The educational food pieces are rigid and the reservoir is discrete. The input can becomes another sealed can via the recipe rule. No fluid or food deformation is claimed. The measured pass rates are for privileged scripts. Original game playback, real hardware, a learned policy, human verification and independent review are outstanding.
+A sliding mode switch replaces appliance transformation. The pot stays visible. The educational food pieces are rigid and the reservoir is discrete. The input can becomes another sealed can via the recipe rule. No fluid or food deformation is claimed. The measured pass rates are for privileged scripts. Original game playback, real hardware, a learned policy and independent review are outstanding.

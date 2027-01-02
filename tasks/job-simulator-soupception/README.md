@@ -81,6 +81,6 @@ The [additional checks](results/diagnostics.csv) include 16 further wins on seed
 ## Work record
 
 - [KeyuZHU19](https://github.com/KeyuZHU19) chose the scope, simulator, visual goals and review priorities. Human hours were not logged. No implementation assistance from the project team was used.
-- An OpenAI coding assistant using GPT‑6 researched the sources, adapted the mechanics, implemented the three variants, ran the checks, inspected the evidence and drafted the text. Human verification and independent review remain open.
+- An OpenAI coding assistant using GPT‑6 researched the sources, adapted the mechanics, implemented the three variants, ran the checks, inspected the evidence and drafted the text. The author confirmed their review of this submission on 2 January 2027. Independent review remains open.
 - An early crank alignment lost contact before heat came on. The first cook then failed and a later release was blocked. Changing the lever orientation made the end of travel reachable. A previous faucet crossed the carrying path. Its collision capsules now follow the lowered spout. The recipe is a discrete game event.
 - The task uses the sources in [RULES.md](RULES.md). The original game was not played for this comparison. No learned policy or physical robot was tested.
