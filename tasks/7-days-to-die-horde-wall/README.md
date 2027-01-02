@@ -9,12 +9,14 @@ A mobile Franka Emika Panda manipulator must reinforce all five breached timber 
 ## Task
 
 - Task ID: `7-days-to-die-horde-wall`
+- Companion robot 2: [7-days-to-die-horde-wall-ur5e-allegro](../7-days-to-die-horde-wall-ur5e-allegro/) (wheeled Universal Robots UR5e + Wonik Allegro 16-DOF 4-finger dexterous hand)
 - Proposal: [#141](https://github.com/primorLee/Game2Sim/issues/141)
 - Authors, three at most, and what each one did:
   - Junhao Chen — game rule extraction, MuJoCo 4.2.0 scene & pure-physics robot controller, procedural layout generator & invariant scanner, plans, unit tests, trial verification, and video rendering
 - Others who helped: None
 - Ability: Time pressure
 - Decision being tested: Choosing quick, adequate Reinforced Timber panels from the near courtyard staging rack to beat the 22:00 Blood Moon deadline (`win`) instead of walking to the rear Forge Shed to over-fortify with heavy Forged-Steel plates (`lose`).
+- Scored sub-goals and kinds of action (without grasping and placing): `11` scored sub-goals per winning trial (`5` `panel_seated` + `5` `bay_fortified` + `1` `perimeter_sealed`) and `2` non-grasp/place physical action kinds: (1) obstacle-aware mobile base navigation across the cluttered courtyard (`drive_to`) and (2) rotational actuation of hinged iron wall locking crossbars past `45 deg` (`throw_latch`).
 - Changes to the rules of the game: Keeps the 22:00 Day-7 Blood Moon deadline (scaled by $\lambda = 1.60$ from 30 in-game minutes `75.0 s` to `120.0 s`) and `200 XP` per fortified bay; replaces hammer button-press upgrades with four physical manipulation actions (`drive`, `grasp_and_carry`, `insert_panel`, `throw_latch`); leaves out zombie combat, crafting menus, and multi-story structural collapse. See [RULES.md](RULES.md).
 
 ## Environment
@@ -68,7 +70,8 @@ python skills/game2sim/scripts/check_task.py tasks/7-days-to-die-horde-wall --st
 | Winning plan, new seeds | `win` | 16/16 | 0 | 92.04 | 1200 | 100 |
 <!-- /results -->
 
-- Videos: [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/7-days-to-die-horde-wall-v1/win.mp4) · [Losing trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/7-days-to-die-horde-wall-v1/lose.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/7-days-to-die-horde-wall-v1/recordings.zip)
+- Videos (Robot 1 — Franka Panda, `7-days-to-die-horde-wall-v1`): [Winning trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/7-days-to-die-horde-wall-v1/win.mp4) · [Losing trial — seed 100 (720p, wrist PiP)](https://github.com/yisuanwang/Game2Sim/releases/download/7-days-to-die-horde-wall-v1/lose.mp4) · [20 Hz state recordings for seeds 100–115](https://github.com/yisuanwang/Game2Sim/releases/download/7-days-to-die-horde-wall-v1/recordings.zip)
+- Companion Robot 2 & v2 live MuJoCo EGL stills (`v2-7-days-to-die-horde-wall`): [Winning trial — UR5e + Allegro seed 100](https://github.com/yisuanwang/Game2Sim/releases/download/v2-7-days-to-die-horde-wall/win_ur5e_allegro.mp4) · [Robot 2 20 Hz recordings (seeds 100–115)](https://github.com/yisuanwang/Game2Sim/releases/download/v2-7-days-to-die-horde-wall/recordings_ur5e_allegro.zip) · [v2 review stills](https://github.com/yisuanwang/Game2Sim/releases/tag/v2-7-days-to-die-horde-wall)
 - What was checked in the original game, and what only in simulation:
   - Checked in simulation only: all 80 trials (64 declared across seeds `100..115` + 16 unseen `win` trials across seeds `200..215`), deterministic replay, shortcut rule-off ablation (`bay_latch_enforcement`), 216-seed layout invariant scan, and 60 s idle stability test.
   - Not tested: playing the winning/losing plans inside the original *7 Days to Die* client, training or evaluating a learned/VLM policy, or deploying onto a physical Franka Panda rover.
