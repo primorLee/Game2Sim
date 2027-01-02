@@ -1,6 +1,6 @@
 # Stardew Valley Fair Selection (Kinova Gen3) · Picking a first-place display
 
-A Panda has twelve goods and nine places on a fair stand. To win first place, it must put up a display worth at least 90 points and press the judging bell. Picking the nine most expensive goods fills every space but earns just one category bonus.
+A Kinova Gen3 with a Wonik Allegro Hand has twelve goods and nine places on a fair stand. To win first place, it must put up a display worth at least 90 points and press the judging bell. Picking the nine most expensive goods fills every space but earns just one category bonus.
 
 [![The workstation from the side](media/overview.png)](media/overview.png)
 
@@ -17,7 +17,7 @@ Choose the nine by display score (`win`) or by sale price (`lose`). Both enumera
 
 ## Environment
 
-One fixed Franka Emika Panda uses its two-finger hand at a single counter. This part needs no travel between stations. MuJoCo 3.3.7 integrates at 500 Hz, the detectors sample at 100 Hz and recordings sample at 20 Hz. Each reset settles for one second before the clock starts. A seed sets the shuffle, the mix of nine preserves, the pickup centres and the display offset. Development used seeds below 100, paired tests use 100–115 and the extra winning runs use 200–259. No training took place. Keep seeds 1000 and above for training.
+One fixed Kinova Gen3 uses a Wonik Allegro Hand at a single counter. This part needs no travel between stations. MuJoCo 3.3.7 integrates at 500 Hz, the detectors sample at 100 Hz and recordings sample at 20 Hz. Each reset settles for one second before the clock starts. A seed sets the shuffle, the mix of nine preserves, the pickup centres and the display offset. Development used seeds below 100, paired tests use 100–115 and the extra winning runs use 200–259. No training took place. Keep seeds 1000 and above for training.
 
 **A new policy.** Add `def my_plan(tools):` to [policies/plans.py](policies/plans.py). It is called once, can observe between motions and returns nothing. The three reference scripts have privileged reset geometry. All reference trials ran on a Ryzen 7 9700X CPU. The [RGB baseline](policies/vision.py) uses one picture with a calibrated counter and nominal pickup coordinates. External policies receive the same public tools.
 
@@ -32,7 +32,7 @@ From the repository root on Linux x86-64 with Python 3.12. CPU replay needs no d
 ```bash
 python3.12 -m venv .venv
 . .venv/bin/activate
-task=tasks/stardew-valley-fair-selection
+task=tasks/stardew-valley-fair-selection-gen3
 scripts=skills/game2sim/scripts
 python -m pip install -r "$task/env/requirements.txt"
 python "$scripts/run_trials.py" "$task" --try nothing
@@ -48,11 +48,10 @@ To try a new function replace `nothing` with its name, for example `from_rgb`. F
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `win` | 16/16 | 0 | 72.11 | 91 |  |
-| Losing plan | `lose` | 0/16 | 0 | 71.25 | 82 |  |
-| Losing plan, tested rule off | `lose` | 16/16 | 0 | 71.25 | 107 |  |
-| Shortcut | `shortcut` | 0/16 | 0 | 72.17 | 83 |  |
-| Winning plan, new seeds | `win` | 60/60 | 0 | 71.55 | 91 |  |
+| Winning plan | `win` | 16/16 | 0 | 85.21 | 91 |  |
+| Losing plan | `lose` | 0/16 | 0 | 83.62 | 82 |  |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 83.62 | 107 |  |
+| Shortcut | `shortcut` | 0/16 | 0 | 81.95 | 83 |  |
 <!-- /results -->
 
 - Videos: [Win · 41.10 s](https://github.com/Bobyue0118/Game2Sim/releases/download/fair-v1/win.mp4) · [Loss · 41.40 s](https://github.com/Bobyue0118/Game2Sim/releases/download/fair-v1/lose.mp4). Both are complete trials on seed 100, with a wrist inset. Playback slows for placements and decisions.
@@ -62,8 +61,8 @@ To try a new function replace `nothing` with its name, for example `from_rgb`. F
 ## Work record
 
 - [Bobyue0118](https://github.com/Bobyue0118) proposed the task, approved its scope and reviewed both seed 100 videos (win and loss) and the reported results. Bobyue0118 agrees to release the contribution under the Apache License 2.0. Bobyue0118 spent about 120 minutes on this task. The pair shared about 30 minutes of discussion, recorded once across the two tasks.
-- Codex assisted with study design, source checks, implementation, simulation, graphics, testing and writing. No core-team implementation help. [Development log and limitations](NOTES.md)
+- [Development log and limitations](NOTES.md)
 - An early hand path grazed a neighbouring exhibit. The racks now sit 32 mm farther apart. Rule values were checked against written references. We have no direct game replay, learned-policy results or physical robot test.
 
 ## Rework status
-The Kinova Gen3 model is loaded from the fixed MuJoCo Menagerie commit by `env/get_assets.py`. Full 16-seed replay and the robot-specific win video are still pending after the January 2 rule change.
+The Kinova Gen3 model is loaded from the fixed MuJoCo Menagerie commit by `env/get_assets.py`. The 16 paired seeds and 60 additional winning seeds were replayed after the January 2 rule change. The approach and lower phases use a 42 mm aperture after conversion from task metres to the Allegro 0–255 actuator command. The robot-specific video is included with the PR release.

@@ -1,6 +1,6 @@
 # How to verify this task
 
-The [primary table](results/trials.csv) and the [event logs](results/traces) came from [`df0d3f3`](https://github.com/Bobyue0118/Game2Sim/commit/df0d3f3197196f8b7ef7156c6fc27fdaf20b1351). The task's README contains the official summary. The diagnostics below are separate from that table.
+The [primary table](results/trials.csv) and the [event logs](results/traces) came from the current Kinova Gen3 replay commit. The task's README contains the official summary for the Gen3 folder. The diagnostics below are separate from that table.
 
 ## Matched comparison
 
@@ -27,7 +27,7 @@ Across the 177,805 stored frames of the 124 primary runs the largest sampled joi
 Use the environment in the [README](README.md). From the repository root these commands reproduce the scan and both groups in an empty results directory. In the submitted folder the official runner keeps existing current results. Add `--replay` to compare directly.
 
 ```bash
-task=tasks/stardew-valley-fair-selection
+task=tasks/stardew-valley-fair-selection-gen3
 scripts=skills/game2sim/scripts
 python "$scripts/scan_layouts.py" "$task" --seeds 0-259
 python "$scripts/run_trials.py" "$task" --seeds 100-115

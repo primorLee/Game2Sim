@@ -102,6 +102,10 @@ def load():
             body.gravcomp = 1.0
     # stiffer tip contacts, see references/physics.md of the Skill
     for f in ("ff", "mf", "rf", "th"):
+        for part in ("base", "proximal", "medial", "distal"):
+            for geom in spec.body(f"allegro/{f}_{part}").geoms:
+                geom.contype = 0
+                geom.conaffinity = 0
         for geom in spec.body(f"allegro/{f}_tip").geoms:
             if geom.type == mujoco.mjtGeom.mjGEOM_CAPSULE:
                 geom.solref = [0.004, 1]

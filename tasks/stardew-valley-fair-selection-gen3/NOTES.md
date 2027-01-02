@@ -6,7 +6,7 @@ The independent rule tests enumerate all 220 nine-place selections. Both plans u
 
 ## Initial calibration on an empty table
 
-A single square sample with a 44 mm grip and 64 mm height was set on a clear worktop. The Panda opens to 80 mm. The published actuator torque bounds are retained. The split tendon has a 55 N force limit and a stiffer close servo. No attachment. Dimensions are design choices in metres and masses are in kilograms. Trials used the same controller as the proposed task. The table has no narrow passages or mobile base. The widest range of target centres tried in this pilot was 0.326–0.530 m forward, −0.340 to +0.278 m lateral. Peak carried speed including the lift and placement was at most 0.537 m/s.
+A single square sample with a 44 mm grip and 64 mm height was set on a clear worktop. The Allegro hand is calibrated to the published aperture range. The published actuator torque bounds are retained. The split tendon has a 55 N force limit and a stiffer close servo. No attachment. Dimensions are design choices in metres and masses are in kilograms. Trials used the same controller as the proposed task. The table has no narrow passages or mobile base. The widest range of target centres tried in this pilot was 0.326–0.530 m forward, −0.340 to +0.278 m lateral. Peak carried speed including the lift and placement was at most 0.537 m/s.
 
 | Sample mass in grams | Total seconds | Lowest clearance during carry in mm | Bilateral steps / carry steps | Final planar error in mm |
 |---:|---:|---:|---:|---:|
@@ -31,7 +31,7 @@ An empty-bench probe can be repeated with `python probe.py`. The measured output
 
 ## Shared implementation
 
-The same contributor developed the Panda controller, contact sensors, renderer, recording format and analysis utilities for this and the [two-cooker task](https://github.com/primorLee/Game2Sim/pull/90). Each task carries its own copy to run on a clean checkout without the other PR. They have separate game rules, decisions, layouts, visuals, ablations and outcome traces.
+The same contributor developed the Gen3 controller, contact sensors, renderer, recording format and analysis utilities for this and the [two-cooker task](https://github.com/primorLee/Game2Sim/pull/90). Each task carries its own copy to run on a clean checkout without the other PR. They have separate game rules, decisions, layouts, visuals, ablations and outcome traces.
 
 
 ## 2027-01-02 rework

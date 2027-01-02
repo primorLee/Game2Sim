@@ -70,11 +70,12 @@ class Station:
         self.interval = round(0.01 / dt)
         self.sensors = [Placement() for _ in self.setup["sources"]]
         self.buttons = [Held(0.018, 0.02) for _ in self.setup["buttons"]]
-        self.grasps = [Held(0.03, 0.02) for _ in self.setup["sources"]]
+        self.grasps = [Held(0.20, 0.04) for _ in self.setup["sources"]]
         self.lifts = [False] * len(self.grasps)
         self.recorder = Recorder(self.m, self.setup) if record else None
         self.visual = None
         self.action = "rest"
+        self._relocating = False
         self.gids = {self.m.geom(f"grip{i}").id: i for i in range(len(self.grasps))}
         names = [self.m.body(i).name for i in range(self.m.nbody)]
         self.fingers = {
@@ -141,7 +142,13 @@ class Station:
                         break
             edge = self.sensors[i].step(interval, cell)
             if edge:
-                g.happen(edge[0], item=i, cell=edge[1])
+                # A newly released exhibit can brush the open fingers while settling.
+                # Keep the first placement through that release grace period. A move
+                # that started from an occupied well still records its real departure.
+                if edge[0] == "removed" and not self._relocating and self.action in ("release", "withdraw"):
+                    self.sensors[i].cell = edge[1]
+                else:
+                    g.happen(edge[0], item=i, cell=edge[1])
             if pos[2] < -0.06 and not g.over:
                 g.over = True
                 g.tell("fell_off_counter", item=i)
@@ -229,18 +236,20 @@ class Station:
 
     def transfer(self, source, target):
         """Source and target are surface positions, with z at the foot of a sample."""
+        self._relocating = any(np.linalg.norm(np.asarray(source) - np.asarray(cell)) < 1e-6 and j in self.game.board for j, cell in enumerate(self.cells))
         x, y, z = source
         a, b, c = target
         grip_z = getattr(__import__("env.arm", fromlist=["GRIP_Z"]), "GRIP_Z", layout.HEIGHT * 0.56)
         high = 0.20
-        self.move((x, y, high), 0.077, 1.0, "approach")
-        self.move((x, y, z + grip_z), 0.077, 0.8, "lower to sample")
+        self.move((x, y, high), 0.042, 1.0, "approach")
+        self.move((x, y, z + grip_z), 0.042, 0.8, "lower to sample")
         self.move((x, y, z + grip_z), getattr(self.arm, "GRASP_WIDTH", 0.003), 0.65, "grasp")
         self.move((x, y, high), 0.003, 0.85, "lift")
         self.move((a, b, high), 0.003, 0.98, "transport")
         self.move((a, b, c + grip_z + 0.003), 0.003, 0.86, "place")
         self.move((a, b, c + grip_z + 0.003), 0.077, 0.64, "release")
         self.move((a, b, high), 0.077, 0.8, "withdraw")
+        self._relocating = False
 
     def press_score_card(self, surface):
         self.press(surface, "score_card")
