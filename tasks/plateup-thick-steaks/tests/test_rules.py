@@ -206,6 +206,12 @@ class Plans(unittest.TestCase):
             self.assertEqual((game.completed, game.dishes, game.score), (False, 0, 0))
             self.assertTrue(self.play("shortcut", seed, off=["right dish"]).completed)
 
+    def test_two_other_ways_win_too(self):
+        for plan in ("hold_back", "cook_ahead"):
+            for seed in range(16):
+                with self.subTest(plan=plan, seed=seed):
+                    self.assertTrue(self.play(plan, seed).completed)
+
     def test_nothing(self):
         game = self.play("nothing", 0)
         self.assertEqual((game.completed, game.events[-1]["phase"]), (False, "order"))

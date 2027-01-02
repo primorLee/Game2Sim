@@ -37,6 +37,16 @@ class Kitchen(unittest.TestCase):
 
         self.assertEqual(touching(seen), touching(plain))
 
+    def test_no_plain_shape_is_left_in_the_picture(self):
+        from env.level import make
+        from env.scene import build
+
+        model = build(make(3))
+        robot = model.body("base_link").id
+        left = [model.geom(i).name for i in range(model.ngeom) if model.body_rootid[model.geom_bodyid[i]] != robot
+                and (model.geom_contype[i] or model.geom_conaffinity[i]) and model.geom_group[i] < 3]
+        self.assertEqual(left, ["floor"])
+
     def test_nothing_happens_by_itself(self):
         for seed in (0, 1):
             world = self.world(seed)

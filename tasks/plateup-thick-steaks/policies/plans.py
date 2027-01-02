@@ -53,12 +53,61 @@ def lose(kitchen):
     evening(kitchen, lambda table, place: (place, table))
 
 
-def shortcut(kitchen):
-    """Serves raw steaks, so that no time goes into cooking."""
+def take_orders(kitchen):
     for table in range(kitchen.tables):
         while kitchen.seen(table)["phase"] == "thinking":
             kitchen.wait(0.5)
         kitchen.take_order(table)
+
+
+def hold_back(kitchen):
+    """Not one of the three plans of the table: the cooking order of the losing plan, but no dish goes out before its partner is done. It wins too."""
+    take_orders(kitchen)
+    jobs = sorted((place, table, done) for table in range(kitchen.tables)
+                  for place, done in enumerate(sorted(kitchen.seen(table)["waiting_for"], key=LONGEST_FIRST.index)))
+    ready = {table: [] for table in range(kitchen.tables)}
+    for first in range(0, len(jobs), kitchen.hobs):
+        steaks = range(first, first + kitchen.hobs)
+        for steak in steaks:
+            kitchen.cook(steak)
+        for steak in sorted(steaks, key=lambda steak: -LONGEST_FIRST.index(jobs[steak][2])):  # the one that is done sooner
+            _, table, done = jobs[steak]
+            while kitchen.done(steak) != done:
+                kitchen.wait(0.5)
+            kitchen.plate(steak)
+            ready[table].append(steak)
+    for table, steaks in ready.items():
+        for steak in steaks:
+            kitchen.serve(steak, table)
+
+
+def cook_ahead(kitchen):
+    """Not one of the three plans of the table: cooks all steaks to medium before it takes an order, and cooks on those that have to be well done. It wins too."""
+    for first in range(0, 2 * kitchen.tables, kitchen.hobs):
+        for steak in range(first, first + kitchen.hobs):
+            kitchen.cook(steak)
+        for steak in range(first, first + kitchen.hobs):
+            while kitchen.done(steak) != "medium":
+                kitchen.wait(0.5)
+            kitchen.plate(steak)
+    take_orders(kitchen)
+    for table in range(kitchen.tables):
+        wanted = sorted(kitchen.seen(table)["waiting_for"], key=LONGEST_FIRST.index)
+        mine = [(2 * table + place, done) for place, done in enumerate(wanted)]
+        more = [(steak, done) for steak, done in mine if done != "medium"]
+        for steak, _ in more:
+            kitchen.cook(steak)
+        for steak, done in more:
+            while kitchen.done(steak) != done:
+                kitchen.wait(0.5)
+            kitchen.plate(steak)
+        for steak, _ in mine:
+            kitchen.serve(steak, table)
+
+
+def shortcut(kitchen):
+    """Serves raw steaks, so that no time goes into cooking."""
+    take_orders(kitchen)
     for steak in range(2 * kitchen.tables):
         kitchen.plate(steak)
         kitchen.serve(steak, steak // 2)

@@ -1,6 +1,6 @@
 # Assets
 
-Everything in the scene that was not made by code in this folder. Nothing comes from the game. The counter, the hobs, the tables, the buttons, the guests, the steaks, the dishes, and the mast of the camera are plain shapes built in `env/scene.py`. `env/look.py` draws the finished counter, hobs, steaks, and dishes over them, and the walls, the shelf, and the lamps.
+Everything in the scene that was not made by code in this folder. Nothing comes from the game. The counter, the hobs, the tables, the buttons, the guests, the steaks, the dishes, and the mast of the camera are plain shapes built in `env/scene.py`. `env/look.py` draws the finished shapes over them, and the tablecloths, the cutlery, the chairs, the walls, the shelf, and the lamps. The guests are of our own design.
 
 | File or folder | What it is | Made by | Source | License | Changes |
 |---|---|---|---|---|---|
@@ -8,7 +8,7 @@ Everything in the scene that was not made by code in this folder. Nothing comes 
 | `textures/floor_color.png`, `textures/floor_normal.png`, `textures/floor_orm.png` | Herringbone parquet of the floor | Jenelle van Heerden, Sergej Majboroda | [Poly Haven](https://polyhaven.com/a/herringbone_parquet), `herringbone_parquet`, 1K, taken 2027-01-02 | [CC0](https://polyhaven.com/license) | Color reduced to 256 colors, relief and roughness made smaller, saved as PNG |
 | `textures/oak_color.png`, `textures/oak_normal.png`, `textures/oak_orm.png` | Oak of the worktop, the shelf, and the trim | Jenelle van Heerden | [Poly Haven](https://polyhaven.com/a/oak_veneer_01), `oak_veneer_01`, 1K, taken 2027-01-02 | [CC0](https://polyhaven.com/license) | Color reduced to 256 colors, relief and roughness made smaller, saved as PNG |
 | `textures/tiles_color.png`, `textures/tiles_normal.png`, `textures/tiles_orm.png` | Tiles behind the counter | Jenelle van Heerden, Sergej Majboroda | [Poly Haven](https://polyhaven.com/a/long_white_tiles), `long_white_tiles`, 1K, taken 2027-01-02 | [CC0](https://polyhaven.com/license) | Color reduced to 256 colors, relief and roughness made smaller, saved as PNG |
-| `textures/plaster_normal.png`, `textures/plaster_orm.png` | Relief and roughness of the plaster, the cast iron, and the handles | Dimitrios Savva, Rico Cilliers | [Poly Haven](https://polyhaven.com/a/beige_wall_001), `beige_wall_001`, 1K, taken 2027-01-02 | [CC0](https://polyhaven.com/license) | Made smaller, saved as PNG |
+| `textures/plaster_normal.png`, `textures/plaster_orm.png` | Relief and roughness of the plaster, the cast iron, the handles, the cloth, the wool, and the hair | Dimitrios Savva, Rico Cilliers | [Poly Haven](https://polyhaven.com/a/beige_wall_001), `beige_wall_001`, 1K, taken 2027-01-02 | [CC0](https://polyhaven.com/license) | Made smaller, saved as PNG |
 | `textures/steel_normal.png`, `textures/steel_orm.png` | Relief and roughness of steel, brass, and paint | Rob Tuytel | [Poly Haven](https://polyhaven.com/a/blue_metal_plate), `blue_metal_plate`, 1K, taken 2027-01-02 | [CC0](https://polyhaven.com/license) | Made smaller, saved as PNG |
 | `textures/raw_color.png`, `textures/rare_color.png`, `textures/medium_color.png`, `textures/well_done_color.png`, `textures/burnt_color.png` | The meat in its five stages | This task | Drawn by `tools/get_textures.py` | As this repository | |
 

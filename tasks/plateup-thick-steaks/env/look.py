@@ -1,15 +1,14 @@
-"""What the cameras see: the counter with its hobs, the steaks, and the dishes in their finished look, two walls, the floor, and the lamps.
+"""What the cameras see: the counter with its hobs, the steaks, the dishes, the tables, and the guests in their finished look, the walls, the floor, and the lamps.
 
 Everything here is drawn and nothing touches: no mass, no contact. dress() hides the plain boxes of env/scene.py and draws finished
 shapes in their place, so the physics is the same with and without it. Lengths in meters. The pictures are in textures/, see ASSETS.md.
-The tables and the guests are still plain boxes.
 """
 
 import math
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from env.level import COUNTER_LONG, COUNTER_X, DEEP, TOP, WORK_X
+from env.level import COUNTER_LONG, COUNTER_X, DEEP, SEAT, TABLE_LONG, TABLE_X, TOP, WORK_X
 
 TEXTURES = Path(__file__).resolve().parents[1] / "textures"
 HIDDEN = "3"  # the group of shapes that are only touched. The TidyBot uses the same one
@@ -26,15 +25,27 @@ MATERIALS = {  # size of one picture in meters, its files, color over the pictur
     "iron": (0.25, (None, "plaster_normal", "plaster_orm"), ".035 .035 .037 1", 0.3),
     "glaze": (0.8, (None, None, None), ".86 .84 .78 1", 0),
     "blue glaze": (0.8, (None, None, None), ".05 .12 .3 1", 0),
+    "linen": (0.3, (None, "plaster_normal", "plaster_orm"), ".8 .76 .68 1", 0),
+    "rust cloth": (0.3, (None, "plaster_normal", "plaster_orm"), ".5 .17 .07 1", 0),
+    "blue wool": (0.15, (None, "plaster_normal", "plaster_orm"), ".07 .13 .26 1", 0),
+    "mustard wool": (0.15, (None, "plaster_normal", "plaster_orm"), ".6 .36 .06 1", 0),
+    "red wool": (0.15, (None, "plaster_normal", "plaster_orm"), ".42 .07 .06 1", 0),
+    "grey wool": (0.15, (None, "plaster_normal", "plaster_orm"), ".4 .4 .38 1", 0),
+    "lips": (1.0, (None, None, None), ".36 .1 .08 1", 0),
+    "trousers": (0.15, (None, "plaster_normal", "plaster_orm"), ".06 .065 .09 1", 0),
+    **{f"{shade} skin": (1.0, (None, None, None), rgba, 0) for shade, rgba in (("light", ".8 .52 .38 1"), ("tan", ".6 .34 .2 1"), ("dark", ".24 .12 .07 1"))},
+    **{f"{shade} hair": (0.2, (None, "plaster_normal", "plaster_orm"), rgba, 0) for shade, rgba in (("black", ".025 .02 .02 1"), ("brown", ".13 .06 .03 1"), ("fair", ".55 .36 .14 1"), ("grey", ".42 .41 .4 1"))},
     "rubber": (0.5, (None, "plaster_normal", "plaster_orm"), ".03 .03 .032 1", 0),
     **{f"steak {stage}": (0.12, (f"{stage.replace(' ', '_')}_color", None, None), "1 1 1 1", 0) for stage in ("raw", "rare", "medium", "well done", "burnt")},
 }
-ROUGH = {"glaze": 0.25, "blue glaze": 0.25, "steak raw": 0.5, "steak rare": 0.4, "steak medium": 0.5, "steak well done": 0.6, "steak burnt": 0.9}  # the others have a picture of it
+ROUGH = {"lips": 0.6, "glaze": 0.25, "blue glaze": 0.25, "light skin": 0.55, "tan skin": 0.55, "dark skin": 0.5, "steak raw": 0.5, "steak rare": 0.4, "steak medium": 0.5, "steak well done": 0.6, "steak burnt": 0.9}  # the others have a picture of it
 ROLES = ("rgb", "normal", "orm")
 LAMP_CD, BACK, EXPOSURE = "42000", "5500", "2.2"  # for the renderer Filament: candela of a lamp, the light thrown back, and the exposure in stops
 EAST, WEST, SOUTH, NORTH, HIGH = 1.57, -2.1, -2.3, 2.1, 2.3  # the inner sides of the walls and their height. The south side is open for the camera
 LAMPS = [(EAST - 0.3, y, -1) for y in (-0.9, 0.0, 0.9)] + [(WEST + 0.3, y, 1) for y in (-0.8, 0.8)]  # x, y, and the side to which it shines
 LAMP_Z = 1.85
+GUESTS = (("red wool", "light skin", "brown hair", "long"), ("blue wool", "dark skin", "black hair", "short"),
+          ("mustard wool", "tan skin", "black hair", "bun"), ("grey wool", "light skin", "grey hair", "short"))  # two for each table: what they wear, and their hair
 
 
 def text(numbers):
@@ -112,6 +123,68 @@ class Shape:
                 normals = [((z1 - z0) / length * math.cos(t), (z1 - z0) / length * math.sin(t), (r0 - r1) / length) for _, _, t in ring]
                 self.face([(x + r * math.cos(t), y + r * math.sin(t), z + h) for r, h, t in ring], normals)
 
+    def loft(self, rings, closed=True):
+        """A smooth skin over rings with the same number of points each. An open one is a sheet. The normals point away from the middle of the rings."""
+        count, normals = len(rings[0]), []
+        for i, ring in enumerate(rings):
+            before, after, row = rings[max(i - 1, 0)], rings[min(i + 1, len(rings) - 1)], []
+            for k in range(count):
+                p, q = ((k - 1) % count, (k + 1) % count) if closed else (max(k - 1, 0), min(k + 1, count - 1))
+                u, v = [ring[q][j] - ring[p][j] for j in range(3)], [after[k][j] - before[k][j] for j in range(3)]
+                n = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+                size = math.hypot(*n) or 1.0
+                row.append(tuple(c / size for c in n))
+            normals.append(row)
+        sign = 0.0
+        for ring, row in zip(rings, normals):
+            middle = [sum(point[j] for point in ring) / count for j in range(3)]
+            sign += sum((point[j] - middle[j]) * n[j] for point, n in zip(ring, row) for j in range(3))
+        turn = 1 if sign > 0 else -1
+        for i in range(len(rings) - 1):
+            for k in range(count if closed else count - 1):
+                spots = [(i, k), (i, (k + 1) % count), (i + 1, (k + 1) % count), (i + 1, k)][::turn]
+                self.face([rings[a][b] for a, b in spots], [tuple(turn * c for c in normals[a][b]) for a, b in spots])
+
+    def ball(self, middle, radii, lean=0.0, sides=28, rows=14):
+        """An ellipsoid. `lean` tips it around y, in radians."""
+        rings = []
+        for i in range(rows + 1):
+            a, ring = math.pi * min(max(i / rows, 0.002), 0.998), []
+            for k in range(sides):
+                t = 2 * math.pi * k / sides
+                x, y, z = radii[0] * math.sin(a) * math.cos(t), radii[1] * math.sin(a) * math.sin(t), -radii[2] * math.cos(a)
+                ring.append((middle[0] + x * math.cos(lean) + z * math.sin(lean), middle[1] + y, middle[2] - x * math.sin(lean) + z * math.cos(lean)))
+            rings.append(ring)
+        self.loft(rings)
+
+    def limb(self, path, sides=16, steps=8):
+        """A round limb along points (x, y, z, radius), bent smoothly, with round ends."""
+        line = []
+        for i in range(len(path) - 1):
+            a, b, c, d = path[max(i - 1, 0)], path[i], path[i + 1], path[min(i + 2, len(path) - 1)]
+            for s in range(steps):
+                t = s / steps
+                line.append([0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3) for j in range(4)])
+        line.append(list(path[-1]))
+        rings, side = [], None
+        for i, (*at, r) in enumerate(line):
+            a, b = line[max(i - 1, 0)], line[min(i + 1, len(line) - 1)]
+            ahead = [b[j] - a[j] for j in range(3)]
+            long = math.hypot(*ahead)
+            ahead = [c / long for c in ahead]
+            side = side or ([0.0, 0.0, 1.0] if abs(ahead[2]) < 0.8 else [1.0, 0.0, 0.0])
+            along = sum(p * q for p, q in zip(side, ahead))
+            side = [p - along * q for p, q in zip(side, ahead)]
+            long = math.hypot(*side)
+            side = [c / long for c in side]
+            other = [ahead[1] * side[2] - ahead[2] * side[1], ahead[2] * side[0] - ahead[0] * side[2], ahead[0] * side[1] - ahead[1] * side[0]]
+            end = {0: (-1, 1), len(line) - 1: (1, -1)}.get(i)
+            caps = [(0.0, 1.0)] if end is None else [(end[0] * math.sin(w), math.cos(w)) for w in (0.0, 0.5, 1.0, 1.35, 1.565)][::end[0]]
+            for out, wide in caps:
+                rings.append([tuple(at[j] + r * (out * ahead[j] + wide * (math.cos(t) * side[j] + math.sin(t) * other[j])) for j in range(3))
+                              for t in (2 * math.pi * k / sides for k in range(sides))])
+        self.loft(rings)
+
     def into(self, root, body, name, called=None):
         """Hangs the shape on a body. Bodies that look alike share one mesh."""
         if root.find(f"asset/mesh[@name='{name}']") is None:
@@ -134,6 +207,11 @@ def dress(root, world, level, sizes):
         hide |= add_steak(root, world.find(f"body[@name='steak{i}']"), i, sizes)
     for i in range(len(level.dishes)):
         hide |= add_dish(root, world.find(f"body[@name='dish{i}']"), sizes)
+    for i, y in enumerate(level.tables):
+        hide |= add_table(root, world, i, y, sizes)
+        for side in (-1, 1):
+            hide |= add_guest(root, world, i, y, side)
+    hide |= add_eye(root, world.find("body[@name='base_link']"))
     for geom in world.iter("geom"):
         if geom.get("name") in hide:
             geom.set("group", HIDDEN)
@@ -243,6 +321,127 @@ def add_dish(root, body, sizes):
     for shape, called in ((glaze, "look_dish"), (line, "look_line"), (handle, "look_handle")):
         shape.into(root, body, called)
     return {geom.get("name") for geom in body.findall("geom") if geom.get("name")}
+
+
+def add_table(root, world, i, y, sizes):
+    """A table under a cloth that hangs to the floor, so that it looks as closed as the plain box is. The cloth has folds, which lie inside the
+    box. On it a narrow runner, cutlery that is 2 mm high, and the button for the order as a push button of brass."""
+    linen, runner, steel, green = Shape("linen"), Shape("rust cloth"), Shape("steel"), Shape("green paint")
+    half_x, half_y, round_by, hem, count = DEEP / 2, TABLE_LONG / 2, 0.03, 0.012, 360
+    straight_x, straight_y, arc = 2 * (half_x - round_by), 2 * (half_y - round_by), math.pi / 2 * round_by
+    around = 2 * (straight_x + straight_y) + 4 * arc
+
+    def edge(at, inset):
+        """The point at a length along the edge of the table, which starts at the middle of the side of the robot."""
+        at = (at + straight_y / 2) % around
+        for turn, straight, out, wide in ((0, straight_y, half_x, half_y), (1, straight_x, half_y, half_x), (2, straight_y, half_x, half_y), (3, straight_x, half_y, half_x)):
+            if at < straight:
+                a, b = out - inset, at - straight / 2
+            elif at < straight + arc:
+                w = (at - straight) / round_by
+                a, b = out - round_by + (round_by - inset) * math.cos(w), wide - round_by + (round_by - inset) * math.sin(w)
+            else:
+                at -= straight + arc
+                continue
+            return [(a, b), (-b, a), (-a, -b), (b, -a)][turn]
+
+    def cloth(at, down, lift=0.0):
+        """A point of the cloth so far below the top."""
+        w = 2 * math.pi * at / around
+        fold = 0.5 + 0.5 * math.sin(26 * w + 1.3 * math.sin(3 * w + i) + 0.8 * math.sin(7 * w))
+        px, py = edge(at, (0.004 * math.exp(-down / 0.004) if down < 0.05 else 0.0) + 0.022 * fold * min(1.0, max(0.0, down - 0.01) / 0.5) ** 0.8 - lift)
+        return (TABLE_X + px, y + py, TOP - down + lift * (down < 0.002))
+
+    downs = [0.0, 0.0015, 0.004, 0.01, 0.03, 0.07, 0.13, 0.2, 0.3, 0.4, 0.5, 0.6, 0.68, TOP - hem]
+    linen.loft([[cloth(around * k / count, down) for k in range(count)] for down in downs])
+    linen.face([cloth(around * k / count, 0.0) for k in range(count)])
+    half = 0.085
+    strip = [half * (k / 12 - 1) for k in range(25)]
+    runner.face([(TABLE_X - half_x + 0.006, y - half, TOP + 0.0006), (TABLE_X + half_x - 0.003, y - half, TOP + 0.0006), (TABLE_X + half_x - 0.003, y + half, TOP + 0.0006), (TABLE_X - half_x + 0.006, y + half, TOP + 0.0006)])
+    runner.loft([[cloth(at, down, 0.0008) for at in strip] for down in (0.0, 0.0015, 0.004, 0.01, 0.03, 0.07, 0.13, 0.2, 0.26)], closed=False)
+    for side in (-1, 1):
+        middle = y + side * SEAT
+        for off in (-0.125, 0.125):  # the guests sit at -x, so their handles point there
+            steel.box((-1.2, middle + off, TOP + 0.001), (0.045, 0.004, 0.0008), 0.0005)
+            if off < 0:
+                steel.box((-1.115, middle + off, TOP + 0.001), (0.045, 0.008, 0.0008), 0.0005)
+            else:
+                steel.box((-1.145, middle + off, TOP + 0.001), (0.012, 0.011, 0.0008), 0.0005)
+                for k in range(4):
+                    steel.box((-1.108, middle + off + 0.0062 * (k - 1.5), TOP + 0.001), (0.028, 0.0015, 0.0008), 0.0005)
+        green.box((-1.16, middle + 0.125, TOP + 0.0004), (0.105, 0.024, 0.0004), 0.0002)  # a folded napkin under the fork
+    for shape, name in ((linen, "look_cloth"), (runner, "look_runner"), (steel, "look_cutlery"), (green, "look_napkins")):
+        shape.into(root, world, f"{name}{i}")
+    button = world.find(f"body[@name='button{i}']")
+    radius, high = sizes["button"]
+    brass, ring, x = Shape("brass"), Shape("dark paint"), float(button.get("pos").split()[0])
+    brass.turned((0, 0, 0), [(0, -high / 2), (radius - 0.001, -high / 2), (radius, -high / 2 + 0.001), (radius, high / 2 - 0.008), (radius - 0.002, high / 2 - 0.004), (radius - 0.007, high / 2 - 0.001), (0, high / 2)], 40)
+    ring.turned((x, y, TOP), [(radius + 0.008, 0), (radius + 0.008, 0.006), (radius + 0.005, 0.009), (radius + 0.001, 0.009), (radius + 0.001, 0)], 40)
+    brass.into(root, button, "look_button")
+    ring.into(root, world, f"look_ring{i}")
+    return {f"table{i}", f"button{i}"}
+
+
+def add_guest(root, world, i, y, side):
+    """A guest on a chair, of our own design: round and simple, with the hands on the edge of the table."""
+    wear, skin, hair, cut = GUESTS[(2 * i + (side + 1) // 2) % len(GUESTS)]
+    wool, face, top, lips, wood, legs, dark = (Shape(name) for name in (wear, skin, hair, "lips", "oak", "trousers", "dark paint"))
+    x, y = TABLE_X - 0.55, y + side * SEAT
+
+    for a in (-0.16, 0.16):  # the chair
+        wood.box((x + 0.17, y + a, 0.215), (0.016, 0.016, 0.215), 0.004, 2)
+        wood.box((x - 0.17, y + a, 0.46), (0.014, 0.016, 0.46), 0.004, 2)
+    wood.box((x, y, 0.435), (0.19, 0.185, 0.015), 0.006, 1)
+    for z in (0.66, 0.76, 0.86):
+        wood.box((x - 0.17, y, z), (0.009, 0.15, 0.028), 0.004, 1)
+
+    def ring(z, deep, wide, ahead):
+        """A rounded level line of the body."""
+        return [(x + ahead + deep * math.copysign(abs(math.cos(t)) ** 0.85, math.cos(t)), y + wide * math.copysign(abs(math.sin(t)) ** 0.85, math.sin(t)), z) for t in (2 * math.pi * k / 36 for k in range(36))]
+
+    wool.loft([ring(*line) for line in ((0.455, 0.001, 0.001, -0.02), (0.456, 0.09, 0.13, -0.02), (0.48, 0.112, 0.155, -0.02), (0.56, 0.115, 0.152, -0.02), (0.66, 0.108, 0.14, -0.015), (0.76, 0.108, 0.145, -0.01),
+                                        (0.85, 0.106, 0.157, -0.01), (0.91, 0.096, 0.155, -0.012), (0.95, 0.078, 0.13, -0.014), (0.975, 0.062, 0.09, -0.012), (0.99, 0.052, 0.06, -0.01), (1.005, 0.05, 0.052, -0.008), (1.012, 0.044, 0.046, -0.008))])
+    face.limb([(x - 0.008, y, 0.97, 0.038), (x, y, 1.06, 0.038)])
+    head = (x + 0.012, y, 1.125)
+    face.ball(head, (0.088, 0.08, 0.102), sides=48, rows=28)
+    face.ball((head[0] + 0.088, y, head[2] - 0.012), (0.014, 0.011, 0.015))  # nose
+    smile = []
+    for k in range(-4, 5):  # it lies on the skin of the head
+        off, z = 0.0062 * k, -0.052 + 0.00045 * k * k
+        smile.append((head[0] + 0.088 * math.sqrt(1 - (off / 0.08) ** 2 - (z / 0.102) ** 2), y + off, head[2] + z, 0.0026))
+    lips.limb(smile, 8, 2)
+    for a in (-1, 1):
+        face.ball((head[0] - 0.004, y + a * 0.081, head[2] - 0.008), (0.016, 0.009, 0.021), sides=14, rows=8)
+        dark.ball((head[0] + 0.079, y + a * 0.031, head[2] + 0.014), (0.006, 0.0075, 0.0095), sides=14, rows=8)
+        top.ball((head[0] + 0.078, y + a * 0.032, head[2] + 0.034), (0.006, 0.014, 0.003), sides=14, rows=8)
+        wool.limb([(x - 0.012, y + a * 0.135, 0.915, 0.046), (x + 0.03, y + a * 0.178, 0.84, 0.043), (x + 0.1, y + a * 0.175, 0.79, 0.038), (x + 0.2, y + a * 0.135, 0.79, 0.034), (x + 0.265, y + a * 0.1, 0.788, 0.029)])
+        face.limb([(x + 0.27, y + a * 0.098, 0.784, 0.021), (x + 0.3, y + a * 0.083, 0.776, 0.023), (x + 0.345, y + a * 0.064, 0.767, 0.015)])
+        legs.limb([(x - 0.02, y + a * 0.075, 0.525, 0.072), (x + 0.16, y + a * 0.08, 0.525, 0.066), (x + 0.3, y + a * 0.08, 0.5, 0.058)])
+        legs.limb([(x + 0.215, y + a * 0.08, 0.48, 0.056), (x + 0.2, y + a * 0.08, 0.28, 0.046), (x + 0.19, y + a * 0.08, 0.09, 0.04)])
+        dark.limb([(x + 0.17, y + a * 0.08, 0.04, 0.038), (x + 0.235, y + a * 0.08, 0.034, 0.033)])
+    top.ball((head[0] - 0.016, y, head[2] + 0.024), (0.092, 0.089, 0.096), -0.35, 64, 40)
+    if cut == "long":
+        top.loft([[(head[0] - 0.045 + deep * math.cos(t), y + wide * math.sin(t), z) for t in (2 * math.pi * k / 28 for k in range(28))]
+                  for z, deep, wide in ((0.93, 0.001, 0.001), (0.932, 0.03, 0.07), (0.96, 0.042, 0.088), (1.04, 0.05, 0.096), (1.12, 0.055, 0.094), (1.18, 0.045, 0.07), (1.2, 0.001, 0.001))])
+    if cut == "bun":
+        top.ball((head[0] - 0.075, y, head[2] + 0.1), (0.042, 0.042, 0.04))
+    for shape, name in ((wool, "wool"), (face, "skin"), (top, "hair"), (lips, "lips"), (wood, "chair"), (legs, "legs"), (dark, "shoes")):
+        shape.into(root, world, f"look_{name}{i}{side}")
+    return {f"guest{i}{side}"}
+
+
+def add_eye(root, base):
+    """The camera on the mast, with two lenses, and a foot for the mast. Nothing of it is in front of the point from which the camera sees."""
+    case, glass = Shape("dark paint"), Shape("iron")
+    x, y, z = (float(n) for n in base.find("geom[@name='eye']").get("pos").split())
+    case.box((x - 0.004, y, z), (0.0125, 0.045, 0.0125), 0.005)
+    case.turned((x, y, z - 0.03), [(0.012, 0), (0.016, 0.004), (0.016, 0.02)], 24)
+    case.turned((x, y, 0.325), [(0.035, 0), (0.035, 0.006), (0.03, 0.01), (0.016, 0.012), (0.014, 0.04), (0.012, 0.042)], 32)
+    for a in (-0.026, 0.026):
+        glass.limb([(x, y + a, z, 0.008), (x + 0.003, y + a, z, 0.008)], 20, 1)
+    case.into(root, base, "look_eye")
+    glass.into(root, base, "look_lenses")
+    return {"eye"}
 
 
 def add_walls(root, world):

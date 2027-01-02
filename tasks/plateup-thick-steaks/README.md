@@ -27,7 +27,7 @@ A wheeled robot with one manipulator runs a small restaurant alone. It takes the
   - A dish has an upright handle for the gripper, which the plate of the game does not have. It can slip, tip, and fall, and so can a steak. Nothing breaks or spills
   - The guests, the counter, and the tables cannot move. The guests only sit there, and a button on each table takes the order
   - The mast of the camera is only drawn and touches nothing
-  - The finished look is only drawn: the counter, the steaks, and the dishes are touched as plain shapes of the same size, and nothing touches the walls, the shelf, and the lamps. The ribs of the hob leave their marks on all sides of a steak. The tables and the guests are still plain boxes
+  - The finished look is only drawn: everything is touched as a plain shape, and nothing touches the walls, the shelf, and the lamps. The drawn shapes differ a little from the touched ones. The counter and the tables are closed boxes down to the floor: the handles and knobs of the counter stick out of its box by up to 2 cm, its plinth stands 8 cm behind the front, and the folds of a tablecloth lie up to 2 cm inside. A steak is up to 5 mm shorter than its block, and more at the corners. A guest is touched as a box of 24 x 34 cm, 1.1 m high, so the head, the arms on the table, and the chair are only drawn, and so is the cutlery. The ribs of the hob leave their marks on all sides of a steak
 
 ## Run it
 
@@ -42,7 +42,7 @@ cd ../..
 python skills/game2sim/scripts/run_trials.py tasks/plateup-thick-steaks --try nothing --seeds 5000
 # one round of the winning plan: it ends "completed", score 100, after 406 s of simulated time
 python skills/game2sim/scripts/run_trials.py tasks/plateup-thick-steaks --try win --seeds 5000
-# all trials of the table again
+# all trials of the table again, and the check of the task. Both need results/trials.csv, which does not exist before the trials are played
 python skills/game2sim/scripts/run_trials.py tasks/plateup-thick-steaks --replay
 python skills/game2sim/scripts/check_task.py tasks/plateup-thick-steaks
 ```
@@ -70,7 +70,7 @@ Tables, steaks, and hobs count from 0. Play it from the root, as often as you li
 python skills/game2sim/scripts/run_trials.py tasks/plateup-thick-steaks --try one_guest --seeds 5000
 ```
 
-It prints how the round ended: one guest eats, the partner gets nothing, and the patience of the table runs out. While your function is in the file, `check_task.py` says that the code has changed since the trials. That is expected: do not play the table with `--again`, take the function out again.
+It prints how the round ended: one guest eats, the partner gets nothing, and the patience of the table runs out. Once the table is played, and while your function is in the file, `check_task.py` says that the code has changed since the trials. That is expected: do not play the table with `--again`, take the function out again.
 
 ### Pictures and videos
 
@@ -91,14 +91,14 @@ The trials of the table are not played yet. What the plans did on the seeds for 
 - Videos: TODO links to one trial that wins and one that loses
 - Recordings of one trial for every seed: TODO link, after the trials of the table
 - What was checked in the original game, and what only in simulation: the short patience after the first dish and the speed of the starter hob were measured in recordings of other players. The times of the thick steak come from the wiki alone. Nobody played this part in the original game
-- Two other ways also win, and the game allows both: holding the first dish of a table back until its partner is done, and cooking ahead of the orders. So the losing plan loses by its cooking order together with the habit of serving at once, which both plans share
+- Two other ways also win, and the game allows both: holding the first dish of a table back until its partner is done, and cooking ahead of the orders. They are `hold_back` and `cook_ahead` in `policies/plans.py`, and `--try hold_back` plays one. So the losing plan loses by its cooking order together with the habit of serving at once, which both plans share
 - What was not tested: a learned policy, a model as the player, a real robot, and a comparison with a round in the original game
 - Checks that do not pass or do not apply, and why: TODO after the trials of the table
 
 ## Work record
 
 - Human hours: not recorded
-- What an AI assistant did, and who verified it: an AI assistant wrote the code, the tests, and the texts, measured in the recordings, and played the trials. Other AI assistants reviewed the rules, the detectors, and the tests in two rounds. No person has verified it yet
+- What an AI assistant did, and who verified it: an AI assistant wrote the code, the tests, and the texts, measured in the recordings, and played the trials. Other AI assistants reviewed the rules, the detectors, and the tests in two rounds, and the finished look and the videos in a third. No person has verified it yet
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed)
 - Help from the core team: none
 - Known limits: the right cooking order is the same on every seed. Seeds change the orders, the tables, and the places on the counter, and by the rules alone that gives 9 different rounds

@@ -66,7 +66,7 @@ def build(level, plain=False):
     ET.SubElement(ET.SubElement(root, "custom"), "numeric", name="filament.cg.exposure", data="0.6")  # only the renderer of tools/ reads it
     ET.SubElement(world, "camera", name="view", pos="0 -4.2 3.4", xyaxes="1 0 0 0 .63 .777", fovy="48")
     if not plain:
-        dress(root, world, level, {"griddle": GRIDDLE, "steak": STEAK, "dish": (DISH_R, RIM, FLOOR)})
+        dress(root, world, level, {"griddle": GRIDDLE, "steak": STEAK, "dish": (DISH_R, RIM, FLOOR), "button": (BUTTON_R, BUTTON_UP)})
     return mujoco.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
 
 

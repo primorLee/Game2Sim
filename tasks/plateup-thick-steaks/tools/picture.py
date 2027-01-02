@@ -26,6 +26,8 @@ from env.world import paint  # noqa: E402
 VIEWS = {  # the point it looks at, distance, direction, and height angle in degrees
     "room": ((0.3, 0.1, 0.45), 4.7, 90, -48),
     "counter": ((1.12, 0, 0.78), 1.9, 20, -32),
+    "tables": ((-1.35, 0, 0.8), 2.5, 180, -22),
+    "guests": ((-1.5, 0.8, 0.95), 1.15, 205, -14),
     "hobs": ((1.12, 0.3, 0.78), 0.75, 35, -35),
 }
 WIDE, HIGH = 1280, 720

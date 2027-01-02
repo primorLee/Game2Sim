@@ -176,8 +176,10 @@ class World:
             raise Stuck(f"the button of table {table} did not go in")
 
     def cook(self, steak):
-        """Takes a steak from the counter and lays it on a free hob."""
+        """Takes a steak from the counter, or from its dish, and lays it on a free hob."""
         with self._busy("cook"):
+            if steak in self._plated:
+                self._clean.insert(0, self._plated.pop(steak))
             used = {hob.steak for hob in self._hob} - {None}
             free = next(i for i, hob in enumerate(self._hob) if hob.steak not in used)
             self._carry(steak, (WORK_X, self.level.hobs[free]), TOP + 2 * GRIDDLE[2])
