@@ -13,3 +13,12 @@
 Video titles use a locally installed font. No font is distributed. The task requires no extra asset download.
 
 The tray, swing gate, pennant, contact shapes and telemetry graphics are original. No external rendering or extracted game art.
+
+## Optional evidence
+
+[Full win recordings](https://github.com/AetherNoah/Game2Sim/tree/a2dc93cd6123c64e98d4fd69b7f0ea22b9ed65b3/evidence/relay-panel-gen3) and [films](https://github.com/AetherNoah/Game2Sim/tree/13cbb3d5e037282ec75d9ea05dc71090be1ef426/media/relay-panel-gen3) are hosted separately on the author's GitHub fork. They are not needed to run the simulator. Download a seed by replacing 0 with the wanted seed in the following commands.
+
+```sh
+python -c "from pathlib import Path; Path('recordings').mkdir(exist_ok=True)"
+curl -fL https://raw.githubusercontent.com/AetherNoah/Game2Sim/a2dc93cd6123c64e98d4fd69b7f0ea22b9ed65b3/evidence/relay-panel-gen3/win-0.npz -o recordings/win-0.npz
+```

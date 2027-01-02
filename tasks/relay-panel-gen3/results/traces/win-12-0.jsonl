@@ -1,0 +1,22 @@
+{"t": 0.0, "event": "command", "tool": "push", "cell": 0}
+{"t": 3.196, "event": "push", "item": "tray", "travel_m": 0.0631}
+{"t": 4.248, "event": "command", "tool": "turn", "cell": 0}
+{"t": 7.614, "event": "turn", "angle_rad": 1.1213}
+{"t": 9.036, "event": "command", "tool": "mark", "cell": 9}
+{"t": 11.674, "event": "grasp", "height_m": 0.1251}
+{"t": 14.982, "event": "place", "cell": 9}
+{"t": 16.136, "event": "command", "tool": "press", "cell": 8}
+{"t": 17.658, "event": "press", "cell": 8, "count": 1}
+{"t": 17.658, "event": "chord", "cell": 8, "targets": [4, 5]}
+{"t": 17.658, "event": "reveal", "cell": 4, "digit": 2}
+{"t": 17.658, "event": "reveal", "cell": 5, "digit": 3}
+{"t": 18.386, "event": "command", "tool": "press", "cell": 3}
+{"t": 19.906, "event": "press", "cell": 3, "count": 2}
+{"t": 19.906, "event": "reveal", "cell": 3, "digit": 1}
+{"t": 20.636, "event": "command", "tool": "press", "cell": 1}
+{"t": 22.156, "event": "press", "cell": 1, "count": 3}
+{"t": 22.156, "event": "reveal", "cell": 1, "digit": 2}
+{"t": 22.886, "event": "command", "tool": "press", "cell": 11}
+{"t": 24.406, "event": "press", "cell": 11, "count": 4}
+{"t": 24.406, "event": "reveal", "cell": 11, "digit": 1}
+{"t": 24.406, "event": "clear"}
