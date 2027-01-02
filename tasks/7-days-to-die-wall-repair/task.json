@@ -1,0 +1,15 @@
+{
+  "id": "7-days-to-die-wall-repair",
+  "game": "7 Days to Die",
+  "part": "Fetch wood and repair six wall blocks before the Blood Moon horde arrives",
+  "ability": "Time pressure",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "plans": {"win": "win", "lose": "lose", "shortcut": "shortcut"},
+  "tested_rule": "blood_moon",
+  "why_no_rule_off": "",
+  "prohibited_events": ["struck_without_wood"],
+  "on_github": {"python": "3.11", "setup": ["pip install -r env/requirements.txt"]}
+}
