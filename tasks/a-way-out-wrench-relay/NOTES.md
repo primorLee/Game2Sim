@@ -1,57 +1,81 @@
-# Workshop relay review notes
+# Reproduction notes · Franka Emika Panda
 
 ## The brief
 
-Build the workshop portion of Wrench Relay from A Way Out. The source motivates a two-player exchange. This version tests route selection and the handover separately. Both the direct plan and the sequential control physically reach the receiver's tray. Compare the contact histories to tell whether the receiving arm took the load before the sender let go.
-
-The [public brief](https://github.com/primorLee/Game2Sim/issues/167) records the scope, pilot images and planned checks.
+The workshop exchange starts with a partner on each side of the divider. A handoff and a drop on the sill can produce the same final pose. Only the first contains a period of simultaneous support. [Proposal #167](https://github.com/primorLee/Game2Sim/issues/167) covers the scope. [RULES.md](RULES.md) separates the source mechanic from the benchmark choices.
 
 ## Measurements of the robot
 
-These are measurements in the paired workcell. The force estimates use seed 0, with contacts read at the 500 Hz simulation rate. Recorded extrema across the four conditions use 20 Hz sampling and can miss faster changes.
+The seven arm servos use the Menagerie limits of 87 Nm on joints 1–4 and 12 Nm on joints 5–7. The native Panda hand uses its coupled finger tendon. A 360 g bin slides against 0.55 N of dry friction. The shutter weighs 65 g and needs 235 mm of travel with both jaws touching the handle for 30 ms. The wrench weighs 42 g. Its two grips are 52 mm wide and 240 mm apart. The handover centres are 618 mm horizontally from each base at 149 mm height. The clearance, lift and 120 ms overlap predicates read actual contacts and poses. The gripper opens to 80 mm. Servo timing is specified in [Robot variants](RULES.md#robot-variants). Fixed bases require no navigation, turning clearance or floor pickups.
 
-| Measure | Observed in simulation | Design comparison |
-|---|---|---|
-| Grip | The 42 g free tool weighs 0.412 N. Median friction capacity is 3.41 N during presentation and 3.35 N during extraction. | `forces.py` sums normal forces times the sliding coefficient, 1.3 for the pads. This is a bound on sliding friction. The off-centre load also creates a turning moment, so the transfer is checked directly. |
-| Push | 2.07 N median normal force at the bin during contact. Peak 9.46 N. Smallest peak travel across 64 trials was 231.57 mm. | A 360 g sliding body, 0.55 N friction loss and 3 N s/m damping. The vent-clear threshold is 190 mm. The base stays fixed. |
-| Reach | The handoff centre for each gripper is 617.6 mm horizontally from its base. In 100 layouts the opposite station centre was at least 991 mm away. | The pickup TCP height is 35 mm, the handoff is at 149 mm and the release target is at 44 mm. No floor or shelf pickups. |
-| Grip width | Each raised grip is 52 mm across the closing axis. The Panda opens to 80 mm. | The grip points are 240 mm apart. The tool spans about 400 mm end to end and travels lengthwise through the divider. No doorway or base turn. |
-| Speed | Peak sampled arm speed was 0.932 rad/s. Deepest sampled contact was 0.530 mm. | Seven Menagerie drives per arm with 87 Nm limits on the first four joints and 12 Nm on the last three. Smooth joint interpolation and velocity/weight bias compensation. |
-| Motion time | The sender closes for 0.55 s, lifts for 1 s and offers the tool over 1.4 s. Receiver closure is 0.6 s. | The winning exchange needs only 20.37 simulated seconds. The 120 s watchdog is separate from the alarm and overlap rules. |
+| Measurement | Seed-zero winning plan and layout constraints |
+|---|---|
+| Grip | Lowest median two-pad friction estimate over measured carries 3.353 N, compared with a maximum payload weight of 0.412 N (8.14×). |
+| Push | Bin normal force median 2.07 N, peak 9.46 N against 0.55 N of dry friction plus damping. |
+| Reach | Handoff centres are 617.6 mm away, 149 mm high. Pickup and delivery targets are at 35 and 44 mm. |
+| Grip width | 52 mm grips on a 400 mm tool. It passes the grille lengthwise. The fixed bases never use a doorway. |
+| Speed | Peak sampled joint speed 0.931 rad/s during unloaded approach or retraction and 0.915 rad/s during transport. |
+| Timing | Sender closes for 0.55 s. Receiver closes for 0.60 s, places for at least 1 s and releases over 0.50 s. |
+
+These measurements are from the working scene. They do not establish physical payload ratings. The command `python forces.py` samples the seed-zero win at 500 Hz. Friction estimates are Coulomb upper bounds from solved contact forces. Short reductions in grip force are possible. A median cannot guarantee a minimum. The saved 20 Hz states can miss faster motion.
+
+```text
+Franka Emika Panda
+Task a-way-out-wrench-relay
+Simulation commit e47d2b821a01cc25eccb1b059f142879d9467b9f
+Runner fingerprint f808288828
+
+Verified 64 recordings and matching traces.
+Contiguous four-finger contact samples in successes 11.0 11.0
+Peak arm speed (rad/s) 0.9313164353322134
+Minimum contact distance (mm) -0.5299379117786884
+Least peak bin travel (mm) 231.5687394643751
+
+Passed 65 additional checks
+
+Omits one operation in the seed-zero plan. Each line gives the operation, remaining raw score and stop reason. All failed.
+open_grille 2 incomplete plan
+
+Seed 0 force probe at 500 Hz
+Tool weight in N 0.41202000000000005
+push bin steps 373 median and peak N 2.0651624158517663 9.455446873218662
+offer steps 699 median and peak N 3.4104483041155436 3.4219070409796775
+pull through steps 699 median and peak N 3.352660799202349 3.371650329976172
+```
 
 ## Done
 
-The [seed-0 trace](results/traces/win-0-0.jsonl) records bin clearance at 2.44 s, lift at 7.37 s, vent presentation at 10.30 s and a shared grip at 13.29 s. The receiver clears the opening alone at 17.12 s. Tray delivery completes at 20.37 s. A [sequential pickup](results/traces/shortcut-0-0.jsonl) registers an unattended sill rest at 12.00 s and a failed handover at 22.56 s.
+Simulator revision `e47d2b821a01cc25eccb1b059f142879d9467b9f`, fingerprint `f808288828`. The replay compared every numeric result for all four conditions and all 16 seeds. It ran locally from a fresh export of the checked-in code and results on Linux x86-64, Python 3.13.7 and MuJoCo 3.3.7. The clock stops during policy computation. A seed-zero win took about 2.8 s wall time on a Ryzen 9 8945HX with other jobs running. Simulated time was 30.54 s.
 
-- Run `python audit.py` after the four-condition replay. It checks every local NPZ against its event log and table row and counts consecutive frames with all four tool contacts directly from geometry pairs. Each successful recording has 11 consecutive samples at 20 Hz. These sampled contacts support the separate 100 Hz detector check. The alarm and the sequential failures have no such overlap. Use normal Python with assertions enabled.
-- Run `python forces.py` to repeat the force measurements without writing a trial. Use `python diagnostics.py` to regenerate [the additional tests](results/diagnostics.csv). It runs both single-arm controls with the inactive partner holding its starting command, relaxes the handoff for the sequential pickup, tries 16 extra seeds, and runs an idle episode. These single-arm controls test the baseline script. They do not exhaust all possible single-arm policies.
-- From the repository root, `python skills/game2sim/scripts/scan_layouts.py tasks/a-way-out-wrench-relay --seeds 0-99` regenerates [the layout scan](results/layouts.csv). Reach at the fixed exchange point is intentionally the same across all layouts.
+[Seed-zero win](results/traces/win-0-0.jsonl) · [Matched loss](results/traces/lose-0-0.jsonl) · [Extra controls](results/diagnostics.csv) · [100 layouts](results/layouts.csv)
 
-To verify the public evidence from this directory, the following optional download needs no account. Load NPZs with `allow_pickle=False`. The camera mounts are part of the model. Their transforms follow from the recorded positions, and the visual state restores indicator lights.
+`bin_clear` 2.44 s → `grille_open` 10.2 s → `sender_lift` 17.53 s → `presented` 20.47 s → `shared_grip` 23.46 s → `receiver_carry` 27.29 s → `delivered` 30.54 s → `success` 30.54 s.
+
+For an independent check of this model’s 16 published wins, run from the task directory in the README environment. The checksum file covers all models. The filter selects only this folder’s winning records.
 
 ```bash
-ROOT=https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/27f4dede62488251af94b2705b0b0e5d657ef28f/wrench-relay
-mkdir -p downloads/records
-curl -fsSL "$ROOT/SHA256SUMS" -o downloads/SHA256SUMS
-for file in win.mp4 lose.mp4 shortcut.mp4 records/win-{0..15}.npz; do
-  curl -fsSL "$ROOT/$file" -o "downloads/$file"
+ROOT=https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/8ef3fb77f58dc753aeebf7e760aad9352df07bbb/v2/wrench-relay
+MODEL=panda
+SAMPLE=$(mktemp -d)
+mkdir -p "$SAMPLE/$MODEL/records"
+curl -fsSL "$ROOT/SHA256SUMS" -o "$SAMPLE/SHA256SUMS"
+for i in $(seq 0 15); do
+  rel="$MODEL/records/win-$i.npz"
+  curl -fsSL "$ROOT/$rel" -o "$SAMPLE/$rel" || exit 1
 done
-(cd downloads && sha256sum -c SHA256SUMS)
-python audit.py --archive downloads/records
+(cd "$SAMPLE" && grep "  $MODEL/records/win-" SHA256SUMS | sha256sum -c -)
+python audit.py --archive "$SAMPLE/$MODEL/records"
+MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 python render.py "$SAMPLE/$MODEL/records/win-0.npz" "$SAMPLE/win.mp4"
 ```
 
-To render locally, use FFmpeg with libx264 on PATH or set `FFMPEG` to its executable. The inset switches from the sender overview to the receiver wrist during a direct exchange.
-
-```bash
-MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 python render.py downloads/records/win-0.npz downloads/replay.mp4
-```
+Rendering also needs Mesa EGL and FFmpeg with libx264 on PATH, or set `FFMPEG` to its absolute path. [Watch the complete recorded trial](https://raw.githubusercontent.com/KeyuZHU19/Game2Sim/8ef3fb77f58dc753aeebf7e760aad9352df07bbb/v2/wrench-relay/panda/win.mp4). Playback switches to real time around key events. The final frame is held for 1.2 s. The model’s RGB views use the same MuJoCo scene. The player overlay is drawn separately.
 
 ## Failed, and why
 
-The first receiver approach hit the upper frame. Increasing grip separation from 200 to 240 mm and changing the lintel clearance freed the palm. When the fork and ring acquired collision shapes, the fork caught the sill during pickup on seeds 2 and 3. Both affected the same physical layout. Moving the pickup outward and separating the bases to 1.432 m restored reach and clearance. An intermediate layout was too close to the sender base for the top-down solver. The final scan and additional transfers use the corrected spacing.
+With the scanner active the yellow route fails. Removing just the alarm lets the same trajectory complete. A sequential pickup reaches the tray but fails the shared-grip rule. Disabling that rule alone lets the shortcut complete. Each single-arm control fails 16/16. `python omissions.py` removes one operation at a time from seed zero. The raw scores and stop reasons are above. `python diagnostics.py` repeats the extra controls. All official trials repeated locally.
 
-In the idle check, floating-point time ended just below 120 s. The reported duration rounded to 120 but the watchdog used the unrounded value. Commit `171f10e` uses the same six-decimal clock for both. The 64 benchmark trials and 65 additional runs were repeated. The three video source recordings matched the new seed-0 data in every array and metadata field.
+An early vertical grille blocked the sender’s palm and could slip into the handoff path. A horizontal shutter parks outside the aperture. A short settling interval caused the iiwa to release the handle before the two-jaw dwell. The controller now waits before letting go. Earlier pilots also exposed sill and lintel collisions. The resting shortcut still fails even after reaching the correct tray.
 
 ## Open
 
-The scripted coordinator uses known poses and both roles. The interface supplies per-arm visual and proprioceptive observations but no learned or decentralized policy was evaluated. A position-based alarm and the overlap requirement stand in for interactions in the game. The walkthroughs give no numerical threshold for either. Physical robot transfer and gameplay equivalence are unverified.
+The two stations replace locomotion and guards. An amber aperture stands in for the metal detector. A side-sliding grille replaces kicking the vent open. The padded wrench and precise overlap threshold are benchmark choices. The measured pass rates are for privileged scripts. Original game playback, real hardware, a learned policy, human verification and independent review are outstanding.
