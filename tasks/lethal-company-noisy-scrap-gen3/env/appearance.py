@@ -1,4 +1,4 @@
-"""Visual surfaces for the yard. All additional geometry has zero mass and no contacts."""
+"""Yard surfaces and contact fixtures. Body masses come from the scene model."""
 
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -121,6 +121,19 @@ def dress(root):
     material("amberled", (255, 128, 16), 0.2, emit=0.85)
 
     def shape(parent, typ, pos, size, mat, **kwargs):
+        # Contact the actual fixtures, including the spaces between rails.
+        # The rack and bay already have load-bearing geoms. Their flat
+        # coatings must not take contacts away from those support sensors.
+        fixed = parent is world
+        # The bumper already covers its paint, trim and lamps (0–8 mm).
+        # A separate contact on those overlays would duplicate the impact.
+        bumper_trim = parent.get("name") == "base" and pos[2] < 0.26
+        moving = parent.get("name") in {"guard", "base", "hand"} and not bumper_trim
+        # Painted stripes on the floor, like the rack markings, share
+        # their support surface. A raised collision ridge would snag wheels.
+        marking = typ == "box" and pos[2] + size[2] <= 0.006
+        coating = 0.36 < pos[0] < 0.75 and 0.76 <= pos[2] <= 0.768
+        skin = fixed and (marking or coating)
         return ET.SubElement(
             parent,
             "geom",
@@ -128,8 +141,8 @@ def dress(root):
             pos=vec(pos),
             size=vec(size),
             material=mat,
-            contype="0",
-            conaffinity="0",
+            contype="2" if fixed and not skin else "1" if moving else "0",
+            conaffinity="3" if moving else "0",
             mass="0",
             group="1",
             **kwargs,
@@ -143,14 +156,14 @@ def dress(root):
         return shape(b, "cylinder", pos, (r, h), mat, euler=angles[axis])
 
     def tube(a, b, r, mat):
-        ET.SubElement(
+        return ET.SubElement(
             world,
             "geom",
             type="capsule",
             fromto=vec((*a, *b)),
             size=str(r),
             material=mat,
-            contype="0",
+            contype="2",
             conaffinity="0",
             mass="0",
             group="1",
@@ -213,7 +226,7 @@ def dress(root):
         tube((0.944, y, 0.1), (0.944, y, 2.33), 0.022, mat)
         for z in (0.29, 1.01, 1.81):
             cyl((0.944, y, z), 0.028, 0.018, "gunmetal")
-    box((0.964, -4.52, 1.00), (0.106, 0.18, 0.28), "gunmetal")
+    box((0.964, -4.52, 1.00), (0.106, 0.18, 0.28), "gunmetal", name="supply_box")
     box((0.851, -4.52, 1.0), (0.014, 0.173, 0.271), "bluegrey")
     for i in range(8):
         box((0.830, -4.52, 0.8 + i * 0.015), (0.009, 0.134, 0.004), "rubber")
@@ -464,7 +477,7 @@ def dress(root):
     for x in (-5.01, -3.93, -1.21, 0.84):
         box((x, 0, 0.002), (0.017, 2.54, 0.001), "ochre")
     # Outside the facility exit the walkways are open to the horizon. The concrete
-    # parapets are also the colliders. Pipework and the skyline are visual only.
+    # parapets are also the colliders. The rail tubes have open gaps.
     for y in np.linspace(-4.85, 4.85, 13):
         box((-5.111, y, 0.67), (0.035, 0.036, 0.67), "bluegrey")
         box((-5.077, y, 1.102), (0.004, 0.024, 0.095), "ochre")
@@ -476,12 +489,14 @@ def dress(root):
     for y in np.linspace(-1.72, 1.82, 6):
         box((1.039, y, 0.715), (0.023, 0.025, 0.716), "bluegrey")
     for z in (0.35, 1.04, 1.36):
-        tube(
+        rail = tube(
             (0.957, -2.12, z),
             (0.957, 2.17, z),
             0.033,
             "ochre" if z > 1.3 else "gunmetal",
         )
+        if z == 0.35:
+            rail.set("name", "direct_rail")
     box((0.962, -1.41, 0.773), (0.023, 0.51, 0.17), "gunmetal")
     plate("lane", (0.937, -1.41, 0.773), 0.96, 0.18)
     plate("outer", (-3.852, 0, 0.69), 1.28, 0.32)
@@ -681,7 +696,7 @@ def dress(root):
             cyl((x, y, 2.389), 0.018, 0.032, "steel")
 
     # The service island is a twin-fan heat exchanger. All housings, ducts and
-    # cabling stay inside the island or against the walls, clear of both routes.
+    # rigid conduits stay inside the island or against the walls, clear of both routes.
     def ring(center, radius, gauge, mat, count=24, vertical=False):
         points = []
         for a in np.arange(count + 1) * (2 * np.pi / count):
@@ -793,10 +808,9 @@ def dress(root):
 
     # A mobile acoustic beacon. Its two rubber rings follow the patrol contact radius.
     guard = world.find("body[@name='guard']")
-    guard.find("geom[@name='patrol']").set("rgba", "0 0 0 0")
+    coat(guard.find("geom[@name='patrol']"), "rubber")
     for z, r, h, mat in [
         (0.081, 0.205, 0.058, "gunmetal"),
-        (0.144, 0.24, 0.048, "rubber"),
         (0.218, 0.222, 0.026, "steel"),
         (0.411, 0.207, 0.175, "redox"),
         (0.572, 0.212, 0.017, "ochre"),

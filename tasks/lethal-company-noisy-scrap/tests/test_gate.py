@@ -108,6 +108,49 @@ class GatePhysics(TestCase):
             )
         )
 
+    def test_painted_threshold_is_flush_for_the_wheels(self):
+        from env.sim import Tools
+
+        s = self.sim()
+        robot = Tools(s)
+        robot.drive(0, 3.16)
+        self.assertAlmostEqual(s.d.qpos[1], 3.16, delta=0.004)
+        self.assertFalse(s.game.over)
+
+    def test_service_box_stops_a_legal_side_approach(self):
+        import mujoco as mj
+        from env.sim import Simulation, Tools
+        from env.trial import layout
+
+        s = Simulation(layout(0), Game())
+        self.addCleanup(s.close)
+        r = Tools(s)
+        r.drive(0, -4.52)
+        r.drive(0.30, -4.52)
+        m, d = s.m, s.d
+        box = m.geom("supply_box").id
+        # An indicator or bezel may arrest the forearm before the palm.
+        # Inspect every active link, not only the fingers.
+        arm = m.body_rootid[m.geom_bodyid] == s.robot
+        gaps = [
+            mj.mj_geomDistance(m, d, i, box, 0.5, None)
+            for i in range(m.ngeom)
+            if arm[i] and m.geom_contype[i]
+        ]
+        self.assertGreater(min(gaps), -0.003)
+        self.assertTrue(m.geom_contype[box] & 2)
+        self.assertLess(d.qpos[0], 0.28)
+        self.assertTrue(
+            any(
+                arm[g]
+                and m.geom_bodyid[b] == 0
+                and abs(d.geom_xpos[b, 1] + 4.52) < 0.2
+                and d.geom_xpos[b, 2] > 0.72
+                for a, c in d.contact.geom
+                for g, b in ((a, c), (c, a))
+            )
+        )
+
     def test_patrol_collides_with_the_rail_and_scenery(self):
         import mujoco as mj
 
@@ -117,11 +160,17 @@ class GatePhysics(TestCase):
         scratch.qpos[:] = s.d.qpos
         guard, rail = m.geom("patrol").id, m.geom("direct_rail").id
         scratch.joint("guard_y").qpos[0] = 0
-        # The guard radius is 240 mm and the rail starts at x = 920 mm.
-        for x, expected in ((0.670, False), (0.685, True)):
+        # Test the lower rail itself and the empty space below it.
+        for x, expected in ((0.670, False), (0.735, True)):
             scratch.joint("guard_x").qpos[0] = x
             mj.mj_forward(m, scratch)
-            hit = any(set(pair) == {guard, rail} for pair in scratch.contact.geom)
+            hit = any(
+                rail in pair and s.guard_body in m.geom_bodyid[pair]
+                for pair in scratch.contact.geom
+            )
+            self.assertFalse(
+                any(set(pair) == {guard, rail} for pair in scratch.contact.geom)
+            )
             self.assertEqual(hit, expected)
         for i in range(m.ngeom):
             if m.geom_contype[i] == 2 and m.geom_conaffinity[i] == 0:

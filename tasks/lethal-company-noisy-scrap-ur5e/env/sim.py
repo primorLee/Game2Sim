@@ -38,6 +38,7 @@ class Simulation:
         self.geom = {self.m.geom(f"scrap{i}").id: i for i in range(5)}
         self.deck = self.m.geom("bay").id
         self.patrol = self.m.geom("patrol").id
+        self.guard_body = self.m.geom_bodyid[self.patrol]
         self.fingers = {
             self.m.body(name).id for name in ("left_finger", "right_finger")
         }
@@ -196,10 +197,10 @@ class Simulation:
                 nx = contacts[index].frame[0] * (-1 if a == self.lever_knob else 1)
                 if bodies[other] in self.fingers and nx >= 0.70:
                     pushing = True
-            if a == self.patrol or b == self.patrol:
-                other = b if a == self.patrol else a
+            if bodies[a] == self.guard_body or bodies[b] == self.guard_body:
+                part, other = (a, b) if bodies[a] == self.guard_body else (b, a)
                 if hit is None and self.m.body_rootid[bodies[other]] == self.robot:
-                    hit = int(other)
+                    hit = [int(part), int(other)]
             if b in self.geom:
                 a, b = b, a
             if a in self.geom:
@@ -229,7 +230,7 @@ class Simulation:
             self.rattle = self.lifted[self.loud].on
             game.tell("rattle_on" if self.rattle else "rattle_off")
         if hit is not None:
-            game.tell("patrol_contact", geoms=[self.patrol, hit])
+            game.tell("patrol_contact", geoms=hit)
         self._door()
         pushed = (
             self.push_dwell.step(game.seconds, pushing and self.lever[0] >= 0.425)
