@@ -54,7 +54,9 @@ origin/main 85b98c5. Commands use the Skill scripts in `skills/game2sim/scripts/
 
 ## 7. A person has looked at it
 
-- Not yet: the author (Wentian Xu) has not watched all four videos and all pictures of this version. The item stays open; the author must watch them and say what looks wrong before it can be written as a yes.
+- Wentian Xu watched all four videos and the four pictures of this version on 2 January 2027 and said the win and lose videos and the pictures look fine, and asked whether the officer's sight cone touches the robot when the officer turns around during the pause.
+- Checked with a small script (replaying win seed 100 and lose seed 100 and sampling `_officer_sees()` at every 20 ms control step): the cone does sweep over the robot during the turn - win seed 100 has seven sight segments of 0.42-0.44 s each (t=41.12, 61.04, 121.12, 141.04, 201.12, 221.04, 301.04), and the rule needs `noticed_s` = 1.0 s of continuous sight, so none of them busts the attempt; lose seed 100 has one segment of 0.98 s (t=34.18) and then `noticed`/`busted` at t=35.2. The turn is inside the 2.0 s pause (0.8 s turn of a 25 degree half-angle cone, 4.2 m range, blocked by static scene).
+- No fault named, so nothing to repair; the videos and pictures stay as they are.
 
 ## Commands used
 
