@@ -5,23 +5,35 @@ from env.pipeline.agent import Player
 from env.pipeline.hardware import DECK
 from env.pipeline.session import Controller
 
+# Vertical shifts in metres relative to the approach for the wooden log.
+# The narrow xArm7 pads catch the tapered crown at the log height, letting
+# a free cut roll. Seat both faces lower for every cut and every layout.
+PAD_SHIFT = {"stretch": -0.007, "xarm": -0.005, "panda": 0.0}
+
+
+def prepare_pads(robot, key):
+    robot.grip_hold = {"panda": 99.0, "xarm": 132.0, "stretch": 0.003}[key]
+    if key == "stretch":
+        robot.grip_open = 0.016
+
 
 class Cook(Controller):
     def move(self, phase, *args, **kwargs):
-        phase = phase.replace("the furnace", "the firebox").replace("the rim", "the log")
+        phase = phase.replace("the furnace", "the firebox").replace(
+            "the rim", "the log"
+        )
         super().move(phase, *args, **kwargs)
 
     def light(self):
         self.pull(DRAWER)
         self.transfer("wood", "feed", (FIRE, -0.406))
         self.push(FIRE)
-        self.require(self.g.ready, "feed_missed", position=self.s.at("wood").round(4).tolist())
+        self.require(
+            self.g.ready, "feed_missed", position=self.s.at("wood").round(4).tolist()
+        )
         self.press(PRESS)
         self.require(self.g.fire, "cold")
-        # A flex needs a gentler clamping target than a metal ingot.
-        self.r.grip_hold = {"panda": 99.0, "xarm": 132.0, "stretch": 0.003}[self.key]
-        if self.key == "stretch":
-            self.r.grip_open = 0.016
+        prepare_pads(self.r, self.key)
 
     def take(self, name, plate=False):
         slot = self.s.cfg["columns"][name]
@@ -33,7 +45,7 @@ class Cook(Controller):
             where = "rack"
             xy = BAYS[slot]
             h = GRATE
-        self.transfer(name, where, xy, DECK + h, offset=-0.007 if self.key == "stretch" else 0)
+        self.transfer(name, where, xy, DECK + h, offset=PAD_SHIFT[self.key])
         ready = (name in self.g.on_tray) if plate else self.g.active.get(name) == slot
         self.require(
             ready,

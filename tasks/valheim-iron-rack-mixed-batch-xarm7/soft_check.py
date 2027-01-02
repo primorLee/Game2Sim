@@ -9,6 +9,7 @@ from env.cuts import MASSES, RADIUS, SIZES, configure, flex
 from env.pipeline.hardware import DECK
 from env.pipeline.session import Controller, Simulation, variant
 from env.pipeline.stage import Bench
+from policies.plans import PAD_SHIFT, prepare_pads
 
 
 class Stand(Simulation):
@@ -57,18 +58,18 @@ def run(key, name):
     try:
         c = Controller(s)
         s.robot.ready(s.step)
-        s.robot.grip_hold = {"panda": 99.0, "xarm": 132.0, "stretch": 0.003}[key]
-        if key == "stretch":
-            s.robot.grip_open = 0.016
+        prepare_pads(s.robot, key)
         start = s.at(name)
         target = (-0.139, -0.601)
-        c.transfer(name, "test", target, offset=-0.007 if key == "stretch" else 0)
+        c.transfer(name, "test", target, offset=PAD_SHIFT[key])
         end = s.at(name)
         error = np.linalg.norm(end[:2] - target)
         distance = np.linalg.norm(end[:2] - start[:2])
         width, clear = np.array(s.samples).T
         size = SIZES[s.kind][0]
-        recover = np.linalg.norm(s.d.flexvert_xpos[22] - s.d.flexvert_xpos[4]) + 2 * RADIUS
+        recover = (
+            np.linalg.norm(s.d.flexvert_xpos[22] - s.d.flexvert_xpos[4]) + 2 * RADIUS
+        )
         if not (
             distance > 0.45
             and error < 0.012
@@ -76,7 +77,9 @@ def run(key, name):
             and clear.min() > DECK + 0.05
             and abs(recover - size) < 0.002
         ):
-            raise ValueError((key, s.kind, distance, error, width.mean(), clear.min(), recover))
+            raise ValueError(
+                (key, s.kind, distance, error, width.mean(), clear.min(), recover)
+            )
         return dict(
             item=name,
             mass_kg=MASSES[s.kind],
