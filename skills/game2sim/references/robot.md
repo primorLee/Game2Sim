@@ -38,14 +38,14 @@ If something is too heavy to lift, it can often stay in the game as a different 
 
 ## What the robot sees
 
-It gets what a player could see. The main camera takes the view of the game.
+It gets what a player could see, and it may know where the things are. The main camera takes the view of the game.
 
 | Give | Do not give |
 |---|---|
-| Pictures from its own cameras | Exact positions of objects |
-| Its own joints, speed, and position | Whether its grip holds, or what touches what |
-| What the screen of the game shows, such as clock, score, map, or health | Anything behind a wall |
-| The instruction of the level | The seed, the timetable of a character, or the way to solve it |
+| Pictures from its own cameras | Whether its grip holds, or what touches what |
+| Its own joints, speed, and position | What the game hides from its player |
+| What the screen of the game shows, such as clock, score, map, or health | The seed, or the timetable of a character |
+| The instruction of the level, and where the things are | The way to solve it, or a hint at it |
 
 - The clock runs while the policy thinks. If you stop it, say so next to the results.
 - Your own plans from step 6 may read the true state. Say so in the README.
@@ -58,7 +58,7 @@ Write down the units, the limits, and the rate. For a learned policy, this is us
 
 ## Three robots
 
-The Game2Sim repository asks for [at least three robots of different models](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md#what-a-task-needs) in every task, such as a Franka Panda, a TianJi Marvin, and a UR5e. With three, a level shows whether a policy has learned the task or only one body. The same arm on another base or with another hand is still one model.
+The Game2Sim repository asks for [at least three robots of different models](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md#what-a-task-needs) in every task, such as a Franka Panda, a TianJi Marvin, and a UR5e. With three, a level shows whether a policy has learned the task or only one body. The same arm on another base or with another hand is still one model. If the robot has a dexterous hand, this one robot is enough, and a [Unitree G1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_g1) with fingers is an example.
 
 If the robots are also of different types, such as one with a gripper and one with a dexterous hand, the task can earn [extra points](https://github.com/primorLee/Game2Sim/blob/main/AUTHORSHIP.md#points).
 
@@ -80,6 +80,6 @@ If the level needs several robots at the same time, exchange all of them.
 
 - [ ] The table of measurements in `NOTES.md` is filled in.
 - [ ] The robot can reach, hold, and carry every kind of object in an empty scene.
-- [ ] The other two robots are chosen and measured too.
+- [ ] The other two robots, if the task needs them, are chosen and measured too.
 - [ ] What it sees and what it controls is written in `README.md`.
 - [ ] The one-page brief is ready and stands in `NOTES.md`. **Show it and wait for a yes.**
