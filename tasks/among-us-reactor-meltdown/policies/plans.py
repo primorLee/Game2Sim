@@ -69,10 +69,10 @@ def walk_together(me, goal):
     if me.name == "red":
         for stop in stops(me, goal):
             yield from me.drive_to(stop, taken=both_in)
-            while me.far(me.partner.pose()[:2]) > 1.7 and not both_in():
+            while me.far(me.partner.pose()[:2]) > 1.7 and me.partner.area() != goal:  # somebody who is there already does not come back
                 yield from me.wait(0.1)
         while not both_in():
-            yield from me.wait(0.1)
+            yield from me.wait(0.1) if me.area() == goal else me.drive_to(INSIDE[goal], taken=both_in)  # it may stand in the door
     else:
         for _ in me.follow(me.partner, 1.1):
             if both_in():
