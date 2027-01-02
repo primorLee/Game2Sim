@@ -11,6 +11,7 @@ Everything in the scene that was not made by code in this folder. Nothing comes 
 | `textures/plaster_normal.png`, `textures/plaster_orm.png` | Relief and roughness of the plaster, the cast iron, the handles, the cloth, the wool, and the hair | Dimitrios Savva, Rico Cilliers | [Poly Haven](https://polyhaven.com/a/beige_wall_001), `beige_wall_001`, 1K, taken 2027-01-02 | [CC0](https://polyhaven.com/license) | Made smaller, saved as PNG |
 | `textures/steel_normal.png`, `textures/steel_orm.png` | Relief and roughness of steel, brass, and paint | Rob Tuytel | [Poly Haven](https://polyhaven.com/a/blue_metal_plate), `blue_metal_plate`, 1K, taken 2027-01-02 | [CC0](https://polyhaven.com/license) | Made smaller, saved as PNG |
 | `textures/raw_color.png`, `textures/rare_color.png`, `textures/medium_color.png`, `textures/well_done_color.png`, `textures/burnt_color.png` | The meat in its five stages | This task | Drawn by `tools/get_textures.py` | As this repository | |
+| `textures/face_color.png`, `textures/strands_color.png` | The uneven color of skin, and strands of hair | This task | Drawn by `tools/get_textures.py` | As this repository | |
 
 **How to get them.** `python env/get_robot.py`, started in the folder of the task, downloads the files of the robot (6.5 MB) at this version into `downloads/` and compares them with a checksum.
 `python tools/get_textures.py` makes the pictures in `textures/` again. They are in the repository (5.8 MB, the largest 1 MB), so nobody needs it to run the task.

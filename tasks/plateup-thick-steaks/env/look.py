@@ -13,6 +13,7 @@ from env.level import COUNTER_LONG, COUNTER_X, DEEP, SEAT, TABLE_LONG, TABLE_X, 
 TEXTURES = Path(__file__).resolve().parents[1] / "textures"
 HIDDEN = "3"  # the group of shapes that are only touched. The TidyBot uses the same one
 SURFACE = ("color", "normal", "orm")
+SKINS = (("light", ".8 .52 .38 1"), ("tan", ".6 .34 .2 1"), ("dark", ".24 .12 .07 1"))
 MATERIALS = {  # size of one picture in meters, its files, color over the picture, metallic
     "floor": (1.6, [f"floor_{kind}" for kind in SURFACE], "1 1 1 1", 0),
     "oak": (0.9, [f"oak_{kind}" for kind in SURFACE], "1 .95 .88 1", 0),
@@ -31,23 +32,31 @@ MATERIALS = {  # size of one picture in meters, its files, color over the pictur
     "mustard wool": (0.15, (None, "plaster_normal", "plaster_orm"), ".6 .36 .06 1", 0),
     "red wool": (0.15, (None, "plaster_normal", "plaster_orm"), ".42 .07 .06 1", 0),
     "grey wool": (0.15, (None, "plaster_normal", "plaster_orm"), ".4 .4 .38 1", 0),
-    "lips": (1.0, (None, None, None), ".36 .1 .08 1", 0),
+    "eyeball": (1.0, (None, None, None), ".74 .7 .66 1", 0),
+    "brown iris": (1.0, (None, None, None), ".09 .04 .02 1", 0),
+    "blue iris": (1.0, (None, None, None), ".16 .25 .32 1", 0),
+    "pupil": (1.0, (None, None, None), ".008 .008 .008 1", 0),
     "trousers": (0.15, (None, "plaster_normal", "plaster_orm"), ".06 .065 .09 1", 0),
-    **{f"{shade} skin": (1.0, (None, None, None), rgba, 0) for shade, rgba in (("light", ".8 .52 .38 1"), ("tan", ".6 .34 .2 1"), ("dark", ".24 .12 .07 1"))},
-    **{f"{shade} hair": (0.2, (None, "plaster_normal", "plaster_orm"), rgba, 0) for shade, rgba in (("black", ".025 .02 .02 1"), ("brown", ".13 .06 .03 1"), ("fair", ".55 .36 .14 1"), ("grey", ".42 .41 .4 1"))},
+    **{f"{shade} skin": (1.0, (None, None, None), rgba, 0) for shade, rgba in SKINS},
+    **{f"{shade} face": (1.0, ("face_color", None, None), rgba, 0) for shade, rgba in SKINS},
+    **{f"{shade} hair": (1.0, ("strands_color", None, None), rgba, 0) for shade, rgba in (("black", ".04 .03 .027 1"), ("brown", ".2 .09 .045 1"), ("grey", ".5 .49 .47 1"))},
     "gravy": (1.0, (None, None, None), ".16 .065 .025 1", 0),
     "bristle": (0.05, (None, "plaster_normal", "plaster_orm"), ".78 .7 .5 1", 0),
     "rubber": (0.5, (None, "plaster_normal", "plaster_orm"), ".03 .03 .032 1", 0),
     **{f"steak {stage}": (0.12, (f"{stage.replace(' ', '_')}_color", None, None), "1 1 1 1", 0) for stage in ("raw", "rare", "medium", "well done", "burnt")},
 }
-ROUGH = {"lips": 0.6, "gravy": 0.35, "glaze": 0.25, "blue glaze": 0.25, "light skin": 0.55, "tan skin": 0.55, "dark skin": 0.5, "steak raw": 0.5, "steak rare": 0.4, "steak medium": 0.5, "steak well done": 0.6, "steak burnt": 0.9}  # the others have a picture of it
+ROUGH = {"eyeball": 0.15, "brown iris": 0.15, "blue iris": 0.15, "pupil": 0.1, "light face": 0.55, "tan face": 0.5, "dark face": 0.45, "black hair": 0.5, "brown hair": 0.5, "grey hair": 0.6, "gravy": 0.35, "glaze": 0.25, "blue glaze": 0.25, "light skin": 0.55, "tan skin": 0.55, "dark skin": 0.5, "steak raw": 0.5, "steak rare": 0.4, "steak medium": 0.5, "steak well done": 0.6, "steak burnt": 0.9}  # the others have a picture of it
 ROLES = ("rgb", "normal", "orm")
 LAMP_CD, BACK, EXPOSURE = "42000", "5500", "2.2"  # for the renderer Filament: candela of a lamp, the light thrown back, and the exposure in stops
 EAST, WEST, SOUTH, NORTH, HIGH = 1.57, -2.1, -2.3, 2.1, 2.3  # the inner sides of the walls and their height. The south wall has only its inner side, so the cameras of the videos look in through it
 LAMPS = [(EAST - 0.3, y, -1) for y in (-0.9, 0.0, 0.9)] + [(WEST + 0.3, y, 1) for y in (-0.8, 0.8)]  # x, y, and the side to which it shines
 LAMP_Z = 1.85
-GUESTS = (("red wool", "light skin", "brown hair", "long"), ("blue wool", "dark skin", "black hair", "short"),
-          ("mustard wool", "tan skin", "black hair", "bun"), ("grey wool", "light skin", "grey hair", "short"))  # two for each table: what they wear, and their hair
+GUESTS = (  # two for each table: wool, skin, hair, its cut, iris, and the face: width of the head, of the jaw, size of the nose, of the lips, height of the brows, age
+    ("red wool", "light", "brown hair", "long", "blue iris", (0.97, 0.94, 0.85, 1.1, 1.0, 0.0)),
+    ("blue wool", "dark", "black hair", "short", "brown iris", (1.0, 1.06, 1.15, 1.35, 0.0, 0.2)),
+    ("mustard wool", "tan", "black hair", "bun", "brown iris", (0.98, 0.95, 0.9, 1.15, 1.0, 0.0)),
+    ("grey wool", "light", "grey hair", "short", "blue iris", (1.02, 1.05, 1.2, 0.8, 0.0, 1.0)))
+HEAD = 0.107  # half the height of a head
 
 
 def text(numbers):
@@ -146,6 +155,26 @@ class Shape:
             for k in range(count if closed else count - 1):
                 spots = [(i, k), (i, (k + 1) % count), (i + 1, (k + 1) % count), (i + 1, k)][::turn]
                 self.face([rings[a][b] for a, b in spots], [tuple(turn * c for c in normals[a][b]) for a, b in spots])
+
+    def skin(self, rows, spots):
+        """A smooth surface over a net of points, whose neighbors share their corners. Where the first and the last of a row are the same
+        point, the surface closes there. `spots` are the places on the picture. Seen from the side where the rows go up and the points to the left."""
+        start, high, wide = len(self.points), len(rows), len(rows[0])
+        closed = math.dist(rows[high // 2][0], rows[high // 2][-1]) < 1e-9
+        for i, row in enumerate(rows):
+            below, above = rows[max(i - 1, 0)], rows[min(i + 1, high - 1)]
+            for k, point in enumerate(row):
+                p, q = (k - 1 if k else (wide - 2 if closed else 0)), (k + 1 if k < wide - 1 else (1 if closed else k))
+                u, v = [row[q][j] - row[p][j] for j in range(3)], [above[k][j] - below[k][j] for j in range(3)]
+                n = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+                long = math.hypot(*n) or 1.0
+                self.points.append(point)
+                self.normals.append(tuple(c / long for c in n) if math.hypot(*n) > 1e-14 else (0.0, 0.0, 1.0))
+                self.spots.append(spots[i][k])
+        for i in range(high - 1):
+            for k in range(wide - 1):
+                a = start + i * wide + k
+                self.faces += [(a, a + 1, a + wide + 1), (a, a + wide + 1, a + wide)]
 
     def ball(self, middle, radii, lean=0.0, sides=28, rows=14):
         """An ellipsoid. `lean` tips it around y, in radians."""
@@ -305,7 +334,8 @@ def add_steak(root, body, i, sizes):
                 (x0, y0), (x1, y1) = edge(j - 1, 0), edge(j + 1, 0)
                 n = math.hypot(x1 - x0, y1 - y0)
                 normals.append(((y1 - y0) / n * (z1 - z0) / length, (x0 - x1) / n * (z1 - z0) / length, (in1 - in0) / length))
-            meat.face(corners, normals, shift=shift)
+            fat = normals[0][1] > 0.75 and normals[1][1] > 0.75 and abs(normals[0][2]) < 0.8  # one long side is the rim of fat, which fills the top of the picture
+            meat.face(corners, normals, shift=(shift[0], 0.018) if fat else shift)
     meat.face([(*edge(k, rings[-1][0]), c) for k in range(count)], shift=shift)
     meat.face([(*edge(-k, rings[0][0]), -c) for k in range(count)], shift=shift)
     meat.into(root, body, "look_steak", f"look_steak{i}")
@@ -433,10 +463,214 @@ def add_table(root, world, i, y, sizes):
     return {f"table{i}", f"button{i}"}
 
 
+def between(table, at):
+    """A smooth line through the points (place, value) of a table."""
+    if at <= table[0][0]:
+        return table[0][1]
+    for (a, p), (b, q) in zip(table, table[1:]):
+        if at <= b:
+            t = (at - a) / (b - a)
+            return p + (q - p) * t * t * (3 - 2 * t)
+    return table[-1][1]
+
+
+def bump(*parts):
+    """A soft hill. Each part is a distance from its middle and its width."""
+    return math.exp(-sum((far / wide) ** 2 for far, wide in parts))
+
+
+class Head:
+    """The shape of one head around its middle: x to the front, y to the side, z up. `face` is the last entry of GUESTS."""
+
+    FRONT = ((-0.1, 0.15), (-0.085, 0.121), (-0.065, 0.0985), (-0.03, 0.087), (0.0, 0.084), (0.035, 0.09), (0.06, 0.094), (0.1, 0.1))
+    BACK = ((-0.1, 0.034), (-0.085, 0.046), (-0.065, 0.057), (-0.045, 0.074), (0.0, 0.095), (0.06, 0.109), (0.1, 0.11))
+    WIDE = ((-0.1, 0.07), (-0.085, 0.066), (-0.065, 0.0665), (-0.045, 0.069), (0.0, 0.073), (0.06, 0.083), (0.1, 0.085))
+
+    def __init__(self, face):
+        self.wide, self.jaw, self.nose, self.lips, self.brows, self.age = face
+
+    def relief(self, y, z):
+        """How far the face stands out over the smooth skull."""
+        y, n, m, age = abs(y) / self.wide, self.nose, self.lips, self.age
+        ridge = between(((-0.041, 0.0), (-0.035, 0.007), (-0.029, 0.0195), (-0.022, 0.0195), (0.0, 0.0105), (0.014, 0.0055), (0.03, 0.0)), z)
+        out = ridge * n * bump((y, between(((-0.035, 0.0105), (-0.02, 0.0095), (0.0, 0.0065), (0.02, 0.008)), z) * (0.5 + 0.5 * n)))
+        out += 0.0085 * n * bump((y - 0.0115 * n, 0.0052), (z + 0.03, 0.006))  # the wings of the nose
+        out -= 0.011 * bump((y - 0.031, 0.015), (z - 0.005, 0.0105))  # the sockets
+        out += (0.0022 - 0.0008 * self.brows) * bump((y - 0.029, 0.018), (z - 0.026, 0.009))
+        out += 0.005 * bump((y - 0.043, 0.016), (z + 0.02, 0.014)) - 0.003 * bump((y - 0.045, 0.014), (z + 0.055, 0.016))  # the cheekbones and below them
+        width = bump((y, 0.0215)) if y < 0.0215 else bump((y, 0.0215)) * bump((y - 0.0215, 0.006))
+        out += 0.0035 * bump((y, 0.03), (z + 0.062, 0.018))  # the teeth behind the lips
+        out += m * width * (0.0036 * bump((z + 0.0578 - 8 * y * y, 0.0042)) + 0.0046 * bump((z + 0.0692 - 8 * y * y, 0.0048)) - 0.0035 * bump((z + 0.0632 - 11 * y * y, 0.0016)))
+        out -= 0.0016 * bump((y, 0.003), (z + 0.048, 0.006)) + 0.0022 * bump((y - 0.0265, 0.004), (z + 0.056, 0.005))  # above the lip, and the corners of the mouth
+        out += 0.0055 * self.jaw * bump((y, 0.017), (z + 0.091, 0.012)) - 0.003 * bump((y, 0.016), (z + 0.0795, 0.005))  # the chin
+        fold = 0.024 + 0.35 * max(0.0, -0.03 - z)  # from the nose to the corner of the mouth
+        out -= (0.0007 + 0.0014 * age) * bump((y - fold, 0.0028), (z + 0.045, 0.013))
+        out -= 0.0012 * age * bump((y - 0.03, 0.013), (z + 0.0135, 0.0025))  # bags under the eyes
+        for line in (0.042, 0.05, 0.058):
+            out -= 0.0006 * age * bump((y, 0.03), (z - line - 0.002 * math.sin(90 * y), 0.0013))
+        return out
+
+    def at(self, turn, z, over=0.0, relief=True):
+        """The point of the skin in the direction `turn` from the front, or `over` it."""
+        s = math.sqrt(max(1e-6, 1 - (z / HEAD) ** 2))
+        wide = between(self.WIDE, z) * self.wide * (self.jaw if z < -0.05 else 1 + (self.jaw - 1) * max(0.0, -z / 0.05))
+        x, y = (between(self.FRONT, z) if math.cos(turn) > 0 else between(self.BACK, z)) * s * math.cos(turn), wide * s * math.sin(turn)
+        if relief and math.cos(turn) > 0:
+            x += self.relief(y, z) * min(1.0, 3 * math.cos(turn))
+        long = math.hypot(x, y, z)
+        return tuple(c * (1 + over / long) for c in (x, y, z))
+
+    def front(self, y, z):
+        """The point of the face at a place seen from the front."""
+        s = math.sqrt(1 - (z / HEAD) ** 2)
+        return self.at(math.asin(max(-1.0, min(1.0, y / (between(self.WIDE, z) * self.wide * s)))), z)
+
+
+def turns(count):
+    """Directions once around the head, closer together at the face."""
+    return [t - 0.45 * math.sin(t) for t in (2 * math.pi * k / count - math.pi for k in range(count + 1))]
+
+
+def add_head(at, head, cut, face, hair, white, iris, pupil):
+    def put(point):
+        return tuple(a + b for a, b in zip(at, point))
+
+    heights = [-HEAD * math.cos(math.pi * (0.006 + 0.988 * i / 110)) for i in range(111)]
+    face.skin([[put(head.at(t, z)) for t in turns(96)] for z in heights], [[(0.5 + t / (2 * math.pi), 0.5 - z / (2 * HEAD)) for t in turns(96)] for z in heights])
+
+    # the hair: a shell over the skull, which dips under the skin where no hair grows
+    thick, lines = {"short": (0.011, ((0.0, 0.066), (0.55, 0.068), (0.85, 0.058), (1.15, 0.035), (1.3, -0.006), (1.45, -0.006), (1.55, 0.026), (1.85, 0.026), (2.05, -0.03), (2.5, -0.068), (3.2, -0.07))),
+                    "bun": (0.0085, ((0.0, 0.068), (0.5, 0.064), (0.9, 0.05), (1.2, 0.022), (1.4, 0.004), (1.55, 0.024), (1.85, 0.022), (2.05, -0.03), (2.5, -0.062), (3.2, -0.065))),
+                    "long": (0.0125, ((0.0, 0.074), (0.35, 0.066), (0.75, 0.05), (1.05, 0.016), (1.3, -0.03), (1.5, -0.09), (3.2, -0.1)))}[cut]
+    knot = {"short": (-0.5, 0.87), "bun": (-0.49, 0.87), "long": (0.05, 1.0)}[cut]  # the strands start here
+
+    def strand(point):
+        """The place on the picture of the strands: around the crown, and away from it."""
+        long = math.hypot(*point)
+        x, y, z = (c / long for c in point)
+        up, ahead = x * knot[0] + z * knot[1], x * knot[1] - z * knot[0]
+        return math.atan2(y, ahead) / (2 * math.pi), math.acos(max(-1.0, min(1.0, up))) / math.pi
+
+    rows, spots = [], []
+    for i in range(91):
+        z, row, places = -HEAD * math.cos(math.pi * (0.006 + 0.988 * i / 90)), [], []
+        for t in turns(160):
+            around, away = strand(head.at(t, z, relief=False))
+            line = between(lines, abs(t)) + (0.0003 if cut == "bun" else 0.0008) * (math.sin(41 * t) + math.sin(67 * t + 1))
+            grown = (z - line) / 0.011
+            lock = 0.5 * math.sin(2 * math.pi * 23 * around + 5 * away) + 0.5 * math.sin(2 * math.pi * 37 * around + 9 * away + 1)
+            full = thick * min(1.0, (0.2 if cut == "bun" else 0.4) + 0.12 * max(grown, 0.0)) + 0.0011 * lock
+            over = full * min(1.0, max(0.0, grown)) ** 0.5 if grown > 0 else 0.016 * max(-1.0, grown)
+            row.append(put(head.at(t, z, over, relief=False)))
+            places.append((2 * around, away))
+        rows.append(row)
+        spots.append(places)
+    hair.skin(rows, spots)
+    if cut == "bun":
+        rows, spots, (x, _, z) = [], [], put((-0.066, 0, 0.116))
+        for i in range(25):
+            a = math.pi * (0.01 + 0.98 * i / 24)
+            rows.append([(x + 0.034 * math.sin(a) * math.cos(t) * (1 + 0.05 * math.sin(3 * t + 5 * a)), 0.034 * math.sin(a) * math.sin(t) * (1 + 0.05 * math.sin(3 * t + 5 * a)) + at[1], z - 0.033 * math.cos(a)) for t in (2 * math.pi * k / 48 for k in range(49))])
+            spots.append([(k / 48 + 0.5 * i / 24, i / 24) for k in range(49)])
+        hair.skin(rows, spots)
+    if cut == "long":
+        rows, spots, count = [], [], 120
+        for i in range(41):  # it falls behind the ears over the back
+            f = i / 40
+            z, row = 0.045 - 0.235 * (1 - f), []
+            for k in range(count + 1):
+                t = 2 * math.pi * k / count - math.pi
+                lock = 0.5 * math.sin(17 * t + 2.5 * f) + 0.5 * math.sin(29 * t - 2 * f)
+                near = math.sin(math.pi / 2 * min(1.0, (f + 0.005) / 0.12)) * (0.9 + 0.1 * math.sin(3.2 * f))
+                deep, wide = (0.052 + 0.002 * lock) * near, (0.0885 + 0.003 * lock) * near
+                row.append(put((-0.034 - 0.02 * (1 - f) + deep * math.cos(t) * (1.0 if math.cos(t) < 0 else 0.75), wide * math.sin(t), z)))
+            rows.append(row)
+            spots.append([(3 * k / count, 0.9 - 0.8 * f) for k in range(count + 1)])
+        hair.skin(rows, spots)
+
+    for a in (-1, 1):
+        if cut != "long":  # the ear: its rim, its bowl, and the lobe
+            def ear(x, z, out):
+                return put((-0.004 + x - 0.2 * z, a * (0.0715 * head.wide + out), -0.004 + z))
+
+            net = []
+            for away in (0.0, 0.25, 0.5, 0.68, 0.8, 0.9, 1.0, 1.03, 1.0, 0.85):  # from the bowl over the rim to the back
+                row = []
+                for w in (2 * math.pi * k / 40 for k in range(41)):
+                    lobe = max(0.0, -math.sin(w)) ** 2
+                    rise = between(((0.0, 0.0045), (0.5, 0.0055), (0.68, 0.0075), (0.9, 0.0115), (1.03, 0.0095)), away) - 0.002 * lobe * (away > 0.6)
+                    if len(net) > 7:
+                        rise = (0.0065, -0.006)[len(net) - 8]
+                    row.append(ear(0.0005 + away * (0.014 - 0.0035 * lobe) * math.cos(w) - 0.003 * lobe * away, away * 0.0265 * math.sin(w), rise + 0.004 * (1 - math.cos(w)) / 2))
+                net.append(row[::a])
+            pale(face, lambda: face.skin(net, [[(0, 0)] * 41] * len(net)))
+            pale(face, lambda: face.ball(ear(0.0105, -0.003, 0.008), (0.004, 0.0035, 0.006), sides=12, rows=8))
+
+        # the eye: a ball with iris and pupil, and two lids that turn over it
+        side, up, r = a * 0.031 * head.wide, 0.005, 0.0122
+        middle = (head.front(side, up)[0] - 0.0062, side, up)
+        white.ball(put(middle), (r, r, r), sides=24, rows=16)
+        for shape, radius, half in ((iris, r + 0.0003, 0.47), (pupil, r + 0.0005, 0.2)):
+            rings = [[put((middle[0] + radius * math.cos(w), middle[1] + radius * math.sin(w) * math.cos(t), middle[2] + radius * math.sin(w) * math.sin(t))) for t in (2 * math.pi * k / 24 for k in range(25))] for w in (half, half * 0.6, half * 0.3, 0.001)]
+            shape.skin(rings, [[(0, 0)] * 25] * 4)
+        def lid(b, w, radius):
+            return put((middle[0] + radius * math.cos(b) * math.cos(w), middle[1] + radius * math.sin(b), middle[2] + radius * math.cos(b) * math.sin(w)))
+
+        across = [(k / 20 - 1) * 1.35 for k in range(41)]
+        for upper, wide_open in ((True, 0.36), (False, -0.3)):
+            net = []
+            for step in range(13):
+                row = []
+                for b in across:
+                    edge = wide_open * max(0.0, 1 - (b / 1.02) ** 2) + 0.06 * a * b
+                    w = edge + (1.75 if upper else -1.75) * max(0, step - 1) / 11
+                    row.append(lid(b, w, r - 0.0002 if step == 0 else r + 0.0014))
+                net.append(row)
+            net = net if upper else net[::-1]
+            pale(face, lambda: face.skin(net, [[(0, 0)] * 41] * 13))
+        lashes = [(*lid(b, 0.36 * max(0.0, 1 - (b / 1.02) ** 2) + 0.06 * a * b, r + 0.0015), 0.00075 + 0.0003 * head.brows) for b in (across[k] for k in range(9, 32, 2))]
+        pupil.limb(lashes, 6, 2)
+
+        rows = []  # the brow lies on the skin
+        for k in range(25):
+            f = k / 24
+            y, z = a * (0.0145 + 0.032 * f) * head.wide, 0.0275 + 0.0015 * head.brows + 0.0028 * math.sin(2.6 * f) - 0.0045 * f * f
+            half = (0.0031 - 0.0009 * head.brows) * min(1.0, 0.55 + 3 * f) * (1 - f ** 3) + 0.0003
+            rows.append([put(tuple(c + d for c, d in zip(head.front(y, z + half * v), (lift, 0, 0)))) for v, lift in ((-1, -0.0004), (-0.6, 0.0009), (0, 0.0014), (0.6, 0.0009), (1, -0.0004))])
+        rows = [list(row) for row in zip(*rows)]
+        rows = rows if a > 0 else [row[::-1] for row in rows]
+        hair.skin(rows, [[(0.02 * i + 0.01 * k, 0.05 * k) for k in range(25)] for i in range(5)])
+
+
+def pale(shape, draw):
+    """Draws a part in the plain color of the skin: a place at the back of the head on the picture of the face."""
+    start = len(shape.spots)
+    draw()
+    shape.spots[start:] = [(0.03, 0.5)] * (len(shape.spots) - start)
+
+
+def add_hand(shape, x, y, side):
+    """A hand that lies relaxed on the edge of the table. It starts at the wrist and points to the front and a little to the middle."""
+    wrist, ahead = (x + 0.262, y + side * 0.101, 0.786), (0.91, -side * 0.415)
+
+    def at(long, wide, z):
+        """A point so far along the hand and to the side of the thumb."""
+        return (wrist[0] + long * ahead[0] - wide * 0.415, wrist[1] + long * ahead[1] - side * wide * ahead[0], z)
+
+    rings = []
+    for long, wide, half, high, z in ((-0.012, 0.0, 0.019, 0.0165, 0.787), (0.005, 0.0, 0.0195, 0.0155, 0.785), (0.02, 0.001, 0.024, 0.0155, 0.781), (0.037, 0.001, 0.0285, 0.015, 0.778), (0.054, 0.0, 0.0305, 0.0135, 0.776), (0.066, -0.001, 0.0295, 0.011, 0.774), (0.073, -0.001, 0.025, 0.007, 0.772)):
+        rings.append([at(long, wide + half * math.copysign(abs(math.cos(t)) ** 0.8, math.cos(t)), z + high * math.sin(t) * (1 + 0.1 * math.cos(3 * t))) for t in (2 * math.pi * k / 28 for k in range(28))])
+    shape.loft(rings)
+    for wide, start, long, r, spread in ((0.0215, 0.058, 0.9, 0.0082, 0.1), (0.0072, 0.063, 1.0, 0.0085, 0.02), (-0.0075, 0.061, 0.94, 0.0081, -0.05), (-0.0215, 0.054, 0.75, 0.007, -0.14)):
+        bones = [(start, 0.775, r * 1.08), (start + 0.021 * long, 0.7785, r), (start + 0.034 * long, 0.776, r * 1.03), (start + 0.047 * long, 0.768, r * 0.93), (start + 0.057 * long, 0.7605, r * 0.86)]
+        shape.limb([(*at(along, wide + spread * (along - start), z), thick) for along, z, thick in bones], 12, 5)
+    shape.limb([(*at(0.012, 0.014, 0.778), 0.0125), (*at(0.03, 0.03, 0.772), 0.0115), (*at(0.047, 0.0385, 0.766), 0.0092), (*at(0.066, 0.0405, 0.7605), 0.0082)], 12, 5)
+
+
 def add_guest(root, world, i, y, side):
-    """A guest on a chair, of our own design: round and simple, with the hands on the edge of the table."""
-    wear, skin, hair, cut = GUESTS[(2 * i + (side + 1) // 2) % len(GUESTS)]
-    wool, face, top, lips, wood, legs, dark = (Shape(name) for name in (wear, skin, hair, "lips", "oak", "trousers", "dark paint"))
+    """A guest on a chair, of our own design, with the hands on the edge of the table."""
+    wear, shade, hair, cut, iris, face = GUESTS[(2 * i + (side + 1) // 2) % len(GUESTS)]
+    wool, skin, front, top, white, ring_, pupil, wood, legs, dark = (Shape(name) for name in (wear, f"{shade} skin", f"{shade} face", hair, "eyeball", iris, "pupil", "oak", "trousers", "dark paint"))
     x, y = TABLE_X - 0.55, y + side * SEAT
 
     for a in (-0.16, 0.16):  # the chair
@@ -451,32 +685,18 @@ def add_guest(root, world, i, y, side):
         return [(x + ahead + deep * math.copysign(abs(math.cos(t)) ** 0.85, math.cos(t)), y + wide * math.copysign(abs(math.sin(t)) ** 0.85, math.sin(t)), z) for t in (2 * math.pi * k / 36 for k in range(36))]
 
     wool.loft([ring(*line) for line in ((0.455, 0.001, 0.001, -0.02), (0.456, 0.09, 0.13, -0.02), (0.48, 0.112, 0.155, -0.02), (0.56, 0.115, 0.152, -0.02), (0.66, 0.108, 0.14, -0.015), (0.76, 0.108, 0.145, -0.01),
-                                        (0.85, 0.106, 0.157, -0.01), (0.91, 0.096, 0.155, -0.012), (0.95, 0.078, 0.13, -0.014), (0.975, 0.062, 0.09, -0.012), (0.99, 0.052, 0.06, -0.01), (1.005, 0.05, 0.052, -0.008), (1.012, 0.044, 0.046, -0.008))])
-    face.limb([(x - 0.008, y, 0.97, 0.038), (x, y, 1.06, 0.038)])
-    head = (x + 0.012, y, 1.125)
-    face.ball(head, (0.088, 0.08, 0.102), sides=48, rows=28)
-    face.ball((head[0] + 0.088, y, head[2] - 0.012), (0.014, 0.011, 0.015))  # nose
-    smile = []
-    for k in range(-4, 5):  # it lies on the skin of the head
-        off, z = 0.0062 * k, -0.052 + 0.00045 * k * k
-        smile.append((head[0] + 0.088 * math.sqrt(1 - (off / 0.08) ** 2 - (z / 0.102) ** 2), y + off, head[2] + z, 0.0026))
-    lips.limb(smile, 8, 2)
+                                        (0.85, 0.106, 0.157, -0.01), (0.9, 0.097, 0.163, -0.012), (0.935, 0.083, 0.15, -0.014), (0.96, 0.07, 0.118, -0.014), (0.98, 0.06, 0.08, -0.014), (0.995, 0.054, 0.058, -0.013),
+                                        (1.008, 0.0535, 0.0545, -0.012), (1.02, 0.054, 0.0545, -0.012), (1.026, 0.0515, 0.052, -0.012), (1.024, 0.047, 0.048, -0.012), (1.0, 0.043, 0.044, -0.012))])
+    skin.limb([(x - 0.016, y, 0.96, 0.045), (x - 0.014, y, 1.02, 0.043), (x - 0.01, y, 1.09, 0.045)], 28)
+    add_head((x + 0.004, y, 1.137), Head(face), cut, front, top, white, ring_, pupil)
     for a in (-1, 1):
-        face.ball((head[0] - 0.004, y + a * 0.081, head[2] - 0.008), (0.016, 0.009, 0.021), sides=14, rows=8)
-        dark.ball((head[0] + 0.079, y + a * 0.031, head[2] + 0.014), (0.006, 0.0075, 0.0095), sides=14, rows=8)
-        top.ball((head[0] + 0.078, y + a * 0.032, head[2] + 0.034), (0.006, 0.014, 0.003), sides=14, rows=8)
-        wool.limb([(x - 0.012, y + a * 0.135, 0.915, 0.046), (x + 0.03, y + a * 0.178, 0.84, 0.043), (x + 0.1, y + a * 0.175, 0.79, 0.038), (x + 0.2, y + a * 0.135, 0.79, 0.034), (x + 0.265, y + a * 0.1, 0.788, 0.029)])
-        face.limb([(x + 0.27, y + a * 0.098, 0.784, 0.021), (x + 0.3, y + a * 0.083, 0.776, 0.023), (x + 0.345, y + a * 0.064, 0.767, 0.015)])
+        wool.limb([(x - 0.012, y + a * 0.112, 0.902, 0.046), (x - 0.006, y + a * 0.146, 0.883, 0.05), (x + 0.04, y + a * 0.18, 0.825, 0.043), (x + 0.1, y + a * 0.175, 0.793, 0.0385), (x + 0.2, y + a * 0.135, 0.79, 0.032), (x + 0.252, y + a * 0.107, 0.788, 0.0265)])
+        wool.limb([(x + 0.245, y + a * 0.11, 0.788, 0.0285), (x + 0.266, y + a * 0.1, 0.787, 0.0275)], 20, 3)  # the cuff
+        add_hand(skin, x, y, a)
         legs.limb([(x - 0.02, y + a * 0.075, 0.525, 0.072), (x + 0.16, y + a * 0.08, 0.525, 0.066), (x + 0.3, y + a * 0.08, 0.5, 0.058)])
         legs.limb([(x + 0.215, y + a * 0.08, 0.48, 0.056), (x + 0.2, y + a * 0.08, 0.28, 0.046), (x + 0.19, y + a * 0.08, 0.09, 0.04)])
         dark.limb([(x + 0.17, y + a * 0.08, 0.04, 0.038), (x + 0.235, y + a * 0.08, 0.034, 0.033)])
-    top.ball((head[0] - 0.016, y, head[2] + 0.024), (0.092, 0.089, 0.096), -0.35, 64, 40)
-    if cut == "long":
-        top.loft([[(head[0] - 0.045 + deep * math.cos(t), y + wide * math.sin(t), z) for t in (2 * math.pi * k / 28 for k in range(28))]
-                  for z, deep, wide in ((0.93, 0.001, 0.001), (0.932, 0.03, 0.07), (0.96, 0.042, 0.088), (1.04, 0.05, 0.096), (1.12, 0.055, 0.094), (1.18, 0.045, 0.07), (1.2, 0.001, 0.001))])
-    if cut == "bun":
-        top.ball((head[0] - 0.075, y, head[2] + 0.1), (0.042, 0.042, 0.04))
-    for shape, name in ((wool, "wool"), (face, "skin"), (top, "hair"), (lips, "lips"), (wood, "chair"), (legs, "legs"), (dark, "shoes")):
+    for shape, name in ((wool, "wool"), (skin, "skin"), (front, "skin_face"), (top, "hair"), (white, "eyes"), (ring_, "irises"), (pupil, "pupils"), (wood, "chair"), (legs, "legs"), (dark, "shoes")):
         shape.into(root, world, f"look_{name}{i}{side}")
     return {geom.get("name") for geom in world.findall("geom") if geom.get("name", "").startswith(f"guest{i}{side}_")}
 
