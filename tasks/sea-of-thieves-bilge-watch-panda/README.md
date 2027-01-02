@@ -16,6 +16,10 @@ The original proposal asked whether the first move was forced. The measured resu
 
 The [mechanic inventory](RULES.md#kept-changed-left-out) covers one solo flooding incident. In all 16 reference wins there are **six scored sub-goals**. The robot seals two breaches and discharges four loads of nine balls. The judge credits each ball separately and accepts other ways of meeting the water target. The **three kinds of action** are driving between stations, pressing a spring-loaded plank until it seals and tipping a bucket to pour a load. After either contact operation, the robot must withdraw so the fixture resets.
 
+[Play the complete runs and comparisons in a browser](https://rawcdn.githack.com/Diffire/Game2Sim/83a3c35620f50a52eb612c14aa9268f2a9d153c3/index.html) · [Seven-item check and fresh replay ledger](../sea-of-thieves-bilge-watch/results/self-check.md)
+
+**Scope.** The ropes are static meshes and parts of the scenery lack contact. The water balance and 36 rigid payloads approximate bailing. The two blind model trials are outstanding. The exercise is a single emergency within a voyage. Items 4–6 of the joint check describe these limits.
+
 ## Environment
 
 DFKI OmniPick (Clearpath Ridgeback and Franka Emika Panda). Each motor drives a diagonal traction direction through a dynamic contact hub. There is an equal and opposite torque on the chassis. Individual Mecanum rollers appear in the render. The four spherical traction contacts are a reduced model. The seven-axis arm is mounted 577 mm above the deck. Both jaws move.
@@ -76,4 +80,4 @@ Across the 16 reference wins the median path was 10.32 m. All 120 additional ref
 
 ## Work record
 
-@Diffire selected the bilge task, requested physical interaction across bodies and hands and approved the first station design. An OpenAI Codex assistant built the fixtures, original scene, controller adapters, plans, tests, render pipeline and documentation and ran the experiments. The requested client setting was 6.3 Astra. The simulator does not log a backend build ID. No project-team implementation help was used. Human hours for this task were not separately logged.
+@Diffire selected the bilge task, requested physical interaction across bodies and hands and approved the first station design. An OpenAI Codex assistant built the fixtures, original scene, controller adapters, plans, tests, render pipeline and documentation and ran the experiments. The requested client setting was 6.3 Astra. The simulator does not log a backend build ID. No project-team implementation help was used. @Diffire estimates two hours of human work for the three-robot task together and confirmed reviewing all films, pictures, the implementation and attribution on 2 January 2027.
