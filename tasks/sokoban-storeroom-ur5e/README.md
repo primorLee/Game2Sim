@@ -94,7 +94,7 @@ This starts a trial and reads one call per line, such as `{"tool": "open_door"}`
 ## Work record
 
 - Human hours: not recorded
-- AI assistant and model, what it did, and who verified it: Claude Code with Claude Opus 5.6 wrote the code, the tests, and the texts, and played the trials. A second assistant reviewed the rules, the tests, and the detectors. Ruslan Rakhimov verified the folder of the first robot. No person has verified this one yet
+- AI assistant and model, what it did, and who verified it: Claude Code with Claude Opus 5.6 wrote the code, the tests, and the texts, and played the trials. A second assistant reviewed the rules, the tests, and the detectors. Ruslan Rakhimov reviewed sampled frames from the four videos of this task, a win with each of the three robots and a loss with the first one: all four matched their descriptions, with no obvious clipping or floating in the frames inspected. The only unusual thing was the explicitly marked time jump at the end of the loss
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md)
 - Help from the core team: none
 - Known limits: the task asks for one decision, and the right order is the same on every seed. The arm opens the door and pushes, and nothing is lifted. No learned policy, no model, and no real robot was tried

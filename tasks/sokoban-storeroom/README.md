@@ -6,7 +6,7 @@ A wheeled robot with one arm opens a storeroom and pushes four crates onto stora
 
 - Task ID: `sokoban-storeroom`
 - Proposal: [issue 94](https://github.com/primorLee/Game2Sim/issues/94)
-- Authors, three at most, and what each one did: Ruslan Rakhimov ([rakhimovv](https://github.com/rakhimovv)) set the goal and the limits of the task and checked the result
+- Authors, three at most, and what each one did: Ruslan Rakhimov ([rakhimovv](https://github.com/rakhimovv)) set the goal and the limits of the task and reviewed sampled frames of the videos
 - Others who helped: none
 - Ability: Thinking ahead
 - Decision being tested: Which storage place is filled first, when the nearest one blocks the others and a push cannot be taken back
@@ -84,7 +84,7 @@ This starts a trial and reads one call per line, such as `{"tool": "open_door"}`
 <!-- /results -->
 
 - The timeouts of the losing plan are dead ends and not a slow robot: the crate in the doorway shuts the storeroom, no push helps any more, and nothing happens until our own limit of 600 s. The game does not declare a loss
-- Videos: [a trial that wins](results/win.mp4) and [a trial that loses](results/lose.mp4). In the second one the robot fills the doorway first, and the three crates behind it can never be stored. The corner shows the camera of the robot
+- Videos: [a trial that wins](results/win.mp4) and [a trial that loses](results/lose.mp4). In the second one the robot fills the doorway first, and the three crates behind it can never be stored. At the end of the loss the video jumps from about 67 s to 600 s, marked "cut to the end": the plan has stopped, and nothing moves until our own time limit. The corner shows the camera of the robot
 - Recordings of one trial for every seed: [32 winning trials, seeds 800-831](https://huggingface.co/datasets/rusrakhimov/game2sim-sokoban-storeroom/tree/v1/recordings)
 - What was checked in the original game, and what only in simulation: the rules come from manuals and the official site. Nobody played this part in an original game, and no recording was found of a player who makes this mistake
 - Checks that do not pass or do not apply, and why: none
@@ -92,7 +92,7 @@ This starts a trial and reads one call per line, such as `{"tool": "open_door"}`
 ## Work record
 
 - Human hours: not recorded
-- AI assistant and model, what it did, and who verified it: Claude Code with Claude Opus 5.6 wrote the code, the tests, and the texts, and played the trials. A second assistant reviewed the rules, the tests, and the detectors. Ruslan Rakhimov verified it
+- AI assistant and model, what it did, and who verified it: Claude Code with Claude Opus 5.6 wrote the code, the tests, and the texts, and played the trials. A second assistant reviewed the rules, the tests, and the detectors. Ruslan Rakhimov reviewed sampled frames from the four videos of this task, a win with each of the three robots and a loss with the first one: all four matched their descriptions, with no obvious clipping or floating in the frames inspected. The only unusual thing was the explicitly marked time jump at the end of the loss
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md)
 - Help from the core team: none
 - Known limits: the task asks for one decision, and the right order is the same on every seed. The arm opens the door and pushes, and nothing is lifted. No learned policy, no model, and no real robot was tried
