@@ -78,7 +78,7 @@ Record positions, joints, contacts, and events of every trial, so you can do thi
 
 GitHub does two things with a pull request.
 
-**It checks the folder.** This job has Python 3.9 and 3.13 and nothing else. A test that needs the simulator has to skip itself there, as in `tests/test_reset.py` of the template. Everything else has to work without it: the rules, the detectors, the plans played by the rules alone, and `describe()`. So import the simulator inside `run()`, or in a file that only `run()` imports, and not at the top of `env/trial.py`. To see what this job will see, run this in the task folder. `-S` hides every installed package:
+**It checks the folder.** This job has the Python that `on_github` names, or 3.12, and no other package. A test that needs your simulator or another library does not run there. The job says which one is missing, and that is no fault. Files that `setup` downloads are missing too. A test that needs them, starts another program, or catches the `ImportError` has to skip itself. Keep the rest testable without them: the rules, the detectors, the plans played by the rules alone, and `describe()`. So import the simulator inside `run()`, or in a file that only `run()` imports, and not at the top of `env/trial.py`. To see what this job will see, run this in the task folder. `-S` hides every installed package, so `No module named 'numpy'` is no fault there, and every other error is:
 
 ```bash
 python -S -m unittest discover -s tests -t .
@@ -90,11 +90,12 @@ python -S -m unittest discover -s tests -t .
 "on_github": {"python": "3.12", "setup": ["pip install -r env/requirements.txt"]}
 ```
 
-- `setup` lists the commands, and each one starts in the task folder. They can also download your assets.
+- `setup` lists the commands, and each one starts in the task folder. They can also download your assets. A command that fails gets a second try, because a download can break off.
 - Write `null` if your simulator needs a graphics card or more space, as Isaac Lab does. A reviewer then plays the trials again by hand.
 - Every trial has to end as it did in the table. Other numbers are listed and are no fault, because physics may not repeat to the last digit on another processor. `run_trials.py tasks/<task-id> --replay --endings` compares in the same way on any computer.
+- If GitHub's computer lacks something, such as a graphics card or memory, the page of the job says **Not checked here**. That is no fault, and a reviewer plays the trials. If a card is missing only to draw pictures, the job first tries to draw them on the processor.
 - If a trial ends in another way, look for a random number without a seed, a file that is not committed, or a grasp that only just holds.
-- The job plays 4 trials at a time and stops after 5 hours.
+- The job plays 4 trials at a time. What is not done after 4 hours and 40 minutes counts as not checked.
 - To try it before the review, open **Actions** in your fork, choose **Replay**, and start it with your branch and your task folder.
 
 ### Seeds
