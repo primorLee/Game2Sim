@@ -1,0 +1,29 @@
+{"t": 1.856, "event": "lift", "score": 0, "customer": 1, "revenue": 0, "item": 0, "height_mm": 37.2}
+{"t": 2.826, "event": "scan", "score": 0, "customer": 1, "revenue": 0, "item": 0, "cents": 137, "subtotal": 137}
+{"t": 4.498, "event": "pack", "score": 0, "customer": 1, "revenue": 0, "item": 0}
+{"t": 7.484, "event": "lift", "score": 0, "customer": 1, "revenue": 0, "item": 1, "height_mm": 37.1}
+{"t": 8.508, "event": "scan", "score": 0, "customer": 1, "revenue": 0, "item": 1, "cents": 113, "subtotal": 250}
+{"t": 10.14, "event": "pack", "score": 0, "customer": 1, "revenue": 0, "item": 1}
+{"t": 12.988, "event": "lift", "score": 0, "customer": 1, "revenue": 0, "item": 2, "height_mm": 37.1}
+{"t": 13.944, "event": "scan", "score": 0, "customer": 1, "revenue": 0, "item": 2, "cents": 123, "subtotal": 373}
+{"t": 15.648, "event": "pack", "score": 0, "customer": 1, "revenue": 0, "item": 2}
+{"t": 17.156, "event": "press", "score": 0, "customer": 1, "revenue": 0, "key": "3", "entry": "3"}
+{"t": 18.332, "event": "press", "score": 0, "customer": 1, "revenue": 0, "key": "7", "entry": "37"}
+{"t": 19.508, "event": "press", "score": 0, "customer": 1, "revenue": 0, "key": "3", "entry": "373"}
+{"t": 20.716, "event": "press", "score": 0, "customer": 1, "revenue": 0, "key": "OK", "entry": "373"}
+{"t": 20.716, "event": "paid", "score": 5, "customer": 1, "revenue": 373, "cents": 373, "entered": "373"}
+{"t": 23.468, "event": "lift", "score": 5, "customer": 2, "revenue": 373, "item": 3, "height_mm": 37.1}
+{"t": 24.58, "event": "scan", "score": 5, "customer": 2, "revenue": 373, "item": 3, "cents": 113, "subtotal": 113}
+{"t": 26.498, "event": "pack", "score": 5, "customer": 2, "revenue": 373, "item": 3}
+{"t": 29.358, "event": "lift", "score": 5, "customer": 2, "revenue": 373, "item": 4, "height_mm": 37.1}
+{"t": 30.66, "event": "scan", "score": 5, "customer": 2, "revenue": 373, "item": 4, "cents": 153, "subtotal": 266}
+{"t": 32.79, "event": "pack", "score": 5, "customer": 2, "revenue": 373, "item": 4}
+{"t": 35.62, "event": "lift", "score": 5, "customer": 2, "revenue": 373, "item": 5, "height_mm": 37.1}
+{"t": 37.144, "event": "scan", "score": 5, "customer": 2, "revenue": 373, "item": 5, "cents": 111, "subtotal": 377}
+{"t": 39.518, "event": "pack", "score": 5, "customer": 2, "revenue": 373, "item": 5}
+{"t": 41.298, "event": "press", "score": 5, "customer": 2, "revenue": 373, "key": "7", "entry": "7"}
+{"t": 42.288, "event": "press", "score": 5, "customer": 2, "revenue": 373, "key": "5", "entry": "75"}
+{"t": 43.342, "event": "press", "score": 5, "customer": 2, "revenue": 373, "key": "0", "entry": "750"}
+{"t": 44.278, "event": "press", "score": 5, "customer": 2, "revenue": 373, "key": "OK", "entry": "750"}
+{"t": 44.278, "event": "amount_rejected", "score": 5, "customer": 2, "revenue": 373, "expected": 377, "entered": "750"}
+{"t": 45.08, "event": "policy_stopped", "score": 5, "customer": 2, "revenue": 373, "reason": "Policy ended with an unpaid purchase"}
