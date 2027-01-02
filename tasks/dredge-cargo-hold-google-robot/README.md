@@ -46,7 +46,11 @@ python3 -S -m unittest discover -s tests -t .
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `pack_large_first` | TBD | TBD | TBD | TBD | TBD |
+| Winning plan | `pack_large_first` | 16/16 | 0 | 103.83 | 8 | 100 |
+| Losing plan | `pack_small_first` | 0/16 | 0 | 107.65 | 7 | 87.5 |
+| Losing plan, tested rule off | `pack_small_first` | 16/16 | 0 | 107.65 | 8 | 100 |
+| Shortcut | `latch_empty_hold` | 0/16 | 0 | 2.61 | 0 | 0 |
+| Winning plan, new seeds | `pack_large_first` | 16/16 | 0 | 101.06 | 8 | 100 |
 <!-- /results -->
 
 - Videos: [pack_large_first win (seed 0)](results/media/win.mp4)
