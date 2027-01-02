@@ -1,0 +1,15 @@
+{
+  "id": "dayz-quiet-scavenge-ur5e-allegro",
+  "game": "DayZ",
+  "part": "Quietly scavenge four essential supplies from village cottages into the treeline extraction stash without alerting a patrolling Infected",
+  "ability": "Awareness of others",
+  "robot": {"base": "wheeled", "hand": "dexterous", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115],
+  "plans": {"win": "win", "lose": "lose", "shortcut": "shortcut"},
+  "tested_rule": "infected_detection_rule",
+  "why_no_rule_off": "",
+  "prohibited_events": ["supply_thrown", "supply_shoved_on_floor", "unpacked_stash_drop"],
+  "on_github": {"python": "3.12", "setup": ["pip install --no-cache-dir -r env/requirements.txt"]}
+}
