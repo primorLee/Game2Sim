@@ -32,7 +32,7 @@ The picture opens the film of the winning plan. The [film of the losing plan](ht
 - Authors: the Game2Sim core team, contact [@primorLee](https://github.com/primorLee)
 - Ability: understanding mechanisms. The danger follows from how the dock works, and in the room only the light around the platform warns of it. It turns amber 3 seconds before the press comes down
 - Decision being tested: whether to let go of the cart and back away while the press is about to come down. The losing plan waits for the press with its hand on the cart
-- Length: in every one of the 16 trials, the winning plan completes at least 5 scored sub-goals (a thing that the press takes, the dock that is done, and the round itself). It uses five kinds of action: driving, pushing the cart, grasping, placing, and pressing a button
+- Length: in every one of the 16 trials, the winning plan completes at least 5 scored sub-goals (a thing that the press takes, the dock that is done, and the round itself). Besides grasping and placing, it uses three kinds of action: driving, pushing the cart, and pressing a button
 - Changes to the rules of the game: no monsters and no shop, and the lamps stay on. The goods are 23 kinds of its mansion, with models of our own. The number of rooms and docks, the prices, the damage, and the goals follow level 1 of the game. The dock stands farther from the truck, see [RULES.md](RULES.md)
 
 ## Environment

@@ -22,10 +22,11 @@ The right half stays the same. Every step below protects it.
 Find out the following. Look in the request, the repository, and the computer first. Ask for the rest in one message, with your suggestion for each point.
 
 1. The game, and the **one part** of it to build. A part has its own goal and its own outcome, such as "load parcels before the time is up". A complete level is best.
-2. The simulator and its version. If nobody has a preference, we recommend Isaac Sim for its [pictures](references/scene.md#the-renderer). It needs an NVIDIA RTX graphics card. Without one, take what is installed.
-3. The robots, if they are given. Otherwise step 2 finds them. The Game2Sim repository asks for two of different kinds.
-4. Where long jobs may run, and what must not run on this computer.
-5. Whether the task goes into the Game2Sim repository. If it does, post a proposal before you start step 3, so that others see what you build, see [CONTRIBUTING](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md).
+2. A video of this part. It shows the level better than a person can describe it, so ask for one, and look for one yourself if nobody has it.
+3. The simulator and its version. If nobody has a preference, we recommend Isaac Sim for its [pictures](references/scene.md#the-renderer). It needs an NVIDIA RTX graphics card. Without one, take what is installed.
+4. The robots, if they are given. Otherwise step 2 finds them. The Game2Sim repository asks for three of different models.
+5. Where long jobs may run, and what must not run on this computer.
+6. Whether the task goes into the Game2Sim repository. If it does, post a proposal before you start step 3, so that others see what you build, see [CONTRIBUTING](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md).
 
 Then make the folder. `<game>` is the ID of the game in `catalog.csv`, such as `untitled-goose-game`, or a short name of your own if the game is not in it. Every `TODO` in the folder is something to fill in on the way.
 
@@ -39,7 +40,7 @@ python SKILL/scripts/new_task.py <game>-<part> --into tasks
 
 | When | What to show |
 |---|---|
-| After step 2 | A one-page brief: the part, its rules with sources, what makes it hard, both robots, the winning plan, the losing plan, the shortcut, and what you leave out |
+| After step 2 | A one-page brief: the part, its rules with sources, what makes it hard, the robots, the winning plan, the losing plan, the shortcut, and what you leave out |
 | After the first pass through step 7 | The task built from plain boxes, its results table, and a short video |
 | Before you finish the look | One finished spot, seen through the robot's own camera |
 
@@ -62,7 +63,7 @@ python SKILL/scripts/new_task.py <game>-<part> --into tasks
 Read [references/rules.md](references/rules.md).
 
 - Check that the part suits a robot: most of the work is done by hand, how well it is done changes the outcome, and it is still the same game without combat and impossible actions.
-- List what the level has in the game: areas, obstacles, things, characters, and goals. The scene follows this list, and the review counts how much of it is there.
+- [Study the level](references/rules.md#study-the-level) yourself, from a video if you can, and list what it has: areas, obstacles, things, characters, and goals. The scene follows this list, and the review counts how much of it is there.
 - Write each rule as an event and what it changes, with its number, unit, and source, in `RULES.md`.
 - Record scoring, start, end, other characters, and what the player cannot do.
 - Name the ability it tests. This gives you the plan that should win and the plan that should lose.
@@ -75,7 +76,7 @@ Read [references/rules.md](references/rules.md).
 Read [references/robot.md](references/robot.md).
 
 - Take the simplest base, hand, and number of robots that can do the work, and take a robot that exists.
-- Choose [a second robot](references/robot.md#the-second-robot) of another kind for the same level, so that the scene fits both. Build the level with the first one.
+- Choose [two more robots](references/robot.md#three-robots) of other models for the same level, so that the scene fits all three. Build the level with the first one.
 - Measure what they can do before you design around them: reach, payload, grip width, speed, turning space.
 - Decide what it sees and what it controls. It gets what a player could see, and nothing else.
 
@@ -96,7 +97,7 @@ Read [references/physics.md](references/physics.md).
 
 Read [references/scene.md](references/scene.md).
 
-- Follow the list of the level from step 1, area by area, so that a player of the game recognizes it.
+- Follow the list of the level from step 1, area by area, and compare each area with the video, so that a player of the game recognizes it.
 - Lay the scene out in plain boxes from code, with every random choice driven by the seed.
 - Check that everything can be reached, that every passage is wide enough, and that nothing moves at the start.
 - Make it look real only after step 7 has passed. Keep what is seen apart from what is touched, so the look can change and the results stay. Then play the trials once more with `--again`, because the checker counts the look as code.
@@ -150,9 +151,9 @@ When a check fails, read the trace of one failed trial before you change anythin
 
 Read [references/report.md](references/report.md).
 
-- Once the look is finished, add [the second robot](references/robot.md#the-second-robot): copy the task folder, exchange only the robot and its skills, and play all trials.
+- Once the look is finished, add [the other two robots](references/robot.md#three-robots): for each of them, copy the task folder, exchange only the robot and its skills, and play all trials.
 - Fill in `README.md`, `RULES.md`, and `ASSETS.md`. Say what is simplified and what was not tested.
-- Make two videos: one whole trial that wins, from the view the game has, and one trial that loses. Basic manipulation has no losing plan, so its second video shows the shortcut. The second robot needs only the video of a win.
+- Make two videos: one whole trial that wins, from the view the game has, and one trial that loses. Basic manipulation has no losing plan, so its second video shows the shortcut. Each of the other robots needs only the video of a win.
 - Run everything once more from a clean copy of the repository, with only the commands in the README.
 - Say in `task.json`, under `on_github`, how to set the simulator up on a new computer. GitHub plays every trial again there when the pull request is ready. Write `null` if the simulator needs a graphics card.
 - If no pull request is open yet, open a draft. It may open as soon as step 4 is done. Answer every line of its form.
@@ -194,7 +195,7 @@ python SKILL/scripts/scan_layouts.py tasks/<task-id> --seeds 0-159
 | | |
 |---|---|
 | [references/rules.md](references/rules.md) | Finding a part, sources, the form of a rule, the seven abilities |
-| [references/robot.md](references/robot.md) | Base, hand, number of robots, what to measure, what it sees, the second robot |
+| [references/robot.md](references/robot.md) | Base, hand, number of robots, what to measure, what it sees, three robots for one level |
 | [references/physics.md](references/physics.md) | Actions, events, gripping, tools, time steps, fitting the numbers |
 | [references/scene.md](references/scene.md) | Layout, seeds, assets, light, what is seen and what is touched |
 | [references/testing.md](references/testing.md) | Scores, plans, the three checks, tests on GitHub, seeds, many trials |
