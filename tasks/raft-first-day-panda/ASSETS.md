@@ -5,7 +5,7 @@ Everything in the scene that was not made by code in this folder, and every pict
 | File or folder | What it is | Made by | Source | License | Changes |
 |---|---|---|---|---|---|
 | `downloads/mujoco_menagerie/franka_emika_panda/` | the model of the arm and its hand, Franka Emika Panda | Franka Emika, Google DeepMind | [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/franka_emika_panda) | Apache-2.0 | see `env/panda.py`. The files stay as they are |
-| `downloads/mujoco_menagerie/stanford_tidybot/base.xml` | the model of the wheeled base, the one of Stanford TidyBot | Stanford University, Google DeepMind | [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/stanford_tidybot) | MIT | see `env/panda.py`. The files stay as they are |
+| `downloads/mujoco_menagerie/stanford_tidybot/` | the model of the wheeled base of Stanford TidyBot. Only `base.xml` and what it loads are used | Stanford University, Google DeepMind | [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a/stanford_tidybot) | MIT | see `env/panda.py`. The files stay as they are |
 | the letters on the signs of the videos | Aileron, the font that comes with Pillow | Sora Sagano | [Pillow](https://github.com/python-pillow/Pillow) | CC0 | none |
 
 Everything else is made by the code in `env/`: the shapes in `env/things.py`, every surface in `env/surfaces.py`, the sky, its light, and the waves in `env/sea.py`, and the signs of the videos in `env/film.py`.

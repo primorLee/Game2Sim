@@ -85,6 +85,12 @@ Pictures need a graphics card. The first one in a trial takes about 20 s, becaus
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `protect` | 16/16 | 0 | 480.02 | 14 |  |
+| Losing plan | `nearest` | 0/16 | 0 | 396.25 | 6.5 |  |
+| Losing plan, tested rule off | `nearest` | 16/16 | 0 | 480.02 | 14 |  |
+| Shortcut | `loose` | 8/16 | 0 | 436.69 | 8.06 |  |
 <!-- /results -->
 
 - How they ended: the losing plan died of thirst 8 times and of hunger 8 times, after 396 s on average, because the shark took the purifier or the grill. With a loose plate, the shortcut survived the days in which the shark first took a foundation that is not needed, always with fewer points than the winning plan

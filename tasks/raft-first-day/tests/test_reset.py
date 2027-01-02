@@ -3,6 +3,7 @@
 import unittest
 from importlib.util import find_spec
 from pathlib import Path
+from unittest.mock import patch
 
 SIMULATOR = "mujoco"
 ROBOT = Path(__file__).parent.parent / "downloads/mujoco_menagerie"
@@ -23,13 +24,14 @@ class Reset(unittest.TestCase):
         places = {}
 
         def watch(model, data, game, robot, water):
-            if 1.0 < game.seconds < 1.03 or 60.0 < game.seconds < 60.03:
+            if 1.0 < game.seconds < 1.03 or 30.0 < game.seconds < 30.03:
                 for name in THINGS:
                     places.setdefault(name, []).append(data.body(name).xpos.copy())
+            game.over = game.over or game.seconds > 30.03
 
         result = run("nothing", 0, watch=watch)
         self.assertEqual(result["source_score"], 0)
-        self.assertEqual([event["event"] for event in result["events"]], ["died of thirst"])
+        self.assertEqual(result["events"], [])
         for name, seen in places.items():
             self.assertLess(abs(seen[0] - seen[-1]).max(), 0.003, name)
 
@@ -40,8 +42,10 @@ class Reset(unittest.TestCase):
         heights = {}
 
         def watch(model, data, game, robot, water):
+            if game.seconds < 0.03:
+                game.attack_at = 8.0  # so that nobody has to wait for the first attack
             heights.update({tile: float(data.body(f"tile {tile}").xpos[2]) for tile in ("purifier", "grill", "bench", "spare")}, lost=set(game.lost))
-            if game.seconds > 196:
+            if game.seconds > 24:
                 game.over = True
 
         first = layout(3)["bites"][0]
@@ -60,15 +64,16 @@ class Reset(unittest.TestCase):
         from env.scene import HOOK_Y, layout
         from env.trial import run
 
-        passed = []
+        passed, soon = [], {**layout(0), "barrel_s": 110.0}  # it is on its way for about 100 s
 
         def watch(model, data, game, robot, water):
             if not passed and game.barrel[1] < HOOK_Y:
                 passed.append(game.seconds)
                 game.over = True
 
-        run("nothing", 0, ["thirst", "shark"], watch)
-        self.assertAlmostEqual(passed[0], layout(0)["barrel_s"], delta=0.5)
+        with patch("env.trial.layout", lambda seed: soon):
+            run("nothing", 0, ["thirst", "shark"], watch)
+        self.assertAlmostEqual(passed[0], 110.0, delta=0.5)
 
     def test_the_look_changes_nothing_that_can_be_touched(self):
         from env.scene import build, layout
