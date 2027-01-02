@@ -13,7 +13,7 @@ ARM_FILE = ("kinova_gen3", "gen3.xml")
 GRIPPER_FILE = ("robotiq_2f85", "2f85.xml")
 ARM_ROOT = "base_link"                        # the body of the arm file that is fixed to the base
 MOUNT_QUAT = "1 0 0 0"                     # as Menagerie has it
-MOUNT_X = 0.37                             # m: how far ahead of the middle of the base the column carries the arm (own choice). 15 cm more than for the Panda, because the links of the Gen3 are shorter
+MOUNT_X = 0.37                             # m: how far ahead of the middle of the base the column carries the arm (own choice). 22 cm more than for the Panda, because the links of the Gen3 are shorter
 COLUMN = 0.50                              # m: how high the column on the base is, which carries the arm (own choice). 20 cm more than for the Panda, so that the wrist keeps away from its limits over the far rows
 
 ARM_JOINTS = [f"arm/joint_{i}" for i in range(1, 8)]
@@ -29,9 +29,7 @@ HOME = (0.0336, -0.3276, 3.1252, -2.2468, -0.0056, -1.2224, -1.5509)   # the car
 WRIST_FROM = -3.0                          # rad: the last joint turns by a full turn either way, so any start is fine
 
 GRIP_OPEN, GRIP_CLOSED = 0.0, 255.0        # commands of the gripper actuator: 0 is open, 85 mm
-GRIP_WIDE = 82.0                           # 60 mm: how far the hand opens above a knob before it goes down, and to let go, clear of the knobs beside it
-GRIP_LOOSE = 82.0                          # not used in this task
-GRIP_FORCE_N = 20.0                        # the gripping force of the real 2F-85 ranges from 20 to 235 N (Robotiq data sheet). Own choice: the smallest
+GRIP_WIDE = 82.0                           # about 58 mm: how far the hand opens above a knob before it goes down, and to let go, clear of the knobs beside it
 
 
 def attach(spec):

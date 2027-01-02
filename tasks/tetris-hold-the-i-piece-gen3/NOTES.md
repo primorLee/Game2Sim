@@ -27,19 +27,20 @@ The rows marked "measured with the Panda" were not measured again with this robo
 
 ## Done
 
-- Rules, detectors, and layouts with tests that need no simulator. The plans by the rules alone on 300 seeds. Tests with the simulator: the start, a piece held over the well, and a whole round by the tools.
+- With the Panda: rules, detectors, and layouts with tests that need no simulator. The plans by the rules alone on 300 seeds. Tests with the simulator: the start, a piece held over the well, and a whole round by the tools.
 - Trials of 16 seeds, the three checks, and new seeds 100 to 115 with the winning plan.
 - Recordings of every seed for the winning and the losing plan and of the shortcut, and a video of a win. The videos of a loss and of the shortcut were made only with the Panda, in `tetris-hold-the-i-piece`.
 
 ## Open
 
-- `env/robot.py` holds `GRIP_LOOSE` and `GRIP_FORCE_N`, which this task does not use: the 2F-85 squeezes with the force of its actuator in Menagerie, which was not measured. They were left so that the code of the trials stays the same.
 - Open the pages that RULES.md cites, or play, and check the rules marked *source*.
 - Let a model play through `agent/tools.py`, and give `pick` a grasp from the picture in place of the true pose.
 - Seeds where holding is wrong, or where another piece than the I piece decides, so that a fixed habit does not win.
 - A well that stands upright or leans, so that pieces slide down by themselves.
 
 ## Failed, and why
+
+The attempts below, before the one on the port, were made while the task was built with the Panda.
 
 - The first generator drew random column heights and searched for four pieces that fill the rest. It did not finish within two minutes. It now starts from a full block and lifts pieces off, which always works.
 - The first piece that had to be turned stopped at 30 degrees. The hand was taken to be straight when its fingers open to the left of the base, but they open to the right, so the turn went the long way and the last joint met its limit. `Skills.straight()` now has the right side, and turns run within the range of the joint.

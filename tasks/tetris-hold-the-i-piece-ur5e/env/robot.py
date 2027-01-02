@@ -29,9 +29,7 @@ HOME = (-0.3603, -1.8384, 1.4854, -1.2178, -1.5708, -0.3603)   # the carrying po
 WRIST_FROM = -3.0                          # rad: the last joint turns by a full turn either way, so any start is fine
 
 GRIP_OPEN, GRIP_CLOSED = 0.0, 255.0        # commands of the gripper actuator: 0 is open, 85 mm
-GRIP_WIDE = 82.0                           # 60 mm: how far the hand opens above a knob before it goes down, and to let go, clear of the knobs beside it
-GRIP_LOOSE = 82.0                          # not used in this task
-GRIP_FORCE_N = 20.0                        # the gripping force of the real 2F-85 ranges from 20 to 235 N (Robotiq data sheet). Own choice: the smallest
+GRIP_WIDE = 82.0                           # about 58 mm: how far the hand opens above a knob before it goes down, and to let go, clear of the knobs beside it
 
 
 def attach(spec):

@@ -21,7 +21,7 @@ The sources were found and quoted by a web search of an AI assistant (Codex) on 
 | Taking from hold | The piece in hold is laid into the well, after another piece has locked since it went there | It locks like any other | The piece to play takes its place in hold: "move the tetromino that was in the hold space to the top of the playfield." ([Hold piece](https://tetris.wiki/Hold_piece)) | **source** | The piece to play stays at the front of the rack, and a second piece cannot be held while the plate is taken | One hand cannot swap two pieces. Every order that this allows is also possible in the game, but not the other way round. In the winning plan the queue is empty by then, and we let the last piece come out of hold without a swap (**own choice**) |
 | Lock down | A piece lies flat and square in free cells, let go of and at rest | It locks after a delay | "immediately, or after a short delay" | **source**: [Drop](https://tetris.wiki/Drop) | 0.5 s | **own choice** of 0.5 s |
 | Gravity | A piece is laid into the well | It locks only where it could have dropped straight down and has support. Anywhere else it is refused and can be taken out again | Pieces fall | **own choice** | | The well lies flat on a table, so this stands in for falling |
-| Fit | | A block counts for a cell within 6 mm and 6 degrees | | **own choice** | 6 mm, 6° | The blocks are 36 mm in cells of 40 mm, so a piece that lies between its neighbours always fits |
+| Fit | | A block counts for a cell within 6 mm and 6 degrees, and the piece has to lie within 5 mm of flat on the well (`env/detect.py`) | | **own choice** | 6 mm, 6°, 5 mm | The blocks are 36 mm in cells of 40 mm, so a piece that lies between its neighbours always fits |
 | Goal | The score reaches the goal | The round is completed | | **own choice** | 800 points | One Tetris |
 | `round_clock` | The clock runs out | The round ends as a timeout | | **own choice** | 600 s | About three times what the winning plan needs, so that the clock does not decide |
 
@@ -41,7 +41,7 @@ The sources were found and quoted by a web search of an AI assistant (Codex) on 
 
 - Score of the game: `source_score`, points for cleared rows
 - Benchmark score: `benchmark_score`, the share of the goal of 800 points, from 0 to 100
-- Start of a level: the stack lies in the well, five pieces lie on the rack, and the robot stands in the middle of the room. Nothing counts before the start button is pressed, but the clock runs
+- Start of a level: the stack lies in the well, five pieces lie on the rack, and the robot stands in the middle of the room. Nothing counts before the start button is pressed, which counts once its cap is in by 70 % of its travel, but the clock runs
 - The level is completed when: the score reaches 800
 - The level is lost when: all five pieces are locked with fewer points, or a piece is played out of turn
 - Time limit: 600 s, which we added
