@@ -143,6 +143,16 @@ def read_rows(path):
     lost = [name for name in FIELDS if rows and name not in rows[0] and name not in ("code", "start")]
     if lost:
         sys.exit(f"{path} has no column {few(lost)}. A spreadsheet may have saved it with semicolons. Save it with commas, or take the last version from git.")
+    seen = set()
+    for row in rows:
+        try:
+            place = (row["condition"], *key(row))
+        except ValueError:
+            sys.exit(f"{path} needs whole numbers for seed and trial, got {row['seed']!r} and {row['trial']!r}.")
+        if place in seen:
+            condition, seed, trial = place
+            sys.exit(f"{path} lists {condition}, seed {seed}, trial {trial} twice. Keep one row per trial.")
+        seen.add(place)
     return rows
 
 
