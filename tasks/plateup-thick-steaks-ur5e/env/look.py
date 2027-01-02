@@ -43,7 +43,7 @@ MATERIALS = {  # size of one picture in meters, its files, color over the pictur
 ROUGH = {"lips": 0.6, "gravy": 0.35, "glaze": 0.25, "blue glaze": 0.25, "light skin": 0.55, "tan skin": 0.55, "dark skin": 0.5, "steak raw": 0.5, "steak rare": 0.4, "steak medium": 0.5, "steak well done": 0.6, "steak burnt": 0.9}  # the others have a picture of it
 ROLES = ("rgb", "normal", "orm")
 LAMP_CD, BACK, EXPOSURE = "42000", "5500", "2.2"  # for the renderer Filament: candela of a lamp, the light thrown back, and the exposure in stops
-EAST, WEST, SOUTH, NORTH, HIGH = 1.57, -2.1, -2.3, 2.1, 2.3  # the inner sides of the walls and their height. The south side is open for the camera
+EAST, WEST, SOUTH, NORTH, HIGH = 1.57, -2.1, -2.3, 2.1, 2.3  # the inner sides of the walls and their height. The south wall has only its inner side, so the cameras of the videos look in through it
 LAMPS = [(EAST - 0.3, y, -1) for y in (-0.9, 0.0, 0.9)] + [(WEST + 0.3, y, 1) for y in (-0.8, 0.8)]  # x, y, and the side to which it shines
 LAMP_Z = 1.85
 GUESTS = (("red wool", "light skin", "brown hair", "long"), ("blue wool", "dark skin", "black hair", "short"),
@@ -507,6 +507,8 @@ def add_walls(root, world):
     wood.box((EAST - 0.006, middle, edge), (0.006, half, 0.012), 0.002, 1)
     wood.box((WEST + 0.006, middle, 0.05), (0.006, half, 0.05), 0.002, 1)
     wood.box(((EAST + WEST) / 2, NORTH - 0.006, 0.05), ((EAST - WEST) / 2, 0.006, 0.05), 0.002, 0)
+    for shape, high, y in ((plaster, HIGH, SOUTH), (wood, 0.1, SOUTH + 0.012)):
+        shape.face([(WEST - thick, y, 0), (WEST - thick, y, high), (EAST + thick, y, high), (EAST + thick, y, 0)])
     for shape, name in ((tiles, "look_tiles"), (plaster, "look_plaster"), (wood, "look_trim")):
         shape.into(root, world, name)
 

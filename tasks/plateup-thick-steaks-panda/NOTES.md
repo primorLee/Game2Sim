@@ -17,7 +17,16 @@ A Franka Panda on the wheeled base of the Stanford TidyBot. This folder is a cop
 | Lean of a dish in one serve | at most 0.7 degrees |
 | One wash | 26 to 30 s |
 
-@@SEEDS@@
+Seeds 5000 to 5015, which are for building only, code bd7d44a. Nothing was thrown, and no plan stopped:
+
+| Plan | Completed | Coins | Length | How it ended |
+|---|---|---|---|---|
+| Winning plan | 16 of 16 | 20 | 398 to 485 s | all guests served |
+| Losing plan | 0 of 16 | 0 | 283 to 342 s | patience after the first dish |
+| Losing plan, `delivery patience` off | 16 of 16 | 20 | 388 to 481 s | all guests served |
+| Shortcut: raw steaks | 0 of 16 | 0 | 497 s | patience for the first dish |
+| The order of the losing plan, both dishes of a table held back until they are done (`hold_back`) | 16 of 16 | 20 | 381 to 470 s | all guests served |
+| All steaks cooked to medium before any order is taken (`cook_ahead`) | 16 of 16 | 20 | 372 to 527 s | all guests served |
 
 ## Open
 

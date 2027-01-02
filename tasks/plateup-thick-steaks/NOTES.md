@@ -4,7 +4,7 @@
 
 - Rules as code with tests, and the three plans by the rules alone. That there are two hobs is kept by the scene, not by the rules.
 - Both plans serve a finished dish before they put the next steak on. With the other habit, hob first, the result is the same: win 64 of 64, lose 0 of 64, at three paces of the hands. By the rules alone only the orders differ between seeds, and that gives 9 different rounds.
-- The final trials on seeds 0 to 15, which were not used for building, code 1a5090d: all three checks pass, see the README. Code ce60352 had moved the robot and ended every trial in exactly the same way, before the recordings got contacts and the throws were repaired.
+- The final trials on seeds 0 to 15, which were not used for building: all three checks pass, see the README. They were played twice. After the first time the room got its fourth wall, because the camera of the robot looked past the end of the kitchen into the dark.
 - The timer and the speed of the hob measured in recordings of the original, see `RULES.md`.
 - The kitchen from plain boxes (`env/scene.py`), the detectors, and `env/trial.py`. Nothing is glued, and no position is written after the reset.
 - All four conditions in this kitchen, see the table below.
@@ -14,26 +14,29 @@
 - The guests were touched as one box each. Of the random rays that met it, about 30 % met nothing drawn within 3 cm, and 15 % nothing within 10 cm. Now they are touched as 32 pieces each, and at most 1.5 % of the rays find a gap over 3 cm.
 - `tools/picture.py` and `tools/video.py` draw from the recordings. When the two tables stand close together, as on seed 5001, the label of the far table covers a guest at the near one, even the whole face. By projection this happens to a face on 3 of the seeds 5000-5015 (5001, 5004, 5007) and on none of 0-15.
 
-Seeds 5000 to 5015, which are for building only, code ad2599c. With the finished look of the whole room, code 682be70, all 80 trials gave the same outcome, length, and coins again, and so did the first two of the other ways below:
+Seeds 5000 to 5015, which are for building only, code bd7d44a. Nothing was thrown, and no plan stopped:
 
-| Condition | Completed | Coins | Length | How it ended |
+| Plan | Completed | Coins | Length | How it ended |
 |---|---|---|---|---|
-| Winning plan | 16 of 16 | 20 | 366 to 457 s | all guests served |
-| Losing plan | 0 of 16 | 0 | 257 to 303 s | patience after the first dish |
-| Losing plan, `delivery patience` off | 16 of 16 | 20 | 361 to 452 s | all guests served |
+| Winning plan | 16 of 16 | 20 | 393 to 481 s | all guests served |
+| Losing plan | 0 of 16 | 0 | 281 to 339 s | patience after the first dish |
+| Losing plan, `delivery patience` off | 16 of 16 | 20 | 384 to 476 s | all guests served |
 | Shortcut: raw steaks | 0 of 16 | 0 | 497 s | patience for the first dish |
-| Shortcut, `right dish` off | 16 of 16 | 20 | 156 to 161 s | all guests served |
+| The order of the losing plan, both dishes of a table held back until they are done (`hold_back`) | 16 of 16 | 20 | 377 to 466 s | all guests served |
+| All steaks cooked to medium before any order is taken (`cook_ahead`) | 16 of 16 | 20 | 368 to 520 s | all guests served |
 
-Other ways, on the same seeds:
+Holding back and cooking ahead are allowed in the game, the second one if the steaks are parked on a counter, because a steak on a plate does not cook on there. So the losing plan loses because it also serves at once, as the winning plan does. Cooking ahead is not clearly faster than the winning plan.
+
+Before washing was part of the task (code ad2599c), two more ways were tried on the same seeds:
 
 | Way | Completed | Length | What it means |
 |---|---|---|---|
-| The cooking order of the losing plan, but both dishes of a table are held back until they are done | 16 of 16 | 375 to 464 s | Allowed in the game. The losing plan loses because it also serves at once, as the winning plan does |
-| All four steaks cooked to medium before any order is taken, parked in dishes, and cooked on where needed | 16 of 16 | 366 to 517 s | Allowed in the game if the steaks are parked on a counter, because a steak on a plate does not cook on there, and not clearly faster than the winning plan |
+| Raw steaks, `right dish` off | 16 of 16 | 156 to 161 s | The shortcut fails only because guests refuse a raw steak |
 | Raw steaks thrown at the tables, `right dish` off | 0 of 16 | 497 s | No throw was served, and 78 were reported. The script is clumsy and got stuck on 15 seeds, so this says little about a better throw |
-| Pushing a dish to a table | not played | | The counter and the tables do not touch |
 
-No dish or steak was dropped in the 80 trials of the first table. A scan of seeds 0 to 159 found no layout with a problem.
+Pushing a dish to a table was not played: the counter and the tables do not touch.
+
+A scan of seeds 0 to 159 found no layout with a problem.
 
 Tests of the detectors: two independent reviews, and 17 faults put in on purpose. Three of them were not caught, because they changed nothing that could happen in the tests: no check that a dish is upright (its height shows it too), a steak that counts as a support of its dish, and a table twice as large (nothing else stands at its height).
 
@@ -85,7 +88,7 @@ The gripper closes at 15 cm/s and presses twice as hard as the published model. 
 
 ## The factor for all times
 
-4. By the rules alone the winning plan needs at most 16 s for each handling and 30 s for each trip to complete all seeds. The robot needs up to 16 s and 17 s. In the trials the second dish of a table came 17 to 47 s after the first, and the table waits 92.4 s.
+4. By the rules alone the winning plan needs at most 16 s for each handling and 30 s for each trip to complete all seeds. The robot needs up to 16 s and 17 s. In the winning trials with the three robots the second dish of a table came 18 to 41 s after the first, and the table waits 92.4 s.
 
 ## Failed
 

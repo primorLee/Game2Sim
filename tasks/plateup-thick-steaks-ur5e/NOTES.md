@@ -17,7 +17,16 @@ A UR5e with a Robotiq 2F-85 gripper on the wheeled base of the Stanford TidyBot.
 | Lean of a dish in one serve | at most 2.4 degrees |
 | One wash | 31 to 35 s. The arm needs 1 s to come to rest after a motion |
 
-@@SEEDS@@
+Seeds 5000 to 5015, which are for building only, code bd7d44a. Nothing was thrown, and no plan stopped:
+
+| Plan | Completed | Coins | Length | How it ended |
+|---|---|---|---|---|
+| Winning plan | 16 of 16 | 20 | 438 to 527 s | all guests served |
+| Losing plan | 0 of 16 | 0 | 301 to 363 s | patience after the first dish |
+| Losing plan, `delivery patience` off | 16 of 16 | 20 | 417 to 522 s | all guests served |
+| Shortcut: raw steaks | 0 of 16 | 0 | 498 s | patience for the first dish |
+| The order of the losing plan, both dishes of a table held back until they are done (`hold_back`) | 16 of 16 | 20 | 418 to 506 s | all guests served |
+| All steaks cooked to medium before any order is taken (`cook_ahead`) | 16 of 16 | 20 | 408 to 576 s | all guests served |
 
 ## Open
 

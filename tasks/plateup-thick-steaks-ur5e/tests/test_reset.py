@@ -97,6 +97,22 @@ class Kitchen(unittest.TestCase):
                         gaps.append(other - far if other >= 0 else np.inf)
                 self.assertGreater(np.mean(np.array(gaps) < near), share, f"{kind}, {'touched' if front == TOUCHED else 'drawn'} first")
 
+    def test_the_room_has_walls_on_all_sides(self):
+        """Without one of them the camera of the robot looks past the end of the kitchen into the dark."""
+        import mujoco
+        import numpy as np
+        from env.level import make
+        from env.scene import build
+
+        model = build(make(3))
+        data, drawn = mujoco.MjData(model), np.array([0, 0, 1, 0, 0, 0], np.uint8)
+        data.qpos[0] = -50  # the robot is out of the way
+        mujoco.mj_forward(model, data)
+        for k in range(72):
+            turn, hit = math.pi * k / 36, np.array([-1], np.int32)
+            far = mujoco.mj_ray(model, data, np.array([0.0, 0.0, 2.0]), np.array([math.cos(turn), math.sin(turn), 0.0]), drawn, 1, -1, hit, None)
+            self.assertTrue(0 < far < 4, f"nothing is drawn at {5 * k} degrees")
+
     def test_nothing_happens_by_itself(self):
         for seed in (0, 1):
             world = self.world(seed)
