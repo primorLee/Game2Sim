@@ -1,0 +1,46 @@
+{
+  "id": "relay-panel-gen3",
+  "game": "Classic Minesweeper rules, original Relay Panel",
+  "part": "A physical no-guess endgame with a diagnostic chord",
+  "ability": "Reasoning from observations",
+  "robot": {
+    "base": "arm",
+    "hand": "gripper",
+    "robots": 1,
+    "model": "Kinova Gen3"
+  },
+  "simulator": "MuJoCo 3.3.7",
+  "trial": "env.trial:run",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "plans": {
+    "win": "update",
+    "lose": "singles",
+    "shortcut": "sweep"
+  },
+  "tested_rule": "press_limit",
+  "why_no_rule_off": "",
+  "prohibited_events": [],
+  "on_github": {
+    "python": "3.10",
+    "setup": [
+      "pip install -r env/requirements.txt"
+    ]
+  }
+}
