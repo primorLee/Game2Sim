@@ -6,10 +6,12 @@ from importlib.util import find_spec
 from pathlib import Path
 
 os.environ.setdefault("MUJOCO_GL", "egl")   # the camera renders off screen
-PANDA = Path(__file__).resolve().parent.parent / "downloads" / "mujoco_menagerie" / "franka_emika_panda" / "panda.xml"
+from env import robot as R  # noqa: E402
+
+ARM = Path(__file__).resolve().parent.parent / "downloads" / "mujoco_menagerie" / R.ARM_FILE[0] / R.ARM_FILE[1]
 
 
-@unittest.skipUnless(find_spec("mujoco") and find_spec("numpy") and PANDA.exists(), "needs mujoco, numpy, and python env/fetch_assets.py")
+@unittest.skipUnless(find_spec("mujoco") and find_spec("numpy") and ARM.exists(), "needs mujoco, numpy, and python env/fetch_assets.py")
 class ToolsOnly(unittest.TestCase):
     def test_one_order_by_tools_alone(self):
         from agent.tools import PLACES, TOOLS, Tools

@@ -1,7 +1,6 @@
-"""Downloads what the task needs and does not hold: the Franka Panda of MuJoCo Menagerie, and, with --look, textures.
+"""Downloads what the task needs and does not hold: the robot of env/robot.py from MuJoCo Menagerie.
 
-    python env/fetch_assets.py            the robot, needed for every trial (34 MB)
-    python env/fetch_assets.py --look     also the CC0 textures for the videos (about 10 MB)
+    python env/fetch_assets.py            the robot, needed for every trial. The textures need no download, env/textures.py makes them
 
 Files go into downloads/, which git ignores. Each file is checked against its SHA-256 in env/assets.json,
 so everybody plays with the same model. Needs Python 3.9 or later and nothing else.
@@ -32,14 +31,11 @@ def fetch(url, path, sha256):
 
 def main():
     manifest = json.loads((HERE / "assets.json").read_text(encoding="utf-8"))
-    base = f"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/{manifest['commit']}/{manifest['folder']}/"
-    where = TASK / "downloads" / "mujoco_menagerie" / manifest["folder"]
-    new = sum(fetch(base + name, where / name, sha) for name, sha in manifest["files"].items())
-    print(f"Franka Panda from MuJoCo Menagerie at {manifest['commit'][:10]}: {len(manifest['files'])} files, {new} downloaded")
-    if "--look" in sys.argv[1:]:
-        for name, (url, sha) in manifest.get("textures", {}).items():
-            fetch(url, TASK / "downloads" / "textures" / name, sha)
-        print(f"textures: {len(manifest.get('textures', {}))} files")
+    for folder, files in manifest["folders"].items():
+        base = f"https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/{manifest['commit']}/{folder}/"
+        where = TASK / "downloads" / "mujoco_menagerie" / folder
+        new = sum(fetch(base + name, where / name, sha) for name, sha in files.items())
+        print(f"{folder} from MuJoCo Menagerie at {manifest['commit'][:10]}: {len(files)} files, {new} downloaded")
 
 
 if __name__ == "__main__":

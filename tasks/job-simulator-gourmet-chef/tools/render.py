@@ -123,7 +123,7 @@ def main(src, dst, view="track", stills=()):
     src, dst = Path(src), Path(dst)
     rec = np.load(src)
     meta = json.loads(src.with_suffix(".json").read_text(encoding="utf-8"))
-    model = mujoco.MjModel.from_xml_string(W.build(L.plan(meta["seed"]), look=True))
+    model = W.model(L.plan(meta["seed"]), look=True)
     data = mujoco.MjData(model)
     main_r, pip_r = mujoco.Renderer(model, H_, W_), mujoco.Renderer(model, PIP[1], PIP[0])
     grid_r = mujoco.Renderer(model, GRIDDLE_VIEW[1], GRIDDLE_VIEW[0])
