@@ -1,0 +1,15 @@
+{
+  "id": "sons-of-the-forest-log-shelter",
+  "game": "Sons of the Forest",
+  "part": "Fell two notched pine saplings, haul five timber logs into a 5-bay log-cabin shelter wall frame, and latch the defensive gate crossbar while avoiding a patrolling forest raider",
+  "ability": "Awareness of others",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115],
+  "plans": {"win": "win", "lose": "lose", "shortcut": "shortcut"},
+  "tested_rule": "raider_patrol_enforcement",
+  "why_no_rule_off": "",
+  "prohibited_events": ["gate_left_unlatched", "log_thrown", "log_shoved_on_floor"],
+  "on_github": {"python": "3.12", "setup": ["pip install --no-cache-dir -r env/requirements.txt"]}
+}
