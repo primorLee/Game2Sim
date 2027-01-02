@@ -7,7 +7,8 @@
 For your own pull request there is the self-check of the Skill, a list of seven items for your AI. This script looks whether its table is filled in, and does not repeat it.
 
 On GitHub, a person looks at what has the label "needs review", and at the answers of authors who say that the script is wrong. The label "incomplete" means that parts are missing. Once its author has added
-them, the next round changes the label by itself. Drafts are left alone. So are proposals that we have claimed, proposals with an open pull
+them, the next round changes the label by itself. One of us puts "revise" on what has to change, again with every new request, and the script takes it off
+when nothing is missing and the author has changed something since. Drafts are left alone. So are proposals that we have claimed, proposals with an open pull
 request, because then the pull request counts, and everything that came in before the newest rules, until its author changes it. If the script
 is wrong about one of them, put the label "checked by hand" on it.
 
@@ -35,7 +36,7 @@ ROBOTS, LOOK, RENDERER, QUESTIONS, LEVEL, CHECK = (PAGE + "skills/game2sim/refer
     "robot.md#three-robots", "scene.md#the-look", "scene.md#the-renderer", "review.md#the-ten-questions", "review.md#list-the-level", "self-check.md"))
 LEAST = {"robots": 3, "seeds": 16, "pictures": 4, "kinds": 3, "close": 40}
 SINCE = "2027-01-02T13:26:00Z"  # when the newest rules came in. An answer of ours from before that spoke of older ones
-READY, OPEN, HAND = "needs review", "incomplete", "checked by hand"
+READY, OPEN, HAND, REVISE = "needs review", "incomplete", "checked by hand", "revise"
 LABELS = {
     READY: ("0E8A16", "Nothing on the list is missing. It waits for a person"),
     OPEN: ("E99695", "Parts are missing, see the automatic comment"),
@@ -385,7 +386,8 @@ def pages(what, fields, size):
     """Everything that is open, with the words of everybody under it."""
     found, after = [], None
     query = wrap(f"{what}(states: OPEN, first: {size}, after: $a) {{ pageInfo {{ hasNextPage endCursor }} nodes {{ number title body createdAt lastEditedAt {WHO} labels(first: 20) {{ nodes {{ name }} }} "
-                 f"comments(last: 100) {{ nodes {{ databaseId body createdAt authorAssociation {WHO} }} }} {fields} }} }}", ", $a: String")
+                 f"comments(last: 100) {{ nodes {{ databaseId body createdAt authorAssociation {WHO} }} }} "
+                 f"marks: timelineItems(last: 40, itemTypes: [LABELED_EVENT]) {{ nodes {{ ... on LabeledEvent {{ createdAt label {{ name }} }} }} }} {fields} }} }}", ", $a: String")
     while True:
         page = ask(query, a=after)[what]
         found += page["nodes"]
@@ -434,7 +436,7 @@ def load():
 
 
 def times(x, is_pull):
-    """Whether it waits for its author, and whether we have told its author the newest rules after the last change."""
+    """Whether it waits for its author, whether its author has changed it since our last word, and whether we have told its author the newest rules after the last change."""
     last = lambda times: max((t for t in times if t), default="")
     commit = (((x.get("commits") or {}).get("nodes") or [{}])[0] or {}).get("commit") or {}
     suites = (commit.get("checkSuites") or {}).get("nodes") or [{}]
@@ -442,8 +444,12 @@ def times(x, is_pull):
     said = [c["at"] for c in x["comments"] if c["by"] == x["by"]]
     ours = last(c["at"] for c in x["comments"] if c["ours"] and c["by"] != x["by"])
     rules = last(c["at"] for c in x["comments"] if c["ours"] and c["by"] != x["by"] and re.search(r"(?i)self-check|what-a-task-needs|CONTRIBUTING", c["body"]))  # a welcome tells nobody the rules
-    changed = last([x["createdAt"], x.get("lastEditedAt"), commit.get("committedDate"), suites[0].get("createdAt"), *moves, *([] if is_pull else said)])
-    return {"waits": "revise" in x["labels"] and ours > last([changed, *said]), "told": rules > SINCE and rules > changed}
+    pushed = suites[0].get("createdAt") or commit.get("committedDate")  # the clock of GitHub, if it knows the commit, and not that of the author's computer
+    edited = last([x["createdAt"], x.get("lastEditedAt"), pushed, *moves])
+    changed = edited if is_pull else last([edited, *said])
+    shows = [] if is_pull else [c["at"] for c in x["comments"] if c["by"] == x["by"] and links(re.sub(r"(?m)^[ \t]*>.*$", "", tidy(c["body"])))]  # "I am working on it" is no work done yet
+    asked = last([ours, *(mark["createdAt"] for mark in (x.get("marks") or {}).get("nodes") or [] if mark["label"]["name"] == REVISE)])  # the label alone is a word of ours too
+    return {"waits": REVISE in x["labels"] and asked > last([changed, *said]), "done": last([edited, *shows]) > asked, "told": rules > SINCE and rules > changed}
 
 
 def form(name):
@@ -476,7 +482,8 @@ def plan(x, kind):
     left_alone = x["isDraft"] if kind == "pull" else bool(x["pulls"]) or bool({"claimed", "accepted", "deferred", "in-review"} & set(x["labels"]))
     miss, at, steps = [] if HAND in x["labels"] else x["miss"], f"issues/{x['number']}", []
     state = None if left_alone else OPEN if miss else None if x.get("waits") else READY
-    steps += [("DELETE", f"{at}/labels/{urllib.parse.quote(label, safe='')}", None) for label in (OPEN, READY) if label != state and label in x["labels"]]
+    off = [label for label in (OPEN, READY) if label != state] + [REVISE] * (state == READY and bool(x.get("done")))
+    steps += [("DELETE", f"{at}/labels/{urllib.parse.quote(label, safe='')}", None) for label in off if label in x["labels"]]
     if state and state not in x["labels"]:
         steps.append(("POST", f"{at}/labels", {"labels": [state]}))
     if left_alone:
