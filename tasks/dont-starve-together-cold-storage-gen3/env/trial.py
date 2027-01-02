@@ -92,6 +92,10 @@ class Episode:
     def end(self, status, **info):
         self.status = status
         self.note(status, **info)
+        # A periodic capture may have run on this very tick before scoring.
+        # Replace it with the settled terminal state, keeping one row per tick.
+        if self.record and self.frames and self.frames[-1][0] == self.world.n:
+            self.frames.pop()
         self.capture()
         raise Finished
 
