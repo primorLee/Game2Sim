@@ -60,7 +60,7 @@ All six items share a `40 mm` base collision height (`hz = 0.020 m`) plus a narr
 
 - **Start:** vaulted timber cargo hatch starts closed at `0.0°` over the empty `6x2` hold; six catch items sit shuffled along the south dock table; each seed mirrors X/Y (`flip_x`, `flip_y`) and jitters dock items, slot centers, latch position, and robot start pose.
 - **Score:** source score is `0..8` (`+1` `hatch_opened`, `+1` per unique item packed inside the hold, `+1` for valid `hatch_latched`). Benchmark score is `100.0 * score / 8.0`, rounded to 2 decimals. 8 sub-goals per winning trial; 4 non-grasp/place action kinds (`drive`, `open_hatch`, `close_hatch`, `press_latch`).
-- **End:** pressing the brass hatch latch ends the trial as `hatch_latched` (`completed=True`, if hatch `<= 12°`, all 6 items packed flat, or relevant rules disabled), `hatch_left_open` (`completed=False`), `incomplete_cargo_latched` (prohibited, `completed=False`), or `cargo_stacked_over_rim` (`completed=False`). Reaching `185.0 s` ends the trial as `time_limit_expired` (`timed_out=True`).
+- **End:** pressing the brass hatch latch ends the trial as `hatch_latched` (`completed=True`, if hatch `<= 12°`, all 6 items packed flat, or relevant rules disabled), `hatch_left_open` (`completed=False`), `incomplete_cargo_latched` (prohibited, `completed=False`), or `cargo_stacked_over_rim` (`completed=False`). Reaching `200.0 s` ends the trial as `time_limit_expired` (`timed_out=True`).
 
 | Plan | Behavior | Outcome | Prohibited |
 |---|---|---|---|
@@ -70,4 +70,4 @@ All six items share a `40 mm` base collision height (`hz = 0.020 m`) plus a narr
 
 ## Not found, or sources disagree
 
-DREDGE defines grid inventory dimensions (`5x3` starter cargo, upgraded later) and item shapes, but not physical dimensions in meters, hatch hinge damping, spring latch forces, or loading time limits. Grid dimensions (`6x2`), `cell_m = 0.15 m`, `hatch_open_deg = 70.0°`, `hatch_closed_deg = 12.0°`, `flat_z_tol_m = 0.018 m`, `latch_press_m = 0.012 m`, and `settle_s = 0.20 s` are own choices; `time_limit = 185.0 s` is measured from dev seeds `16-23`. No live comparison was run against the commercial game.
+DREDGE defines grid inventory dimensions (`5x3` starter cargo, upgraded later) and item shapes, but not physical dimensions in meters, hatch hinge damping, spring latch forces, or loading time limits. Grid dimensions (`6x2`), `cell_m = 0.15 m`, `hatch_open_deg = 70.0°`, `hatch_closed_deg = 12.0°`, `flat_z_tol_m = 0.018 m`, `latch_press_m = 0.012 m`, and `settle_s = 0.20 s` are own choices; `time_limit = 200.0 s` is measured from dev seeds `16-23`. No live comparison was run against the commercial game.

@@ -1,0 +1,48 @@
+{
+  "id": "dredge-cargo-hold-google-robot",
+  "game": "DREDGE",
+  "part": "Pack six oddly shaped catch items flat into a 6x2 trawler cargo hold and latch the hatch",
+  "ability": "Thinking ahead",
+  "robot": {
+    "base": "wheeled",
+    "hand": "gripper",
+    "robots": 1
+  },
+  "simulator": "MuJoCo 4.2.0",
+  "trial": "env.trial:run",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "plans": {
+    "win": "pack_large_first",
+    "lose": "pack_small_first",
+    "shortcut": "latch_empty_hold"
+  },
+  "tested_rule": "single_layer_hold",
+  "why_no_rule_off": "",
+  "prohibited_events": [
+    "incomplete_cargo_latched"
+  ],
+  "on_github": {
+    "python": "3.12",
+    "setup": [
+      "pip install -r env/requirements.txt",
+      "python env/get_robot.py"
+    ]
+  }
+}
