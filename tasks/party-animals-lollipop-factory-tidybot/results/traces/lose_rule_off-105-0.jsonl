@@ -1,0 +1,39 @@
+{"t": 3.24, "event": "drive_arrived", "score": 0.0, "destination": "trapdoor_lever"}
+{"t": 4.86, "event": "trapdoor_lever_pulled", "score": 0.0, "angle_rad": 1.039}
+{"t": 4.86, "event": "trapdoor_opened", "score": 0.0, "reason": "Team trapdoor lever swung past 45 deg; double floor hatch opened."}
+{"t": 12.17, "event": "drive_arrived", "score": 0.0, "destination": "pickup_lollipop_0"}
+{"t": 13.43, "event": "candy_picked_up", "score": 0.0, "candy": "lollipop_0", "kind": "lollipop"}
+{"t": 23.01, "event": "drive_arrived", "score": 0.0, "destination": "chute_slot_2"}
+{"t": 24.07, "event": "candy_dropped", "score": 0.0, "candy": "lollipop_0"}
+{"t": 24.2, "event": "candy_picked_up", "score": 0.0, "candy": "lollipop_0", "kind": "lollipop"}
+{"t": 24.4, "event": "candy_dropped", "score": 0.0, "candy": "lollipop_0"}
+{"t": 25.21, "event": "candy_delivered", "score": 3.0, "candy": "lollipop_0", "kind": "lollipop", "points": 3.0, "via_open_chute": true}
+{"t": 31.77, "event": "drive_arrived", "score": 3.0, "destination": "pickup_candy_2"}
+{"t": 33.06, "event": "candy_picked_up", "score": 3.0, "candy": "candy_2", "kind": "wrapped"}
+{"t": 42.99, "event": "drive_arrived", "score": 3.0, "destination": "chute_slot_0"}
+{"t": 44.05, "event": "candy_dropped", "score": 3.0, "candy": "candy_2"}
+{"t": 44.19, "event": "candy_picked_up", "score": 3.0, "candy": "candy_2", "kind": "wrapped"}
+{"t": 44.39, "event": "candy_dropped", "score": 3.0, "candy": "candy_2"}
+{"t": 44.55, "event": "candy_picked_up", "score": 3.0, "candy": "candy_2", "kind": "wrapped"}
+{"t": 44.67, "event": "candy_dropped", "score": 3.0, "candy": "candy_2"}
+{"t": 45.1, "event": "candy_delivered", "score": 4.0, "candy": "candy_2", "kind": "wrapped", "points": 1.0, "via_open_chute": true}
+{"t": 51.22, "event": "drive_arrived", "score": 4.0, "destination": "pickup_candy_0"}
+{"t": 52.48, "event": "candy_picked_up", "score": 4.0, "candy": "candy_0", "kind": "wrapped"}
+{"t": 62.05, "event": "drive_arrived", "score": 4.0, "destination": "chute_slot_1"}
+{"t": 63.78, "event": "candy_dropped", "score": 4.0, "candy": "candy_0"}
+{"t": 64.21, "event": "candy_delivered", "score": 5.0, "candy": "candy_0", "kind": "wrapped", "points": 1.0, "via_open_chute": true}
+{"t": 70.31, "event": "drive_arrived", "score": 5.0, "destination": "pickup_candy_1"}
+{"t": 71.57, "event": "candy_picked_up", "score": 5.0, "candy": "candy_1", "kind": "wrapped"}
+{"t": 81.15, "event": "drive_arrived", "score": 5.0, "destination": "chute_slot_3"}
+{"t": 82.22, "event": "candy_dropped", "score": 5.0, "candy": "candy_1"}
+{"t": 82.36, "event": "candy_picked_up", "score": 5.0, "candy": "candy_1", "kind": "wrapped"}
+{"t": 82.56, "event": "candy_dropped", "score": 5.0, "candy": "candy_1"}
+{"t": 82.74, "event": "candy_picked_up", "score": 5.0, "candy": "candy_1", "kind": "wrapped"}
+{"t": 82.83, "event": "candy_dropped", "score": 5.0, "candy": "candy_1"}
+{"t": 83.29, "event": "candy_delivered", "score": 6.0, "candy": "candy_1", "kind": "wrapped", "points": 1.0, "via_open_chute": true}
+{"t": 89.41, "event": "drive_arrived", "score": 6.0, "destination": "pickup_candy_3"}
+{"t": 90.67, "event": "candy_picked_up", "score": 6.0, "candy": "candy_3", "kind": "wrapped"}
+{"t": 100.19, "event": "drive_arrived", "score": 6.0, "destination": "chute_slot_4"}
+{"t": 101.91, "event": "candy_dropped", "score": 6.0, "candy": "candy_3"}
+{"t": 102.34, "event": "candy_delivered", "score": 7.0, "candy": "candy_3", "kind": "wrapped", "points": 1.0, "via_open_chute": true}
+{"t": 102.34, "event": "target_score_reached", "score": 7.0, "candies_delivered": 5, "reason": "Delivered Giant Lollipop + 4 wrapped candies (7/7 pts) to Blue Team trapdoor chute."}
