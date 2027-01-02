@@ -73,13 +73,17 @@ AL_JNAMES = [n.replace("a", "j") for n in AL_ANAMES]
 Q_HOME = np.array([2.6131, -2.0574, 1.7291, -1.2426, -1.5706, 1.0419], dtype=float)
 Q_CARRY = np.array([2.6782, -1.9962, 2.0343, -1.6089, -1.5706, 1.1070], dtype=float)
 
-# Measured Allegro postures (204 mm open aperture, 8.6 mm closed pinch; 0 welds)
+# Measured Allegro postures (204 mm open aperture; symmetric tripod ff+mf+th pinch for zero-roll timber lift; 0 welds)
 Q_AL_OPEN = np.array(
     [0.0, 0.05, 0.05, 0.05,  0.0, 0.05, 0.05, 0.05,  0.0, 0.05, 0.05, 0.05,  1.25, 0.05, 0.05, 0.05],
     dtype=float,
 )
 Q_AL_CLOSE = np.array(
-    [0.0, 1.55, 1.40, 1.35,  0.0, 1.55, 1.40, 1.35,  0.0, 1.55, 1.40, 1.35,  1.38, 0.25, 1.10, 0.80],
+    [0.0, 1.15, 1.65, 1.60,  0.0, 1.15, 1.65, 1.60,  0.0, 0.10, 0.10, 0.10,  1.40, 0.56, 1.64, 1.72],
+    dtype=float,
+)
+Q_AL_RELEASE = np.array(
+    [0.0, 0.15, 0.10, 0.05,  0.0, 0.15, 0.10, 0.05,  0.0, 0.05, 0.05, 0.05,  0.65, 0.00, -0.10, -0.05],
     dtype=float,
 )
 
@@ -913,19 +917,19 @@ class LogShelterEnv:
 
         q_pre = self.solve_ik(handle_p + np.array([0.0, 0.0, 0.16]), R_grasp, Q_HOME, Q_HOME, steps=80)
         self.move_arm_smooth(q_pre, Q_AL_OPEN, 0.28)
-        tgt_grasp = handle_p + np.array([0.0, 0.0, 0.014])
+        tgt_grasp = handle_p + np.array([0.0, 0.0, 0.024])
         q_grasp = self.solve_ik(tgt_grasp, R_grasp, q_pre, Q_HOME, steps=90)
-        self.move_arm_smooth(q_grasp, Q_AL_OPEN, 0.32)
+        self.move_arm_smooth(q_grasp, Q_AL_OPEN, 0.30)
         t_settle = self.game.seconds
-        while not self.game.over and (self.game.seconds - t_settle) < 0.42:
-            if float(np.linalg.norm(self.data.site_xpos[self.grip_sid] - tgt_grasp)) < 0.015:
+        while not self.game.over and (self.game.seconds - t_settle) < 0.50:
+            if float(np.linalg.norm(self.data.site_xpos[self.grip_sid] - tgt_grasp)) < 0.012:
                 break
             self.step_control((0.0, 0.0, 0.0), q_grasp, Q_AL_OPEN)
 
-        self.move_arm_smooth(q_grasp, Q_AL_CLOSE, 0.34)
+        self.move_arm_smooth(q_grasp, Q_AL_CLOSE, 0.38)
         q_lift = self.solve_ik(handle_p + np.array([0.0, 0.0, 0.24]), R_grasp, q_grasp, Q_CARRY, steps=80)
-        self.move_arm_smooth(q_lift, Q_AL_CLOSE, 0.32)
-        self.move_arm_smooth(Q_CARRY, Q_AL_CLOSE, 0.32)
+        self.move_arm_smooth(q_lift, Q_AL_CLOSE, 0.38)
+        self.move_arm_smooth(Q_CARRY, Q_AL_CLOSE, 0.38)
 
         # Back 0.26 m cleanly clear of neighboring timber logs before turning
         if self.held_log == log_name and not self.game.over:
@@ -980,15 +984,16 @@ class LogShelterEnv:
 
         self.set_action_label(f"seat:{log_name}->{bname}", speed_hint=1)
         bx, by = float(bay["pos"][0]), float(bay["pos"][1])
-        R_drop = _hand_down_mat(face_yaw)
+        # Align held log cleanly East-West (0 or pi) before lowering so its corners clear the bay backstop and cheeks
+        lyaw = self.log_yaw(log_name)
+        yaw_err = _wrap_angle(lyaw)
+        if abs(yaw_err) > math.pi / 2.0:
+            yaw_err = _wrap_angle(lyaw - math.pi)
+        R_drop = _hand_down_mat(face_yaw - float(np.clip(yaw_err, -0.45, 0.45)))
 
         p_cur = self.data.site_xpos[self.grip_sid].copy()
-        # Shift target slightly so the held log's body center lands dead-center on (bx, by)
-        log_xy = self.log_pos(log_name)[:2]
-        off_xy = np.clip(p_cur[:2] - log_xy, -0.07, 0.07)
-        tx, ty = bx + float(off_xy[0]), by + float(off_xy[1])
-        p_above = np.array([tx, ty, max(0.56, float(p_cur[2]) - 0.02)], dtype=float)
-        p_place = np.array([tx, ty, 0.342], dtype=float)
+        p_above = np.array([bx, by - 0.010, max(0.58, float(p_cur[2]) - 0.02)], dtype=float)
+        p_place = np.array([bx, by - 0.010, 0.314], dtype=float)
 
         q_cur = self._arm_q_cmd.copy()
         for frac in (0.5, 1.0):
@@ -1002,17 +1007,17 @@ class LogShelterEnv:
                 break
             pt = p_above + frac * (p_place - p_above)
             q_cur = self.solve_ik(pt, R_drop, q_cur, Q_HOME, steps=50)
-            self.move_arm_smooth(q_cur, Q_AL_CLOSE, 0.22)
+            self.move_arm_smooth(q_cur, Q_AL_CLOSE, 0.20)
         t_settle = self.game.seconds
-        while not self.game.over and (self.game.seconds - t_settle) < 0.35:
-            if float(np.linalg.norm(self.data.site_xpos[self.grip_sid] - p_place)) < 0.025:
+        while not self.game.over and (self.game.seconds - t_settle) < 0.45:
+            if float(np.linalg.norm(self.data.site_xpos[self.grip_sid] - p_place)) < 0.016:
                 break
             self.step_control((0.0, 0.0, 0.0), q_cur, Q_AL_CLOSE)
 
-        # Open 4 Allegro fingers cleanly so gravity settles the timber log onto the cabin bay sill
-        self.move_arm_smooth(q_cur, Q_AL_OPEN, 0.22)
+        # Open Allegro fingers fully in place and keep thumb retracted during vertical lift so the bail never snags
+        self.move_arm_smooth(q_cur, Q_AL_RELEASE, 0.22)
         q_ret = self.solve_ik(p_above, R_drop, q_cur, Q_HOME, steps=50)
-        self.move_arm_smooth(q_ret, Q_AL_OPEN, 0.20)
+        self.move_arm_smooth(q_ret, Q_AL_RELEASE, 0.22)
         self.move_arm_smooth(Q_HOME, Q_AL_OPEN, 0.18)
 
         t0 = self.game.seconds
