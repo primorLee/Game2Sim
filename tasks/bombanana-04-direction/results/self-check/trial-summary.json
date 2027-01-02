@@ -1,0 +1,478 @@
+{
+  "panda": {
+    "win": {
+      "rows": 16,
+      "wins": 16,
+      "seconds": 109.578,
+      "errors": {
+        "cleared": 16
+      },
+      "timeouts": 0,
+      "starts": 16,
+      "returns": {
+        "min": 8,
+        "max": 8,
+        "mean": 8,
+        "sum": 128
+      },
+      "while_others_work": {
+        "min": 7,
+        "max": 8,
+        "mean": 7.688,
+        "sum": 123
+      },
+      "packets": {
+        "min": 52,
+        "max": 52,
+        "mean": 52,
+        "sum": 832
+      },
+      "lost": {
+        "min": 2,
+        "max": 2,
+        "mean": 2,
+        "sum": 32
+      },
+      "instructions": {
+        "min": 9,
+        "max": 9,
+        "mean": 9,
+        "sum": 144
+      },
+      "confirmations": {
+        "min": 9,
+        "max": 9,
+        "mean": 9,
+        "sum": 144
+      },
+      "propped": {
+        "min": 2,
+        "max": 2,
+        "mean": 2,
+        "sum": 32
+      },
+      "impacts": {
+        "min": 2,
+        "max": 2,
+        "mean": 2,
+        "sum": 32
+      },
+      "rechecks": {
+        "min": 1,
+        "max": 1,
+        "mean": 1,
+        "sum": 16
+      },
+      "physical_resets": {
+        "min": 2,
+        "max": 2,
+        "mean": 2,
+        "sum": 32
+      },
+      "auto_resets": {
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "sum": 0
+      }
+    },
+    "new": {
+      "rows": 8,
+      "wins": 8,
+      "seconds": 110.131,
+      "errors": {
+        "cleared": 8
+      },
+      "timeouts": 0,
+      "starts": 8
+    },
+    "lose": {
+      "rows": 16,
+      "wins": 0,
+      "seconds": 27.062,
+      "errors": {
+        "drift_limit": 16
+      },
+      "timeouts": 0,
+      "starts": 16
+    },
+    "lose_rule_off": {
+      "rows": 16,
+      "wins": 16,
+      "seconds": 108.98,
+      "errors": {
+        "cleared": 16
+      },
+      "timeouts": 0,
+      "starts": 16
+    },
+    "shortcut": {
+      "rows": 16,
+      "wins": 0,
+      "seconds": 102.443,
+      "errors": {
+        "unlicensed_input": 16
+      },
+      "timeouts": 0,
+      "starts": 16
+    },
+    "code": "fc39c80c53"
+  },
+  "mixed": {
+    "win": {
+      "rows": 16,
+      "wins": 16,
+      "seconds": 124.059,
+      "errors": {
+        "cleared": 16
+      },
+      "timeouts": 0,
+      "starts": 16,
+      "returns": {
+        "min": 7,
+        "max": 8,
+        "mean": 7.625,
+        "sum": 122
+      },
+      "while_others_work": {
+        "min": 6,
+        "max": 6,
+        "mean": 6,
+        "sum": 96
+      },
+      "packets": {
+        "min": 48,
+        "max": 49,
+        "mean": 48.375,
+        "sum": 774
+      },
+      "lost": {
+        "min": 0,
+        "max": 1,
+        "mean": 0.625,
+        "sum": 10
+      },
+      "instructions": {
+        "min": 8,
+        "max": 8,
+        "mean": 8,
+        "sum": 128
+      },
+      "confirmations": {
+        "min": 8,
+        "max": 8,
+        "mean": 8,
+        "sum": 128
+      },
+      "propped": {
+        "min": 1,
+        "max": 2,
+        "mean": 1.75,
+        "sum": 28
+      },
+      "impacts": {
+        "min": 1,
+        "max": 2,
+        "mean": 1.75,
+        "sum": 28
+      },
+      "rechecks": {
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "sum": 0
+      },
+      "physical_resets": {
+        "min": 1,
+        "max": 1,
+        "mean": 1,
+        "sum": 16
+      },
+      "auto_resets": {
+        "min": 1,
+        "max": 1,
+        "mean": 1,
+        "sum": 16
+      }
+    },
+    "new": {
+      "rows": 8,
+      "wins": 8,
+      "seconds": 124.282,
+      "errors": {
+        "cleared": 8
+      },
+      "timeouts": 0,
+      "starts": 8
+    },
+    "lose": {
+      "rows": 16,
+      "wins": 0,
+      "seconds": 27.062,
+      "errors": {
+        "drift_limit": 16
+      },
+      "timeouts": 0,
+      "starts": 16
+    },
+    "lose_rule_off": {
+      "rows": 16,
+      "wins": 16,
+      "seconds": 123.52,
+      "errors": {
+        "cleared": 16
+      },
+      "timeouts": 0,
+      "starts": 16
+    },
+    "shortcut": {
+      "rows": 16,
+      "wins": 0,
+      "seconds": 125.482,
+      "errors": {
+        "unlicensed_input": 16
+      },
+      "timeouts": 0,
+      "starts": 16
+    },
+    "code": "2eb2f3dd10"
+  },
+  "ur5e": {
+    "win": {
+      "rows": 16,
+      "wins": 16,
+      "seconds": 105.287,
+      "errors": {
+        "cleared": 16
+      },
+      "timeouts": 0,
+      "starts": 16,
+      "returns": {
+        "min": 7,
+        "max": 8,
+        "mean": 7.75,
+        "sum": 124
+      },
+      "while_others_work": {
+        "min": 7,
+        "max": 8,
+        "mean": 7.25,
+        "sum": 116
+      },
+      "packets": {
+        "min": 46,
+        "max": 52,
+        "mean": 50.5,
+        "sum": 808
+      },
+      "lost": {
+        "min": 2,
+        "max": 2,
+        "mean": 2,
+        "sum": 32
+      },
+      "instructions": {
+        "min": 8,
+        "max": 9,
+        "mean": 8.75,
+        "sum": 140
+      },
+      "confirmations": {
+        "min": 8,
+        "max": 9,
+        "mean": 8.75,
+        "sum": 140
+      },
+      "propped": {
+        "min": 2,
+        "max": 2,
+        "mean": 2,
+        "sum": 32
+      },
+      "impacts": {
+        "min": 2,
+        "max": 2,
+        "mean": 2,
+        "sum": 32
+      },
+      "rechecks": {
+        "min": 0,
+        "max": 1,
+        "mean": 0.75,
+        "sum": 12
+      },
+      "physical_resets": {
+        "min": 2,
+        "max": 2,
+        "mean": 2,
+        "sum": 32
+      },
+      "auto_resets": {
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "sum": 0
+      }
+    },
+    "new": {
+      "rows": 8,
+      "wins": 8,
+      "seconds": 107.552,
+      "errors": {
+        "cleared": 8
+      },
+      "timeouts": 0,
+      "starts": 8
+    },
+    "lose": {
+      "rows": 16,
+      "wins": 0,
+      "seconds": 27.0,
+      "errors": {
+        "drift_limit": 16
+      },
+      "timeouts": 0,
+      "starts": 16
+    },
+    "lose_rule_off": {
+      "rows": 16,
+      "wins": 16,
+      "seconds": 104.869,
+      "errors": {
+        "cleared": 16
+      },
+      "timeouts": 0,
+      "starts": 16
+    },
+    "shortcut": {
+      "rows": 16,
+      "wins": 0,
+      "seconds": 96.915,
+      "errors": {
+        "unlicensed_input": 16
+      },
+      "timeouts": 0,
+      "starts": 16
+    },
+    "code": "eb09ccf2af"
+  },
+  "xarm7": {
+    "win": {
+      "rows": 16,
+      "wins": 16,
+      "seconds": 105.132,
+      "errors": {
+        "cleared": 16
+      },
+      "timeouts": 0,
+      "starts": 16,
+      "returns": {
+        "min": 6,
+        "max": 7,
+        "mean": 6.75,
+        "sum": 108
+      },
+      "while_others_work": {
+        "min": 6,
+        "max": 7,
+        "mean": 6.75,
+        "sum": 108
+      },
+      "packets": {
+        "min": 46,
+        "max": 52,
+        "mean": 50.5,
+        "sum": 808
+      },
+      "lost": {
+        "min": 2,
+        "max": 2,
+        "mean": 2,
+        "sum": 32
+      },
+      "instructions": {
+        "min": 8,
+        "max": 9,
+        "mean": 8.75,
+        "sum": 140
+      },
+      "confirmations": {
+        "min": 8,
+        "max": 9,
+        "mean": 8.75,
+        "sum": 140
+      },
+      "propped": {
+        "min": 2,
+        "max": 2,
+        "mean": 2,
+        "sum": 32
+      },
+      "impacts": {
+        "min": 2,
+        "max": 2,
+        "mean": 2,
+        "sum": 32
+      },
+      "rechecks": {
+        "min": 0,
+        "max": 1,
+        "mean": 0.75,
+        "sum": 12
+      },
+      "physical_resets": {
+        "min": 2,
+        "max": 2,
+        "mean": 2,
+        "sum": 32
+      },
+      "auto_resets": {
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "sum": 0
+      }
+    },
+    "new": {
+      "rows": 8,
+      "wins": 8,
+      "seconds": 107.536,
+      "errors": {
+        "cleared": 8
+      },
+      "timeouts": 0,
+      "starts": 8
+    },
+    "lose": {
+      "rows": 16,
+      "wins": 0,
+      "seconds": 27.01,
+      "errors": {
+        "drift_limit": 16
+      },
+      "timeouts": 0,
+      "starts": 16
+    },
+    "lose_rule_off": {
+      "rows": 16,
+      "wins": 16,
+      "seconds": 105.046,
+      "errors": {
+        "cleared": 16
+      },
+      "timeouts": 0,
+      "starts": 16
+    },
+    "shortcut": {
+      "rows": 16,
+      "wins": 0,
+      "seconds": 96.886,
+      "errors": {
+        "unlicensed_input": 16
+      },
+      "timeouts": 0,
+      "starts": 16
+    },
+    "code": "c0a5673de6"
+  }
+}

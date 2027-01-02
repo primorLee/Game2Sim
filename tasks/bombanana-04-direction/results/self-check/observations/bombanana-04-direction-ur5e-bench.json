@@ -1,0 +1,40 @@
+{
+  "arm": "ur5e",
+  "fixture_targets": 30,
+  "minimum_target_limit_margin_rad": 0.892712,
+  "closed_tip_bbox_mm": [
+    16.4,
+    22.0,
+    18.5
+  ],
+  "endpoints_low_m": [
+    -0.202,
+    -0.054,
+    0.078
+  ],
+  "endpoints_high_m": [
+    0.201,
+    0.106,
+    0.0915
+  ],
+  "arm_dofs": 6,
+  "model_dofs": 48,
+  "actuators": 24,
+  "cover_action_s": 1.86,
+  "open_s": 1.68,
+  "serviceable_ball_mass_kg": 0.072,
+  "press_samples": [
+    [
+      "left",
+      1.66
+    ],
+    [
+      "left",
+      1.66
+    ],
+    [
+      "right",
+      1.66
+    ]
+  ]
+}

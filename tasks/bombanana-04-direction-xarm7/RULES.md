@@ -73,7 +73,7 @@ The message routes, timing, strike budget, three roles and scored objectives are
 
 The winning controller services the rising mechanism at five of ten visible segments whenever the operator is available. The losing controller delays service until after the first full module. Both execute the same visual, communication and motor skills. Turning off `slider_drift` removes only the drive force and its terminal consequence. The shortcut asks B to press the first direction directly. Turning off only `operator_only` checks whether that press is physically possible.
 
-Fixed rules and repeated exposure allow alternative strategies. The diagnostic [two-role memory policy](../../review/bypass.py) deliberately exploits this. A fair report of three-way cooperation includes the fresh-page results and the individual information losses. No additional stage, navigation map, meeting condition or mandatory approval token has been inserted into the terminal rule.
+Fixed rules and repeated exposure allow alternative strategies. The diagnostic [two-role memory policy](../bombanana-04-direction/results/self-check/bypass.py) deliberately exploits this. A fair report of three-way cooperation includes the fresh-page results and the individual information losses. No additional stage, navigation map, meeting condition or mandatory approval token has been inserted into the terminal rule.
 
 ## What has not been established
 

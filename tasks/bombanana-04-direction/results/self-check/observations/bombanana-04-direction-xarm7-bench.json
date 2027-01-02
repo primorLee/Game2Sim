@@ -1,0 +1,40 @@
+{
+  "arm": "xarm7",
+  "fixture_targets": 30,
+  "minimum_target_limit_margin_rad": 0.940246,
+  "closed_tip_bbox_mm": [
+    28.84,
+    30.0,
+    15.0
+  ],
+  "endpoints_low_m": [
+    -0.202,
+    -0.054,
+    0.078
+  ],
+  "endpoints_high_m": [
+    0.201,
+    0.106,
+    0.0915
+  ],
+  "arm_dofs": 7,
+  "model_dofs": 51,
+  "actuators": 27,
+  "cover_action_s": 1.86,
+  "open_s": 1.69,
+  "serviceable_ball_mass_kg": 0.072,
+  "press_samples": [
+    [
+      "left",
+      1.68
+    ],
+    [
+      "left",
+      1.68
+    ],
+    [
+      "right",
+      1.68
+    ]
+  ]
+}

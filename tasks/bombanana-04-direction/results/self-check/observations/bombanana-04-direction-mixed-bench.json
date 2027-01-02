@@ -1,0 +1,66 @@
+{
+  "arm": "mixed",
+  "fixture_targets": 30,
+  "minimum_target_limit_margin_rad": 0.416956,
+  "closed_tip_bbox_mm": [
+    28.4,
+    17.0,
+    14.9
+  ],
+  "endpoints_low_m": [
+    -0.202,
+    -0.054,
+    0.078
+  ],
+  "endpoints_high_m": [
+    0.201,
+    0.106,
+    0.0915
+  ],
+  "arm_dofs": 7,
+  "model_dofs": 87,
+  "actuators": 51,
+  "chassis_footprint_width_m": 0.34273,
+  "treadway_m": 0.532,
+  "width_clearance_m": 0.18927,
+  "drive_stops_target_actual_encoder": [
+    [
+      "panel",
+      -0.16185,
+      -0.16454
+    ],
+    [
+      "signal",
+      0.08343,
+      0.08051
+    ],
+    [
+      "panel",
+      -0.16071,
+      -0.16411
+    ],
+    [
+      "signal",
+      0.0843,
+      0.08051
+    ]
+  ],
+  "standing_pelvis_m": 0.198147,
+  "cover_action_s": 1.99,
+  "open_s": 1.74,
+  "serviceable_ball_mass_kg": 0.072,
+  "press_samples": [
+    [
+      "left",
+      1.89
+    ],
+    [
+      "left",
+      1.65
+    ],
+    [
+      "right",
+      1.65
+    ]
+  ]
+}

@@ -12,13 +12,13 @@ The shared clock, strike count, stage counters and completion state are public. 
 
 ## Registration and control
 
-A starts each trial with the nominal mount coordinates. With the case closed, a coarse handle match from A's own masked camera estimates an XY correction for the end effector. The controller moves its real joints, checks the rim from the new position and updates its estimated coordinate frame. The two references were acquired at the nominal closed case. A [49-position commissioning grid](../../review/observations/commissioning.csv) was used for coarse calibration on the nominal Panda. The same gains are used on the other operators. Displacements are discretized to the commissioning jig's millimetre grid. The test suite also uses a separate sub-millimetre refit. There is no ground-truth pose correction or free-joint manipulation.
+A starts each trial with the nominal mount coordinates. With the case closed, a coarse handle match from A's own masked camera estimates an XY correction for the end effector. The controller moves its real joints, checks the rim from the new position and updates its estimated coordinate frame. The two references were acquired at the nominal closed case. A [49-position commissioning grid](../bombanana-04-direction/results/self-check/observations/commissioning.csv) was used for coarse calibration on the nominal Panda. The same gains are used on the other operators. Displacements are discretized to the commissioning jig's millimetre grid. The test suite also uses a separate sub-millimetre refit. There is no ground-truth pose correction or free-joint manipulation.
 
 The high-level driver knows the dimensions of the fixture, uses preprogrammed vertical tool paths and a turn scheduler. It remains a calibrated scripted benchmark. It makes no claim about arbitrary furniture, natural language, real force limits or hardware deployment. The actual wall-clock speed of rendering is independent of the game clock.
 
 ## How one exchange works
 
-1. B inspects the four neutral caps, selects the insert pattern that matches exactly four distinct colors, and tells A where to find the rising slider. B names a slot to A and that cap's color to C. The opposite module begins when all four correct settings register.
+1. B inspects the four neutral caps, selects the insert pattern that matches exactly four distinct colors, and tells A where to find the rising slider. B names a slot to A and that cap's color to C. The reference policy switches to directions after four correct settings. The scoring code also accepts valid directions earlier, as the held-key probe demonstrates.
 2. For a direction, A probes six positions in a neighbouring snake path. Each binary reading comes from the median of five sensor samples. An inconsistent pattern is rejected. A reports a number to C then clears the view. B finds the active lamp color using RGB patch votes and reports that color to C.
 3. C reads the printed chart again. The reader uses color-header checks and arrow-template correlation. The active camera must be unobscured. The humanoid can move its hand away and resample. Missing inputs elicit a wave.
 4. B observes C in 480 by 480 RGB frames every 100 ms. The detector measures the median location of a saturated cuff and looks for a stable displacement plus a neutral return. A sustained stroke gives a direction. Two opposite holds ask for a repeat. Two short upward strokes separated by a return confirm the echo. The intervening arc can dip below the two holds. B never receives the intended token from C.
@@ -38,7 +38,7 @@ A and B have a restricted vocabulary. There is no speech synthesis in the polici
 
 ## Robot measurements
 
-[Bench](../../review/observations/bombanana-04-direction-xarm7-bench.json) · [Unloaded arm grid](../../review/observations/bombanana-04-direction-xarm7-empty.json) · [Trajectory checks](../../review/observations/bombanana-04-direction-xarm7-integrity.json). Isolated reach measurements use the operator model. The synthetic spring is separate from the game. No equipment was tested on physical hardware.
+[Bench](../bombanana-04-direction/results/self-check/observations/bombanana-04-direction-xarm7-bench.json) · [Unloaded arm grid](../bombanana-04-direction/results/self-check/observations/bombanana-04-direction-xarm7-empty.json) · [Trajectory checks](../bombanana-04-direction/results/self-check/observations/bombanana-04-direction-xarm7-integrity.json). Isolated reach measurements use the operator model. The synthetic spring is separate from the game. No equipment was tested on physical hardware.
 
 | Measurement | Result |
 |---|---|
@@ -55,10 +55,10 @@ The film displays the live time, current marks, progress by module, return gauge
 
 Recordings store joint addresses and sizes, positions, velocities, controls, external joint loads, poses of every body, camera positions and matrices, contacts with six-component forces, action and score state, controller events and exact sensor exposure states. Load them with `numpy.load(path, allow_pickle=False)`. Use `capture_t` and `capture_qpos` for image rechecks. Use `t` and `qpos` for the 20 Hz movie. Free-joint quaternion dimensions and velocity dimensions differ. Position snapshots can miss very short contacts. The 100 Hz event stream is the scoring record. The new `motor_commands`, `encoder_before` and `tactile` arrays have one row per 10 ms control tick. The final field names are in the metadata. Only robot references are included in `motor_commands`. The full `ctrl` array in the 20 Hz state contains privileged apparatus commands.
 
-- [Recording audit](../../review/recording_audit.py) checks channels, epochs, positions, timing, support, scorer outputs, trace equality and the order of contacts.
-- [Image replay](../../review/sensors.py) re-renders individual sensor exposures. Its geometric visibility test is an audit, never a policy observation.
-- [Extra controls](../../review/RESULTS.md) test each source of information and the effect of a memorized manual independently of the formal checks.
-- [Local proposal and changes](../../PROPOSAL.md) and [review draft](../../PR_DRAFT.md) refer to the same proposed level. All media and data links are local.
+- [Recording audit](../bombanana-04-direction/results/self-check/recording_audit.py) checks channels, epochs, positions, timing, support, scorer outputs, trace equality and the order of contacts.
+- [Image replay](../bombanana-04-direction/results/self-check/sensors.py) re-renders individual sensor exposures. Its geometric visibility test is an audit, never a policy observation.
+- [Extra controls](../bombanana-04-direction/results/self-check/README.md) test each source of information and the effect of a memorized manual independently of the formal checks.
+- [Proposal and scene pictures](https://github.com/primorLee/Game2Sim/issues/226) · [Shared self-check](../bombanana-04-direction/results/self-check.md) · [Fixed dataset](https://github.com/2019wakeup/Game2Sim/releases/tag/field-relay-04-evidence-v1).
 
 ## Faults found during development
 
@@ -82,4 +82,4 @@ A mobile camera that stopped about 15 mm short could see a small fragment of a b
 
 ## Limits and next reviewer
 
-The grade formula, exact game slider acceleration, stop cost and reset scope are unresolved. No formal trial was run on the commercial game, a physical robot, a learned controller or hosted CI. GPU drivers and fonts may change pixels on another computer. The current table is from a local export without a Git commit. The upstream checker fingerprints the decisions in `env/` and `policies/`. Rerun the full suite with `--again` if these change.
+The grade formula, exact game slider acceleration, stop cost and reset scope are unresolved. No formal trial was run on the commercial game, a physical robot, a learned controller or hosted CI. GPU drivers and fonts may change pixels on another computer. The table was measured before Git import and is tied to the source by its code fingerprint. The upstream checker fingerprints the decisions in `env/` and `policies/`. Rerun the full suite with `--again` if these change.

@@ -1,0 +1,277 @@
+panda geoms 905 visible+mask, visible only, hidden+mask, neither [34, 825, 46, 0] flex, mocap, equality 0 0 0
+  5 N for 0.5 s, U/D/L/R mm 9.141399 7.463073 8.808084 9.192555 case contacts ['pad_down', 'pad_left']
+  0.5 s, slots/drift/targets/pins mm -36.1204 -36.1204 -36.1204 -36.1204 170.1856 18.03997 18.03997 6.8 6.8 6.8 6.8 6.8 6.8
+  0.5 s, slots/drift/targets/pins mm 36.1204 36.1204 36.1204 36.1204 170.1856 18.03997 18.03997 6.8 6.8 6.8 6.8 6.8 6.8
+  commands 11045 cleared True states 2210 worst contact (m, s, pair) (-0.0035261919662926055, 16.57, 'drift_tab', 'A_shape_68')
+  max qpos difference 0.0 recorded joint extrema (m or rad)
+  lid -0.0009866449 1.747479
+  slot0 0 0.03305075
+  slot1 -0.03705556 0
+  slot2 0 0.0330412
+  slot3 -0.03697658 0
+  drift 0 0.09608992
+  key_up -0.0002101651 0.004326931
+  key_down -7.242067e-05 0.00410631
+  key_left 0 0.004060082
+  key_right 0 0
+  lamp_trip -7.989944e-08 0.01490538
+  radio_trip -1.30417e-05 0.01459064
+  dot_stroke0 0 0.007004352
+  dot_stroke1 -0.0001091407 0.006813672
+  dot_stroke2 0 0
+  dot_stroke3 -9.811251e-05 0.00681273
+  dot_stroke4 -6.726607e-05 0.006873207
+  dot_stroke5 0 0
+  lamp_free min z 0.03154915 end 0.3858125 0.4212954 0.03184648
+  radio_free min z 0.03069466 end 0.3854615 -0.4210827 0.03184648
+  contact lid_plate A_shape_58
+  contact lift A_tip_left_finger
+  contact lift A_shape_68
+  contact lift A_tip_right_finger
+  contact lift A_shape_72
+  contact knob0 A_tip_left_finger
+  contact knob0 A_shape_68
+  contact knob0 A_tip_right_finger
+  contact knob0 A_shape_72
+  contact knob1 A_tip_left_finger
+  contact knob1 A_shape_68
+  contact knob1 A_tip_right_finger
+  contact knob1 A_shape_72
+  contact knob2 A_tip_left_finger
+  contact knob2 A_shape_68
+  contact knob2 A_tip_right_finger
+  contact knob2 A_shape_72
+  contact knob3 A_tip_left_finger
+  contact knob3 A_shape_68
+  contact knob3 A_tip_right_finger
+  contact knob3 A_shape_72
+  contact drift_tab A_tip_left_finger
+  contact drift_tab A_shape_68
+  contact drift_tab A_tip_right_finger
+  contact drift_tab A_shape_72
+  contact backing C_shape_64
+  contact lamp_pellet worktop
+  contact lamp_pellet lamp_ledge
+  contact lamp_pellet lamp_target
+  contact lamp_pellet B_tip_left_finger
+  contact lamp_pellet B_shape_68
+  contact lamp_pellet B_tip_right_finger
+  contact lamp_pellet B_shape_72
+  contact radio_pellet worktop
+  contact radio_pellet radio_ledge
+  contact radio_pellet radio_target
+  contact radio_pellet B_tip_left_finger
+  contact radio_pellet B_shape_68
+  contact radio_pellet B_tip_right_finger
+  contact radio_pellet B_shape_72
+  contact A_probe pad_up
+  contact A_probe pad_down
+  contact A_probe pad_left
+  contact A_probe pin0
+  contact A_probe pin1
+  contact A_probe pin3
+  contact A_probe pin4
+mixed geoms 935 visible+mask, visible only, hidden+mask, neither [36, 832, 66, 1] flex, mocap, equality 0 0 0
+  5 N for 0.5 s, U/D/L/R mm 9.141399 7.463073 8.808084 9.192555 case contacts ['pad_down', 'pad_left']
+  0.5 s, slots/drift/targets/pins mm -36.1204 -36.1204 -36.1204 -36.1204 170.1856 18.03997 18.03997 6.8 6.8 6.8 6.8 6.8 6.8
+  0.5 s, slots/drift/targets/pins mm 36.1204 36.1204 36.1204 36.1204 170.1856 18.03997 18.03997 6.8 6.8 6.8 6.8 6.8 6.8
+  commands 12361 cleared True states 2474 worst contact (m, s, pair) (-0.004167573037034029, 53.55, 'lamp_pellet', 'worktop')
+  max qpos difference 0.0 recorded joint extrema (m or rad)
+  lid -0.0009866449 1.747479
+  slot0 0 0.03305074
+  slot1 -0.03722714 0
+  slot2 0 0.0330412
+  slot3 -0.03664271 0
+  drift 0 0.124377
+  key_up -3.530818e-06 0.004286554
+  key_down -7.242062e-05 0.00410631
+  key_left 0 0.004060082
+  key_right 0 0
+  lamp_trip -7.830071e-06 0.006005198
+  radio_trip 0 0
+  dot_stroke0 0 0.006800356
+  dot_stroke1 -4.628106e-14 0.006813672
+  dot_stroke2 0 0
+  dot_stroke3 -9.811251e-05 0.006840722
+  dot_stroke4 -2.148119e-08 0.006873207
+  dot_stroke5 0 0
+  lamp_free min z 0.02783243 end 0.3881218 0.4227395 0.03184648
+  radio_free min z 0.09379863 end 0.39 -0.255 0.09384648
+  contact worktop C_tip_left
+  contact lid_plate A_shape_58
+  contact lift A_tip_left_finger
+  contact lift A_shape_68
+  contact lift A_tip_right_finger
+  contact lift A_shape_72
+  contact knob0 A_tip_left_finger
+  contact knob0 A_shape_68
+  contact knob0 A_tip_right_finger
+  contact knob0 A_shape_72
+  contact knob1 A_tip_left_finger
+  contact knob1 A_shape_68
+  contact knob1 A_tip_right_finger
+  contact knob1 A_shape_72
+  contact knob2 A_tip_left_finger
+  contact knob2 A_shape_68
+  contact knob2 A_tip_right_finger
+  contact knob2 A_shape_72
+  contact knob3 A_tip_left_finger
+  contact knob3 A_shape_68
+  contact knob3 A_tip_right_finger
+  contact knob3 A_shape_72
+  contact drift_tab A_tip_left_finger
+  contact drift_tab A_shape_68
+  contact drift_tab A_tip_right_finger
+  contact drift_tab A_shape_72
+  contact lamp_pellet worktop
+  contact lamp_pellet lamp_ledge
+  contact lamp_pellet lamp_target
+  contact lamp_pellet B_tip_right
+  contact radio_pellet radio_ledge
+  contact A_probe pad_up
+  contact A_probe pad_down
+  contact A_probe pad_left
+  contact A_probe pin0
+  contact A_probe pin1
+  contact A_probe pin3
+  contact A_probe pin4
+  contact B_geom_14 treadway
+  contact B_geom_35 treadway
+  contact B_geom_38 treadway
+  contact C_geom_17 riser
+  contact C_geom_18 riser
+  contact C_geom_19 riser
+  contact C_geom_20 riser
+  contact C_geom_32 riser
+  contact C_geom_33 riser
+  contact C_geom_34 riser
+  contact C_geom_35 riser
+ur5e geoms 854 visible+mask, visible only, hidden+mask, neither [34, 753, 67, 0] flex, mocap, equality 0 0 0
+  5 N for 0.5 s, U/D/L/R mm 9.141399 7.463073 8.808084 9.192555 case contacts ['pad_down', 'pad_left']
+  0.5 s, slots/drift/targets/pins mm -36.1204 -36.1204 -36.1204 -36.1204 170.1856 18.03997 18.03997 6.8 6.8 6.8 6.8 6.8 6.8
+  0.5 s, slots/drift/targets/pins mm 36.1204 36.1204 36.1204 36.1204 170.1856 18.03997 18.03997 6.8 6.8 6.8 6.8 6.8 6.8
+  commands 10987 cleared True states 2199 worst contact (m, s, pair) (-0.0040001268251471265, 28.98, 'drift_tab', 'A_tip_r')
+  max qpos difference 0.0 recorded joint extrema (m or rad)
+  lid 0 1.745176
+  slot0 0 0.03181904
+  slot1 -0.03287341 0
+  slot2 0 0.03158143
+  slot3 -0.03288054 0
+  drift 0 0.1003646
+  key_up -9.438792e-05 0.00422497
+  key_down -6.352636e-06 0.004182925
+  key_left 0 0.004078099
+  key_right 0 0
+  lamp_trip -0.000310922 0.01605957
+  radio_trip -0.0003140943 0.01657412
+  dot_stroke0 0 0.006833846
+  dot_stroke1 -2.677771e-23 0.006808581
+  dot_stroke2 0 0
+  dot_stroke3 -1.387342e-06 0.006842999
+  dot_stroke4 -0.0003764098 0.006846546
+  dot_stroke5 0 0
+  lamp_free min z 0.03006814 end 0.3953748 0.3915101 0.03184648
+  radio_free min z 0.03030661 end 0.3887826 -0.3839062 0.03184648
+  contact lift A_shape_48
+  contact lift A_tip_r
+  contact lift A_shape_54
+  contact lift A_tip_l
+  contact knob0 A_shape_48
+  contact knob0 A_tip_r
+  contact knob0 A_shape_54
+  contact knob0 A_tip_l
+  contact knob1 A_shape_48
+  contact knob1 A_tip_r
+  contact knob1 A_shape_54
+  contact knob1 A_tip_l
+  contact knob2 A_shape_48
+  contact knob2 A_tip_r
+  contact knob2 A_shape_54
+  contact knob2 A_tip_l
+  contact knob3 A_shape_48
+  contact knob3 A_tip_r
+  contact knob3 A_shape_54
+  contact knob3 A_tip_l
+  contact drift_tab A_shape_48
+  contact drift_tab A_tip_r
+  contact drift_tab A_shape_54
+  contact drift_tab A_tip_l
+  contact lamp_pellet worktop
+  contact lamp_pellet lamp_ledge
+  contact lamp_pellet lamp_target
+  contact lamp_pellet B_shape_48
+  contact lamp_pellet B_tip_r
+  contact lamp_pellet B_tip_l
+  contact radio_pellet worktop
+  contact radio_pellet radio_ledge
+  contact radio_pellet radio_target
+  contact radio_pellet B_tip_r
+  contact radio_pellet B_tip_l
+  contact A_probe pad_up
+  contact A_probe pad_down
+  contact A_probe pad_left
+  contact A_probe pin0
+  contact A_probe pin1
+  contact A_probe pin3
+  contact A_probe pin4
+xarm7 geoms 749 visible+mask, visible only, hidden+mask, neither [73, 657, 19, 0] flex, mocap, equality 0 0 0
+  5 N for 0.5 s, U/D/L/R mm 9.141399 7.463073 8.808084 9.192555 case contacts ['pad_down', 'pad_left']
+  0.5 s, slots/drift/targets/pins mm -36.1204 -36.1204 -36.1204 -36.1204 170.1856 18.03997 18.03997 6.8 6.8 6.8 6.8 6.8 6.8
+  0.5 s, slots/drift/targets/pins mm 36.1204 36.1204 36.1204 36.1204 170.1856 18.03997 18.03997 6.8 6.8 6.8 6.8 6.8 6.8
+  commands 11002 cleared True states 2202 worst contact (m, s, pair) (-0.0029881313882590757, 50.82, 'lamp_pellet', 'worktop')
+  max qpos difference 0.0 recorded joint extrema (m or rad)
+  lid 0 1.748555
+  slot0 0 0.02993194
+  slot1 -0.03665728 0
+  slot2 0 0.03002608
+  slot3 -0.03671292 0
+  drift 0 0.1219966
+  key_up -5.636182e-06 0.004398459
+  key_down -0.0002639941 0.004239039
+  key_left 0 0.004032166
+  key_right 0 0
+  lamp_trip -3.471395e-07 0.01675706
+  radio_trip -2.947171e-07 0.01691269
+  dot_stroke0 0 0.007004352
+  dot_stroke1 -2.531125e-23 0.006813725
+  dot_stroke2 0 0
+  dot_stroke3 -1.387342e-06 0.006837686
+  dot_stroke4 -0.0003764098 0.0068011
+  dot_stroke5 0 0
+  lamp_free min z 0.03131084 end 0.3772144 0.3944316 0.03184648
+  radio_free min z 0.02901297 end 0.3791142 -0.4024052 0.03184648
+  contact lift A_tip_l
+  contact lift A_shape_12
+  contact lift A_tip_r
+  contact lift A_shape_18
+  contact knob0 A_tip_l
+  contact knob0 A_tip_r
+  contact knob1 A_tip_l
+  contact knob1 A_tip_r
+  contact knob2 A_tip_l
+  contact knob2 A_shape_12
+  contact knob2 A_tip_r
+  contact knob2 A_shape_18
+  contact knob3 A_tip_l
+  contact knob3 A_shape_12
+  contact knob3 A_tip_r
+  contact knob3 A_shape_18
+  contact drift_tab A_tip_l
+  contact drift_tab A_shape_12
+  contact drift_tab A_tip_r
+  contact drift_tab A_shape_18
+  contact lamp_pellet worktop
+  contact lamp_pellet lamp_ledge
+  contact lamp_pellet lamp_target
+  contact lamp_pellet B_tip_r
+  contact radio_pellet worktop
+  contact radio_pellet radio_ledge
+  contact radio_pellet radio_target
+  contact radio_pellet B_tip_r
+  contact A_probe pad_up
+  contact A_probe pad_down
+  contact A_probe pad_left
+  contact A_probe pin0
+  contact A_probe pin1
+  contact A_probe pin3
+  contact A_probe pin4
