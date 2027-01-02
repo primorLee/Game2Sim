@@ -16,7 +16,7 @@ The sources below were found and quoted by an AI web search (Codex, OpenAI). Hen
 | S8 | [Encyclopedia fixed, a user blog on the Plants vs. Zombies Wiki (wiki.gg)](https://plantsvszombies.wiki.gg/wiki/User_blog%3AGWChamp/Encyclopedia_fixed.): a table with the column "Speed (sec. per-grid)" and, for the basic Zombie, "4.7". A community table, not an official number |
 | S9 | [Plants vs. Zombies, Wikipedia](https://en.wikipedia.org/wiki/Plants_vs._Zombies_(video_game)): "each lane is a single-use lawnmower"; "if a zombie reaches this end, these will activate and kill all zombies in that lane." |
 
-Own choices are marked O1 to O6 and explained below the tables.
+Own choices are marked O1 to O7 and explained below the tables.
 
 ## Rules
 
@@ -82,6 +82,7 @@ Five attackers, one per lane, plain grey walkers drawn by code. They sense nothi
 - O4: one attacker per lane, no mowers, one plant kind. With a mower per lane, the first breach of every lane would be forgiven and the wrong order would not lose
 - O5: the robot plants only in the house-end cell of each lane
 - O6: a limit of 420 s of simulated time, well above the 262 s of the winning plan
+- O7: a plant lifted out of its cell stops shooting (`plant_lifted`) until it is set into a cell again, and planting a lane again scores no second point. A pot set without sun can be lifted and set again into the same lane, and then counts if the bank holds 100 sun
 
 ## Not found, or sources disagree
 
