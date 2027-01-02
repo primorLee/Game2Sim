@@ -338,7 +338,7 @@ class Robot:
                 yield from self.move_arm_to(q2, seconds=0.18, settle=0.10)
 
     def press_bell(self):
-        """Close the fingers, centre above the counter bell, press the cap down 6 mm, and lift."""
+        """Close the fingers, centre above the counter bell, press the cap down ~8 mm, and lift."""
         rg = r_down(0.0)
         bx, by, bz = world.BELL
         self.hold()
@@ -346,15 +346,8 @@ class Robot:
         yield from self.wait(0.6)
         above = np.array([bx, by, bz + 0.14])
         yield from self.move_tip_to(above, rg, seconds=0.8, steps=8, settle=0.10)
-        p0, _ = self.tip_pose()
-        target = np.array([bx, by, bz - 0.03])
-        steps = 16
-        for k in range(1, steps + 1):
-            if self.d.qpos[self.bell_qadr] > world.BELL_DEPTH:
-                break
-            pt = p0 + (target - p0) * (k / steps)
-            q, _, _ = self.solve_ik(pt, rg, q_start=self.d.qpos[self.arm_qadr].copy())
-            yield from self.move_arm_to(q, seconds=0.07, settle=0.03)
+        press_at = np.array([bx, by, bz + (0.0185)])
+        yield from self.move_tip_to(press_at, rg, seconds=0.5, steps=8, settle=0.10)
         yield from self.wait(0.2)
         yield from self.move_tip_to(above, rg, seconds=0.4, steps=4, settle=0.05, refine=False)
         self.open_fingers()

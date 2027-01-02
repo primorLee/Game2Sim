@@ -10,10 +10,12 @@ lane that separates them.
 
 | Rule | When this happens | This changes | Number in the game | Source | Number here | Why it differs |
 |---|---|---|---|---|---|---|
-| `delivered` | A crate rests in the drop-off bay and the gripper has let go of it for 0.5 s | The crate is handed in; the score rises by one | Loot is turned in at a marked drop-off point | [4Gamers — official FAQ, Q5](https://www.4gamers.com.tw/news/detail/83312/steam-rob-run-410k-concurrent-players-ten-faqs), [ROB RUN Wiki — Looty Bay](https://thegameswiki.com/rob-run/wiki/looty-bay) | 0.5 s settle, 5 crates in total | The game has no fixed count for a haul; five crates make a short round |
+| `delivered` | A crate rests in the drop-off bay for 0.5 s and the robot has let go of it, and then the counter bell is pressed (`pressed`) | The crate is handed in; the score rises by one | Loot is turned in at a marked drop-off point | [4Gamers — official FAQ, Q5](https://www.4gamers.com.tw/news/detail/83312/steam-rob-run-410k-concurrent-players-ten-faqs), [ROB RUN Wiki — Looty Bay](https://thegameswiki.com/rob-run/wiki/looty-bay) | 0.5 s settle; the sale is confirmed by the bell press; 5 crates in total | The game has no fixed count for a haul; five crates make a short round; the bell is our counterpart of a sell point's call button |
 | `noticed` | The officer keeps the robot in view for `noticed_s` seconds | The attempt is busted and the level ends | Police patrol the city, arrest criminals and seize what they carry | [ROB RUN Wiki — Police](https://thegameswiki.com/rob-run/wiki/police), [ROB RUN Cops Guide](https://howtoplayhub.com/rob-run/police-guide) | 1.0 s, sight cone 4.2 m and 25 degrees half-angle, ray-blocked by the street furniture | The officer is a scripted patrol, not a model of the game's player-police AI; the cone and the delay are our choices |
 | `carried_only` | A crate slides more than 0.25 m along a surface while nobody holds it (`pushed_good`), or a held crate is let go with its bottom more than 0.08 m above the table (`dropped_good`) | The crate is spoiled: it does not count when it lands in the bay | Loot is carried in the backpack and handed in; it is not thrown or pushed along the street | [4Gamers — official FAQ, Q5](https://www.4gamers.com.tw/news/detail/83312/steam-rob-run-410k-concurrent-players-ten-faqs), [ROB RUN Wiki — Looty Bay](https://thegameswiki.com/rob-run/wiki/looty-bay) | 0.25 m slide, 0.08 m release height | Physical counterpart of "carried to the drop-off point"; both limits are our choices |
 | `safety_cap` | 1200 s of simulated time have passed | The trial ends as timed out, not as a loss under the rules of the game | The game has no such clock | — | 1200 s | Our own safety cap only |
+| `opened` (action) | The robot's base pushes the spring-loaded yard gate at x = 9.60 m open past 0.40 rad | Records the opening action; the gate swings shut again by its spring | Marked points and yards have gates; in the game a door or shutter stands between you and the drop-off | [ROB RUN Wiki — Looty Bay](https://thegameswiki.com/rob-run/wiki/looty-bay) | hinge threshold 0.40 rad, spring 4 N·m/rad | Our own counterpart of the game's doors and shutters |
+| `pressed` (action) | The robot presses the spring-loaded counter bell on the drop-off table down more than 4 mm with the closed gripper | Records the pressing action; any crate resting in the bay is sold (`delivered`) | Loot is sold at a fence / the $ van / the Sales Center | [robrun-wiki, selling loot](https://robrun-wiki.com/en/guides/sell-loot/) | 4 mm sink, spring 60 N/m | Our own counterpart of the sell interaction |
 
 Other numbers of the task, all our choices unless marked:
 
@@ -21,6 +23,8 @@ Other numbers of the task, all our choices unless marked:
 - **The officer walks** along x = 7.0 m between y = -0.6 m and y = 2.2 m at 0.35 m/s, pauses 2.0 s at each end and turns for 0.8 s inside the pause (period 20 s). The seed sets the patrol phase.
 - **The officer's eye** is at 1.6 m; the robot is seen if any of three points at 0.45, 0.95 and 1.30 m is inside the cone and a ray reaches it through the scene.
 - **The lane** between x = 4.95 m and x = 9.05 m at y = -2.40 m is exposed: standing there with the officer facing it, the robot is seen.
+- **The yard gate** is a low swing barrier at x = 9.60 m between y = -1.70 m and y = -2.95 m, 0.39 m high, hinged on a post at its +y end with a closing spring. The robot drives through it, pushing it open to pass between the lane and the drop-off table.
+- **The counter bell** stands on the drop-off table front edge at (10.65, -3.10), cap top at 0.334 m; the robot closes its fingers and presses it down after setting a crate down.
 
 ## Kept, changed, left out
 
@@ -28,10 +32,12 @@ Other numbers of the task, all our choices unless marked:
 |---|---|---|
 | Loot carried to a marked drop-off point | Kept | The core goal of the part |
 | Police patrol, line of sight, arrest and seizure | Changed: one scripted officer, a sight cone, and `noticed` ends the attempt | Combat and player-police are left out; the sight cone is the non-combat counterpart |
-| Carrying loot in a backpack | Changed: carried in the Panda's gripper, one crate per trip | A robot has hands, not an inventory |
+| Carrying loot in a backpack | Changed: carried in the robot's gripper, one crate per trip | A robot has hands, not an inventory |
 | Robbing the shop, alarms, weapons | Left out | The part starts with the loot already in the shop's goods table |
 | Vehicles, other players, base building, the wipe cycle, escaping over the bridge | Left out | Out of the scope of one street block |
 | Five crates instead of the game's haul | Changed | Makes a short round with five scored sub-goals |
+| Doors and shutters in the way | Changed: a spring-loaded yard gate the base pushes open; `opened` | Non-combat counterpart of the game's shop doors |
+| Selling at a fence or the $ van | Changed: a pressable counter bell; the bell press confirms the sale (`pressed`) | The fence NPC is left out |
 
 ## Scoring, start, and end
 
