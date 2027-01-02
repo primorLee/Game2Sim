@@ -134,7 +134,7 @@ def conditions_of(task):
     return wanted
 
 
-def read_rows(path):
+def read_rows(path, task_id=None):
     path = Path(path)
     if not path.exists():
         return []
@@ -143,6 +143,11 @@ def read_rows(path):
     lost = [name for name in FIELDS if rows and name not in rows[0] and name not in ("code", "start")]
     if lost:
         sys.exit(f"{path} has no column {few(lost)}. A spreadsheet may have saved it with semicolons. Save it with commas, or take the last version from git.")
+    if task_id is not None:
+        for row in rows:
+            if row["task_id"] != task_id:
+                sys.exit(f"{path} has task_id {row['task_id']!r} for {row['condition']} seed {row['seed']} trial {row['trial']}, "
+                         f"but task.json says {task_id!r}. Keep each robot's results in its own task folder.")
     return rows
 
 

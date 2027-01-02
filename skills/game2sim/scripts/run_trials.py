@@ -159,7 +159,7 @@ def main():
     if asked.merge:
         parts = sorted(results.glob("trials.part-*.csv"))
         rows = {}
-        for row in sorted((row for path in [table, *parts] for row in trials.read_rows(path)), key=current):
+        for row in sorted((row for path in [table, *parts] for row in trials.read_rows(path, task["id"])), key=current):
             trials.add(rows, row)  # rows of the present code come last, so an old share does not replace them
         trials.write_rows(table, rows.values())
         for path in parts:
@@ -186,7 +186,7 @@ def main():
         if unknown:
             sys.exit(f"task.json has no plan for {', '.join(sorted(unknown))}. It has {', '.join(wanted)}.")
         wanted = {name: wanted[name] for name in asked.only.split(",")}
-    rows = trials.read_rows(table)
+    rows = trials.read_rows(table, task["id"])
     seeds = asked.seeds if asked.seeds is not None else task["seeds"]
     repeats = asked.repeats or 1 + max((int(r["trial"]) for r in rows if int(r["seed"]) in seeds), default=0)
     todo = [(c, plan, off, s, t) for s in seeds for t in range(repeats) for c, (plan, off) in wanted.items()]
@@ -201,7 +201,7 @@ def main():
             sys.exit("--part counts from 1, for example 1/8 to 8/8.")
         todo = todo[int(share) - 1 :: int(shares)]
         table = results / f"trials.part-{share}-of-{shares}.csv"
-        finished.update({(r["condition"], *trials.key(r)): r for r in trials.read_rows(table) if played(r)})
+        finished.update({(r["condition"], *trials.key(r)): r for r in trials.read_rows(table, task["id"]) if played(r)})
     if asked.replay:
         todo = [job for job in todo if place_of(job) in finished]
     else:  # a run that was stopped goes on, also with --again
@@ -243,14 +243,14 @@ def main():
             row, trace = play(run, task, job, version)
             if row["trace_ref"]:
                 (folder / row["trace_ref"]).write_bytes(trace.encode("utf-8"))
-            rows = {(r["condition"], *trials.key(r)): r for r in trials.read_rows(table)}
+            rows = {(r["condition"], *trials.key(r)): r for r in trials.read_rows(table, task["id"])}
             trials.add(rows, row)
             trials.write_rows(table, rows.values())
             broken += trials.crashed(row)
             print(f"  {job[0]:14} seed {job[3]:<4} {outcome(row)}", flush=True)
     finally:
         lock.close()
-    print("\n" + trials.summary(task, trials.read_rows(table)))
+    print("\n" + trials.summary(task, trials.read_rows(table, task["id"])))
     if broken:
         sys.exit(f"\n{broken} trials crashed. Results that were in the table before are still there. Fix the cause and start this again with the same options.")
 
