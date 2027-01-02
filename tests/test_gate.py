@@ -315,7 +315,8 @@ class Steps(unittest.TestCase):
 
     def test_the_label_revise_goes_when_its_author_has_done_the_work(self):
         asked, later, latest = "2027-02-01T00:00:00Z", "2027-02-02T00:00:00Z", "2027-02-03T00:00:00Z"
-        said = lambda by, at, maintainer=False: {"id": 1, "by": by, "at": at, "body": "Please see the self-check", "ours": maintainer}
+        said = lambda by, at, maintainer=False, body="Please see the self-check": {"id": 1, "by": by, "at": at, "body": body, "ours": maintainer}
+        picture = f"![the corner]({LINK}2.png)"
 
         def left(is_pull=True, put=asked, labels=("revise",), more=(), **other):
             """The labels after a round. One of us has said what to change, and has put "revise" on it."""
@@ -333,8 +334,11 @@ class Steps(unittest.TestCase):
         self.assertEqual(["needs review"], left(labels=("revise", "needs review"), lastEditedAt=later))
         self.assertEqual(["incomplete", "revise"], left(lastEditedAt=later, miss=[("robots", "**Robots.** One is missing.")]))  # not done yet
         self.assertEqual(["needs review", "revise"], left(more=[said("somebody", later)]))  # a question to us. The change is still to come
-        self.assertEqual(["needs review"], left(False, more=[said("somebody", later)]))  # under a proposal, a comment may hold what was missing
+        self.assertEqual(["needs review", "revise"], left(False, more=[said("somebody", later, body=f"> {picture}\n\nI am working on it.")]))
+        self.assertEqual(["needs review"], left(False, more=[said("somebody", later, body=f"Here it is: {picture}")]))  # under a proposal, a comment may hold what was missing
+        self.assertEqual(["needs review"], left(False, lastEditedAt=later))
         self.assertEqual(["revise"], left(labels=("revise", "needs review"), put=latest, lastEditedAt=later))  # put on again after the change, without a word
+        self.assertEqual(["revise"], left(labels=("revise", "needs review"), lastEditedAt=later, more=[said("primorLee", latest, True)]))  # an older label, and a new request
         self.assertEqual(["revise"], left(isDraft=True, lastEditedAt=later))
         self.assertEqual(["claimed", "revise"], left(False, labels=("claimed", "revise"), lastEditedAt=later))
 

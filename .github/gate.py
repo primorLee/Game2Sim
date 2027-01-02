@@ -7,8 +7,8 @@
 For your own pull request there is the self-check of the Skill, a list of seven items for your AI. This script looks whether its table is filled in, and does not repeat it.
 
 On GitHub, a person looks at what has the label "needs review", and at the answers of authors who say that the script is wrong. The label "incomplete" means that parts are missing. Once its author has added
-them, the next round changes the label by itself. One of us puts "revise" on what has to change, and the script takes it off when nothing is
-missing and the author has changed something since. Drafts are left alone. So are proposals that we have claimed, proposals with an open pull
+them, the next round changes the label by itself. One of us puts "revise" on what has to change, again with every new request, and the script takes it off
+when nothing is missing and the author has changed something since. Drafts are left alone. So are proposals that we have claimed, proposals with an open pull
 request, because then the pull request counts, and everything that came in before the newest rules, until its author changes it. If the script
 is wrong about one of them, put the label "checked by hand" on it.
 
@@ -445,9 +445,11 @@ def times(x, is_pull):
     ours = last(c["at"] for c in x["comments"] if c["ours"] and c["by"] != x["by"])
     rules = last(c["at"] for c in x["comments"] if c["ours"] and c["by"] != x["by"] and re.search(r"(?i)self-check|what-a-task-needs|CONTRIBUTING", c["body"]))  # a welcome tells nobody the rules
     pushed = suites[0].get("createdAt") or commit.get("committedDate")  # the clock of GitHub, if it knows the commit, and not that of the author's computer
-    changed = last([x["createdAt"], x.get("lastEditedAt"), pushed, *moves, *([] if is_pull else said)])
+    edited = last([x["createdAt"], x.get("lastEditedAt"), pushed, *moves])
+    changed = edited if is_pull else last([edited, *said])
+    shows = [] if is_pull else [c["at"] for c in x["comments"] if c["by"] == x["by"] and links(re.sub(r"(?m)^[ \t]*>.*$", "", tidy(c["body"])))]  # "I am working on it" is no work done yet
     asked = last([ours, *(mark["createdAt"] for mark in (x.get("marks") or {}).get("nodes") or [] if mark["label"]["name"] == REVISE)])  # the label alone is a word of ours too
-    return {"waits": REVISE in x["labels"] and asked > last([changed, *said]), "done": changed > asked, "told": rules > SINCE and rules > changed}
+    return {"waits": REVISE in x["labels"] and asked > last([changed, *said]), "done": last([edited, *shows]) > asked, "told": rules > SINCE and rules > changed}
 
 
 def form(name):
