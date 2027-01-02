@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
+from analysis import sweep
 from analysis.audit import OUT, TASK, check, file_name
 from env.allegro import DIGITS, PAD_BEVEL, PAD_HALF, PADS, SLEEVES
 from env.metalwork import gem
@@ -225,51 +226,60 @@ def verify_table(name, rows, write):
         )
 
 
-def declared(folder, assembly, seed_zero, write):
-    """Bind the per-seed ranges to their replay receipts before exporting."""
-    with (OUT / "replay.csv").open(encoding="utf-8") as f:
-        hashes = {
-            int(r["seed"]): r["sha256"]
-            for r in csv.DictReader(f)
-            if r["condition"] == "win"
-        }
-    rows, ranges = [], []
-    count = 0
-    for seed in TASK["seeds"]:
+def recordings(folder, assembly, seed_zero, write, all_layouts):
+    """Check the released subset and optionally the entire survey in one pass."""
+    hashes = sweep.replay_hashes()
+    seeds = TASK["seeds"]
+    if all_layouts:
+        hashes = sweep.survey_hashes(sweep.rows(sweep.TABLE), hashes)
+        seeds = sweep.SEEDS
+    rows, ranges, lengths = {}, {}, {}
+    for seed in seeds:
         path = folder / file_name("win", seed)
         check(
-            hashlib.sha256(path.read_bytes()).hexdigest() == hashes[seed],
+            hashlib.sha256(path.read_bytes()).hexdigest() == hashes.get(seed),
             f"changed win {seed}",
         )
         game = read(path)
+        check(
+            game["seed"] == seed and game["plan"] == TASK["plans"]["win"],
+            "mislabelled win",
+        )
         report = survey(game, assembly["joint_frames"])
-        ranges.append(joint_ranges(game))
-        count += len(game["frames"])
+        ranges[seed] = joint_ranges(game)
+        lengths[seed] = len(game["frames"])
         if seed == 0:
             check(report == seed_zero, "public film source differs")
         values = report["states_20hz"]
-        rows.append(
-            {
-                "seed": seed,
-                "samples": sum(values["samples"].values()),
-                "min_overlap_y_mm": min(values[d]["min_overlap_y_mm"] for d in DIGITS),
-                "min_overlap_z_mm": min(values[d]["min_overlap_z_mm"] for d in DIGITS),
-                "min_closest_mm": min(
-                    values[d]["closest_edge_range_mm"][0] for d in DIGITS
-                ),
-                "max_closest_mm": max(
-                    values[d]["closest_edge_range_mm"][1] for d in DIGITS
-                ),
-            }
-        )
-    verify_table("facet-loads.csv", rows, write)
-    axes = joint_table(assembly, np.array(ranges), count)
-    verify_table("joint-travel.csv", axes, write)
-    print(f"{len(axes)} arm and hand axes, {count} recorded states per axis")
+        rows[seed] = {
+            "seed": seed,
+            "samples": sum(values["samples"].values()),
+            "min_overlap_y_mm": min(values[d]["min_overlap_y_mm"] for d in DIGITS),
+            "min_overlap_z_mm": min(values[d]["min_overlap_z_mm"] for d in DIGITS),
+            "min_closest_mm": min(
+                values[d]["closest_edge_range_mm"][0] for d in DIGITS
+            ),
+            "max_closest_mm": max(
+                values[d]["closest_edge_range_mm"][1] for d in DIGITS
+            ),
+        }
+        if all_layouts and len(rows) % 20 == 0:
+            print(f"{len(rows)}/{len(seeds)} wins examined", flush=True)
+
+    def verify(prefix, selected):
+        count = sum(lengths[i] for i in selected)
+        axes = joint_table(assembly, np.array([ranges[i] for i in selected]), count)
+        verify_table(prefix + "facet-loads.csv", [rows[i] for i in selected], write)
+        verify_table(prefix + "joint-travel.csv", axes, write)
+        print(f"{len(axes)} arm and hand axes, {count} recorded states per axis")
+
+    verify("", TASK["seeds"])
+    if all_layouts:
+        verify("sweep-", seeds)
     print(
         len(rows),
         "verified wins,",
-        sum(row["samples"] for row in rows),
+        sum(row["samples"] for row in rows.values()),
         "held crystal samples",
     )
 
@@ -280,7 +290,14 @@ def main():
     cli.add_argument(
         "--records", type=Path, help="check all 16 winning recordings here"
     )
+    cli.add_argument(
+        "--all-layouts",
+        action="store_true",
+        help="also check all 160 wins against the sweep ledger",
+    )
     args = cli.parse_args()
+    if args.all_layouts and not args.records:
+        cli.error("--all-layouts requires --records")
     assembly = json.loads((OUT / "assembly.json").read_text())
     report = survey(read(OUT / "games/win-0.json.gz"), assembly["joint_frames"])
     path = OUT / "facets.json"
@@ -288,7 +305,7 @@ def main():
         path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     check(json.loads(path.read_text()) == report, "cached facet survey differs")
     if args.records:
-        declared(args.records, assembly, report, args.write)
+        recordings(args.records, assembly, report, args.write, args.all_layouts)
     for rate, row in report.items():
         print(
             rate,

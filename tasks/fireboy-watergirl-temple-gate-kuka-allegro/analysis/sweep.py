@@ -30,6 +30,32 @@ def rows(path):
         return list(csv.DictReader(f))
 
 
+def replay_hashes():
+    wins = [r for r in rows(OUT / "replay.csv") if r["condition"] == "win"]
+    hashes = {int(r["seed"]): r["sha256"] for r in wins}
+    check(
+        len(wins) == len(hashes)
+        and hashes.keys() == set(TASK["seeds"]) | set(range(100, 104))
+        and all(r["same_row_and_events"] == r["same_bytes"] == "1" for r in wins),
+        "missing or inconsistent winning replays",
+    )
+    return hashes
+
+
+def survey_hashes(data, official):
+    """Bind the full survey to all 16 declared and four unseen replay receipts."""
+    check([int(r["seed"]) for r in data] == list(SEEDS), "survey seed coverage")
+    for column in ("start", "sha256"):
+        check(len({r[column] for r in data}) == len(SEEDS), "duplicate " + column)
+    hashes = {int(r["seed"]): r["sha256"] for r in data}
+    check(
+        official.keys() == set(TASK["seeds"]) | set(range(100, 104))
+        and all(hashes[seed] == digest for seed, digest in official.items()),
+        "survey differs from formal wins",
+    )
+    return hashes
+
+
 def measure(seed, official, commit, simulate, directory):
     # Keep all 20 published wins untouched. Only run the other 140 here.
     if simulate and seed not in official:
@@ -86,16 +112,12 @@ def main():
     )
     p.add_argument("--workers", type=int, choices=range(1, 9), default=1)
     args = p.parse_args()
-    official = {
-        int(r["seed"]): r["sha256"]
-        for r in rows(OUT / "replay.csv")
-        if r["condition"] == "win"
-    }
+    official = replay_hashes()
     trials = {
         int(r["seed"]): r for r in rows(OUT / "trials.csv") if r["condition"] == "win"
     }
     check(
-        official.keys() == trials.keys() == set(TASK["seeds"]) | set(range(100, 104)),
+        official.keys() == trials.keys(),
         "missing formal wins",
     )
     if args.run or args.records:
@@ -133,14 +155,11 @@ def main():
             data == [{k: str(v) for k, v in r.items()} for r in measured],
             "sweep ledger differs",
         )
-    check([int(r["seed"]) for r in data] == list(SEEDS), "survey seed coverage")
-    for column in ("start", "sha256"):
-        check(len({r[column] for r in data}) == len(SEEDS), "duplicate " + column)
+    survey_hashes(data, official)
     for i, r in enumerate(data):
         if i in official:
             check(
-                r["sha256"] == official[i]
-                and r["start"] == trials[i]["start"]
+                r["start"] == trials[i]["start"]
                 and r["seconds"] == trials[i]["seconds"],
                 f"published run {i} differs",
             )

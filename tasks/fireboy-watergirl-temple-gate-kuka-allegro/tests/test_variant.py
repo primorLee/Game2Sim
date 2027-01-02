@@ -10,7 +10,9 @@ import json
 import re
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+from analysis import sweep
 from analysis.audit import blocked_drive
 from analysis.release import MEDIA
 from env.calibrate_time import BUILD
@@ -104,6 +106,46 @@ class TempleComparison(unittest.TestCase):
                     "tasks/fireboy-watergirl-temple-gate-kuka-allegro/downloads",
                     guide,
                 )
+
+
+class SurveyReceipts(unittest.TestCase):
+    def setUp(self):
+        self.data = [
+            {"seed": str(i), "start": f"{i:010x}", "sha256": f"{i:064x}"}
+            for i in range(160)
+        ]
+        self.wins = [
+            dict(self.data[i], condition="win", same_bytes="1", same_row_and_events="1")
+            for i in (*range(16), *range(100, 104))
+        ]
+
+    def test_only_exact_replays_identify_the_reference_wins(self):
+        with patch.object(sweep, "rows", return_value=self.wins):
+            self.assertEqual(len(sweep.replay_hashes()), 20)
+        for bad in [
+            self.wins[:-1],
+            self.wins + [self.wins[0]],
+            [dict(self.wins[0], same_bytes="0"), *self.wins[1:]],
+            [dict(self.wins[0], same_row_and_events="0"), *self.wins[1:]],
+        ]:
+            with (
+                patch.object(sweep, "rows", return_value=bad),
+                self.assertRaises(ValueError),
+            ):
+                sweep.replay_hashes()
+
+    def test_survey_binds_declared_and_unseen_seeds(self):
+        official = {int(r["seed"]): r["sha256"] for r in self.wins}
+        hashes = sweep.survey_hashes(self.data, official)
+        self.assertEqual(sorted(hashes), list(range(160)))
+        for seed in (0, 15, 100, 103):
+            with self.subTest(seed=seed), self.assertRaises(ValueError):
+                sweep.survey_hashes(self.data, {**official, seed: "f" * 64})
+        for column in ("seed", "start", "sha256"):
+            data = [r.copy() for r in self.data]
+            data[159][column] = data[158][column]
+            with self.subTest(column=column), self.assertRaises(ValueError):
+                sweep.survey_hashes(data, official)
 
 
 class DriveRetryAudit(unittest.TestCase):
