@@ -1,0 +1,23 @@
+{"t": 16.7, "event": "picked_up", "part": "hull_plate", "score": 0, "credits": 0}
+{"t": 35.69, "event": "delivered", "part": "hull_plate", "receptacle": "processor", "score": 0, "credits": 0}
+{"t": 35.69, "event": "salvaged", "part": "hull_plate", "receptacle": "processor", "value": 300, "score": 1, "credits": 300}
+{"t": 54.79, "event": "picked_up", "part": "aluminium_panel", "score": 1, "credits": 300}
+{"t": 71.16, "event": "delivered", "part": "aluminium_panel", "receptacle": "furnace", "score": 1, "credits": 300}
+{"t": 71.16, "event": "salvaged", "part": "aluminium_panel", "receptacle": "furnace", "value": 150, "score": 2, "credits": 450}
+{"t": 86.56, "event": "picked_up", "part": "fuel_tank", "score": 2, "credits": 450}
+{"t": 101.37, "event": "delivered", "part": "fuel_tank", "receptacle": "furnace", "score": 2, "credits": 450}
+{"t": 101.37, "event": "explosion_skipped", "part": "fuel_tank", "rule_off": "volatile_explodes", "score": 2, "credits": 450}
+{"t": 101.37, "event": "wrong_receptacle", "part": "fuel_tank", "receptacle": "furnace", "belongs_in": "barge", "score": 2, "credits": 450}
+{"t": 101.37, "event": "destroyed", "part": "fuel_tank", "value": 250, "score": 2, "credits": 450}
+{"t": 117.03, "event": "picked_up", "part": "nanocarbon_panel", "score": 2, "credits": 450}
+{"t": 135.78, "event": "delivered", "part": "nanocarbon_panel", "receptacle": "processor", "score": 2, "credits": 450}
+{"t": 135.78, "event": "salvaged", "part": "nanocarbon_panel", "receptacle": "processor", "value": 400, "score": 3, "credits": 850}
+{"t": 155.14, "event": "picked_up", "part": "glass_pane", "score": 3, "credits": 850}
+{"t": 170.47, "event": "delivered", "part": "glass_pane", "receptacle": "furnace", "score": 3, "credits": 850}
+{"t": 170.47, "event": "salvaged", "part": "glass_pane", "receptacle": "furnace", "value": 100, "score": 4, "credits": 950}
+{"t": 188.23, "event": "picked_up", "part": "computer", "score": 4, "credits": 950}
+{"t": 203.19, "event": "delivered", "part": "computer", "receptacle": "barge", "score": 4, "credits": 950}
+{"t": 203.19, "event": "salvaged", "part": "computer", "receptacle": "barge", "value": 500, "score": 5, "credits": 1450}
+{"t": 203.19, "event": "section_cleared", "salvaged_share": 0.8529, "score": 5, "credits": 1450}
+{"t": 203.19, "event": "contract_met", "salvaged_share": 0.8529, "score": 6, "credits": 1450}
+{"t": 203.19, "event": "shift_complete", "score": 6, "credits": 1450}
