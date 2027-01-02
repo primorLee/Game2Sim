@@ -9,7 +9,7 @@ Franka Panda, KUKA LBR iiwa 14 and Kinova Gen3 each ran all 72 trials using a pa
 | 1–4 | yes | [Files, replays, challenges and compiled shapes](results/self-check.md) |
 | 5 | yes | [Both independent players](results/models/README.md) |
 | 6 | yes, contributor assessment | Q2 and the 16-line list below |
-| 7 | not checked | Waiting for personal review of the current media |
+| 7 | yes | @ZZongzheng0918 reported no problems with the v3 media. No additional change was requested. |
 
 | Question | Finding | What we saw |
 |---|---|---|
