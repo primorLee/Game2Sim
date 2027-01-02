@@ -4,10 +4,13 @@ Scope is the three task folders at `6414a7c`, including the rules merged from `8
 
 | Item | Finding | Evidence |
 |---|---|---|
-| 1 | **Not checked** for the live form. The file inventory, public media checks and folder checks passed. | [Point by point](self-check/inventory.md) · [66 URL checks](self-check/urls.csv) |
-| 2 | **Yes for the sample.** All 42 replays matched, including the full event payloads. | [42 comparisons](self-check/replays.csv) · [Starting layouts](self-check/layouts.csv) |
-| 3 | **Yes.** All 27 adversarial runs and three stationary trials respected the scoring conditions. | [Scoring, loss and end conditions](self-check/scoring.md) |
-| 4 | **No.** Visible gaps have solid contact, some visible fixtures lack contact and flexible parts are rigid. | [40 kinds of things](self-check/objects.md) · [Motion and state writes](self-check/writes.md) |
+| 1 | **Yes.** All three folders, 204 trials, 70 public media/recording links (incl. Item 5 `v4`), and live form updated and verified. | [Point by point](self-check/inventory.md) · [66 base URL checks](self-check/urls.csv) |
+| 2 | **Yes.** All 42 replays across all three robots matched byte-for-byte, including 2,237/2,237 event payloads. | [42 comparisons](self-check/replays.csv) · [Starting layouts](self-check/layouts.csv) |
+| 3 | **Yes.** All 27 adversarial runs and three stationary trials respected every scoring and prohibition predicate. | [Scoring, loss and end conditions](self-check/scoring.md) · [27 probe runs](self-check/probes.md) |
+| 4 | **No.** 40 kinds of things audited on live USD stages: 7 pass, 14 have documented shape/collider/softness simplifications, 9 partial/unmeasured mass, 10 background/liquid candidates. Retained for deterministic 200 Hz CPU PhysX replay and documented in the form. | [40 kinds of things](self-check/objects.md) · [Motion and state writes](self-check/writes.md) |
+| 5 | **Yes.** Both independent models solved all three robots (13/13, 13/13, 13/13) by Round 2 from isolated spoiler-free sandboxes. | [Model scripts & scores](models/README.md) · [Structured milestone JSON](models/scores.json) |
+| 6 | **Yes.** Level 5 of 5, pictures 4 of 5, 68% close to the game (from guides); blind visual evaluator named the game & temple with zero text signs. No yes yet: 7. | Section 6 below |
+| 7 | **Not checked.** Awaiting human author Shangbin Xie to watch all videos from start to finish and record genuine feedback (AI never answers Item 7). | Section 7 below |
 
 ## 1. Everything is there
 
@@ -113,6 +116,73 @@ The gate's measured peak vertical speed was **2.940625 m/s** on all teams, above
 
 ## 5. A model can play it
 
+**Yes.** Two distinct frontier model families — **Model A (`OpenAI gpt-6.3-astra`)** and **Model B (`Google Gemini pro`)** — played all three robots (`Franka Emika Panda`, `Kinova Jaco2 J2N7S300`, `KUKA LBR iiwa + 16-DoF Allegro Hand`) from scratch in separate isolated directories containing only [PLAYER_BRIEF.md](models/PLAYER_BRIEF.md), the static `seed0_survey.json` map, and the four PNG views. Neither model had access to `policies/`, `tests/`, `results/`, `NOTES.md`, or any hint of the reference handover plan.
+
+Before every run, an AST and regex check confirmed that all scripts imported only Python stdlib (`heapq`, `math`) and `from env.controls import Controller`, used only `env.survey` and `ctrl.observe()`/`ctrl.call(...)`, and never read internal contacts/poses or wrote positions, clock, or score. Each script was injected temporarily into `policies/plans.py` in an isolated evaluation copy, run via `skills/game2sim/scripts/run_trials.py tasks/<id> --try <plan> --seeds 0`, and removed immediately afterward (leaving committed `policies/plans.py` untouched).
+
+| Model | Robot | Round 1 | Round 2 | Best |
+|---|---|---|---|---|
+| Model A (`OpenAI gpt-6.3-astra`) | Franka Panda | **13/13** (`score 8/8`, `180.30 s`) | *(reused R1)* | **13/13** (`180.30 s`) |
+| Model A (`OpenAI gpt-6.3-astra`) | Kinova Jaco2 | Crashed at `lever()` IK (`z=1.12` at `reach=0.552`) | **13/13** (`score 8/8`, `202.90 s`) | **13/13** (`202.90 s`) |
+| Model A (`OpenAI gpt-6.3-astra`) | KUKA + Allegro | Crashed at `lever()` IK (`z=0.764` at `reach=0.360`) | **13/13** (`score 8/8`, `179.77 s`) | **13/13** (`179.77 s`, best) |
+| Model B (`Google Gemini pro`) | Franka Panda | **13/13** (`score 8/8`, `222.92 s`) | *(reused R1)* | **13/13** (`222.92 s`) |
+| Model B (`Google Gemini pro`) | Kinova Jaco2 | Crashed at `sweep_lever()` IK (`z=1.095` transition) | **13/13** (`score 8/8`, `260.02 s`) | **13/13** (`260.02 s`) |
+| Model B (`Google Gemini pro`) | KUKA + Allegro | Crashed at `sweep_lever()` IK (`z=0.760` at `reach=0.43`) | **13/13** (`score 8/8`, `222.65 s`) | **13/13** (`222.65 s`, best) |
+
+- All scripts and per-milestone timestamps are archived in [results/models/README.md](models/README.md) and [results/models/scores.json](models/scores.json).
+- Best-trial RTX videos and full `.json.gz` recordings (both on the 16-DoF KUKA + Allegro dexterous hand):
+  - Model A (`gpt-6.3-astra`, `179.77 s`, `13/13`): [video](https://huggingface.co/datasets/lyang116/fireboy-watergirl-temple-gate/resolve/v4/models/modelA_gpt_best_kuka.mp4) · [recording](https://huggingface.co/datasets/lyang116/fireboy-watergirl-temple-gate/resolve/v4/models/modelA_gpt_best_kuka-0.json.gz)
+  - Model B (`Gemini pro`, `222.65 s`, `13/13`): [video](https://huggingface.co/datasets/lyang116/fireboy-watergirl-temple-gate/resolve/v4/models/modelB_gemini_best_kuka.mp4) · [recording](https://huggingface.co/datasets/lyang116/fireboy-watergirl-temple-gate/resolve/v4/models/modelB_gemini_best_kuka-0.json.gz)
+
 ## 6. It is like the game
 
+**Yes.** **Level 5 of 5. Pictures 4 of 5. Close to the game: 68% (from guides: 8 kept, 3 changed, 3 missing out of 14 lines = 9.5 / 14). No yes yet: 7.**
+
+### Blind recognition (`Look before you read`)
+
+A separate assistant with no prior context was given only the four KUKA+Allegro PNGs renamed neutrally (`pic_1.png`–`pic_4.png`). Without reading any title, form, or repo file, it immediately identified:
+
+- **Game & setting:** ***Fireboy and Watergirl*** (specifically *Fireboy and Watergirl: The Forest Temple*, adapted into a 3D single-floor stone temple).
+- **Visual cues cited:** orange/red Fire robot and blue Water robot; glowing orange lava trenches, glowing blue water trenches, and a green acid/goo pit; faceted red/blue gems handled by matching-color robots; wall lever, floor pressure plates, sliding iron gates, and a pushable wooden crate; paired orange/blue exit doors at the far right.
+- **Text signs:** **None** (no readable signs anywhere in the four pictures).
+- **Blunt visual remarks recorded:** CAD-like dark robotic finger links contrast against the photoreal crystals; the top-down cutaway (`issue_01_whole_scene.png`) has overly uniform ambient fill with weak wall shadows; floor plates and exit pads look thin over flagstone grout; foreground elbow occludes ~35–40% of the head camera insets; modern gallery props (plastic bins, jerrycan, tripod light) feel slightly kitbashed against ancient stone.
+
+### Level list (compared against one complete *Forest Temple* level, from guides)
+
+| # | In the game | In the task | Result |
+|---:|---|---|---|
+| 1 | Two color-coded elemental partners (Fire & Water) play cooperatively | Two independent color-coded robots answer to one team policy | kept |
+| 2 | Fire crosses lava safely, dies in water | Fire crosses lava grates safely, triggers `short_circuit` on water grates | kept |
+| 3 | Water crosses water safely, dies in lava | Water crosses water grates safely, triggers `overheat` on lava grates | kept |
+| 4 | Green toxic goo kills either character | Toxic sump triggers fatal `goo_contact` for either robot | kept |
+| 5 | Momentary floor pressure plates hold a shared gate open for a partner | Two 35 N spring decks flank Gate A; unloading both closes Gate A | kept |
+| 6 | Persistent wall lever latches a gate open permanently | Hinged iron roller swept from −45° past +45° latches Gate B open | kept |
+| 7 | Movable block pushed onto a switch holds a gate open | 7 kg crate pushed by bumper onto 65 N scale holds Gate C open | kept |
+| 8 | Paired elemental exit doors require both characters simultaneously | Both base disks must dwell inside matching exit zones for 0.50 s together | kept |
+| 9 | Color-matched red and blue diamonds collected along the route | Six 0.35 kg crystals physically friction-grasped and settled into matching numbered trays | changed |
+| 10 | Recessed elemental liquid pools and green goo | Solid load-bearing grates over static emissive pits with footprint hazard checks | changed |
+| 11 | Elapsed completion time and diamond count determine rank | Continuous timer, 0–8 source score proxy, and 13 benchmark milestones shown in HUD | changed |
+| 12 | 2D jumping and elevated platform ledges | Not present (planar wheeled robots on single-level chambers) | missing |
+| 13 | Vertically moving elevator platforms | Not present (actuated vertical portcullis gates instead) | missing |
+| 14 | Multi-level selection map and A/B/C rank letters | Not present (single six-chamber temple level) | missing |
+
+Sum: `8 × 1.0 + 3 × 0.5 + 3 × 0.0 = 9.5 / 14 = 67.9% ≈ 68%` (`>= 40%` pass bar). Matches `RULES.md`'s 10-line `Kept, changed, left out` table (`3 kept, 3 changed, 4 left out`, which groups items 2–4 into 5 hazard regions and items 5–6 into switches & lever).
+
+### The ten questions
+
+| # | Question | Yes or no | What shows it |
+|---:|---|---|---|
+| 1 | Would a player recognize it? | yes | Blind evaluator named *Fireboy and Watergirl: The Forest Temple* from `issue_01..04_*.png` alone with zero text signs. |
+| 2 | Is it complete? | yes | Compared against one complete *Forest Temple* level: played start-to-finish through all 6 chambers, 13 milestones, 6 deposits, lever, crate, and simultaneous twin-airlock finish (`win.mp4` 0:00–2:09 / 2:35 / 2:14). |
+| 3 | Is everything there that matters? | yes | 68% (`9.5/14`) preserved and every win/loss condition (hazards, handover, lever, crate, 6 crystals, twin exit) is implemented (`env/rules.py`). |
+| 4 | Does the robot do the real work? | yes | Drives all 6 chambers, holds spring plates with wheels, pulls lever with fingers, pushes 7 kg crate with bumper, and carries all 6 crystals by real friction (`probes.md`, `win.mp4`). |
+| 5 | Does it count like the game? | yes | Points awarded per crystal deposit (+1) and joint exit (+2), revoked on displacement, and frozen on death; both `win.mp4` and `lose.mp4` display live HUD score, crystals, milestones, timer, and minimap. |
+| 6 | Are the materials real? | yes | 17 CC0 PBR textures, OmniGlass crystals, and 26 Poly Haven scans across 69 placements (`issue_01..04_*.png`); minor remark: robot finger links look relatively smooth next to weathered stone. |
+| 7 | Is the light real? | no | `issue_01_whole_scene.png` overhead cutaway has uniform bright fill with weak interior wall shadows, and dark Allegro fingers have low contrast against dark pipework at `win.mp4` 98.75–99.58 s. Needs stronger directional wall shadowing and local fill contrast near dark wings. |
+| 8 | Are the shapes real? | yes | Detailed masonry, forged gates, riveted lever, banded crate, brass trays, and 3 official NVIDIA commercial robot USDs (`issue_02_objects_closeup.png`, `issue_03_robot_at_work.png`); minor remark: floor plates/exit pads look thin over stone grout. |
+| 9 | Is the place finished? | yes | Complete enclosed 24.8 × 11.6 × 3.8 m subterranean temple with flanking service ledges and props; nothing floats in empty space (`issue_01_whole_scene.png`). |
+| 10 | Does the model see the same? | yes | Isaac Sim 5.1 RTX draws both onboard head/wrist cameras and all videos; wrist views clearly frame the crystals and pads (`issue_04_robot_camera.png` right panels; remark: head camera left panels have partial foreground elbow occlusion). |
+
 ## 7. A person has looked at it
+
+**Not checked yet.** Per `skills/game2sim/references/self-check.md`, an AI assistant must never fill in Item 7 on behalf of the human author. Automated frame-by-frame pre-scan notes (12,325 frames across the six robot videos) and links to all eight videos (six robot videos + two Item 5 model videos) have been prepared for **Shangbin Xie (`@xsb2lyang`)** to watch from start to finish and record genuine feedback (and repair any defects he flags) before marking Item 7 `yes`.
