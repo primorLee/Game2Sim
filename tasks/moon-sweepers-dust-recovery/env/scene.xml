@@ -1,0 +1,117 @@
+<mujoco model="moon_sweepers_physics">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10" gravity="0 0 -1.62"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <global offwidth="1920" offheight="1080"/>
+  </visual>
+
+  <asset>
+    <material name="mat_bench" rgba="0.36 0.39 0.43 1" specular="0.3" shininess="0.2" reflectance="0.05"/>
+    <material name="mat_steel" rgba="0.58 0.61 0.65 1" specular="0.5" shininess="0.5"/>
+    <material name="mat_dark" rgba="0.16 0.17 0.19 1" specular="0.2" shininess="0.2"/>
+    <material name="mat_dock" rgba="0.22 0.24 0.27 1" specular="0.3" shininess="0.3"/>
+    <material name="mat_dust" rgba="0.53 0.51 0.47 1" specular="0.05" shininess="0.05"/>
+    <material name="mat_brush_handle" rgba="0.30 0.42 0.55 1" specular="0.3" shininess="0.2"/>
+    <material name="mat_bristle" rgba="0.82 0.74 0.55 1" specular="0.1" shininess="0.05"/>
+    <material name="mat_canister" rgba="0.28 0.31 0.34 1" specular="0.4" shininess="0.4"/>
+    <material name="mat_latch" rgba="0.86 0.36 0.16 1" specular="0.5" shininess="0.5"/>
+  </asset>
+
+  <include file="assets/panda_physics.xml"/>
+
+  <worldbody>
+    <camera name="player" mode="fixed" pos="1.20 -0.55 1.35" quat="0.788 0.316 0.413 0.330" fovy="48"/>
+    <light name="key_light" pos="0.45 -0.35 1.55" dir="0.1 0.2 -1" directional="true" diffuse="0.9 0.9 0.86" specular="0.3 0.3 0.3"/>
+    <light name="fill_light" pos="0.95 0.55 1.35" dir="-0.4 -0.3 -1" directional="true" diffuse="0.45 0.5 0.55"/>
+    <light name="rim_light" pos="0.10 0.70 1.20" dir="0.3 -0.5 -1" directional="true" diffuse="0.3 0.32 0.36"/>
+
+    <geom name="floor" type="plane" size="3 3 0.05" pos="0 0 0" material="mat_dark" friction="0.6 0.005 0.0001" priority="1"/>
+
+    <!-- fixed pedestal for the Panda base at the origin -->
+    <geom name="pedestal" type="box" size="0.10 0.10 0.20" pos="0 0 0.20" material="mat_dark" friction="0.5 0.005 0.0001" priority="1"/>
+    <geom name="pedestal_plate" type="box" size="0.14 0.14 0.012" pos="0 0 0.012" material="mat_steel" friction="0.5 0.005 0.0001" priority="1"/>
+
+    <!-- processing bench: solid top from x=0.42 to x=0.66, top surface z=0.74 -->
+    <geom name="table_top" type="box" size="0.12 0.24 0.008" pos="0.54 0 0.732"
+          material="mat_bench" friction="0.2 0.005 0.0001" priority="1" solref="0.006 1"/>
+    <geom name="table_leg_l" type="box" size="0.015 0.015 0.362" pos="0.44 -0.22 0.362" material="mat_dark" friction="0.5 0.005 0.0001" priority="1"/>
+    <geom name="table_leg_r" type="box" size="0.015 0.015 0.362" pos="0.44 0.22 0.362" material="mat_dark" friction="0.5 0.005 0.0001" priority="1"/>
+    <geom name="table_beam" type="box" size="0.10 0.02 0.015" pos="0.54 0 0.705" material="mat_dark" friction="0.5 0.005 0.0001" priority="1"/>
+
+    <!-- gate rails between five recovery chutes, flush with the bench top -->
+    <geom name="gate_rail_0" type="box" size="0.023 0.024 0.008" pos="0.6825 -0.216 0.732" material="mat_steel" friction="0.2 0.005 0.0001" priority="1" solref="0.006 1"/>
+    <geom name="gate_rail_1" type="box" size="0.023 0.008 0.008" pos="0.6825 -0.120 0.732" material="mat_steel" friction="0.2 0.005 0.0001" priority="1" solref="0.006 1"/>
+    <geom name="gate_rail_2" type="box" size="0.023 0.008 0.008" pos="0.6825 -0.040 0.732" material="mat_steel" friction="0.2 0.005 0.0001" priority="1" solref="0.006 1"/>
+    <geom name="gate_rail_3" type="box" size="0.023 0.008 0.008" pos="0.6825 0.040 0.732" material="mat_steel" friction="0.2 0.005 0.0001" priority="1" solref="0.006 1"/>
+    <geom name="gate_rail_4" type="box" size="0.023 0.008 0.008" pos="0.6825 0.120 0.732" material="mat_steel" friction="0.2 0.005 0.0001" priority="1" solref="0.006 1"/>
+    <geom name="gate_rail_5" type="box" size="0.023 0.024 0.008" pos="0.6825 0.216 0.732" material="mat_steel" friction="0.2 0.005 0.0001" priority="1" solref="0.006 1"/>
+
+    <!-- sealed canister below the chutes, floor top z=0.60 -->
+    <geom name="canister_floor" type="box" size="0.0565 0.24 0.010" pos="0.6935 0 0.590" material="mat_canister" friction="0.5 0.005 0.0001" priority="1"/>
+    <geom name="chute_back_wall" type="box" size="0.004 0.24 0.090" pos="0.744 0 0.660" material="mat_canister" friction="0.3 0.005 0.0001" priority="1"/>
+    <geom name="canister_front_wall" type="box" size="0.003 0.24 0.025" pos="0.642 0 0.625" material="mat_canister" friction="0.3 0.005 0.0001" priority="1"/>
+    <geom name="canister_wall_l" type="box" size="0.052 0.003 0.090" pos="0.695 -0.243 0.660" material="mat_canister" friction="0.3 0.005 0.0001" priority="1"/>
+    <geom name="canister_wall_r" type="box" size="0.052 0.003 0.090" pos="0.695 0.243 0.660" material="mat_canister" friction="0.3 0.005 0.0001" priority="1"/>
+    <geom name="chute_divider_0" type="box" size="0.042 0.002 0.070" pos="0.700 -0.120 0.670" material="mat_steel" friction="0.3 0.005 0.0001" priority="1"/>
+    <geom name="chute_divider_1" type="box" size="0.042 0.002 0.070" pos="0.700 -0.040 0.670" material="mat_steel" friction="0.3 0.005 0.0001" priority="1"/>
+    <geom name="chute_divider_2" type="box" size="0.042 0.002 0.070" pos="0.700 0.040 0.670" material="mat_steel" friction="0.3 0.005 0.0001" priority="1"/>
+    <geom name="chute_divider_3" type="box" size="0.042 0.002 0.070" pos="0.700 0.120 0.670" material="mat_steel" friction="0.3 0.005 0.0001" priority="1"/>
+
+    <!-- side shelf and socket for the brush, centred at (0.50, -0.28) -->
+    <geom name="dock_shelf" type="box" size="0.06 0.04 0.008" pos="0.50 -0.28 0.732" material="mat_dock" friction="0.4 0.005 0.0001" priority="2" solref="0.004 1"/>
+    <geom name="dock_post" type="box" size="0.012 0.012 0.362" pos="0.50 -0.31 0.362" material="mat_dark" friction="0.5 0.005 0.0001" priority="1"/>
+    <geom name="dock_wall_xp" type="box" size="0.002 0.030 0.021" pos="0.521 -0.28 0.761" material="mat_dock" friction="0.3 0.005 0.0001" priority="1"/>
+    <geom name="dock_wall_xm" type="box" size="0.002 0.030 0.021" pos="0.479 -0.28 0.761" material="mat_dock" friction="0.3 0.005 0.0001" priority="1"/>
+    <geom name="dock_wall_yp" type="box" size="0.019 0.002 0.021" pos="0.50 -0.252 0.761" material="mat_dock" friction="0.3 0.005 0.0001" priority="1"/>
+    <geom name="dock_wall_ym" type="box" size="0.019 0.002 0.021" pos="0.50 -0.308 0.761" material="mat_dock" friction="0.3 0.005 0.0001" priority="1"/>
+
+    <!-- canister latch console on the right side; latch slides along +x with 0.015 m stroke -->
+    <body name="latch_console_fixture" pos="0.56 0.305 0.755">
+      <geom name="latch_console" type="box" size="0.030 0.020 0.045" material="mat_dock" friction="0.5 0.005 0.0001" priority="1"/>
+      <geom name="latch_guide" type="box" size="0.040 0.004 0.018" pos="-0.0125 -0.011 0.045" material="mat_dark" friction="0.4 0.005 0.0001" priority="1"/>
+    </body>
+    <body name="latch" pos="0.54 0.28 0.80">
+      <joint name="latch_joint" type="slide" axis="1 0 0" range="0 0.015" stiffness="2" damping="0.8" armature="0.001"/>
+      <inertial mass="0.05" pos="0 0 0" diaginertia="0.000004 0.000004 0.000004"/>
+      <geom name="latch_geom" type="box" size="0.012 0.010 0.012" material="mat_latch" friction="0.6 0.005 0.0001" priority="1"/>
+    </body>
+
+    <!-- five compacted lunar-dust samples, one per lane; positions and sizes are replaced from the seed -->
+    <body name="dust_0" pos="0.55 -0.16 0.755">
+      <freejoint name="dust_joint_0"/>
+      <inertial mass="0.065" pos="0 0 0" diaginertia="0.000012 0.000012 0.0000105"/>
+      <geom name="dust_geom_0" type="cylinder" size="0.018 0.015" material="mat_dust" friction="0.5 0.005 0.0001" solref="0.005 1"/>
+    </body>
+    <body name="dust_1" pos="0.55 -0.08 0.755">
+      <freejoint name="dust_joint_1"/>
+      <inertial mass="0.065" pos="0 0 0" diaginertia="0.000012 0.000012 0.0000105"/>
+      <geom name="dust_geom_1" type="cylinder" size="0.018 0.015" material="mat_dust" friction="0.5 0.005 0.0001" solref="0.005 1"/>
+    </body>
+    <body name="dust_2" pos="0.55 0.00 0.755">
+      <freejoint name="dust_joint_2"/>
+      <inertial mass="0.065" pos="0 0 0" diaginertia="0.000012 0.000012 0.0000105"/>
+      <geom name="dust_geom_2" type="cylinder" size="0.018 0.015" material="mat_dust" friction="0.5 0.005 0.0001" solref="0.005 1"/>
+    </body>
+    <body name="dust_3" pos="0.55 0.08 0.755">
+      <freejoint name="dust_joint_3"/>
+      <inertial mass="0.065" pos="0 0 0" diaginertia="0.000012 0.000012 0.0000105"/>
+      <geom name="dust_geom_3" type="cylinder" size="0.018 0.015" material="mat_dust" friction="0.5 0.005 0.0001" solref="0.005 1"/>
+    </body>
+    <body name="dust_4" pos="0.55 0.16 0.755">
+      <freejoint name="dust_joint_4"/>
+      <inertial mass="0.065" pos="0 0 0" diaginertia="0.000012 0.000012 0.0000105"/>
+      <geom name="dust_geom_4" type="cylinder" size="0.018 0.015" material="mat_dust" friction="0.5 0.005 0.0001" solref="0.005 1"/>
+    </body>
+
+    <!-- brush: handle cross-section 0.024 x 0.014, length 0.110; bristle pad 0.040 wide; total mass 0.18 kg -->
+    <!-- body origin is the grip point 0.01 m below the top of the handle; the head bottom is 0.120 m below it -->
+    <body name="brush" pos="0.50 -0.28 0.860">
+      <freejoint name="brush_joint"/>
+      <inertial mass="0.18" pos="0 0 -0.06" diaginertia="0.00028 0.00026 0.00004"/>
+      <geom name="brush_handle" type="box" size="0.012 0.007 0.055" pos="0 0 -0.045" material="mat_brush_handle" friction="0.8 0.005 0.0001" priority="1" solref="0.004 1"/>
+      <geom name="brush_head" type="box" size="0.012 0.020 0.010" pos="0 0 -0.110" material="mat_bristle" friction="1.2 0.005 0.0001" priority="1" solref="0.3 1"/>
+    </body>
+  </worldbody>
+</mujoco>
